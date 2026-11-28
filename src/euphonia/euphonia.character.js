@@ -236,6 +236,7 @@ export function rulebook(srd, euphonia, setting, added, goods) {
   // Beyond") or, where the heading itself names a placeholder, as "level 9
   // feature"; a subclass's carry the subclass between.
   const classUnit = /^(?:level \d+ feature|Level \d+: .+|As a Multiclass Character)$/;
+  const booksSpells = euphonia.data.flatMap(c => c.new_spells ?? []);
   const unfinished = euphonia.data.map(c => c.name).filter(name => euphonia.withheld.some(w => {
     const [cls, unit, ...rest] = w.where.split(' · ');
     return cls === name && !rest.length && classUnit.test(unit);
@@ -255,7 +256,13 @@ export function rulebook(srd, euphonia, setting, added, goods) {
     const slotLevels = c.table.columns.filter(k => /^\d$/.test(k)).map(Number);
     // Its spell list, by level, in one shape for both exports (the SRD's
     // carry a school and C, R or M; the setting's say which are new).
-    const spells = Object.entries(c.spells ?? {}).flatMap(([level, list]) => list.map(sp => ({ ...sp, level: +level })));
+    const listed = Object.entries(c.spells ?? {}).flatMap(([level, list]) => list.map(sp => ({ ...sp, level: +level })));
+    // And the books' new spells its name is among ("Arc is a Sorcerer and
+    // Wizard spell", carried in the Physician's chapter), marked as the SRD's
+    // lists mark theirs: C for Concentration, R for a ritual, M for a costly
+    // material.
+    const special = sp => [/^Concentration/.test(sp.duration) && 'C', /\bRitual\b/.test(sp.casting) && 'R', /\bworth\b/.test(sp.components) && 'M'].filter(Boolean).join(', ') || '—';
+    const spells = [...listed, ...booksSpells.filter(sp => sp.classes?.includes(c.name) && !listed.some(x => x.name === sp.name)).map(sp => ({ name: sp.name, school: sp.school, special: special(sp), level: sp.level }))];
     // A caster that knows its spells counts them in Spells Known, as the
     // Courtier does; its Cantrips paragraph can name ones it always knows
     // ("You know *Prestidigitation*, *Mending*, and *Message* … and two
