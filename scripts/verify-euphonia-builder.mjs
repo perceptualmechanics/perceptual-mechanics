@@ -412,8 +412,11 @@ export function verifyEuphoniaBuilder({ engine = defaultEngine, srd = read('srd'
     }
   }
   const named11 = h => (from(h)?.magicItems ?? []).map(m => m.item?.name);
-  if (!named11('The Americas').includes('Khipu of Record') || !named11('East and Southeast Asia').includes('Talisman Papers (fu)') || !named11('India').includes('Lahore Astrolabe') || !named11('India').includes('Talismanic Shirt'))
-    fail(`a homeland's items first: the Americas' ${named11('The Americas').join(', ')}; East and Southeast Asia's ${named11('East and Southeast Asia').join(', ')}; India's ${named11('India').join(', ')}`);
+  // A homeland's item of use comes first (India's Talismanic Shirt, a +1 to
+  // every save); one of no use to a Fighter (the Americas' Khipu of Record)
+  // doesn't come at all, its slot the DM's.
+  if (!named11('India').includes('Talismanic Shirt') || named11('').includes('Talismanic Shirt') || named11('The Americas').includes('Khipu of Record'))
+    fail(`a homeland's items of use first: India's ${named11('India').join(', ')}; nowhere's ${named11('').join(', ')}; the Americas' ${named11('The Americas').join(', ')}`);
   const lamp = (homeland, market) => run({ ...someone([{ class: 'Fighter', level: 11, subclass: 'Champion' }]), homeland, market }, `a lamp bought by ${homeland || 'no one'} in ${market || 'the homeland'}`)?.equipment.forSale.find(x => x.name === 'Self-Lighting Lamp');
   const base = items.items.find(i => i.name === 'Mutapan Curiosities').pieces.find(p => p.name === 'Self-Lighting Lamp').cost;
   const LAMPS = [['Mutapa and the Indian Ocean', 'Sofala', base], ['India', '', 5 * base], ['Europe', '', 10 * base], ['The Americas', '', 10 * base], ['East and Southeast Asia', '', null], ['East and Southeast Asia', 'China', 10 * base],
@@ -429,9 +432,17 @@ export function verifyEuphoniaBuilder({ engine = defaultEngine, srd = read('srd'
   // Token's Subclass"), and a chapter's subclasses ("a Sorcerer of an Origin
   // in This Chapter").
   const holds = (classes, item) => (geared(classes)?.equipment.magicItems ?? []).some(m => `${m.item?.name}${m.item?.member ? ` (${m.item.member})` : ''}` === item);
+  // The table's items never need more Attunements than the class gear
+  // leaves: at level 20 nothing it gives is carried unattuned (Scott, 28
+  // November), save what the class gear alone is past the SRD's three.
+  for (const c of book.classes) {
+    const sub = c.subclasses.find(x => x.source === 'Euphonia') ?? c.subclasses[0], got = geared([{ class: c.name, level: 20, subclass: sub.name }]);
+    const gearNeeds = got?.equipment.magicItems.filter(m => m.classGear && m.item.attunement).length ?? 0;
+    if (got && got.unattuned.length !== Math.max(0, gearNeeds - srd.attunement_max)) fail(`a level 20 ${c.name} (${sub.name}) carries ${got.unattuned.join(', ')} unattuned; its class gear needs ${gearNeeds} of the ${srd.attunement_max} Attunements`);
+  }
   const ATTUNED = [
-    ['by a class', [{ class: 'Revelator', level: 17, subclass: 'The Bridge' }], "Wayfarer's Staff", [{ class: 'Fighter', level: 17, subclass: 'Champion' }]],
-    ['by a class, multiclassed', [{ class: 'Fighter', level: 9, subclass: 'Champion' }, { class: 'Revelator', level: 8, subclass: 'The Bridge' }], "Wayfarer's Staff", [{ class: 'Fighter', level: 17, subclass: 'Champion' }]],
+    ['by a class', [{ class: 'Revelator', level: 11, subclass: 'The Bridge' }], 'Atlas of Roads', [{ class: 'Fighter', level: 11, subclass: 'Champion' }]],
+    ['by a class, multiclassed', [{ class: 'Fighter', level: 6, subclass: 'Champion' }, { class: 'Revelator', level: 5, subclass: 'The Bridge' }], 'Atlas of Roads', [{ class: 'Fighter', level: 11, subclass: 'Champion' }]],
     ['by a subclass', [{ class: 'Wizard', level: 5, subclass: 'Geomancer' }], 'Mason\'s Square and Compasses', [{ class: 'Wizard', level: 5, subclass: 'Evoker' }]],
     ["by the Token's subclass", [{ class: 'Danae', level: 5, subclass: 'Binding' }], 'Tokens of Method (Binding)', [{ class: 'Danae', level: 5, subclass: 'Crossing' }]],
     ["by the Keepsake's pathway", [{ class: 'Revelator', level: 11, subclass: 'The Bridge' }], 'Pathway Keepsakes (The Bridge)', [{ class: 'Revelator', level: 11, subclass: 'The Tree' }]],
@@ -836,7 +847,6 @@ export function verifyEuphoniaBuilder({ engine = defaultEngine, srd = read('srd'
   // every save; a coat's defenses and its Armor Class without armor.
   const rated = (name, rarity) => Number(items.items.find(i => i.name === name).rarities.find(r => r.rarity === rarity)?.bonus?.match(/\d+/)?.[0] ?? 0);
   const revelator17 = run(someone([{ class: 'Revelator', level: 17, subclass: 'The Tree' }]), 'Revelator 17');
-  const atlas = revelator17?.equipment.magicItems.find(m => m.item?.name === 'Atlas of Roads');
   const seer = revelator17?.spellcasting.find(x => x.class === 'Revelator');
   const needing = revelator17?.equipment.magicItems.filter(m => m.item?.attunement).length ?? 0;
   // "a Sorcerer of an Origin in This Chapter or in A Player's Companion": each
@@ -848,8 +858,8 @@ export function verifyEuphoniaBuilder({ engine = defaultEngine, srd = read('srd'
   // doesn't stack with the others': the larger of those carried counts.
   const focusBonus = m => (m.item.name === 'Atlas of Roads' ? rated('Atlas of Roads', m.rarity) : +(m.item.text.match(/a \+(\d+) bonus to spell attack rolls and to the saving throw DCs/)?.[1] ?? 0));
   const foci = revelator17?.equipment.magicItems.filter(m => ['Atlas of Roads', 'The Inked Wheel', "Walker's Spear"].includes(m.item?.name) && !revelator17.unattuned.includes(m.item.name)) ?? [];
-  if (!(atlas && foci.length > 1 && revelator17.unattuned && seer.dc === srd.attacks.spell_save_dc_base + revelator17.mod.Wisdom + revelator17.bonus + Math.max(...foci.map(focusBonus)) && revelator17.unattuned.length === Math.max(0, needing - srd.attunement_max)))
-    fail(`a Revelator 17's items: ${JSON.stringify({ atlas: atlas?.rarity, foci: foci.map(m => m.item.name), dc: seer?.dc, unattuned: revelator17?.unattuned })}`);
+  if (!(foci.length > 1 && revelator17.unattuned && seer.dc === srd.attacks.spell_save_dc_base + revelator17.mod.Wisdom + revelator17.bonus + Math.max(...foci.map(focusBonus)) && revelator17.unattuned.length === Math.max(0, needing - srd.attunement_max)))
+    fail(`a Revelator 17's items: ${JSON.stringify({ foci: foci.map(m => m.item.name), dc: seer?.dc, unattuned: revelator17?.unattuned })}`);
   // The Walker's Spear, held to the same character's plain Spear: "a +3 bonus to attack and damage rolls".
   const walkers = hitOf(revelator17, "Walker's Spear (Spear)"), plainSpear = hitOf(revelator17, 'Spear'), walkersN = +items.items.find(i => i.name === "Walker's Spear").text.match(/a \+(\d+) bonus to attack and damage rolls/)[1];
   if (!(walkers?.bonus === plainSpear?.bonus + walkersN && walkers.damage === plainSpear.damage.replace(/\+ (\d+)/, (_, d) => `+ ${+d + walkersN}`))) fail(`the Walker's Spear: ${JSON.stringify(walkers)} beside ${JSON.stringify(plainSpear)}`);
