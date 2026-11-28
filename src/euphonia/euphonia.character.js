@@ -492,6 +492,21 @@ export function casterLevel(classes) {
   return n;
 }
 
+// The sentences of a magic item the sheet's numbers read: a bonus to Armor
+// Class, to saving throws, to a weapon's attack and damage rolls (or one by
+// its rarity), to a class's or every spell attack and save DC, to one of a
+// feature's attacks, and the Armor Class it sets without armor.
+const ITEM_AC = /you have a \+(\d+) bonus to Armor Class/;
+const ITEM_BARE = /If you aren[’']t wearing armor, your base Armor Class is (\d+) plus your (\w+) modifier/;
+const ITEM_SAVES = /you have a \+(\d+) bonus to saving throws/;
+const ITEM_WIELDED = /It can be wielded as a magic (\w+)/;
+const ITEM_WEAPON = /(?:grants|You have|You gain) a \+(\d+) bonus to attack (?:rolls )?and damage rolls made with (?:it|this magic weapon)/;
+const ITEM_WEAPON_RATED = /bonus to attack and damage rolls made with this magic weapon, determined by its rarity/;
+const ITEM_CASTING = /(?:a \+(\d+) bonus|a bonus(?:, determined by the item[’']s rarity,)?) to (?:spell attack rolls and to the saving throw DCs|the attack rolls and saving throw DCs|attack rolls with [^.]+?, and to the spell attack rolls and spell save DCs) of your (\w+) spells/;
+const ITEM_CASTING_ANY = /a \+(\d+) bonus to spell attack rolls\b(?! and)/;
+const ITEM_CASTING_BOTH = /Your spell save DC and spell attack bonus each increase by (\d+)/;
+const ITEM_FEATURE_ATTACK = /to attack rolls with the ([\w ]+?), /;
+
 // A character, worked out. `state` is the choices, as the builder saves them;
 // what's missing or broken comes back as problems, keyed to the choice they
 // belong to, and everything that can still be worked out is.
@@ -1659,14 +1674,36 @@ export function character(book, state) {
     const at = item.rarities.find(r => r.rarity === a.rarity) ?? item.rarities.at(-1);
     return { rarity: at.rarity, given: true, index, item: { name: item.name, kind: item.kind, base: item.base, member: null, bonus: at.bonus, attunement: item.attunement, living: Boolean(item.living), text: item.text } };
   });
-  const magicItems = (higher?.magic ?? []).toSorted((a, b) => RARITIES.indexOf(b.rarity) - RARITIES.indexOf(a.rarity)).flatMap(({ count, rarity }) => Array.from({ length: count }, () => {
-    const pick = book.items.filter(i => i.magical && !i.dm && !i.story && !taken.has(i.name) && usable(i))
-      .map(i => ({ item: i, member: memberFor(i), at: ratedAt(i, memberFor(i)).find(r => r.rarity === rarity) }))
-      .filter(x => x.at).sort((a, b) => nearness(a.item) - nearness(b.item) || athome(b.item) - athome(a.item))[0];
-    if (!pick) return { rarity, item: null };
-    taken.add(pick.item.name);
-    return { rarity, item: { name: pick.item.name, kind: pick.item.kind, base: pick.item.base, member: pick.member && (pick.member.name ?? pick.member.subclass), bonus: pick.at.bonus, attunement: pick.item.attunement, living: Boolean(pick.item.living), text: pick.item.text } };
-  })).concat(classGear(), givenMagic).filter(m => !m.item || !(inventory.remove ?? []).includes(m.item.name)).toSorted((a, b) => RARITIES.indexOf(a.rarity) - RARITIES.indexOf(b.rarity));
+  // The table's slots take only what's of use to this character (Scott,
+  // 28 November): an item made for one of its classes or its subclass, or
+  // one whose sentences the sheet's numbers read (its Armor Class, its saves,
+  // a weapon's bonus, its spells' attack and DC, a feature's attack), and
+  // none needing Attunement past the three the class gear and the DM's
+  // items leave. A slot nothing fits is the DM's.
+  const castsSpells = known.some(k => k.rules.slotLevels.length || k.rules.pact);
+  const useful = item => nearness(item) <= 1 || [ITEM_AC, ITEM_BARE, ITEM_SAVES].some(re => re.test(item.text))
+    || ((item.kind === 'Weapon' || ITEM_WIELDED.test(item.text)) && (ITEM_WEAPON.test(item.text) || ITEM_WEAPON_RATED.test(item.text)))
+    || (ITEM_CASTING.test(item.text) && has(item.text.match(ITEM_CASTING)[2])) || (castsSpells && (ITEM_CASTING_ANY.test(item.text) || ITEM_CASTING_BOTH.test(item.text)));
+  // What the player took out frees its Attunement for the table's.
+  const notTakenOut = m => !m.item || !(inventory.remove ?? []).includes(m.item.name);
+  const gearGiven = [...classGear(), ...givenMagic].filter(notTakenOut);
+  let attuneLeft = Math.max(0, book.attunementMax - gearGiven.filter(m => m.item?.attunement).length);
+  // The items of use, nearest the character first, each in the rarest of
+  // the table's slots still open that it comes in, so the Attunements left
+  // go to the most its own (a Chemist's Athanor before any crossbow).
+  const open = new Map((higher?.magic ?? []).map(({ count, rarity }) => [rarity, count]));
+  const picks = [];
+  for (const item of book.items.filter(i => i.magical && !i.dm && !i.story && !taken.has(i.name) && usable(i) && useful(i)).toSorted((a, b) => nearness(a) - nearness(b) || athome(b) - athome(a))) {
+    if (item.attunement && !attuneLeft) continue;
+    const member = memberFor(item), at = ratedAt(item, member).filter(r => open.get(r.rarity) > 0).toSorted((x, y) => RARITIES.indexOf(y.rarity) - RARITIES.indexOf(x.rarity))[0];
+    if (!at) continue;
+    open.set(at.rarity, open.get(at.rarity) - 1);
+    taken.add(item.name);
+    if (item.attunement) attuneLeft--;
+    picks.push({ rarity: at.rarity, item: { name: item.name, kind: item.kind, base: item.base, member: member && (member.name ?? member.subclass), bonus: at.bonus, attunement: item.attunement, living: Boolean(item.living), text: item.text } });
+  }
+  const magicItems = [...picks, ...[...open].flatMap(([rarity, n]) => Array.from({ length: n }, () => ({ rarity, item: null }))), ...gearGiven]
+    .filter(notTakenOut).toSorted((a, b) => RARITIES.indexOf(a.rarity) - RARITIES.indexOf(b.rarity));
   // What the magic items do to the numbers, each as its sentence says, the
   // character wearing or holding them and attuned to as many as the SRD
   // allows ("You can be attuned to no more than three magic items at a
@@ -1682,28 +1719,28 @@ export function character(book, state) {
   const inUse = magicItems.filter(m => m.item && (!m.item.attunement || attuned.includes(m.item.name))).map(m => ({ ...m.item, rated: Number(m.item.bonus?.match(/^\+(\d+)$/)?.[1] ?? 0) }));
   const unattuned = magicItems.filter(m => m.item?.attunement && !inUse.some(x => x.name === m.item.name)).map(m => m.item.name);
   const said = (item, re) => item.text.match(re);
-  const armorBonus = inUse.map(i => ({ name: i.name, n: +(said(i, /you have a \+(\d+) bonus to Armor Class/)?.[1] ?? 0) })).filter(x => x.n);
-  const itemBare = inUse.flatMap(i => { const m = said(i, /If you aren[’']t wearing armor, your base Armor Class is (\d+) plus your (\w+) modifier/); return m ? [{ from: i.name, base: +m[1], ability: m[2] }] : []; });
+  const armorBonus = inUse.map(i => ({ name: i.name, n: +(said(i, ITEM_AC)?.[1] ?? 0) })).filter(x => x.n);
+  const itemBare = inUse.flatMap(i => { const m = said(i, ITEM_BARE); return m ? [{ from: i.name, base: +m[1], ability: m[2] }] : []; });
   // A shield that hovers ("you don't need a free hand to benefit from it",
   // the Ward), the SRD's Shield, and the training it brings ("While attuned
   // to the shield, you have Shield training").
   const hovering = inUse.find(i => i.kind === 'Armor' && i.base === 'Shield' && /you don[’']t need a free hand to benefit from it/.test(i.text));
   const itemTraining = inUse.flatMap(i => [...i.text.matchAll(/you have (\w+) training/g)].map(m => m[1]));
-  const saveBonus = inUse.map(i => ({ name: i.name, n: +(said(i, /you have a \+(\d+) bonus to saving throws/)?.[1] ?? 0) })).filter(x => x.n);
+  const saveBonus = inUse.map(i => ({ name: i.name, n: +(said(i, ITEM_SAVES)?.[1] ?? 0) })).filter(x => x.n);
   const magicWeapons = inUse.flatMap(i => {
-    const base = i.kind === 'Weapon' ? i.base : said(i, /It can be wielded as a magic (\w+)/)?.[1];
+    const base = i.kind === 'Weapon' ? i.base : said(i, ITEM_WIELDED)?.[1];
     const w = base && (book.weapons ?? []).find(x => x.name === base);
     if (!w) return [];
-    const n = +(said(i, /(?:grants|You have|You gain) a \+(\d+) bonus to attack (?:rolls )?and damage rolls made with (?:it|this magic weapon)/)?.[1] ?? (/bonus to attack and damage rolls made with this magic weapon, determined by its rarity/.test(i.text) ? i.rated : 0));
+    const n = +(said(i, ITEM_WEAPON)?.[1] ?? (ITEM_WEAPON_RATED.test(i.text) ? i.rated : 0));
     return [{ name: i.name, w, n }];
   });
   // Spell attacks and DCs, by class ("of your Revelator spells") or every
   // class's ("a +2 bonus to spell attack rolls").
   const bare = name => name.replace(/^(?:the|an?) /i, '');
   const castingBoosts = inUse.flatMap(i => {
-    const m = said(i, /(?:a \+(\d+) bonus|a bonus(?:, determined by the item[’']s rarity,)?) to (?:spell attack rolls and to the saving throw DCs|the attack rolls and saving throw DCs|attack rolls with [^.]+?, and to the spell attack rolls and spell save DCs) of your (\w+) spells/);
-    const any = said(i, /a \+(\d+) bonus to spell attack rolls\b(?! and)/);
-    const both = said(i, /Your spell save DC and spell attack bonus each increase by (\d+)/);
+    const m = said(i, ITEM_CASTING);
+    const any = said(i, ITEM_CASTING_ANY);
+    const both = said(i, ITEM_CASTING_BOTH);
     const focus = said(i, /doesn[’']t stack with another (\w+) focus[’']s bonus/)?.[1];
     // "This bonus doesn't stack with the Atlas of Roads or the Inked Wheel."
     const apart = said(i, /This bonus doesn[’']t stack with ((?:the |an? )?[A-Z][^.]*)\./)?.[1].split(/,? or |, /).map(bare) ?? [];
@@ -1719,7 +1756,7 @@ export function character(book, state) {
     if (dcn) sc.dc += dcn;
     if (n || dcn) sc.items = kept.map(b => b.name);
   }
-  const featureBoosts = inUse.flatMap(i => { const m = said(i, /to attack rolls with the ([\w ]+?), /); return m ? [{ attack: m[1], n: i.rated, name: i.name }] : []; });
+  const featureBoosts = inUse.flatMap(i => { const m = said(i, ITEM_FEATURE_ATTACK); return m ? [{ attack: m[1], n: i.rated, name: i.name }] : []; });
   // With an item's ("you have Shield training", the Ward).
   const training = [...new Set([...ownTraining, ...itemTraining.flatMap(trainedIn)])];
   // The Armor Class a body armour and a Shield give (either may be none),
