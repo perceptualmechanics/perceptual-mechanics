@@ -783,6 +783,12 @@ export function verifyEuphoniaBuilder({ engine = defaultEngine, srd = read('srd'
   const tiefling = run({ ...someone([{ class: 'Fighter', level: 5, subclass: 'Champion' }], { base: { ...ABLE, Charisma: 16 } }), species: 'Tiefling', option: 'Abyssal', spellAbilities: { 'Tiefling Fiendish Legacy': 'Charisma' } }, 'Abyssal Tiefling');
   const sprayed = hitOf(tiefling, legacyCantrip);
   if (!(sprayed?.bonus === tiefling.mod.Charisma + tiefling.bonus && sprayed.damage === `${spray.upgrade.steps.filter(([lv]) => lv <= 5).at(-1)[1]} ${spray.dice.type}`)) fail(`a Tiefling's ${legacyCantrip}: ${JSON.stringify(sprayed)}`);
+  // The books' new spells on every list they name ("Arc is a Sorcerer and
+  // Wizard spell"), at their own level.
+  for (const sp of euphonia.data.flatMap(c => c.new_spells ?? [])) for (const name of sp.classes ?? []) {
+    const cls = book.classes.find(c => c.name === name), on = cls?.spellList.find(x => x.name === sp.name);
+    if (cls && on?.level !== sp.level) fail(`${sp.name}: a ${name} spell of level ${sp.level}, but ${name}'s list ${on ? `has it at ${on.level}` : 'lacks it'}`);
+  }
   // The books' own species (A Player's Companion), every option built: the
   // Resistance its row gives ("Resistance to its damage type") or its strand
   // names ("Resistance to Radiant damage"); a lineage's level 1 trait in

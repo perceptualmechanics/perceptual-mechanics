@@ -528,8 +528,13 @@ fieldset[data-touched] .b-problem, .b-problem.is-broken { color: var(--signal-te
 /* Problems tuck under the field they're about; under a button they stand clear of it. */
 .b-button + .b-problem { margin-top: 0.6rem; }
 .b-check { display: block; margin: 0 0 0.7rem; }
-/* The gear carried, each with its Remove; what to buy or add under it. */
-.b-gear-list { list-style: none; margin: 0 0 0.7rem; padding: 0; }
+/* The gear carried, a fold for each kind, each item with its Remove; what
+   to buy or add under them. */
+.b-gear-fold { border-top: 1px solid var(--rule-faint); }
+.b-gear-fold:last-of-type { border-bottom: 1px solid var(--rule-faint); margin-bottom: 0.7rem; }
+.b-gear-fold > summary { cursor: pointer; color: var(--text-quiet); padding: 0.45rem 0; }
+.b-gear-fold > summary:focus-visible { outline: 2px solid var(--focus); outline-offset: 1px; }
+.b-gear-list { list-style: none; margin: 0 0 0.5rem; padding: 0; }
 .b-gear-list li { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.2rem 0.8rem; padding: 0.2rem 0; border-bottom: 1px solid var(--rule-faint); }
 .b-gear-add { display: flex; flex-wrap: wrap; gap: 0.5rem; align-items: center; margin: 0 0 0.7rem; }
 .b-gear-add select { flex: 1 1 14rem; min-width: 0; }
@@ -541,10 +546,12 @@ fieldset[data-touched] .b-problem, .b-problem.is-broken { color: var(--signal-te
 .b-notes { margin: 0 0 0.7rem; padding-left: 1.1rem; color: var(--text-muted); font-size: 0.85rem; }
 .b-notes:empty { display: none; }
 .b-spell-choice { border: 1px solid var(--frame-edge); margin: 0 0 0.8rem; padding: 0.5rem 0.8rem 0.4rem; min-width: 0; }
-/* A list's levels: closed, a row of folds; an open one takes the width, its
-   spells under it. */
-.b-levels { display: flex; flex-wrap: wrap; gap: 0 1.2rem; border-top: 1px solid var(--rule-faint); padding-top: 0.3rem; margin: 0 0 0.5rem; }
-.b-levels > details[open] { flex-basis: 100%; }
+/* A list's levels, one fold a row, its count in its summary and its spells
+   under it when open. */
+.b-levels { margin: 0 0 0.5rem; }
+.b-levels > details { border-top: 1px solid var(--rule-faint); }
+.b-levels > details:last-child { border-bottom: 1px solid var(--rule-faint); }
+.b-levels > details > summary { padding: 0.4rem 0; }
 .b-spell-choice summary { cursor: pointer; color: var(--text-quiet); }
 .b-spell-choice summary:focus-visible { outline: 2px solid var(--focus); outline-offset: 1px; }
 .b-spell-choice .b-checks { margin: 0.2rem 0 0.4rem; }
@@ -557,10 +564,13 @@ fieldset[data-touched] .b-problem, .b-problem.is-broken { color: var(--signal-te
 .b-class .b-remove { justify-self: start; }
 .b-choice { display: flex; flex-wrap: wrap; gap: 0.3rem 1.2rem; margin: 0 0 0.7rem; }
 .b-pair { display: grid; grid-template-columns: 1fr 1fr; gap: 0 0.8rem; }
-.b-scores { display: grid; grid-template-columns: repeat(auto-fill, minmax(7.5rem, 1fr)); gap: 0 0.8rem; }
-.b-skills, .b-weapons, .b-feat { border: 1px solid var(--frame-edge); margin: 0 0 0.8rem; padding: 0.5rem 0.8rem 0.2rem; min-width: 0; }
+/* The six scores in two rows of three, at any width. */
+.b-scores { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0 0.8rem; }
+.b-skills, .b-weapons { border: 1px solid var(--frame-edge); margin: 0 0 0.8rem; padding: 0.5rem 0.8rem 0.2rem; min-width: 0; }
+/* The levels' feats, one row each in their group. */
+.b-feat + .b-feat { border-top: 1px solid var(--rule-faint); padding-top: 0.5rem; }
 /* A group's heading wraps to even lines, never one word left alone. */
-.b-spell-choice > legend, .b-skills > legend, .b-weapons > legend, .b-feat > legend { color: var(--text-quiet); font-size: 0.88rem; padding: 0 0.3rem; text-wrap: balance; }
+.b-spell-choice > legend, .b-skills > legend, .b-weapons > legend, .b-pick > legend { color: var(--text-quiet); font-size: 0.88rem; padding: 0 0.3rem; text-wrap: balance; }
 .b-picked { margin: 0.1rem 0 0.6rem; }
 .b-skills.is-folded { border-color: transparent; margin-bottom: 0.2rem; padding-block: 0 0.1rem; }
 .b-skills.is-folded .b-picked { margin: 0; }
@@ -599,13 +609,12 @@ fieldset[data-touched] .b-problem, .b-problem.is-broken { color: var(--signal-te
 .b-language > legend { color: var(--text-quiet); font-size: 0.88rem; padding: 0; margin-bottom: 0.3rem; }
 /* A skill the character has without choosing it, in a choice that offers it. */
 .b-checks .is-yours { color: var(--text-dim); }
-.b-facts, .sheet-facts { display: grid; grid-template-columns: auto 1fr; gap: 0.25rem 0.9rem; margin: 0 0 0.8rem; font-size: 0.9rem; }
+.b-facts { display: grid; grid-template-columns: auto 1fr; gap: 0.25rem 0.9rem; margin: 0 0 0.8rem; font-size: 0.9rem; }
 .b-facts dt { color: var(--text-faint); }
-/* A term may have more than one value (the sheet's overload warning is a
-   second dd under Weight carried), so each sits in its own column rather
-   than alternating into whichever cell comes next. */
-.b-facts dt, .sheet-facts dt { grid-column: 1; }
-.b-facts dd, .sheet-facts dd { grid-column: 2; margin: 0; }
+/* A term may have more than one value, so each sits in its own column
+   rather than alternating into whichever cell comes next. */
+.b-facts dt { grid-column: 1; }
+.b-facts dd { grid-column: 2; margin: 0; }
 
 /* The saved characters, beside the builder's tools. */
 .b-saved { display: flex; flex-wrap: wrap; gap: 0.5rem 0.7rem; align-items: center; }
@@ -737,19 +746,33 @@ fieldset[data-touched] .b-problem, .b-problem.is-broken { color: var(--signal-te
 .sheet th, .sheet td { text-align: left; padding: 0.2rem 0.9rem 0.2rem 0; border-bottom: 1px solid var(--sheet-rule); vertical-align: top; }
 .sheet th { font-weight: 600; }
 .sheet caption { text-align: left; color: var(--sheet-muted); font-size: 0.85rem; padding-bottom: 0.2rem; }
-.sheet-abilities td, .sheet-slots td, .sheet-attacks td { font-variant-numeric: tabular-nums; }
+.sheet-abilities td, .sheet-slots td { font-variant-numeric: tabular-nums; }
 .sheet-skills { list-style: none; margin: 0; padding: 0; columns: 2 12rem; column-gap: 1.6rem; font-size: 0.92rem; }
 .sheet-skills li { break-inside: avoid; color: var(--sheet-muted); }
 .sheet-skills li.is-proficient { color: var(--ink); font-weight: 600; }
 .sheet-ability { color: var(--sheet-muted); font-size: 0.85rem; font-weight: 400; }
 .sheet-bonus { font-variant-numeric: tabular-nums; }
 .sheet-mark { color: var(--sheet-mark); font-size: 0.85rem; font-style: italic; font-weight: 400; }
-.sheet-scroll { overflow-x: auto; margin: 0 0 0.6rem; }
-/* Its narrowest words (Quarterstaff, Constitution, Bludgeoning) break at
-   their syllables before the table needs to scroll. */
-.sheet-attacks { hyphens: auto; }
-.sheet-attacks th, .sheet-attacks td { padding-right: 0.5rem; }
-.sheet-scroll:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+/* The numbers a table asks for in a fight, a box each, as many to a row as
+   fit; what each comes from is said under them. */
+.sheet-stats { display: grid; grid-template-columns: repeat(auto-fill, minmax(6.5rem, 1fr)); gap: 0.5rem; margin: 0 0 0.8rem; }
+.sheet-stat { border: 1px solid var(--sheet-rule); padding: 0.35rem 0.5rem; text-align: center; }
+.sheet-stat dt { font-size: 0.72rem; color: var(--sheet-muted); letter-spacing: 0.04em; }
+.sheet-stat dd { margin: 0; font-size: 1.25rem; line-height: 1.25; color: var(--ink); font-variant-numeric: tabular-nums; }
+/* An attack a row: its name and what it needs to hit, then its damage and
+   reach and its notes tucked in under the name. */
+.sheet-attacks { list-style: none; margin: 0 0 0.6rem; padding: 0; font-size: 0.92rem; }
+.sheet-attacks li { border-top: 1px solid var(--sheet-rule); padding: 0.35rem 0; }
+.sheet-attacks li:last-child { border-bottom: 1px solid var(--sheet-rule); }
+.sheet-attack { margin: 0; }
+.sheet-sub { margin: 0.1rem 0 0 1rem; }
+.sheet-quiet { color: var(--sheet-muted); font-size: 0.88em; }
+.sheet-casting { margin: 0 0 0.4rem; font-size: 0.92rem; }
+/* A note on the sheet in the sheet's muted ink, not the form's. */
+.sheet .b-note { color: var(--sheet-muted); }
+/* A short list of things had (tools, the choices made), a line each. */
+.sheet-plain { list-style: none; margin: 0 0 0.6rem; padding: 0; font-size: 0.92rem; }
+.sheet-plain li { padding: 0.15rem 0; }
 .sheet-warning { color: var(--sheet-mark); font-style: italic; }
 .sheet-spell-head { color: var(--sheet-muted); font-size: 0.85rem; margin: 0.2rem 0 0.4rem; }
 .sheet-note { color: var(--sheet-muted); font-style: italic; margin: 0.2rem 0 0.4rem; }
@@ -759,15 +782,20 @@ fieldset[data-touched] .b-problem, .b-problem.is-broken { color: var(--signal-te
 .sheet summary:focus-visible { outline-color: var(--case); }
 .sheet details > div { color: var(--ink); }
 .sheet :is(a, .b-link) { color: var(--sheet-mark); }
-.sheet-facts dt { color: var(--sheet-muted); }
+/* On the sheet a term stands over what it says, that tucked in under it. */
+.sheet-facts { margin: 0 0 0.8rem; font-size: 0.9rem; }
+.sheet-facts dt { color: var(--sheet-muted); margin-top: 0.35rem; }
+.sheet-facts dt:first-child { margin-top: 0; }
+.sheet-facts dd { margin: 0.05rem 0 0 1rem; }
 .sheet-placement { color: var(--sheet-muted); font-size: 0.9rem; font-style: italic; margin: 0 0 0.5rem; }
-.sheet-spell-list ul { margin: 0 0 0.6rem; padding-left: 1.1rem; font-size: 0.92rem; columns: 2 14rem; column-gap: 1.6rem; }
-/* A spell opened on the sheet reads whole in its column. */
-.sheet-spell-list li { break-inside: avoid; }
+/* A list's levels, a fold each, one column; a level's spells in from its
+   name, each opening on its text. */
+.sheet-spell-list { font-size: 0.92rem; margin: 0 0 0.6rem; }
+.sheet-level { padding-left: 1rem; }
+.sheet-level details:last-child { border-bottom: 0; }
 /* Each magic item opens on its rules, as a feat does; the gear is a plain list. */
 .sheet-items { list-style: none; margin: 0 0 0.6rem; padding: 0; font-size: 0.92rem; }
-.sheet-gear { margin: 0 0 0.6rem; padding-left: 1.1rem; font-size: 0.92rem; columns: 2 16rem; column-gap: 1.6rem; }
-.sheet-gear li { break-inside: avoid; }
+.sheet-gear { margin: 0.3rem 0 0.4rem; padding-left: 1.1rem; font-size: 0.92rem; }
 .sheet-credit { margin-top: 1.8rem; border-top: 1px solid var(--frame-edge); padding-top: 0.6rem; color: var(--sheet-muted); font-size: 0.8rem; }
 .sheet-credit p { margin: 0 0 0.3rem; overflow-wrap: anywhere; }
 

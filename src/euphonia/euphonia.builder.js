@@ -482,12 +482,20 @@ export async function initBuilder(panel) {
   }
   // A choice of one, as radios, each named: a feature's list (Attuned
   // Energy's damage type, the Danae's Half), a saving throw (Closed Mind).
-  const oneOf = (c, field, store, legend, line = () => null) => h('fieldset', { class: 'b-pick', 'aria-describedby': idFor(`${field}:${c.key}`) },
-    h('legend', {}, legend),
-    c.offered.map(x => h('label', { class: 'b-pick-option' },
-      h('input', { type: 'radio', name: `${field}-${c.key}`, value: x, 'data-key': `${field}-${c.key}-${x}`, checked: c.chosen === x || null, onchange: () => set(s => { s[store] = { ...s[store], [c.key]: x }; }) }),
-      h('span', {}, h('strong', {}, x), line(x) ? h('span', { class: 'b-pick-text' }, line(x)) : null))),
-    problemSlot(`${field}:${c.key}`));
+  // One of several: radios where each option carries words to read before
+  // choosing (a kit's contents), a dropdown where the names say it all (a
+  // damage type, the Revelation a voyage walked).
+  const oneOf = (c, field, store, legend, line = null) => (line
+    ? h('fieldset', { class: 'b-pick', 'aria-describedby': idFor(`${field}:${c.key}`) },
+      h('legend', {}, legend),
+      c.offered.map(x => h('label', { class: 'b-pick-option' },
+        h('input', { type: 'radio', name: `${field}-${c.key}`, value: x, 'data-key': `${field}-${c.key}-${x}`, checked: c.chosen === x || null, onchange: () => set(s => { s[store] = { ...s[store], [c.key]: x }; }) }),
+        h('span', {}, h('strong', {}, x), line(x) ? h('span', { class: 'b-pick-text' }, line(x)) : null))),
+      problemSlot(`${field}:${c.key}`))
+    : h('div', { class: 'b-field-group' },
+      h('label', { class: 'b-field' }, h('span', {}, legend),
+        h('select', { 'data-key': `${field}-${c.key}`, 'aria-describedby': idFor(`${field}:${c.key}`), onchange: e => set(s => { s[store] = { ...s[store], [c.key]: e.target.value || undefined }; }) }, options(c.offered, c.chosen, 'Choose'))),
+      problemSlot(`${field}:${c.key}`)));
   const fresh = (box, shape) => { if (box.dataset.for === shape) return false; box.dataset.for = shape; return true; };
   // A box for each level's roll; rebuilt only when the levels change, so
   // typing a roll doesn't lose its place.
@@ -523,11 +531,15 @@ export async function initBuilder(panel) {
     // was, on what took the removed row's place, not back at the page's top.
     const controls = () => [...gearBox.querySelectorAll('button:not(:disabled), select:not(:disabled), input:not(:disabled)')];
     const at = controls().indexOf(document.activeElement);
+    // Each kind of gear a fold of its own, its count in its summary; a fold
+    // stays as the player left it while the list changes under it.
+    const fold = (key, label, rows) => (rows.length ? h('details', { class: 'b-gear-fold', 'data-key': key, open: openLevels.has(key) || null, ontoggle: e => (e.target.open ? openLevels.add(key) : openLevels.delete(key)) },
+      h('summary', {}, `${label} (${rows.length})`), h('ul', { class: 'b-gear-list' }, rows)) : null);
+    const magic = result.equipment.magicItems.filter(m => m.item);
     rebuild(gearBox,
-      h('ul', { class: 'b-gear-list' },
-        inv.kept.map(item => row(item, remove(item, () => take(item)))),
-        inv.goods.map(g => row(`${g.item}, ${g.how}${g.how === 'bought' ? ` for ${(g.cost * g.count).toLocaleString('en')} GP` : ''}`, remove(g.item, () => unadd(g.index)))),
-        result.equipment.magicItems.filter(m => m.item).map(m => row(`${m.item.name} (${m.rarity}${m.given ? ', given' : ''})`, remove(m.item.name, () => (m.given ? unadd(m.index) : take(m.item.name)))))),
+      fold('gear-kit', 'From your kits', inv.kept.map(item => row(item, remove(item, () => take(item))))),
+      fold('gear-goods', 'Bought and given', inv.goods.map(g => row(`${g.item}, ${g.how}${g.how === 'bought' ? ` for ${(g.cost * g.count).toLocaleString('en')} GP` : ''}`, remove(g.item, () => unadd(g.index))))),
+      fold('gear-magic', 'Magic items', magic.map(m => row(`${m.item.name} (${m.rarity}${m.given ? ', given' : ''})`, remove(m.item.name, () => (m.given ? unadd(m.index) : take(m.item.name)))))),
       inv.removed.length ? h('p', { class: 'b-note' }, 'Taken out: ', inv.removed.map((item, k) => [k ? ', ' : '', h('button', { type: 'button', class: 'b-link', 'aria-label': `Put back ${item}`, onclick: () => putBack(k) }, item)])) : null,
       h('div', { class: 'b-gear-add' }, pick, count, buy, give),
       inv.wearOptions.length ? h('label', { class: 'b-field' }, h('span', {}, 'Armor worn'), wear) : null);
@@ -726,7 +738,7 @@ export async function initBuilder(panel) {
     const background = result.feats.find(f => f.from === result.background?.name);
     rebuild(featsBox,
       background ? h('p', { class: 'b-note' }, `${background.feat.name}${background.note ? ` (${background.note})` : ''}, from your background.`) : null,
-      ...(result.improvements.length ? result.improvements.map(imp => {
+      ...(result.improvements.length ? [h('fieldset', { class: 'b-pick b-level-feats' }, h('legend', {}, `The feats your levels bring: ${result.improvements.filter(i => state.improvements?.[i.key]?.feat).length} of ${result.improvements.length} chosen`), result.improvements.map(imp => {
         const pick = state.improvements?.[imp.key] ?? {};
         const feat = book.feats.find(f => f.name === pick.feat);
         const inc = feat && featIncrease(feat);
@@ -754,10 +766,11 @@ export async function initBuilder(panel) {
             h('select', { 'data-by': by, 'data-key': `inc-${imp.key}-${shapeNow}-${j}`, onchange: readInc },
               options(inc.from.map(a => ({ value: a, label: a, disabled: a !== mine && taken.includes(a) })), mine, 'Choose a score')));
         }));
-        const box = h('fieldset', { class: 'b-feat', 'aria-describedby': idFor(`improvement:${imp.key}`) },
-          h('legend', {}, `${imp.class} level ${imp.level}: ${imp.kind}`),
-          h('label', { class: 'b-field' }, h('span', {}, 'Feat'),
-            h('select', { 'data-key': `feat-${imp.key}`, onchange: e => write(() => ({ feat: e.target.value, increases: {} })) },
+        // One row a level, the class named where there's more than one.
+        const many = new Set(result.improvements.map(i => i.class)).size > 1;
+        const box = h('div', { class: 'b-feat' },
+          h('label', { class: 'b-field' }, h('span', {}, `${many ? `${imp.class} ` : ''}Level ${imp.level}: ${imp.kind}`),
+            h('select', { 'data-key': `feat-${imp.key}`, 'aria-describedby': idFor(`improvement:${imp.key}`), onchange: e => write(() => ({ feat: e.target.value, increases: {} })) },
               options(eligible.map(f => {
                 const ok = qualifies(book, f, { level: result.level, scores: result.scores, features: result.features });
                 return { value: f.name, label: ok.ok ? f.name : `${f.name} (needs ${ok.why.join(' and ')})`, disabled: !ok.ok && f.name !== pick.feat };
@@ -767,7 +780,7 @@ export async function initBuilder(panel) {
           pickers,
           problemSlot(`improvement:${imp.key}`));
         return box;
-      }) : [h('p', { class: 'b-note' }, 'Ability Score Improvements and the Epic Boon come with levels; choose their feats here.')]));
+      }))] : [h('p', { class: 'b-note' }, 'Ability Score Improvements and the Epic Boon come with levels; choose their feats here.')]));
   }
 
   // An Origin feat a species' trait grants, with the species; one a class
@@ -836,11 +849,13 @@ export async function initBuilder(panel) {
     ]).flat();
     // A spellbook: the spells written in by choice, a level at a time, what
     // features wrote in, and any a feature adds free of a school.
-    // A list's spells, a fold to each level: closed, the levels sit in a row;
-    // an open one takes the width. A spellbook's are written, a list's chosen.
+    // A list's spells, a fold to each level, one under another: closed, each
+    // says what's chosen in it and how many it offers. A spellbook's are
+    // written, a list's chosen.
     const byLevel = (key, offered, picked, read, { prefix, verb }) => h('div', { class: 'b-levels' }, [...new Set(offered.map(sp => sp.level))].sort((a, b) => a - b).map(level => {
-      const k = `${key}-${level}`, here = offered.filter(sp => sp.level === level), n = here.filter(sp => picked.has(sp.name)).length;
-      return h('details', { 'data-key': k, open: openLevels.has(k) || null }, h('summary', {}, `${level ? `Level ${level}` : 'Cantrips'}${n ? `: ${n} ${verb}` : ''}`),
+      const k = `${key}-${level}`, here = offered.filter(sp => sp.level === level), mine = here.filter(sp => picked.has(sp.name)).map(sp => sp.name);
+      return h('details', { 'data-key': k, open: openLevels.has(k) || null }, h('summary', {}, level ? `Level ${level}` : 'Cantrips',
+        h('span', { class: 'b-mark' }, ` · ${mine.length ? `${mine.length} ${verb}: ${listed(mine)}` : `none ${verb}`} · ${here.length} to choose from`)),
         h('div', { class: 'b-checks' }, here.map(sp => h('label', {}, h('input', { type: 'checkbox', value: sp.name, 'data-key': `${prefix}-${key}-${sp.name}`, checked: picked.has(sp.name), onchange: read }),
           h('span', {}, sp.name, sp.special && !/^[—–]$/.test(sp.special) ? h('span', { class: 'b-mark' }, ` ${sp.special}`) : null)))));
     }));
@@ -913,15 +928,22 @@ export async function initBuilder(panel) {
         h('thead', {}, h('tr', {}, h('th', { scope: 'row' }, 'Level'), result.slots.map((n, i) => (n ? h('th', { scope: 'col' }, String(i + 1)) : null)))),
         h('tbody', {}, h('tr', {}, h('th', { scope: 'row' }, 'Slots'), result.slots.map(n => (n ? h('td', {}, String(n)) : null))))) : null,
       result.pacts.map(p => h('p', {}, `Pact Magic (${p.class}): ${p.slots} slot${p.slots === 1 ? '' : 's'} of level ${p.level}.`)),
-      h('ul', {}, result.spellcasting.map(s => h('li', {}, `${s.class}: ${s.cantrips ? `${s.cantrips} cantrips${s.given.length ? ` and ${s.given.length} always known` : ''}, ` : ''}${s.prepared} ${s.verb} spells, up to level ${s.highest}.${s.ability ? ` Spell save DC ${known(s.dc)}, spell attack ${signed(s.attack)} (${s.ability}${s.items ? `, with ${listed(s.items)}` : ''}).` : ''}`)))] : [];
+      result.spellcasting.map(s => h('p', { class: 'sheet-casting' }, h('strong', {}, s.class), `: ${s.ability ? `spell save DC ${known(s.dc)}, spell attack ${signed(s.attack)} (${s.ability}${s.items ? `, with ${listed(s.items)}` : ''}); ` : ''}${s.cantrips ? `${s.cantrips} cantrips${s.given.length ? ` and ${s.given.length} always known` : ''}, ` : ''}${s.prepared} ${s.verb} spells, up to level ${s.highest}.`))] : [];
+    // Each list's spells, a fold to each level, one under another: its
+    // count, and the slots a level has, in its summary; each spell opens to
+    // its header and text, as the books write them, and one the site holds
+    // back says why.
+    const spellOf = (key, sp) => (facts => det(`spell-${key}-${sp.name}`, h('span', {}, sp.name, h('span', { class: 'sheet-quiet' }, `${sp.school ? ` · ${sp.school}` : ''}${sp.special && !/^[—–]$/.test(sp.special) ? ` (${sp.special})` : ''}${sp.kept ? ` · ${sp.kept}` : ''}`)),
+      facts ? h('p', { class: 'sheet-spell-head' }, `${facts.casting} · ${facts.range}${facts.area ? `, a ${facts.area}` : ''} · ${facts.components} · ${facts.duration}`) : null,
+      facts?.text ? h('div', { html: blocks(facts.text) }) : h('p', { class: 'sheet-note' }, withheldText.has(sp.name) ? `The SRD's text names ${listed(withheldText.get(sp.name))}, which Euphonia doesn't publish; read it in SRD 5.2.1.` : 'Its text isn’t in the books’ export.')))(book.spellFacts.get(sp.name));
+    const levelFolds = (key, spells, noun, item) => [...new Set(spells.map(sp => sp.level))].sort((x, y) => x - y).map(level => {
+      const here = spells.filter(sp => sp.level === level).sort((x, y) => x.name.localeCompare(y.name)), slots = level ? result.slots[level - 1] : 0;
+      return det(`levels-${key}-${level}`, h('span', {}, level ? `Level ${level}` : 'Cantrips', h('span', { class: 'sheet-quiet' }, ` · ${here.length} ${noun}${here.length === 1 ? '' : 's'}${slots ? ` · ${slots} slot${slots === 1 ? '' : 's'}` : ''}`)),
+        h('div', { class: 'sheet-level' }, here.map(sp => item(sp))));
+    });
     const chosenSpells = result.spellChoices.filter(c => c.chosen.length || c.given.length || c.always.length).map(c => h('div', { class: 'sheet-spell-list' },
       h('h4', {}, c.label),
-      h('ul', {}, [...c.given.map(sp => ({ ...sp, kept: 'always known' })), ...c.always.map(sp => ({ ...sp, kept: `always prepared, from ${sp.from}` })), ...c.chosen].sort((a, b) => a.level - b.level || a.name.localeCompare(b.name)).map(sp => h('li', {},
-        // Each spell opens to its header and text, as the books write them;
-        // one the site holds back says why.
-        (facts => det(`spell-${c.key}-${sp.name}`, `${sp.level ? `Level ${sp.level}` : 'Cantrip'}: ${sp.name}${sp.school ? `, ${sp.school}` : ''}${sp.special && !/^[—–]$/.test(sp.special) ? ` (${sp.special})` : ''}${sp.kept ? `, ${sp.kept}` : ''}`,
-          facts ? h('p', { class: 'sheet-spell-head' }, `${facts.casting} · ${facts.range}${facts.area ? `, a ${facts.area}` : ''} · ${facts.components} · ${facts.duration}`) : null,
-          facts?.text ? h('div', { html: blocks(facts.text) }) : h('p', { class: 'sheet-note' }, withheldText.has(sp.name) ? `The SRD's text names ${listed(withheldText.get(sp.name))}, which Euphonia doesn't publish; read it in SRD 5.2.1.` : 'Its text isn’t in the books’ export.')))(book.spellFacts.get(sp.name)))))));
+      levelFolds(c.key, [...c.given.map(sp => ({ ...sp, kept: 'always known' })), ...c.always.map(sp => ({ ...sp, kept: `always prepared, from ${sp.from}` })), ...c.chosen], 'spell', sp => spellOf(c.key, sp))));
     rebuild(sheet,
       h('header', { class: 'sheet-head' },
         h('button', { type: 'button', class: 'b-link b-jump', onclick: () => go(form.querySelector('.b-jump')) }, 'Back to your choices'),
@@ -945,11 +967,15 @@ export async function initBuilder(panel) {
         h('div', { class: 'sheet-khipu', 'aria-hidden': 'true', html: khipu(result.saves.map(s => result.scores[s.ability])) })),
       h('section', { class: 'sheet-block', 'aria-labelledby': 'sheet-combat' },
         h('h3', { id: 'sheet-combat' }, 'In a fight'),
+        // The numbers a table asks for, each a box; what each comes from, under them.
+        h('dl', { class: 'sheet-stats' }, [
+          ['Hit points', result.hitDice.length ? known(result.hp) : '—'], ['Armor Class', known(result.armorClass.ac)], ['Initiative', signed(result.initiative)],
+          ['Speed', result.speed ? `${result.speed} ft.` : '—'], ['Passive Perception', known(result.passivePerception)], ['Size', result.size ?? '—'], ['Attacks per action', String(result.attacksPerAction)],
+        ].map(([k, v]) => h('div', { class: 'sheet-stat' }, h('dt', {}, k), h('dd', {}, v)))),
         h('dl', { class: 'sheet-facts' },
-          h('dt', {}, 'Hit points'), h('dd', {}, !result.hitDice.length ? '— (choose a class)' : `${known(result.hp)}${result.hpMethod === 'Rolled' ? ' (rolled)' : ''}${result.hpFrom.length ? ` (${result.hpFrom.map(x => `+${known(x.hp)} from ${x.from}`).join(', ')})` : ''}, with ${result.hitDice.map(d => `${d.count}d${d.die}`).join(' and ')} Hit Dice`),
-          h('dt', {}, 'Armor Class'), h('dd', {}, `${known(result.armorClass.ac)} (${result.armorClass.from})${result.armor ? '' : result.unarmored.length > 1 ? `; without armor, one at a time: ${result.unarmored.map(u => `${known(u.ac)} (${u.from})`).join(', ')}` : ''}`),
-          h('dt', {}, 'Initiative'), h('dd', {}, signed(result.initiative)),
-          h('dt', {}, 'Speed'), h('dd', {}, `${result.speed ? `${result.speed} feet` : '—'}${Object.entries(result.speeds).map(([k, v]) => `; ${k} ${v} feet`).join('')}`),
+          h('dt', {}, 'Hit points'), h('dd', {}, !result.hitDice.length ? 'Choose a class' : `${result.hpMethod === 'Rolled' ? 'Rolled' : 'Fixed'}${result.hpFrom.length ? `, with ${result.hpFrom.map(x => `+${known(x.hp)} from ${x.from}`).join(', ')}` : ''}; ${result.hitDice.map(d => `${d.count}d${d.die}`).join(' and ')} Hit Dice`),
+          h('dt', {}, 'Armor Class'), h('dd', {}, `${result.armorClass.from}${result.armor ? '' : result.unarmored.length > 1 ? `; without armor, one at a time: ${result.unarmored.map(u => `${known(u.ac)} (${u.from})`).join(', ')}` : ''}`),
+          Object.keys(result.speeds).length ? [h('dt', {}, 'Other speeds'), h('dd', {}, Object.entries(result.speeds).map(([k, v]) => `${k} ${v} feet`).join('; '))] : null,
           (d => (d.length ? [h('dt', {}, 'Defenses'), h('dd', {}, d.join('; '))] : null))([
             result.defenses.resistances.length && `Resistance to ${listed(result.defenses.resistances)} damage`,
             result.defenses.immunities.length && `Immunity to ${listed(result.defenses.immunities)} damage`,
@@ -958,24 +984,19 @@ export async function initBuilder(panel) {
             ...result.defenses.saveAdvantages.map(x => `Advantage on ${x}`),
             result.saveItems.length && `saving throws include ${listed(result.saveItems)}`].filter(Boolean)),
           Object.keys(result.senses).length ? [h('dt', {}, 'Senses'), h('dd', {}, Object.entries(result.senses).map(([k, v]) => `${k} ${v} feet`).join('; '))] : null,
-          h('dt', {}, 'Size'), h('dd', {}, result.size ?? '—'),
-          h('dt', {}, 'Passive Perception'), h('dd', {}, known(result.passivePerception)),
-          h('dt', {}, 'Attacks'), h('dd', {}, `${result.attacksPerAction} when you take the Attack action`),
           result.masteryChoices.some(c => c.chosen.length) ? [h('dt', {}, 'Weapon Mastery'), h('dd', {}, result.masteryChoices.flatMap(c => c.chosen).map(w => `${w.name} (${w.mastery})`).join(', '))] : null),
         // The attacks the sheet's numbers give: each weapon carried, the
         // Unarmed Strike, a feature's own or a species', and each spell known
-        // or prepared that attacks or forces a save.
-        // Five columns don't fit a phone's sheet: the table scrolls in its
-        // own region, which a keyboard can reach and a screen reader names.
-        h('div', { class: 'sheet-scroll', role: 'region', 'aria-labelledby': 'sheet-attacks-caption', tabindex: '0' },
-        h('table', { class: 'sheet-attacks' }, h('caption', { id: 'sheet-attacks-caption' }, 'Attacks'),
-          h('thead', {}, h('tr', {}, ['Attack', 'To hit or save', 'Damage', 'Range', 'Notes'].map(t => h('th', { scope: 'col' }, t)))),
-          h('tbody', {}, result.attacks.map(a => h('tr', {},
-            h('th', { scope: 'row' }, a.name),
-            h('td', {}, a.save ? `DC ${known(a.save.dc)} ${a.save.ability}` : signed(a.bonus)),
-            h('td', {}, `${a.damage}${a.beams ? `, ${a.beams} beams` : ''}${a.versatile ? `; two-handed ${a.versatile}` : ''}`),
-            h('td', {}, a.reach),
-            h('td', {}, [a.disadvantage && `Disadvantage: ${a.disadvantage}`, a.mastery && `Mastery: ${a.mastery}`, ...a.riders, !a.proficient && 'not proficient', a.kind === 'spell' && (a.level ? `level ${a.level} ${a.class} spell` : `${a.class} cantrip`)].filter(Boolean).join('; ') || '—'))))))),
+        // or prepared that attacks or forces a save. One a row: its name and
+        // what it needs to hit, then its damage and reach, then its notes.
+        h('h4', { id: 'sheet-attacks' }, 'Attacks'),
+        h('ul', { class: 'sheet-attacks', 'aria-labelledby': 'sheet-attacks' }, result.attacks.map(a => {
+          const notes = [a.disadvantage && `Disadvantage: ${a.disadvantage}`, a.mastery && `Mastery: ${a.mastery}`, ...a.riders, !a.proficient && 'not proficient', a.kind === 'spell' && (a.level ? `level ${a.level} ${a.class} spell` : `${a.class} cantrip`)].filter(Boolean);
+          return h('li', {},
+            h('p', { class: 'sheet-attack' }, h('strong', {}, a.name), ' ', h('span', { class: 'sheet-bonus' }, a.save ? `DC ${known(a.save.dc)} ${a.save.ability} save` : `${signed(a.bonus)} to hit`)),
+            h('p', { class: 'sheet-sub' }, `${a.damage}${a.beams ? `, ${a.beams} beams` : ''}${a.versatile ? `; two-handed ${a.versatile}` : ''} · ${a.reach}`),
+            notes.length ? h('p', { class: 'sheet-sub sheet-quiet' }, capital(notes.join('; '))) : null);
+        }))),
       // The gear the builder sets the character up with: the kits, what its
       // features hand it, the armour it chose, the money left, and the magic
       // items for its level.
@@ -998,15 +1019,20 @@ export async function initBuilder(panel) {
           h('ul', { class: 'sheet-items' }, gear.magicItems.map((m, i) => h('li', {}, m.item
             ? det(`item-${i}`, `${m.rarity}: ${m.item.name}${m.item.member ? ` (${m.item.member})` : ''}${m.item.bonus ? `, ${m.item.bonus}` : ''}${m.item.attunement ? `, requires Attunement${m.item.attunement.by ? ` by ${m.item.attunement.by}` : ''}${result.unattuned.includes(m.item.name) ? `; carried, not attuned (${result.attunementMax} at a time)` : '; attuned'}` : ''}${m.item.living ? ', a living tradition of your homeland' : ''}`, h('div', { html: blocks(m.item.text) }))
             : `${m.rarity}: none of the books’ items fits; the DM’s choice`)))] : null,
-        gear.forSale.length ? [h('h4', {}, 'The books’ gear you could buy'),
-          h('ul', { class: 'sheet-gear' }, gear.forSale.map(x => h('li', {}, `${x.name}${x.of ? ` (${x.of})` : ''}${x.countsAs ? `, counts as ${x.countsAs.join(' or ')}` : ''}, ${x.cost === null ? x.note : `${x.cost.toLocaleString('en')} GP${x.note ? ` (${x.note})` : ''}`}`)))] : null),
+        gear.forSale.length ? det('gear-for-sale', `The books’ gear you could buy (${gear.forSale.length})`,
+          h('ul', { class: 'sheet-gear' }, gear.forSale.map(x => h('li', {}, `${x.name}${x.of ? ` (${x.of})` : ''}${x.countsAs ? `, counts as ${x.countsAs.join(' or ')}` : ''}, ${x.cost === null ? x.note : `${x.cost.toLocaleString('en')} GP${x.note ? ` (${x.note})` : ''}`}`)))) : null),
       h('section', { class: 'sheet-block', 'aria-labelledby': 'sheet-skills' },
         h('h3', { id: 'sheet-skills' }, 'Skills'),
         h('ul', { class: 'sheet-skills' }, result.skills.map(s => h('li', { class: s.proficient ? 'is-proficient' : null },
           h('span', {}, `${s.name}`), h('span', { class: 'sheet-ability' }, ` (${s.ability.slice(0, 3)})`), h('span', { class: 'sheet-bonus' }, ` ${signed(s.bonus)}`), s.proficient ? h('span', { class: 'sheet-mark' }, s.expertise ? ' expertise' : ' proficient') : null,
           s.extra.length ? h('span', { class: 'sheet-mark' }, ` with ${s.extra.map(x => `${signed(x.value)} from ${x.from}`).join(' and ')}`) : null,
           s.name === 'Stealth' && result.stealthDisadvantage ? h('span', { class: 'sheet-mark' }, ' with Disadvantage, in this armor') : null)))),
+      result.tools.length ? h('section', { class: 'sheet-block', 'aria-labelledby': 'sheet-tools' }, h('h3', { id: 'sheet-tools' }, 'Tools'),
+        h('ul', { class: 'sheet-plain' }, result.tools.map(t => h('li', {}, `${t.name}${t.expertise ? ', with Expertise' : ''}`, h('span', { class: 'sheet-quiet' }, ` (${listed(t.from)})`))))) : null,
       casting.length || chosenSpells.length ? h('section', { class: 'sheet-block', 'aria-labelledby': 'sheet-spells' }, h('h3', { id: 'sheet-spells' }, 'Spells'), casting, chosenSpells) : null,
+      result.spellbooks.length ? h('section', { class: 'sheet-block', 'aria-labelledby': 'sheet-books' }, h('h3', { id: 'sheet-books' }, 'Spellbooks'),
+        result.spellbooks.map(b => h('div', { class: 'sheet-spell-list' }, h('h4', {}, `${b.class}'s spellbook`),
+          levelFolds(`book-${b.class}`, b.written.map(sp => ({ ...sp, kept: sp.from ? `from ${sp.from}` : null })), 'spell', sp => spellOf(`book-${b.class}`, sp))))) : null,
       result.feats.length ? h('section', { class: 'sheet-block', 'aria-labelledby': 'sheet-feats' },
         h('h3', { id: 'sheet-feats' }, 'Feats'),
         result.feats.map(f => det(`feat-${f.from}`, `${f.feat.name}${f.note ? ` (${f.note})` : ''}, from ${f.from}`,
@@ -1036,15 +1062,10 @@ export async function initBuilder(panel) {
           h('li', {}, `Monstrous Aura: ${r.card.aura.feet} feet, ${r.card.aura.save} save DC ${r.card.aura.dc}`),
           r.card.resistance ? h('li', {}, `Resistance to ${r.card.resistance} damage`) : null))),
       result.noteChoices.some(c => c.named) || result.walkedChoices.some(c => c.chosen) || result.formChoices.some(c => c.chosen.length) ? h('section', { class: 'sheet-block', 'aria-labelledby': 'sheet-choices' }, h('h3', { id: 'sheet-choices' }, 'Chosen'),
-        h('ul', {},
+        h('ul', { class: 'sheet-plain' },
           result.noteChoices.filter(c => c.named).map(c => h('li', {}, `${c.label}: ${c.named}`)),
           result.walkedChoices.filter(c => c.chosen).map(c => h('li', {}, `${c.label}: ${c.chosen}, walked`)),
           result.formChoices.filter(c => c.chosen.length).map(c => h('li', {}, `${c.label}: ${listed(c.chosen)}`)))) : null,
-      result.tools.length ? h('section', { class: 'sheet-block', 'aria-labelledby': 'sheet-tools' }, h('h3', { id: 'sheet-tools' }, 'Tools'),
-        h('ul', {}, result.tools.map(t => h('li', {}, `${t.name}${t.expertise ? ', with Expertise' : ''} (${listed(t.from)})`)))) : null,
-      result.spellbooks.length ? h('section', { class: 'sheet-block', 'aria-labelledby': 'sheet-books' }, h('h3', { id: 'sheet-books' }, 'Spellbooks'),
-        result.spellbooks.map(b => h('div', { class: 'sheet-spell-list' }, h('h4', {}, `${b.class}'s spellbook`),
-          h('ul', {}, [...b.written].sort((x, y) => x.level - y.level || x.name.localeCompare(y.name)).map(sp => h('li', {}, `Level ${sp.level}: ${sp.name}${sp.school ? `, ${sp.school}` : ''}${sp.from ? `, from ${sp.from}` : ''}`)))))) : null,
       result.revelationsKnown.length ? h('section', { class: 'sheet-block', 'aria-labelledby': 'sheet-revelations' },
         h('h3', { id: 'sheet-revelations' }, 'Revelations'),
         result.revelationsKnown.map(k => h('div', { class: 'sheet-revelations' },
