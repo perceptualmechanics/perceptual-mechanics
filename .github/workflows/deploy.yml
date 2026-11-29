@@ -70,7 +70,9 @@ jobs:
       # them in CI, so a regression there shipped silently. The root
       # `npm test` fans out to every workspace that declares one
       # (--if-present), so adding a test script to a future workspace wires
-      # it in here automatically. Runs before the build: no reason to spend
+      # it in here automatically, then runs the site's Vitest unit tests
+      # (tests/unit). The browser tests need a build and a Chrome, so they
+      # run locally (npm run test:browser). Runs before the build: no reason to spend
       # build time on code whose tests already fail.
       - name: Test
         run: npm test
