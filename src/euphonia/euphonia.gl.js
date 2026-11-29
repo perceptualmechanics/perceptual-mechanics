@@ -4,14 +4,15 @@
 // the regions' glows and the marks. The 2D canvas drew the same (and still
 // does where WebGL2 isn't there: euphonia.draw.js), but stroked and filled
 // every coast each frame; in Firefox a turn of the globe cost 600 ms. Here
-// the GPU projects the static geometry itself, and only the land and lakes,
-// which must be clipped to the visible hemisphere, are projected in script.
+// the GPU projects the static geometry itself, the land and lakes clipped to
+// the visible hemisphere among it, so a turn of the globe costs the script
+// only its uniforms.
 //
 // The projection is euphonia.projection.js's orthographic, north up, the
 // point (lon0, lat0) at the centre; the relief runs it backwards for each
 // pixel, the lines forwards for each point.
 import layout from './euphonia.relief.json';
-import { geoPath } from 'd3-geo';
+import { geoArea, geoContains } from 'd3-geo';
 import { projectionFor, ellipseOf } from './euphonia.globe.js';
 import { LAMP, ROOM } from './euphonia.mount.js';
 import { GLOBE_LINES, CIRCLES_LINE, MARKS, WATERLINING, circlesOf } from './euphonia.draw.js';
@@ -63,14 +64,65 @@ const float NONE = 65535.0;
 vec4 pack(vec2 p) { return vec4(floor(p.x / 256.0), mod(p.x, 256.0), floor(p.y / 256.0), mod(p.y, 256.0)) / 255.0; }
 vec2 unpack(vec4 v) { v = floor(v * 255.0 + 0.5); return vec2(v.r * 256.0 + v.g, v.b * 256.0 + v.a); }`;
 
-// The land and lakes' mask: their rings, already projected and clipped to the
-// visible hemisphere, as fans of triangles that toggle the stencil, so any
-// ring fills as its outline encloses (even-odd); then a square where the
-// stencil is set paints the mask's channel.
-const FAN = `#version 300 es
-layout(location = 0) in vec2 px;
+// The land and lakes' mask: each ring as fans of triangles that toggle the
+// stencil, so it fills as its outline encloses (even-odd); then the disc,
+// where the stencil is set, paints the mask's channel.
+//
+// A ring's outline is clipped to the visible hemisphere here, edge by edge,
+// from the ring's fixed points on the unit sphere: an edge's near part is
+// projected; a point beyond the limb is laid on the limb at its bearing from
+// the centre, and an edge's run there is an arc of the limb, the short way,
+// as a short arc behind the limb sweeps under 180° of bearing. Each arc is
+// drawn as the two tangents that meet past each half of it, which lie
+// outside the disc, where nothing is painted, so within the disc the
+// outline's only edges are its near ones. Each edge is the outline
+// [P0..P4], its fan four triangles from one point of its ring (any point
+// gives the same parity; the ring's own first keeps the fans small).
+const FILL = `#version 300 es
+layout(location = 0) in vec3 a;
+layout(location = 1) in vec3 b;
+layout(location = 2) in vec3 first;
+uniform mat3 turn;              // the sphere into the eye's frame: right, up, toward the eye
+uniform float k, cx, cy;
 uniform vec2 size;
-void main() { gl_Position = vec4(px.x / size.x * 2.0 - 1.0, 1.0 - px.y / size.y * 2.0, 0.0, 1.0); }`;
+vec2 bearing(vec3 p) { float r = length(p.xy); return r > 0.0 ? p.xy / r : vec2(1.0, 0.0); }
+vec2 onPage(vec3 p) { return p.z >= 0.0 ? p.xy : bearing(p); }
+// Where the limb's tangents at bearings s and t meet.
+vec2 meet(float s, float t) { float m = 0.5 * (s + t); return vec2(cos(m), sin(m)) / cos(0.5 * (t - s)); }
+void main() {
+  vec3 p = turn * a, q = turn * b;
+  vec2 P[5];
+  if (p.z >= 0.0 && q.z >= 0.0) { P[0] = p.xy; P[1] = P[2] = P[3] = P[4] = q.xy; }
+  else {
+    // The edge's run behind the limb, from bearing u to w; where it crosses
+    // the limb, the point of the great circle there, between p and q.
+    vec2 u = p.z >= 0.0 ? normalize(p.z * q - q.z * p).xy : bearing(p);
+    vec2 w = q.z >= 0.0 ? normalize(q.z * p - p.z * q).xy : bearing(q);
+    float s = atan(u.y, u.x), d = atan(w.y, w.x) - s;
+    d -= 6.2831853 * floor((d + 3.1415927) / 6.2831853);
+    vec2 m0 = meet(s, s + 0.5 * d), m1 = meet(s + 0.5 * d, s + d);
+    if (p.z >= 0.0) { P[0] = p.xy; P[1] = u; P[2] = m0; P[3] = m1; P[4] = w; }
+    else if (q.z >= 0.0) { P[0] = u; P[1] = m0; P[2] = m1; P[3] = w; P[4] = q.xy; }
+    else { P[0] = u; P[1] = m0; P[2] = m1; P[3] = P[4] = w; }
+  }
+  int t = gl_VertexID / 3, c = gl_VertexID % 3;
+  vec2 v = c == 0 ? onPage(turn * first) : P[t + c - 1];
+  gl_Position = vec4((cx + k * v.x) / size.x * 2.0 - 1.0, 1.0 - (cy - k * v.y) / size.y * 2.0, 0.0, 1.0);
+}`;
+// The disc, as a polygon of n sides about the globe's centre, inscribed.
+const DISC = `#version 300 es
+uniform float k, cx, cy;
+uniform vec2 size;
+uniform int sides;
+void main() {
+  int t = gl_VertexID / 3, c = gl_VertexID % 3;
+  float angle = 6.2831853 * float(t + c - 1) / float(sides);
+  vec2 px = c == 0 ? vec2(cx, cy) : vec2(cx + k * cos(angle), cy - k * sin(angle));
+  gl_Position = vec4(px.x / size.x * 2.0 - 1.0, 1.0 - px.y / size.y * 2.0, 0.0, 1.0);
+}`;
+// The disc's sides, so its polygon strays from the limb by at most this,
+// in pixels: a part of the mask's antialiased edge.
+const DISC_SAG = 1 / 8;
 const PAINT = `#version 300 es
 precision highp float;
 out vec4 colour;
@@ -396,6 +448,38 @@ function segmentsOf(geo) {
   }
   return { data: new Float32Array(out), count: out.length / 4, runs };
 }
+const onSphere = ([lon, lat]) => [Math.cos(lat * RAD) * Math.cos(lon * RAD), Math.cos(lat * RAD) * Math.sin(lon * RAD), Math.sin(lat * RAD)];
+// A fill's rings on the unit sphere, for FILL: each edge, densified as the
+// lines are, nine floats (its ends and its ring's first point). And each
+// ring as fliesOver() asks of it: its bounding cap, centre and the cosine of
+// its radius (none past a hemisphere's), and the ring as d3 reads it, with
+// whether its winding takes in its larger side, as a polity's holes do.
+function fillOf(rings) {
+  const edges = [], caps = [];
+  for (const ring of rings) {
+    const pts = densified(ring).map(onSphere), first = pts[0];
+    if (pts.at(-1).some((x, i) => x !== first[i])) pts.push(first);
+    for (let i = 1; i < pts.length; i++) edges.push(...pts[i - 1], ...pts[i], ...first);
+    const sum = pts.slice(1).reduce((s, p) => s.map((x, i) => x + p[i]), [0, 0, 0]), norm = Math.hypot(...sum);
+    const centre = sum.map(x => x / norm), cos = pts.reduce((least, p) => Math.min(least, p[0] * centre[0] + p[1] * centre[1] + p[2] * centre[2]), 1);
+    const polygon = { type: 'Polygon', coordinates: [ring] };
+    caps.push({ centre, cos: norm > 0 && cos > 0 ? cos : -Infinity, polygon, larger: geoArea(polygon) > 2 * Math.PI });
+  }
+  return { data: new Float32Array(edges), count: edges.length / 9, rings: caps };
+}
+// Whether an odd number of a fill's rings enclose a point, each ring by its
+// smaller side, as the stencil fills it. FILL's parity fills each ring's
+// side away from the point opposite the view, so where that point lies
+// inside a ring, the visible disc is that ring's other side, and the disc is
+// turned over once. The caps leave d3 only the few rings near the point.
+function fliesOver(fill, at, lonLat) {
+  let odd = false;
+  for (const r of fill.rings) {
+    if (r.centre[0] * at[0] + r.centre[1] * at[1] + r.centre[2] * at[2] < r.cos) continue;
+    if (geoContains(r.polygon, lonLat) !== r.larger) odd = !odd;
+  }
+  return odd;
+}
 
 // The renderer for one canvas, or null without WebGL2 (the 2D drawing then
 // stands). `world` is euphonia.globe.js's globeWorld. The relief's grid
@@ -419,7 +503,7 @@ export function createGlobe(canvas, world, colors, obliquity) {
     return { p, u: name => (at.has(name) ? at.get(name) : at.set(name, gl.getUniformLocation(p, name)).get(name)) };
   };
   const programs = {
-    fan: link(FAN, PAINT), paint: link(SQUARE, PAINT), seed: link(SQUARE, SEED), flood: link(SQUARE, FLOOD),
+    fill: link(FILL, PAINT), disc: link(DISC, PAINT), paint: link(SQUARE, PAINT), seed: link(SQUARE, SEED), flood: link(SQUARE, FLOOD),
     relief: link(SQUARE, RELIEF), line: link(LINE, LINE_FRAGMENT), colour: link(SQUARE, COLOUR),
     mark: link(MARK, MARK_FRAGMENT), glow: link(GLOW, GLOW_FRAGMENT), limb: link(SQUARE, LIMB),
   };
@@ -461,10 +545,21 @@ export function createGlobe(canvas, world, colors, obliquity) {
   const roses = instanced(quadCorners, new Float32Array(world.roseCentres.flatMap(c => [c.lon, c.lat])), [[1, 2, 2, 0]]);
   const marks = instanced(quadCorners, new Float32Array(2), [[1, 2, 2, 0]], gl.DYNAMIC_DRAW);
   const glows = instanced(quadCorners, new Float32Array(12), [[1, 4, 12, 0], [2, 4, 12, 4], [3, 4, 12, 8]], gl.DYNAMIC_DRAW);
-  const fanVao = gl.createVertexArray();
-  gl.bindVertexArray(fanVao);
-  const fanBuffer = buffer(new Float32Array(0), gl.DYNAMIC_DRAW);
-  gl.enableVertexAttribArray(0); gl.vertexAttribPointer(0, 2, gl.FLOAT, false, 0, 0);
+  // The fills' edges, each an instance, its corners from gl_VertexID; the
+  // land's and the lakes' built now, a polity's when it's first held.
+  const fillVao = fill => {
+    const vao = gl.createVertexArray();
+    gl.bindVertexArray(vao);
+    buffer(fill.data);
+    for (let loc = 0; loc < 3; loc++) { gl.enableVertexAttribArray(loc); gl.vertexAttribPointer(loc, 3, gl.FLOAT, false, 36, 12 * loc); gl.vertexAttribDivisor(loc, 1); }
+    return { ...fill, data: null, vao };
+  };
+  const landFill = fillVao(fillOf(polylines(world.land)));
+  const lakeFill = fillVao(fillOf([world.lakes, world.historic].flatMap(polylines)));
+  const polityFills = new WeakMap();
+  const polityFill = shape => polityFills.get(shape) ?? polityFills.set(shape, fillVao(fillOf(polylines(shape)))).get(shape);
+  // The disc's vertices come from gl_VertexID alone.
+  const bareVao = gl.createVertexArray();
   gl.bindVertexArray(null);
 
   // Textures and framebuffers, sized to the canvas: the mask (resolved from
@@ -549,41 +644,42 @@ export function createGlobe(canvas, world, colors, obliquity) {
   };
   const square = () => { gl.bindVertexArray(squareVao); gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4); };
 
-  // The land's and the lakes' rings on the page, clipped to the near side,
-  // as fans of triangles from each ring's first point, written into arrays
-  // kept between frames: the ring's points, then the fans.
-  const ringPoints = scratch(), fanPoints = scratch();
-  const fansOf = (v, geo) => {
-    let n = 0, at = 0, out = fanPoints(0);
-    const close = () => {
-      if (at >= 6) {
-        out = fanPoints(n + (at / 2 - 2) * 6);
-        const r = ringPoints(0);
-        for (let i = 2; i + 2 < at; i += 2) { out[n++] = r[0]; out[n++] = r[1]; out[n++] = r[i]; out[n++] = r[i + 1]; out[n++] = r[i + 2]; out[n++] = r[i + 3]; }
-      }
-      at = 0;
-    };
-    const add = (x, y) => { const r = ringPoints(at + 2); r[at++] = x; r[at++] = y; };
-    geoPath(projectionFor(v), { moveTo: (x, y) => { close(); add(x, y); }, lineTo: add, closePath: close, arc() {} })(geo);
-    close();
-    return { data: out, count: n / 2 };
+  // A fill into the mask's channel: its rings' parity in the stencil, the
+  // disc turned over where the point opposite the view lies inside, then
+  // painted over the disc where the stencil is set. The view's uniforms are
+  // set for the frame first, by fillView.
+  const turn = new Float32Array(9), opposite = [0, 0, 0], oppositeLonLat = [0, 0];
+  let discSides = 0;
+  const fillView = v => {
+    // The rows right, up and toward the eye of PROJECTION's rotation, column
+    // by column.
+    const l = v.lon0 * RAD, p = v.lat0 * RAD, cl = Math.cos(l), sl = Math.sin(l), c0 = Math.cos(p), s0 = Math.sin(p);
+    turn.set([-sl, -s0 * cl, c0 * cl, cl, -s0 * sl, c0 * sl, 0, c0, s0]);
+    opposite[0] = -c0 * cl; opposite[1] = -c0 * sl; opposite[2] = -s0;
+    oppositeLonLat[0] = v.lon0 + 180; oppositeLonLat[1] = -v.lat0;
+    // An inscribed polygon's sides stray k(1 − cos(π/n)) from its circle.
+    discSides = Math.ceil(Math.PI / Math.acos(1 - DISC_SAG / v.k));
+    for (const prog of [programs.fill, programs.disc]) {
+      gl.useProgram(prog.p);
+      for (const [name, value] of [['k', v.k], ['cx', v.cx], ['cy', v.cy]]) gl.uniform1f(prog.u(name), value);
+      gl.uniform2f(prog.u('size'), v.width, v.height);
+      if (prog === programs.fill) gl.uniformMatrix3fv(prog.u('turn'), false, turn);
+      else gl.uniform1i(prog.u('sides'), discSides);
+    }
   };
-  const fill = (v, geo, channel) => {
-    const fans = fansOf(v, geo);
-    if (!fans.count) return;
-    gl.useProgram(programs.fan.p);
-    gl.uniform2f(programs.fan.u('size'), v.width, v.height);
-    gl.bindVertexArray(fanVao);
-    gl.bindBuffer(gl.ARRAY_BUFFER, fanBuffer);
-    gl.bufferData(gl.ARRAY_BUFFER, fans.data, gl.DYNAMIC_DRAW, 0, fans.count * 2);
+  const fill = (f, channel) => {
     gl.clear(gl.STENCIL_BUFFER_BIT);
     gl.colorMask(false, false, false, false);
     gl.stencilFunc(gl.ALWAYS, 0, 0xff); gl.stencilOp(gl.KEEP, gl.KEEP, gl.INVERT);
-    gl.drawArrays(gl.TRIANGLES, 0, fans.count);
+    gl.useProgram(programs.fill.p);
+    gl.bindVertexArray(f.vao);
+    gl.drawArraysInstanced(gl.TRIANGLES, 0, 12, f.count);
+    if (fliesOver(f, opposite, oppositeLonLat)) { gl.useProgram(programs.paint.p); square(); }
     gl.colorMask(...channel);
     gl.stencilFunc(gl.NOTEQUAL, 0, 0xff); gl.stencilOp(gl.KEEP, gl.KEEP, gl.KEEP);
-    gl.useProgram(programs.paint.p);
-    square();
+    gl.useProgram(programs.disc.p);
+    gl.bindVertexArray(bareVao);
+    gl.drawArrays(gl.TRIANGLES, 0, 3 * discSides);
   };
 
   return Object.assign(function render(v, { regions, hoverPlace, pick, polity, scale }) {
@@ -599,9 +695,10 @@ export function createGlobe(canvas, world, colors, obliquity) {
     gl.colorMask(true, true, true, true);
     gl.clearColor(0, 0, 0, 0); gl.clear(gl.COLOR_BUFFER_BIT);
     gl.enable(gl.STENCIL_TEST);
-    fill(v, world.land, [true, false, false, false]);
-    fill(v, { type: 'GeometryCollection', geometries: [world.lakes, world.historic] }, [false, true, false, false]);
-    if (polity) fill(v, polity.shape, [false, false, true, false]);
+    fillView(v);
+    fill(landFill, [true, false, false, false]);
+    fill(lakeFill, [false, true, false, false]);
+    if (polity) fill(polityFill(polity.shape), [false, false, true, false]);
     gl.disable(gl.STENCIL_TEST);
     gl.colorMask(true, true, true, true);
     gl.bindFramebuffer(gl.READ_FRAMEBUFFER, msFramebuffer);

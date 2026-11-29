@@ -303,7 +303,8 @@ export const ALONG = [0.5, 0.35, 0.65, 0.2, 0.8, 0.1, 0.9];
 // The frame names are placed in: a window w x h, the globe's centre and
 // radius in `view`; names clear the mount's outer edge by a gap, and the
 // window's edge by a little less. Gaps in rem.
-const NAME_GAP = 0.3, NAME_EDGE = 0.25;
+export const NAME_GAP = 0.3;
+const NAME_EDGE = 0.25;
 export const nameFrame = (w, h, view, rem, dpr) => ({ w, h, cx: view.cx, cy: view.cy, clear: view.k * MERIDIAN.outer + NAME_GAP * rem * dpr, gap: NAME_GAP * rem * dpr, edge: NAME_EDGE * rem * dpr });
 export function placeNames(names, frame, size, kept = new Map()) {
   const { w: W, h: H, cx, cy, clear, gap, edge } = frame, taken = [], out = new Map();
@@ -336,11 +337,9 @@ export function placeNames(names, frame, size, kept = new Map()) {
 // plane is learned, the nearer the middle of the face: Vogel's spiral, each
 // a golden angle round and out by the square root of its order; each runs
 // across its own radius, turned to read. FACE keeps the farthest name's
-// middle where the surface still faces the reader; the earth ends run round
-// inside the limb at LIMB.
+// middle where the surface still faces the reader.
 const GOLDEN = Math.PI * (3 - Math.sqrt(5)), FACE = 0.7;
-export const LIMB = 0.84;
-export const readable = h => { const a = ((h + Math.PI) % (2 * Math.PI) + 2 * Math.PI) % (2 * Math.PI) - Math.PI; return Math.abs(a) > Math.PI / 2 ? a - Math.sign(a) * Math.PI : a; };
+const readable = h => { const a = ((h + Math.PI) % (2 * Math.PI) + 2 * Math.PI) % (2 * Math.PI) - Math.PI; return Math.abs(a) > Math.PI / 2 ? a - Math.sign(a) * Math.PI : a; };
 // Each name is fixed on the earth where the spiral sets it as the home view
 // sees the world: its centre c and the way it runs t, in the earth's frame.
 const spiral = (list, lat0) => list.map((n, i) => {
@@ -370,12 +369,6 @@ export function onGreatCircle(c, t, widths) {
     return { p, T, N: cross(T, p) };
   });
 }
-// The same, centred over (x, y) of the disc (y up) at `heading` from level.
-export function onSphere(x, y, heading, widths) {
-  const c = [x, y, Math.sqrt(Math.max(0, 1 - x * x - y * y))], d = [Math.cos(heading), Math.sin(heading), 0];
-  const dc = d[0] * c[0] + d[1] * c[1];
-  return onGreatCircle(c, unit3([d[0] - dc * c[0], d[1] - dc * c[1], -dc * c[2]]), widths);
-}
 // Whether any two names' glyphs come within a line of each other: glyphs as
 // [name, ...point], in as many dimensions as given.
 export function clashes(glyphs, line) {
@@ -390,27 +383,14 @@ export function clashes(glyphs, line) {
 export const FACING = 0.05;
 // The largest type, from MAX_PX down to a legible MIN_PX in half pixels, at
 // which the face's names lie without two meeting, for a globe of radius k
-// device pixels. `glyphWidths(text, px)` measures each glyph. The earth ends
-// letter the limb only where all of them fit round it.
+// device pixels. `glyphWidths(text, px)` measures each glyph.
 export const MIN_PX = 10, MAX_PX = 13;
 // Measured on the sphere, so no turn of the globe can bring two together.
-export function faceFit(lists, k, dpr, glyphWidths, endsWidth) {
+export function faceFit(lists, k, dpr, glyphWidths) {
   for (const list of lists) for (let px = MAX_PX; px >= MIN_PX; px -= 0.5) {
     const size = px * dpr, glyphs = [];
     for (const n of list) onGreatCircle(n.c, n.t, glyphWidths(n.text, size).map(w => w / k)).forEach(g => glyphs.push([n.text, ...g.p.map(v => k * v)]));
-    if (!clashes(glyphs, size).length) return { list, size, ends: endsWidth(size) < 2 * Math.PI * k * LIMB };
+    if (!clashes(glyphs, size).length) return { list, size };
   }
-  return { list: [], size: MIN_PX * dpr, ends: endsWidth(MIN_PX * dpr) < 2 * Math.PI * k * LIMB };
-}
-// The earth ends round the limb at the bearings of their marks; where two
-// would meet, each moves apart the least that clears them, keeping their
-// order round the world. `half` is each one's half width in radians.
-export function aroundLimb(ends) {
-  const round = ends.map(e => ({ ...e })).sort((a, b) => a.th - b.th);
-  for (let pass = 0; pass < round.length * 4; pass++) for (let i = 0; i < round.length; i++) {
-    const a = round[i], b = round[(i + 1) % round.length];
-    const gap = ((b.th - a.th) % (2 * Math.PI) + 2 * Math.PI) % (2 * Math.PI), need = a.half + b.half;
-    if (round.length > 1 && gap < need) { const push = (need - gap) / 2; a.th -= push; b.th += push; }
-  }
-  return round;
+  return { list: [], size: MIN_PX * dpr };
 }
