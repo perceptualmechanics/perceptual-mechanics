@@ -206,6 +206,11 @@ const MESH = 16, MESH_B = 1, AXIS_STEPS = 32;
 // this share of the size it has on the Wheel, so the Plenum has room about
 // it (Scott, from the mockup, 28 November).
 export const PLENUM_GLOBE = 0.42;
+// The flattening into the Wheel runs in three stages, each of FLAT_STAGE_S
+// seconds: the turn into the Wheel's projection, the realms filing out to
+// its ring, and the Wheel's drawing coming up as the Plenum's goes. `flat`
+// runs 0 to 3 through them.
+export const FLAT_STAGES = 3, FLAT_STAGE_S = 0.7;
 // The surface runs through the world, which the geometry makes a point; on
 // the page it is a ball this share of the reach across the mount's disc, so
 // the near side of the Plenum passes before it and the far side behind.

@@ -14,8 +14,8 @@ import { fromScreen, palette, drawWheel, drawFills, drawLines, drawMarks, drawMo
 import { viewOf, covers, EXTENT, EYE, clampEye } from './euphonia.mount.js';
 import { moonAt } from './euphonia.moon.js';
 import { createAmbient, REALM_REACH_REM } from './euphonia.ambient.js';
-import { createPlenum, FLAT_STAGES, SETTLE_MS } from './euphonia.plenum.ambient.js';
-import { PLENUM_GLOBE } from './euphonia.plenum.js';
+import { createPlenum, SETTLE_MS } from './euphonia.plenum.ambient.js';
+import { PLENUM_GLOBE, FLAT_STAGES } from './euphonia.plenum.js';
 import { lastSeen } from './euphonia.seer.js';
 import { THEMES } from './euphonia.themes.js';
 import { currentTheme, setTheme } from './euphonia.theme.js';
