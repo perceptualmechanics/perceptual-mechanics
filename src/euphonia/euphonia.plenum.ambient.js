@@ -194,16 +194,22 @@ export function createPlenum(canvas, face, fore, { wheel, found, colors, top, on
     const width = 0.6 * dpr, ink = Math.max(1, width);
     ctx.lineWidth = Math.min(1, width); ctx.strokeStyle = colors.rim;
     const n = geo.mesh + 1, patch = n * n * 4, bandOf = (o, q) => Math.max(0, Math.min(MESH_BANDS - 1, Math.floor(((mesh[o + 3] + mesh[q + 3]) / 2 / reach + 1) / 2 * MESH_BANDS)));
+    // Before the world the surface is nearer the reader than anything else
+    // drawn, so it takes the nearest band's strength whatever its depth in
+    // 4-D: a little stronger over the globe (Scott, 29 November).
+    rctx.beginPath();
     for (let band = 0; band < MESH_BANDS; band++) {
       ctx.globalAlpha = ink * (MESH_ALPHA[0] + (MESH_ALPHA[1] - MESH_ALPHA[0]) * band / (MESH_BANDS - 1)) * (1 - turning / 2);
-      ctx.beginPath(); rctx.beginPath(); pens[0] = pens[1] = -1;
+      ctx.beginPath(); pens[0] = pens[1] = -1;
       for (let base = 0; base < meshLength; base += patch) for (let i = 0; i < n; i++) for (let j = 0; j < n; j++) {
         const o = base + (i * n + j) * 4, v = o / 4;
         if (i + 1 < n && bandOf(o, o + n * 4) === band) segment(mesh, meshSight, meshWhere, v, v + n);
         if (j + 1 < n && bandOf(o, o + 4) === band) segment(mesh, meshSight, meshWhere, v, v + 1);
       }
-      stroke();
+      ctx.stroke();
     }
+    rctx.globalAlpha = ink * MESH_ALPHA[1] * (1 - turning / 2); rctx.strokeStyle = ctx.strokeStyle; rctx.lineWidth = ctx.lineWidth;
+    rctx.stroke();
     // The boundary's bands, each from its own depth out to the next.
     const { cx, cy } = paged.view, inner = depthOf(nearest, paged.ball, reach, WHEEL_REALMS);
     layers.forEach((L, i) => {
