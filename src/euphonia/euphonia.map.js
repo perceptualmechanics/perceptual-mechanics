@@ -90,12 +90,25 @@ const regions = places.regions.map(regionShape);
 // Each name stays where it's anchored and turns with the globe, over any
 // other name in its way: a name that stepped aside for another would jump
 // and blink as the globe turned. It's drawn while it lies whole on the
-// globe's face (inside its limb, clear of the open panel). A name may print
-// across the meridian ring, thin brass under its halo. Boxes are centred on
-// (x, y), with each name measured once per type size: reading the layout
-// back each frame would lay out the whole page each time.
+// globe's face (inside its limb, clear of the open panel). Where two names'
+// letters meet (their text's width and an em of height, not the line or the
+// button round it), the one with the greater claim (a region's name by how
+// far its places spread, then the circles', then the book's) stands over the
+// other on a ground of its own, so it reads whole and the other is veiled
+// only where it's covered: no name moves, and none is faded, which would
+// leave it too faint to read. Names over others stack in the order of their
+// claims (`over` is that rank, from 1), so one over a name and under another
+// sits between them. A name may print across the meridian ring, thin brass
+// under its halo. Boxes are centred on (x, y), with each name measured once
+// per type size: reading the layout back each frame would lay out the whole
+// page each time.
 function place(boxes, open) {
-  for (const b of boxes) b.shown = [[-1, -1], [1, -1], [-1, 1], [1, 1]].every(([sx, sy]) => open(b.x + sx * b.w / 2, b.y + sy * b.h / 2));
+  for (const b of boxes) { b.shown = [[-1, -1], [1, -1], [-1, 1], [1, 1]].every(([sx, sy]) => open(b.x + sx * b.w / 2, b.y + sy * b.h / 2)); b.over = 0; }
+  const shown = boxes.filter(b => b.shown).sort((a, c) => a.claim - c.claim);
+  for (let i = 0; i < shown.length; i++) for (let j = i + 1; j < shown.length; j++) {
+    const a = shown[i], c = shown[j];
+    if (Math.abs(a.x - c.x) < (a.ink + c.ink) / 2 && Math.abs(a.y - c.y) < (a.em + c.em) / 2) c.over = j + 1;
+  }
 }
 
 // The moon's face on a unit disc: the lit limb is a half circle and the
@@ -701,7 +714,7 @@ export async function initMap(stage) {
     regions.forEach((r, k) => {
       if (!faces(v, r.centre)) { g.buttons[k].hidden = true; return; }
       const [x, y] = project([r.centre.lon, r.centre.lat]);
-      boxes.push({ k, x, y, ...g.labelSizes[k] });
+      boxes.push({ k, x, y, claim: r.spread, ...g.labelSizes[k] });
     });
     // The circles' names, only on the whole globe, left-aligned just above
     // their lines.
@@ -712,7 +725,7 @@ export async function initMap(stage) {
       // with its planes, and the circles' names give way to them.
       if (g.zoom !== 1 || plenum.flat < 1 || !faces(v, p)) { g.circleNames[k].hidden = true; return; }
       const [x, y] = project([p.lon, p.lat]), { w, h } = g.circleSizes[k];
-      boxes.push({ circle: k, x: x + w / 2, y: y - h / 2, w, h });
+      boxes.push({ circle: k, x: x + w / 2, y: y - h / 2, ...g.circleSizes[k], claim: -1 });
     });
     // The book's names.
     lettered.forEach(({ at: p, region: r, sea }, k) => {
@@ -721,13 +734,16 @@ export async function initMap(stage) {
       // Seaward: the side of the town the sea lies on, east or west, which
       // on the globe's face is always right or left however it turns.
       const side = sea ? Math.sign(((sea.lon - p.lon) % 360 + 540) % 360 - 180) : 0;
-      boxes.push({ bookName: k, x: x + side * w / 2, y, w, h });
+      boxes.push({ bookName: k, x: x + side * w / 2, y, ...g.bookNameSizes[k], claim: -2 });
     });
     place(boxes, open);
-    for (const { k, circle, bookName, x, y, shown } of boxes) {
+    for (const { k, circle, bookName, x, y, shown, over } of boxes) {
       const b = bookName !== undefined ? g.bookNames[bookName] : circle === undefined ? g.buttons[k] : g.circleNames[circle];
       b.hidden = !shown;
       if (shown) b.style.transform = `translate(${x}px, ${y}px) translate(-50%, -50%)`;
+      if (b.classList.contains('is-over') !== Boolean(over)) b.classList.toggle('is-over', Boolean(over));
+      const z = over ? String(over) : '';
+      if (b.style.zIndex !== z) b.style.zIndex = z;
     }
   }
 
@@ -844,7 +860,8 @@ export async function initMap(stage) {
     g.margin = REALM_REACH_REM * rem;
     g.cover = sheetCover();
     placeRim();
-    const measure = b => { b.hidden = false; return { w: b.offsetWidth, h: b.offsetHeight }; };
+    // A name's box, and its letters' own extent: its text's width and an em.
+    const measure = b => { b.hidden = false; const cs = getComputedStyle(b); return { w: b.offsetWidth, h: b.offsetHeight, ink: b.offsetWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight), em: parseFloat(cs.fontSize) }; };
     g.labelSizes = g.buttons.map(measure);
     g.circleSizes = g.circleNames.map(measure);
     g.bookNameSizes = g.bookNames.map(measure);
@@ -1196,20 +1213,28 @@ export async function initMap(stage) {
   const about = plenum.describe(), listed = items => (items.length > 1 ? `${items.slice(0, -1).join(', ')} and ${items.at(-1)}` : items[0]);
   const plenumText = `Behind the globe, the Plenum as a Revelator sees it, with the Wheel's realms on it and the world as its axis. On the world's surface lie ${listed(about.layers.map(g => `${g.name} (${listed(g.planes)})`))}. The Revelator's roads leave the world at their earth ends: ${listed(about.roads.map(r => `${r.name} from ${r.earthEnd}, by ${r.inner}`))}.`;
   const choice = () => { try { return sessionStorage.getItem(PLENUM_CHOICE); } catch { return null; } };
-  function seer(revelator, instant = false) {
-    const on = revelator && choice() !== 'wheel';
+  // The character's own road and the plane its first voyage walked, brighter
+  // in the Plenum and said in its words; a road or plane the Plenum doesn't
+  // hold (a pathway not chosen yet) is none.
+  const ownWords = ({ road, walked }) => {
+    const r = about.roads.find(x => x.name === road), w = walked && about.realms.find(x => x.replace(/^The /, '').toLowerCase() === walked.replace(/^The /, '').toLowerCase());
+    return [r && `Yours is ${r.name}, through ${listed(r.course)}.`, w && `Your first voyage walked ${w}.`].filter(Boolean).join(' ');
+  };
+  function seer(seen, instant = false) {
+    const revelator = Boolean(seen?.revelator), on = revelator && choice() !== 'wheel';
     plenumToggle.hidden = !revelator;
     plenumToggle.setAttribute('aria-pressed', String(on));
-    plenumAbout.textContent = on ? plenumText : '';
+    plenum.setOwn(revelator ? seen : null);
+    plenumAbout.textContent = on ? [plenumText, ownWords(seen)].filter(Boolean).join(' ') : '';
     plenum.show(on, { instant });
   }
   plenumToggle.addEventListener('click', () => {
     const on = plenumToggle.getAttribute('aria-pressed') !== 'true';
     try { sessionStorage.setItem(PLENUM_CHOICE, on ? 'plenum' : 'wheel'); } catch { /* it lasts as long as the page */ }
-    seer(true);
+    seer(lastSeen());
   });
-  document.addEventListener('euphonia:seer', e => seer(e.detail.revelator));
-  seer(lastSeen()?.revelator ?? false, true);
+  document.addEventListener('euphonia:seer', e => seer(e.detail));
+  seer(lastSeen(), true);
   moonLine.hidden = false;
   datesTable.hidden = false;
   tideLine.hidden = false;

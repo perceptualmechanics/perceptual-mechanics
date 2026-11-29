@@ -45,21 +45,27 @@ export function surface(n) {
   // continued with it, each step the n-th root of 1 - z1^n nearest the last
   // (or the same with z1 and z2 swapped). It arrives at q only if it went the
   // right way round the branch points; `miss` says how far it fell short.
-  const lift = (p, q, c, swap) => {
+  // With `fine`, a step that carries the point further than that is halved
+  // and taken again: at a branch point (a realm at a cardinal bearing, where
+  // z1 or z2 is 0) the root moves as the n-th root of the distance left, and
+  // even steps there cross the bend as one long chord.
+  const lift = (p, q, c, swap, fine = 0) => {
     const [u0, v0] = swap ? [p[1], p[0]] : p, [u1, v1] = swap ? [q[1], q[0]] : q;
     const pts = [];
     let v = v0, len = 0, prev = null;
-    for (let i = 0; i <= LIFT_STEPS; i++) {
-      const s = i / LIFT_STEPS, u = [0, 1].map(j => (1 - s) ** 2 * u0[j] + 2 * s * (1 - s) * c[j] + s * s * u1[j]);
+    const take = (s, depth) => {
+      const u = [0, 1].map(j => (1 - s) ** 2 * u0[j] + 2 * s * (1 - s) * c[j] + s * s * u1[j]);
       const un = cpow(u, n), w = cpow([1 - un[0], -un[1]], 1 / n);
       let best = null, bd = Infinity;
       for (let k = 0; k < n; k++) { const cand = cmul(root(k), w), d = Math.hypot(cand[0] - v[0], cand[1] - v[1]); if (d < bd) { bd = d; best = cand; } }
-      v = best;
-      const f = flat(swap ? [v, u] : [u, v]);
-      if (prev) len += Math.hypot(f[0] - prev[0], f[1] - prev[1], f[2] - prev[2], f[3] - prev[3]);
-      prev = f; pts.push(f);
-    }
-    return { pts, len, miss: Math.hypot(v[0] - v1[0], v[1] - v1[1]) };
+      const f = flat(swap ? [best, u] : [u, best]), step = prev ? Math.hypot(f[0] - prev[0], f[1] - prev[1], f[2] - prev[2], f[3] - prev[3]) : 0;
+      if (fine && step > fine && depth < FINE_DEPTH) { const mid = s - 0.5 ** (depth + 1) / LIFT_STEPS; take(mid, depth + 1); take(s, depth + 1); return; }
+      v = best; len += step; prev = f; pts.push(f);
+    };
+    // `even` keeps which of the points are the even steps.
+    const even = [];
+    for (let i = 0; i <= LIFT_STEPS; i++) { take(i / LIFT_STEPS, 0); even.push(pts.length - 1); }
+    return { pts, even, len, miss: Math.hypot(v[0] - v1[0], v[1] - v1[1]) };
   };
   // Of the curves whose control points lie on a grid about the midpoint, the
   // shortest that arrives; the grid widens only where the near one finds none.
@@ -82,6 +88,12 @@ export function surface(n) {
 // Steps along a path, the grid of control points (its step and how far out,
 // first near, then wide), and how near its end a path must come to arrive.
 const LIFT_STEPS = 120, SEARCH_STEP = 0.25, SEARCH_REACH = [5, 12], ARRIVES = 1e-3;
+// The drawn paths' longest step, in the surface's units: a hundredth of the
+// Plenum's reach (1.18 at degree 5), a few device pixels where the reach
+// meets the realms' ring; and how many halvings may reach it (each takes a
+// step at a branch point down by 2^(1/n), so it needs some 30 at degree 5).
+export const ROAD_STEP = 0.01;
+const FINE_DEPTH = 48;
 // The Middle World's midpoint, where the world stands, and the points along
 // it a road may cross.
 const MIDDLE = Math.PI / 4, CROSSINGS = Array.from({ length: 9 }, (_, i) => (Math.PI / 2) * (i + 0.5) / 9);
@@ -162,17 +174,28 @@ export function plenumGeometry(wheel, found) {
   const axis = pack(along(0, Math.PI / 2));
   const roads = found.roads.map(road => {
     const place = name => (name === found.middleWorld ? S.middle(road.crosses) : S.realm(at.get(name)));
-    const legs = road.legs.map((leg, i) => S.lift(place(road.names[i]), place(road.names[i + 1]), leg.c, leg.swap));
+    const legs = road.legs.map((leg, i) => S.lift(place(road.names[i]), place(road.names[i + 1]), leg.c, leg.swap, ROAD_STEP));
     const pts = legs.flatMap((leg, i) => (i ? leg.pts.slice(1) : leg.pts));
+    // The even steps of the whole road, legs after the first sharing their
+    // first point with the last's end.
+    const even = [];
+    legs.reduce((start, leg, i) => { even.push(...(i ? leg.even.slice(1) : leg.even).map(k => start + k - (i ? 1 : 0))); return start + leg.pts.length - (i ? 1 : 0); }, 0);
     let inward;
-    if (road.inward.spur) inward = S.lift(S.middle(MIDDLE), S.realm(at.get(road.inner)), road.inward.spur.c, road.inward.spur.swap).pts;
+    if (road.inward.spur) inward = S.lift(S.middle(MIDDLE), S.realm(at.get(road.inner)), road.inward.spur.c, road.inward.spur.swap, ROAD_STEP).pts;
     else {
       const leg = legs[road.inward.leg].pts;
       inward = [...along(MIDDLE, road.crosses), ...(road.inward.reversed ? leg.toReversed() : leg).slice(1)];
     }
-    return { ...road, pts: pack(pts), inward: pack(inward), spur: Boolean(road.inward.spur), misses: [...legs.map(l => l.miss)] };
+    return { ...road, pts: pack(pts), inward: pack(inward), spur: Boolean(road.inward.spur), misses: [...legs.map(l => l.miss)], stops: stopsOf(even) };
   });
-  return { degree: found.degree, realms, patches, mesh: MESH, axis, roads };
+  return { degree: found.degree, realms, patches, mesh: MESH, axis, axisStops: stopsOf(Array.from({ length: AXIS_STEPS + 1 }, (_, i) => i)), roads };
+}
+// Where a path's names may stand: the even step at each ALONG share of its
+// course, as offsets into its packed points. A path's points lie closer where
+// it bends round a branch point, so their count isn't a measure of how far
+// along it a point is; its even steps are.
+function stopsOf(even) {
+  return ALONG.map(u => 4 * even[Math.round(u * (even.length - 1))]);
 }
 // The mesh drawn of each patch, and how far its imaginary part runs: the
 // surface runs out to infinity, so the drawing is fitted to what is named and
@@ -275,13 +298,13 @@ export function toPage(x, y, frame, reach, ring, out, at = 0) {
 // Middle World and each road anywhere along its line.
 export function plenumNames(geo, found, rows, frame, reach, ring, filing) {
   const spot = [0, 0, 0], page = (p, i) => { toPage(dot(rows[0], [p[i], p[i + 1], p[i + 2], p[i + 3]]), dot(rows[1], [p[i], p[i + 1], p[i + 2], p[i + 3]]), frame, reach, ring, spot); return [spot[0], spot[1]]; };
-  const along = pts => ALONG.map(u => page(pts, Math.round(u * (pts.length / 4 - 1)) * 4));
+  const along = (pts, stops) => stops.map(i => page(pts, i));
   const { cx, cy, k } = frame.view, rx = k * (frame.origin + (frame.rim.x - frame.origin) * ring), ry = k * (frame.origin + (frame.rim.y - frame.origin) * ring);
   const realms = geo.realms.map((r, i) => {
     const [x, y] = page(r.p, 0), fx = cx + rx * Math.cos(r.at * RAD), fy = cy - ry * Math.sin(r.at * RAD);
     return { text: r.name, kind: 'realm', at: i, anchors: [[x + (fx - x) * filing, y + (fy - y) * filing]] };
   });
-  return [...realms, { text: found.middleWorld, kind: 'middle', anchors: along(geo.axis) }, ...geo.roads.map(r => ({ text: r.name, kind: 'road', anchors: along(r.pts) }))];
+  return [...realms, { text: found.middleWorld, kind: 'middle', anchors: along(geo.axis, geo.axisStops) }, ...geo.roads.map(r => ({ text: r.name, kind: 'road', anchors: along(r.pts, r.stops) }))];
 }
 // Each boundary layer in the colour of what it is, by its palette name: the
 // Echoes the page's own paper, the Ethereal the sea's grey-blue waterline,

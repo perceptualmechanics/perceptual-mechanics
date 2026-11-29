@@ -664,6 +664,13 @@ export function verifyEuphoniaMap({ mount = mounting, world = worldData(), fixtu
   }
   for (const road of geo.roads) for (const miss of road.misses) arrivalWorst = Math.max(arrivalWorst, miss);
   if (arrivalWorst >= ARRIVAL) fail(`the Plenum: a road falls ${arrivalWorst.toExponential(1)} short of its realm`);
+  // Every road drawn without a long chord: at a branch point the root runs
+  // away, and an even step there crossed the bend in one straight line (the
+  // River of Life into Elysium, 0.16; the Tree into Limbo, 0.57).
+  const longestStep = pts => { let m = 0; for (let i = 4; i < pts.length; i += 4) m = Math.max(m, Math.hypot(pts[i] - pts[i - 4], pts[i + 1] - pts[i - 3], pts[i + 2] - pts[i - 2], pts[i + 3] - pts[i - 1])); return m; };
+  let stepWorst = 0;
+  for (const road of geo.roads) { stepWorst = Math.max(stepWorst, longestStep(road.pts)); if (road.spur) stepWorst = Math.max(stepWorst, longestStep(road.inward)); }
+  if (stepWorst > P.ROAD_STEP) fail(`the Plenum: a road takes a step of ${stepWorst.toFixed(3)}, over the ${P.ROAD_STEP} it's drawn in`);
   const offWheel = JSON.parse(readFileSync(new URL('../src/euphonia/euphonia.wheel.json', import.meta.url), 'utf8')).data.planes.map(p => plain(p.name)).filter(n => !wheelData.realms.some(r => r.name === n)).map(n => n.toLowerCase());
   const boundaryPlanes = found.boundary.flatMap(g => g.planes);
   for (const plane of boundaryPlanes) if (!offWheel.some(o => o.includes(plane.replace(/^The /, '').toLowerCase()))) fail(`the Plenum: ${plane} lies on the boundary, but the Wheel's planes list doesn't leave it off`);
@@ -732,7 +739,7 @@ export function verifyEuphoniaMap({ mount = mounting, world = worldData(), fixtu
   }
   if (uprightWorst > UPRIGHT) fail(`the Plenum: turned with the globe, the Middle World leans ${uprightWorst.toExponential(1)} of its reach off the world's axis`);
   if (centreWorst > CENTRE) fail(`the Plenum: turned with the globe, the realms' centre strays ${centreWorst.toExponential(1)} of its reach from the world`);
-  plenumSummary = (`the Plenum at degree ${found.degree}; ${geo.realms.length} realms on the surface within ${surfaceWorst.toExponential(0)}, shadows within ${bearingWorst.toExponential(0)}° of their bearings; ${found.roads.length} roads lifted, arriving within ${arrivalWorst.toExponential(1)}; ${boundaryPlanes.length} planes on the boundary, no realm within it (nearest ${(realmNearest / outermost).toFixed(2)}× its depth); about the world through ${plenumFrames} frames as the globe turns (the Middle World upright within ${uprightWorst.toExponential(0)}, the realms' centre within ${centreWorst.toExponential(0)}), its names held (at most ${waitedMost} waiting at once, none for more than ${waitedLongest} of ${OWN_TURNS} steps), the face lettered at ${faceLettered} of ${sizes.length * 2} sizes`);
+  plenumSummary = (`the Plenum at degree ${found.degree}; ${geo.realms.length} realms on the surface within ${surfaceWorst.toExponential(0)}, shadows within ${bearingWorst.toExponential(0)}° of their bearings; ${found.roads.length} roads lifted, arriving within ${arrivalWorst.toExponential(1)}, no step over ${stepWorst.toFixed(4)}; ${boundaryPlanes.length} planes on the boundary, no realm within it (nearest ${(realmNearest / outermost).toFixed(2)}× its depth); about the world through ${plenumFrames} frames as the globe turns (the Middle World upright within ${uprightWorst.toExponential(0)}, the realms' centre within ${centreWorst.toExponential(0)}), its names held (at most ${waitedMost} waiting at once, none for more than ${waitedLongest} of ${OWN_TURNS} steps), the face lettered at ${faceLettered} of ${sizes.length * 2} sizes`);
   }
 
   const log = problems.length

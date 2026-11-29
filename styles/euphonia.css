@@ -298,6 +298,19 @@ body { background: var(--ground); font-family: var(--type); }
    beside or within a shape upright, a place fought over in italic. */
 .map-book-name { position: absolute; left: 0; top: 0; white-space: nowrap; pointer-events: none; font-size: 0.7rem; letter-spacing: 0.06em; font-variant-caps: small-caps; color: var(--map-lettering); text-shadow: 0 0 3px var(--ground), 0 0 3px var(--ground); }
 .map-book-name.is-contested { font-style: italic; }
+/* A name over another (euphonia.map.js place()): above it, on a ground of its
+   own, so it reads whole and the name beneath is veiled where it's covered.
+   The ground is most of the page's, so the globe still shows faintly through
+   it, as it does under the names' halos. Its stacking is set with it, in the
+   order of the names' claims. A region's name pointed at or focused comes
+   up over every other the same way (a rank is at most the number of names
+   shown, a few dozen, so 999 is above them all). */
+.map-region:hover, .map-region:focus-visible { z-index: 999 !important; }
+.map-region.is-over::before, .map-circle-name.is-over::before, .map-book-name.is-over::before,
+.map-region:hover::before, .map-region:focus-visible::before {
+  content: ''; position: absolute; inset: -0.1rem -0.15rem; z-index: -1; border-radius: 0.3rem;
+  background: var(--ground); opacity: 0.85;
+}
 .map-book-name[hidden] { display: none; }
 /* A place's name beside its ring while the pointer or focus is on it. */
 .map-place {
