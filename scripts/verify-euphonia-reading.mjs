@@ -48,7 +48,7 @@ export function verifyEuphoniaReading({ exported = existsSync(EXPORT) ? json(EXP
     for (const m of checkReading(d, rules)) fail(`euphonia.reading.json: ${m}`);
     for (const id2 of Object.keys(SYMBOLS)) if (!d.symbols.some(r => r.options.some(o => o.id === id2))) fail(`the symbol "${id2}" is drawn but no round uses it`);
     const broken = fn => { const c = structuredClone(d); fn(c); return checkReading(c, rules).length > 0; };
-    for (const [what, fn] of [['an unknown trait', c => { c.roster[0].traits[0] = 'nothing'; }], ['an undrawn symbol', c => { c.symbols[0].options[0].id = 'undrawn'; }], ['an unknown region', c => { c.roster[0].region = 'Atlantis'; }], ['a roster out of order', c => { c.roster.reverse(); }], ['a missing signature', c => { delete c.roster[0].signature; }]])
+    for (const [what, fn] of [['an unknown trait', c => { c.roster[0].traits[0] = 'nothing'; }], ['an undrawn symbol', c => { c.symbols[0].options[0].id = 'undrawn'; }], ['an unknown region', c => { c.roster[0].region = 'Atlantis'; }], ['a roster out of order', c => { c.roster.reverse(); }], ['a missing signature', c => { delete c.roster[0].signature; }], ['three traits of one kind', c => { const p = c.roster[0], kind = c.traits[p.traits[0]].axis; p.traits[p.traits.findIndex(t => c.traits[t].axis !== kind)] = Object.keys(c.traits).find(t => c.traits[t].axis === kind && !p.traits.includes(t)); }]])
       if (!broken(fn)) fail(`the file check passes ${what}`);
     // Who the answers lead to: the book's rule, worked by hand for one path.
     const a = { map: { region: d.regions[4] } };

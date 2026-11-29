@@ -37,6 +37,8 @@ export function checkReading(d, { regions = [], drawn = [] } = {}) {
     for (const k of ['name', 'region', 'class', 'line', 'scene', 'play', 'class_note', 'sheet']) need(p[k], `${who}: no ${k}`);
     need(d.regions?.includes(p.region), `${who}: "${p.region}" isn't a region`);
     need(p.traits?.length === 4, `${who}: needs four traits`); for (const t of p.traits ?? []) need(traits[t], `${who}: unknown trait "${t}"`);
+    // "Each person in the reading carries four, two of each kind" (The Reading).
+    need(AXES.every(axis => (p.traits ?? []).filter(t => traits[t]?.axis === axis).length === 2), `${who}: needs two traits of each kind (${AXES.join(', ')}), has ${(p.traits ?? []).map(t => `${traits[t]?.name ?? t} (${traits[t]?.axis})`).join(', ')}`);
     need(p.build, `${who}: no build to play from`);
     const s = p.signature ?? {}; need(s.name && s.line && PER.includes(s.per), `${who}: its signature needs a name, a line and a rest`);
     need(s.uses === null || Number.isInteger(s.uses) || s.uses === 'Proficiency Bonus' || /^\w+ modifier$/.test(s.uses ?? ''), `${who}: can't read its uses "${s.uses}"`);
