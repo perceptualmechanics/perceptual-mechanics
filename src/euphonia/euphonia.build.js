@@ -11,19 +11,24 @@ export function decode(code) {
     return state && typeof state === 'object' && Array.isArray(state.classes) ? { ...blank(), ...state } : null;
   } catch { return null; }
 }
-// The character without a class's choices. Every choice a class makes is
-// kept under a key its name begins ("Physician", "Physician 4", "Physician 6
-// Font-Touched"), and a class left or removed must take them with it: kept,
-// they rode in the address and the saved character, and the pickers that
-// count what's held elsewhere showed them as the character's own. Changes
-// `state` in place, as the builder's edits do.
-export function dropClassChoices(state, name) {
-  if (!name) return;
+// The character without the choices something it left made. Each choice is
+// kept under the key of what asked for it (a class's "Physician", a feature's
+// "Physician 6 Font-Touched", a subclass feature's "Bard 3 Bonus
+// Proficiencies"), and a class or subclass left or removed must take its
+// choices with it: kept, they rode in the address and the saved character,
+// and the pickers that count what's held elsewhere showed them as the
+// character's own. `owned(key)` says which are its. Changes `state` in place,
+// as the builder's edits do.
+export function dropChoices(state, owned) {
   for (const value of Object.values(state)) {
     if (!value || typeof value !== 'object' || Array.isArray(value)) continue;
-    for (const key of Object.keys(value)) if (key === name || key.startsWith(`${name} `)) delete value[key];
+    for (const key of Object.keys(value)) if (owned(key)) delete value[key];
   }
 }
+// A class's choices: every key its name begins.
+export const classChoices = name => key => Boolean(name) && (key === name || key.startsWith(`${name} `));
+// A subclass's: its features' keys, as the engine keys a feature's choices.
+export const subclassChoices = (className, subclass) => key => Boolean(subclass) && subclass.features.some(f => key === `${className} ${f.level} ${f.name}`);
 // A choice's options: every one it offers, each marked held where the
 // character has it from elsewhere and didn't take it here.
 export const choiceOptions = (from, chosen, held) => from.map(value => ({ value, held: !chosen.includes(value) && held(value) }));
