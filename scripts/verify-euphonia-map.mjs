@@ -768,7 +768,7 @@ export function verifyEuphoniaMap({ mount = mounting, world = worldData(), fixtu
         const where = `the Plenum at ${W}x${H}, the globe facing ${lon}°, ${lat0}°, turned ${(own / RAD).toFixed(0)}°`;
         // A name with nothing beside the world to stand by (a realm behind it,
         // the Middle World seen end on) is out of sight, not waiting.
-        const sighted = names.filter(n => n.anchors.some(Boolean)), lost = sighted.filter(n => !placed.has(n.text)).map(n => n.text);
+        const sighted = names.filter(n => n.anchors.some(v => !Number.isNaN(v))), lost = sighted.filter(n => !placed.has(n.text)).map(n => n.text);
         unsighted = Math.max(unsighted, names.length - sighted.length);
         for (const n of sighted) waiting.set(n.text, placed.has(n.text) ? 0 : (waiting.get(n.text) ?? 0) + 1);
         const longest = Math.max(...waiting.values());

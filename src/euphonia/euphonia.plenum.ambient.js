@@ -259,8 +259,9 @@ export function createPlenum(canvas, face, fore, { wheel, found, colors, top, on
     const names = plenumNames(geo, found, rows, paged, reach, WHEEL_REALMS, smooth(filing)), on = n => (n.where === BEFORE ? rctx : ctx);
     ctx.globalCompositeOperation = rctx.globalCompositeOperation = 'lighter';
     geo.realms.forEach((r, i) => {
-      if (!names[i].anchors[0]) return;
-      const [x, y] = names[i].anchors[0], depth = dot(rows[2], r.p) / reach, { light } = lights[i], c = on(names[i]);
+      const [x, y] = names[i].anchors;
+      if (Number.isNaN(x)) return;
+      const depth = dot(rows[2], r.p) / reach, { light } = lights[i], c = on(names[i]);
       c.globalAlpha = Math.min(1, 0.45 + 0.35 * Math.max(-1, Math.min(1, depth)) * boundary + (ownsRealm(i) ? OWN_GLOW : 0));
       c.drawImage(light, x - light.width / 2, y - light.height / 2);
       if (c === rctx) foreInk = true;
@@ -276,7 +277,7 @@ export function createPlenum(canvas, face, fore, { wheel, found, colors, top, on
       type(c, n.kind);
       const lead = n.kind === 'realm' ? ownsRealm(n.at) : n.kind === 'road' && n.text === own.road?.name;
       const colour = lead ? colors['accent-bright'] : n.kind === 'road' ? colors['signal-text'] : n.kind === 'middle' ? colors.historic : colors.paper;
-      if (n.kind === 'realm') { c.globalAlpha = 1; c.fillStyle = lead ? colour : lights[n.at].color; c.beginPath(); c.arc(n.anchors[0][0], n.anchors[0][1], 2 * dpr, 0, 2 * Math.PI); c.fill(); }
+      if (n.kind === 'realm') { c.globalAlpha = 1; c.fillStyle = lead ? colour : lights[n.at].color; c.beginPath(); c.arc(n.anchors[0], n.anchors[1], 2 * dpr, 0, 2 * Math.PI); c.fill(); }
       c.globalAlpha = WHEEL_TYPE_ALPHA + (1 - WHEEL_TYPE_ALPHA) * boundary;
       c.strokeStyle = c.fillStyle = colour;
       if (n.far) {
