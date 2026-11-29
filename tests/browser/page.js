@@ -16,14 +16,21 @@ const AXE = readFileSync(createRequire(import.meta.url).resolve('axe-core/axe.mi
 // Open `path` (e.g. '/euphonia/?c=…#builder') on the test server at `size`.
 // Returns { page, errors, close }: `errors` fills with any uncaught script
 // error, so a test can end with expect(errors).toEqual([]).
-export async function open(path, size) {
+//
+// Each page opens in its own browser context, which is like a fresh private
+// window: no saved characters, no remembered theme, nothing left over from
+// another test. Closing the page throws the whole context away.
+export async function open(path, size, { media = [] } = {}) {
   const chrome = await puppeteer.connect({ browserWSEndpoint: inject('chrome') });
-  const page = await chrome.newPage();
+  const context = await chrome.createBrowserContext();
+  const page = await context.newPage();
+  // Media features to pretend, e.g. [{ name: 'prefers-reduced-motion', value: 'reduce' }].
+  if (media.length) await page.emulateMediaFeatures(media);
   const errors = [];
   page.on('pageerror', e => errors.push(e.message));
   await page.setViewport({ deviceScaleFactor: 1, ...size });
   await page.goto(inject('origin') + path, { waitUntil: 'networkidle0' });
-  return { page, errors, close: async () => { await page.close(); await chrome.disconnect(); } };
+  return { page, errors, close: async () => { await context.close(); await chrome.disconnect(); } };
 }
 
 // Run axe on everything inside `selector` and return its violations as short

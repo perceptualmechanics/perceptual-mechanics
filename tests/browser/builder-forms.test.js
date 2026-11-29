@@ -8,17 +8,14 @@
 // passing when the books change, until the page and the rules disagree.
 import { describe, test, expect, beforeAll, afterAll } from 'vitest';
 import { readFileSync } from 'node:fs';
-import { rulebook, character } from '../../src/euphonia/euphonia.character.js';
-import { decode } from '../../src/euphonia/euphonia.build.js';
 import { open, axe, PHONE, DESKTOP } from './page.js';
+import { rules as rulesFor, stateOf } from './rules.js';
 
 // --- What the rules say about this build, worked out in Node ---------------
-const read = name => JSON.parse(readFileSync(new URL(`../../src/euphonia/euphonia.${name}.json`, import.meta.url), 'utf8'));
-const book = rulebook(read('srd'), read('classes'), read('characters'), read('subclasses'), read('items').data);
 // The fixture is a builder link: /euphonia/?c=<the build, encoded>#builder.
 const link = readFileSync(new URL('../fixtures/revelator-20.url', import.meta.url), 'utf8').trim();
-const state = decode(new URLSearchParams(link.split('?')[1].split('#')[0]).get('c'));
-const rules = character(book, state);
+const state = stateOf(link);
+const rules = rulesFor(state);
 const journey = rules.walkedChoices[0]; // Soul's Journey: one Revelation the Revelator has walked
 
 // --- The checks, once at each width -----------------------------------------
