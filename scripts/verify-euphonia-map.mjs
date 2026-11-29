@@ -679,14 +679,18 @@ export function verifyEuphoniaMap({ mount = mounting, world = worldData(), fixtu
   // the mount or the window's edge. A turning shape sometimes brings two
   // realms into line, and then a name waits, as the Wheel's do above a
   // phone's open sheet: in a window wider than tall, none ever does; in one
-  // taller than wide, at most two at once (measured worst: one at 768x900,
-  // two on a phone). How long the longest waits is reported, not held: it
-  // depends on how finely the turn is sampled, and its worst is a phone
-  // looking straight down at a pole. On the world's face, no two names'
+  // taller than wide, at most one at a time (measured: only on phones, the
+  // eye at the equator or below, where the Plenum is seen nearly edge on).
+  // How long the longest waits is reported, not held: it depends on how
+  // finely the turn is sampled. On the world's face, no two names'
   // glyphs within a line, on the sphere, so no turn can bring them together.
   const remOf = kind => (kind === 'road' ? WHEEL_SMALL_REM : WHEEL_REALM_REM), NAME_W = (t, kind) => t.length * NAME_EM * remOf(kind) * REM;
-  const MERIDIANS = Array.from({ length: 12 }, (_, i) => 30 * i), EYES_SEEN = [-90, -45, 0, mounting.EYE, 45, 90], OWN_TURNS = 24, MOST_WAITING = 2;
-  let plenumFrames = 0, faceLettered = 0, waitedMost = 0, waitedLongest = 0;
+  const MERIDIANS = Array.from({ length: 12 }, (_, i) => 30 * i), EYES_SEEN = [-90, -45, 0, mounting.EYE, 45, 90], OWN_TURNS = 24, MOST_WAITING = 1;
+  let plenumFrames = 0, faceLettered = 0, waitedMost = 0, waitedLongest = 0, uprightWorst = 0, centreWorst = 0;
+  // Turned with the globe, the Plenum keeps about the world: the Middle World
+  // upright through it, and the realms' centre on it, which the surface puts
+  // there to Float32's precision (6e-8; the realms are stored in it).
+  const UPRIGHT = 1e-12, CENTRE = 1e-6;
   for (const [W, H] of sizes) for (const dpr of [1, 2]) {
     const m = REALM_REACH_REM * REM, f = P.PLENUM_GLOBE * Math.min(W - 2 * m, H - 2 * m) / (2 * mounting.MERIDIAN.outer);
     const view = { cx: W / 2 * dpr, cy: H / 2 * dpr, k: f * dpr }, frame = { view, rim: { x: (W / 2 - m) / f, y: (H / 2 - m) / f }, origin: mounting.MERIDIAN.outer };
@@ -695,7 +699,10 @@ export function verifyEuphoniaMap({ mount = mounting, world = worldData(), fixtu
     for (const lon of dpr === 1 ? MERIDIANS : [0]) for (const lat0 of dpr === 1 ? EYES_SEEN : [mounting.EYE]) {
       const kept = new Map(), waiting = new Map();
       for (let i = 0; i < OWN_TURNS; i++) {
-        const own = 2 * Math.PI * i / OWN_TURNS, rows = P.withGlobe(P.plenumRows(own), { lon0: lon, lat0 }, 0);
+        const own = 2 * Math.PI * i / OWN_TURNS, { spin, eye } = P.withGlobe({ lon0: lon, lat0 }, 0, mounting.EYE), rows = P.plenumRows(own + spin, eye);
+        for (let a = 0; a < geo.axis.length; a += 4) uprightWorst = Math.max(uprightWorst, Math.abs(P.dot(rows[0], geo.axis.subarray(a, a + 4))) / reach);
+        const mid = k => geo.realms.reduce((s, r) => s + P.dot(rows[k], r.p), 0) / geo.realms.length;
+        centreWorst = Math.max(centreWorst, Math.hypot(mid(0), mid(1)) / reach);
         const names = P.plenumNames(geo, found, rows, frame, reach, WHEEL_REALMS, 0);
         const placed = P.placeNames(names, P.nameFrame(W * dpr, H * dpr, view, REM, dpr), n => ({ w: NAME_W(n.text, n.kind) * dpr, h: remOf(n.kind) * REM * dpr * NAME_LINE }), kept), got = [...placed.values()];
         plenumFrames++;
@@ -716,14 +723,16 @@ export function verifyEuphoniaMap({ mount = mounting, world = worldData(), fixtu
     }
     // Small capitals, measured as the Wheel's realms are above.
     const glyphs = (text, px) => [...text].map(() => px * NAME_EM * 0.72);
-    const fit = P.faceFit(P.faceNames(found, mounting.EYE), view.k, dpr, glyphs, px => found.roads.reduce((sum, r) => sum + glyphs(r.earthEnd, px * 0.92).reduce((x, y) => x + y, 0) + px, 0));
+    const fit = P.faceFit(P.faceNames(found, mounting.EYE), view.k, dpr, glyphs);
     const face = [];
     for (const n of fit.list) P.onGreatCircle(n.c, n.t, glyphs(n.text, fit.size).map(w => w / view.k)).forEach(gl => face.push([n.text, ...gl.p.map(v => view.k * v)]));
     const clash = P.clashes(face, fit.size);
     if (clash.length) fail(`the Plenum at ${W}x${H}: on the world's face, ${clash[0]} meet`);
     if (fit.list.length) faceLettered++;
   }
-  plenumSummary = (`the Plenum at degree ${found.degree}; ${geo.realms.length} realms on the surface within ${surfaceWorst.toExponential(0)}, shadows within ${bearingWorst.toExponential(0)}° of their bearings; ${found.roads.length} roads lifted, arriving within ${arrivalWorst.toExponential(1)}; ${boundaryPlanes.length} planes on the boundary, no realm within it (nearest ${(realmNearest / outermost).toFixed(2)}× its depth); names held through ${plenumFrames} frames as the globe turns (at most ${waitedMost} waiting at once, none for more than ${waitedLongest} of ${OWN_TURNS} steps), the face lettered at ${faceLettered} of ${sizes.length * 2} sizes`);
+  if (uprightWorst > UPRIGHT) fail(`the Plenum: turned with the globe, the Middle World leans ${uprightWorst.toExponential(1)} of its reach off the world's axis`);
+  if (centreWorst > CENTRE) fail(`the Plenum: turned with the globe, the realms' centre strays ${centreWorst.toExponential(1)} of its reach from the world`);
+  plenumSummary = (`the Plenum at degree ${found.degree}; ${geo.realms.length} realms on the surface within ${surfaceWorst.toExponential(0)}, shadows within ${bearingWorst.toExponential(0)}° of their bearings; ${found.roads.length} roads lifted, arriving within ${arrivalWorst.toExponential(1)}; ${boundaryPlanes.length} planes on the boundary, no realm within it (nearest ${(realmNearest / outermost).toFixed(2)}× its depth); about the world through ${plenumFrames} frames as the globe turns (the Middle World upright within ${uprightWorst.toExponential(0)}, the realms' centre within ${centreWorst.toExponential(0)}), its names held (at most ${waitedMost} waiting at once, none for more than ${waitedLongest} of ${OWN_TURNS} steps), the face lettered at ${faceLettered} of ${sizes.length * 2} sizes`);
   }
 
   const log = problems.length

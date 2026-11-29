@@ -87,28 +87,15 @@ function cubicBezier(css) {
 
 const regions = places.regions.map(regionShape);
 
-// Where names would print over each other, the larger region's goes first
-// (its places spread furthest), and each after it tries its own spot, then
-// just below or just above the name in its way, moving at most its own
-// height; a name that fits none of them, or wouldn't lie whole on the
-// globe's face (inside its limb), isn't drawn at this size. A name may print
-// across the meridian ring, thin brass under its halo. Zooming in makes room, and every region's
-// chapter is in the panel's contents. Boxes are centred on (x, y), with
-// each name measured once per type size: reading the layout back each frame
-// would lay out the whole page each time. Lettered names, bare type with no
-// button round them, keep an em clear of each other side by side: closer
-// than a word space (a quarter em), two names read as one.
+// Each name stays where it's anchored and turns with the globe, over any
+// other name in its way: a name that stepped aside for another would jump
+// and blink as the globe turned. It's drawn while it lies whole on the
+// globe's face (inside its limb, clear of the open panel). A name may print
+// across the meridian ring, thin brass under its halo. Boxes are centred on
+// (x, y), with each name measured once per type size: reading the layout
+// back each frame would lay out the whole page each time.
 function place(boxes, open) {
-  const placed = [];
-  const blockerOf = b => placed.find(o => Math.abs(b.x - o.x) < (b.w + o.w) / 2 + Math.max(b.clear ?? 0, o.clear ?? 0) && Math.abs(b.y - o.y) < (b.h + o.h) / 2);
-  const inside = b => [[-1, -1], [1, -1], [-1, 1], [1, 1]].every(([sx, sy]) => open(b.x + sx * b.w / 2, b.y + sy * b.h / 2));
-  for (const b of [...boxes].sort((a, c) => c.spread - a.spread)) {
-    const blocker = blockerOf(b);
-    const tries = blocker ? [1, -1].map(side => blocker.y + side * (blocker.h + b.h) / 2) : [b.y];
-    const y = tries.find(t => Math.abs(t - b.anchorY) <= b.h && !blockerOf({ ...b, y: t }) && inside({ ...b, y: t }));
-    b.shown = y !== undefined;
-    if (b.shown) { b.y = y; placed.push(b); }
-  }
+  for (const b of boxes) b.shown = [[-1, -1], [1, -1], [-1, 1], [1, 1]].every(([sx, sy]) => open(b.x + sx * b.w / 2, b.y + sy * b.h / 2));
 }
 
 // The moon's face on a unit disc: the lit limb is a half circle and the
@@ -177,13 +164,15 @@ export async function initMap(stage) {
   // grid joins it when it arrives. Without WebGL2, that one canvas draws it
   // all in 2D.
   const layer = () => Object.assign(document.createElement('canvas'), { className: 'map-layer' });
-  const backCanvas = layer(), globeCanvas = layer(), faceCanvas = layer();
-  for (const c of [backCanvas, globeCanvas, faceCanvas]) c.setAttribute('aria-hidden', 'true');
+  const backCanvas = layer(), globeCanvas = layer(), faceCanvas = layer(), rimCanvas = layer();
+  for (const c of [backCanvas, globeCanvas, faceCanvas, rimCanvas]) c.setAttribute('aria-hidden', 'true');
   let globe = null;
   try { globe = createGlobe(globeCanvas, world, colors, subsolar(instant).obliquity); } catch (err) { console.warn(`The globe falls back to 2D: ${err.message}`); }
   // The Plenum's lettering lies on the world, over the globe and under the
-  // mount's front; in 2D the one canvas holds both, and it goes over that.
+  // mount's front, the earth ends about the limb over the planes; in 2D the
+  // one canvas holds both, and they go over that.
   if (globe) canvas.before(faceCanvas); else canvas.after(faceCanvas);
+  faceCanvas.after(rimCanvas);
   if (globe) {
     faceCanvas.before(backCanvas, globeCanvas);
     fetch(reliefUrl).then(r => r.arrayBuffer()).then(bytes => { globe.grid(bytes); g.baseKey = ''; redraw(); });
@@ -196,9 +185,10 @@ export async function initMap(stage) {
   // The Plenum in the Wheel's place while a Revelator is in view: the globe
   // steps back as it unfolds and comes forward as it flattens, and the
   // Wheel's drawing comes up over its last stage.
-  const plenum = createPlenum(plenumCanvas, faceCanvas, {
+  const plenum = createPlenum(plenumCanvas, faceCanvas, rimCanvas, {
     wheel, found: plenumFound, colors, top: document.querySelector('.euphonia-top'),
     onFlat: flat => { g.step = PLENUM_GLOBE + (1 - PLENUM_GLOBE) * smoothstep(Math.min(1, flat)); if (g.cssWidth) { placeRim(); clampZoom(); } redraw(); },
+    rendering: () => frame !== 0,
   });
 
   // The labels: one button per region, at its places' mean while the globe
@@ -595,7 +585,7 @@ export async function initMap(stage) {
     // Wheel is drawn only once the world stands at its full size again.
     const framing = `${g.width}x${g.height}|${g.dpr}|${g.typeSet}|${g.cover}|${g.step}`;
     if (framing !== g.plenumKey) {
-      for (const c of [plenumCanvas, faceCanvas]) { c.width = g.width; c.height = g.height; }
+      for (const c of [plenumCanvas, faceCanvas, rimCanvas]) { c.width = g.width; c.height = g.height; }
       const [ax, ay] = anchor(), f = fit();
       plenum.setFrame({ view: { cx: ax * g.dpr, cy: ay * g.dpr, k: f * g.dpr }, rim: g.rim, dpr: g.dpr, rem: g.rem, font, smallCaps: currentTheme().smallCaps });
       g.plenumKey = framing;
@@ -711,26 +701,27 @@ export async function initMap(stage) {
     regions.forEach((r, k) => {
       if (!faces(v, r.centre)) { g.buttons[k].hidden = true; return; }
       const [x, y] = project([r.centre.lon, r.centre.lat]);
-      boxes.push({ k, x, y, anchorY: y, spread: r.spread, ...g.labelSizes[k] });
+      boxes.push({ k, x, y, ...g.labelSizes[k] });
     });
     // The circles' names, only on the whole globe, left-aligned just above
-    // their lines; below every region's name in priority.
+    // their lines.
     const eps = subsolar(instant).obliquity;
     [0, eps, -eps, 90 - eps, eps - 90].forEach((lat, k) => {
       const p = { lon: g.lon0 - CIRCLE_NAME_WEST, lat };
       // While the Plenum shows, the world's surface is the boundary's, lettered
       // with its planes, and the circles' names give way to them.
       if (g.zoom !== 1 || plenum.flat < 1 || !faces(v, p)) { g.circleNames[k].hidden = true; return; }
-      const [x, y] = project([p.lon, p.lat]), { w, h, em } = g.circleSizes[k];
-      boxes.push({ circle: k, x: x + w / 2, y: y - h / 2, anchorY: y - h / 2, spread: -1, w, h, clear: em });
+      const [x, y] = project([p.lon, p.lat]), { w, h } = g.circleSizes[k];
+      boxes.push({ circle: k, x: x + w / 2, y: y - h / 2, w, h });
     });
-    // The book's names, last of all.
+    // The book's names.
     lettered.forEach(({ at: p, region: r, sea }, k) => {
       if (!r || g.zoom < regionZoom(r) || !faces(v, p)) { g.bookNames[k].hidden = true; return; }
-      const [x, y] = project([p.lon, p.lat]), { w, h, em } = g.bookNameSizes[k];
-      // Seaward as the globe now turns: the side of the town the sea lies on.
-      const side = sea ? Math.sign(project([sea.lon, sea.lat])[0] - x) : 0;
-      boxes.push({ bookName: k, x: x + side * w / 2, y, anchorY: y, spread: -2, w, h, clear: em });
+      const [x, y] = project([p.lon, p.lat]), { w, h } = g.bookNameSizes[k];
+      // Seaward: the side of the town the sea lies on, east or west, which
+      // on the globe's face is always right or left however it turns.
+      const side = sea ? Math.sign(((sea.lon - p.lon) % 360 + 540) % 360 - 180) : 0;
+      boxes.push({ bookName: k, x: x + side * w / 2, y, w, h });
     });
     place(boxes, open);
     for (const { k, circle, bookName, x, y, shown } of boxes) {
@@ -853,7 +844,7 @@ export async function initMap(stage) {
     g.margin = REALM_REACH_REM * rem;
     g.cover = sheetCover();
     placeRim();
-    const measure = b => { b.hidden = false; return { w: b.offsetWidth, h: b.offsetHeight, em: parseFloat(getComputedStyle(b).fontSize) }; };
+    const measure = b => { b.hidden = false; return { w: b.offsetWidth, h: b.offsetHeight }; };
     g.labelSizes = g.buttons.map(measure);
     g.circleSizes = g.circleNames.map(measure);
     g.bookNameSizes = g.bookNames.map(measure);

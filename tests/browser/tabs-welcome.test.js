@@ -1,0 +1,83 @@
+// The Euphonia page's three tabs (the Reading, the Globe, the character
+// builder): their order, the addresses that open each one, and the keyboard
+// moves a tab list should have (arrows, Home, End). Then the welcome page.
+import { describe, test, expect, afterEach } from 'vitest';
+import { open, axe, PHONE, DESKTOP } from './page.js';
+import { data } from './rules.js';
+
+// What the tabs look like right now: their order, which is selected, which
+// panels show, and the address.
+const tabState = page => page.evaluate(() => ({
+  order: [...document.querySelectorAll('[role=tab]')].map(t => t.id),
+  selected: document.querySelector('[role=tab][aria-selected=true]')?.id,
+  showing: [...document.querySelectorAll('[role=tabpanel]')].filter(p => !p.hidden).map(p => p.id),
+}));
+
+describe.each([['phone', PHONE], ['desktop', DESKTOP]])('the tabs on a %s', (_, size) => {
+  // afterEach runs after every test in this block: here, closing its tab.
+  let close;
+  afterEach(() => close?.());
+  const at = async hash => {
+    const o = await open(`/euphonia/${hash}`, size);
+    close = o.close;
+    await o.page.waitForSelector('.euphonia-tabs:not([hidden])');
+    return o;
+  };
+
+  test('the Reading comes first, then the Globe, then the builder', async () => {
+    const { page } = await at('');
+    expect((await tabState(page)).order).toEqual(['tab-reading', 'tab-map', 'tab-builder']);
+  });
+
+  test.each([
+    ['a region\'s address opens the Globe', '#europe', 'tab-map', 'map-figure'],
+    ['#builder opens the builder', '#builder', 'tab-builder', 'character-builder'],
+    ['#reading opens the Reading', '#reading', 'tab-reading', 'the-reading'],
+  ])('%s', async (_, hash, tab, panel) => {
+    const { page } = await at(hash);
+    const s = await tabState(page);
+    expect(s.selected).toBe(tab);
+    expect(s.showing).toContain(panel);
+  });
+
+  test('arrows, Home and End move along the tabs, wrapping round, and select as they go', async () => {
+    const { page } = await at('#reading');
+    await page.focus('#tab-reading');
+    const moves = [];
+    for (const key of ['ArrowRight', 'ArrowRight', 'ArrowRight', 'ArrowLeft', 'End', 'Home']) {
+      await page.keyboard.press(key);
+      moves.push(await page.evaluate(() => [document.activeElement.id, document.querySelector('[role=tab][aria-selected=true]').id]));
+    }
+    // Each move: focus and selection land on the same tab.
+    expect(moves.map(([focus]) => focus)).toEqual(['tab-map', 'tab-builder', 'tab-reading', 'tab-builder', 'tab-builder', 'tab-reading']);
+    expect(moves.every(([focus, selected]) => focus === selected)).toBe(true);
+  });
+
+  test('the top bar takes the Globe\'s dress only on the Globe', async () => {
+    const { page } = await at('#reading');
+    const dressed = () => page.$eval('.euphonia-top', t => !t.classList.contains('is-builder'));
+    await page.click('#tab-map');
+    await page.waitForFunction(() => !document.querySelector('.euphonia-top').classList.contains('is-builder'));
+    expect(await dressed()).toBe(true);
+    await page.click('#tab-reading');
+    await page.waitForFunction(() => document.querySelector('.euphonia-top').classList.contains('is-builder'));
+    expect(await dressed()).toBe(false);
+  });
+});
+
+describe.each([['phone', PHONE], ['desktop', DESKTOP]])('the welcome page on a %s', (_, size) => {
+  const welcome = data('welcome').data;
+
+  test('"More about Euphonia" holds the whole welcome, and the colophon points to it', async () => {
+    const { page, errors, close } = await open('/euphonia/#welcome', size);
+    try {
+      await page.waitForSelector('[data-page=welcome]:not([hidden])');
+      // One paragraph for each of the book's opening and world paragraphs.
+      expect(await page.$$eval('.welcome-more p', ps => ps.length)).toBe(welcome.opening.length + welcome.world.length);
+      const colophon = await page.$eval('.colophon', c => ({ paragraphs: c.querySelectorAll('p').length, toWelcome: !!c.querySelector('a[href="#welcome"]') }));
+      expect(colophon).toEqual({ paragraphs: 1, toWelcome: true });
+      expect(await axe(page, 'body')).toEqual([]);
+      expect(errors).toEqual([]);
+    } finally { await close(); }
+  });
+});
