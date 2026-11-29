@@ -619,10 +619,10 @@ export function verifyEuphoniaBuilder({ engine = defaultEngine, srd = read('srd'
   if (!(suitAc && lionskin?.armor?.name === 'Powered Suit' && lionskin.armor.madeFrom === 'Scale Mail' && !lionskin.shield && lionskin.armorClass.ac === suitAc && lionskin.training.includes('Heavy') && lionskin.stealthDisadvantage))
     fail(`a Lionskin wears ${JSON.stringify(lionskin && { armor: lionskin.armor?.name, madeFrom: lionskin.armor?.madeFrom, shield: lionskin.shield, ac: lionskin.armorClass, training: lionskin.training })}, not its suit at ${suitAc} without a Shield`);
   const chirurgeon = run(someone([{ class: 'Physician', level: 3, subclass: 'Chirurgeon' }]), 'Chirurgeon 3');
-  const theatre = featureText('Physician', 'Chirurgeon', 'Theatre Training').match(/following Martial weapons: (.+?)\./)?.[1].replace(/\bthe /g, '').split(/,\s*(?:and\s+)?|\s+and\s+/) ?? [];
+  const theatre = featureText('Physician', 'Chirurgeon', 'Theater Training').match(/following Martial weapons: (.+?)\./)?.[1].replace(/\bthe /g, '').split(/,\s*(?:and\s+)?|\s+and\s+/) ?? [];
   const missing = theatre.filter(n => !chirurgeon?.proficientWeapons.some(w => w.name === n));
   if (!theatre.length || missing.length || !['Medium', 'Shield'].every(t => chirurgeon?.training.includes(t)))
-    fail(`a Chirurgeon's Theatre Training: training ${chirurgeon?.training.join(', ')}; ${theatre.length ? `not proficient with ${missing.join(', ') || 'nothing missing'}` : 'its weapons aren\'t read'}`);
+    fail(`a Chirurgeon's Theater Training: training ${chirurgeon?.training.join(', ')}; ${theatre.length ? `not proficient with ${missing.join(', ') || 'nothing missing'}` : 'its weapons aren\'t read'}`);
   const carried = (lv, sub) => run(someone([{ class: 'Mhizha', level: lv, subclass: sub }]), `Mhizha ${lv} ${sub}`)?.equipment.carried?.map(x => x.name).join() ?? null;
   const CARRIED = [[1, '', 'Arc Gun'], [3, 'Mapmaker', 'Arc Gun,The Map'], [3, 'Gunner', 'Arc Gun']];
   for (const [lv, sub, want] of CARRIED) if (carried(lv, sub) !== want) fail(`a Mhizha ${lv}${sub ? ` ${sub}` : ''} carries ${carried(lv, sub)}, not ${want}`);
@@ -819,7 +819,7 @@ export function verifyEuphoniaBuilder({ engine = defaultEngine, srd = read('srd'
     const plain = { ...someone([{ class: 'Fighter', level: 1 }]), species: sp.name, option, originFeats: {} };
     const r = run({ ...plain, spellAbilities: knack ? { [`${sp.name} ${knack.name}`]: 'Wisdom' } : {} }, `${sp.name} (${option})`);
     const strandText = sp.strands.find(x => x.name === strand)?.traits.map(t => t.text).join(' ') ?? '';
-    const resisted = row?.Resistance ?? strandText.match(/You have Resistance to (\w+) damage/)?.[1];
+    const resisted = row?.Resistance?.match(/^\w+/)?.[0] ?? strandText.match(/You have Resistance to (\w+) damage/)?.[1];
     const said = row ? Object.values(row).slice(1).join(' ') : '';
     const speed = +(said.match(/Your Speed is (\d+) feet/)?.[1] ?? sp.speed.match(/^\d+/)[0]), dark = said.match(/Darkvision with a range of (\d+) feet/)?.[1];
     if (!(r && resisted && r.defenses.resistances.includes(resisted) && r.speed === speed && (!/Swim Speed equal to your Speed/.test(said) || r.speeds.Swim === speed) && (!dark || r.senses.Darkvision === +dark)))

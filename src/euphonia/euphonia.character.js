@@ -2279,11 +2279,13 @@ export function character(book, state) {
   // shirt, you have …" is said of the shirt on).
   const itemSayings = inUse.flatMap(i => standing(i.text.replace(/(^|\. |\n- |\n)While (?:you (?:wear|hold|are attuned to)|wearing|holding) (?:it|them|the [\w’' ]+?), (\w)/g, (m, lead, c) => lead + c.toUpperCase())));
   const defenseSources = [...traitSayings.map(x => ({ x })), ...itemSayings.map(x => ({ x })), ...features.flatMap(f => sayings(f).map(x => ({ f, x })))];
+  // A row may gloss its type ("Thunder (the ground's voice)"); the type is the word it opens with.
+  const rowResisted = optionRow?.Resistance?.match(/^\w+/)?.[0];
   for (const { f, x } of defenseSources) {
     if (/\bwhile (?:your|you)\b|\bwhile in\b/.test(x) || !/\b[Yy]ou (?:have|gain|are immune)\b/.test(x)) continue;
     for (const m of x.matchAll(/\b(Resistance|Immunity) to ((?:[A-Z]\w+(?:,? (?:and |or )?)?)+) damage\b/g)) list(m[2]).filter(t => book.damageTypes.includes(t)).forEach(t => defenses[m[1] === 'Resistance' ? 'resistances' : 'immunities'].add(t));
     if (/Resistance to the damage type determined by your Draconic Ancestry/.test(x) && optionRow?.['Damage Type']) defenses.resistances.add(optionRow['Damage Type']);
-    if (/\bResistance to its damage type\b/.test(x) && book.damageTypes.includes(optionRow?.Resistance)) defenses.resistances.add(optionRow.Resistance);
+    if (/\bResistance to its damage type\b/.test(x) && book.damageTypes.includes(rowResisted)) defenses.resistances.add(rowResisted);
     if (f && /Resistance to that damage type\b/.test(x) && typeChosen(f)) defenses.resistances.add(typeChosen(f));
     for (const m of x.matchAll(/\b(?:Immunity to|immune to) (?:disease and to )?the ((?:[A-Z]\w+(?:,? (?:and )?)?)+) conditions?\b/g)) list(m[1]).forEach(c => defenses.conditionImmunities.add(c));
     for (const m of x.matchAll(/Advantage on saving throws you make to avoid or end the (\w+) condition/g)) defenses.conditionAdvantages.add(m[1]);
