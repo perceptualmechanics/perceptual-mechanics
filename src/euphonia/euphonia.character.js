@@ -24,7 +24,10 @@ function pricesOf(item) {
 // without.
 function classGearRules({ rules, without }) {
   const text = lead => rules.find(r => r.lead === lead)?.text ?? '';
-  const ahead = NUMBERS.indexOf(text('When it arrives').match(/arrives (\w+) rarit(?:y|ies) ahead/)?.[1]);
+  // "arrives one rarity ahead", or "the row … that gives the rarity one step
+  // below its own".
+  const said = text('When it arrives').match(/arrives (\w+) rarit(?:y|ies) ahead|gives the rarity (\w+) steps? below its own/);
+  const ahead = NUMBERS.indexOf(said?.[1] ?? said?.[2]);
   if (ahead < 1) throw new Error(`Class gear: "${text('When it arrives')}" doesn't say how far ahead it arrives`);
   if (!/^A Shield goes only to a character with Shield training\b/.test(text('Shields'))) throw new Error(`Class gear: "${text('Shields')}" isn't the Shield rule`);
   return { ahead, without };

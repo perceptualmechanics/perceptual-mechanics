@@ -2,8 +2,8 @@
  "provenance": {
   "source": "Euphonia.md",
   "master": "~/Documents/euphonia/Euphonia.md",
-  "sha256": "c38227678dbd281aa44cf15c56144ab2eca65504b0236b98807f196c634f3bf7",
-  "modified": "2026-11-25T11:50:12-05:00",
+  "sha256": "188dfdf9775ed6e0a9eac4705cf0257ddaae121b78e60cec60f5096b29553cb7",
+  "modified": "2026-11-28T19:56:45-05:00",
   "exporter": "class-kit/site_export.py",
   "exporter_version": 42,
   "rules": {
@@ -34,7 +34,7 @@
   "regions": [
    {
     "region": "Europe",
-    "intro": "Each of the setting's own people here stands in the place where a party meets them, with what they want and how a table uses them. The cast of the Great Game and the Venice Job comes first. Each has a pregen sheet except Máhte Ingá, Dorka Lakatos, Zofia Lipska and Don Gaspar de Rojas. The sheets are on the site, perceptualmechanics.com/euphonia.",
+    "intro": "The cast of the Great Game and the Venice Job comes first. Máhte Ingá, Dorka Lakatos, Zofia Lipska, Don Gaspar de Rojas and Avdotya Fyodorova have no pregen sheet.",
     "people": [
      {
       "name": "Ser Marin Zorzi",
@@ -148,7 +148,7 @@
      },
      {
       "name": "Kit Harrow",
-      "text": "The Sharper of the pair called the Sharper and the Wit: a Cavalier baronet's daughter who plays hazard at the Groom Porter's in winter and the card rooms of Tunbridge Wells in August. She wants her father's estate back or, failing that, to be owed more than anyone in England. A player character as written, an ally or a rival.",
+      "text": "The Sharper of the pair called the Sharper and the Wit (below). She wants her father's estate back or, failing that, to be owed more than anyone in England. A player character as written, an ally or a rival.",
       "at": {
        "name": "London",
        "modern": "London",
@@ -159,7 +159,7 @@
      },
      {
       "name": "Ned Ashcombe",
-      "text": "The Wit: Kit Harrow's husband, a Royalist colonel's younger son whose lampoons all London sings and whose couplets are signals to her across the room. He wants the place at court the Restoration promised his father's son, on terms that don't cost him Kit. A player character as written, an ally or a rival.",
+      "text": "The Wit, Kit Harrow's husband (below). He wants the place at court the Restoration promised his father's son, on terms that don't cost him Kit. A player character as written, an ally or a rival.",
       "at": {
        "name": "London",
        "modern": "London",
@@ -225,7 +225,7 @@
      },
      {
       "name": "Étaín of the Ford",
-      "text": "A wild elf of the Bordermarches, the shifting country where the Hidden Realm and the world overlap, who has ridden with the Wild Hunt since before the parish churches were built. A village meets her at the ford below it on the first dark night after Samhain, hounds ahead of her, her body turned in its skin by the ríastrad. She has never been able to throw away a child's wooden horse from a raid three hundred years ago, and wants to know whose it was. A villain for a game on the Border, or a foil someone patient could talk to in the light half.",
+      "text": "An Irish elf of the Bordermarches, the shifting country where the Hidden Realm and the world overlap, who has ridden with the Wild Hunt since before the parish churches were built. A village meets her at the ford below it on the first dark night of winter, hounds ahead of her, her body turned in its skin by the ríastrad. She has never been able to throw away a child's wooden horse from a raid three hundred years ago, and wants to know whose it was. A villain for a game on the Border, or a foil someone patient could talk to in the light half.",
       "at": {
        "name": "the ford",
        "modern": "Chester",
@@ -269,7 +269,7 @@
      },
      {
       "name": "Máhte Ingá",
-      "text": "A noaidi of the Lule Sámi: Ingá, Máhtte's daughter, who reads the drum for three *siidas*, the herding communities of her district. A party meets her at the winter market at Jokkmokk, where the crown's bailiff takes the tax and the priest counts who came to church. A priest took her uncle's drum to a cabinet in Stockholm, and she will read the drum for a party's road in exchange for word of where it is now. A guide and an ally in the north; to the hunts, what she does is unlicensed magic.",
+      "text": "A *noajdde* of the Lule Sámi (in Northern Sámi, *noaidi*): Ingá, Máhtte's daughter, who reads the drum for three *siidas*, the herding communities of her district. A party meets her at the winter market at Jokkmokk, where the crown's bailiff takes the tax and the priest counts who came to church. A priest took her uncle's drum to a cabinet in Stockholm, and she will read the drum for a party's road in exchange for word of where it is now. A guide and an ally in the north; to the hunts, what she does is unlicensed magic.",
       "at": {
        "name": "Jokkmokk",
        "modern": "Kiruna",
@@ -277,6 +277,17 @@
       },
       "place": "Jokkmokk",
       "anchor": "place-europe-jokkmokk"
+     },
+     {
+      "name": "Avdotya Fyodorova",
+      "text": "An Old Believer widow who keeps a press in a cellar behind the Kitai-gorod market and prints the old service books the councils of 1666–67 condemned. Find her by asking the icon sellers for the right number of fingers. She wants a cartload of books to reach the Solovetsky monks, who have shut their gates on the tsar's men, before the White Sea freezes. A patron for a smuggling run, and a danger to any party that carries the tsar's license.",
+      "at": {
+       "name": "Moscow",
+       "modern": "Moscow",
+       "country": "Russia"
+      },
+      "place": "Moscow",
+      "anchor": "place-europe-moscow"
      }
     ],
     "places": [
@@ -461,7 +472,7 @@
        "country": "United Kingdom"
       },
       "anchor": "place-europe-the-welsh-border",
-      "text": "Border country: the Hidden wait at the parish edge (The Lay of the Land), every parish has its Hidden Killer and in England the Wild Hunt rides as Herne the Hunter (The Hidden Here).",
+      "text": "Border country: the Hidden wait at the parish edge (The Lay of the Land), every parish has its Hidden Killer, and the Wild Hunt rides as Herne the Hunter on the English side and as Gwyn ap Nudd's hunt on the Welsh, with the Cŵn Annwn, the hounds of the otherworld, running ahead (The Hidden Here).",
       "people": [
        "Étaín of the Ford",
        "Morfudd Prys"
@@ -505,12 +516,25 @@
       "people": [
        "Máhte Ingá"
       ]
+     },
+     {
+      "name": "Moscow",
+      "place": {
+       "name": "Moscow",
+       "modern": "Moscow",
+       "country": "Russia"
+      },
+      "anchor": "place-europe-moscow",
+      "text": "The tsar's city, with the German Suburb outside its walls for foreigners, and a church splitting over how to cross oneself (Who Holds Power; What's Happening in 1668).",
+      "people": [
+       "Avdotya Fyodorova"
+      ]
      }
     ]
    },
    {
     "region": "Mutapa and the Indian Ocean",
-    "intro": "Each of the setting's own people here stands in the place where a party meets them, with what they want and how a table uses them. The cast of the Great Game and the Monsoon Road comes first. Each has a pregen sheet. The sheets are on the site, perceptualmechanics.com/euphonia.",
+    "intro": "The cast of the Great Game and the Monsoon Road comes first.",
     "people": [
      {
       "name": "Simbarashe Moyo",
@@ -569,7 +593,7 @@
      },
      {
       "name": "Nyarai Soko",
-      "text": "Master of the Mhizha Guild, who swept the great artificer's floor at fourteen and wrote down how he did things so that others could, which he has never quite forgiven. Find her at the guild hall in Sofala on entry day, reading each new journeyman's name aloud twice. She wants the guild's method written down so completely that it no longer needs Simbarashe, and she wants him to say she was right. A patron or foil, whose stamp is on every piece the guild sells.",
+      "text": "Master of the Mhizha Guild, who swept the great artificer's floor at fourteen and wrote down how he did things so that others could learn them. Find her at the guild hall in Sofala on entry day, reading each new journeyman's name aloud twice. She wants the guild's method written down so completely that it no longer needs Simbarashe, and she wants him to say she was right. A patron or foil, whose stamp is on every piece the guild sells.",
       "at": {
        "name": "Sofala",
        "modern": "Beira",
@@ -602,7 +626,7 @@
      },
      {
       "name": "Tsitsi",
-      "text": "The go-between at Hoerikwaggo, a Khoekhoe woman of twenty-five raised in the harbor town. Find her on the harbor steps when a ship comes in, translating for everyone at once, every word exact except, now and then, one. The town calls her Tsitsi, Shona for mercy; her own name she keeps to herself, and what she wants is her people's grazing, cattle and terms kept, whatever flag is in the bay. A contact or ally, owned by none of the parties who think they own her. In our history the go-between at the Cape was Krotoa, who lost her husband in 1668 and her place the year after.",
+      "text": "The go-between at Hoerikwaggo, a Khoekhoe woman of twenty-five raised in the harbor town. Find her on the harbor steps when a ship comes in, translating for everyone at once, every word exact except, now and then, one. The town calls her Tsitsi, Shona for mercy; her own name she keeps to herself, and what she wants is her people's grazing, cattle and terms kept, whatever flag is in the bay. A contact or ally, owned by none of the parties who think they own her. The San who come down from the mountains to trade ostrich-shell beads and honey deal through her and no one else. In our history the go-between at the Cape was Krotoa, who lost her husband in 1668 and her place the year after.",
       "at": {
        "name": "Hoerikwaggo",
        "modern": "Cape Town",
@@ -635,7 +659,7 @@
      },
      {
       "name": "Rashid bin Khamis al-Ghafiri",
-      "text": "A Muscat dhow captain with the storm in his blood, an air elemental-blood (descended from an elemental that took a human shape and forgot) on his mother's side, who learned to tie winds into cord from her father on the Batinah coast. When the northeast monsoon brings the dhows in, he works every quay from Pate to Kilwa, selling fair winds by the knot to captains who swear they don't need them. A knot is a length of cord he has tied a wind into; untied aboard, it gives the ship a fair wind until he next sleeps. He wants to keep carrying dates and Gulf horses instead of guns for as long as the imam, Sultan bin Saif, lets him, and the imam's officers have started asking about his hold. A patron or rival on the Monsoon Road.",
+      "text": "A Muscat dhow captain with the storm in his blood, an air elemental-blood (descended from an elemental that took a human shape and forgot) on his mother's side, who learned to tie winds into cord from his mother's father on the Batinah coast. Muscat's mullahs call it the blowing on knots the Qur'an warns against (Sura al-Falaq), which is why he sells on the Swahili quays. When the northeast monsoon brings the dhows in, he works every quay from Pate to Kilwa, selling fair winds by the knot to captains who swear they don't need them. A knot is a length of cord he has tied a wind into; untied aboard, it gives the ship a fair wind, at full sail whatever the weather, until he next sleeps. He wants to keep carrying dates and Gulf horses instead of guns for as long as the imam, Sultan bin Saif, lets him, and the imam's officers have started asking about his hold. A patron or rival on the Monsoon Road.",
       "at": {
        "name": "Muscat",
        "modern": "Muscat",
@@ -734,11 +758,11 @@
    },
    {
     "region": "The Ottomans, Persia and the Horn",
-    "intro": "Each of the setting's own people here stands in the place where a party meets them, with what they want and how a table uses them. The Isfahan cast comes first (Farrokh, Golnar, Shushan Ghukasian, Khodadad, Khadijeh Khatun and Abbas-qoli): they are one cast and can be run as one adventure. Each has a pregen sheet. The sheets are on the site, perceptualmechanics.com/euphonia.",
+    "intro": "The Isfahan cast comes first (Farrokh, Golnar, Shushan Ghukasian, Khodadad, Khadijeh Khatun and Abbas-qoli): they are one cast and can be run as one adventure. Gutu Tola has no pregen sheet.",
     "people": [
      {
       "name": "Farrokh of Isfahan",
-      "text": "The pari-touched elf (see The Hidden Here), who went to a pari wedding at Nowruz, ate at the feast and came back three years later in the wedding robe, green silk gone sea-gray at the hems. After the evening prayer he sits in the corner of a coffeehouse off the Maidan, letting a water pipe bubble that he doesn't inhale. He wants the way back in and can't leave it alone. He can tell by looking who else has been to the wedding and come back, so the families of the taken find him: an ally or contact for the pari wedding (see Hooks).",
+      "text": "An elf of the pari's own people who had forgotten it (see The Hidden Here), and who went to a pari wedding at Nowruz as the groom, ate at the feast and came back three years later in the wedding robe, green silk gone sea-gray at the hems. After the evening prayer he sits in the corner of a coffeehouse off the Maidan, letting a water pipe bubble that he doesn't inhale. He wants the way back in and can't leave it alone. He can tell by looking who else has been to the wedding and come back, so the families of the taken find him: an ally or contact for the pari wedding (see Hooks).",
       "at": {
        "name": "Isfahan",
        "modern": "Isfahan",
@@ -880,6 +904,17 @@
       "anchor": "place-the-ottomans-persia-and-the-horn-gondar"
      },
      {
+      "name": "Gutu Tola",
+      "text": "An Oromo horse-trader from the gadaa country south of the Abbay, who sells mounts to the emperor's cavalry at the market below the castle and keeps a son in the royal camp as a pledge of good faith. In a few years his age-set takes its turn at governing, and he wants the son home before then. A contact, the party's way into Oromo country and the first to know when the emperor's horse is about to ride south.",
+      "at": {
+       "name": "Gondar",
+       "modern": "Gondar",
+       "country": "Ethiopia"
+      },
+      "place": "Gondar",
+      "anchor": "place-the-ottomans-persia-and-the-horn-gondar"
+     },
+     {
       "name": "Nafisa al-Qalyubiyya",
       "text": "A physician of al-Mansuri, the Cairo hospital that has taught at the bedside for nearly four hundred years, who runs its plague service and finds Lanternhall's fame puzzling. She noticed in 1651 what Lanternhall noticed, that a patient cured by magic catches the same fever again, and wants her notes read by someone in Basel who will take them seriously. A mentor or contact for any Physician.",
       "at": {
@@ -929,7 +964,7 @@
        "country": "Turkey"
       },
       "anchor": "place-the-ottomans-persia-and-the-horn-istanbul",
-      "text": "The Porte's city, where the Kadızadeli preachers condemn Sufi music, coffee and tobacco and the Mevlevi whirling has been banned since 1666 (Magic Here). Istanbul has a waqf for nearly everything (Life Here).",
+      "text": "The Porte's city, where the Kadızadeli preachers condemn Sufi music, coffee and tobacco (Magic Here). Istanbul has a waqf for nearly everything (Life Here).",
       "people": [
        "Mustafa Remzi Efendi",
        "Hafız Ömer",
@@ -961,7 +996,8 @@
       "text": "Yohannes I is building his capital here, and the council's decree moves Muslims and the Beta Israel out of the Christian quarters this year (Who Holds Power; Trouble Brewing). Gondar's food, its Meskel and its mahbär are in Life Here.",
       "people": [
        "Wäldä Mika'el",
-       "Wälättä Śellase"
+       "Wälättä Śellase",
+       "Gutu Tola"
       ]
      },
      {
@@ -994,7 +1030,7 @@
    },
    {
     "region": "West and Central Africa",
-    "intro": "Each of the setting's own people here stands in the place where a party meets them, with what they want and how a table uses them. Each has a pregen sheet. The sheets are on the site, perceptualmechanics.com/euphonia.",
+    "intro": null,
     "people": [
      {
       "name": "Akinwale",
@@ -1242,7 +1278,7 @@
    },
    {
     "region": "India",
-    "intro": "Each of the setting's own people here stands in the place where a party meets them, with what they want and how a table uses them. Surat, the Monsoon Road's port, comes first. Each has a pregen sheet. The sheets are on the site, perceptualmechanics.com/euphonia.",
+    "intro": "Surat, the Monsoon Road's port, comes first.",
     "people": [
      {
       "name": "Manekbai Parekh",
@@ -1504,7 +1540,7 @@
    },
    {
     "region": "East and Southeast Asia",
-    "intro": "Each of the setting's own people here stands in the place where a party meets them, with what they want and how a table uses them. Lu Qingxu, Gu Wenyuan, Shen Xuanji and Hu Lanxin come first, in Beijing: they are the cast of the Tomb Road, the tomb-robbing game in Adventures and Hooks. Each has a pregen sheet except Nang Bua. The sheets are on the site, perceptualmechanics.com/euphonia.",
+    "intro": "Lu Qingxu, Gu Wenyuan, Shen Xuanji and Hu Lanxin come first, in Beijing: they are the cast of the Tomb Road, the tomb-robbing game in Adventures and Hooks. Nang Bua has no pregen sheet.",
     "people": [
      {
       "name": "Lu Qingxu",
@@ -1619,7 +1655,7 @@
      },
      {
       "name": "Tachibana Chiyo",
-      "text": "A shrine priestess in a mountain province of Japan, an angel-touched divine-blood (Peoples, Divine-Bloods) born with the light in her, who is sent for when a child is lost at dusk (see The Hidden Here). She wants the province to send a second priestess before a child is lost on a night when she is already out. An ally for a child hidden by the kami, or by something that isn't one.",
+      "text": "A shrine priestess in a mountain province of Japan, a divine-blood touched at birth by a kami's messenger (the angel-touched strand, Peoples, Divine-Bloods), born with the light in her, who is sent for when a child is lost at dusk (see The Hidden Here). She wants the province to send a second priestess before a child is lost on a night when she is already out. An ally for a child hidden by the kami, or by something that isn't one.",
       "at": {
        "name": "the mountain shrine",
        "modern": "Tsuruoka",
@@ -1693,7 +1729,7 @@
        "country": "China"
       },
       "anchor": "place-east-and-southeast-asia-beijing",
-      "text": "The Manchus' capital since 1644 and the Astronomical Bureau's, where on 27–29 December the emperor will set Verbiest against Yang Guangxian to predict the noon shadow (What's Happening in 1668). The trials throw a calendar clerk out with a sealing date that doesn't add up, and the Tomb Road begins (Adventures and Hooks, The Tomb Road).",
+      "text": "The Manchus' capital since 1644 and the Astronomical Bureau's, where on 27–29 December the emperor will set Verbiest against Yang Guangxian to predict the noon shadow (What's Happening in 1668). A calendar clerk the trials will throw out has found a sealing date that doesn't add up, and the Tomb Road begins (Adventures and Hooks, The Tomb Road).",
       "people": [
        "Lu Qingxu",
        "Gu Wenyuan",
@@ -1850,7 +1886,7 @@
    },
    {
     "region": "The Americas",
-    "intro": "Each of the setting's own people here stands in the place where a party meets them, with what they want and how a table uses them. The High Ground's cast comes first. Each has a pregen sheet. The sheets are on the site, perceptualmechanics.com/euphonia.",
+    "intro": "The High Ground's cast comes first.",
     "people": [
      {
       "name": "Kusi Wallpa",
@@ -2178,7 +2214,7 @@
    },
    {
     "region": "Oceania",
-    "intro": "Each of the setting's own people here stands in the place where a party meets them, with what they want and how a table uses them. Sehpin, Kilimoar, Lihpahnu and Tinashe Gumbo come first: they are one cast on Pohnpei. Each has a pregen sheet. The sheets are on the site, perceptualmechanics.com/euphonia.",
+    "intro": "Sehpin, Kilimoar, Lihpahnu and Tinashe Gumbo come first: they are one cast on Pohnpei.",
     "people": [
      {
       "name": "Sehpin",
@@ -2226,7 +2262,7 @@
      },
      {
       "name": "Sarongelug",
-      "text": "A *palu*, a master navigator of the Carolinian wayfinding schools on Polowat, who holds the star compass and the swells in his head. A Dutch captain offered him a year's silver for a passage no chart shows, and he told the captain, kindly, that the school doesn't sell and the captain couldn't pay. He wants one more voyage to Guam before the Spanish change it. A mentor or contact for a navigator for hire (see Hooks).",
+      "text": "A *palu*, a master navigator of the Carolinian wayfinding schools, from Polowat in Chuuk and on Pohnpei between voyages, who holds the star compass and the swells in his head. A Dutch captain offered him a year's silver for a passage no chart shows, and he told the captain, kindly, that the school doesn't sell and the captain couldn't pay. He wants one more voyage to Guam before the Spanish change it. A mentor or contact for a navigator for hire (see Hooks).",
       "at": {
        "name": "Pohnpei",
        "modern": "Palikir",
@@ -2414,7 +2450,7 @@
    },
    {
     "region": "The Steppe and the North",
-    "intro": "Each of the setting's own people here stands in the place where a party meets them, with what they want and how a table uses them. Aisulu, Kenzhe, Zhamal-apa and Gaukhar come first: they share one Kazakh camp. Each has a pregen sheet. The sheets are on the site, perceptualmechanics.com/euphonia.",
+    "intro": "Aisulu, Kenzhe, Zhamal-apa and Gaukhar come first: they share one Kazakh camp.",
     "people": [
      {
       "name": "Aisulu",
@@ -2440,7 +2476,7 @@
      },
      {
       "name": "Zhamal-apa",
-      "text": "A Kazakh midwife of the same camp, a Hedge Witch who drives the albasty off birthing mothers by announcing that a hero has arrived, and pays for each healing out of her own body when there is nothing else to take it from (the Hedge Witch's way; *The Classes*, Physician). She shouts \"The hero has come!\" so convincingly that the hero, Aisulu, ducks into the yurt looking embarrassed. The camp's mullah calls it superstition; she says the mullah has never had a baby. A mentor or ally, who wants the camp to winter where a midwife can be reached.",
+      "text": "A Kazakh midwife of the same camp, a Hedge Witch who drives the albasty off birthing mothers by announcing that the hero has come, and pays for each healing out of her own body when there is nothing else to take it from (the Hedge Witch's way; *The Classes*, Physician). She shouts \"The hero has come!\" so convincingly that the hero, Aisulu, ducks into the yurt looking embarrassed. The camp's mullah calls it superstition; she says the mullah has never had a baby. A mentor or ally, who wants the camp to winter where a midwife can be reached.",
       "at": {
        "name": "the camp",
        "modern": "Taldyqorghan",
@@ -2539,7 +2575,7 @@
      },
      {
       "name": "Iliqa",
-      "text": "An Evenki shaman of the upper Lena, chosen by a dead shaman's spirit through an illness that lasted three winters, who walks the Tree's three worlds for her clan. On tribute day she is at the Yakutsk fort's gate, asking to see the hostage house, where her nephew is held; the fort wants fur, and she gives exactly as many sables as the forest can spare, which is never enough. An ally or mentor for the hostage (see Hooks).",
+      "text": "An Evenki shaman of the upper Lena, chosen by a dead shaman's spirit through an illness that lasted three winters, who walks the Tree's three worlds for her clan. On tribute day she is at the gate of the Kirensk fort, asking to see the hostage house, where her nephew is held; the fort wants fur, and she gives exactly as many sables as the forest can spare, which is never enough. An ally or mentor for the hostage (see Hooks).",
       "at": {
        "name": "the upper Lena",
        "modern": "Kirensk",
@@ -2808,7 +2844,7 @@
    },
    {
     "name": "Kit Harrow",
-    "line": "The Sharper of the pair called the Sharper and the Wit: a Cavalier baronet's daughter who plays hazard at the Groom Porter's in winter and the card rooms of Tunbridge Wells in August.",
+    "line": "The Sharper of the pair called the Sharper and the Wit (below).",
     "region": "Europe",
     "place": "London",
     "anchor": "place-europe-london",
@@ -2820,7 +2856,7 @@
    },
    {
     "name": "Ned Ashcombe",
-    "line": "The Wit: Kit Harrow's husband, a Royalist colonel's younger son whose lampoons all London sings and whose couplets are signals to her across the room.",
+    "line": "The Wit, Kit Harrow's husband (below).",
     "region": "Europe",
     "place": "London",
     "anchor": "place-europe-london",
@@ -2892,7 +2928,7 @@
    },
    {
     "name": "Étaín of the Ford",
-    "line": "A wild elf of the Bordermarches, the shifting country where the Hidden Realm and the world overlap, who has ridden with the Wild Hunt since before the parish churches were built.",
+    "line": "An Irish elf of the Bordermarches, the shifting country where the Hidden Realm and the world overlap, who has ridden with the Wild Hunt since before the parish churches were built.",
     "region": "Europe",
     "place": "The Welsh border",
     "anchor": "place-europe-the-welsh-border",
@@ -2940,7 +2976,7 @@
    },
    {
     "name": "Máhte Ingá",
-    "line": "A noaidi of the Lule Sámi: Ingá, Máhtte's daughter, who reads the drum for three *siidas*, the herding communities of her district.",
+    "line": "A *noajdde* of the Lule Sámi (in Northern Sámi, *noaidi*): Ingá, Máhtte's daughter, who reads the drum for three *siidas*, the herding communities of her district.",
     "region": "Europe",
     "place": "Jokkmokk",
     "anchor": "place-europe-jokkmokk",
@@ -2948,6 +2984,18 @@
      "name": "Jokkmokk",
      "modern": "Kiruna",
      "country": "Sweden"
+    }
+   },
+   {
+    "name": "Avdotya Fyodorova",
+    "line": "An Old Believer widow who keeps a press in a cellar behind the Kitai-gorod market and prints the old service books the councils of 1666–67 condemned.",
+    "region": "Europe",
+    "place": "Moscow",
+    "anchor": "place-europe-moscow",
+    "at": {
+     "name": "Moscow",
+     "modern": "Moscow",
+     "country": "Russia"
     }
    },
    {
@@ -3012,7 +3060,7 @@
    },
    {
     "name": "Nyarai Soko",
-    "line": "Master of the Mhizha Guild, who swept the great artificer's floor at fourteen and wrote down how he did things so that others could, which he has never quite forgiven.",
+    "line": "Master of the Mhizha Guild, who swept the great artificer's floor at fourteen and wrote down how he did things so that others could learn them.",
     "region": "Mutapa and the Indian Ocean",
     "place": "Sofala",
     "anchor": "place-mutapa-and-the-indian-ocean-sofala",
@@ -3084,7 +3132,7 @@
    },
    {
     "name": "Rashid bin Khamis al-Ghafiri",
-    "line": "A Muscat dhow captain with the storm in his blood, an air elemental-blood (descended from an elemental that took a human shape and forgot) on his mother's side, who learned to tie winds into cord from her father on the Batinah coast.",
+    "line": "A Muscat dhow captain with the storm in his blood, an air elemental-blood (descended from an elemental that took a human shape and forgot) on his mother's side, who learned to tie winds into cord from his mother's father on the Batinah coast.",
     "region": "Mutapa and the Indian Ocean",
     "place": "Muscat",
     "anchor": "place-mutapa-and-the-indian-ocean-muscat",
@@ -3108,7 +3156,7 @@
    },
    {
     "name": "Farrokh of Isfahan",
-    "line": "The pari-touched elf (see The Hidden Here), who went to a pari wedding at Nowruz, ate at the feast and came back three years later in the wedding robe, green silk gone sea-gray at the hems.",
+    "line": "An elf of the pari's own people who had forgotten it (see The Hidden Here), and who went to a pari wedding at Nowruz as the groom, ate at the feast and came back three years later in the wedding robe, green silk gone sea-gray at the hems.",
     "region": "The Ottomans, Persia and the Horn",
     "place": "Isfahan",
     "anchor": "place-the-ottomans-persia-and-the-horn-isfahan",
@@ -3253,6 +3301,18 @@
    {
     "name": "Wälättä Śellase",
     "line": "A widow of Gondar whose tej is the best in the city, and who hosts the mahbär of St Mary on the twenty-first of each month, with priests, masons and a däbtära arguing on one bench.",
+    "region": "The Ottomans, Persia and the Horn",
+    "place": "Gondar",
+    "anchor": "place-the-ottomans-persia-and-the-horn-gondar",
+    "at": {
+     "name": "Gondar",
+     "modern": "Gondar",
+     "country": "Ethiopia"
+    }
+   },
+   {
+    "name": "Gutu Tola",
+    "line": "An Oromo horse-trader from the gadaa country south of the Abbay, who sells mounts to the emperor's cavalry at the market below the castle and keeps a son in the royal camp as a pledge of good faith.",
     "region": "The Ottomans, Persia and the Horn",
     "place": "Gondar",
     "anchor": "place-the-ottomans-persia-and-the-horn-gondar",
@@ -3710,7 +3770,7 @@
    },
    {
     "name": "Tachibana Chiyo",
-    "line": "A shrine priestess in a mountain province of Japan, an angel-touched divine-blood (Peoples, Divine-Bloods) born with the light in her, who is sent for when a child is lost at dusk (see The Hidden Here).",
+    "line": "A shrine priestess in a mountain province of Japan, a divine-blood touched at birth by a kami's messenger (the angel-touched strand, Peoples, Divine-Bloods), born with the light in her, who is sent for when a child is lost at dusk (see The Hidden Here).",
     "region": "East and Southeast Asia",
     "place": "The mountain shrine",
     "anchor": "place-east-and-southeast-asia-the-mountain-shrine",
@@ -3998,7 +4058,7 @@
    },
    {
     "name": "Sarongelug",
-    "line": "A *palu*, a master navigator of the Carolinian wayfinding schools on Polowat, who holds the star compass and the swells in his head.",
+    "line": "A *palu*, a master navigator of the Carolinian wayfinding schools, from Polowat in Chuuk and on Pohnpei between voyages, who holds the star compass and the swells in his head.",
     "region": "Oceania",
     "place": "Pohnpei",
     "anchor": "place-oceania-pohnpei",
@@ -4118,7 +4178,7 @@
    },
    {
     "name": "Zhamal-apa",
-    "line": "A Kazakh midwife of the same camp, a Hedge Witch who drives the albasty off birthing mothers by announcing that a hero has arrived, and pays for each healing out of her own body when there is nothing else to take it from (the Hedge Witch's way; *The Classes*, Physician).",
+    "line": "A Kazakh midwife of the same camp, a Hedge Witch who drives the albasty off birthing mothers by announcing that the hero has come, and pays for each healing out of her own body when there is nothing else to take it from (the Hedge Witch's way; *The Classes*, Physician).",
     "region": "The Steppe and the North",
     "place": "The Kazakh camp",
     "anchor": "place-the-steppe-and-the-north-the-kazakh-camp",

@@ -2,8 +2,8 @@
  "provenance": {
   "source": "Euphonia.md",
   "master": "~/Documents/euphonia/Euphonia.md",
-  "sha256": "c38227678dbd281aa44cf15c56144ab2eca65504b0236b98807f196c634f3bf7",
-  "modified": "2026-11-25T11:50:12-05:00",
+  "sha256": "188dfdf9775ed6e0a9eac4705cf0257ddaae121b78e60cec60f5096b29553cb7",
+  "modified": "2026-11-28T19:56:45-05:00",
   "exporter": "class-kit/site_export.py",
   "exporter_version": 42,
   "rules": {
@@ -41,6 +41,12 @@
    "reasons": [
     "placeholder flavor"
    ]
+  },
+  {
+   "where": "Divine-Blood · 1d6",
+   "reasons": [
+    "placeholder flavor"
+   ]
   }
  ],
  "data": {
@@ -61,7 +67,7 @@
     "equipment": "Choose A or B: (A) Navigator's Tools, Traveler's Clothes, Ink, Ink Pen, 10 sheets of Parchment, Lamp, Pouch, 10 GP; or (B) 50 GP",
     "about": "You kept a company's books at a factory, as a trading post is called, and learned that a company is a state that happens to float: it makes treaties, builds forts and keeps an army. You've dealt with kings, sultans and pirates and dropped each when the books said so, and you know what a Mutapan lamp fetches in three currencies. The house may as easily have been a Gujarati one in Surat or a Swahili one in Mombasa as the VOC; a factory's books read the same in any script. Counsellors (the Factor), Rogues and Wizards on company contracts come from here.",
     "door": "Any company's factory or counting house in a port opens its books to you and finds you a bed.",
-    "debt": "Your old employers want you back, and Mutapa's spymaster keeps a file on you."
+    "debt": "Your old employers want you back, and a rival company's factor keeps a file on you."
    },
    {
     "name": "Court Creature",
@@ -79,7 +85,7 @@
     "equipment": "Choose A or B: (A) Fine Clothes, Gaming Set (playing cards), Perfume, Signet Ring (5 GP), Dagger, Sealing Wax (5 SP), Ink, Ink Pen, 5 sheets of Parchment, 11 GP; or (B) 50 GP",
     "about": "You grew up in a household that lived by a license: a court wizard's royal patent, or a minor noble's place at court. You carried the letters, sat at the gaming tables where posts are won and lost, and learned who was about to fall before they did. You can read a room, forge a seal in a pinch and tell last year's lace from this year's, and the Children of the Emerald Tablet know your face. Counsellors, Wizards and Eldritch Knights (*Player's Handbook*) come out of these houses.",
     "door": "The house that raised you gets you into its court, and its servants still talk to you.",
-    "debt": "Whoever holds that house's license now owns a piece of you, and your court's spymaster knows your debts."
+    "debt": "Whoever holds that house's license now owns a piece of you, and a rival at court keeps count of what you owe."
    },
    {
     "name": "Cunning Folk",
@@ -121,7 +127,7 @@
     "equipment": "Choose A or B: (A) Calligrapher's Supplies, Book (your school's), 8 sheets of Parchment, Robe, Lamp, Oil, Quarterstaff, 12 GP; or (B) 50 GP",
     "about": "Choose the institution. The Society of Jesus runs hundreds of colleges on one printed curriculum, the *Ratio Studiorum* of 1599. A seminary made you a priest's assistant who can argue a point. A madrasa in Bukhara, Cairo or Timbuktu taught you the science of letters alongside the law. A university or an academy made you a natural philosopher's apprentice, and the Children of the Emerald Tablet who taught you now count you an enemy. Whichever it was, you read three languages and dispute in one, and the Republic of Letters wants your correspondence. Wizards, Clerics, Natural Philosophers, Counsellors and Physicians are schooled this way.",
     "door": "Your letters get answered across a war, and any college of your order gives you a room and a library.",
-    "debt": "Your school's masters (the Society of Jesus, a bishop, a madrasa's teachers or a university's chair) want your loyalty, and every spymaster reads your post."
+    "debt": "Your school's masters (the Society of Jesus, a bishop, a madrasa's teachers or a university's chair) want your loyalty, and expect to read your letters before you send them."
    },
    {
     "name": "Mutapan Agent",
@@ -227,7 +233,7 @@
     ],
     "tool": "Choose one kind of Gaming Set",
     "equipment": "Choose A or B: (A) Gaming Set (same as above), Fine Clothes, Perfume, Mirror, Dagger, Chest, Lock, 7 GP; or (B) 50 GP",
-    "about": "You were born into a house that holds rank: a Castilian grandee's or a Rajput chief's title and land, one of the titled houses of Benin City or a noble house of Kongo, a chiefly line on Tongatapu whose gifts reach Samoa and Fiji, or a Haudenosaunee lineage that holds one of the League's titles, whose clan mother chooses who carries it. Rank in 1668 is a set of duties as much as a privilege: you were raised to host, to judge, to give the gift that binds and to remember what every other house owes yours. A woman can head any house in this book. Courtiers, Paladins, Fighters and Counsellors come from these houses, and so do the Clerics a family gives to its church, mosque or temple.",
+    "about": "You were born into a house that holds rank: a Castilian grandee's or a Rajput chief's title and land, one of the titled houses of Benin City or a noble house of Kongo, a chiefly line on Tongatapu whose gifts reach Samoa and Fiji, or a Haudenosaunee lineage that holds one of the League's titles, whose clan mother chooses who carries it. Rank in 1668 is a set of duties as much as a privilege: you were raised to host, to judge, to give the gift that binds and to remember what every other house owes yours. Courtiers, Paladins, Fighters and Counsellors come from these houses, and so do the Clerics a family gives to its church, mosque or temple.",
     "door": "Any house of your rank receives you as a guest, and its head will hear what you came to say.",
     "debt": "Your family expects you to win back what it has lost, and a rival house is waiting for you to fail."
    },
@@ -245,7 +251,7 @@
     ],
     "tool": "Choose one kind of Artisan's Tools",
     "equipment": "Choose A or B: (A) Artisan's Tools (same as above), Traveler's Clothes, 2 Pouches, 37 GP; or (B) 50 GP",
-    "about": "You learned a craft at someone's bench. In London or Florence that meant seven years' apprenticeship and a guild's leave to open a shop; in Benin City, a place in one of the king's guilds, such as the brass casters'; in Gujarat, a family's looms; in Edo, a master's house and, one day, its name; in Sofala, a Mhizha's workshop. You can tell whose hand made a thing by looking at the joins. A craft is a license of its own kind: a guild or a master decides who may set up shop, and work that carries magic answers to the licensing courts as well. A woman can hold any trade and its mastership. Natural Philosophers who build their own instruments, Mhizha, Physicians who learned surgery as a craft and Courtiers of the College of Art come from here, and so does the Hidden Killer who forges her own iron.",
+    "about": "You learned a craft at someone's bench. In London or Florence that meant seven years' apprenticeship and a guild's leave to open a shop; in Benin City, a place in one of the king's guilds, such as the brass casters'; in Gujarat, a family's looms; in Edo, a master's house and, one day, its name; in Sofala, a Mhizha's workshop. You can tell whose hand made a thing by looking at the joins. A craft is a license of its own kind: a guild or a master decides who may set up shop, and work that carries magic answers to the licensing courts as well. Natural Philosophers who build their own instruments, Mhizha, Physicians who learned surgery as a craft and Courtiers of the College of Art come from here, and so does the Hidden Killer who forges her own iron.",
     "door": "Any workshop of your craft gives you a bench and a meal, and its people talk shop with you.",
     "debt": "Your old master's house says you still owe it years or a share, and a rival shop wants your secrets."
    },
@@ -372,7 +378,7 @@
     "species": [
      "Orc"
     ],
-    "line": "A people made by their own god, as the core books have them, with towns of their own in the hard high country between the empires; an orc in Venice or Delhi is a traveler from one of them. Not Hidden, and not anyone's soldiers"
+    "line": "A people made by their own god, as the core books have them, with towns of their own in the hard high country between the empires (by default the Caucasus and the Pamirs, beside the peoples who already live there), where they breed horses and sell escort to the caravans; an orc in Venice or Delhi is a traveler from one of them. They aren't Hidden creatures"
    },
    {
     "species": [
@@ -490,7 +496,7 @@
      },
      {
       "name": "Known on Sight",
-      "text": "The god's spirits, servants and sacred animals know what you are when they see you, and its priests feel you come into a room. If you are angel-touched, the messengers of the heaven that touched you know you too. None of them is bound to like you, and the god's own people, if they see it, are the dangerous part."
+      "text": "The god's spirits, servants and sacred animals know what you are when they see you, and its priests feel you come into a room. If you have the Touch, the messengers of the heaven that touched you know you too. None of them is bound to like you, and the god's own people, if they see it, are the dangerous part."
      }
     ],
     "strands": [
@@ -564,11 +570,11 @@
        [
         "**The earth or a mountain**",
         "Papahānaumoku's through the Hawaiian aliʻi, Oduduwa's through the Yoruba crowns",
-        "Thunder"
+        "Thunder (the ground's voice)"
        ],
        [
         "**A system: law, war, love or an art**",
-        "Athena's, Aphrodite's through Aeneas, Apollo's",
+        "Ogun's (iron and war) through the rulers of Ire, his own town; Hachiman's through the Minamoto, whom the Tokugawa claim; Aphrodite's through Aeneas",
         "Psychic"
        ]
       ]
