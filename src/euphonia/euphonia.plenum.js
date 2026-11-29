@@ -241,6 +241,25 @@ export function layersOf(geo, found, reach, ring) {
   return found.boundary.map(g => ({ ...g, t: nearest * g.level / found.innerLevel }));
 }
 
+// ---- With the globe ----
+// The Plenum is the space about and through the earth, so it turns and
+// zooms as the globe does; the Wheel, the frame the cosmos is read in, stays
+// fixed. Its three rows (page x, page y, depth) read as a frame on the
+// earth: x east and z outward at the theme's home meridian, y along the
+// earth's own axis, which is the Middle World's. The globe's turn is applied
+// to it as euphonia.projection.js turns the globe (orthoLocal): about the
+// pole to bring lon0 round, then by the eye's latitude lat0.
+function turned(x, y, z, { lon0, lat0 }, homeLon, add) {
+  const d = (lon0 - homeLon) * RAD, cd = Math.cos(d), sd = Math.sin(d), c0 = Math.cos(lat0 * RAD), s0 = Math.sin(lat0 * RAD);
+  const zz = add(sd, x, cd, z);
+  return [add(cd, x, -sd, z), add(c0, y, -s0, zz), add(s0, y, c0, zz)];
+}
+export const withGlobe = (rows, view, homeLon) => turned(...rows, view, homeLon, (a, u, b, v) => u.map((x, i) => a * x + b * v[i]));
+export const turnVector = (e, view, homeLon) => turned(...e, view, homeLon, (a, u, b, v) => a * u + b * v);
+// A vector as the home view sees it (x right, y up, z toward the reader, the
+// eye at latitude lat0) in the earth's frame above.
+export const fromHome = ([x, y, z], lat0) => { const c0 = Math.cos(lat0 * RAD), s0 = Math.sin(lat0 * RAD); return [x, c0 * y + s0 * z, -s0 * y + c0 * z]; };
+
 // ---- On the page ----
 // A projected point's place on the page: its distance from the world, as a
 // share of `reach` set at the Wheel's ring of realms, laid out on the
@@ -278,7 +297,7 @@ export const LAYER_COLOUR = { 'The Echoes': 'paper', 'The Border Ethereal': 'wat
 // a line (a road, the axis) may stand at any of its anchors. A name keeps its
 // last place while that stays clear, so names don't jump as the Plenum turns.
 const OFFSETS = [[1, 0], [-1, 0], [0, -1], [0, 1], [1, -1], [-1, -1], [1, 1], [-1, 1]];
-export const PLACES = [1, 3, 5].flatMap(d => OFFSETS.map(o => [o, d]));
+export const PLACES = [1, 3, 5, 7, 10, 13].flatMap(d => OFFSETS.map(o => [o, d]));
 export const ALONG = [0.5, 0.35, 0.65, 0.2, 0.8, 0.1, 0.9];
 // `frame`: the window (w, h), the globe's centre and the radius names keep
 // clear of (the mount's outer edge and a gap), and the gap. `size(name)` is
@@ -316,7 +335,7 @@ export function placeNames(names, frame, size, kept = new Map()) {
 // ---- Lettering on the world ----
 // The boundary's planes are written on the world's surface, as on a second
 // pane of glass over it (the Revelator chapter's own image), fixed to the
-// view so they stay put while the Plenum and the globe turn. The nearer a
+// earth so they turn with it, as the Plenum does. The nearer a
 // plane is learned, the nearer the middle of the face: Vogel's spiral, each
 // a golden angle round and out by the square root of its order; each runs
 // across its own radius, turned to read. FACE keeps the farthest name's
@@ -325,27 +344,28 @@ export function placeNames(names, frame, size, kept = new Map()) {
 const GOLDEN = Math.PI * (3 - Math.sqrt(5)), FACE = 0.7;
 export const LIMB = 0.84;
 export const readable = h => { const a = ((h + Math.PI) % (2 * Math.PI) + 2 * Math.PI) % (2 * Math.PI) - Math.PI; return Math.abs(a) > Math.PI / 2 ? a - Math.sign(a) * Math.PI : a; };
-const spiral = list => list.map((n, i) => {
-  const r = FACE * Math.sqrt((i + 0.5) / list.length), th = i * GOLDEN;
-  return { ...n, x: r * Math.cos(th), y: r * Math.sin(th), heading: readable(th + Math.PI / 2) };
+// Each name is fixed on the earth where the spiral sets it as the home view
+// sees the world: its centre c and the way it runs t, in the earth's frame.
+const spiral = (list, lat0) => list.map((n, i) => {
+  const r = FACE * Math.sqrt((i + 0.5) / list.length), th = i * GOLDEN, x = r * Math.cos(th), y = r * Math.sin(th);
+  const c = [x, y, Math.sqrt(1 - x * x - y * y)], heading = readable(th + Math.PI / 2), d = [Math.cos(heading), Math.sin(heading), 0];
+  const dc = d[0] * c[0] + d[1] * c[1], t = unit3([d[0] - dc * c[0], d[1] - dc * c[1], -dc * c[2]]);
+  return { ...n, c: fromHome(c, lat0), t: fromHome(t, lat0) };
 });
 // Each plane by name where the face has room; where it hasn't, the groups
 // they belong to; where not even those fit, none, and the planes are named
 // in the text alone.
-export function faceNames(found) {
+export function faceNames(found, homeLat) {
   const onFace = found.boundary.filter(g => !found.roads.some(r => g.planes.includes(r.earthEnd)));
-  return [spiral(onFace.flatMap(g => g.planes.map(p => ({ text: p, group: g.name })))), spiral(onFace.map(g => ({ text: g.name, group: g.name })))];
+  return [spiral(onFace.flatMap(g => g.planes.map(p => ({ text: p, group: g.name }))), homeLat), spiral(onFace.map(g => ({ text: g.name, group: g.name })), homeLat)];
 }
 const cross = (a, b) => [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]];
 const unit3 = a => { const l = Math.hypot(...a); return a.map(v => v / l); };
-// A text's glyphs on the unit sphere, centred over (x, y) of the disc (y up),
-// running at `heading` from level along the great circle there: each glyph's
-// point, its tangent and its upright, for an affine that prints it on the
-// sphere as an orthographic view sees it. `widths` in globe radii.
-export function onSphere(x, y, heading, widths) {
-  const c = [x, y, Math.sqrt(Math.max(0, 1 - x * x - y * y))], d = [Math.cos(heading), Math.sin(heading), 0];
-  const dc = d[0] * c[0] + d[1] * c[1];
-  const t = unit3([d[0] - dc * c[0], d[1] - dc * c[1], -dc * c[2]]);
+// A text's glyphs on the unit sphere, centred at c and running along the
+// great circle there the way t points: each glyph's point, its tangent and
+// its upright, for an affine that prints it as an orthographic view sees it.
+// `widths` in globe radii.
+export function onGreatCircle(c, t, widths) {
   let s = -widths.reduce((a, b) => a + b, 0) / 2;
   return widths.map(w => {
     const mid = s + w / 2; s += w;
@@ -353,13 +373,19 @@ export function onSphere(x, y, heading, widths) {
     return { p, T, N: cross(T, p) };
   });
 }
-// Whether any two names' glyphs come within a line of each other, the glyphs
-// as page points: [name, x, y].
+// The same, centred over (x, y) of the disc (y up) at `heading` from level.
+export function onSphere(x, y, heading, widths) {
+  const c = [x, y, Math.sqrt(Math.max(0, 1 - x * x - y * y))], d = [Math.cos(heading), Math.sin(heading), 0];
+  const dc = d[0] * c[0] + d[1] * c[1];
+  return onGreatCircle(c, unit3([d[0] - dc * c[0], d[1] - dc * c[1], -dc * c[2]]), widths);
+}
+// Whether any two names' glyphs come within a line of each other: glyphs as
+// [name, ...point], in as many dimensions as given.
 export function clashes(glyphs, line) {
   const out = new Set();
   for (let i = 0; i < glyphs.length; i++) for (let j = i + 1; j < glyphs.length; j++) {
-    const [a, ax, ay] = glyphs[i], [b, bx, by] = glyphs[j];
-    if (a !== b && Math.hypot(ax - bx, ay - by) < line) out.add(`${a} / ${b}`);
+    const [a, ...p] = glyphs[i], [b, ...q] = glyphs[j];
+    if (a !== b && Math.hypot(...p.map((v, k) => v - q[k])) < line) out.add(`${a} / ${b}`);
   }
   return [...out];
 }
@@ -370,10 +396,11 @@ export const FACING = 0.05;
 // device pixels. `glyphWidths(text, px)` measures each glyph. The earth ends
 // letter the limb only where all of them fit round it.
 export const MIN_PX = 10, MAX_PX = 13;
+// Measured on the sphere, so no turn of the globe can bring two together.
 export function faceFit(lists, k, dpr, glyphWidths, endsWidth) {
   for (const list of lists) for (let px = MAX_PX; px >= MIN_PX; px -= 0.5) {
     const size = px * dpr, glyphs = [];
-    for (const n of list) onSphere(n.x, n.y, n.heading, glyphWidths(n.text, size).map(w => w / k)).forEach(g => { if (g.p[2] >= FACING) glyphs.push([n.text, k * g.p[0], -k * g.p[1]]); });
+    for (const n of list) onGreatCircle(n.c, n.t, glyphWidths(n.text, size).map(w => w / k)).forEach(g => glyphs.push([n.text, ...g.p.map(v => k * v)]));
     if (!clashes(glyphs, size).length) return { list, size, ends: endsWidth(size) < 2 * Math.PI * k * LIMB };
   }
   return { list: [], size: MIN_PX * dpr, ends: endsWidth(MIN_PX * dpr) < 2 * Math.PI * k * LIMB };

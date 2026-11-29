@@ -16,7 +16,7 @@
 // It draws only while it can be seen and motion is allowed: under reduced
 // motion, or paused with the bar's button, it holds one still frame, turned
 // as the Wheel is, and the flattening is a step, not a turn.
-import { plenumGeometry, reachOf, layersOf, plenumRows, WHEEL_ROWS, between, dot, toPage, plenumNames, placeNames, nameFrame, faceNames, faceFit, onSphere, aroundLimb, readable, LIMB, FACING, LAYER_COLOUR } from './euphonia.plenum.js';
+import { plenumGeometry, reachOf, layersOf, plenumRows, WHEEL_ROWS, between, dot, toPage, plenumNames, placeNames, nameFrame, faceNames, faceFit, onSphere, onGreatCircle, turnVector, withGlobe, aroundLimb, readable, LIMB, FACING, LAYER_COLOUR } from './euphonia.plenum.js';
 import { WHEEL_REALMS, WHEEL_REALM_REM, WHEEL_SMALL_REM, WHEEL_TYPE_ALPHA, WHEEL_ROAD_ALPHA, NAME_LINE } from './euphonia.draw.js';
 import { BREATHE_FREQ, BREATH_DEPTH, sprite, mix } from './euphonia.ambient.js';
 import { MERIDIAN } from './euphonia.mount.js';
@@ -34,12 +34,15 @@ const BAND_ALPHA = 0.16;
 // brighter; the face's lettering, and its halo against the globe.
 const GLOW_REM = 1, MESH_BANDS = 4, MESH_ALPHA = [0.07, 0.15], FACE_ALPHA = 0.8;
 const smooth = t => t * t * (3 - 2 * t), clamp01 = t => Math.max(0, Math.min(1, t));
+// How long a turned globe stands still before the map draws it at full
+// resolution again (euphonia.map.js), and the Plenum letters its face again.
+export const SETTLE_MS = 150;
 
 export function createPlenum(canvas, face, { wheel, found, colors, top, onFlat }) {
   const ctx = canvas.getContext('2d'), fctx = face.getContext('2d');
   const geo = plenumGeometry(wheel, found), reach = reachOf(geo);
   const layers = layersOf(geo, found, reach, WHEEL_REALMS);
-  const faceLists = faceNames(found);
+  let faceLists = null, faceLat = null;
   const clock = createFrameClock();
   let frame = null, globe = null, running = 0, seen = true, shown = 1, flat = FLAT_STAGES, target = FLAT_STAGES, turn = 0, fit = null;
   const kept = new Map();
@@ -78,12 +81,16 @@ export function createPlenum(canvas, face, { wheel, found, colors, top, onFlat }
     fit = null; faceKey = '';
     draw(clock.elapsed);
   }
-  // The globe as it is drawn, for the face's lettering: centre and radius in
-  // device pixels; the lettering is fitted to each new size of the world.
+  // The globe as it is drawn: centre and radius in device pixels, the
+  // meridian and latitude it faces, and the theme's home meridian and eye,
+  // where the Plenum is set on the earth. The Plenum turns and zooms with
+  // it; the face's lettering is fitted to each new size of the world.
+  let globeMoved = 0;
   function setGlobe(v) {
-    if (globe && v.cx === globe.cx && v.cy === globe.cy && v.k === globe.k) return;
-    globe = v;
+    if (globe && ['cx', 'cy', 'k', 'lon0', 'lat0', 'homeLon', 'homeLat'].every(key => v[key] === globe[key])) return;
+    globe = v; globeMoved = performance.now();
     if (fit?.k !== v.k) fit = null;
+    if (faceLat !== v.homeLat) { faceLists = faceNames(found, v.homeLat); faceLat = v.homeLat; fit = null; }
     draw(clock.elapsed);
   }
 
@@ -92,8 +99,13 @@ export function createPlenum(canvas, face, { wheel, found, colors, top, onFlat }
     ctx.setTransform(1, 0, 0, 1, 0, 0);
     ctx.clearRect(0, 0, canvas.width, canvas.height);
     const turning = clamp01(flat), filing = clamp01(flat - 1), boundary = 1 - turning;
-    paged = { view: frame.view, rim: frame.rim, origin: MERIDIAN.outer + (1 - MERIDIAN.outer) * smooth(turning) };
-    const rows = between(plenumRows(turn), WHEEL_ROWS, smooth(turning)), { dpr, rem } = frame;
+    // About the globe as drawn, as it zooms and moves, on the Wheel's own
+    // ellipse: a fixed map of the page, under which the spheres about the
+    // world keep their shape however the globe turns. Flattening, it comes
+    // back to the Wheel's frame, fixed at home.
+    const s = smooth(turning), lerp = (a, b) => a + (b - a) * s, home = frame.view, earth = globe ?? { ...home, lon0: 0, lat0: 0, homeLon: 0 };
+    paged = { view: { cx: lerp(earth.cx, home.cx), cy: lerp(earth.cy, home.cy), k: lerp(earth.k, home.k) }, rim: frame.rim, origin: lerp(MERIDIAN.outer, 1) };
+    const rows = between(withGlobe(plenumRows(turn), earth, earth.homeLon), WHEEL_ROWS, s), { dpr, rem } = frame;
     const breath = still ? 1 : 1 + BREATH_DEPTH * Math.sin(t * BREATHE_FREQ);
     // The surface, nearer brighter, in depth bands.
     let at = 0;
@@ -111,7 +123,7 @@ export function createPlenum(canvas, face, { wheel, found, colors, top, onFlat }
       ctx.stroke();
     }
     // The boundary's bands, each from its own depth out to the next.
-    const { cx, cy } = frame.view;
+    const { cx, cy } = paged.view;
     layers.forEach((L, i) => {
       const out = layers[i + 1]?.t ?? 2 * L.t - layers[i - 1].t, colour = colors[LAYER_COLOUR[L.name]] ?? colors.paper;
       ctx.globalAlpha = boundary * BAND_ALPHA * breath / (1 + BREATH_DEPTH) * (1 - i / layers.length / 2);
@@ -151,7 +163,7 @@ export function createPlenum(canvas, face, { wheel, found, colors, top, onFlat }
       ctx.drawImage(light, x - light.width / 2, y - light.height / 2);
     });
     ctx.globalCompositeOperation = 'source-over';
-    const placed = placeNames(names, nameFrame(canvas.width, canvas.height, frame.view, rem, dpr), n => {
+    const placed = placeNames(names, nameFrame(canvas.width, canvas.height, paged.view, rem, dpr), n => {
       type(ctx, n.kind);
       return { w: ctx.measureText(n.text).width, h: (n.kind === 'road' ? WHEEL_SMALL_REM : WHEEL_REALM_REM) * rem * dpr * NAME_LINE };
     }, kept);
@@ -195,7 +207,7 @@ export function createPlenum(canvas, face, { wheel, found, colors, top, onFlat }
   // each is printed once both ways, and a frame only lays them down turned.
   // Glyphs set at an angle are costly to raster; this sets none per frame.
   const widths = new Map(), faceLayer = document.createElement('canvas');
-  let faceKey = '', endPrints = new Map();
+  let faceKey = '', endPrints = new Map(), settling = 0;
   function glyphWidths(text, px, italic = false) {
     const key = `${italic}|${px}|${frame.font}|${frame.smallCaps}|${text}`;
     if (!widths.has(key)) {
@@ -207,11 +219,12 @@ export function createPlenum(canvas, face, { wheel, found, colors, top, onFlat }
   // Each glyph on the sphere of radius k about (cx, cy), printed by an affine
   // that sets it there as an orthographic view sees it, fainter toward the
   // limb.
-  function print(c, { k, cx, cy }, text, x, y, heading, px, italic, colour) {
+  // `on(widths)` sets the glyphs on the unit sphere (euphonia.plenum.js).
+  function print(c, { k, cx, cy }, text, on, px, italic, colour) {
     c.font = `${italic ? 'italic ' : ''}${px}px ${frame.font}`; c.fontVariantCaps = italic || !frame.smallCaps ? 'normal' : 'small-caps';
     c.fillStyle = colour; c.strokeStyle = colors.sea; c.lineWidth = 0.25 * px; c.lineJoin = 'round';
     c.textAlign = 'center'; c.textBaseline = 'middle';
-    onSphere(x, y, heading, glyphWidths(text, px, italic).map(w => w / k)).forEach((g, i) => {
+    on(glyphWidths(text, px, italic).map(w => w / k)).forEach((g, i) => {
       if (g.p[2] < FACING) return;
       c.globalAlpha = FACE_ALPHA * Math.min(1, g.p[2] / 0.35);
       c.setTransform(g.T[0], -g.T[1], g.N[0], -g.N[1], cx + k * g.p[0], cy - k * g.p[1]);
@@ -222,17 +235,28 @@ export function createPlenum(canvas, face, { wheel, found, colors, top, onFlat }
   function letterFace(ends, alpha, dpr) {
     const { k, cx, cy } = globe;
     fit ??= { k, ...faceFit(faceLists, k, dpr, glyphWidths, px => found.roads.reduce((s, r) => s + glyphWidths(r.earthEnd, px * 0.92, true).reduce((a, b) => a + b, 0) + px, 0)) };
-    const px = fit.size * 0.92, key = `${face.width}x${face.height}|${k}|${cx}|${cy}|${frame.font}|${frame.smallCaps}|${colors.paper}|${colors.sea}|${colors['signal-text']}`;
+    const px = fit.size * 0.92, key = `${face.width}x${face.height}|${k}|${cx}|${cy}|${globe.lon0}|${globe.lat0}|${globe.homeLon}|${frame.font}|${frame.smallCaps}|${colors.paper}|${colors.sea}|${colors['signal-text']}`;
+    // Printed again only once the globe has stood still for SETTLE_MS, as the
+    // map draws it at full resolution then; while it turns, the face is bare.
+    const waited = performance.now() - globeMoved;
+    if (key !== faceKey && waited < SETTLE_MS) {
+      fctx.setTransform(1, 0, 0, 1, 0, 0); fctx.clearRect(0, 0, face.width, face.height);
+      clearTimeout(settling); settling = setTimeout(() => draw(clock.elapsed), SETTLE_MS - waited);
+      return;
+    }
     if (key !== faceKey) {
       faceLayer.width = face.width; faceLayer.height = face.height;
       const c = faceLayer.getContext('2d');
-      for (const n of fit.list) print(c, globe, n.text, n.x, n.y, n.heading, fit.size, false, `rgb(${mix(colors[LAYER_COLOUR[n.group]] ?? colors.paper, colors.paper, 0.55).join(',')})`);
+      for (const n of fit.list) {
+        const centre = turnVector(n.c, globe, globe.homeLon), along = turnVector(n.t, globe, globe.homeLon);
+        print(c, globe, n.text, w => onGreatCircle(centre, along, w), fit.size, false, `rgb(${mix(colors[LAYER_COLOUR[n.group]] ?? colors.paper, colors.paper, 0.55).join(',')})`);
+      }
       // Each earth end at the top of the limb and at the bottom, on a square
       // just holding the world.
       const side = Math.ceil(2 * k * MERIDIAN.inner), mid = { k, cx: side / 2, cy: side / 2 };
       endPrints = new Map(found.roads.map(r => [r.earthEnd, [Math.PI / 2, -Math.PI / 2].map(th => {
         const c2 = Object.assign(document.createElement('canvas'), { width: side, height: side }).getContext('2d');
-        print(c2, mid, r.earthEnd, LIMB * Math.cos(th), LIMB * Math.sin(th), readable(th - Math.PI / 2), px, true, colors['signal-text']);
+        print(c2, mid, r.earthEnd, w => onSphere(LIMB * Math.cos(th), LIMB * Math.sin(th), readable(th - Math.PI / 2), w), px, true, colors['signal-text']);
         return c2.canvas;
       })]));
       faceKey = key;
