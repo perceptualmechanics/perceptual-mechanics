@@ -1,0 +1,118 @@
+// The books and the two adventure modules in the Globe's panel: Contents lists
+// them, the books page links each PDF on Google Drive, and each module's page
+// links its pregenerated characters' sheets, its Roll20 game and its PDF.
+// Titles, sheet files, Drive ids and Roll20 games all come from the data
+// (modules.json, links.json).
+import { describe, test, expect, beforeAll, afterAll } from 'vitest';
+import { open, axe, PHONE, DESKTOP } from './page.js';
+import { data, THEMES } from './rules.js';
+
+const { books, modules } = data('modules').data;
+const links = data('links');
+const drive = pdf => `https://drive.google.com/file/d/${links.drive[pdf]}/view`;
+// Wait until a panel page (data-page="books", "module-venice" …) is showing.
+const showing = (page, name) => page.waitForSelector(`section[data-page="${name}"]:not([hidden])`);
+
+describe.each([['phone', PHONE], ['desktop', DESKTOP]])('the books and modules on a %s', (_, size) => {
+  test('Contents lists both modules and the books', async () => {
+    const { page, close } = await open('/euphonia/#contents', size);
+    try {
+      await page.waitForSelector('.map-panel-contents:not([hidden])');
+      const listed = await page.$$eval('.map-panel-contents button[data-page]', bs => bs.map(b => b.textContent).join('\n'));
+      for (const m of modules) expect(listed).toContain(m.title);
+      expect(listed).toContain('The books');
+    } finally { await close(); }
+  });
+
+  describe('the books page', () => {
+    let page, close;
+    beforeAll(async () => {
+      ({ page, close } = await open('/euphonia/#books', size));
+      await showing(page, 'books');
+    });
+    afterAll(() => close());
+
+    test('every book, in order, each with its PDF on Drive, and the modules linked to their pages', async () => {
+      const got = await page.$$eval('[data-page=books] li', ls => ls.map(l => ({
+        title: l.querySelector('.t').textContent,
+        pdf: l.querySelector('a').href,
+        page: l.querySelector('a[href^="#module-"]')?.getAttribute('href') ?? null,
+      })));
+      expect(got).toEqual(books.map(b => {
+        const m = modules.find(x => x.pdf === b.pdf);
+        return { title: b.title, pdf: drive(b.pdf), page: m ? `#module-${m.key}` : null };
+      }));
+    });
+  });
+
+  describe.each(modules)('$title\'s page', m => {
+    let page, errors, close;
+    beforeAll(async () => {
+      ({ page, errors, close } = await open(`/euphonia/#module-${m.key}`, size));
+      await showing(page, `module-${m.key}`);
+    });
+    afterAll(() => close());
+
+    test('its title, every pregenerated character\'s sheet, its Roll20 game and its PDF', async () => {
+      const got = await page.evaluate(key => {
+        const p = document.querySelector(`section[data-page=module-${key}]`);
+        return {
+          title: document.querySelector('.map-panel-title').textContent,
+          sheets: [...p.querySelectorAll('li .t a')].map(a => ({ name: a.textContent, file: a.getAttribute('href').split('/').at(-1) })),
+          roll20: p.querySelector('a[href*="roll20"]')?.href,
+          pdf: p.querySelector('a[href*="drive.google"]')?.href,
+        };
+      }, m.key);
+      expect(got).toEqual({
+        title: m.title,
+        sheets: m.pregens.map(p => ({ name: p.name, file: p.file })),
+        roll20: `https://app.roll20.net/campaigns/details/${links.roll20[m.key]}`,
+        pdf: drive(m.pdf),
+      });
+    });
+
+    test('axe finds no problems', async () => expect(await axe(page, '.map-panel')).toEqual([]));
+    test('no script errors', () => expect(errors).toEqual([]));
+  });
+
+  describe('the Games page', () => {
+    let page, close;
+    beforeAll(async () => {
+      ({ page, close } = await open('/euphonia/#games', size));
+      await page.waitForSelector('[data-page=games]:not([hidden])');
+    });
+    afterAll(() => close());
+
+    test('links each module\'s adventure to its page, and the link opens it', async () => {
+      const hrefs = await page.$$eval('[data-page=games] a[href^="#module-"]', as => as.map(a => a.getAttribute('href')));
+      expect(hrefs.sort()).toEqual(modules.map(m => `#module-${m.key}`).sort());
+      const last = modules.at(-1);
+      await page.click(`[data-page=games] a[href="#module-${last.key}"]`);
+      await showing(page, `module-${last.key}`);
+      expect(await page.$eval('.map-panel-title', t => t.textContent)).toBe(last.title);
+    });
+  });
+
+  // Every pregenerated character's sheet opens on its own, titled with their name.
+  describe.each(modules.flatMap(m => m.pregens))('$name\'s sheet', p => {
+    test('opens, titled with their name, with the sheet\'s text', async () => {
+      const { page, errors, close } = await open(`/euphonia/sheets/${p.file}`, size);
+      try {
+        expect(await page.title()).toBe(p.name);
+        expect(await page.evaluate(() => document.body.innerText.length)).toBeGreaterThan(2000);
+        expect(errors).toEqual([]);
+      } finally { await close(); }
+    });
+  });
+});
+
+// The books page and each module page in every theme, through axe.
+describe.each(THEMES)('the %s theme', theme => {
+  test.each(['books', ...modules.map(m => `module-${m.key}`)])('axe finds no problems on #%s', async name => {
+    const { page, close } = await open(`/euphonia/?theme=${theme}#${name}`, DESKTOP);
+    try {
+      await showing(page, name);
+      expect(await axe(page, '.map-panel')).toEqual([]);
+    } finally { await close(); }
+  });
+});

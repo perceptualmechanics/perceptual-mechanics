@@ -1,0 +1,119 @@
+// How the builder walks someone through it: a blank builder shows only the
+// first four sections, and the rest open once class, species and background
+// are chosen; "Start again" really starts again; and a build crowded with tool
+// choices keeps them folded, opening one at a time into grouped menus.
+import { describe, test, expect, beforeAll, afterAll } from 'vitest';
+import { open, axe, PHONE, DESKTOP } from './page.js';
+import { data, rules, link } from './rules.js';
+
+// The names of the builder's sections that are showing, in order.
+const shownSections = page => page.$$eval('.b-section', fs => fs.filter(f => !f.hidden).map(f => f.querySelector('legend').textContent.trim()));
+// Set a dropdown the way a person would, so the page hears the change.
+const choose = (page, selector, value) => page.select(selector, value);
+
+describe.each([['phone', PHONE], ['desktop', DESKTOP]])('the builder\'s flow on a %s', (_, size) => {
+  describe('starting blank', () => {
+    let page, errors, close;
+    beforeAll(async () => {
+      ({ page, errors, close } = await open('/euphonia/#builder', size));
+      await page.waitForSelector('.builder-form select');
+    });
+    afterAll(() => close());
+
+    test('shows only the first four sections', async () => {
+      expect(await shownSections(page)).toEqual(['Name', 'Class', 'Species', 'Background']);
+    });
+
+    test('axe finds no problems on the blank builder', async () => {
+      expect(await axe(page, 'body')).toEqual([]);
+    });
+
+    test('choosing a class alone keeps it at four', async () => {
+      await choose(page, '.b-classes select', data('classes').data[0].name);
+      expect(await shownSections(page)).toHaveLength(4);
+    });
+
+    test('species and background as well open the rest, Ability scores first', async () => {
+      await choose(page, 'select[name=species]', 'Human');
+      await choose(page, 'select[name=background]', 'Sage');
+      await page.waitForFunction(() => [...document.querySelectorAll('.b-section')].filter(f => !f.hidden).length > 4);
+      expect((await shownSections(page))[4]).toBe('Ability scores');
+    });
+
+    test('the homeland\'s long text waits behind a closed "Why?"', async () => {
+      const folded = await page.evaluate(() => {
+        const s = [...document.querySelectorAll('.b-section')].find(f => f.querySelector(':scope > legend')?.textContent.trim() === 'Homeland');
+        return !!s?.querySelector('details.b-why:not([open])');
+      });
+      expect(folded).toBe(true);
+    });
+
+    test('no script errors', () => expect(errors).toEqual([]));
+  });
+
+  describe('Start again', () => {
+    // A build with rolled hit points; starting again must put them back to the
+    // fixed default, along with everything else.
+    const rolled = { species: 'Human', size: 'Medium', background: 'Soldier', classes: [{ class: 'Fighter', level: 3 }], hp: { method: 'Rolled', rolls: [] } };
+    let page, close;
+    beforeAll(async () => {
+      ({ page, close } = await open(link(rolled), size));
+      await page.waitForSelector('input[name=hp-method]');
+    });
+    afterAll(() => close());
+
+    test('puts hit points back to Fixed', async () => {
+      expect(await page.$eval('input[name=hp-method]:checked', r => r.value)).toBe('Rolled');
+      await page.evaluate(() => [...document.querySelectorAll('.builder button, .sheet button')].find(b => /Start again/.test(b.textContent)).click());
+      await page.click('[data-key=again-yes]'); // the "are you sure?" step
+      await page.waitForFunction(() => document.querySelector('input[name=hp-method]:checked')?.value === 'Fixed');
+    });
+  });
+
+  describe('a build crowded with tool choices', () => {
+    // Whoever in the Reading's roster has the most tool choices, worked out by
+    // the engine, so the test keeps working when the roster changes.
+    const person = data('reading').data.roster.map(p => ({ p, n: rules(p.build).toolChoices.length })).sort((a, b) => b.n - a.n)[0].p;
+    const TOOLS = '[...document.querySelectorAll(".b-section")].find(f => f.querySelector(":scope > legend")?.textContent.trim() === "Tools")';
+    let page, errors, close;
+    beforeAll(async () => {
+      ({ page, errors, close } = await open(link(person.build), size));
+      await page.waitForSelector('.b-section fieldset.b-skills');
+    });
+    afterAll(() => close());
+
+    test(`${person.name}: every tool choice starts folded to what's picked`, async () => {
+      const folded = await page.evaluate(`[...${TOOLS}.querySelectorAll('fieldset.b-skills')].map(f => f.classList.contains('is-folded'))`);
+      expect(folded.length).toBeGreaterThan(2);
+      expect(folded.every(Boolean)).toBe(true);
+    });
+
+    test('"Change" opens one into a grouped menu, with focus inside it', async () => {
+      await page.evaluate(`(() => { const b = [...${TOOLS}.querySelectorAll('.b-picked button')][2]; b.focus(); b.click(); })()`);
+      const got = await page.evaluate(`(() => {
+        const f = [...${TOOLS}.querySelectorAll('fieldset.b-skills')][2], menu = f.querySelector('select');
+        return { open: !f.classList.contains('is-folded'), focus: document.activeElement === menu, groups: [...menu.querySelectorAll('optgroup')].map(g => g.label) };
+      })()`);
+      expect(got.open).toBe(true);
+      expect(got.focus).toBe(true);
+      // The SRD's own kinds of tool, each once, with its catch-all kind last.
+      expect(got.groups.length).toBeGreaterThan(1);
+      expect(new Set(got.groups).size).toBe(got.groups.length);
+      if (got.groups.includes('Other Tools')) expect(got.groups.at(-1)).toBe('Other Tools');
+    });
+
+    test('picking a tool keeps it open; leaving folds it to the new pick, and the sheet has it', async () => {
+      // Any tool in the menu that isn't picked already and isn't held elsewhere.
+      const tool = await page.evaluate(`[...document.activeElement.options].find(o => o.value && !o.disabled && !o.selected).value`);
+      await page.select(`select:focus`, tool);
+      const after = await page.evaluate(`(() => { const f = [...${TOOLS}.querySelectorAll('fieldset.b-skills')][2]; return { open: !f.classList.contains('is-folded'), focus: document.activeElement === f.querySelector('select') }; })()`);
+      expect(after).toEqual({ open: true, focus: true });
+      await page.keyboard.press('Tab'); // focus moves on, out of the choice
+      await page.waitForFunction(`(() => { const f = [...${TOOLS}.querySelectorAll('fieldset.b-skills')][2]; return f.classList.contains('is-folded') && f.querySelector('.b-picked').textContent.includes(${JSON.stringify(tool)}); })()`);
+      expect(await page.$eval('#character-builder .sheet', s => s.textContent)).toContain(tool);
+    });
+
+    test('axe finds no problems', async () => expect(await axe(page, 'body')).toEqual([]));
+    test('no script errors', () => expect(errors).toEqual([]));
+  });
+});

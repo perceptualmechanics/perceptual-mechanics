@@ -1,0 +1,44 @@
+// Runs once before all the browser tests, and its returned function runs once
+// after. Vitest calls this a "global setup" (see vitest.config.js).
+//
+// It does three things:
+//   1. checks there's a build to test (dist/ comes from `npm run build`);
+//   2. starts tests/serve.js, which serves dist/ with the live site's CSP;
+//   3. starts one headless Chrome for every test file to share.
+// Then it hands the server's address and Chrome's address to the tests with
+// provide(); a test reads them back with inject('origin') and inject('chrome').
+import { existsSync } from 'node:fs';
+import { fileURLToPath } from 'node:url';
+import puppeteer from 'puppeteer-core';
+import { serve } from '../serve.js';
+
+// puppeteer-core never downloads a browser; it drives one already installed.
+// CHROME overrides the path (CI on Linux will need that).
+const CHROME = process.env.CHROME ?? '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome';
+
+export default async function setup({ provide }) {
+  if (!existsSync(fileURLToPath(new URL('../../dist/euphonia/index.html', import.meta.url))))
+    throw new Error('No build to test: run `npm run build` first.');
+  if (!existsSync(CHROME)) throw new Error(`No Chrome at ${CHROME}: set CHROME to its path.`);
+
+  const server = await serve();
+  const chrome = await puppeteer.launch({
+    executablePath: CHROME,
+    headless: true,
+    args: [
+      // Draw WebGL on the Mac's GPU (Metal). Software WebGL can fall to
+      // hundreds of milliseconds a frame and make healthy timed checks fail.
+      ...(process.platform === 'darwin' ? ['--use-angle=metal'] : []),
+      // Classic scrollbars take 15 px of width and throw off layout checks.
+      '--hide-scrollbars',
+    ],
+  });
+
+  provide('origin', server.origin);
+  provide('chrome', chrome.wsEndpoint());
+
+  return async () => {
+    await chrome.close();
+    await server.close();
+  };
+}
