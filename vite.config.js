@@ -15,6 +15,7 @@ import { verifyQuizWheel } from './scripts/quiz-wheel.mjs';
 import { verifyBench } from './scripts/verify-bench.mjs';
 import { euphoniaFiles, verifyEuphonia, verifyEuphoniaPages } from './scripts/verify-euphonia.mjs';
 import { wheelOf } from './src/euphonia/euphonia.wheel.js';
+import { plenumOf } from './src/euphonia/euphonia.plenum.js';
 import { themeCss } from './src/euphonia/euphonia.themes.js';
 import { verifyEuphoniaThemes } from './scripts/verify-euphonia-themes.mjs';
 import { verifyEuphoniaMap, placesData } from './scripts/verify-euphonia-map.mjs';
@@ -318,6 +319,22 @@ function euphoniaWheelPlugin() {
   };
 }
 
+// The Plenum behind the globe when a Revelator is in view, its roads searched
+// for here (a second's work) so the page only lifts each again on the curve
+// it was found on.
+const PLENUM_ID = 'virtual:euphonia-plenum';
+function euphoniaPlenumPlugin() {
+  return {
+    name: 'pm-euphonia-plenum',
+    resolveId: id => (id === PLENUM_ID ? `\0${PLENUM_ID}` : null),
+    load(id) {
+      if (id !== `\0${PLENUM_ID}`) return null;
+      const d = euphoniaFiles();
+      return `export default ${JSON.stringify(plenumOf(wheelOf(d.wheel.data, d.classes.data), d.classes.data))};`;
+    },
+  };
+}
+
 function verifyEuphoniaMapPlugin() {
   return {
     name: 'pm-verify-euphonia-map',
@@ -499,7 +516,7 @@ function verifyStyleHash(outDir, root) {
 }
 
 export default defineConfig({
-  plugins: [landingMarkupPlugin(), euphoniaMarkupPlugin(), euphoniaPlacesPlugin(), euphoniaReadingMapPlugin(), verifyEuphoniaReadingPlugin(), euphoniaWheelPlugin(), euphoniaThemesPlugin(), verifyLinksPlugin(), verifyResonancesPlugin(), verifyScrollMarksPlugin(), verifyLandingPlugin(), verifyAriaPlugin(), verifyCssInvariantsPlugin(), verifyCountsPlugin(), verifyQuizWheelPlugin(), verifyBenchPlugin(), euphoniaSheetsPlugin(), verifyEuphoniaPlugin(), verifyEuphoniaMapPlugin(), verifyEuphoniaSrdPlugin(), verifyEuphoniaBuilderPlugin(), verifyEuphoniaTonguesPlugin(), verifyEuphoniaThemesPlugin(), prerenderTextPages()],
+  plugins: [landingMarkupPlugin(), euphoniaMarkupPlugin(), euphoniaPlacesPlugin(), euphoniaReadingMapPlugin(), verifyEuphoniaReadingPlugin(), euphoniaWheelPlugin(), euphoniaPlenumPlugin(), euphoniaThemesPlugin(), verifyLinksPlugin(), verifyResonancesPlugin(), verifyScrollMarksPlugin(), verifyLandingPlugin(), verifyAriaPlugin(), verifyCssInvariantsPlugin(), verifyCountsPlugin(), verifyQuizWheelPlugin(), verifyBenchPlugin(), euphoniaSheetsPlugin(), verifyEuphoniaPlugin(), verifyEuphoniaMapPlugin(), verifyEuphoniaSrdPlugin(), verifyEuphoniaBuilderPlugin(), verifyEuphoniaTonguesPlugin(), verifyEuphoniaThemesPlugin(), prerenderTextPages()],
   build: {
     assetsInlineLimit: inlineUnderPolicy,
     cssMinify: 'esbuild',

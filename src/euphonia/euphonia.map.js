@@ -14,6 +14,9 @@ import { fromScreen, palette, drawWheel, drawFills, drawLines, drawMarks, drawMo
 import { viewOf, covers, EXTENT, EYE, clampEye } from './euphonia.mount.js';
 import { moonAt } from './euphonia.moon.js';
 import { createAmbient, REALM_REACH_REM } from './euphonia.ambient.js';
+import { createPlenum, FLAT_STAGES } from './euphonia.plenum.ambient.js';
+import { PLENUM_GLOBE } from './euphonia.plenum.js';
+import { lastSeen } from './euphonia.seer.js';
 import { THEMES } from './euphonia.themes.js';
 import { currentTheme, setTheme } from './euphonia.theme.js';
 import { datesAt } from './euphonia.calendars.js';
@@ -21,6 +24,7 @@ import { tideAt, hiddenAt } from './euphonia.tide.js';
 import calendars from './euphonia.calendars.json';
 import places from 'virtual:euphonia-places';
 import wheel from 'virtual:euphonia-wheel';
+import plenumFound from 'virtual:euphonia-plenum';
 import { apart, regionShape } from './euphonia.places.js';
 import { prefersReducedMotion, createPanelCloser, setPanelSide } from '../utils/sceneKit.js';
 
@@ -125,7 +129,9 @@ const two = n => String(n).padStart(2, '0');
 // differs: a later name for the same city, or a stand-in nearby.
 const placeName = p => (p.modern && p.modern !== p.name ? `${p.name}, at modern ${p.modern}` : p.name);
 const degrees = (v, pos, neg) => `${Math.abs(v).toFixed(1)}° ${v >= 0 ? pos : neg}`;
-
+// The reader's own choice of the Wheel over the Plenum, for this visit.
+const PLENUM_CHOICE = 'pm-euphonia-plenum';
+const smoothstep = t => t * t * (3 - 2 * t);
 
 export async function initMap(stage) {
   // The world's rings, kept for land-or-sea, and as the globe draws them,
@@ -135,14 +141,14 @@ export async function initMap(stage) {
   const tolerance = data.provenance.tolerance_deg;
   const colors = palette(stage);
   const cell = stage.querySelector('.map-disc'), canvas = cell.querySelector('canvas:not(.map-ambient)');
-  const ambientCanvas = cell.querySelector('.map-ambient');
+  const ambientCanvas = cell.querySelector('.map-ambient:not(.map-plenum)'), plenumCanvas = cell.querySelector('.map-plenum');
   const g = {
     cell, canvas, ctx: canvas.getContext('2d'),
     fills: document.createElement('canvas'), lines: document.createElement('canvas'), wheel: document.createElement('canvas'),
     mountBack: document.createElement('canvas'), mountFront: document.createElement('canvas'),
     labels: cell.querySelector('.map-labels'),
     tip: Object.assign(document.createElement('span'), { className: 'map-place', hidden: true }),
-    ...home(), width: 0, height: 0, cssWidth: 0, cssHeight: 0, cover: 0, dpr: 1, baseKey: '',
+    ...home(), width: 0, height: 0, cssWidth: 0, cssHeight: 0, cover: 0, dpr: 1, baseKey: '', step: 1,
   };
 
   // The moment's readouts, on the panel's This moment page, kept up to date
@@ -171,18 +177,28 @@ export async function initMap(stage) {
   // grid joins it when it arrives. Without WebGL2, that one canvas draws it
   // all in 2D.
   const layer = () => Object.assign(document.createElement('canvas'), { className: 'map-layer' });
-  const backCanvas = layer(), globeCanvas = layer();
-  for (const c of [backCanvas, globeCanvas]) c.setAttribute('aria-hidden', 'true');
+  const backCanvas = layer(), globeCanvas = layer(), faceCanvas = layer();
+  for (const c of [backCanvas, globeCanvas, faceCanvas]) c.setAttribute('aria-hidden', 'true');
   let globe = null;
   try { globe = createGlobe(globeCanvas, world, colors, subsolar(instant).obliquity); } catch (err) { console.warn(`The globe falls back to 2D: ${err.message}`); }
+  // The Plenum's lettering lies on the world, over the globe and under the
+  // mount's front; in 2D the one canvas holds both, and it goes over that.
+  if (globe) canvas.before(faceCanvas); else canvas.after(faceCanvas);
   if (globe) {
-    canvas.before(backCanvas, globeCanvas);
+    faceCanvas.before(backCanvas, globeCanvas);
     fetch(reliefUrl).then(r => r.arrayBuffer()).then(bytes => { globe.grid(bytes); g.baseKey = ''; redraw(); });
   }
   // The Wheel behind the globe, alive on its own canvas (euphonia.ambient.js),
   // its planets where they stood at that instant.
   const ambient = createAmbient(ambientCanvas, {
     wheel, colors, instant, sky: { sun: solarParams(instant).longitude, moon: moonAt(instant) }, top: document.querySelector('.euphonia-top'),
+  });
+  // The Plenum in the Wheel's place while a Revelator is in view: the globe
+  // steps back as it unfolds and comes forward as it flattens, and the
+  // Wheel's drawing comes up over its last stage.
+  const plenum = createPlenum(plenumCanvas, faceCanvas, {
+    wheel, found: plenumFound, colors, top: document.querySelector('.euphonia-top'),
+    onFlat: flat => { g.step = PLENUM_GLOBE + (1 - PLENUM_GLOBE) * smoothstep(Math.min(1, flat)); if (g.cssWidth) { placeRim(); clampZoom(); } redraw(); },
   });
 
   // The labels: one button per region, at its places' mean while the globe
@@ -523,7 +539,7 @@ export async function initMap(stage) {
   // On a phone the open panel is a sheet over the stage's foot (g.cover, its
   // height there); the globe fits and centres in what is left above it.
   const freeHeight = () => g.cssHeight - g.cover;
-  const fit = () => Math.min((g.cssWidth - 2 * g.margin) / (2 * EXTENT.halfWidth), (freeHeight() - 2 * g.margin) / (EXTENT.top + EXTENT.bottom));
+  const fit = () => g.step * Math.min((g.cssWidth - 2 * g.margin) / (2 * EXTENT.halfWidth), (freeHeight() - 2 * g.margin) / (EXTENT.top + EXTENT.bottom));
   const anchor = () => [g.cssWidth / 2, freeHeight() / 2 + fit() * (EXTENT.top - EXTENT.bottom) / 2];
   // The view at a scale, with the globe turned as `turn` says (its spin and
   // the eye's height), by default as it stands.
@@ -575,14 +591,24 @@ export async function initMap(stage) {
     // home while the globe turns, zooms and slides, and is drawn again only
     // when the window, the type or the room a phone's sheet leaves it changes,
     // so it rises and settles with the globe.
-    const framing = `${g.width}x${g.height}|${g.dpr}|${g.typeSet}|${g.cover}`;
-    if (framing !== g.wheelKey) {
+    // The Plenum is framed the same way, as the world steps back in it; the
+    // Wheel is drawn only once the world stands at its full size again.
+    const framing = `${g.width}x${g.height}|${g.dpr}|${g.typeSet}|${g.cover}|${g.step}`;
+    if (framing !== g.plenumKey) {
+      for (const c of [plenumCanvas, faceCanvas]) { c.width = g.width; c.height = g.height; }
+      const [ax, ay] = anchor(), f = fit();
+      plenum.setFrame({ view: { cx: ax * g.dpr, cy: ay * g.dpr, k: f * g.dpr }, rim: g.rim, dpr: g.dpr, rem: g.rem, font, smallCaps: currentTheme().smallCaps });
+      g.plenumKey = framing;
+    }
+    if (framing !== g.wheelKey && g.step === 1) {
       g.wheel.width = ambientCanvas.width = g.width; g.wheel.height = ambientCanvas.height = g.height;
       const [ax, ay] = anchor(), f = fit(), framed = { cx: ax * g.dpr, cy: ay * g.dpr, k: f * g.dpr };
       drawWheel(g.wheel.getContext('2d'), framed, wheel, g.rim, colors, g.dpr, font, g.rem, currentTheme().smallCaps);
       ambient.setFrame({ view: framed, rim: g.rim, dpr: g.dpr, rem: g.rem, wheel: g.wheel });
       g.wheelKey = framing;
     }
+    const cv = cssView();
+    plenum.setGlobe({ cx: cv.cx * g.dpr, cy: cv.cy * g.dpr, k: cv.k * g.dpr });
     // Keyed on where the globe is drawn, its centre and scale, so whatever
     // moves it (a phone's sheet rising or settling among them) redraws it.
     const key = `${turn}|${v.cx}|${v.cy}|${v.k}|${v.width}x${v.height}`, based = key !== g.baseKey;
@@ -633,7 +659,8 @@ export async function initMap(stage) {
     }
     placeLabels();
     reset.hidden = atHome();
-    ambient.fade(shown);
+    ambient.fade(shown * Math.max(0, plenum.flat - (FLAT_STAGES - 1)));
+    plenum.fade(shown);
     // Still means no turn for SETTLE_MS after the last frame's end, however
     // long that frame took.
     if (based && scale === g.dpr) slow = performance.now() - begun > FRAME_MS;
@@ -689,7 +716,9 @@ export async function initMap(stage) {
     const eps = subsolar(instant).obliquity;
     [0, eps, -eps, 90 - eps, eps - 90].forEach((lat, k) => {
       const p = { lon: g.lon0 - CIRCLE_NAME_WEST, lat };
-      if (g.zoom !== 1 || !faces(v, p)) { g.circleNames[k].hidden = true; return; }
+      // While the Plenum shows, the world's surface is the boundary's, lettered
+      // with its planes, and the circles' names give way to them.
+      if (g.zoom !== 1 || plenum.flat < 1 || !faces(v, p)) { g.circleNames[k].hidden = true; return; }
       const [x, y] = project([p.lon, p.lat]), { w, h, em } = g.circleSizes[k];
       boxes.push({ circle: k, x: x + w / 2, y: y - h / 2, anchorY: y - h / 2, spread: -1, w, h, clear: em });
     });
@@ -1158,13 +1187,36 @@ export async function initMap(stage) {
     Object.assign(colors, palette(stage));
     globe?.recolor(colors);
     g.baseKey = '';
-    g.wheelKey = '';
+    g.wheelKey = g.plenumKey = '';
     loadType();
     offerTheme(chosen);
     redraw();
   });
   draw();
   contentsOpen.hidden = false;
+
+  // The Plenum while a Revelator is in view (the character last built, or
+  // the person last drawn in the Reading), unless the reader chose the Wheel
+  // this visit. The bar's button says which shows, and is there only while a
+  // Revelator is; the page opens on whichever was showing, without the turn.
+  const plenumToggle = document.querySelector('.map-plenum-toggle'), plenumAbout = stage.querySelector('#map-plenum-about');
+  const about = plenum.describe(), listed = items => (items.length > 1 ? `${items.slice(0, -1).join(', ')} and ${items.at(-1)}` : items[0]);
+  const plenumText = `Behind the globe, the Plenum as a Revelator sees it, with the Wheel's realms on it and the world as its axis. On the world's surface lie ${listed(about.layers.map(g => `${g.name} (${listed(g.planes)})`))}. The Revelator's roads leave the world at their earth ends: ${listed(about.roads.map(r => `${r.name} from ${r.earthEnd}, by ${r.inner}`))}.`;
+  const choice = () => { try { return sessionStorage.getItem(PLENUM_CHOICE); } catch { return null; } };
+  function seer(revelator, instant = false) {
+    const on = revelator && choice() !== 'wheel';
+    plenumToggle.hidden = !revelator;
+    plenumToggle.setAttribute('aria-pressed', String(on));
+    plenumAbout.textContent = on ? plenumText : '';
+    plenum.show(on, { instant });
+  }
+  plenumToggle.addEventListener('click', () => {
+    const on = plenumToggle.getAttribute('aria-pressed') !== 'true';
+    try { sessionStorage.setItem(PLENUM_CHOICE, on ? 'plenum' : 'wheel'); } catch { /* it lasts as long as the page */ }
+    seer(true);
+  });
+  document.addEventListener('euphonia:seer', e => seer(e.detail.revelator));
+  seer(lastSeen()?.revelator ?? false, true);
   moonLine.hidden = false;
   datesTable.hidden = false;
   tideLine.hidden = false;

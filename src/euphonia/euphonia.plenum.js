@@ -1,0 +1,392 @@
+// The Plenum as a Revelator sees it (The Setting, The Plenum): the shape the
+// Wheel is a flattening of, drawn behind the globe when a Revelator is in
+// view. It is the surface z1^N + z2^N = 1 in two complex dimensions, made as
+// Hanson made his picture of the extra dimensions ("A construction for
+// computer visualization of certain complex curves", Notices AMS 41, 1994):
+// N x N patches, one for each pair of N-th roots of unity. z1's phase is the
+// height and z2's the bearing, so the nine patches whose phases are -1, 0 or
+// +1 are the Setting's table, and each realm stands where its shadow on
+// (Im z2, Im z1) falls at its Wheel bearing: the Wheel is the Plenum's exact
+// shadow. The Middle World is the real curve of the patch with neither
+// height nor bearing, which the Wheel sees as its centre. N is the number of
+// the Revelator's roads, the five structures behind the Wheel.
+//
+// Pure, so the map gate can hold it and the build can search the roads.
+import { plain } from './euphonia.markdown.js';
+import { MERIDIAN } from './euphonia.mount.js';
+
+const RAD = Math.PI / 180;
+const cmul = (a, b) => [a[0] * b[0] - a[1] * b[1], a[0] * b[1] + a[1] * b[0]];
+const cpow = (a, p) => {
+  const r = Math.hypot(a[0], a[1]);
+  if (r === 0) return [0, 0];
+  const t = Math.atan2(a[1], a[0]);
+  return [r ** p * Math.cos(p * t), r ** p * Math.sin(p * t)];
+};
+const ccos = ([x, y]) => [Math.cos(x) * Math.cosh(y), -Math.sin(x) * Math.sinh(y)];
+const csin = ([x, y]) => [Math.sin(x) * Math.cosh(y), Math.cos(x) * Math.sinh(y)];
+const sign = v => (Math.abs(v) < 1e-9 ? 0 : Math.sign(v));
+// A point of C^2 as four reals: Re z1, Im z1, Re z2, Im z2.
+export const flat = ([z1, z2]) => [z1[0], z1[1], z2[0], z2[1]];
+
+// The surface of degree n: its points, its realms' places, the Middle World,
+// and paths on it.
+export function surface(n) {
+  const root = k => [Math.cos(2 * Math.PI * k / n), Math.sin(2 * Math.PI * k / n)];
+  const point = (k1, k2, a, b) => { const z = [a, b]; return [cmul(root(k1), cpow(ccos(z), 2 / n)), cmul(root(k2), cpow(csin(z), 2 / n))]; };
+  // On its patch's real core, at the a whose shadow falls at bearing `at`:
+  // there tan(a)^(2/n) = |cos at| / |sin at|.
+  const realm = at => {
+    const c = Math.cos(at * RAD), s = Math.sin(at * RAD);
+    return point(sign(s), sign(c), Math.atan2(Math.abs(c) ** (n / 2), Math.abs(s) ** (n / 2)), 0);
+  };
+  const middle = a => point(0, 0, a, 0);
+  // A path from p to q: z1 carried along a quadratic curve through c, z2
+  // continued with it, each step the n-th root of 1 - z1^n nearest the last
+  // (or the same with z1 and z2 swapped). It arrives at q only if it went the
+  // right way round the branch points; `miss` says how far it fell short.
+  const lift = (p, q, c, swap) => {
+    const [u0, v0] = swap ? [p[1], p[0]] : p, [u1, v1] = swap ? [q[1], q[0]] : q;
+    const pts = [];
+    let v = v0, len = 0, prev = null;
+    for (let i = 0; i <= LIFT_STEPS; i++) {
+      const s = i / LIFT_STEPS, u = [0, 1].map(j => (1 - s) ** 2 * u0[j] + 2 * s * (1 - s) * c[j] + s * s * u1[j]);
+      const un = cpow(u, n), w = cpow([1 - un[0], -un[1]], 1 / n);
+      let best = null, bd = Infinity;
+      for (let k = 0; k < n; k++) { const cand = cmul(root(k), w), d = Math.hypot(cand[0] - v[0], cand[1] - v[1]); if (d < bd) { bd = d; best = cand; } }
+      v = best;
+      const f = flat(swap ? [v, u] : [u, v]);
+      if (prev) len += Math.hypot(f[0] - prev[0], f[1] - prev[1], f[2] - prev[2], f[3] - prev[3]);
+      prev = f; pts.push(f);
+    }
+    return { pts, len, miss: Math.hypot(v[0] - v1[0], v[1] - v1[1]) };
+  };
+  // Of the curves whose control points lie on a grid about the midpoint, the
+  // shortest that arrives; the grid widens only where the near one finds none.
+  const search = (p, q) => {
+    for (const reach of SEARCH_REACH) {
+      let best = null;
+      for (const swap of [false, true]) {
+        const [u0, u1] = swap ? [p[1], q[1]] : [p[0], q[0]], mid = [(u0[0] + u1[0]) / 2, (u0[1] + u1[1]) / 2];
+        for (let i = -reach; i <= reach; i++) for (let j = -reach; j <= reach; j++) {
+          const c = [mid[0] + i * SEARCH_STEP, mid[1] + j * SEARCH_STEP], r = lift(p, q, c, swap);
+          if (r.miss < ARRIVES && (!best || r.len < best.len)) best = { ...r, c, swap };
+        }
+      }
+      if (best) return best;
+    }
+    return null;
+  };
+  return { n, point, realm, middle, lift, search };
+}
+// Steps along a path, the grid of control points (its step and how far out,
+// first near, then wide), and how near its end a path must come to arrive.
+const LIFT_STEPS = 120, SEARCH_STEP = 0.25, SEARCH_REACH = [5, 12], ARRIVES = 1e-3;
+// The Middle World's midpoint, where the world stands, and the points along
+// it a road may cross.
+const MIDDLE = Math.PI / 4, CROSSINGS = Array.from({ length: 9 }, (_, i) => (Math.PI / 2) * (i + 0.5) / 9);
+
+// A road's course in its pathway's order: round the ring from where it rises,
+// and through the Middle World where it passes it.
+export function courseOf(road, at) {
+  const ring = road.through.filter(n => at.get(n) !== 'centre').sort((a, b) => ((at.get(a) - road.from + 360) % 360) - ((at.get(b) - road.from + 360) % 360));
+  const middleWorld = road.through.find(n => at.get(n) === 'centre');
+  if (!road.centre) return ring.indexOf(road.rises) === ring.length - 1 ? ring.reverse() : ring;
+  if (road.rises === middleWorld) return [middleWorld, ...ring];
+  return [road.rises, middleWorld, ...ring.filter(n => n !== road.rises)];
+}
+
+// What the build works out, so the page needn't search: the degree, the
+// boundary's layers, and each road as the curves its legs were found on.
+// Each road crosses the Middle World where its whole course is shortest. Its
+// way in runs from the world to its Inner Circuit plane: down the axis from
+// where its course meets it and along that leg, where the course runs on to
+// the Middle World; otherwise a spur from the world, found the same way.
+// The Cosmography's groups learned before the Inner Circuit are the
+// boundary: the planes the Wheel leaves off, which lie in, under, beside or
+// above the world.
+export function plenumOf(wheel, classes) {
+  const revelator = classes.find(c => c.name === 'Revelator');
+  const groups = revelator.cosmography.groups.map(g => ({ name: plain(g.name), level: Number(/Level (\d+)/.exec(g.note)?.[1]), planes: g.revelations.map(r => plain(r.name)) }));
+  const inner = groups.find(g => g.name === 'The Inner Circuit'), ends = groups.find(g => g.name === 'The Earth Ends');
+  const boundary = groups.filter(g => g.level < inner.level);
+  const n = wheel.roads.length, S = surface(n), at = new Map(wheel.realms.map(r => [r.name, r.at]));
+  const middleWorld = wheel.realms.find(r => r.at === 'centre').name;
+  const roads = wheel.roads.map(road => {
+    const sub = revelator.subclasses.find(s => s.name === road.name);
+    const innerPlane = sub?.features.find(f => f.level === inner.level && inner.planes.includes(f.name))?.name ?? null;
+    const earthEnd = sub?.features.find(f => f.level === ends.level && ends.planes.includes(f.name))?.name ?? null;
+    const names = courseOf(road, at);
+    let best = null;
+    for (const a of road.centre ? CROSSINGS : [MIDDLE]) {
+      const place = name => (name === middleWorld ? S.middle(a) : S.realm(at.get(name)));
+      const legs = [];
+      let len = 0;
+      for (let i = 0; i + 1 < names.length; i++) {
+        const leg = S.search(place(names[i]), place(names[i + 1]));
+        if (!leg) { len = Infinity; break; }
+        legs.push({ c: leg.c, swap: leg.swap }); len += leg.len;
+      }
+      if (len < (best?.len ?? Infinity)) best = { legs, len, a };
+    }
+    const innerAt = names.indexOf(innerPlane), mwAt = names.indexOf(middleWorld);
+    let inward = null;
+    if (mwAt >= 0 && Math.abs(innerAt - mwAt) <= 1) {
+      // Its Inner Circuit is the Middle World (the Mountain, which then comes
+      // in by the leg it rises by) or next to it on the course.
+      const other = innerAt === mwAt ? names.indexOf(road.rises) : innerAt;
+      inward = { leg: Math.min(other, mwAt), reversed: other < mwAt };
+    } else if (innerPlane) {
+      const spur = S.search(S.middle(MIDDLE), S.realm(at.get(innerPlane)));
+      if (spur) inward = { spur: { c: spur.c, swap: spur.swap } };
+    }
+    return { name: road.name, names, inner: innerPlane, earthEnd, crosses: best?.a ?? null, legs: best?.legs ?? null, inward };
+  });
+  return { degree: n, middleWorld, innerLevel: inner.level, boundary, roads };
+}
+
+// The page's half: the geometry rebuilt from what the build found, every path
+// lifted again on the curve it was found on.
+export function plenumGeometry(wheel, found) {
+  const S = surface(found.degree), at = new Map(wheel.realms.map(r => [r.name, r.at]));
+  const M0 = flat(S.middle(MIDDLE)), rel = f => f.map((x, i) => x - M0[i]);
+  const realms = wheel.realms.filter(r => r.at !== 'centre').map(r => ({ name: r.name, at: r.at, point: S.realm(r.at), p: rel(flat(S.realm(r.at))) }));
+  const patches = [];
+  for (let k1 = 0; k1 < found.degree; k1++) for (let k2 = 0; k2 < found.degree; k2++) {
+    const out = new Float32Array((MESH + 1) ** 2 * 4);
+    for (let i = 0; i <= MESH; i++) for (let j = 0; j <= MESH; j++) out.set(rel(flat(S.point(k1, k2, (Math.PI / 2) * i / MESH, -MESH_B + 2 * MESH_B * j / MESH))), (i * (MESH + 1) + j) * 4);
+    patches.push(out);
+  }
+  const pack = list => { const out = new Float32Array(list.length * 4); list.forEach((f, i) => out.set(rel(f), i * 4)); return out; };
+  const along = (from, to) => Array.from({ length: AXIS_STEPS + 1 }, (_, i) => flat(S.middle(from + (to - from) * i / AXIS_STEPS)));
+  const axis = pack(along(0, Math.PI / 2));
+  const roads = found.roads.map(road => {
+    const place = name => (name === found.middleWorld ? S.middle(road.crosses) : S.realm(at.get(name)));
+    const legs = road.legs.map((leg, i) => S.lift(place(road.names[i]), place(road.names[i + 1]), leg.c, leg.swap));
+    const pts = legs.flatMap((leg, i) => (i ? leg.pts.slice(1) : leg.pts));
+    let inward;
+    if (road.inward.spur) inward = S.lift(S.middle(MIDDLE), S.realm(at.get(road.inner)), road.inward.spur.c, road.inward.spur.swap).pts;
+    else {
+      const leg = legs[road.inward.leg].pts;
+      inward = [...along(MIDDLE, road.crosses), ...(road.inward.reversed ? leg.toReversed() : leg).slice(1)];
+    }
+    return { ...road, pts: pack(pts), inward: pack(inward), spur: Boolean(road.inward.spur), misses: [...legs.map(l => l.miss)] };
+  });
+  return { degree: found.degree, realms, patches, mesh: MESH, axis, roads };
+}
+// The mesh drawn of each patch, and how far its imaginary part runs: the
+// surface runs out to infinity, so the drawing is fitted to what is named and
+// the mesh runs on past the window. Steps down the axis.
+const MESH = 16, MESH_B = 1, AXIS_STEPS = 32;
+
+// In the Plenum the world steps back, as the glass draws back from it, to
+// this share of the size it has on the Wheel, so the Plenum has room about
+// it (Scott, from the mockup, 28 November).
+export const PLENUM_GLOBE = 0.42;
+
+// ---- Projections ----
+// The Plenum is the Wheel's projection turned out of the hidden plane
+// (Im z1, Im z2) toward the world-axis by TILT, the real and the hidden in
+// equal measure; `turn` turns the hidden plane on itself, a rotation in 4-D
+// that leaves the real Middle World where it is. At turn 0 Good is up and
+// Chaos to the right, as on the Wheel. Each projection is three rows: page x,
+// page y and depth.
+const TILT = Math.PI / 4, S2 = Math.SQRT1_2;
+const DEPTH = [S2, 0, S2, 0], UP = [-S2, 0, S2, 0];
+export const WHEEL_ROWS = [[0, 0, 0, 1], [0, 1, 0, 0], DEPTH];
+export function plenumRows(turn) {
+  const x = [0, -Math.sin(turn), 0, Math.cos(turn)], y = [0, Math.cos(turn), 0, Math.sin(turn)];
+  return [x, y.map((v, i) => Math.cos(TILT) * v + Math.sin(TILT) * UP[i]), DEPTH];
+}
+export const dot = (a, b) => a[0] * b[0] + a[1] * b[1] + a[2] * b[2] + a[3] * b[3];
+const norm = a => { const l = Math.hypot(...a); return a.map(x => x / l); };
+// From one projection to another through orthonormal frames: the turn in 4-D
+// that flattens the Plenum into the Wheel.
+export function between(A, B, t) {
+  const lerp = i => A[i].map((x, n) => x + (B[i][n] - x) * t);
+  const x = norm(lerp(0));
+  let y = lerp(1); y = norm(y.map((v, n) => v - dot(y, x) * x[n]));
+  let z = lerp(2); z = norm(z.map((v, n) => v - dot(z, x) * x[n] - dot(z, y) * y[n]));
+  return [x, y, z];
+}
+// A whole turn, sampled.
+export const TURN_SAMPLES = 24;
+export const turnAt = i => 2 * Math.PI * i / TURN_SAMPLES;
+
+// How far the named things reach from the world, over a whole turn and in
+// the Wheel: the farthest is set at the Wheel's ring of realms.
+export function reachOf(geo) {
+  const named = [Float32Array.from(geo.realms.flatMap(r => r.p)), geo.axis, ...geo.roads.flatMap(r => [r.pts, r.inward])];
+  const far = rows => {
+    let m = 0;
+    for (const p of named) for (let i = 0; i < p.length; i += 4) {
+      const v = [p[i], p[i + 1], p[i + 2], p[i + 3]];
+      m = Math.max(m, Math.hypot(dot(rows[0], v), dot(rows[1], v)));
+    }
+    return m;
+  };
+  return Math.max(far(WHEEL_ROWS), ...Array.from({ length: TURN_SAMPLES }, (_, i) => far(plenumRows(turnAt(i)))));
+}
+// The boundary's layers: a group learned at level L stands L/7 of the way
+// from the world's edge to the nearest an Inner Circuit plane comes over a
+// turn, the Inner Circuit being where the planes on the Wheel begin. Depths
+// are shares of the realms' ring.
+export function layersOf(geo, found, reach, ring) {
+  const inner = new Set(found.roads.map(r => r.inner));
+  let nearest = Infinity;
+  for (let i = 0; i < TURN_SAMPLES; i++) {
+    const rows = plenumRows(turnAt(i));
+    for (const r of geo.realms) if (inner.has(r.name)) nearest = Math.min(nearest, ring * Math.hypot(dot(rows[0], r.p), dot(rows[1], r.p)) / reach);
+  }
+  return found.boundary.map(g => ({ ...g, t: nearest * g.level / found.innerLevel }));
+}
+
+// ---- On the page ----
+// A projected point's place on the page: its distance from the world, as a
+// share of `reach` set at the Wheel's ring of realms, laid out on the
+// Wheel's elliptical rings, axes k(origin + (rim - origin) t). The Plenum
+// measures from the mount's outer edge (origin), the world's edge as the page
+// shows it, so the boundary stands clear of the brass; the Wheel measures
+// from the globe's limb (origin 1). Writes page x, y and depth t into `out`.
+export function toPage(x, y, frame, reach, ring, out, at = 0) {
+  const { cx, cy, k } = frame.view, r = Math.hypot(x, y), t = ring * r / reach, ux = r > 1e-12 ? x / r : 0, uy = r > 1e-12 ? y / r : 0;
+  out[at] = cx + ux * k * (frame.origin + (frame.rim.x - frame.origin) * t);
+  out[at + 1] = cy - uy * k * (frame.origin + (frame.rim.y - frame.origin) * t);
+  out[at + 2] = t;
+}
+// The names a frame letters, each with the anchors it may stand by: each
+// realm at its point (filed `filing` of the way out to the Wheel's ring), the
+// Middle World and each road anywhere along its line.
+export function plenumNames(geo, found, rows, frame, reach, ring, filing) {
+  const spot = [0, 0, 0], page = (p, i) => { toPage(dot(rows[0], [p[i], p[i + 1], p[i + 2], p[i + 3]]), dot(rows[1], [p[i], p[i + 1], p[i + 2], p[i + 3]]), frame, reach, ring, spot); return [spot[0], spot[1]]; };
+  const along = pts => ALONG.map(u => page(pts, Math.round(u * (pts.length / 4 - 1)) * 4));
+  const { cx, cy, k } = frame.view, rx = k * (frame.origin + (frame.rim.x - frame.origin) * ring), ry = k * (frame.origin + (frame.rim.y - frame.origin) * ring);
+  const realms = geo.realms.map((r, i) => {
+    const [x, y] = page(r.p, 0), fx = cx + rx * Math.cos(r.at * RAD), fy = cy - ry * Math.sin(r.at * RAD);
+    return { text: r.name, kind: 'realm', at: i, anchors: [[x + (fx - x) * filing, y + (fy - y) * filing]] };
+  });
+  return [...realms, { text: found.middleWorld, kind: 'middle', anchors: along(geo.axis) }, ...geo.roads.map(r => ({ text: r.name, kind: 'road', anchors: along(r.pts) }))];
+}
+// Each boundary layer in the colour of what it is, by its palette name: the
+// Echoes the page's own paper, the Ethereal the sea's grey-blue waterline,
+// the earth ends the roads' scarlet, the near planes ember, the Astral the
+// light above the Moon.
+export const LAYER_COLOUR = { 'The Echoes': 'paper', 'The Border Ethereal': 'waterline', 'The Earth Ends': 'signal', 'The Near Planes': 'wheel-low', 'The Crossings': 'sun' };
+
+// ---- Names ----
+// Eight places about a point at three distances, nearest first. A name along
+// a line (a road, the axis) may stand at any of its anchors. A name keeps its
+// last place while that stays clear, so names don't jump as the Plenum turns.
+const OFFSETS = [[1, 0], [-1, 0], [0, -1], [0, 1], [1, -1], [-1, -1], [1, 1], [-1, 1]];
+export const PLACES = [1, 3, 5].flatMap(d => OFFSETS.map(o => [o, d]));
+export const ALONG = [0.5, 0.35, 0.65, 0.2, 0.8, 0.1, 0.9];
+// `frame`: the window (w, h), the globe's centre and the radius names keep
+// clear of (the mount's outer edge and a gap), and the gap. `size(name)` is
+// its width and height. Returns, for each name placed, its box, the anchor it
+// stands by and whether it stands off far enough to want a leader.
+// The frame names are placed in: a window w x h, the globe's centre and
+// radius in `view`; names clear the mount's outer edge by a gap, and the
+// window's edge by a little less. Gaps in rem.
+const NAME_GAP = 0.3, NAME_EDGE = 0.25;
+export const nameFrame = (w, h, view, rem, dpr) => ({ w, h, cx: view.cx, cy: view.cy, clear: view.k * MERIDIAN.outer + NAME_GAP * rem * dpr, gap: NAME_GAP * rem * dpr, edge: NAME_EDGE * rem * dpr });
+export function placeNames(names, frame, size, kept = new Map()) {
+  const { w: W, h: H, cx, cy, clear, gap, edge } = frame, taken = [], out = new Map();
+  for (const n of names) {
+    const { w, h } = size(n), tries = n.anchors.length * PLACES.length;
+    const box = k => {
+      const [[ox, oy], d] = PLACES[k % PLACES.length], g = gap * d, [ax, ay] = n.anchors[Math.floor(k / PLACES.length)];
+      const x = ox > 0 ? ax + g : ox < 0 ? ax - g - w : ax - w / 2, y = oy > 0 ? ay + g : oy < 0 ? ay - g - h : ay - h / 2;
+      return { l: x, t: y, r: x + w, b: y + h, ax, ay };
+    };
+    const free = b => b.l >= edge && b.r <= W - edge && b.t >= edge && b.b <= H - edge
+      && Math.hypot(Math.max(b.l, Math.min(cx, b.r)) - cx, Math.max(b.t, Math.min(cy, b.b)) - cy) > clear
+      && !taken.some(o => b.l < o.r && o.l < b.r && b.t < o.b && o.t < b.b);
+    const prev = kept.get(n.text);
+    let k = prev !== undefined && prev < tries && free(box(prev)) ? prev : -1;
+    for (let i = 0; k < 0 && i < tries; i++) if (free(box(i))) k = i;
+    if (k < 0) continue;
+    kept.set(n.text, k);
+    const b = box(k);
+    taken.push({ l: b.l - gap / 2, t: b.t, r: b.r + gap / 2, b: b.b });
+    out.set(n.text, { ...n, box: b, far: PLACES[k % PLACES.length][1] > 1 });
+  }
+  return out;
+}
+
+// ---- Lettering on the world ----
+// The boundary's planes are written on the world's surface, as on a second
+// pane of glass over it (the Revelator chapter's own image), fixed to the
+// view so they stay put while the Plenum and the globe turn. The nearer a
+// plane is learned, the nearer the middle of the face: Vogel's spiral, each
+// a golden angle round and out by the square root of its order; each runs
+// across its own radius, turned to read. FACE keeps the farthest name's
+// middle where the surface still faces the reader; the earth ends run round
+// inside the limb at LIMB.
+const GOLDEN = Math.PI * (3 - Math.sqrt(5)), FACE = 0.7;
+export const LIMB = 0.84;
+export const readable = h => { const a = ((h + Math.PI) % (2 * Math.PI) + 2 * Math.PI) % (2 * Math.PI) - Math.PI; return Math.abs(a) > Math.PI / 2 ? a - Math.sign(a) * Math.PI : a; };
+const spiral = list => list.map((n, i) => {
+  const r = FACE * Math.sqrt((i + 0.5) / list.length), th = i * GOLDEN;
+  return { ...n, x: r * Math.cos(th), y: r * Math.sin(th), heading: readable(th + Math.PI / 2) };
+});
+// Each plane by name where the face has room; where it hasn't, the groups
+// they belong to; where not even those fit, none, and the planes are named
+// in the text alone.
+export function faceNames(found) {
+  const onFace = found.boundary.filter(g => !found.roads.some(r => g.planes.includes(r.earthEnd)));
+  return [spiral(onFace.flatMap(g => g.planes.map(p => ({ text: p, group: g.name })))), spiral(onFace.map(g => ({ text: g.name, group: g.name })))];
+}
+const cross = (a, b) => [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]];
+const unit3 = a => { const l = Math.hypot(...a); return a.map(v => v / l); };
+// A text's glyphs on the unit sphere, centred over (x, y) of the disc (y up),
+// running at `heading` from level along the great circle there: each glyph's
+// point, its tangent and its upright, for an affine that prints it on the
+// sphere as an orthographic view sees it. `widths` in globe radii.
+export function onSphere(x, y, heading, widths) {
+  const c = [x, y, Math.sqrt(Math.max(0, 1 - x * x - y * y))], d = [Math.cos(heading), Math.sin(heading), 0];
+  const dc = d[0] * c[0] + d[1] * c[1];
+  const t = unit3([d[0] - dc * c[0], d[1] - dc * c[1], -dc * c[2]]);
+  let s = -widths.reduce((a, b) => a + b, 0) / 2;
+  return widths.map(w => {
+    const mid = s + w / 2; s += w;
+    const cs = Math.cos(mid), sn = Math.sin(mid), p = c.map((v, j) => cs * v + sn * t[j]), T = c.map((v, j) => -sn * v + cs * t[j]);
+    return { p, T, N: cross(T, p) };
+  });
+}
+// Whether any two names' glyphs come within a line of each other, the glyphs
+// as page points: [name, x, y].
+export function clashes(glyphs, line) {
+  const out = new Set();
+  for (let i = 0; i < glyphs.length; i++) for (let j = i + 1; j < glyphs.length; j++) {
+    const [a, ax, ay] = glyphs[i], [b, bx, by] = glyphs[j];
+    if (a !== b && Math.hypot(ax - bx, ay - by) < line) out.add(`${a} / ${b}`);
+  }
+  return [...out];
+}
+// Glyphs closer to the limb than this (the sphere's z) aren't drawn.
+export const FACING = 0.05;
+// The largest type, from MAX_PX down to a legible MIN_PX in half pixels, at
+// which the face's names lie without two meeting, for a globe of radius k
+// device pixels. `glyphWidths(text, px)` measures each glyph. The earth ends
+// letter the limb only where all of them fit round it.
+export const MIN_PX = 10, MAX_PX = 13;
+export function faceFit(lists, k, dpr, glyphWidths, endsWidth) {
+  for (const list of lists) for (let px = MAX_PX; px >= MIN_PX; px -= 0.5) {
+    const size = px * dpr, glyphs = [];
+    for (const n of list) onSphere(n.x, n.y, n.heading, glyphWidths(n.text, size).map(w => w / k)).forEach(g => { if (g.p[2] >= FACING) glyphs.push([n.text, k * g.p[0], -k * g.p[1]]); });
+    if (!clashes(glyphs, size).length) return { list, size, ends: endsWidth(size) < 2 * Math.PI * k * LIMB };
+  }
+  return { list: [], size: MIN_PX * dpr, ends: endsWidth(MIN_PX * dpr) < 2 * Math.PI * k * LIMB };
+}
+// The earth ends round the limb at the bearings of their marks; where two
+// would meet, each moves apart the least that clears them, keeping their
+// order round the world. `half` is each one's half width in radians.
+export function aroundLimb(ends) {
+  const round = ends.map(e => ({ ...e })).sort((a, b) => a.th - b.th);
+  for (let pass = 0; pass < round.length * 4; pass++) for (let i = 0; i < round.length; i++) {
+    const a = round[i], b = round[(i + 1) % round.length];
+    const gap = ((b.th - a.th) % (2 * Math.PI) + 2 * Math.PI) % (2 * Math.PI), need = a.half + b.half;
+    if (round.length > 1 && gap < need) { const push = (need - gap) / 2; a.th -= push; b.th += push; }
+  }
+  return round;
+}
