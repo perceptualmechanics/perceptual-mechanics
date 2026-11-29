@@ -185,47 +185,41 @@ const MESH = 16, MESH_B = 1, AXIS_STEPS = 32;
 export const PLENUM_GLOBE = 0.42;
 
 // ---- Projections ----
-// The Plenum is the Wheel's projection turned out of the hidden plane
-// (Im z1, Im z2) toward the world-axis by TILT, the real and the hidden in
-// equal measure; `turn` turns the hidden plane on itself, a rotation in 4-D
-// that leaves the real Middle World where it is. At turn 0 Good is up and
-// Chaos to the right, as on the Wheel. Each projection is three rows: page x,
-// page y and depth.
-const TILT = Math.PI / 4, S2 = Math.SQRT1_2;
+// As drawn, the Plenum is a body in three of its four directions, the hidden
+// plane (Im z1, Im z2) and UP, the real direction along the Middle World,
+// which runs through the world: a body turning about the Middle World. `turn`
+// is that spin, a rotation in 4-D that leaves the real Middle World where it
+// is; `eye` is how far above the plane it spins in the reader looks from,
+// PLENUM_EYE the real and the hidden in equal measure. Its fourth direction,
+// DEPTH, is never seen; it shades. At turn 0 Good is up and Chaos to the
+// right, as on the Wheel, which is the Plenum seen from straight above,
+// unturned. Each projection is three rows: page x, page y and depth.
+const S2 = Math.SQRT1_2, PLENUM_EYE = Math.PI / 4, WHEEL_EYE = Math.PI / 2;
 const DEPTH = [S2, 0, S2, 0], UP = [-S2, 0, S2, 0];
-export const WHEEL_ROWS = [[0, 0, 0, 1], [0, 1, 0, 0], DEPTH];
-export function plenumRows(turn) {
+export function plenumRows(turn, eye = PLENUM_EYE) {
   const x = [0, -Math.sin(turn), 0, Math.cos(turn)], y = [0, Math.cos(turn), 0, Math.sin(turn)];
-  return [x, y.map((v, i) => Math.cos(TILT) * v + Math.sin(TILT) * UP[i]), DEPTH];
+  return [x, y.map((v, i) => Math.sin(eye) * v + Math.cos(eye) * UP[i]), DEPTH];
 }
+export const WHEEL_ROWS = plenumRows(0, WHEEL_EYE);
 export const dot = (a, b) => a[0] * b[0] + a[1] * b[1] + a[2] * b[2] + a[3] * b[3];
-const norm = a => { const l = Math.hypot(...a); return a.map(x => x / l); };
-// From one projection to another through orthonormal frames: the turn in 4-D
-// that flattens the Plenum into the Wheel.
-export function between(A, B, t) {
-  const lerp = i => A[i].map((x, n) => x + (B[i][n] - x) * t);
-  const x = norm(lerp(0));
-  let y = lerp(1); y = norm(y.map((v, n) => v - dot(y, x) * x[n]));
-  let z = lerp(2); z = norm(z.map((v, n) => v - dot(z, x) * x[n] - dot(z, y) * y[n]));
-  return [x, y, z];
+// Flattening into the Wheel by `s` (0 to 1): the spin comes home the short
+// way as the eye rises to look straight down the Middle World.
+export function flattening(turn, eye, s) {
+  const home = ((turn + Math.PI) % (2 * Math.PI) + 2 * Math.PI) % (2 * Math.PI) - Math.PI;
+  return plenumRows(home * (1 - s), eye + (WHEEL_EYE - eye) * s);
 }
 // A whole turn, sampled.
 export const TURN_SAMPLES = 24;
 export const turnAt = i => 2 * Math.PI * i / TURN_SAMPLES;
 
-// How far the named things reach from the world, over a whole turn and in
-// the Wheel: the farthest is set at the Wheel's ring of realms.
+// How far the named things reach from the world: their distance from it in
+// the three directions the Plenum is seen in, which no turn or eye can carry
+// farther. The farthest is set at the Wheel's ring of realms.
 export function reachOf(geo) {
   const named = [Float32Array.from(geo.realms.flatMap(r => r.p)), geo.axis, ...geo.roads.flatMap(r => [r.pts, r.inward])];
-  const far = rows => {
-    let m = 0;
-    for (const p of named) for (let i = 0; i < p.length; i += 4) {
-      const v = [p[i], p[i + 1], p[i + 2], p[i + 3]];
-      m = Math.max(m, Math.hypot(dot(rows[0], v), dot(rows[1], v)));
-    }
-    return m;
-  };
-  return Math.max(far(WHEEL_ROWS), ...Array.from({ length: TURN_SAMPLES }, (_, i) => far(plenumRows(turnAt(i)))));
+  let m = 0;
+  for (const p of named) for (let i = 0; i < p.length; i += 4) m = Math.max(m, Math.hypot(p[i + 1], p[i + 3], dot(UP, [p[i], p[i + 1], p[i + 2], p[i + 3]])));
+  return m;
 }
 // The boundary's layers: a group learned at level L stands L/7 of the way
 // from the world's edge to the nearest an Inner Circuit plane comes over a
@@ -244,18 +238,21 @@ export function layersOf(geo, found, reach, ring) {
 // ---- With the globe ----
 // The Plenum is the space about and through the earth, so it turns and
 // zooms as the globe does; the Wheel, the frame the cosmos is read in, stays
-// fixed. Its three rows (page x, page y, depth) read as a frame on the
-// earth: x east and z outward at the theme's home meridian, y along the
-// earth's own axis, which is the Middle World's. The globe's turn is applied
-// to it as euphonia.projection.js turns the globe (orthoLocal): about the
-// pole to bring lon0 round, then by the eye's latitude lat0.
-function turned(x, y, z, { lon0, lat0 }, homeLon, add) {
+// fixed. The globe's turn about its pole turns the Plenum about the Middle
+// World, and the eye's latitude raises the Plenum's eye, each by as much as
+// the globe has moved from the theme's home view, where the Plenum stands as
+// designed: the Middle World stays upright through the world's poles, and
+// the realms keep about the world at every turn and eye.
+export const withGlobe = ({ lon0, lat0 }, homeLon, homeLat) => ({ spin: -(lon0 - homeLon) * RAD, eye: PLENUM_EYE + (lat0 - homeLat) * RAD });
+// The face's lettering lies on the world itself: a vector in the earth's
+// frame (x east and z outward at the theme's home meridian, y along its
+// axis) turned as euphonia.projection.js turns the globe (orthoLocal): about
+// the pole to bring lon0 round, then by the eye's latitude lat0.
+export function turnVector([x, y, z], { lon0, lat0 }, homeLon) {
   const d = (lon0 - homeLon) * RAD, cd = Math.cos(d), sd = Math.sin(d), c0 = Math.cos(lat0 * RAD), s0 = Math.sin(lat0 * RAD);
-  const zz = add(sd, x, cd, z);
-  return [add(cd, x, -sd, z), add(c0, y, -s0, zz), add(s0, y, c0, zz)];
+  const zz = sd * x + cd * z;
+  return [cd * x - sd * z, c0 * y - s0 * zz, s0 * y + c0 * zz];
 }
-export const withGlobe = (rows, view, homeLon) => turned(...rows, view, homeLon, (a, u, b, v) => u.map((x, i) => a * x + b * v[i]));
-export const turnVector = (e, view, homeLon) => turned(...e, view, homeLon, (a, u, b, v) => a * u + b * v);
 // A vector as the home view sees it (x right, y up, z toward the reader, the
 // eye at latitude lat0) in the earth's frame above.
 export const fromHome = ([x, y, z], lat0) => { const c0 = Math.cos(lat0 * RAD), s0 = Math.sin(lat0 * RAD); return [x, c0 * y + s0 * z, -s0 * y + c0 * z]; };
