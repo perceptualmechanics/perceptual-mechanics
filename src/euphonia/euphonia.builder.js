@@ -4,7 +4,7 @@
 // so a link is the character, and this browser remembers the last one.
 import { loadBook } from './euphonia.book.js';
 import { h, present } from './euphonia.dom.js';
-import { PARAM, blank, encode, decode, choiceOptions, placeGroups, dropClassChoices } from './euphonia.build.js';
+import { PARAM, blank, encode, decode, choiceOptions, placeGroups, dropChoices, classChoices, subclassChoices } from './euphonia.build.js';
 import { openSaves } from './euphonia.saves.js';
 import places from 'virtual:euphonia-places';
 import { ABILITIES, MAX_LEVEL, languageNotes, character, speciesOptions, featsAllowed, featIncrease, qualifies } from './euphonia.character.js';
@@ -224,14 +224,14 @@ export async function initBuilder(panel) {
         const groups = classGroups.map(([label, list]) => h('optgroup', { label }, options(list.map(x => x.name), c.class)));
         return h('li', { class: 'b-class' },
           h('label', { class: 'b-field' }, h('span', {}, i ? 'Then' : 'Class'),
-            h('select', { 'data-key': `class-${i}`, 'aria-describedby': idFor('classes'), onchange: e => set(s => { dropClassChoices(s, s.classes[i].class); s.classes[i] = { ...s.classes[i], class: e.target.value, subclass: '' }; }) }, h('option', { value: '' }, 'Choose a class'), groups)),
+            h('select', { 'data-key': `class-${i}`, 'aria-describedby': idFor('classes'), onchange: e => set(s => { dropChoices(s, classChoices(s.classes[i].class)); s.classes[i] = { ...s.classes[i], class: e.target.value, subclass: '' }; }) }, h('option', { value: '' }, 'Choose a class'), groups)),
           h('label', { class: 'b-field b-level' }, h('span', {}, 'Level'),
             h('input', { 'data-key': `level-${i}`, type: 'number', min: 1, max: MAX_LEVEL, inputmode: 'numeric', value: c.level, oninput: e => set(s => { s.classes[i].level = Number(e.target.value); }) })),
           rules ? h('label', { class: 'b-field b-subclass' }, h('span', {}, `Subclass (from level ${rules.subclassLevel})`),
-            h('select', { 'data-key': `subclass-${i}`, 'data-sub': c.class, 'aria-describedby': idFor(`subclass:${c.class}`), onchange: e => set(s => { s.classes[i].subclass = e.target.value; }) },
+            h('select', { 'data-key': `subclass-${i}`, 'data-sub': c.class, 'aria-describedby': idFor(`subclass:${c.class}`), onchange: e => set(s => { dropChoices(s, subclassChoices(c.class, rules.subclasses.find(x => x.name === s.classes[i].subclass))); s.classes[i].subclass = e.target.value; }) },
               h('option', { value: '' }, 'Choose a subclass'), subclassGroups(rules.subclasses, c.subclass))) : null,
           rules ? problemSlot(`subclass:${c.class}`) : null,
-          state.classes.length > 1 ? h('button', { type: 'button', class: 'b-button b-remove', 'data-key': `remove-${i}`, onclick: () => { set(s => { dropClassChoices(s, s.classes[i].class); s.classes.splice(i, 1); }); classList.querySelector('select')?.focus(); } }, `Remove ${c.class || 'this class'}`) : null);
+          state.classes.length > 1 ? h('button', { type: 'button', class: 'b-button b-remove', 'data-key': `remove-${i}`, onclick: () => { set(s => { dropChoices(s, classChoices(s.classes[i].class)); s.classes.splice(i, 1); }); classList.querySelector('select')?.focus(); } }, `Remove ${c.class || 'this class'}`) : null);
       }));
     }
     // A subclass is chosen from the level the class grants one.

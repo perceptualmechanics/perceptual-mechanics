@@ -86,6 +86,36 @@ describe.each([['phone', PHONE], ['desktop', DESKTOP]])('the builder\'s flow on 
     test('no script errors', () => expect(errors).toEqual([]));
   });
 
+  describe('leaving a subclass', () => {
+    // A College of Lore Bard with its Bonus Proficiencies picked, then made a
+    // Hidden Bard: the Lore feature's skills may not stay behind, in the
+    // address or in the Bard's own skill picker, which counted them as held.
+    const lore = { species: 'Human', size: 'Medium', background: 'Sage', classes: [{ class: 'Bard', level: 3, subclass: 'College of Lore' }],
+      skills: { Bard: ['Perception', 'Stealth', 'Survival'], 'Bard 3 Bonus Proficiencies': ['Insight', 'Medicine', 'Nature'] } };
+    let page, errors, close;
+    beforeAll(async () => {
+      ({ page, errors, close } = await open(link(lore), size));
+      await page.waitForSelector('[data-key=subclass-0]');
+    });
+    afterAll(() => close());
+
+    test('made a Hidden Bard, the Lore feature\'s skills are gone from the address', async () => {
+      expect(stateOf(page.url()).skills['Bard 3 Bonus Proficiencies']).toEqual(['Insight', 'Medicine', 'Nature']);
+      await choose(page, '[data-key=subclass-0]', 'Hidden Bard');
+      const state = stateOf(page.url());
+      expect(state.classes[0].subclass).toBe('Hidden Bard');
+      expect(state.skills['Bard 3 Bonus Proficiencies']).toBeUndefined();
+      expect(state.skills.Bard).toEqual(['Perception', 'Stealth', 'Survival']);
+    });
+
+    test('and none of them is shown as already the character\'s', async () => {
+      const yours = await page.$$eval('.b-section option, .b-section label', els => els.filter(e => /\(yours\)/.test(e.textContent)).map(e => e.textContent.trim()));
+      expect(yours.filter(t => /Insight|Medicine|Nature/.test(t))).toEqual([]);
+    });
+
+    test('no script errors', () => expect(errors).toEqual([]));
+  });
+
   describe('Start again', () => {
     // A build with rolled hit points; starting again must put them back to the
     // fixed default, along with everything else.
