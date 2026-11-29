@@ -2,8 +2,8 @@
  "provenance": {
   "source": "Euphonia.md",
   "master": "~/Documents/euphonia/Euphonia.md",
-  "sha256": "188dfdf9775ed6e0a9eac4705cf0257ddaae121b78e60cec60f5096b29553cb7",
-  "modified": "2026-11-28T19:56:45-05:00",
+  "sha256": "ed1dcc2ca3586707c5ba1a2d6e9eaffaf747101026de3bf2522a3e4199be4a54",
+  "modified": "2026-11-29T08:15:20-05:00",
   "exporter": "class-kit/site_export.py",
   "exporter_version": 42,
   "rules": {
@@ -1108,14 +1108,14 @@
     "name": "Agata Mangano",
     "region": "Europe",
     "class": "Sorcerer",
-    "line": "A Catanese charlatan under Etna whose power is the mountain coming through.",
+    "line": "A Catanese charlatan under Etna whose power is the mountain coming through, and who means to get the villages out before it does.",
     "scene": "At the fair under the Benedictines' wall she is reading a farmer's palm for two grani when the cup of wine on her table shivers. Nobody else notices. She stops talking in the middle of his future, puts both hands flat on the lava flagstones, and says, quite quietly, \"Not this year. Next spring. North of Nicolosi.\" Then she remembers who she is supposed to be, and charges him double.",
     "play": "Your power builds like the mountain's; you harden into stone where nothing moves you, then let it out and bury your foe.",
     "class_note": "Has a raw force coming through them that builds until it's let out.",
     "traits": [
      "power",
      "cunning",
-     "family",
+     "mercy",
      "wonder"
     ],
     "sheet": "/euphonia/sheets/show_earth_origin.html",
@@ -1246,7 +1246,7 @@
     "class_note": "Made a deal, and the other side keeps it.",
     "traits": [
      "guard",
-     "care",
+     "power",
      "faith",
      "loyalty"
     ],
@@ -1381,7 +1381,7 @@
      "steel",
      "loyalty",
      "guard",
-     "family"
+     "wonder"
     ],
     "sheet": "/euphonia/sheets/people_ahmed_bosnak.html",
     "signature": {
@@ -1479,14 +1479,14 @@
     "name": "Aisulu",
     "region": "The Steppe and the North",
     "class": "Barbarian",
-    "line": "A Kazakh batyr of giant blood who rides watch for her camp against Dzungar raiders and the Wild Hunt alike.",
+    "line": "A Kazakh batyr of giant blood who rides watch for her camp against Dzungar raiders and the Wild Hunt, whoever rides with it.",
     "scene": "A ridge of the autumn pasture at dusk, the camp's riders strung out along it. One of them stands in her stirrups a head taller than any rider on the line, a golden eagle on her arm. Something moves in the dusk below that isn't a fox. She looses the eagle, then lowers her lance, and the line goes down the slope behind her.",
     "play": "You ride into the fight raging, and the first reckless blow you land is a giant's.",
     "class_note": "Fights in a fury that is a state of mind, and is hard to put down.",
     "traits": [
      "steel",
      "nature",
-     "family",
+     "justice",
      "loyalty"
     ],
     "sheet": "/euphonia/sheets/people_aisulu.html",
@@ -1700,7 +1700,7 @@
      "steel",
      "nature",
      "faith",
-     "loyalty"
+     "mercy"
     ],
     "sheet": "/euphonia/sheets/cover_oyo_rider.html",
     "signature": {
@@ -1814,7 +1814,7 @@
      "nature",
      "guard",
      "hidden",
-     "family"
+     "justice"
     ],
     "sheet": "/euphonia/sheets/people_akosua_nyarko.html",
     "signature": {
@@ -2046,7 +2046,7 @@
     "class_note": "The licensed scholar of magic, most likely to hold a post.",
     "traits": [
      "lore",
-     "guard",
+     "power",
      "truth",
      "family"
     ],
@@ -2187,7 +2187,7 @@
     "class_note": "Has seen the real shape of the worlds beyond, and opens small gates to it.",
     "traits": [
      "cunning",
-     "care",
+     "nature",
      "road",
      "mercy"
     ],
@@ -2294,7 +2294,7 @@
     "play": "You keep a great store in order and the people it feeds alive; when trouble comes, you had already laid something by.",
     "class_note": "A brilliant mind without magic, right more often than anyone likes.",
     "traits": [
-     "lore",
+     "nature",
      "care",
      "family",
      "mercy"
@@ -2412,7 +2412,7 @@
     "name": "Ambuya Rudo Gumbo",
     "region": "Mutapa and the Indian Ocean",
     "class": "Cleric",
-    "line": "The senior royal medium of Mutapa, through whom a dead king speaks on rain and war.",
+    "line": "The senior royal medium of Mutapa, through whom a dead king speaks on rain and war, and whom the water spirits answer at her mother's pool.",
     "scene": "The court on the plateau, the day the royal spirit is to be asked a question. An old woman in black cloth sits on a mat with her staff across her knees, and the king's counsellors sit very still. She answers the first question in her own voice, tartly. Then, without any warning at all, she doesn't: the voice that answers the second question is a man's, two hundred years old, and it has views about the shewstones.",
     "play": "You heal and you speak for the dead, and lately the dead king has said things the living one doesn't want to hear.",
     "class_note": "Carries a holiness that works, and answers for it to a church or a god.",
@@ -2420,7 +2420,7 @@
      "care",
      "words",
      "faith",
-     "family"
+     "hidden"
     ],
     "sheet": "/euphonia/sheets/people_ambuya_rudo_gumbo.html",
     "signature": {
@@ -2655,7 +2655,7 @@
     "traits": [
      "power",
      "care",
-     "faith",
+     "mercy",
      "wonder"
     ],
     "sheet": "/euphonia/sheets/cover_nath.html",
@@ -3147,7 +3147,7 @@
     "class_note": "A brilliant mind without magic, right more often than anyone likes.",
     "traits": [
      "cunning",
-     "words",
+     "craft",
      "family",
      "loyalty"
     ],
@@ -3521,9 +3521,9 @@
     "class_note": "Fae-touched, folding space and season, with a piece of the Hidden inside.",
     "traits": [
      "cunning",
+     "lore",
      "justice",
-     "hidden",
-     "family"
+     "hidden"
     ],
     "sheet": "/euphonia/sheets/people_baciccia_arvigo.html",
     "signature": {
@@ -3636,7 +3636,7 @@
     "play": "Your work is protection in the figures you draw: one under a foe knocks it sideways, one under a friend lets them walk the wall.",
     "class_note": "The licensed scholar of magic, most likely to hold a post.",
     "traits": [
-     "lore",
+     "power",
      "guard",
      "faith",
      "justice"
@@ -3775,13 +3775,13 @@
     "name": "Brites Fagundes",
     "region": "Europe",
     "class": "Courtier",
-    "line": "A halfling baker of Lisbon's Alfama with a Mutapan cold box, whose pastries the whole quarter queues for.",
+    "line": "A halfling baker of Lisbon's Alfama with a Mutapan cold box, whose pastries the whole quarter queues for and whose loaves carry letters in and out of the Holy Office's cells.",
     "scene": "Before dawn in the Alfama, the alleys still dark, and one doorway full of warm light and the smell of bread. A small woman with flour to the elbows slides a peel into the oven and out again without looking. Two novices in grey wait on the step for the convent's order. Behind her, a battered Mutapan box in the back room hums to itself and frosts over. She hands you a heel of yesterday's loaf, which is as good as today's, and asks if you've eaten.",
     "play": "You make beautiful things people want, and in a fight you paint the field so your friends see what to hit.",
     "class_note": "The accomplished person every court holds up, who makes it all look easy.",
     "traits": [
      "craft",
-     "words",
+     "cunning",
      "family",
      "wonder"
     ],
@@ -3927,7 +3927,7 @@
     "name": "Brother Joris Vanhove",
     "region": "East and Southeast Asia",
     "class": "Natural Philosopher",
-    "line": "A Flemish Jesuit lay brother in Beijing who casts cannon, mends clocks and checks every figure before the court's noon shadow.",
+    "line": "A Flemish Jesuit lay brother in Beijing who casts cannon, mends clocks and checks every figure before the court's noon shadow, which may clear five executed men's names.",
     "scene": "The courtyard behind the Jesuit chapel, a quarter-hour before noon. A lay brother in a dusty cassock kneels on the flagstones with a plumb line, a chalk mark and a slate covered in figures, and when the Bureau's clerk starts to speak he holds up one hand without looking round. The shadow of the gnomon crawls toward the chalk. It stops a hair short. He says something in Flemish that a lay brother shouldn't, wipes the slate, and starts again.",
     "play": "You study the gunner across the ditch and take the shot that costs him most, round any cover and at any range.",
     "class_note": "Uses the laws the world already obeys, with no magic at all.",
@@ -3935,7 +3935,7 @@
      "lore",
      "craft",
      "truth",
-     "faith"
+     "justice"
     ],
     "sheet": "/euphonia/sheets/show_ballistician.html",
     "signature": {
@@ -4054,7 +4054,7 @@
     "play": "On the road you are the guide who speaks every tongue; in a fight your hundred-handed spirit catches blows meant for your friends.",
     "class_note": "Has seen the real shape of the worlds beyond, and opens small gates to it.",
     "traits": [
-     "words",
+     "steel",
      "guard",
      "road",
      "faith"
@@ -4182,9 +4182,9 @@
     "class_note": "Has a raw force coming through them that builds until it's let out.",
     "traits": [
      "power",
-     "craft",
+     "cunning",
      "family",
-     "cunning"
+     "truth"
     ],
     "sheet": "/euphonia/sheets/people_buzcu_ayse.html",
     "signature": {
@@ -4301,7 +4301,7 @@
     "play": "You guide the way and speak every tongue; your hundred-handed spirit catches blows meant for your friends.",
     "class_note": "Has seen the real shape of the worlds beyond, and opens small gates to it.",
     "traits": [
-     "lore",
+     "nature",
      "guard",
      "faith",
      "road"
@@ -4426,7 +4426,7 @@
      "guard",
      "hidden",
      "nature",
-     "family"
+     "wonder"
     ],
     "sheet": "/euphonia/sheets/people_chengetai_chiweshe.html",
     "signature": {
@@ -4678,7 +4678,7 @@
      "cunning",
      "nature",
      "road",
-     "family"
+     "justice"
     ],
     "sheet": "/euphonia/sheets/cover_monsoon_smuggler.html",
     "signature": {
@@ -4779,7 +4779,7 @@
      "craft",
      "guard",
      "justice",
-     "family"
+     "mercy"
     ],
     "sheet": "/euphonia/sheets/show_gunner.html",
     "signature": {
@@ -4883,14 +4883,14 @@
     "name": "Deli İlyas",
     "region": "The Ottomans, Persia and the Horn",
     "class": "Barbarian",
-    "line": "An Ottoman deli of the Bosnian frontier who rides scout in his grandfather's leopard skin, laughing.",
+    "line": "An Ottoman deli of the Bosnian frontier who rides scout in his grandfather's leopard skin, laughing, for the pasha and for a vila of the mountains.",
     "scene": "A ford on the Una at dawn, mist on the water. A rider comes out of it alone in a leopard skin, with an eagle's wing fixed to his shield and a lance across his saddle, and stops in the middle of the river to look at you. Then he grins, lifts the lance in a salute you don't understand, and asks in three languages whether anyone here has seen the Venetian patrol, because he has been looking for it since Tuesday and is starting to take it personally.",
     "play": "You ride into the fight raging and laughing, and the first reckless blow you land hits hardest.",
     "class_note": "Fights in a fury that is a state of mind, and is hard to put down.",
     "traits": [
      "steel",
-     "family",
-     "loyalty",
+     "nature",
+     "hidden",
      "wonder"
     ],
     "sheet": "/euphonia/sheets/people_deli_ilyas.html",
@@ -5347,7 +5347,7 @@
     "class_note": "A brilliant mind without magic, right more often than anyone likes.",
     "traits": [
      "cunning",
-     "words",
+     "steel",
      "family",
      "justice"
     ],
@@ -6041,7 +6041,7 @@
      "care",
      "guard",
      "mercy",
-     "loyalty"
+     "justice"
     ],
     "sheet": "/euphonia/sheets/show_doctor.html",
     "signature": {
@@ -6183,7 +6183,7 @@
      "craft",
      "lore",
      "wonder",
-     "family"
+     "mercy"
     ],
     "sheet": "/euphonia/sheets/people_eliphalet_crane.html",
     "signature": {
@@ -6303,8 +6303,8 @@
     "class_note": "Has seen the real shape of the worlds beyond, and opens small gates to it.",
     "traits": [
      "guard",
+     "lore",
      "truth",
-     "family",
      "justice"
     ],
     "sheet": "/euphonia/sheets/people_emina_kujundzic.html",
@@ -7103,7 +7103,7 @@
     "play": "You keep a great household in order, and when trouble comes the help you need was already arranged.",
     "class_note": "A brilliant mind without magic, right more often than anyone likes.",
     "traits": [
-     "words",
+     "nature",
      "lore",
      "family",
      "loyalty"
@@ -7220,11 +7220,11 @@
     "class": "Cleric",
     "line": "An Onondaga Clan Mother who chooses her clan's chief for the Grand Council, and wants to know why the drumming started with no drummer.",
     "scene": "A longhouse at Onondaga in midwinter, snow on the roof, the fires down the middle. An older woman shells beans with her daughters while a council chief stands before her and explains himself. She doesn't look up. When he is finished she says three sentences, and he sits down. Outside, faint and steady, a drum is beating in the woods where no one is drumming.",
-    "play": "You speak and the council listens; you bargain with what lives past the edge of things for your people.",
+    "play": "You speak and the council listens; you bargain with what lives past the edge of things for your people, and when it answers, it answers with force.",
     "class_note": "Carries a holiness that works, and answers for it to a church or a god.",
     "traits": [
      "words",
-     "lore",
+     "power",
      "hidden",
      "family"
     ],
@@ -7645,7 +7645,7 @@
     "class_note": "Carries a holiness that works, and answers for it to a church or a god.",
     "traits": [
      "care",
-     "words",
+     "power",
      "faith",
      "road"
     ],
@@ -7763,7 +7763,7 @@
     "name": "Gennaro Esposito",
     "region": "Europe",
     "class": "Counsellor",
-    "line": "The majordomo of a Neapolitan crime family, who keeps its house fed, seated and talking.",
+    "line": "The majordomo of a Neapolitan crime family, who keeps its house fed, seated and talking, and makes even the boss's nephew pay back what he takes.",
     "scene": "A back room above a chandler's shop: one lamp, three ledgers, a Mutapan lamp in a crate marked as candles, and a boss who wants to know why the shipment was late. The majordomo doesn't answer that. He tells him which customs clerk was bought by whom, which of their own runners was taken last night and what that runner knows (nothing that matters; he saw to it), and that the other family will make an offer on Thursday, which the boss should refuse, and then accept on Saturday. Then he closes the ledger. It's not personal.",
     "play": "You never plan out loud: you get into trouble, then reveal that the guard was already paid and the boat already waiting.",
     "class_note": "A brilliant mind without magic, right more often than anyone likes.",
@@ -7771,7 +7771,7 @@
      "cunning",
      "words",
      "family",
-     "loyalty"
+     "justice"
     ],
     "sheet": "/euphonia/sheets/cover_majordomo.html",
     "signature": {
@@ -8115,15 +8115,15 @@
     "name": "Grizel Elliot",
     "region": "Europe",
     "class": "Barbarian",
-    "line": "A Liddesdale farmer's wife who held her husband at the Samhain crossroads through every shape till dawn, and now goes in after other people's.",
+    "line": "A Liddesdale farmer's wife who held her husband at the Samhain crossroads through every shape till dawn, and now walks the whole Border, feud or no feud, to bring back other people's.",
     "scene": "Samhain night at the crossroads below a Liddesdale farm. The Hunt comes down the road with the taken among them on pale horses. A woman steps out of the hedge, pulls one rider from the saddle and gets both arms around him. He turns into a snake in her arms, then a bear, then a bar of red-hot iron, and she holds on through all of it, swearing steadily, until first light comes over the fell. Then he is only a man again, and he is hers, and he asks where his ewe is.",
     "play": "You grab the thing that matters and hold on while your friends do the rest; when a friend is about to be taken, you hold them instead.",
     "class_note": "Fights in a fury that is a state of mind, and is hard to put down.",
     "traits": [
      "guard",
      "steel",
-     "family",
-     "loyalty"
+     "justice",
+     "road"
     ],
     "sheet": "/euphonia/sheets/people_grizel_elliot.html",
     "signature": {
@@ -8230,7 +8230,7 @@
     "class_note": "Uses the laws the world already obeys, with no magic at all.",
     "traits": [
      "lore",
-     "words",
+     "craft",
      "truth",
      "loyalty"
     ],
@@ -8860,15 +8860,15 @@
     "name": "Hinewai",
     "region": "Oceania",
     "class": "Bard",
-    "line": "The kaikaranga of a Waikato hapū, the woman whose call opens the way for visitors onto the marae.",
+    "line": "The kaikaranga of a Waikato hapū, whose call opens the way onto the marae, and who goes down to the river to call in whatever comes up it.",
     "scene": "The gate of a marae on the Waikato, a visiting party halted outside it. On the far side an older woman in a feather cloak lifts her voice: a long, high call that names the visitors' ancestors and her own, and weeps for the dead of both, all in one breath. A woman among the visitors answers. The two calls cross the open ground. You find, to your surprise, that you are weeping too. Then the gate is open, and everyone is going in to eat.",
     "play": "Your voice opens and closes the way; it steadies your people and unsettles whoever comes against them.",
     "class_note": "Carries the words: song, story and memory that change a room.",
     "traits": [
      "words",
-     "care",
+     "nature",
      "faith",
-     "family"
+     "wonder"
     ],
     "sheet": "/euphonia/sheets/people_hinewai.html",
     "signature": {
@@ -9390,7 +9390,7 @@
      "steel",
      "care",
      "faith",
-     "family"
+     "mercy"
     ],
     "sheet": "/euphonia/sheets/people_iliqa.html",
     "signature": {
@@ -9510,7 +9510,7 @@
     "class_note": "The scholar-healer, doing by study what the churches did by grace.",
     "traits": [
      "care",
-     "lore",
+     "power",
      "truth",
      "wonder"
     ],
@@ -9642,7 +9642,7 @@
     "class_note": "Fae-touched, folding space and season, with a piece of the Hidden inside.",
     "traits": [
      "words",
-     "care",
+     "craft",
      "hidden",
      "loyalty"
     ],
@@ -9764,7 +9764,7 @@
     "play": "You know what every face is hiding, and in a fight you shout the warning a heartbeat early.",
     "class_note": "A brilliant mind without magic, right more often than anyone likes.",
     "traits": [
-     "lore",
+     "craft",
      "cunning",
      "family",
      "truth"
@@ -9883,7 +9883,7 @@
     "play": "You name a creature and then call it, by name, into a loop or a winter you made for it.",
     "class_note": "Fae-touched, folding space and season, with a piece of the Hidden inside.",
     "traits": [
-     "lore",
+     "power",
      "craft",
      "hidden",
      "justice"
@@ -10279,7 +10279,7 @@
      "care",
      "guard",
      "road",
-     "family"
+     "wonder"
     ],
     "sheet": "/euphonia/sheets/people_jost_imhof.html",
     "signature": {
@@ -10545,13 +10545,13 @@
     "name": "Kaiawa",
     "region": "Oceania",
     "class": "Revelator",
-    "line": "A Waikato tohunga of Aotearoa who has seen the far side of the ocean the dead sail for, and come back.",
+    "line": "A Waikato tohunga of Aotearoa who has seen the far side of the ocean the dead sail for, come back, and goes into the mist with her taiaha after the women the flutes call.",
     "scene": "A pā above the Waikato in the gray before dawn, the mist down on the ridges. Somewhere up in it a flute is playing, and a young woman of the pā has got up from her mat and is walking toward the palisade with her eyes open and nobody behind them. A woman with red ochre on her hands steps into her path and opens her palm, and water rises out of the packed earth between them, clear and cold, with a pale light over it like the moon on a pool. The girl stops. She looks at the water, and then at the tohunga, and then she is crying, and herself again, and the flute on the ridge goes quiet.",
     "play": "You open a spring under your friends that heals whoever is hurt, and call the blessed dead to stand beside them.",
     "class_note": "Has seen the real shape of the worlds beyond, and opens small gates to it.",
     "traits": [
      "care",
-     "lore",
+     "steel",
      "faith",
      "road"
     ],
@@ -10659,14 +10659,14 @@
     "name": "Kalehua",
     "region": "Oceania",
     "class": "Barbarian",
-    "line": "A chief's daughter of Kona, three times surfing champion at the Makahiki games.",
+    "line": "A chief's daughter of Kona, three times surfing champion at the Makahiki games, whose chants shame anyone who cheats the district.",
     "scene": "Dawn on a beach at Kona, the swell coming in long and glassy. A tall young woman with a board taller than she is sits on the sand, reading the waves and refusing to say whether today's the day. Two chiefs' sons are waiting for her answer. She stands, runs, and is out past the break before either of them has his board. When she comes in on the biggest wave of the morning, she is already chanting a verse about how slow they were.",
     "play": "You fight like you surf: all in, raging, with the sea's strength in you.",
     "class_note": "Fights in a fury that is a state of mind, and is hard to put down.",
     "traits": [
      "steel",
      "nature",
-     "family",
+     "justice",
      "wonder"
     ],
     "sheet": "/euphonia/sheets/people_kalehua.html",
@@ -10769,15 +10769,15 @@
     "name": "Kathrin Fehrenbach",
     "region": "Europe",
     "class": "Danae",
-    "line": "A Black Forest woodcarver, taken into the forest as a child and given back with the Names of things.",
+    "line": "A Black Forest woodcarver, taken into the forest as a child and given back with the Names of things, who keeps the gate with her knives and spares the giant.",
     "scene": "A farmhouse above Furtwangen, the window open to the forest. A woman at a carving bench hands you a wooden spoon before you've told her your name, and your name is cut into the handle. Up the valley something the size of a hill turns over in its sleep, and she stops carving and listens until it is still. On the bench, under a cloth, lies a stave she has never finished.",
     "play": "You name a creature and then call it, by name, into a loop or a hill you made for it.",
     "class_note": "Fae-touched, folding space and season, with a piece of the Hidden inside.",
     "traits": [
-     "lore",
+     "steel",
      "craft",
      "hidden",
-     "family"
+     "mercy"
     ],
     "sheet": "/euphonia/sheets/show_danae_naming.html",
     "signature": {
@@ -10898,12 +10898,12 @@
     "name": "Kawennanoron",
     "region": "The Americas",
     "class": "Counsellor",
-    "line": "A Mohawk Wolf Clan matron at the Eastern Door of the Haudenosaunee.",
+    "line": "A Mohawk Wolf Clan matron at the Eastern Door of the Haudenosaunee, who makes every bowl her guests eat from.",
     "scene": "The first hearth inside a Mohawk longhouse at the Eastern Door, smoke going up through the roof hole. An older woman ladles corn soup into a bowl for a Dutch trader, a different bowl for a Mahican runner, and a third, smaller and plainer, for a French priest. A girl beside her watches which bowl goes to whom. \"Why that one?\" the girl asks in Mohawk. \"Because he will ask for more,\" her grandmother says, \"and I want him to.\"",
     "play": "You keep the household and its counsel; your word decides more than most warriors' arms.",
     "class_note": "A brilliant mind without magic, right more often than anyone likes.",
     "traits": [
-     "words",
+     "craft",
      "lore",
      "family",
      "loyalty"
@@ -11405,14 +11405,14 @@
     "name": "Khodadad the Dyer",
     "region": "The Ottomans, Persia and the Horn",
     "class": "Counsellor",
-    "line": "A Zoroastrian dyer of Isfahan who was set on the throne to take the bad stars off the shah, and still has them.",
+    "line": "A Zoroastrian dyer of Isfahan who was set on the throne to take the bad stars off the shah, and still has them, and wants the court to pay his quarter what it promised.",
     "scene": "A dye yard in Isfahan's Zoroastrian quarter, vats of indigo and madder steaming. A heavy, cheerful man stands knee-deep in a blue vat, arms blue to the elbow, and waves at you, hoping you're a customer. When you tell him who sent you, he sits down in the dye. A pigeon lands on the rim of the vat, looks at him, and falls in.",
     "play": "You carry the shah's bad luck and somehow keep winning; you call your friends' swings before the dice land.",
     "class_note": "A brilliant mind without magic, right more often than anyone likes.",
     "traits": [
      "craft",
      "cunning",
-     "family",
+     "justice",
      "wonder"
     ],
     "sheet": "/euphonia/sheets/people_khodadad_the_dyer.html",
@@ -11525,12 +11525,12 @@
     "name": "Khoja Grigor Melikian",
     "region": "Mutapa and the Indian Ocean",
     "class": "Counsellor",
-    "line": "A New Julfa factor in the Sofala customs house, who prices a Mutapan lamp in three currencies before it has finished lighting itself.",
+    "line": "A New Julfa factor in the Sofala customs house, who prices a Mutapan lamp in three currencies before it has finished lighting itself, and keeps two loaded swivel guns on his roof.",
     "scene": "In the customs house at Sofala, an Armenian factor turns a Mutapan lamp over in his hands while it lights itself. He names its price in gold by the mithqal, in Venetian ducats and in Mughal rupees, and then, without changing his face, writes a letter to his partners in New Julfa that will move more silver than the whole shipment of lamps is worth.",
     "play": "You know what everything is worth and who owes whom, and the crew you hire is paid on the spot.",
     "class_note": "A brilliant mind without magic, right more often than anyone likes.",
     "traits": [
-     "words",
+     "power",
      "lore",
      "road",
      "family"
@@ -11778,7 +11778,7 @@
      "nature",
      "guard",
      "faith",
-     "loyalty"
+     "justice"
     ],
     "sheet": "/euphonia/sheets/show_circle_of_shapers.html",
     "signature": {
@@ -11898,7 +11898,7 @@
     "name": "Kima Ismare",
     "region": "The Americas",
     "class": "Cleric",
-    "line": "A Wounaan jaibaná of the Chocó, hired by her people to keep a river shut against the mining families.",
+    "line": "A Wounaan jaibaná of the Chocó, hired by her people to keep a river shut against the mining families and against the man she trained to open it.",
     "scene": "A stilt house on the upper San Juan, where the miners' canoes stop and turn back. Under the house a woman of fifty-five sits cross-legged with carved wooden staffs laid out before her, talking to something in the river that isn't the river. A canoe comes round the bend, full of men from Popayán. The current changes. The canoe goes back the way it came, and its paddlers can't say why.",
     "play": "You keep a river shut by bargain and by will; whoever wants it open has to get past you.",
     "class_note": "Carries a holiness that works, and answers for it to a church or a god.",
@@ -11906,7 +11906,7 @@
      "guard",
      "nature",
      "hidden",
-     "loyalty"
+     "justice"
     ],
     "sheet": "/euphonia/sheets/people_kima_ismare.html",
     "signature": {
@@ -12014,14 +12014,14 @@
     "name": "Kit Harrow",
     "region": "Europe",
     "class": "Counsellor",
-    "line": "A gambler in breeches at the Restoration court, married (she says) to a poet who says otherwise.",
+    "line": "A gambler in breeches at the Restoration court, married (she says) to a poet who says otherwise, who means to win back from four cheats exactly what they took.",
     "scene": "The card room at Tunbridge Wells in August, the windows open on the walks. A woman of twenty-four in breeches and a man's waistcoat keeps the bank at basset, and two earls and a bishop owe her more than they've told their wives. She has never once been seen to count. Across the room a young man recites something about country squires, and she raises the stakes without looking at him.",
     "play": "You read the room and every mark in it, call your partner's thrust before he makes it, and walk away with the pot.",
     "class_note": "A brilliant mind without magic, right more often than anyone likes.",
     "traits": [
      "cunning",
      "words",
-     "family",
+     "justice",
      "loyalty"
     ],
     "sheet": "/euphonia/sheets/cover_kit.html",
@@ -12138,9 +12138,9 @@
     "class_note": "Carries the words: song, story and memory that change a room.",
     "traits": [
      "words",
+     "nature",
      "wonder",
-     "hidden",
-     "family"
+     "hidden"
     ],
     "sheet": "/euphonia/sheets/people_knut_torgeirsson.html",
     "signature": {
@@ -12386,8 +12386,8 @@
     "class_note": "The scholar-healer, doing by study what the churches did by grace.",
     "traits": [
      "care",
+     "power",
      "justice",
-     "family",
      "mercy"
     ],
     "sheet": "/euphonia/sheets/people_kunigunde_hauck.html",
@@ -12516,7 +12516,7 @@
     "name": "Kunwar Ratan Singh",
     "region": "India",
     "class": "Courtier",
-    "line": "A younger prince of a minor Hada Rajput house, serving in the Mughal army of the Deccan, who fences like water.",
+    "line": "A younger prince of a minor Hada Rajput house, serving in the Mughal army of the Deccan, who fences like water and pays for whatever his men take.",
     "scene": "The practice ground of the viceroy's camp at Aurangabad, first light. A drunk officer swings at a young Rajput prince over a debt, and the prince takes a single step inside the swing, stops the sword with two fingers on the man's wrist, and apologizes for the inconvenience. The officer sits down in the dust. The prince helps him up, and asks after his horse.",
     "play": "You challenge the biggest thing in the room and stand between it and whoever it came for.",
     "class_note": "The accomplished person every court holds up, who makes it all look easy.",
@@ -12524,7 +12524,7 @@
      "steel",
      "guard",
      "loyalty",
-     "family"
+     "justice"
     ],
     "sheet": "/euphonia/sheets/people_kunwar_ratan_singh.html",
     "signature": {
@@ -12780,12 +12780,12 @@
     "name": "Kusi Wallpa",
     "region": "The Americas",
     "class": "Counsellor",
-    "line": "The Sapa Inca's senior staff officer on the Apurímac front, who reads Spanish columns by their dust.",
+    "line": "The Sapa Inca's senior staff officer on the Apurímac front, who reads Spanish columns by their dust and raises false dust for them to follow.",
     "scene": "A cold rock above the road a Spanish column must take, the Apurímac far below. A man of fifty-two sits with a khipu across his knees, tying knots without looking at the cord, eyes on a smudge of dust on the far ridge. A runner shifts from foot to foot behind him. \"Two hundred,\" he says, \"forty horse, six guns, and they have not eaten since yesterday.\" He ties one more knot. \"Empty the storehouse at Limatambo by tonight.\"",
     "play": "You know the enemy's numbers before they arrive, and in the fight you call every move a step ahead.",
     "class_note": "A brilliant mind without magic, right more often than anyone likes.",
     "traits": [
-     "lore",
+     "cunning",
      "guard",
      "loyalty",
      "faith"
@@ -12905,7 +12905,7 @@
     "play": "You know what everyone owes, and the crew you hire is paid on the spot.",
     "class_note": "A brilliant mind without magic, right more often than anyone likes.",
     "traits": [
-     "words",
+     "nature",
      "lore",
      "road",
      "family"
@@ -13030,7 +13030,7 @@
     "traits": [
      "nature",
      "craft",
-     "family",
+     "mercy",
      "loyalty"
     ],
     "sheet": "/euphonia/sheets/people_lihpahnu.html",
@@ -13537,7 +13537,7 @@
     "traits": [
      "nature",
      "guard",
-     "family",
+     "wonder",
      "road"
     ],
     "sheet": "/euphonia/sheets/people_mahin_banu.html",
@@ -13658,7 +13658,7 @@
     "class_note": "Keeps an oath so hard it becomes a power.",
     "traits": [
      "guard",
-     "care",
+     "steel",
      "faith",
      "mercy"
     ],
@@ -13776,13 +13776,13 @@
     "name": "Manekbai Parekh",
     "region": "India",
     "class": "Counsellor",
-    "line": "A Jain shroff's widow who runs her late husband's banking house in Surat, and writes notes honored from Mocha to Malacca.",
+    "line": "A Jain shroff's widow who runs her late husband's banking house in Surat, writes notes honored from Mocha to Malacca, and once met dacoits on her own stair.",
     "scene": "A cool upper room near the customs house at Surat, the weeks before the ships sail. A widow in white does sums aloud in Gujarati, faster than the English president's writer can do them on paper, and corrects his figure kindly. Then she turns to you, names the rate at which she will stake your voyage, and you can see her deciding, as she says it, how much she likes you.",
     "play": "You know what everything is worth and who is paying for it, and you buy the fight off before it starts.",
     "class_note": "A brilliant mind without magic, right more often than anyone likes.",
     "traits": [
      "words",
-     "lore",
+     "steel",
      "family",
      "truth"
     ],
@@ -13906,7 +13906,7 @@
     "traits": [
      "words",
      "care",
-     "family",
+     "road",
      "loyalty"
     ],
     "sheet": "/euphonia/sheets/people_marguerite_de_lanzac.html",
@@ -14058,7 +14058,7 @@
     "class_note": "A brilliant mind without magic, right more often than anyone likes.",
     "traits": [
      "care",
-     "lore",
+     "steel",
      "loyalty",
      "truth"
     ],
@@ -14172,7 +14172,7 @@
     "class_note": "The accomplished person every court holds up, who makes it all look easy.",
     "traits": [
      "words",
-     "care",
+     "craft",
      "loyalty",
      "mercy"
     ],
@@ -14467,14 +14467,14 @@
     "name": "Morfudd Prys",
     "region": "Europe",
     "class": "Ranger",
-    "line": "A Welsh dwarf who keeps her village's gate against the Wild Hunt with iron and salt.",
+    "line": "A Welsh dwarf who keeps her village's gate against the Wild Hunt with iron and salt, and means to get back everyone it took.",
     "scene": "The bell in her hand is the size of a sexton's, and she rings it once at the gate. The mist on the lane doesn't move, and then it does: a white hound, red-eared, that was a patch of fog a moment ago, and behind it riders with no faces she can hold in her eye. The iron nails in the gateposts are warm. She nocks an arrow and says the name she has been saving.",
     "play": "You read the tide each evening and ward the gate before the Hunt comes; your iron arrows find what glamour hides.",
     "class_note": "Knows the ground, and what comes over it.",
     "traits": [
      "guard",
      "steel",
-     "family",
+     "justice",
      "hidden"
     ],
     "sheet": "/euphonia/sheets/cover_hidden_killer.html",
@@ -14590,7 +14590,7 @@
     "play": "You never raise your voice; you remember every word said, and you wait for the moment it matters.",
     "class_note": "A brilliant mind without magic, right more often than anyone likes.",
     "traits": [
-     "lore",
+     "steel",
      "cunning",
      "family",
      "loyalty"
@@ -14704,13 +14704,13 @@
     "name": "Mustafa Remzi Efendi",
     "region": "The Ottomans, Persia and the Horn",
     "class": "Natural Philosopher",
-    "line": "The Ottoman court's chief astrologer, who picks the sultan's hours and knows it is mathematics.",
+    "line": "The Ottoman court's senior astrologer, who picks the sultan's hours with instruments he builds himself and knows it is mathematics.",
     "scene": "The Topkapı, an hour before dawn. The court is waiting in the cold for the sultan to ride out, and the sultan is waiting for one man. On a terrace above the Bosphorus an old astronomer in a sable-lined kaftan holds a brass astrolabe at arm's length, then a water-clock, then the astrolabe again. He does arithmetic on a slate. He lifts one finger. Down in the court, a hundred men breathe in, and the drums begin.",
     "play": "You study a foe and turn the room's own laws on it, and you call out the path that gets your friends clear.",
     "class_note": "Uses the laws the world already obeys, with no magic at all.",
     "traits": [
      "lore",
-     "words",
+     "craft",
      "truth",
      "road"
     ],
@@ -15349,7 +15349,7 @@
     "class_note": "The accomplished person every court holds up, who makes it all look easy.",
     "traits": [
      "words",
-     "care",
+     "craft",
      "mercy",
      "family"
     ],
@@ -15640,7 +15640,7 @@
     "name": "Ned Ashcombe",
     "region": "Europe",
     "class": "Courtier",
-    "line": "A Restoration poet with a good leg, a better ear and a lampoon in his pocket that will get him killed.",
+    "line": "A Restoration poet with a good leg, a better ear a lampoon in his pocket that will get him killed, and a verse a year owed to someone on Hampstead Heath.",
     "scene": "The Groom Porter's, Whitehall, past midnight. A young man in a good coat with a frayed cuff leans on the back of a chair at the hazard table and recites a couplet about the king's spaniels. Half the room laughs. The woman in breeches at the table doesn't look up; she doubles her stake, because the couplet rhymed on \"king,\" and the king means the bank is weak.",
     "play": "You talk the whole fight: put on a mask from the comedy, fence with a rapier and an insult, and turn the blow that should have hit you.",
     "class_note": "The accomplished person every court holds up, who makes it all look easy.",
@@ -15648,7 +15648,7 @@
      "words",
      "steel",
      "truth",
-     "family"
+     "hidden"
     ],
     "sheet": "/euphonia/sheets/cover_ned.html",
     "signature": {
@@ -15801,15 +15801,15 @@
     "name": "Neeltje Claesdochter",
     "region": "Europe",
     "class": "Druid",
-    "line": "Leiden's licensed ice-reader, who says which ice will bear.",
+    "line": "Leiden's licensed ice-reader, who says which ice will bear, and can make it bear or break.",
     "scene": "Dawn on the Rhine at Leiden, the ice still grey. A small, broad woman in three skirts walks ahead of the first skaters, tapping with a pole, drilling a hole with an auger, muttering over a knot of red wool. Behind her the town waits on the bank. She stops, listens, and points: that way bears, that way doesn't. By noon she is frying pancakes at her stall and refusing hot zopie to a student who skated the wrong way anyway.",
     "play": "You read the ice and the weather and say which will hold; the land lends you its strength when it doesn't.",
     "class_note": "Reads the land like a book and borrows its shapes and strength.",
     "traits": [
      "nature",
-     "words",
+     "power",
      "truth",
-     "family"
+     "wonder"
     ],
     "sheet": "/euphonia/sheets/people_neeltje_claesdochter.html",
     "signature": {
@@ -16058,7 +16058,7 @@
     "class_note": "Mutapa's artificer, whose devices are built to a standard and work.",
     "traits": [
      "craft",
-     "care",
+     "power",
      "family",
      "loyalty"
     ],
@@ -16174,12 +16174,12 @@
     "name": "Ok Rye-hwa",
     "region": "East and Southeast Asia",
     "class": "Cleric",
-    "line": "A Korean mudang outside Seoul's walls who bargains with the spirits for her neighbors.",
+    "line": "A Korean mudang outside Seoul's walls who bargains with the spirits for her neighbors and dances the General's blades.",
     "scene": "A gut outside Seoul's walls, the drums going since dusk. A woman of forty-seven in a general's hat dances barefoot on the blades of two fodder-choppers, and laughs at the faces of the scholars watching from the back. One of them sent for her. He will not say so in daylight.",
-    "play": "You talk to the spirits first, and a fight you never have is the one you win; when talk fails, you heal.",
+    "play": "You talk to the spirits first; when talk fails, the General in your hat strikes, and you heal whoever got hurt.",
     "class_note": "Carries a holiness that works, and answers for it to a church or a god.",
     "traits": [
-     "words",
+     "steel",
      "care",
      "hidden",
      "faith"
@@ -16294,7 +16294,7 @@
     "name": "Olaniyi",
     "region": "West and Central Africa",
     "class": "Counsellor",
-    "line": "Master of the Alaafin's horse, who knows to the animal how many mounts Oyo has and how many the forest will kill.",
+    "line": "Master of the Alaafin's horse and an Ogboni elder, who knows to the animal how many mounts Oyo has and judges whoever sells it sick ones.",
     "scene": "The royal stables at Oyo Ile, a week before the dry-season campaign. A heavy, quick-eyed man stands in the dust with a tally-stick in each hand and a groom at each elbow, and the horses are led past him one by one. He looks at your horse before he looks at you. Then he tells you how old it is, where it was bought, what it ate this morning, and that it will be dead before the rains if you take it south of the forest's edge.",
     "play": "You see the whole field before anyone moves, and tell your friends where to strike.",
     "class_note": "A brilliant mind without magic, right more often than anyone likes.",
@@ -16302,7 +16302,7 @@
      "lore",
      "nature",
      "loyalty",
-     "family"
+     "justice"
     ],
     "sheet": "/euphonia/sheets/people_olaniyi.html",
     "signature": {
@@ -16414,15 +16414,15 @@
     "name": "Olof Persson Stråle",
     "region": "Europe",
     "class": "Revelator",
-    "line": "A Swedish dragoon who went down on the ice of the Great Belt in 1658 and got up because a gray-bearded warrior from the hall told him to.",
+    "line": "A Swedish dragoon who got up off the ice of the Great Belt in 1658 because a gray-bearded warrior from the hall told him to, and who has stood over his fallen ever since.",
     "scene": "On the ice of the Great Belt, the winter the Swedish army marched across the sea, a dragoon who should be dead gets up off the ice. The gray-bearded spirit at his shoulder, a warrior from a hall that has been feasting for a thousand years, is roaring at him to get up, and he does, and roars it in turn at the next man down.",
     "play": "You fight beside the spirit of a dead warrior, and swap places with him to put yourself where you're needed.",
     "class_note": "Has seen the real shape of the worlds beyond, and opens small gates to it.",
     "traits": [
      "steel",
-     "loyalty",
-     "faith",
-     "family"
+     "guard",
+     "hidden",
+     "faith"
     ],
     "sheet": "/euphonia/sheets/people_olof_persson_strale.html",
     "signature": {
@@ -16534,7 +16534,7 @@
     "class_note": "The accomplished person every court holds up, who makes it all look easy.",
     "traits": [
      "craft",
-     "words",
+     "steel",
      "truth",
      "faith"
     ],
@@ -16820,15 +16820,15 @@
     "name": "Perundevi",
     "region": "India",
     "class": "Counsellor",
-    "line": "Keeper of a pilgrim rest house on the Alagar road outside Madurai.",
+    "line": "Keeper of a pilgrim rest house on the Alagar road outside Madurai, who once walked to Kashi and back between one festival and the next.",
     "scene": "Before dawn at a chatram on the Alagar road, forty pots on forty fires. A woman of sixty with a ladle in each hand stirs two at once and asks every pilgrim who comes in where they walked from. When you tell her, she names the next village on your road, the well that's gone bad and the temple cook who will feed you there. Then she hands you rice, and remembers your answer for the rest of her life.",
     "play": "You feed and house whoever comes, and when trouble walks in you already know who it is.",
     "class_note": "A brilliant mind without magic, right more often than anyone likes.",
     "traits": [
      "care",
      "words",
-     "family",
-     "faith"
+     "wonder",
+     "road"
     ],
     "sheet": "/euphonia/sheets/people_perundevi.html",
     "signature": {
@@ -16955,7 +16955,7 @@
     "class_note": "Carries a holiness that works, and answers for it to a church or a god.",
     "traits": [
      "care",
-     "guard",
+     "craft",
      "mercy",
      "loyalty"
     ],
@@ -17696,7 +17696,7 @@
      "lore",
      "guard",
      "loyalty",
-     "cunning"
+     "truth"
     ],
     "sheet": "/euphonia/sheets/people_saatci_mehmed_aga.html",
     "signature": {
@@ -17808,12 +17808,12 @@
     "name": "Saliha Hatun",
     "region": "The Ottomans, Persia and the Horn",
     "class": "Counsellor",
-    "line": "A widow of Üsküdar whose charitable endowment dresses poor brides.",
+    "line": "A widow of Üsküdar whose charitable endowment dresses poor brides, and who has met thieves at its door with her stick.",
     "scene": "A bench by a marble fountain in Üsküdar, its water cold even in August. An old woman in a fine plain cloak goes through a wedding dress with a young man in a trustee's turban, pricing the lace aloud, and the young man winces at each figure. She turns to you and asks, quite pleasantly, whether you know anything about ledgers. The young man winces harder.",
     "play": "You know what everything costs and who is paying, and you spend it where it does the most good.",
     "class_note": "A brilliant mind without magic, right more often than anyone likes.",
     "traits": [
-     "words",
+     "steel",
      "craft",
      "mercy",
      "faith"
@@ -17931,7 +17931,7 @@
     "name": "Salvu Zammit",
     "region": "Europe",
     "class": "Physician",
-    "line": "A Maltese chirurgeon of the old school, saw in hand, who stands in the door of the ward.",
+    "line": "A Maltese chirurgeon of the old school, saw in hand, who stands in the door of the ward and pays a Hidden bargain for the fevers he can't break.",
     "scene": "The great ward of the Sacra Infermeria at the evening meal, every patient eating off silver. A galley in from Candia has sent up its wounded, and the first through the door is a knight carried by four oarsmen, one leg wrong below the knee. The chirurgeon looks at the wound, then at the boots, and asks which galley. He is already rolling his sleeves over the breastplate. \"Count the dishes back in,\" he tells the orderly, \"all of them,\" and takes the saw down from its hook.",
     "play": "You stand in front with a saw and heal yourself with every hit; the enemy has to come through you to reach the wounded.",
     "class_note": "The scholar-healer, doing by study what the churches did by grace.",
@@ -17939,7 +17939,7 @@
      "care",
      "steel",
      "mercy",
-     "loyalty"
+     "hidden"
     ],
     "sheet": "/euphonia/sheets/show_chirurgeon.html",
     "signature": {
@@ -18075,14 +18075,14 @@
     "name": "Sardaana",
     "region": "The Steppe and the North",
     "class": "Druid",
-    "line": "A Sakha singer who leads the round dance at the midsummer festival on the Lena meadows.",
+    "line": "A Sakha singer who leads the round dance at the midsummer festival on the Lena meadows and puts the fort's overcharging into her verses.",
     "scene": "Midsummer on the meadow above the Lena, and the sun won't set. A young woman in a beaded headdress with a horsehair whisk in one hand has pulled a Cossack's Sakha wife, a Russian clerk and you into the circle by the elbow, and is singing a verse about each of you. The circle answers. She makes a verse about the clerk's boots. The whole meadow laughs, and the clerk, to his own surprise, keeps dancing.",
     "play": "You lead the dance and the songs, and the land lends you its strength when your people need it.",
     "class_note": "Reads the land like a book and borrows its shapes and strength.",
     "traits": [
      "nature",
      "words",
-     "family",
+     "justice",
      "wonder"
     ],
     "sheet": "/euphonia/sheets/people_sardaana.html",
@@ -18344,7 +18344,7 @@
     "name": "Sehpin",
     "region": "Oceania",
     "class": "Cleric",
-    "line": "A priest of Pohnpei who can still ask the basalt to move, and keeps the people inside the walls alive.",
+    "line": "A priest of Pohnpei who can still ask the basalt to move, and keeps alive whoever is brought inside the walls, friend or enemy.",
     "scene": "A Spanish pilot off the reef sees it from the deck: a column of black basalt, longer than his ship's mast, lifting out of the shallows and laying itself crosswise on a wall that was already old. The figure standing on the wall doesn't look up at the ship. When the pilot asks his crew what they saw, none of them will say.",
     "play": "You heal, and your healing counts twice; out of a fight you raise and mend stone that no crew could lift.",
     "class_note": "Carries a holiness that works, and answers for it to a church or a god.",
@@ -18352,7 +18352,7 @@
      "care",
      "craft",
      "faith",
-     "family"
+     "mercy"
     ],
     "sheet": "/euphonia/sheets/cover_pohnpei.html",
     "signature": {
@@ -18464,7 +18464,7 @@
     "play": "In court the fight is words and seals; in a fight you weigh the accused and take the blow meant for the one beside you.",
     "class_note": "Has seen the real shape of the worlds beyond, and opens small gates to it.",
     "traits": [
-     "lore",
+     "nature",
      "guard",
      "justice",
      "truth"
@@ -18568,7 +18568,7 @@
     "play": "You make people see what isn't there, and when the show is over, the fire and the mercury are real.",
     "class_note": "The licensed scholar of magic, most likely to hold a post.",
     "traits": [
-     "lore",
+     "craft",
      "cunning",
      "wonder",
      "truth"
@@ -18712,7 +18712,7 @@
      "steel",
      "guard",
      "faith",
-     "loyalty"
+     "road"
     ],
     "sheet": "/euphonia/sheets/cover_shaolin.html",
     "signature": {
@@ -19550,8 +19550,8 @@
     "class_note": "Made a deal, and the other side keeps it.",
     "traits": [
      "lore",
+     "words",
      "faith",
-     "family",
      "truth"
     ],
     "sheet": "/euphonia/sheets/people_sol_mataraso.html",
@@ -19680,14 +19680,14 @@
     "name": "Sossi",
     "region": "West and Central Africa",
     "class": "Counsellor",
-    "line": "A market woman of Allada who has come to the beach at Offra to buy her brother back before the company ship sails.",
+    "line": "A market woman of Allada who has come to the beach at Offra to buy her brother back before the company ship sails, and a stranger's child with him if she can.",
     "scene": "The beach at Offra beside a company lodge, a ship riding at anchor beyond the surf. A woman in her best indigo cloth kneels on a mat and counts cowries into strings of forty, and strings into heads, and never once looks at the ship. A factor's clerk watches her from the lodge door. When she finishes she stands, ties the last string, and asks you, very calmly, whether you can talk to a captain.",
     "play": "You know what everything is worth, and you will pay what it takes, or talk the price down to what you have.",
     "class_note": "A brilliant mind without magic, right more often than anyone likes.",
     "traits": [
      "words",
      "lore",
-     "family",
+     "mercy",
      "road"
     ],
     "sheet": "/euphonia/sheets/people_sossi.html",
@@ -19813,7 +19813,7 @@
      "power",
      "guard",
      "loyalty",
-     "family"
+     "mercy"
     ],
     "sheet": "/euphonia/sheets/show_frost_origin.html",
     "signature": {
@@ -20062,13 +20062,13 @@
     "name": "Tapiwa Marufu",
     "region": "Mutapa and the Indian Ocean",
     "class": "Bard",
-    "line": "An mbira player of Sofala who plays every spirit ceremony in the new quarter.",
+    "line": "An mbira player of Sofala who plays every spirit ceremony in the new quarter, invited or not.",
     "scene": "A courtyard in Sofala's new quarter after dark, beer out, a crowd of journeymen and their grandmothers. A lanky young man with an mbira in a gourd resonator plays a pattern that loops and loops until you can't find where it starts. Somewhere above the courtyard, one of the guild's singing birds starts to sing the other part. The grandmothers look up. A woman in the corner sits down hard, and speaks in her dead father's voice.",
     "play": "You play and the room changes; your music steadies friends and throws foes off their stroke.",
     "class_note": "Carries the words: song, story and memory that change a room.",
     "traits": [
      "words",
-     "care",
+     "cunning",
      "faith",
      "family"
     ],
@@ -20505,7 +20505,7 @@
     "class_note": "Mutapa's artificer, whose devices are built to a standard and work.",
     "traits": [
      "craft",
-     "lore",
+     "power",
      "truth",
      "road"
     ],
@@ -20866,7 +20866,7 @@
      "steel",
      "lore",
      "loyalty",
-     "family"
+     "justice"
     ],
     "sheet": "/euphonia/sheets/people_tseren_dorji.html",
     "signature": {
@@ -20969,15 +20969,15 @@
     "name": "Tsitsi",
     "region": "Mutapa and the Indian Ocean",
     "class": "Counsellor",
-    "line": "A Khoekhoe go-between at Hoerikwaggo, the Cape, useful to four powers at once and owed by people in all of them.",
+    "line": "A Khoekhoe go-between at Hoerikwaggo, the Cape, useful to four powers at once, owed by people in all of them, and the one who buys back whoever any of them has taken.",
     "scene": "The harbor under Table Mountain, a Dutch longboat at the quay, an English one beyond it, Mutapa's harbor master on the steps, and a cattle-trading party come down from the chiefdoms. Every one of them is waiting for the same woman. She is twenty-five, she speaks all four of their languages, and she is translating the Dutch captain's offer into Shona for the harbor master exactly, word for word, and into her own language for her uncle with one word changed.",
     "play": "You read what people want, whom they answer to and what they'd sell, and somewhere nearby there's always someone who owes you.",
     "class_note": "A brilliant mind without magic, right more often than anyone likes.",
     "traits": [
      "words",
-     "lore",
+     "craft",
      "road",
-     "family"
+     "mercy"
     ],
     "sheet": "/euphonia/sheets/cover_cape_gobetween.html",
     "signature": {
@@ -21882,7 +21882,7 @@
      "words",
      "cunning",
      "hidden",
-     "loyalty"
+     "wonder"
     ],
     "sheet": "/euphonia/sheets/people_xie_yunqi.html",
     "signature": {
@@ -22126,8 +22126,8 @@
     "class_note": "Has seen the real shape of the worlds beyond, and opens small gates to it.",
     "traits": [
      "care",
+     "nature",
      "faith",
-     "family",
      "wonder"
     ],
     "sheet": "/euphonia/sheets/people_zainab_al_sitrawi.html",
@@ -22356,7 +22356,7 @@
     "class_note": "The scholar-healer, doing by study what the churches did by grace.",
     "traits": [
      "care",
-     "words",
+     "craft",
      "family",
      "mercy"
     ],
@@ -22737,7 +22737,7 @@
     "play": "You build the fight's ground: walls for cover, pillars to lift a raider out of reach, pits to drop one in.",
     "class_note": "Fae-touched, folding space and season, with a piece of the Hidden inside.",
     "traits": [
-     "guard",
+     "steel",
      "craft",
      "hidden",
      "loyalty"
@@ -22856,7 +22856,7 @@
      "words",
      "justice",
      "road",
-     "lore"
+     "steel"
     ],
     "sheet": "/euphonia/sheets/people_asik_husniye.html",
     "signature": {
@@ -23089,7 +23089,7 @@
      "words",
      "care",
      "hidden",
-     "family"
+     "wonder"
     ],
     "sheet": "/euphonia/sheets/people_una_ni_lochlainn.html",
     "signature": {
@@ -23210,7 +23210,7 @@
      "nature",
      "steel",
      "family",
-     "faith"
+     "wonder"
     ],
     "sheet": "/euphonia/sheets/cover_lakota_druid.html",
     "signature": {

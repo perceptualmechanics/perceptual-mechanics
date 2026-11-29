@@ -2,8 +2,8 @@
  "provenance": {
   "source": "Euphonia.md",
   "master": "~/Documents/euphonia/Euphonia.md",
-  "sha256": "188dfdf9775ed6e0a9eac4705cf0257ddaae121b78e60cec60f5096b29553cb7",
-  "modified": "2026-11-28T19:56:45-05:00",
+  "sha256": "ed1dcc2ca3586707c5ba1a2d6e9eaffaf747101026de3bf2522a3e4199be4a54",
+  "modified": "2026-11-29T08:15:20-05:00",
   "exporter": "class-kit/site_export.py",
   "exporter_version": 42,
   "rules": {
@@ -5332,7 +5332,7 @@
     {
      "level": 1,
      "name": "Planar Strike",
-     "text": "You know the *Planar Strike* cantrip (New Revelator Cantrip, after the Revelator spell list). It doesn't count against the cantrips you learn with Planar Adept.\n\n**In Place of an Attack.** When you take the Attack action on your turn, you can replace one of the attacks with a casting of *Planar Strike*. You can cast it only once on each of your turns, and on a turn when you cast it, you can't also make the extra attack of the Light property or the Nick mastery.\n\n**The Plane's Power.** Its damage type is your open vista's (Force with none open), and its dice are in the Planar Strike column of the Revelator Features table.\n\n**Your Weapons.** A weapon you have proficiency with is a Spellcasting Focus for you, and you can make *Planar Strike*'s gesture with the hand that holds it, so you can cast it with a Spear in one hand and a Shield on the other arm. A Light Crossbow reaches targets more than 60 feet away, and it works where magic is suppressed."
+     "text": "You know the *Planar Strike* cantrip (New Revelator Cantrip, after the Revelator spell list). It doesn't count against the cantrips you learn with Planar Adept.\n\n**In Place of an Attack.** When you take the Attack action on your turn, you can replace one of the attacks with a casting of *Planar Strike*. If you make another attack as part of that action, you don't add your Wisdom modifier to the Strike's damage, as an off-hand attack adds no modifier. You can cast it only once on each of your turns, and on a turn when you cast it, you can't also make the extra attack of the Light property or the Nick mastery.\n\n**The Plane's Power.** Its damage type is your open vista's (Force with none open), and its dice are in the Planar Strike column of the Revelator Features table.\n\n**Your Weapons.** A weapon you have proficiency with is a Spellcasting Focus for you, and you can make *Planar Strike*'s gesture with the hand that holds it, so you can cast it with a Spear in one hand and a Shield on the other arm. A Light Crossbow reaches targets more than 60 feet away, and it works where magic is suppressed."
     },
     {
      "level": 1,

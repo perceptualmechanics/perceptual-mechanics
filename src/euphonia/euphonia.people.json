@@ -2,8 +2,8 @@
  "provenance": {
   "source": "Euphonia.md",
   "master": "~/Documents/euphonia/Euphonia.md",
-  "sha256": "188dfdf9775ed6e0a9eac4705cf0257ddaae121b78e60cec60f5096b29553cb7",
-  "modified": "2026-11-28T19:56:45-05:00",
+  "sha256": "ed1dcc2ca3586707c5ba1a2d6e9eaffaf747101026de3bf2522a3e4199be4a54",
+  "modified": "2026-11-29T08:15:20-05:00",
   "exporter": "class-kit/site_export.py",
   "exporter_version": 42,
   "rules": {
@@ -203,7 +203,7 @@
      },
      {
       "name": "Neeltje Claesdochter",
-      "text": "Leiden's ice-reader, who walks the frozen canals at dawn with a pole, an auger and a hedge charm her mother taught her, and says which ice will bear; the city licenses her through the fishmongers' guild. She runs her own *koek-en-zopie* stall on the Rhine, can't read and has never been wrong about ice. She wants her granddaughter to have the license before the guild gives it to a man with a book.",
+      "text": "Leiden's ice-reader, who walks the frozen canals at dawn with a pole, an auger and a hedge charm her mother taught her, and says which ice will bear; the city licenses her through the fishmongers' guild. She runs her own *koek-en-zopie* stall on the Rhine, can't read and has never been wrong about ice. She can make a canal freeze hard overnight or break the ice under a thief, and on still nights she goes out alone to find what sings under it. She wants her granddaughter to have the license before the guild gives it to a man with a book.",
       "at": {
        "name": "Leiden",
        "modern": "The Hague",
@@ -236,7 +236,7 @@
      },
      {
       "name": "Morfudd Prys",
-      "text": "A dwarf of the old mines on the Welsh border who keeps the gate against the Hidden for her village, walking the boundary at dusk through the dark half with a mastiff, an iron bell and her buff coat worn inside out. She wants to find the last Killer, her parent, taken on a Samhain night when she was twelve. An ally or teacher on the Border; the new magistrate thinks she's a cunning woman and would like to see her license.",
+      "text": "A dwarf of the old mines on the Welsh border who keeps the gate against the Hidden for her village, walking the boundary at dusk through the dark half with a mastiff, an iron bell and her buff coat worn inside out. She wants to find the last Killer, her parent, taken on a Samhain night when she was twelve, and keeps the parish's list of everyone else the Hunt has taken, to get each of them back or learn why not. An ally or teacher on the Border; the new magistrate thinks she's a cunning woman and would like to see her license.",
       "at": {
        "name": "the Welsh border",
        "modern": "Chester",
@@ -626,7 +626,7 @@
      },
      {
       "name": "Tsitsi",
-      "text": "The go-between at Hoerikwaggo, a Khoekhoe woman of twenty-five raised in the harbor town. Find her on the harbor steps when a ship comes in, translating for everyone at once, every word exact except, now and then, one. The town calls her Tsitsi, Shona for mercy; her own name she keeps to herself, and what she wants is her people's grazing, cattle and terms kept, whatever flag is in the bay. A contact or ally, owned by none of the parties who think they own her. The San who come down from the mountains to trade ostrich-shell beads and honey deal through her and no one else. In our history the go-between at the Cape was Krotoa, who lost her husband in 1668 and her place the year after.",
+      "text": "The go-between at Hoerikwaggo, a Khoekhoe woman of twenty-five raised in the harbor town. Find her on the harbor steps when a ship comes in, translating for everyone at once, every word exact except, now and then, one. The town calls her Tsitsi, Shona for mercy; her own name she keeps to herself, and what she wants is her people's grazing, cattle and terms kept, whatever flag is in the bay. A contact or ally, owned by none of the parties who think they own her; she has bought shipwrecked Dutch sailors back from her own people and a Khoekhoe herder out of the Dutch fort, and charged neither side. The San who come down from the mountains to trade ostrich-shell beads and honey deal through her and no one else. In our history the go-between at the Cape was Krotoa, who lost her husband in 1668 and her place the year after.",
       "at": {
        "name": "Hoerikwaggo",
        "modern": "Cape Town",
@@ -648,7 +648,7 @@
      },
      {
       "name": "Ambuya Rudo Gumbo",
-      "text": "The senior royal medium, through whom a king two centuries dead speaks on rain and war, and who has lately said things about the shewstones the living king didn't want to hear. A party meets her at court on the day the royal spirit is asked a question, or at home the next day shelling groundnuts, cross about it; she remembers nothing of what he says. She wants to be spoken to for an afternoon as herself. A patron or ally on the mediums' side of the question of who governs.",
+      "text": "The senior royal medium, through whom a king two centuries dead speaks on rain and war, and who has lately said things about the shewstones the living king didn't want to hear. A party meets her at court on the day the royal spirit is asked a question, or at home the next day shelling groundnuts, cross about it; she remembers nothing of what he says. The *njuzu* answer her too, at the pool below her mother's village where she takes them beer each year, and lately they have asked about the stones. She wants to be spoken to for an afternoon as herself. A patron or ally on the mediums' side of the question of who governs.",
       "at": {
        "name": "the court on the plateau",
        "modern": "Mazowe",
@@ -795,7 +795,7 @@
      },
      {
       "name": "Khodadad the Dyer",
-      "text": "The Zoroastrian dyer who was set on the throne before the second coronation to take the bad stars off the shah (see Magic Here); it worked, and as far as anyone can tell he still has them. He's knee-deep in a dye vat in Isfahan's Zoroastrian quarter, arms blue to the elbow, hoping you're a customer; when he hears who sent you, he sits down in the dye. He wants to be forgotten or, failing that, for his daughter's wedding to go ahead with nothing going wrong at it. The heart of the substitute (see Hooks): one court faction wants him safe and quiet, another wants him back on the throne for an afternoon.",
+      "text": "The Zoroastrian dyer who was set on the throne before the second coronation to take the bad stars off the shah (see Magic Here); it worked, and as far as anyone can tell he still has them. He's knee-deep in a dye vat in Isfahan's Zoroastrian quarter, arms blue to the elbow, hoping you're a customer; when he hears who sent you, he sits down in the dye. He wants to be forgotten or, failing that, for his daughter's wedding to go ahead with nothing going wrong at it, and for the court to pay what it promised him for the afternoon: his quarter's poll tax remitted for a year, which he has asked for in writing three times. The heart of the substitute (see Hooks): one court faction wants him safe and quiet, another wants him back on the throne for an afternoon.",
       "at": {
        "name": "Isfahan",
        "modern": "Isfahan",
@@ -850,7 +850,7 @@
      },
      {
       "name": "Saliha Hatun",
-      "text": "A widow of Üsküdar who left her husband's fortune to a waqf that dresses poor brides and keeps her street's fountain cold in summer. She receives after the afternoon prayer behind a screen, with the waqf's deed on a cushion beside her. Her nephew, the trustee, has started to borrow from it (the trousseau, under Life Here's Hooks).",
+      "text": "A widow of Üsküdar who left her husband's fortune to a waqf that dresses poor brides and keeps her street's fountain cold in summer. She receives after the afternoon prayer behind a screen, with the waqf's deed on a cushion beside her and her late husband's ebony stick across her knees, which she has twice used on men who came for the brides' chest. Her nephew, the trustee, has started to borrow from it (the trousseau, under Life Here's Hooks).",
       "at": {
        "name": "Üsküdar",
        "modern": "Istanbul",
@@ -1166,7 +1166,7 @@
      },
      {
       "name": "Sossi",
-      "text": "A market woman of Allada who has sold everything she can sell and walked to the beach at Offra to buy her brother back before the company ship sails. She sits by a company lodge counting cowries on a mat, in her best cloth, never once looking at the ship. The patron of the roads at Offra (see Hooks), who will owe a party for the rest of her life and pay it.",
+      "text": "A market woman of Allada who has sold everything she can sell and walked to the beach at Offra to buy her brother back before the company ship sails. She sits by a company lodge counting cowries on a mat, in her best cloth, never once looking at the ship; lately she counts for a second ransom too, a girl of twelve in the lodge yard whom nobody is coming for. The patron of the roads at Offra (see Hooks), who will owe a party for the rest of her life and pay it.",
       "at": {
        "name": "Offra",
        "modern": "Cotonou",
@@ -1282,7 +1282,7 @@
     "people": [
      {
       "name": "Manekbai Parekh",
-      "text": "A Jain shroff's widow who runs her late husband's banking house in Surat and writes hundis honored from Mocha to Malacca, doing sums aloud in Gujarati faster than the English president's writer can on paper. She'll stake a party's voyage at a rate that depends on how much she likes them, and she likes very few; she wants her grandson to take the house before her husband's brothers do. A Monsoon Road patron.",
+      "text": "A Jain shroff's widow who runs her late husband's banking house in Surat and writes hundis honored from Mocha to Malacca, doing sums aloud in Gujarati faster than the English president's writer can on paper. She'll stake a party's voyage at a rate that depends on how much she likes them, and she likes very few; she wants her grandson to take the house before her husband's brothers do. She keeps a Jain householder's vows, which forbid harm by intent but not the defense of a house, and in the famine year she met a dacoit on her own stair with her husband's iron-shod stick, broke his arm, and paid for the splint. A Monsoon Road patron.",
       "at": {
        "name": "Surat",
        "modern": "Surat",
@@ -1371,7 +1371,7 @@
      },
      {
       "name": "Perundevi",
-      "text": "Keeper of the chatram her mother endowed on the Alagar road outside Madurai, who has cooked for every Chithirai festival since she was nine. The village that owes the chatram its rice hasn't paid since Mysore's war, and she means to feed the festival anyway. The patron of the rice for the road (see Life Here).",
+      "text": "Keeper of the chatram her mother endowed on the Alagar road outside Madurai, who has cooked for every Chithirai festival since she was nine; in the year after her husband died she walked to Kashi and back between one festival and the next, and she still asks every pilgrim the strangest thing they saw on the road. The village that owes the chatram its rice hasn't paid since Mysore's war, and she means to feed the festival anyway. The patron of the rice for the road (see Life Here).",
       "at": {
        "name": "Madurai",
        "modern": "Madurai",
@@ -1588,7 +1588,7 @@
      },
      {
       "name": "Brother Joris Vanhove",
-      "text": "A Flemish Jesuit lay brother in Beijing who can cast a cannon, mend a clock and compute a noon shadow, and is checking every figure he can before December. He likes the Bureau's Chinese astronomers better than the Portuguese fathers, thinks the gnomon trial the most honest test he'll ever see, and is terrified. A contact or ally for the witness (see Hooks).",
+      "text": "A Flemish Jesuit lay brother in Beijing who can cast a cannon, mend a clock and compute a noon shadow, and is checking every figure he can before December. He likes the Bureau's Chinese astronomers better than the Portuguese fathers, thinks the gnomon trial the most honest test he'll ever see, and is terrified. He wants it to clear the names of the five Chinese Christian astronomers of the Bureau executed in the Calendar Case. A contact or ally for the witness (see Hooks).",
       "at": {
        "name": "Beijing",
        "modern": "Beijing",
@@ -1699,7 +1699,7 @@
      },
      {
       "name": "Daeng Calla",
-      "text": "A Makassarese halfling smuggler with a share in a padewakang, who moves Mutapan curiosities without a ministry stamp and carries letters out through the lines at Somba Opu, smiling at a Dutch boarding officer and telling him the long crate is rattan. Her lamps drift every month, and she wants someone with Mutapan training aboard. An ally or contact for the last sortie (see Hooks); her grandmother says the family came from the *orang bunian*, and she says that explains the hiding and nothing else.",
+      "text": "A Makassarese halfling smuggler with a share in a padewakang, who moves Mutapan curiosities without a ministry stamp and carries letters out through the lines at Somba Opu, smiling at a Dutch boarding officer and telling him the long crate is rattan. Her lamps drift every month, and she wants someone with Mutapan training aboard. No one is sold off her deck, to the Company or to anyone else, and she has put a buyer over the side for asking. An ally or contact for the last sortie (see Hooks); her grandmother says the family came from the *orang bunian*, and she says that explains the hiding and nothing else.",
       "at": {
        "name": "Makassar",
        "modern": "Makassar",
@@ -2328,7 +2328,7 @@
      },
      {
       "name": "Kaiawa",
-      "text": "A *tohunga* of a Waikato hapū who heals with the waters that run toward Hawaiki and keeps the pā's fires lit when patupaiarehe flutes sound on the ridge. She wants the flutes off her ridge for good, is ready to go up and ask what that would cost, and tells anyone who'll listen that a pause is not a peace. A mentor or ally for the flute (see Hooks).",
+      "text": "A *tohunga* of a Waikato hapū who heals with the waters that run toward Hawaiki and keeps the pā's fires lit when patupaiarehe flutes sound on the ridge. She wants the flutes off her ridge for good, goes into the mist with her taiaha after any woman the flutes have drawn past the palisade, is ready to go up and ask what that would cost, and tells anyone who'll listen that a pause is not a peace. A mentor or ally for the flute (see Hooks).",
       "at": {
        "name": "the Waikato",
        "modern": "Hamilton",
@@ -2339,7 +2339,7 @@
      },
      {
       "name": "Hinewai",
-      "text": "The *kaikaranga* of a Waikato hapū, whose call brings every visiting party onto the marae, so hers is the first voice anyone hears on arriving. She is Kaiawa's cousin, and thinks Kaiawa should come down off the ridge and eat something. A host and an ally for a party that arrives properly.",
+      "text": "The *kaikaranga* of a Waikato hapū, whose call brings every visiting party onto the marae, so hers is the first voice anyone hears on arriving. She knows the river as she knows whakapapa, and when something comes up the Waikato that no one has a whakapapa for, she goes down to the bank to call it in and find out what it is. She is Kaiawa's cousin, and thinks Kaiawa should come down off the ridge and eat something. A host and an ally for a party that arrives properly.",
       "at": {
        "name": "the Waikato",
        "modern": "Hamilton",
@@ -3601,7 +3601,7 @@
    },
    {
     "name": "Perundevi",
-    "line": "Keeper of the chatram her mother endowed on the Alagar road outside Madurai, who has cooked for every Chithirai festival since she was nine.",
+    "line": "Keeper of the chatram her mother endowed on the Alagar road outside Madurai, who has cooked for every Chithirai festival since she was nine; in the year after her husband died she walked to Kashi and back between one festival and the next, and she still asks every pilgrim the strangest thing they saw on the road.",
     "region": "India",
     "place": "Madurai",
     "anchor": "place-india-madurai",

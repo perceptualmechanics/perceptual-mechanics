@@ -846,6 +846,8 @@ export function verifyEuphoniaBuilder({ engine = defaultEngine, srd = read('srd'
   const revelator5 = run(someone([{ class: 'Revelator', level: 5, subclass: 'The Tree' }]), 'Revelator 5');
   const planarRow = euphonia.data.find(c => c.name === 'Revelator').table.rows[4]['Planar Strike'], planarHit = hitOf(revelator5, 'Planar Strike');
   if (!planarHit?.damage.startsWith(`${planarRow}${(n => (n ? ` ${n > 0 ? '+' : '−'} ${Math.abs(n)}` : ''))(revelator5.mod.Wisdom)} `) || planarHit.reach !== 'reach 5 feet, or 60 feet') fail(`Planar Strike: ${JSON.stringify(planarHit)}`);
+  // Cast beside another attack in the same action, it adds no Wisdom (In Place of an Attack).
+  if (!planarHit?.riders.some(r => r.startsWith(`Beside another attack in the same action: ${planarRow} `))) fail(`Planar Strike beside another attack: ${JSON.stringify(planarHit?.riders)}`);
 
   // Magic items on the numbers, each from its data and sentence: attuned to
   // no more than the SRD allows, the rarest first; a weapon's bonus by its
