@@ -574,7 +574,11 @@ export async function initMap(stage) {
   // drag measured 150 ms a frame in Firefox at 2× in 2D; in WebGL it keeps
   // to the display's frames). Then it turns at the CSS pixel's resolution, a
   // quarter the pixels, and is drawn at full resolution again once it has
-  // been still for SETTLE_MS; each full frame measures the cost again.
+  // been still for SETTLE_MS; each full frame measures the cost again. Any
+  // frame before then stays at the CSS pixel's too: one drawn at full
+  // resolution between turns (a hover, a fade) reallocated the globe's
+  // buffers and, quick without a turn, cleared `slow` for the next turn to
+  // find again.
   const FRAME_MS = 1000 / 60;
   let turned = '', lastTurn = -Infinity, slow = false, settle = 0;
 
@@ -582,12 +586,8 @@ export async function initMap(stage) {
     frame = 0;
     if (!g.width) return;
     const begun = performance.now(), turn = `${g.lon0}|${g.eye}|${g.zoom}|${g.focus}`, turning = turn !== turned;
-    const scale = turning && slow && begun - lastTurn < SETTLE_MS ? 1 : g.dpr;
-    if (turning) {
-      turned = turn;
-      clearTimeout(settle);
-      if (scale !== g.dpr) settle = setTimeout(redraw, SETTLE_MS);
-    }
+    const scale = slow && begun - lastTurn < SETTLE_MS ? 1 : g.dpr;
+    if (turning) turned = turn;
     const v = viewAt(scale);
     if (g.canvas.width !== v.width || g.canvas.height !== v.height) { g.canvas.width = v.width; g.canvas.height = v.height; }
     // The Wheel is the frame the cosmos is read in, Good up and Law to the
@@ -595,14 +595,16 @@ export async function initMap(stage) {
     // home while the globe turns, zooms and slides, and is drawn again only
     // when the window, the type or the room a phone's sheet leaves it changes,
     // so it rises and settles with the globe.
-    // The Plenum is framed the same way, as the world steps back in it; the
-    // Wheel is drawn only once the world stands at its full size again.
+    // The Plenum is framed the same way, as the world steps back in it, at
+    // the globe's resolution: it is drawn every frame, and zoomed in costs
+    // as much as the globe. The Wheel is drawn only once the world stands at
+    // its full size again.
     const framing = `${g.width}x${g.height}|${g.dpr}|${g.typeSet}|${g.cover}|${g.step}`;
-    if (framing !== g.plenumKey) {
-      for (const c of [plenumCanvas, faceCanvas, foreCanvas]) { c.width = g.width; c.height = g.height; }
+    if (`${framing}|${scale}` !== g.plenumKey) {
+      for (const c of [plenumCanvas, faceCanvas, foreCanvas]) { c.width = v.width; c.height = v.height; }
       const [ax, ay] = anchor(), f = fit();
-      plenum.setFrame({ view: { cx: ax * g.dpr, cy: ay * g.dpr, k: f * g.dpr }, rim: g.rim, dpr: g.dpr, rem: g.rem, font, smallCaps: currentTheme().smallCaps });
-      g.plenumKey = framing;
+      plenum.setFrame({ view: { cx: ax * scale, cy: ay * scale, k: f * scale }, rim: g.rim, dpr: scale, rem: g.rem, font, smallCaps: currentTheme().smallCaps });
+      g.plenumKey = `${framing}|${scale}`;
     }
     if (framing !== g.wheelKey && g.step === 1) {
       g.wheel.width = ambientCanvas.width = g.width; g.wheel.height = ambientCanvas.height = g.height;
@@ -614,7 +616,7 @@ export async function initMap(stage) {
     // The Plenum turns and zooms with the globe, set on the earth at the
     // theme's home.
     const cv = cssView(), at = home();
-    plenum.setGlobe({ cx: cv.cx * g.dpr, cy: cv.cy * g.dpr, k: cv.k * g.dpr, lon0: g.lon0, lat0: g.eye, homeLon: at.lon0, homeLat: at.eye });
+    plenum.setGlobe({ cx: cv.cx * scale, cy: cv.cy * scale, k: cv.k * scale, lon0: g.lon0, lat0: g.eye, homeLon: at.lon0, homeLat: at.eye });
     // Keyed on where the globe is drawn, its centre and scale, so whatever
     // moves it (a phone's sheet rising or settling among them) redraws it.
     const key = `${turn}|${v.cx}|${v.cy}|${v.k}|${v.width}x${v.height}`, based = key !== g.baseKey;
@@ -641,8 +643,10 @@ export async function initMap(stage) {
     const layers = globe ? [[backCanvas, 'back'], [canvas, 'front']] : [[g.mountBack, 'back'], [g.mountFront, 'front']];
     if (shown && mountKey !== g.mountKey) {
       const mount = { eye: g.eye, font };
+      // Cleared, not resized, when the size holds: setting a canvas's size
+      // throws its backing away, and the zoom redraws the mount every step.
       for (const [layer, pass] of layers) {
-        layer.width = v.width; layer.height = v.height;
+        if (layer.width !== v.width || layer.height !== v.height) { layer.width = v.width; layer.height = v.height; } else layer.getContext('2d').clearRect(0, 0, v.width, v.height);
         drawMount(layer.getContext('2d'), v, pass, mount, colors, scale);
       }
       g.mountKey = mountKey;
@@ -671,6 +675,7 @@ export async function initMap(stage) {
     // long that frame took.
     if (based && scale === g.dpr) slow = performance.now() - begun > FRAME_MS;
     if (turning) lastTurn = performance.now();
+    if (scale !== g.dpr) { clearTimeout(settle); settle = setTimeout(redraw, SETTLE_MS); }
   }
   // The Wheel and the mount recede as the glass closes on the earth: wholly
   // there at the whole mount, gone by the zoom at which the mount covers the

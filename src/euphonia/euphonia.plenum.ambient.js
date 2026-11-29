@@ -139,13 +139,18 @@ export function createPlenum(canvas, face, fore, { wheel, found, colors, top, on
 
   // Everything that depends on the window: the frame, the realms' lights.
   function setFrame(next) {
+    // Only the resolution changed (the map draws at the CSS pixel's while a
+    // full frame costs more than a frame's time): every place scales alike,
+    // so the names keep theirs.
+    const per = (f, key) => f.view[key] / f.dpr, rescaled = frame && ['cx', 'cy', 'k'].every(key => Math.abs(per(next, key) - per(frame, key)) <= 1e-9 * Math.abs(per(frame, key)))
+      && next.rim === frame.rim && next.rem === frame.rem && next.font === frame.font && next.smallCaps === frame.smallCaps;
     frame = next;
     const { dpr, rem } = frame, glow = GLOW_REM * rem * dpr;
     lights = geo.realms.map(r => {
       const height = Math.sin(r.at * RAD), color = height < 0 ? mix(colors['wheel-low'], colors.paper, 1 + height) : mix(colors.paper, colors.sun, height);
       return { color: `rgb(${color.join(',')})`, light: sprite(glow, color) };
     });
-    kept.clear();
+    if (!rescaled) kept.clear();
     // The type or the theme may have changed with the frame: fit the face again.
     fit = null; faceKey = '';
     draw(clock.elapsed);
