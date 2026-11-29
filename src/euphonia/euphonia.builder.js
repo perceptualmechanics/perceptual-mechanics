@@ -345,8 +345,18 @@ export async function initBuilder(panel) {
   // stays open while they work in it.
   const MENU_FROM = 12, opened = new Set(), pressedAway = new Set();
   document.addEventListener('pointerdown', e => { for (const away of [...pressedAway]) away(e.target); });
-  const toolKind = new Map(srd.tools.flatMap(t => (t.variants ? t.variants.map(v => [`${t.name} (${v})`, `${t.name}s`]) : [[t.name, t.category === 'Other' ? 'Other Tools' : t.category]])));
-  function choiceGroup(result, { key, field, legend, count, from, chosen, taken = () => false, kind = () => null, write, empty }) {
+  const toolKind = new Map(book.tools.flatMap(t => (t.variants ? t.variants.map(v => [`${t.name} (${v})`, `${t.name}s`]) : [[t.name, t.category === 'Other' ? 'Other Tools' : t.category]])));
+  // A Gaming Set under its kind, as the book's Games of 1668 lists them: the
+  // kind first, then the names it also goes by, each with its people; the
+  // core rules' own names beneath the kind the book makes of them.
+  const gamingSet = new Map(book.gamingSets.map(g => [`Gaming Set (${g.name})`, g]));
+  for (const [tool, g] of gamingSet) toolKind.set(tool, `Gaming Sets: ${g.kind}`);
+  const toolLabel = t => {
+    const g = gamingSet.get(t);
+    if (!g) return t;
+    return g.people ? `${g.name} (${g.people})` : g.core && g.name !== g.kind ? `${g.name} (core rules)` : g.name;
+  };
+  function choiceGroup(result, { key, field, legend, count, from, chosen, taken = () => false, kind = () => null, label = v => v, write, empty }) {
     const options = choiceOptions(from, chosen, taken), open = options.filter(o => !o.held).length;
     // Made when the engine asks nothing more of it (a Skilled may take all
     // three as tools, and none here).
@@ -363,7 +373,7 @@ export async function initBuilder(panel) {
         'data-key': `${dataKey}-${i}`, 'aria-label': count > 1 ? `${legend}, ${i + 1} of ${count}` : legend,
         onchange: () => pick([...new Set(menus.map(m => m.value).filter(Boolean))]),
       }, h('option', { value: '' }, 'Choose'), kinds.map(k => {
-        const items = options.filter(o => kind(o.value) === k).map(o => h('option', { value: o.value, selected: chosen[i] === o.value || null, disabled: o.held || null }, o.held ? `${o.value} (yours)` : o.value));
+        const items = options.filter(o => kind(o.value) === k).map(o => h('option', { value: o.value, selected: chosen[i] === o.value || null, disabled: o.held || null }, o.held ? `${label(o.value)} (yours)` : label(o.value)));
         return k ? h('optgroup', { label: k }, items) : items;
       })));
       controls = h('div', { class: 'b-menus' }, menus);
@@ -371,7 +381,7 @@ export async function initBuilder(panel) {
       controls = h('div', { class: 'b-checks' }, options.map(o => h('label', { class: o.held ? 'is-yours' : null }, h('input', {
         type: 'checkbox', value: o.value, 'data-key': `${dataKey}-${o.value}`, checked: chosen.includes(o.value), disabled: o.held || null,
         onchange: () => pick([...controls.querySelectorAll('input:checked')].map(b => b.value)),
-      }), ` ${o.value}`, o.held ? h('span', { class: 'b-mark' }, ' (yours)') : null)));
+      }), ` ${label(o.value)}`, o.held ? h('span', { class: 'b-mark' }, ' (yours)') : null)));
     }
     const body = h('div', { class: 'b-choice-body', id: `choice-${idFor(dataKey)}`, hidden: !shown }, controls);
     const change = h('button', { type: 'button', class: 'b-link', 'data-key': `${dataKey}-change`, 'aria-expanded': 'false', 'aria-controls': body.id, onclick: () => {
@@ -648,8 +658,8 @@ export async function initBuilder(panel) {
     const write = c => picked => set(s => { s.tools = { ...s.tools, [c.key]: picked }; });
     rebuild(toolsBox,
       given.length ? h('p', { class: 'b-note' }, `Yours already: ${listed(given)}.`) : null,
-      ...result.toolChoices.map(c => choiceGroup(result, { key: c.key, field: 'tools', legend: `${c.label}: choose ${c.count}`, count: c.count, from: c.from, chosen: c.chosen, taken: taken(c), kind, write: write(c), empty: 'Every tool here is yours already.' })),
-      ...result.toolExpertise.map(c => choiceGroup(result, { key: c.key, field: 'tools', legend: `${c.label}: Expertise with ${c.count}${c.skill ? `, ${c.skill} among them if you like` : ''}`, count: c.count, from: c.from, chosen: c.chosen, kind, write: write(c), empty: 'Choose tools first: Expertise is with tools you’re proficient with.' })),
+      ...result.toolChoices.map(c => choiceGroup(result, { key: c.key, field: 'tools', legend: `${c.label}: choose ${c.count}`, count: c.count, from: c.from, chosen: c.chosen, taken: taken(c), kind, label: toolLabel, write: write(c), empty: 'Every tool here is yours already.' })),
+      ...result.toolExpertise.map(c => choiceGroup(result, { key: c.key, field: 'tools', legend: `${c.label}: Expertise with ${c.count}${c.skill ? `, ${c.skill} among them if you like` : ''}`, count: c.count, from: c.from, chosen: c.chosen, kind, label: toolLabel, write: write(c), empty: 'Choose tools first: Expertise is with tools you’re proficient with.' })),
       !given.length && !result.toolChoices.length ? h('p', { class: 'b-note' }, 'Your class, background and features bring their tools here.') : null);
   }
   // A feature's one-of choice (Divine Order, Elemental Fury): a radio for
