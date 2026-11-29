@@ -206,6 +206,12 @@ const MESH = 16, MESH_B = 1, AXIS_STEPS = 32;
 // this share of the size it has on the Wheel, so the Plenum has room about
 // it (Scott, from the mockup, 28 November).
 export const PLENUM_GLOBE = 0.42;
+// The surface runs through the world, which the geometry makes a point; on
+// the page it is a ball this share of the reach across the mount's disc, so
+// the near side of the Plenum passes before it and the far side behind
+// (Scott, 29 November). At any size, realms pass before and behind it too
+// when the Plenum is seen nearly edge on.
+export const WORLD = 0.2;
 
 // ---- Projections ----
 // As drawn, the Plenum is a body in three of its four directions, the hidden
@@ -216,12 +222,13 @@ export const PLENUM_GLOBE = 0.42;
 // PLENUM_EYE the real and the hidden in equal measure. Its fourth direction,
 // DEPTH, is never seen; it shades. At turn 0 Good is up and Chaos to the
 // right, as on the Wheel, which is the Plenum seen from straight above,
-// unturned. Each projection is three rows: page x, page y and depth.
+// unturned. Each projection is four rows: page x, page y, DEPTH, and the
+// seen direction toward the reader, which says what lies before the world.
 const S2 = Math.SQRT1_2, PLENUM_EYE = Math.PI / 4, WHEEL_EYE = Math.PI / 2;
 const DEPTH = [S2, 0, S2, 0], UP = [-S2, 0, S2, 0];
 export function plenumRows(turn, eye = PLENUM_EYE) {
   const x = [0, -Math.sin(turn), 0, Math.cos(turn)], y = [0, Math.cos(turn), 0, Math.sin(turn)];
-  return [x, y.map((v, i) => Math.sin(eye) * v + Math.cos(eye) * UP[i]), DEPTH];
+  return [x, y.map((v, i) => Math.sin(eye) * v + Math.cos(eye) * UP[i]), DEPTH, y.map((v, i) => Math.sin(eye) * UP[i] - Math.cos(eye) * v)];
 }
 export const WHEEL_ROWS = plenumRows(0, WHEEL_EYE);
 export const dot = (a, b) => a[0] * b[0] + a[1] * b[1] + a[2] * b[2] + a[3] * b[3];
@@ -246,16 +253,17 @@ export function reachOf(geo) {
 }
 // The boundary's layers: a group learned at level L stands L/7 of the way
 // from the world's edge to the nearest an Inner Circuit plane comes over a
-// turn, the Inner Circuit being where the planes on the Wheel begin. Depths
-// are shares of the realms' ring.
-export function layersOf(geo, found, reach, ring) {
+// turn, the Inner Circuit being where the planes on the Wheel begin: each
+// layer's share of that way, and how near (from the world's centre) the
+// plane comes. Its depth on a page is share × depthOf(nearest).
+export function layersOf(geo, found) {
   const inner = new Set(found.roads.map(r => r.inner));
   let nearest = Infinity;
   for (let i = 0; i < TURN_SAMPLES; i++) {
     const rows = plenumRows(turnAt(i));
-    for (const r of geo.realms) if (inner.has(r.name)) nearest = Math.min(nearest, ring * Math.hypot(dot(rows[0], r.p), dot(rows[1], r.p)) / reach);
+    for (const r of geo.realms) if (inner.has(r.name)) nearest = Math.min(nearest, Math.hypot(dot(rows[0], r.p), dot(rows[1], r.p)));
   }
-  return found.boundary.map(g => ({ ...g, t: nearest * g.level / found.innerLevel }));
+  return { nearest, layers: found.boundary.map(g => ({ ...g, share: g.level / found.innerLevel })) };
 }
 
 // ---- With the globe ----
@@ -281,28 +289,61 @@ export function turnVector([x, y, z], { lon0, lat0 }, homeLon) {
 export const fromHome = ([x, y, z], lat0) => { const c0 = Math.cos(lat0 * RAD), s0 = Math.sin(lat0 * RAD); return [x, c0 * y + s0 * z, -s0 * y + c0 * z]; };
 
 // ---- On the page ----
-// A projected point's place on the page: its distance from the world, as a
-// share of `reach` set at the Wheel's ring of realms, laid out on the
-// Wheel's elliptical rings, axes k(origin + (rim - origin) t). The Plenum
-// measures from the mount's outer edge (origin), the world's edge as the page
-// shows it, so the boundary stands clear of the brass; the Wheel measures
-// from the globe's limb (origin 1). Writes page x, y and depth t into `out`.
+// How deep a point lies beside the world of radius `ball`: its distance from
+// the world's edge, as a share of the way to `reach`, set at the Wheel's
+// ring of realms.
+export const depthOf = (r, ball, reach, ring) => ring * (r - ball) / (reach - ball);
+// A projected point's place on the page, the world a ball of radius
+// frame.ball on the disc of radius k·origin. Beside it, by its depth, laid
+// out on the Wheel's elliptical rings, axes k(origin + (rim - origin) t): the
+// Plenum measures from the mount's outer edge, the world's edge as the page
+// shows it, so the boundary stands clear of the brass; the Wheel, whose world
+// has no size, from the globe's limb (origin 1). Over the disc, as the ball
+// is seen, at depth 0. The two meet at the world's edge. Writes page x, y and
+// depth t into `out`.
 export function toPage(x, y, frame, reach, ring, out, at = 0) {
-  const { cx, cy, k } = frame.view, r = Math.hypot(x, y), t = ring * r / reach, ux = r > 1e-12 ? x / r : 0, uy = r > 1e-12 ? y / r : 0;
+  // A square root, not Math.hypot: this runs for every point each frame.
+  const { cx, cy, k } = frame.view, ball = frame.ball ?? 0, r = Math.sqrt(x * x + y * y);
+  if (r < ball) {
+    out[at] = cx + k * frame.origin * x / ball; out[at + 1] = cy - k * frame.origin * y / ball; out[at + 2] = 0;
+    return;
+  }
+  const t = depthOf(r, ball, reach, ring), ux = r > 1e-12 ? x / r : 0, uy = r > 1e-12 ? y / r : 0;
   out[at] = cx + ux * k * (frame.origin + (frame.rim.x - frame.origin) * t);
   out[at + 1] = cy - uy * k * (frame.origin + (frame.rim.y - frame.origin) * t);
   out[at + 2] = t;
 }
+// Where a point (seen x, y and toward the reader z) stands against a world
+// of radius `ball`: beside it, before it, or behind or within it, where the
+// globe hides it.
+export const BESIDE = 0, BEFORE = 1, HIDDEN = 2;
+export function against(x, y, z, ball) {
+  const r2 = x * x + y * y, b2 = ball * ball;
+  return r2 >= b2 ? BESIDE : z > 0 && r2 + z * z >= b2 ? BEFORE : HIDDEN;
+}
+// How far from point i to point j of `S` (seen x, y, z in threes), i
+// outside, a segment first meets the world: its outline, the cylinder
+// x² + y² = ball² (dims 2), or its surface (dims 3). The quadratic's nearer
+// root, held to the segment.
+export function crossing(S, i, j, dims, ball) {
+  let A = 0, B = 0, C = -ball * ball;
+  for (let k = 0; k < dims; k++) { const a = S[3 * i + k], d = S[3 * j + k] - a; A += d * d; B += 2 * a * d; C += a * a; }
+  return Math.max(0, Math.min(1, (-B - Math.sqrt(Math.max(0, B * B - 4 * A * C))) / (2 * A)));
+}
 // The names a frame letters, each with the anchors it may stand by: each
 // realm at its point (filed `filing` of the way out to the Wheel's ring), the
-// Middle World and each road anywhere along its line.
+// Middle World and each road anywhere along its line beside the world. A
+// realm behind the world is hidden with its name; one before it says so
+// (`where`). An anchor out of sight is null, so the others keep their places.
 export function plenumNames(geo, found, rows, frame, reach, ring, filing) {
-  const spot = [0, 0, 0], page = (p, i) => { toPage(dot(rows[0], [p[i], p[i + 1], p[i + 2], p[i + 3]]), dot(rows[1], [p[i], p[i + 1], p[i + 2], p[i + 3]]), frame, reach, ring, spot); return [spot[0], spot[1]]; };
-  const along = (pts, stops) => stops.map(i => page(pts, i));
+  const spot = [0, 0, 0], ball = frame.ball ?? 0;
+  const seen = (p, i) => { const q = [p[i], p[i + 1], p[i + 2], p[i + 3]]; return [dot(rows[0], q), dot(rows[1], q), dot(rows[3], q)]; };
+  const page = (x, y) => { toPage(x, y, frame, reach, ring, spot); return [spot[0], spot[1]]; };
+  const along = (pts, stops) => stops.map(i => { const [x, y, z] = seen(pts, i); return against(x, y, z, ball) === BESIDE ? page(x, y) : null; });
   const { cx, cy, k } = frame.view, rx = k * (frame.origin + (frame.rim.x - frame.origin) * ring), ry = k * (frame.origin + (frame.rim.y - frame.origin) * ring);
   const realms = geo.realms.map((r, i) => {
-    const [x, y] = page(r.p, 0), fx = cx + rx * Math.cos(r.at * RAD), fy = cy - ry * Math.sin(r.at * RAD);
-    return { text: r.name, kind: 'realm', at: i, anchors: [[x + (fx - x) * filing, y + (fy - y) * filing]] };
+    const [sx, sy, sz] = seen(r.p, 0), where = against(sx, sy, sz, ball), [x, y] = page(sx, sy), fx = cx + rx * Math.cos(r.at * RAD), fy = cy - ry * Math.sin(r.at * RAD);
+    return { text: r.name, kind: 'realm', at: i, where, anchors: [where === HIDDEN ? null : [x + (fx - x) * filing, y + (fy - y) * filing]] };
   });
   return [...realms, { text: found.middleWorld, kind: 'middle', anchors: along(geo.axis, geo.axisStops) }, ...geo.roads.map(r => ({ text: r.name, kind: 'road', anchors: along(r.pts, r.stops) }))];
 }
@@ -334,12 +375,15 @@ export function placeNames(names, frame, size, kept = new Map()) {
   for (const n of names) {
     const { w, h } = size(n), tries = n.anchors.length * PLACES.length;
     const box = k => {
-      const [[ox, oy], d] = PLACES[k % PLACES.length], g = gap * d, [ax, ay] = n.anchors[Math.floor(k / PLACES.length)];
+      const anchor = n.anchors[Math.floor(k / PLACES.length)];
+      if (!anchor) return null;
+      const [[ox, oy], d] = PLACES[k % PLACES.length], g = gap * d, [ax, ay] = anchor;
       const x = ox > 0 ? ax + g : ox < 0 ? ax - g - w : ax - w / 2, y = oy > 0 ? ay + g : oy < 0 ? ay - g - h : ay - h / 2;
       return { l: x, t: y, r: x + w, b: y + h, ax, ay };
     };
-    const free = b => b.l >= edge && b.r <= W - edge && b.t >= edge && b.b <= H - edge
-      && Math.hypot(Math.max(b.l, Math.min(cx, b.r)) - cx, Math.max(b.t, Math.min(cy, b.b)) - cy) > clear
+    // A name before the world may stand over it; the rest keep clear.
+    const free = b => b !== null && b.l >= edge && b.r <= W - edge && b.t >= edge && b.b <= H - edge
+      && (n.where === BEFORE || Math.hypot(Math.max(b.l, Math.min(cx, b.r)) - cx, Math.max(b.t, Math.min(cy, b.b)) - cy) > clear)
       && !taken.some(o => b.l < o.r && o.l < b.r && b.t < o.b && o.t < b.b);
     const prev = kept.get(n.text);
     let k = prev !== undefined && prev < tries && free(box(prev)) ? prev : -1;
