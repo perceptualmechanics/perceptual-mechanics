@@ -190,12 +190,15 @@ export function plenumGeometry(wheel, found) {
   });
   return { degree: found.degree, realms, patches, mesh: MESH, axis, axisStops: stopsOf(Array.from({ length: AXIS_STEPS + 1 }, (_, i) => i)), roads };
 }
-// Where a path's names may stand: the even step at each ALONG share of its
-// course, as offsets into its packed points. A path's points lie closer where
-// it bends round a branch point, so their count isn't a measure of how far
-// along it a point is; its even steps are.
+// Where a path's names may stand: every even step within ALONG of the middle
+// of its course, nearest the middle first, as offsets into its packed points.
+// Every step, so a name pressed along its line moves by one step, not to the
+// next of a few far-apart stops. A path's points lie closer where it bends
+// round a branch point, so their count isn't a measure of how far along it a
+// point is; its even steps are.
 function stopsOf(even) {
-  return ALONG.map(u => 4 * even[Math.round(u * (even.length - 1))]);
+  const last = even.length - 1, from = Math.round((0.5 - ALONG) * last), to = Math.round((0.5 + ALONG) * last);
+  return even.slice(from, to + 1).map((p, i) => [4 * p, Math.abs((from + i) / last - 0.5)]).sort((a, b) => a[1] - b[1]).map(([p]) => p);
 }
 // The mesh drawn of each patch, and how far its imaginary part runs: the
 // surface runs out to infinity, so the drawing is fitted to what is named and
@@ -342,16 +345,26 @@ export function crossing(S, i, j, dims, ball) {
 // realm at its point (filed `filing` of the way out to the Wheel's ring), the
 // Middle World and each road anywhere along its line beside the world. A
 // realm behind the world is hidden with its name; one before it says so
-// (`where`). An anchor out of sight is null, so the others keep their places.
+// (`where`). Anchors are packed x, y; one out of sight is NaN, so the others
+// keep their places.
 export function plenumNames(geo, found, rows, frame, reach, ring, filing) {
   const spot = [0, 0, 0], ball = frame.ball ?? 0;
-  const seen = (p, i) => { const q = [p[i], p[i + 1], p[i + 2], p[i + 3]]; return [dot(rows[0], q), dot(rows[1], q), dot(rows[3], q)]; };
-  const page = (x, y) => { toPage(x, y, frame, reach, ring, spot); return [spot[0], spot[1]]; };
-  const along = (pts, stops) => stops.map(i => { const [x, y, z] = seen(pts, i); return against(x, y, z, ball) === BESIDE ? page(x, y) : null; });
+  const seen = (row, p, i) => row[0] * p[i] + row[1] * p[i + 1] + row[2] * p[i + 2] + row[3] * p[i + 3];
+  const along = (pts, stops) => {
+    const out = new Float64Array(2 * stops.length);
+    stops.forEach((i, j) => {
+      const x = seen(rows[0], pts, i), y = seen(rows[1], pts, i);
+      if (against(x, y, seen(rows[3], pts, i), ball) !== BESIDE) { out[2 * j] = out[2 * j + 1] = NaN; return; }
+      toPage(x, y, frame, reach, ring, spot); out[2 * j] = spot[0]; out[2 * j + 1] = spot[1];
+    });
+    return out;
+  };
   const { cx, cy, k } = frame.view, rx = k * (frame.origin + (frame.rim.x - frame.origin) * ring), ry = k * (frame.origin + (frame.rim.y - frame.origin) * ring);
   const realms = geo.realms.map((r, i) => {
-    const [sx, sy, sz] = seen(r.p, 0), where = against(sx, sy, sz, ball), [x, y] = page(sx, sy), fx = cx + rx * Math.cos(r.at * RAD), fy = cy - ry * Math.sin(r.at * RAD);
-    return { text: r.name, kind: 'realm', at: i, where, anchors: [where === HIDDEN ? null : [x + (fx - x) * filing, y + (fy - y) * filing]] };
+    const sx = seen(rows[0], r.p, 0), sy = seen(rows[1], r.p, 0), where = against(sx, sy, seen(rows[3], r.p, 0), ball), fx = cx + rx * Math.cos(r.at * RAD), fy = cy - ry * Math.sin(r.at * RAD);
+    toPage(sx, sy, frame, reach, ring, spot);
+    const [x, y] = spot;
+    return { text: r.name, kind: 'realm', at: i, where, anchors: where === HIDDEN ? Float64Array.of(NaN, NaN) : Float64Array.of(x + (fx - x) * filing, y + (fy - y) * filing) };
   });
   return [...realms, { text: found.middleWorld, kind: 'middle', anchors: along(geo.axis, geo.axisStops) }, ...geo.roads.map(r => ({ text: r.name, kind: 'road', anchors: along(r.pts, r.stops) }))];
 }
@@ -362,30 +375,37 @@ export function plenumNames(geo, found, rows, frame, reach, ring, filing) {
 export const LAYER_COLOUR = { 'The Echoes': 'paper', 'The Border Ethereal': 'waterline', 'The Earth Ends': 'signal', 'The Near Planes': 'wheel-low', 'The Crossings': 'sun' };
 
 // ---- Names ----
-// Eight places about a point at three distances, nearest first. A name along
+// Eight places about a point at six distances, nearest first. A name along
 // a line (a road, the axis) may stand at any of its anchors. A name keeps its
-// last place while that stays clear, so names don't jump as the Plenum turns.
+// last place while that stays clear, so names don't jump as the Plenum turns;
+// when another name or the window's edge takes it, the name moves to the
+// clear place nearest where it stood, not to its first choice, which may lie
+// anywhere along its line.
 const OFFSETS = [[1, 0], [-1, 0], [0, -1], [0, 1], [1, -1], [-1, -1], [1, 1], [-1, 1]];
 export const PLACES = [1, 3, 5, 7, 10, 13].flatMap(d => OFFSETS.map(o => [o, d]));
-export const ALONG = [0.5, 0.35, 0.65, 0.2, 0.8, 0.1, 0.9];
+// How far from the middle of its line a name may stand, as a share of the
+// line: not out at the realms its road joins, where their own names stand.
+export const ALONG = 0.4;
 // `frame`: the window (w, h), the globe's centre and the radius names keep
 // clear of (the mount's outer edge and a gap), and the gap. `size(name)` is
-// its width and height. Returns, for each name placed, its box, the anchor it
-// stands by and whether it stands off far enough to want a leader.
+// its width and height. `kept` holds each name's place and where it stood, in
+// CSS pixels so a change of resolution alone keeps it. Returns, for each name
+// placed, its box, the anchor it stands by and whether it stands off far
+// enough to want a leader.
 // The frame names are placed in: a window w x h, the globe's centre and
 // radius in `view`; names clear the mount's outer edge by a gap, and the
 // window's edge by a little less. Gaps in rem.
 export const NAME_GAP = 0.3;
 const NAME_EDGE = 0.25;
-export const nameFrame = (w, h, view, rem, dpr) => ({ w, h, cx: view.cx, cy: view.cy, clear: view.k * MERIDIAN.outer + NAME_GAP * rem * dpr, gap: NAME_GAP * rem * dpr, edge: NAME_EDGE * rem * dpr });
+export const nameFrame = (w, h, view, rem, dpr) => ({ w, h, cx: view.cx, cy: view.cy, clear: view.k * MERIDIAN.outer + NAME_GAP * rem * dpr, gap: NAME_GAP * rem * dpr, edge: NAME_EDGE * rem * dpr, dpr });
 export function placeNames(names, frame, size, kept = new Map()) {
-  const { w: W, h: H, cx, cy, clear, gap, edge } = frame, taken = [], out = new Map();
+  const { w: W, h: H, cx, cy, clear, gap, edge, dpr } = frame, taken = [], out = new Map();
   for (const n of names) {
-    const { w, h } = size(n), tries = n.anchors.length * PLACES.length;
+    const { w, h } = size(n), m = n.anchors.length / 2, tries = m * PLACES.length;
     const box = k => {
-      const anchor = n.anchors[Math.floor(k / PLACES.length)];
-      if (!anchor) return null;
-      const [[ox, oy], d] = PLACES[k % PLACES.length], g = gap * d, [ax, ay] = anchor;
+      const a = Math.floor(k / PLACES.length), ax = n.anchors[2 * a], ay = n.anchors[2 * a + 1];
+      if (Number.isNaN(ax)) return null;
+      const [[ox, oy], d] = PLACES[k % PLACES.length], g = gap * d;
       const x = ox > 0 ? ax + g : ox < 0 ? ax - g - w : ax - w / 2, y = oy > 0 ? ay + g : oy < 0 ? ay - g - h : ay - h / 2;
       return { l: x, t: y, r: x + w, b: y + h, ax, ay };
     };
@@ -394,11 +414,20 @@ export function placeNames(names, frame, size, kept = new Map()) {
       && (n.where === BEFORE || Math.hypot(Math.max(b.l, Math.min(cx, b.r)) - cx, Math.max(b.t, Math.min(cy, b.b)) - cy) > clear)
       && !taken.some(o => b.l < o.r && o.l < b.r && b.t < o.b && o.t < b.b);
     const prev = kept.get(n.text);
-    let k = prev !== undefined && prev < tries && free(box(prev)) ? prev : -1;
+    let k = prev && prev.k < tries && free(box(prev.k)) ? prev.k : -1;
+    if (k < 0 && prev) {
+      let best = Infinity;
+      for (let i = 0; i < tries; i++) {
+        const b = box(i);
+        if (b === null) continue;
+        const d = Math.hypot((b.l + b.r) / 2 - prev.x * dpr, (b.t + b.b) / 2 - prev.y * dpr);
+        if (d < best && free(b)) { best = d; k = i; }
+      }
+    }
     for (let i = 0; k < 0 && i < tries; i++) if (free(box(i))) k = i;
     if (k < 0) continue;
-    kept.set(n.text, k);
     const b = box(k);
+    kept.set(n.text, { k, x: (b.l + b.r) / 2 / dpr, y: (b.t + b.b) / 2 / dpr });
     taken.push({ l: b.l - gap / 2, t: b.t, r: b.r + gap / 2, b: b.b });
     out.set(n.text, { ...n, box: b, far: PLACES[k % PLACES.length][1] > 1 });
   }
