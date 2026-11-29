@@ -21,18 +21,13 @@
 // It draws only while it can be seen and motion is allowed: under reduced
 // motion, or paused with the bar's button, it holds one still frame, turned
 // as the Wheel is, and the flattening is a step, not a turn.
-import { plenumGeometry, reachOf, layersOf, flattening, dot, toPage, plenumNames, placeNames, nameFrame, faceNames, faceFit, onGreatCircle, turnVector, withGlobe, against, crossing, depthOf, WORLD, BESIDE, BEFORE, HIDDEN, FACING, LAYER_COLOUR, NAME_GAP } from './euphonia.plenum.js';
+import { plenumGeometry, reachOf, layersOf, flattening, dot, toPage, plenumNames, placeNames, nameFrame, faceNames, faceFit, onGreatCircle, turnVector, withGlobe, against, crossing, depthOf, WORLD, BESIDE, BEFORE, HIDDEN, FLAT_STAGES, FLAT_STAGE_S, FACING, LAYER_COLOUR, NAME_GAP } from './euphonia.plenum.js';
 import { WHEEL_REALMS, WHEEL_REALM_REM, WHEEL_SMALL_REM, WHEEL_TYPE_ALPHA, WHEEL_ROAD_ALPHA, NAME_LINE } from './euphonia.draw.js';
 import { BREATHE_FREQ, BREATH_DEPTH, sprite, mix } from './euphonia.ambient.js';
 import { MERIDIAN } from './euphonia.mount.js';
 import { createFrameClock } from '../utils/sceneKit.js';
 
 const RAD = Math.PI / 180;
-// The flattening runs in three stages, each of FLAT_STAGE_S: the turn into
-// the Wheel's projection, the realms filing out to its ring, and the Wheel's
-// drawing coming up as the Plenum's goes. `flat` runs 0 to 3 through them.
-export const FLAT_STAGES = 3;
-const FLAT_STAGE_S = 0.7;
 // The boundary's bands: how bright, at the top of the breath, and their
 // edges. They stay under the manifold, the shape the Revelator sees, rather
 // than ringing the world in front of it.

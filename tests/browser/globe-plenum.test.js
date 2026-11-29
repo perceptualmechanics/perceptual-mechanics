@@ -5,6 +5,7 @@
 // outer edge as the mount is drawn, and the ink over it.
 import { describe, test, expect, beforeAll, afterAll } from 'vitest';
 import { open, PHONE, DESKTOP } from './page.js';
+import { FLAT_STAGES, FLAT_STAGE_S } from '../../src/euphonia/euphonia.plenum.js';
 
 // Plenum ink inside the world's disc on canvases over the mount, each read
 // at its own resolution: the mount's front is on the one canvas that takes
@@ -27,6 +28,22 @@ const over = () => {
   }
   return { edge, canvasesOver: above.length, inked };
 };
+
+// The flattening, waited for until the page says it is done: the Plenum's
+// canvas faded out. Its clock steps at most 0.05 s a frame, so a slow
+// machine takes more time but no more frames; at most the flattening's
+// seconds times the display's rate, held here to 240 Hz, the highest a
+// display runs. Past that the flattening has stopped short.
+const HIGHEST_RATE = 240, FLAT_FRAMES = Math.ceil(FLAT_STAGES * FLAT_STAGE_S * HIGHEST_RATE);
+const flattened = frames => new Promise((done, fail) => {
+  let n = 0;
+  const look = () => {
+    if (document.querySelector('canvas.map-plenum').style.opacity === '0') return done(n);
+    if (++n > frames) return fail(new Error(`still flattening after ${frames} frames`));
+    requestAnimationFrame(look);
+  };
+  look();
+});
 
 describe.each([['phone', PHONE], ['desktop', DESKTOP]])('the Plenum through the world on a %s', (_, size) => {
   describe.each([['moving', 'no-preference'], ['still, under reduced motion', 'reduce']])('%s', (_, motion) => {
@@ -52,13 +69,13 @@ describe.each([['phone', PHONE], ['desktop', DESKTOP]])('the Plenum through the 
       expect(errors).toEqual([]);
     });
 
-    // Checked where the flattening is a step: moving, it takes its 2.1 s in
-    // frames the page's clock caps, which a machine without a GPU draws so
-    // slowly that it outlasts the wait (CI, 29 November).
-    test.runIf(motion === 'reduce')('flattened into the Wheel, nothing lies before the world', async () => {
+    // Moving, the flattening's frames come as slowly as the machine draws
+    // them: on CI, without a GPU, they outlasted a 30 s wait. The frames are
+    // the bound; the time allowed only keeps a hung page from running on.
+    test('flattened into the Wheel, nothing lies before the world', { timeout: 300_000 }, async () => {
       // Pressed as a keyboard or screen reader presses it: on a phone it sits in a sheet.
       await page.$eval('.map-plenum-toggle', b => b.click());
-      await page.waitForFunction(() => document.querySelector('canvas.map-plenum').style.opacity === '0');
+      await page.evaluate(flattened, FLAT_FRAMES);
       await page.evaluate(() => new Promise(r => requestAnimationFrame(() => requestAnimationFrame(r))));
       expect((await page.evaluate(over)).inked).toBe(0);
       expect(errors).toEqual([]);
