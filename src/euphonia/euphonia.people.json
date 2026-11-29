@@ -2,8 +2,8 @@
  "provenance": {
   "source": "Euphonia.md",
   "master": "~/Documents/euphonia/Euphonia.md",
-  "sha256": "ed1dcc2ca3586707c5ba1a2d6e9eaffaf747101026de3bf2522a3e4199be4a54",
-  "modified": "2026-11-29T08:15:20-05:00",
+  "sha256": "af218ba73386740b785cb3d6750c4a44fe234e26bc8c15c2c3ba6cf3def2fae9",
+  "modified": "2026-11-29T12:46:27-05:00",
   "exporter": "class-kit/site_export.py",
   "exporter_version": 42,
   "rules": {
@@ -236,7 +236,7 @@
      },
      {
       "name": "Morfudd Prys",
-      "text": "A dwarf of the old mines on the Welsh border who keeps the gate against the Hidden for her village, walking the boundary at dusk through the dark half with a mastiff, an iron bell and her buff coat worn inside out. She wants to find the last Killer, her parent, taken on a Samhain night when she was twelve, and keeps the parish's list of everyone else the Hunt has taken, to get each of them back or learn why not. An ally or teacher on the Border; the new magistrate thinks she's a cunning woman and would like to see her license.",
+      "text": "A dwarf of the old mines on the Welsh border who keeps the gate against the Hidden for her village, walking the boundary at dusk through the dark half with a mastiff, an iron bell and her buff coat worn inside out. She wants to find the last Killer, her father, taken on a Samhain night when she was twelve, and keeps the parish's list of everyone else the Hunt has taken, to get each of them back or learn why not. She is raising her sister's three children in the Killer's cottage, and the eldest has started following her up the hill at dusk. An ally or teacher on the Border; the new magistrate thinks she's a cunning woman and would like to see her license.",
       "at": {
        "name": "the Welsh border",
        "modern": "Chester",
@@ -850,7 +850,7 @@
      },
      {
       "name": "Saliha Hatun",
-      "text": "A widow of Üsküdar who left her husband's fortune to a waqf that dresses poor brides and keeps her street's fountain cold in summer. She receives after the afternoon prayer behind a screen, with the waqf's deed on a cushion beside her and her late husband's ebony stick across her knees, which she has twice used on men who came for the brides' chest. Her nephew, the trustee, has started to borrow from it (the trousseau, under Life Here's Hooks).",
+      "text": "A widow of Üsküdar who left her husband's fortune to a waqf that dresses poor brides and keeps her street's fountain cold in summer. She receives after the afternoon prayer behind a screen, with the waqf's deed on a cushion beside her and a small hançer in her sash from her years as a kalfa of the Old Palace, which she has twice drawn on men who came for the brides' chest. Her nephew, the trustee, has started to borrow from it (the trousseau, under Life Here's Hooks).",
       "at": {
        "name": "Üsküdar",
        "modern": "Istanbul",
@@ -894,7 +894,7 @@
      },
      {
       "name": "Wälättä Śellase",
-      "text": "A widow of Gondar whose tej is the best in the city, and who hosts the mahbär of St Mary on the twenty-first of each month, with priests, masons and a däbtära arguing on one bench. She knows what every household in her quarter is short of, and which of her neighbors the council's decree is about to move. A host, and the person to ask before you try to help anyone in Gondar.",
+      "text": "A widow of Gondar whose tej is the best in the city, and who hosts the mahbär of St Mary on the twenty-first of each month, with priests, masons and a däbtära arguing on one bench, and one more glass of tej on the step than there are guests, for the children Eve hid. She knows what every household in her quarter is short of, and which of her neighbors the council's decree is about to move. A host, and the person to ask before you try to help anyone in Gondar.",
       "at": {
        "name": "Gondar",
        "modern": "Gondar",
@@ -1067,7 +1067,7 @@
      },
      {
       "name": "Iya Adunni",
-      "text": "The mother of the palace market at Oyo Ile, who settles every quarrel in it before sundown from a stool where the cloth row crosses the pepper row. The palace doesn't overturn her verdicts. She wants a Mutapan singing bird for the night market, one of the kind that sings when a hand goes into the wrong basket, and will trade a great deal of what she knows for it.",
+      "text": "The mother of the palace market at Oyo Ile, who settles every quarrel in it before sundown from a stool where the cloth row crosses the pepper row. The palace doesn't overturn her verdicts. Her fortune began with an egbere's little mat, taken at fourteen while it wept, and the egbere still weeps outside her compound wall at night. She wants a Mutapan singing bird for the night market, one of the kind that sings when a hand goes into the wrong basket, and will trade a great deal of what she knows for it.",
       "at": {
        "name": "Oyo Ile",
        "modern": "Ilorin",
@@ -1111,7 +1111,7 @@
      },
      {
       "name": "Ndona Mvita",
-      "text": "A palm-wine seller of Mbanza Soyo, whose bench under the plaza's great tree is the one place in the province where the Capuchin, the nganga, the Dutch factor and the count's shield-bearers drink together; she repeats nothing she hears. Her son is a mestre who teaches the faith in the villages, and she wants him ordained a priest, which the bishop in Luanda won't do for a Kongolese. A peacemaker, and the person who knows who is quarreling with whom.",
+      "text": "A palm-wine seller of Mbanza Soyo, whose bench under the plaza's great tree is the one place in the province where the Capuchin, the nganga, the Dutch factor and the count's shield-bearers drink together; she repeats nothing she hears. The tree stands over a spring whose simbi keeps the terms her father made, which is why nobody starts a fight at her bench twice. Her son is a mestre who teaches the faith in the villages, and she wants him ordained a priest, which the bishop in Luanda won't do for a Kongolese. A peacemaker, and the person who knows who is quarreling with whom.",
       "at": {
        "name": "Mbanza Soyo",
        "modern": "Soyo",
@@ -1349,7 +1349,7 @@
      },
      {
       "name": "Ammakka",
-      "text": "A dwarf diamond appraiser of Golconda, of a family that says it came from the treasure-keeping yakshas, who is testing whether a diamond can do for magic what platinum does for Mutapa. Her trials so far are inconclusive and twice explosive, the notebook lives in a pot of rice and she wants a clean answer with nobody from three crowns watching. A contact or patron for the untested stone (see Hooks).",
+      "text": "A dwarf diamond appraiser of Golconda, of a family that says it came from the treasure-keeping yakshas, who is testing whether a diamond can do for magic what platinum does for Mutapa. ✦ Since word came that a blue stone carries Mutapan current, her question has narrowed to whether a clear stone can be made into one; she tests by experiment, where the sultan's examiners read by Wisdom, and neither side thinks much of the other's method. Her trials so far are inconclusive and twice explosive, the notebook lives in a pot of rice and she has worked out that the vessel she needs can only be made of platinum. She wants a clean answer with nobody from three crowns watching. A contact or patron for the untested stone (see Hooks).",
       "at": {
        "name": "Kollur",
        "modern": "Amaravati",
@@ -1478,7 +1478,7 @@
        "country": "India"
       },
       "anchor": "place-india-kollur",
-      "text": "Golconda's mines are nearly the world's only source of diamonds. The sultan claims every large stone, so the best diamonds leave with smugglers (Who Holds Power).",
+      "text": "Golconda's mines are nearly the world's only source of diamonds. The sultan claims every large stone, so the best diamonds leave with smugglers (Who Holds Power). Kollur, on the south bank of the Krishna, has been dug since about 1619, by tens of thousands of diggers in a good season; the stones go to Golconda to be cut, examined and priced. ✦ The blue ones now go to the sultan's examiners and no farther. Adamant comes from here and nowhere else (Magic, Artifice and Electricity).",
       "people": [
        "Ammakka"
       ]
@@ -1934,7 +1934,7 @@
      },
      {
       "name": "Chuqui Ocllo",
-      "text": "A brewer of Cusco whose house's *aqha* is poured at Situa and at half the *mink'a* gatherings in the valley, keeping track out loud of who owes whom a day's work, back three harvests. She has fed the Sapa Inca's officers, a captured Spanish muleteer and a huaca's keeper at one bench without anyone leaving hungry or angry, and wants her son home from the Apurímac front in time to dig his own field. A host and a contact who knows everyone in Cusco, and what they owe.",
+      "text": "A brewer of Cusco whose house's *aqha* is poured at Situa and at half the *mink'a* gatherings in the valley, keeping track out loud of who owes whom a day's work, back three harvests. The first jar of every brewing goes up to the cave above the valley where the people of the old age sit, by her grandmother's terms, and their sickness passes her valley by. She has fed the Sapa Inca's officers, a captured Spanish muleteer and a huaca's keeper at one bench without anyone leaving hungry or angry, and wants her son home from the Apurímac front in time to dig his own field. A host and a contact who knows everyone in Cusco, and what they owe.",
       "at": {
        "name": "Cusco",
        "modern": "Cusco",
@@ -2295,7 +2295,7 @@
      },
      {
       "name": "Tetua",
-      "text": "A young ʻarioi of ʻOro's society from Raʻiātea, whose troupe mocks the chiefs in dance and verse and is fed handsomely for it. She can imitate a chief's walk so exactly that his own sons can't breathe, and she wants the next grade of the society, and its leg tattoos, before the troupe sails for the other islands. A contact who hears what chiefs say when they think the performers are only performing.",
+      "text": "A young ʻarioi of ʻOro's society from Raʻiātea, whose troupe mocks the chiefs in dance and verse and is fed handsomely for it. She can imitate a chief's walk so exactly that his own sons can't breathe, and she wants the next grade of the society, and its leg tattoos, before the troupe sails for the other islands. On Huahine she once danced for the Hunt's canoes until dawn, and through the dark half they pass by any shore where she performs, for a dance a year. A contact who hears what chiefs say when they think the performers are only performing.",
       "at": {
        "name": "Tahiti",
        "modern": "Papeete",
@@ -2317,7 +2317,7 @@
      },
      {
       "name": "Kalehua",
-      "text": "A chief's daughter of Kona on Hawaiʻi Island, who has won the Makahiki surfing three years running and composes the chants that tease whoever she beats. She wants a match against someone worth beating. An ally, and the chief's daughter in the hook (see Life Here).",
+      "text": "A chief's daughter of Kona on Hawaiʻi Island, who has won the Makahiki surfing three years running and composes the chants that tease whoever she beats; when she rages near the water, the sea comes up with her. She wants a match against someone worth beating. An ally, and the chief's daughter in the hook (see Life Here).",
       "at": {
        "name": "Kona",
        "modern": "Kailua-Kona",
@@ -2339,7 +2339,7 @@
      },
      {
       "name": "Hinewai",
-      "text": "The *kaikaranga* of a Waikato hapū, whose call brings every visiting party onto the marae, so hers is the first voice anyone hears on arriving. She knows the river as she knows whakapapa, and when something comes up the Waikato that no one has a whakapapa for, she goes down to the bank to call it in and find out what it is. She is Kaiawa's cousin, and thinks Kaiawa should come down off the ridge and eat something. A host and an ally for a party that arrives properly.",
+      "text": "The *kaikaranga* of a Waikato hapū, whose call brings every visiting party onto the marae, so hers is the first voice anyone hears on arriving. She knows the river as she knows whakapapa, and when something comes up the Waikato that no one has a whakapapa for, she goes down to the bank to call it in and find out what it is. The patupaiarehe come down from the misty ranges to hear her call, and when their flutes take a woman of the river, the hapū sends Hinewai to the bush's edge to talk terms before it sends Kaiawa in. She is Kaiawa's cousin, and thinks Kaiawa should come down off the ridge and eat something. A host and an ally for a party that arrives properly.",
       "at": {
        "name": "the Waikato",
        "modern": "Hamilton",
@@ -2454,7 +2454,7 @@
     "people": [
      {
       "name": "Aisulu",
-      "text": "A Kazakh *batyr* of giant blood, a goliath who rides watch for her camp against Dzungar raiders and the Wild Hunt alike. Find her on a ridge of the autumn pasture at dusk, standing in her stirrups a head taller than any rider on the line, a golden eagle on her arm. On the steppe the camp's own riders ride out against the Hunt and she rides first; she hasn't told the camp that the Hunt's best rider has her brother's laugh. An ally who wants her brother Kenzhe home and himself again, and knows the second is harder.",
+      "text": "A Kazakh *batyr* of giant blood, a goliath who rides watch for her camp against Dzungar raiders and the Wild Hunt alike. Find her on a ridge of the autumn pasture at dusk, standing in her stirrups a head taller than any rider on the line, a golden eagle on her arm. On the steppe the camp's own riders ride out against the Hunt and she rides first; she hasn't told the camp that the Hunt's best rider has her brother's laugh. The night the Hunt took him she caught one of its pale horses by the bridle and kept it, and on the open nights the mare carries her in among the riders, looking for his face. An ally who wants her brother Kenzhe home and himself again, and knows the second is harder.",
       "at": {
        "name": "the autumn pasture",
        "modern": "Taldyqorghan",
@@ -2487,7 +2487,7 @@
      },
      {
       "name": "Gaukhar",
-      "text": "A Kazakh *aqyn*, a singer of improvised verse, from Aisulu's camp, whom nobody on the autumn pasture has beaten in an aitys in six years. She sings the bride out of her mother's yurt at every wedding in the valley, and she knows every family's quarrels because she has put them in verse. The camp's singer in the hook (see Life Here).",
+      "text": "A Kazakh *aqyn*, a singer of improvised verse, from Aisulu's camp, whom nobody on the autumn pasture has beaten in an aitys in six years. She sings the bride out of her mother's yurt at every wedding in the valley, and she knows every family's quarrels because she has put them in verse. Her one unbeaten rival rides in to a feast every dark half from no camp anyone knows: a pari who has chosen her, and with whom she has drawn six times, each to pay the forfeit the other names. She is the camp's singer in the hook, and he is its stranger (see Life Here).",
       "at": {
        "name": "the autumn pasture",
        "modern": "Taldyqorghan",
@@ -2520,7 +2520,7 @@
      },
      {
       "name": "Lala Sukhdev",
-      "text": "A Multani moneylender, one of some five hundred Indian bankers in Bukhara's caravanserais, who weighs a herder's silver on a hand scale and turns the beam so the herder can read it. He'll advance a party anything against a bill on Surat, and the Bukhara buyer who wants Nurbibi's live beast writes his offers through him. He wants to go home to Multan rich enough to stay, and can't until the cousin who is to take over his clients comes, and the cousin keeps not coming. A patron or contact.",
+      "text": "A Multani moneylender, one of some five hundred Indian bankers in Bukhara's caravanserais, who weighs a herder's silver on a hand scale and turns the beam so the herder can read it, and learns more from what a borrower says to fill a silence than from any surety. He'll advance a party anything against a bill on Surat, and the Bukhara buyer who wants Nurbibi's live beast writes his offers through him. He wants to go home to Multan rich enough to stay, and can't until the cousin who is to take over his clients comes, and the cousin keeps not coming. A patron or contact.",
       "at": {
        "name": "Bukhara",
        "modern": "Bukhara",
@@ -3300,7 +3300,7 @@
    },
    {
     "name": "Wälättä Śellase",
-    "line": "A widow of Gondar whose tej is the best in the city, and who hosts the mahbär of St Mary on the twenty-first of each month, with priests, masons and a däbtära arguing on one bench.",
+    "line": "A widow of Gondar whose tej is the best in the city, and who hosts the mahbär of St Mary on the twenty-first of each month, with priests, masons and a däbtära arguing on one bench, and one more glass of tej on the step than there are guests, for the children Eve hid.",
     "region": "The Ottomans, Persia and the Horn",
     "place": "Gondar",
     "anchor": "place-the-ottomans-persia-and-the-horn-gondar",
@@ -3577,7 +3577,7 @@
    },
    {
     "name": "Ammakka",
-    "line": "A dwarf diamond appraiser of Golconda, of a family that says it came from the treasure-keeping yakshas, who is testing whether a diamond can do for magic what platinum does for Mutapa.",
+    "line": "A dwarf diamond appraiser of Golconda, of a family that says it came from the treasure-keeping yakshas, who is testing whether a diamond can do for magic what platinum does for Mutapa. ✦ Since word came that a blue stone carries Mutapan current, her question has narrowed to whether a clear stone can be made into one; she tests by experiment, where the sultan's examiners read by Wisdom, and neither side thinks much of the other's method.",
     "region": "India",
     "place": "Kollur",
     "anchor": "place-india-kollur",
@@ -4118,7 +4118,7 @@
    },
    {
     "name": "Kalehua",
-    "line": "A chief's daughter of Kona on Hawaiʻi Island, who has won the Makahiki surfing three years running and composes the chants that tease whoever she beats.",
+    "line": "A chief's daughter of Kona on Hawaiʻi Island, who has won the Makahiki surfing three years running and composes the chants that tease whoever she beats; when she rages near the water, the sea comes up with her.",
     "region": "Oceania",
     "place": "Kona",
     "anchor": "place-oceania-kona",
@@ -4226,7 +4226,7 @@
    },
    {
     "name": "Lala Sukhdev",
-    "line": "A Multani moneylender, one of some five hundred Indian bankers in Bukhara's caravanserais, who weighs a herder's silver on a hand scale and turns the beam so the herder can read it.",
+    "line": "A Multani moneylender, one of some five hundred Indian bankers in Bukhara's caravanserais, who weighs a herder's silver on a hand scale and turns the beam so the herder can read it, and learns more from what a borrower says to fill a silence than from any surety.",
     "region": "The Steppe and the North",
     "place": "Bukhara",
     "anchor": "place-the-steppe-and-the-north-bukhara",
