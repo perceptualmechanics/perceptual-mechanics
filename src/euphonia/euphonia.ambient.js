@@ -20,7 +20,7 @@ import { createFrameClock } from '../utils/sceneKit.js';
 const RAD = Math.PI / 180;
 // Outside's breath: its BREATHE_FREQ of 0.11 radians a second, a cycle of
 // about 57 seconds, and how deep the Wheel's glows breathe with it.
-const BREATHE_FREQ = 0.11, BREATH_DEPTH = 0.25;
+export const BREATHE_FREQ = 0.11, BREATH_DEPTH = 0.25;
 // A glow's radius in rem, and how bright at the top of the breath.
 const GLOW_REM = 3.2, GLOW_ALPHA = 0.2;
 // Toward the churning side: how deep a glow flickers, and how far it
@@ -39,7 +39,7 @@ const PLANET_REM = 0.9, PLANET_ALPHA = 0.5;
 // A soft round light in a colour ([r, g, b]), drawn once to reuse every
 // frame. It fades to its own colour at no opacity: "transparent" is black's,
 // and a gradient toward it greys on the way.
-function sprite(radius, [r, g, b]) {
+export function sprite(radius, [r, g, b]) {
   const c = document.createElement('canvas');
   c.width = c.height = Math.max(2, Math.ceil(2 * radius));
   const ctx = c.getContext('2d'), grad = ctx.createRadialGradient(radius, radius, 0, radius, radius, radius);
@@ -51,7 +51,7 @@ function sprite(radius, [r, g, b]) {
 }
 // A #rrggbb colour as [r, g, b], and the mix of two.
 const rgb = h => [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16));
-const mix = (a, b, t) => rgb(a).map((v, i) => Math.round(v + (rgb(b)[i] - v) * t));
+export const mix = (a, b, t) => rgb(a).map((v, i) => Math.round(v + (rgb(b)[i] - v) * t));
 
 export function createAmbient(canvas, { wheel, colors, instant, sky, top }) {
   const ctx = canvas.getContext('2d');

@@ -170,7 +170,7 @@ body { background: var(--ground); font-family: var(--type); }
 }
 .euphonia-menu-open[hidden] { display: none; }
 /* The map's buttons have nothing to do over the builder. */
-.euphonia-top.is-builder :is(.map-reset, .map-contents-open) { display: none; }
+.euphonia-top.is-builder :is(.map-reset, .map-contents-open, .map-plenum-toggle) { display: none; }
 
 /* The ribbons: capitals between two rules, in the theme's paper, across the
    window and fading at its edges, the words drifting left along the top and
@@ -272,7 +272,8 @@ body { background: var(--ground); font-family: var(--type); }
 .map-disc { position: absolute; inset: 0; touch-action: pan-y; font-family: var(--type); }
 .map-disc:focus-visible { outline: 2px solid var(--focus); outline-offset: -2px; }
 .map-disc canvas { display: block; position: relative; width: 100%; height: 100%; cursor: grab; }
-/* The Wheel's ambient life, under the globe's canvas, which takes the pointer. */
+/* The Wheel's ambient life, and the Plenum's in its place when a Revelator is
+   in view, under the globe's canvas, which takes the pointer. */
 .map-disc canvas.map-ambient { position: absolute; inset: 0; pointer-events: none; }
 /* The globe's own canvas and the mount behind it (euphonia.gl.js), under the
    canvas that keeps the pointer. */

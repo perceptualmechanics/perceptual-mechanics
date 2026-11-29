@@ -187,14 +187,17 @@ export function drawLines(ctx, view, world, colors, dpr) {
 // bearing. `rim` is in globe radii at zoom
 // 1 (its axes, and the margin beyond it); `view` is the globe as the window
 // frames it at home, since the Wheel stays when the globe moves.
-const WHEEL_SPHERES = [0, 0.6], WHEEL_ROADS = [0.66, 0.84], WHEEL_REALMS = 0.93;
+const WHEEL_SPHERES = [0, 0.6], WHEEL_ROADS = [0.66, 0.84];
+export const WHEEL_REALMS = 0.93;
 // How faint: the rings, the roads, and the lettering.
-const WHEEL_RING_ALPHA = 0.16, WHEEL_ROAD_ALPHA = 0.3, WHEEL_TYPE_ALPHA = 0.45;
+const WHEEL_RING_ALPHA = 0.16;
+export const WHEEL_ROAD_ALPHA = 0.3, WHEEL_TYPE_ALPHA = 0.45;
 // The spheres are named where their rings cross this bearing: up and to the
 // ordered side, clear of the globe's meridian ring and the realms' names.
 const WHEEL_SPHERE_NAMES = 150;
 // Type sizes in rem: the realms, the spheres and roads, the rim's words.
-const WHEEL_REALM_REM = 0.72, WHEEL_SMALL_REM = 0.62, WHEEL_RIM_REM = 0.66;
+export const WHEEL_REALM_REM = 0.72, WHEEL_SMALL_REM = 0.62;
+const WHEEL_RIM_REM = 0.66;
 // Between two #rrggbb colours, a share of the way from the first.
 const mixer = (a, b) => {
   const p = h => [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16)), [x, y] = [p(a), p(b)];
@@ -208,7 +211,8 @@ function inwardOf(deg) {
   return { align: c > 0.25 ? 'right' : c < -0.25 ? 'left' : 'center', baseline: s > 0.25 ? 'top' : s < -0.25 ? 'bottom' : 'middle', ax: c > 0.25 ? 1 : c < -0.25 ? 0 : 0.5, ay: s > 0.25 ? 0 : s < -0.25 ? 1 : 0.5 };
 }
 // Line height and clear space of the Wheel's names, in their type size.
-const NAME_LINE = 1.2, NAME_CLEAR = 0.2;
+export const NAME_LINE = 1.2;
+const NAME_CLEAR = 0.2;
 
 // Where each plane's and road's name goes: the point its bearing gives. On a
 // window narrower than it is tall (a phone's, where the mount fills the

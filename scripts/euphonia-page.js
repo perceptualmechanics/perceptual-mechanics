@@ -43,11 +43,12 @@ function catalog(items) {
 // its panel: the contents, each region's chapter, the moment shown, how the
 // map is made, the classes and the games.
 function mapStage({ classes, regions, adventures, hidden, people, sheets, welcome, modules, links }, world, fixtures, calendars) {
-  const globe = `<div class="map-cell"><div class="map-disc" tabindex="0" role="group" aria-label="The globe" aria-describedby="map-help">
+  const globe = `<div class="map-cell"><div class="map-disc" tabindex="0" role="group" aria-label="The globe" aria-describedby="map-help map-plenum-about">
 <canvas class="map-ambient" aria-hidden="true"></canvas>
+<canvas class="map-ambient map-plenum" aria-hidden="true"></canvas>
 <canvas aria-hidden="true"></canvas>
 <div class="map-labels"></div>
-</div></div>`;
+</div><p class="visually-hidden" id="map-plenum-about"></p></div>`;
   return `<div class="map-globe">
 ${globe}
 </div>

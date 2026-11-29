@@ -3,6 +3,8 @@
 // and its steps; any other address is the map's, a region's chapter included),
 // so a link to any of them opens it. Their code loads when the tab first opens.
 import { LAST, landing } from './euphonia.door.js';
+import { PARAM, decode } from './euphonia.build.js';
+import { saw, REVELATOR } from './euphonia.seer.js';
 
 const BUILDER_HASH = '#builder', READING_HASH = '#reading';
 
@@ -19,8 +21,16 @@ function initTabs(list) {
   map.setAttribute('aria-labelledby', tabs[mapTab].id);
 
   const fromAddress = () => (location.hash === BUILDER_HASH ? builderTab : readingTab >= 0 && location.hash.startsWith(READING_HASH) ? readingTab : mapTab);
-  let builder = null, reading = null;
+  let builder = null, reading = null, open = -1;
+  // The character the builder holds, as the address carries it.
+  const builtRevelator = () => {
+    const code = new URLSearchParams(location.search).get(PARAM), state = code && decode(code);
+    return Boolean(state?.classes.some(c => c.class === REVELATOR));
+  };
   function select(i, { focus = false, record = true } = {}) {
+    // Leaving the builder, the map learns whether a Revelator stands in it.
+    if (open === builderTab && i !== builderTab) saw('builder', builtRevelator());
+    open = i;
     tabs.forEach((t, k) => {
       t.setAttribute('aria-selected', String(k === i));
       t.tabIndex = k === i ? 0 : -1;

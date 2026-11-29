@@ -12,8 +12,10 @@ import { resolvePlaces, regionShape, apart, lookup } from '../src/euphonia/eupho
 import { solarEvents } from '../src/bench/bench.sky.js';
 import * as mounting from '../src/euphonia/euphonia.mount.js';
 import { nearestVertex, parallelStep } from './euphonia-borders.mjs';
-import { wheelNames } from '../src/euphonia/euphonia.draw.js';
+import { wheelNames, WHEEL_REALMS, WHEEL_REALM_REM, WHEEL_SMALL_REM, NAME_LINE } from '../src/euphonia/euphonia.draw.js';
 import { wheelOf } from '../src/euphonia/euphonia.wheel.js';
+import * as plenumMath from '../src/euphonia/euphonia.plenum.js';
+import { plain } from '../src/euphonia/euphonia.markdown.js';
 import { REALM_REACH_REM } from '../src/euphonia/euphonia.ambient.js';
 
 const RAD = Math.PI / 180;
@@ -628,9 +630,86 @@ export function verifyEuphoniaMap({ mount = mounting, world = worldData(), fixtu
     });
   }
 
+  // The Plenum behind the globe when a Revelator is in view, as the build
+  // finds it and the page rebuilds it (euphonia.plenum.js). Its degree is the
+  // number of the Revelator's roads. Every realm lies on the surface and casts
+  // its shadow at its Wheel bearing, so the Wheel is the Plenum's shadow; the
+  // Middle World is real, the Wheel's centre. Every road and every road's way
+  // in lifts onto the surface, arriving where it should, and names its earth
+  // end and its Inner Circuit plane. The boundary's planes are the ones the
+  // Wheel leaves off, every layer has its colour, and no realm comes nearer
+  // the world than the boundary's last layer through a whole turn.
+  let plenumSummary;
+  {
+  const P = plenumMath, classesJson = JSON.parse(readFileSync(new URL('../src/euphonia/euphonia.classes.json', import.meta.url), 'utf8')).data;
+  const found = P.plenumOf(wheelData, classesJson), geo = P.plenumGeometry(wheelData, found), reach = P.reachOf(geo);
+  const SURFACE_TOLERANCE = 1e-12, BEARING_TOLERANCE = 1e-9, ARRIVAL = 1e-3;
+  if (found.degree !== wheelData.roads.length) fail(`the Plenum: degree ${found.degree}, but the Revelator has ${wheelData.roads.length} roads`);
+  let surfaceWorst = 0, bearingWorst = 0;
+  for (const r of geo.realms) {
+    const [z1, z2] = r.point, power = z => { let w = [1, 0]; for (let i = 0; i < found.degree; i++) w = [w[0] * z[0] - w[1] * z[1], w[0] * z[1] + w[1] * z[0]]; return w; };
+    const a = power(z1), b = power(z2);
+    surfaceWorst = Math.max(surfaceWorst, Math.hypot(a[0] + b[0] - 1, a[1] + b[1]));
+    const shadow = (Math.atan2(z1[1], z2[1]) / RAD + 360) % 360;
+    bearingWorst = Math.max(bearingWorst, Math.abs(((shadow - r.at + 540) % 360) - 180));
+  }
+  if (surfaceWorst > SURFACE_TOLERANCE) fail(`the Plenum: a realm lies ${surfaceWorst.toExponential(1)} off the surface`);
+  if (bearingWorst > BEARING_TOLERANCE) fail(`the Plenum: a realm's shadow falls ${bearingWorst.toExponential(1)}° from its Wheel bearing`);
+  for (let i = 0; i < geo.axis.length; i += 4) if (Math.abs(geo.axis[i + 1]) > 1e-6 || Math.abs(geo.axis[i + 3]) > 1e-6) { fail('the Plenum: the Middle World leaves the real plane'); break; }
+  let arrivalWorst = 0;
+  for (const road of found.roads) {
+    if (!road.legs) { fail(`the Plenum: ${road.name}'s course doesn't lift onto the surface`); continue; }
+    if (!road.inward) fail(`the Plenum: ${road.name} has no way in from the world`);
+    if (!road.inner || !road.earthEnd) fail(`the Plenum: ${road.name} names ${road.inner ? 'no earth end' : 'no Inner Circuit plane'}`);
+  }
+  for (const road of geo.roads) for (const miss of road.misses) arrivalWorst = Math.max(arrivalWorst, miss);
+  if (arrivalWorst >= ARRIVAL) fail(`the Plenum: a road falls ${arrivalWorst.toExponential(1)} short of its realm`);
+  const offWheel = JSON.parse(readFileSync(new URL('../src/euphonia/euphonia.wheel.json', import.meta.url), 'utf8')).data.planes.map(p => plain(p.name)).filter(n => !wheelData.realms.some(r => r.name === n)).map(n => n.toLowerCase());
+  const boundaryPlanes = found.boundary.flatMap(g => g.planes);
+  for (const plane of boundaryPlanes) if (!offWheel.some(o => o.includes(plane.replace(/^The /, '').toLowerCase()))) fail(`the Plenum: ${plane} lies on the boundary, but the Wheel's planes list doesn't leave it off`);
+  for (const o of offWheel) if (!boundaryPlanes.some(plane => o.includes(plane.replace(/^The /, '').toLowerCase()))) fail(`the Plenum: the Wheel leaves off "${o}", but no boundary layer holds it`);
+  for (const g of found.boundary) if (!P.LAYER_COLOUR[g.name]) fail(`the Plenum: the boundary's layer ${g.name} has no colour`);
+  const layers = P.layersOf(geo, found, reach, WHEEL_REALMS), outermost = layers.at(-1).t;
+  let realmNearest = Infinity;
+  for (let i = 0; i < P.TURN_SAMPLES; i++) { const rows = P.plenumRows(P.turnAt(i)); for (const r of geo.realms) realmNearest = Math.min(realmNearest, WHEEL_REALMS * Math.hypot(P.dot(rows[0], r.p), P.dot(rows[1], r.p)) / reach); }
+  if (realmNearest <= outermost) fail(`the Plenum: a realm comes within the boundary's last layer (${realmNearest.toFixed(3)} of ${outermost.toFixed(3)})`);
+  // Its names, framed as the page frames them with the world stepped back, at
+  // the Wheel's window sizes, through a whole turn: none over another, the
+  // mount or the window's edge; on a desktop's window every one placed in
+  // every frame. On the world's face, no two names' glyphs within a line.
+  const remOf = kind => (kind === 'road' ? WHEEL_SMALL_REM : WHEEL_REALM_REM), NAME_W = (t, kind) => t.length * NAME_EM * remOf(kind) * REM;
+  let plenumFrames = 0, faceLettered = 0;
+  for (const [W, H] of sizes) for (const dpr of [1, 2]) {
+    const m = REALM_REACH_REM * REM, f = P.PLENUM_GLOBE * Math.min(W - 2 * m, H - 2 * m) / (2 * mounting.MERIDIAN.outer);
+    const view = { cx: W / 2 * dpr, cy: H / 2 * dpr, k: f * dpr }, frame = { view, rim: { x: (W / 2 - m) / f, y: (H / 2 - m) / f }, origin: mounting.MERIDIAN.outer };
+    const kept = new Map(), all = geo.realms.length + 1 + geo.roads.length;
+    for (let i = 0; i < P.TURN_SAMPLES; i++) {
+      const names = P.plenumNames(geo, found, P.plenumRows(P.turnAt(i)), frame, reach, WHEEL_REALMS, 0);
+      const got = [...P.placeNames(names, P.nameFrame(W * dpr, H * dpr, view, REM, dpr), n => ({ w: NAME_W(n.text, n.kind) * dpr, h: remOf(n.kind) * REM * dpr * NAME_LINE }), kept).values()];
+      plenumFrames++;
+      if (W >= 768 && got.length !== all) fail(`the Plenum at ${W}x${H}, turned ${(P.turnAt(i) / RAD).toFixed(0)}°: ${got.length} of ${all} names placed`);
+      got.forEach((n, j) => {
+        const { l, r, t, b } = n.box, near = Math.hypot(Math.max(l, Math.min(view.cx, r)) - view.cx, Math.max(t, Math.min(view.cy, b)) - view.cy);
+        if (l < 0 || r > W * dpr || t < 0 || b > H * dpr) fail(`the Plenum at ${W}x${H}: ${n.text} leaves the window`);
+        if (near < mounting.MERIDIAN.outer * view.k) fail(`the Plenum at ${W}x${H}: ${n.text} runs under the mount`);
+        for (const o of got.slice(j + 1)) if (l < o.box.r && o.box.l < r && t < o.box.b && o.box.t < b) fail(`the Plenum at ${W}x${H}: ${n.text} is over ${o.text}`);
+      });
+    }
+    // Small capitals, measured as the Wheel's realms are above.
+    const glyphs = (text, px) => [...text].map(() => px * NAME_EM * 0.72);
+    const fit = P.faceFit(P.faceNames(found), view.k, dpr, glyphs, px => found.roads.reduce((sum, r) => sum + glyphs(r.earthEnd, px * 0.92).reduce((x, y) => x + y, 0) + px, 0));
+    const face = [];
+    for (const n of fit.list) P.onSphere(n.x, n.y, n.heading, glyphs(n.text, fit.size).map(w => w / view.k)).forEach(gl => { if (gl.p[2] >= P.FACING) face.push([n.text, view.k * gl.p[0], view.k * gl.p[1]]); });
+    const clash = P.clashes(face, fit.size);
+    if (clash.length) fail(`the Plenum at ${W}x${H}: on the world's face, ${clash[0]} meet`);
+    if (fit.list.length) faceLettered++;
+  }
+  plenumSummary = (`the Plenum at degree ${found.degree}; ${geo.realms.length} realms on the surface within ${surfaceWorst.toExponential(0)}, shadows within ${bearingWorst.toExponential(0)}° of their bearings; ${found.roads.length} roads lifted, arriving within ${arrivalWorst.toExponential(1)}; ${boundaryPlanes.length} planes on the boundary, no realm within it (nearest ${(realmNearest / outermost).toFixed(2)}× its depth); names held through ${plenumFrames} frames, the face lettered at ${faceLettered} of ${sizes.length * 2} sizes`);
+  }
+
   const log = problems.length
     ? [`\neuphonia map: ${problems.length} problem(s):`, ...problems.map(p => `  ${p}`)]
-    : [`ok: ${points} Natural Earth points under their provenance; the sun within ${sunWorst.toFixed(4)}° of Horizons at ${sunRows.length} instants; ${computed.length} moon phases within ${phaseWorst.toFixed(2)} min of Espenak, lit within ${litWorst.toFixed(4)}; ${regionPlaces} places in ${regions.length} regions and ${calendars.polities.length} seats, each found once in Natural Earth; ${calendars.polities.length} polities' calendars cited, ${conversions.length} Fourmilab conversions and ${calendarDays} days against ICU; the Tide turning at ${eves} eves and holding ${hemispheres} seasons by hemisphere; the globe fills the ${(whole / (4 * Math.PI) * 100).toFixed(1)}% of it that is land, ${cutSeams - leftSeams.length} of its ${cutSeams} seam edges stitched across the cut, ${orphans.length} kept where Natural Earth has no other side; ${clipped} polygons clipped from ${VIEWS.length} views, none drawn larger than it is, the land within ${(clipWorst * 100).toFixed(1)}% of sampling from three; ${roundTrips} points projected and back, within ${d3Worst.toExponential(0)} of d3-geo's orthographic; land and sea right at ${KNOWN.length} known points; the relief right at ${RELIEF_KNOWN.length} known places, its shading's exaggeration its slopes'; ${roses.roses.length} wind roses at their poles; rhumb lines on their bearings; the mounted globe within ${mountWorst.toExponential(0)} of the globe as it stands at ${mountPoints} points, the mount's cover as the eye's line finds it at every one of ${MOUNT_GRID}² points from ${EYES.length} eyes, north and south, its extent the same from all; ${record.length} polities of ${bp.year} from Cliopatria ${bp.release}, each as its region classes it, ${departed.length} ✦ departures and ${(borders.fronts ?? []).length} front from the book, cut at its ${grounds.length} @ground lines, its ${resolved.regions.reduce((n, r) => n + r.peoples.length, 0)} peoples on no firm ground, ${(bp.corrections ?? []).length} corrections sourced, ${segs.length} border segments with ${wet} over the sea`];
+    : [`ok: ${points} Natural Earth points under their provenance; the sun within ${sunWorst.toFixed(4)}° of Horizons at ${sunRows.length} instants; ${computed.length} moon phases within ${phaseWorst.toFixed(2)} min of Espenak, lit within ${litWorst.toFixed(4)}; ${regionPlaces} places in ${regions.length} regions and ${calendars.polities.length} seats, each found once in Natural Earth; ${calendars.polities.length} polities' calendars cited, ${conversions.length} Fourmilab conversions and ${calendarDays} days against ICU; the Tide turning at ${eves} eves and holding ${hemispheres} seasons by hemisphere; the globe fills the ${(whole / (4 * Math.PI) * 100).toFixed(1)}% of it that is land, ${cutSeams - leftSeams.length} of its ${cutSeams} seam edges stitched across the cut, ${orphans.length} kept where Natural Earth has no other side; ${clipped} polygons clipped from ${VIEWS.length} views, none drawn larger than it is, the land within ${(clipWorst * 100).toFixed(1)}% of sampling from three; ${roundTrips} points projected and back, within ${d3Worst.toExponential(0)} of d3-geo's orthographic; land and sea right at ${KNOWN.length} known points; the relief right at ${RELIEF_KNOWN.length} known places, its shading's exaggeration its slopes'; ${roses.roses.length} wind roses at their poles; rhumb lines on their bearings; the mounted globe within ${mountWorst.toExponential(0)} of the globe as it stands at ${mountPoints} points, the mount's cover as the eye's line finds it at every one of ${MOUNT_GRID}² points from ${EYES.length} eyes, north and south, its extent the same from all; ${record.length} polities of ${bp.year} from Cliopatria ${bp.release}, each as its region classes it, ${departed.length} ✦ departures and ${(borders.fronts ?? []).length} front from the book, cut at its ${grounds.length} @ground lines, its ${resolved.regions.reduce((n, r) => n + r.peoples.length, 0)} peoples on no firm ground, ${(bp.corrections ?? []).length} corrections sourced, ${segs.length} border segments with ${wet} over the sea; ${plenumSummary}`];
   return { ok: problems.length === 0, failures: problems.length, log };
 }
 
