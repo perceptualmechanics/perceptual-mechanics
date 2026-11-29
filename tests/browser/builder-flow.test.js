@@ -4,7 +4,7 @@
 // choices keeps them folded, opening one at a time into grouped menus.
 import { describe, test, expect, beforeAll, afterAll } from 'vitest';
 import { open, axe, PHONE, DESKTOP } from './page.js';
-import { data, rules, link } from './rules.js';
+import { data, rules, link, stateOf } from './rules.js';
 
 // The names of the builder's sections that are showing, in order.
 const shownSections = page => page.$$eval('.b-section', fs => fs.filter(f => !f.hidden).map(f => f.querySelector('legend').textContent.trim()));
@@ -46,6 +46,41 @@ describe.each([['phone', PHONE], ['desktop', DESKTOP]])('the builder\'s flow on 
         return !!s?.querySelector('details.b-why:not([open])');
       });
       expect(folded).toBe(true);
+    });
+
+    test('no script errors', () => expect(errors).toEqual([]));
+  });
+
+  describe('leaving a class', () => {
+    // A Physician with a choice in each of the fields a class keeps them in,
+    // then turned Revelator: none of the Physician's may stay behind, in the
+    // address or in the pickers, which counted them as the character's own.
+    // Its skills are two the Revelator is offered and the Sage doesn't give.
+    const physician = { species: 'Human', size: 'Medium', background: 'Sage', classes: [{ class: 'Physician', level: 8, subclass: '' }],
+      skills: { Physician: ['Insight', 'Medicine'] }, improvements: { 'Physician 4': { feat: 'Ability Score Improvement' } },
+      spells: { Physician: ['Guidance'], 'Physician 6 Font-Touched': ['Bless'] }, spellbooks: { Physician: ['Bless'] } };
+    const leftOver = state => Object.values(state).flatMap(v => (v && typeof v === 'object' && !Array.isArray(v) ? Object.keys(v) : [])).filter(k => k === 'Physician' || k.startsWith('Physician '));
+    let page, errors, close;
+    beforeAll(async () => {
+      ({ page, errors, close } = await open(link(physician), size));
+      await page.waitForSelector('[data-key=class-0]');
+    });
+    afterAll(() => close());
+
+    test('the Physician\'s choices are in the address to begin with', async () => {
+      expect(leftOver(stateOf(page.url()))).not.toEqual([]);
+    });
+
+    test('turned Revelator, none of them stay', async () => {
+      // The builder writes the address as it handles the change.
+      await choose(page, '[data-key=class-0]', 'Revelator');
+      expect(stateOf(page.url()).classes[0].class).toBe('Revelator');
+      expect(leftOver(stateOf(page.url()))).toEqual([]);
+    });
+
+    test('and no skill is shown as already the character\'s', async () => {
+      const yours = await page.$$eval('.b-section option, .b-section label', els => els.filter(e => /\(yours\)/.test(e.textContent)).map(e => e.textContent.trim()));
+      expect(yours.filter(t => /Insight|Medicine/.test(t))).toEqual([]);
     });
 
     test('no script errors', () => expect(errors).toEqual([]));

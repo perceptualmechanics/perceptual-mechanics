@@ -11,6 +11,19 @@ export function decode(code) {
     return state && typeof state === 'object' && Array.isArray(state.classes) ? { ...blank(), ...state } : null;
   } catch { return null; }
 }
+// The character without a class's choices. Every choice a class makes is
+// kept under a key its name begins ("Physician", "Physician 4", "Physician 6
+// Font-Touched"), and a class left or removed must take them with it: kept,
+// they rode in the address and the saved character, and the pickers that
+// count what's held elsewhere showed them as the character's own. Changes
+// `state` in place, as the builder's edits do.
+export function dropClassChoices(state, name) {
+  if (!name) return;
+  for (const value of Object.values(state)) {
+    if (!value || typeof value !== 'object' || Array.isArray(value)) continue;
+    for (const key of Object.keys(value)) if (key === name || key.startsWith(`${name} `)) delete value[key];
+  }
+}
 // A choice's options: every one it offers, each marked held where the
 // character has it from elsewhere and didn't take it here.
 export const choiceOptions = (from, chosen, held) => from.map(value => ({ value, held: !chosen.includes(value) && held(value) }));

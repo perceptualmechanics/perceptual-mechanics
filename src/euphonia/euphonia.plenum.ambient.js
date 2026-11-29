@@ -30,13 +30,20 @@ const RAD = Math.PI / 180;
 // drawing coming up as the Plenum's goes. `flat` runs 0 to 3 through them.
 export const FLAT_STAGES = 3;
 const FLAT_STAGE_S = 0.7;
-// The boundary's bands: how bright, at the top of the breath.
-const BAND_ALPHA = 0.16;
+// The boundary's bands: how bright, at the top of the breath, and their
+// edges. They stay under the manifold, the shape the Revelator sees, rather
+// than ringing the world in front of it.
+const BAND_ALPHA = 0.07, BAND_EDGE_ALPHA = 0.25;
 // A realm's glow, as the Wheel's are; the mesh's four depth bands, nearer
-// brighter; the face's lettering, and its halo against the globe.
-const GLOW_REM = 1, MESH_BANDS = 4, MESH_ALPHA = [0.07, 0.15], FACE_ALPHA = 0.8;
+// brighter, the manifold leading the picture; the face's lettering, and its
+// halo against the globe.
+const GLOW_REM = 1, MESH_BANDS = 4, MESH_ALPHA = [0.12, 0.32], FACE_ALPHA = 0.8;
 // An earth end's mark, its radius in CSS pixels.
 const END_MARK = 3;
+// The character's own road, as wide as the Wheel's roads nearly twice over
+// (1.4 CSS px theirs); its course's realms lit the more; the plane its first
+// voyage walked ringed, this far out from its point (CSS px).
+const OWN_ROAD = 2.4, OWN_GLOW = 0.35, WALKED_RING = 7;
 const smooth = t => t * t * (3 - 2 * t), clamp01 = t => Math.max(0, Math.min(1, t));
 // How long a turned globe stands still before the map draws it at full
 // resolution again (euphonia.map.js), and the Plenum letters its face again.
@@ -53,6 +60,9 @@ export function createPlenum(canvas, face, rim, { wheel, found, colors, top, onF
   let frame = null, globe = null, running = 0, seen = true, shown = 1, flat = FLAT_STAGES, target = FLAT_STAGES, turn = 0, fit = null;
   const kept = new Map();
   let lights = [], scratch = new Float32Array(4);
+  // The character in view: its road, the realms on that road's course, and
+  // the realm its first voyage walked (setOwn).
+  let own = { road: null, course: new Set(), walked: -1 };
   // The whole mesh projected once a frame, into a buffer made once.
   const meshLength = geo.patches.reduce((s, p) => s + p.length, 0), mesh = new Float32Array(meshLength);
 
@@ -142,7 +152,7 @@ export function createPlenum(canvas, face, rim, { wheel, found, colors, top, onF
       ctx.globalAlpha = boundary * BAND_ALPHA * breath / (1 + BREATH_DEPTH) * (1 - i / layers.length / 2);
       ctx.fillStyle = ctx.strokeStyle = colour;
       ctx.beginPath(); ctx.ellipse(cx, cy, kx(out), ky(out), 0, 0, 2 * Math.PI); ctx.ellipse(cx, cy, kx(L.t), ky(L.t), 0, 0, 2 * Math.PI, true); ctx.fill();
-      ctx.globalAlpha = boundary / 2; ctx.lineWidth = 0.8 * dpr;
+      ctx.globalAlpha = boundary * BAND_EDGE_ALPHA; ctx.lineWidth = 0.8 * dpr;
       ctx.beginPath(); ctx.ellipse(cx, cy, kx(L.t), ky(L.t), 0, 0, 2 * Math.PI); ctx.stroke();
     });
     // The Middle World, the still axis.
@@ -152,15 +162,20 @@ export function createPlenum(canvas, face, rim, { wheel, found, colors, top, onF
     // The roads, and where each leaves the world: the first point, coming out
     // along its way in, as deep as the Earth Ends' layer.
     const endsAt = layers.find(L => geo.roads.some(r => L.planes.includes(r.earthEnd)))?.t ?? 0, ends = [];
-    ctx.strokeStyle = colors.signal; ctx.lineWidth = 1.4 * dpr;
-    for (const road of geo.roads) {
+    ctx.strokeStyle = colors.signal;
+    // The character's own road drawn last, over the rest, wider and whole:
+    // the roads in turn, then (one past the last) its own.
+    for (let i = 0; i <= geo.roads.length; i++) {
+      const road = i < geo.roads.length ? geo.roads[i] : own.road, mine = i === geo.roads.length;
+      if (!road || (!mine && road === own.road)) continue;
       project(road.pts, rows);
-      ctx.globalAlpha = WHEEL_ROAD_ALPHA + (0.85 - WHEEL_ROAD_ALPHA) * boundary;
+      ctx.lineWidth = (mine ? OWN_ROAD : 1.4) * dpr;
+      ctx.globalAlpha = mine ? 1 : WHEEL_ROAD_ALPHA + (0.85 - WHEEL_ROAD_ALPHA) * boundary;
       path(road.pts); ctx.stroke();
       project(road.inward, rows);
       let e = 0;
       while (e < road.inward.length / 4 - 1 && scratch[e * 4 + 2] < endsAt) e++;
-      if (road.spur) { ctx.globalAlpha = 0.85 * boundary; path(road.inward, e); ctx.stroke(); }
+      if (road.spur) { ctx.globalAlpha = (mine ? 1 : 0.85) * boundary; path(road.inward, e); ctx.stroke(); }
       ends.push({ text: road.earthEnd, x: scratch[e * 4], y: scratch[e * 4 + 1] });
     }
     ctx.globalAlpha = boundary; ctx.fillStyle = colors['heaven-far']; ctx.strokeStyle = colors['signal-text']; ctx.lineWidth = 1.2 * dpr;
@@ -172,10 +187,15 @@ export function createPlenum(canvas, face, rim, { wheel, found, colors, top, onF
     ctx.globalCompositeOperation = 'lighter';
     geo.realms.forEach((r, i) => {
       const [x, y] = names[i].anchors[0], depth = dot(rows[2], r.p) / reach, { light } = lights[i];
-      ctx.globalAlpha = 0.45 + 0.35 * Math.max(-1, Math.min(1, depth)) * boundary;
+      ctx.globalAlpha = Math.min(1, 0.45 + 0.35 * Math.max(-1, Math.min(1, depth)) * boundary + (own.course.has(r.name) ? OWN_GLOW : 0));
       ctx.drawImage(light, x - light.width / 2, y - light.height / 2);
     });
     ctx.globalCompositeOperation = 'source-over';
+    if (own.walked >= 0) {
+      const [x, y] = names[own.walked].anchors[0];
+      ctx.globalAlpha = 1; ctx.strokeStyle = colors['signal-text']; ctx.lineWidth = 1.2 * dpr;
+      ctx.beginPath(); ctx.arc(x, y, WALKED_RING * dpr, 0, 2 * Math.PI); ctx.stroke();
+    }
     const placed = placeNames(names, nameFrame(canvas.width, canvas.height, paged.view, rem, dpr), n => {
       type(ctx, n.kind);
       return { w: ctx.measureText(n.text).width, h: (n.kind === 'road' ? WHEEL_SMALL_REM : WHEEL_REALM_REM) * rem * dpr * NAME_LINE };
@@ -340,6 +360,15 @@ export function createPlenum(canvas, face, rim, { wheel, found, colors, top, onF
     setFrame: next => { setFrame(next); sync(); },
     setGlobe,
     sync,
+    // The character in view, a Revelator's { road, walked } from the seer (or
+    // null): its road by the pathway's name, its walked plane by the
+    // plane's, whether or not "The" leads it.
+    setOwn(seen) {
+      const plane = n => n.replace(/^The /, '').toLowerCase();
+      const road = geo.roads.find(r => r.name === seen?.road) ?? null;
+      own = { road, course: new Set(road?.names ?? []), walked: seen?.walked ? geo.realms.findIndex(r => plane(r.name) === plane(seen.walked)) : -1 };
+      if (frame) draw(clock.elapsed);
+    },
     // How much of the Plenum shows, 0 to 1, as the glass closes on the earth.
     fade: a => { if (a === shown) return; shown = a; flattened(); sync(); },
     // Toward the Plenum (0) or the Wheel (FLAT_STAGES).

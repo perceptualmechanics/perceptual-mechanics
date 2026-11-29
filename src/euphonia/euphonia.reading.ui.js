@@ -5,7 +5,7 @@ import map from 'virtual:euphonia-reading-map';
 import { h } from './euphonia.dom.js';
 import { blank, builderLink, encode } from './euphonia.build.js';
 import { openSaves } from './euphonia.saves.js';
-import { saw, REVELATOR } from './euphonia.seer.js';
+import { saw } from './euphonia.seer.js';
 import { inline } from './euphonia.markdown.js';
 import { checkReading, steps, ranked, pages, why, usesOf, freshPlay, act, tonight } from './euphonia.reading.js';
 import { SYMBOLS, symbolSvg, sigilSvg, crossroadsSvg } from './euphonia.reading.symbols.js';
@@ -60,7 +60,7 @@ export async function initReading(panel) {
     const f = framed ? d.frame.intro : d.frame.plain, resume = order.includes(reached);
     show(FIRST, framed ? h('div', { class: 'r-open', html: crossroadsSvg }) : null, h('h2', {}, f.title), md('p', { class: 'r-lede' }, f.text), h('div', { class: 'r-row' },
       resume ? h('button', { type: 'button', class: 'b-button r-go', onclick: () => go(reached) }, framed ? d.frame.resume : d.frame.plain_resume) : null,
-      h('button', { type: 'button', class: resume ? 'b-button' : 'b-button r-go', onclick: () => { answers = {}; page = 0; chosen = null; reached = null; saw('reading', false); go(order[1]); } }, f.begin),
+      h('button', { type: 'button', class: resume ? 'b-button' : 'b-button r-go', onclick: () => { answers = {}; page = 0; chosen = null; reached = null; saw('reading', null); go(order[1]); } }, f.begin),
       h('button', { type: 'button', class: 'b-button', onclick: () => { framed = !framed; keep(); draw(); } }, framed ? d.frame.skip : d.frame.restore)));
   }
   function symbols(i, step) {
@@ -92,7 +92,7 @@ export async function initReading(panel) {
         // The scene and the reasons wait under the card, for whoever wants them.
         h('details', { class: 'r-more' }, h('summary', {}, 'More', h('span', { class: 'visually-hidden' }, ` about ${p.name}`)),
           md('p', { class: 'r-scene' }, p.scene), because.length ? h('p', {}, h('span', { class: 'r-label' }, 'Why you'), because.join('; ')) : null), md('p', { class: 'r-from' }, `${p.class}. ${p.class_note}`),
-        h('div', { class: 'r-row' }, h('button', { type: 'button', class: 'b-button r-go', onclick: () => { chosen = p.id; saw('reading', p.class === REVELATOR); go('tonight'); } }, 'This is me'), h('a', { href: linkFor(p) }, 'Change one thing')));
+        h('div', { class: 'r-row' }, h('button', { type: 'button', class: 'b-button r-go', onclick: () => { chosen = p.id; saw('reading', p.build); go('tonight'); } }, 'This is me'), h('a', { href: linkFor(p) }, 'Change one thing')));
     })), all.length > 1 ? h('p', {}, h('button', { type: 'button', class: 'b-button', onclick: () => { page = (page + 1) % all.length; keep(); draw(); } }, 'Show me others')) : null);
   }
   async function sheet() {
