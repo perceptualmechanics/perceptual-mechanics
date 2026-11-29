@@ -1,9 +1,13 @@
 name: Build and Deploy
 
+# Every push runs the tests and the build. Only a push to main deploys: the
+# steps that hold the server's key or touch the live site say so with
+# `if: github.ref == 'refs/heads/main'`, so a branch is checked in full
+# before it's merged, and nothing it does can reach the server.
 on:
   push:
     branches:
-      - main
+      - '**'
 
 # The job checks out this repo and rsyncs dist/ over SSH; it never writes
 # back to GitHub (no releases, no pages, no commit statuses, no package
@@ -27,8 +31,11 @@ permissions:
 # leave exactly the half-written document root this group exists to
 # prevent; far better to let a superseded deploy finish and be
 # overwritten in order by the next one.
+#
+# A branch's run only checks, so it gets a group of its own and never waits
+# behind (or holds up) a deploy.
 concurrency:
-  group: deploy-production
+  group: ${{ github.ref == 'refs/heads/main' && 'deploy-production' || format('check-{0}', github.ref) }}
   cancel-in-progress: false
 
 jobs:
@@ -71,9 +78,9 @@ jobs:
       # `npm test` fans out to every workspace that declares one
       # (--if-present), so adding a test script to a future workspace wires
       # it in here automatically, then runs the site's Vitest unit tests
-      # (tests/unit). The browser tests need a build and a Chrome, so they
-      # run locally (npm run test:browser). Runs before the build: no reason to spend
-      # build time on code whose tests already fail.
+      # (tests/unit). The browser tests need the build, so they run after it.
+      # Runs before the build: no reason to spend build time on code whose
+      # tests already fail.
       - name: Test
         run: npm test
 
@@ -91,7 +98,18 @@ jobs:
       - name: Build
         run: npm run build
 
+      # The browser tests (tests/browser): the built site served with the
+      # live Content-Security-Policy, driven in the Chrome GitHub's Ubuntu
+      # image ships, at a phone's width and a laptop's. Before the deploy, so
+      # nothing goes live that they fail. CI=true is set by GitHub; the setup
+      # reads it to run Chrome the way this machine needs (tests/browser/setup.js).
+      - name: Browser tests
+        env:
+          CHROME: /usr/bin/google-chrome
+        run: npm run test:browser
+
       - name: Set up SSH key
+        if: github.ref == 'refs/heads/main'
         run: |
           mkdir -p ~/.ssh
           echo "${{ secrets.DREAMHOST_SSH_KEY }}" > ~/.ssh/deploy_key
@@ -108,6 +126,7 @@ jobs:
           echo "pdx1-shared-a1-46.dreamhost.com ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIHvz1WV+dN2kbTqFTIgQI8YSVeYA9ZLLnRK69CT/1hW5" >> ~/.ssh/known_hosts
 
       - name: Deploy via rsync
+        if: github.ref == 'refs/heads/main'
         run: |
           # -rlptDzv (was -rlgoDzvc). -g/-o ask to preserve group and
           # owner, which a non-root SSH login cannot do -- they were
@@ -145,6 +164,7 @@ jobs:
       # edge can still hold a copy — see NOTES.md's "verify a deploy through
       # a cache-buster" entry, learned the hard way in 1.7.0.
       - name: Verify live security headers
+        if: github.ref == 'refs/heads/main'
         run: |
           set -euo pipefail
           echo "waiting for the deploy to settle"
@@ -216,6 +236,7 @@ jobs:
       # deliberate: it is the policy that actually governs that page, and a
       # per-directory .htaccess could in principle make them differ.
       - name: Verify the /text/ inline style is allowed by the live policy
+        if: github.ref == 'refs/heads/main'
         run: |
           set -euo pipefail
           python3 - "$GITHUB_SHA" <<'PY'
