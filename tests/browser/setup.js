@@ -26,9 +26,15 @@ export default async function setup({ provide }) {
     executablePath: CHROME,
     headless: true,
     args: [
-      // Draw WebGL on the Mac's GPU (Metal). Software WebGL can fall to
+      // On a Mac, draw WebGL on the GPU (Metal): software WebGL can fall to
       // hundreds of milliseconds a frame and make healthy timed checks fail.
-      ...(process.platform === 'darwin' ? ['--use-angle=metal'] : []),
+      // GitHub's Linux machines have no GPU, so there Chrome draws WebGL in
+      // software (SwiftShader), which it only does when told it may.
+      ...(process.platform === 'darwin' ? ['--use-angle=metal'] : ['--use-angle=swiftshader', '--enable-unsafe-swiftshader']),
+      // Chrome's sandbox needs a kernel feature GitHub's Ubuntu machines lock
+      // away, so in CI it runs without one. That machine is thrown away after
+      // the run and only ever loads this site's own pages.
+      ...(process.env.CI ? ['--no-sandbox'] : []),
       // Classic scrollbars take 15 px of width and throw off layout checks.
       '--hide-scrollbars',
     ],
