@@ -723,7 +723,7 @@ export function verifyEuphoniaMap({ mount = mounting, world = worldData(), fixtu
     }
     // Small capitals, measured as the Wheel's realms are above.
     const glyphs = (text, px) => [...text].map(() => px * NAME_EM * 0.72);
-    const fit = P.faceFit(P.faceNames(found, mounting.EYE), view.k, dpr, glyphs, px => found.roads.reduce((sum, r) => sum + glyphs(r.earthEnd, px * 0.92).reduce((x, y) => x + y, 0) + px, 0));
+    const fit = P.faceFit(P.faceNames(found, mounting.EYE), view.k, dpr, glyphs);
     const face = [];
     for (const n of fit.list) P.onGreatCircle(n.c, n.t, glyphs(n.text, fit.size).map(w => w / view.k)).forEach(gl => face.push([n.text, ...gl.p.map(v => view.k * v)]));
     const clash = P.clashes(face, fit.size);
