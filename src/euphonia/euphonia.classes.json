@@ -2,8 +2,8 @@
  "provenance": {
   "source": "Euphonia.md",
   "master": "~/Documents/euphonia/Euphonia.md",
-  "sha256": "ed1dcc2ca3586707c5ba1a2d6e9eaffaf747101026de3bf2522a3e4199be4a54",
-  "modified": "2026-11-29T08:15:20-05:00",
+  "sha256": "af218ba73386740b785cb3d6750c4a44fe234e26bc8c15c2c3ba6cf3def2fae9",
+  "modified": "2026-11-29T12:46:27-05:00",
   "exporter": "class-kit/site_export.py",
   "exporter_version": 42,
   "rules": {
@@ -334,7 +334,7 @@
     {
      "level": 20,
      "name": "Checkmate",
-     "text": "You see every piece at once. Your Intelligence score increases by 2, to a maximum of 22. In addition, when you roll Initiative, you Observe every creature you can see (no action required). You learn Observe's facts about only one of them, your choice. The others stay Observed only until the end of the first round of the combat, unless you Observe them again: the opening is yours.\n\n> **Playing a Counsellor**\n>\n> You don't have to be a genius to play one. The rules do the computing: Observe and Deduction are questions, and the DM answers them the way a trained mind would. Your job is to ask the right question at the right time. \"What's it weakest against?\" on turn one; \"Where did the smuggler take the cargo?\" after you've walked the docks.\n>\n> Say what you see. When you Observe, tell the table what you've learned, then say what it means: \"It favors its left side. Hit it there.\" Exploit only works when someone hits, so the party needs to hear where to aim.\n>\n> Counsellors in the field are seldom at the back. Sidestep takes half the blow and moves you out of it, and you learn more about anything you're close enough to touch: the one at the Fighter's shoulder sees the tell, calls it, and is gone before the second swing.\n>\n> Being right is the fun, and being right is also the friction. Direct is advice, and your allies can ignore it. Let them. A Counsellor who's right and gets overruled is a better scene than one who's obeyed. Deduction runs on what you observed: if someone has fed you a lie, you'll be confidently wrong, and you won't know it.\n\n> **Answering a Counsellor (for the DM)**\n>\n> Deduction and the Disciplines' questions (Staff Officer, Lay of the Land, Siegecraft, The Hum, Follow the Money) ask you for true answers on the spot. Deduction's own text holds the two habits that keep that easy: hand over the next step the evidence supports (the ink on the cuff, the clerk who was paid twice), not the last; and hold an answer until you've decided the thing it's about, a Far Projection until the start of the next session. What every class that asks for answers shares is in *The Setting*, Running Euphonia, The Classes' DM Boxes.\n>\n> **The hints.** A few lines in this class say something is happening to Counsellors: there are more of them than there were, sleep comes harder, the mind closes without being taught to, and a Factor's underwritten claims pay more often than they should. The cause is a kind of mind that reasons faster than anyone should and knows things it can't account for. No test the century has finds magic in it, so the courts hire it as a clever servant without knowing what they've taken on. None of this changes a rule. A table can come to see it slowly, or leave the lines as rumor (*The Setting*, Open for Developers, The Classes).\n>\n> **Planted evidence is your friend.** If the Counsellor reasoned from a forgery or a disguise, the answer follows the lie, and you don't say so. Finding the lie is the next session."
+     "text": "You see every piece at once. Your Intelligence score increases by 2, to a maximum of 22. In addition, when you roll Initiative, you Observe every creature you can see (no action required). You learn Observe's facts about only one of them, your choice. The others stay Observed only until the end of the first round of the combat, unless you Observe them again: the opening is yours. Outside combat, when you first enter a scene, you Observe one creature you can see in it (no action required).\n\n> **Playing a Counsellor**\n>\n> You don't have to be a genius to play one. The rules do the computing: Observe and Deduction are questions, and the DM answers them the way a trained mind would. Your job is to ask the right question at the right time. \"What's it weakest against?\" on turn one; \"Where did the smuggler take the cargo?\" after you've walked the docks.\n>\n> Say what you see. When you Observe, tell the table what you've learned, then say what it means: \"It favors its left side. Hit it there.\" Exploit only works when someone hits, so the party needs to hear where to aim.\n>\n> Counsellors in the field are seldom at the back. Sidestep takes half the blow and moves you out of it, and you learn more about anything you're close enough to touch: the one at the Fighter's shoulder sees the tell, calls it, and is gone before the second swing.\n>\n> Being right is the fun, and being right is also the friction. Direct is advice, and your allies can ignore it. Let them. A Counsellor who's right and gets overruled is a better scene than one who's obeyed. Deduction runs on what you observed: if someone has fed you a lie, you'll be confidently wrong, and you won't know it.\n\n> **Answering a Counsellor (for the DM)**\n>\n> Deduction and the Disciplines' questions (Staff Officer, Lay of the Land, Siegecraft, The Hum, Follow the Money) ask you for true answers on the spot. Deduction's own text holds the two habits that keep that easy: hand over the next step the evidence supports (the ink on the cuff, the clerk who was paid twice), not the last; and hold an answer until you've decided the thing it's about, a Far Projection until the start of the next session. What every class that asks for answers shares is in *The Setting*, Running Euphonia, The Classes' DM Boxes.\n>\n> **The hints.** A few lines in this class say something is happening to Counsellors: there are more of them than there were, sleep comes harder, the mind closes without being taught to, and a Factor's underwritten claims pay more often than they should. The cause is a kind of mind that reasons faster than anyone should and knows things it can't account for. No test the century has finds magic in it, so the courts hire it as a clever servant without knowing what they've taken on. None of this changes a rule. A table can come to see it slowly, or leave the lines as rumor (*The Setting*, Open for Developers, The Classes).\n>\n> **Planted evidence is your friend.** If the Counsellor reasoned from a forgery or a disguise, the answer follows the lie, and you don't say so. Finding the lie is the next session."
     }
    ],
    "subclasses": [
@@ -2148,7 +2148,7 @@
       {
        "level": 14,
        "name": "Rubedo",
-       "text": "You complete the Work. When you finish a Long Rest, you can also make the Stone, a red tincture that lasts until you finish your next Long Rest. A creature that drinks the Stone (a Bonus Action) is protected for 8 hours: the first time it would drop to 0 Hit Points without dying outright, it drops to 1 Hit Point instead, and the protection ends."
+       "text": "You complete the Work. When you finish a Long Rest, you can also make the Stone, a red tincture that lasts until you finish your next Long Rest. A creature that drinks the Stone (a Bonus Action) is protected for 8 hours: the first time it would drop to 0 Hit Points without dying outright, it drops to 1 Hit Point instead, and the protection ends.\n\n*The Long Life.* The Stone keeps you: for every ten years that pass, your body ages one."
       }
      ]
     },
@@ -5332,7 +5332,7 @@
     {
      "level": 1,
      "name": "Planar Strike",
-     "text": "You know the *Planar Strike* cantrip (New Revelator Cantrip, after the Revelator spell list). It doesn't count against the cantrips you learn with Planar Adept.\n\n**In Place of an Attack.** When you take the Attack action on your turn, you can replace one of the attacks with a casting of *Planar Strike*. If you make another attack as part of that action, you don't add your Wisdom modifier to the Strike's damage, as an off-hand attack adds no modifier. You can cast it only once on each of your turns, and on a turn when you cast it, you can't also make the extra attack of the Light property or the Nick mastery.\n\n**The Plane's Power.** Its damage type is your open vista's (Force with none open), and its dice are in the Planar Strike column of the Revelator Features table.\n\n**Your Weapons.** A weapon you have proficiency with is a Spellcasting Focus for you, and you can make *Planar Strike*'s gesture with the hand that holds it, so you can cast it with a Spear in one hand and a Shield on the other arm. A Light Crossbow reaches targets more than 60 feet away, and it works where magic is suppressed."
+     "text": "You know the *Planar Strike* cantrip (New Revelator Cantrip, after the Revelator spell list). It doesn't count against the cantrips you learn with Planar Adept.\n\n**In Place of an Attack.** When you take the Attack action on your turn, you can replace one of the attacks with a casting of *Planar Strike*. If you make another attack as part of that action, you don't add your Wisdom modifier to the Strike's damage, as the Light property's extra attack adds none. You can cast it only once on each of your turns, and on a turn when you cast it, you can't also make the extra attack of the Light property or the Nick mastery.\n\n**The Plane's Power.** Its damage type is your open vista's (Force with none open), and its dice are in the Planar Strike column of the Revelator Features table.\n\n**Your Weapons.** A weapon you have proficiency with is a Spellcasting Focus for you, and you can make *Planar Strike*'s gesture with the hand that holds it, so you can cast it with a Spear in one hand and a Shield on the other arm. A Light Crossbow reaches targets more than 60 feet away, and it works where magic is suppressed."
     },
     {
      "level": 1,
@@ -6316,7 +6316,7 @@
       {
        "Plane": "The Middle World",
        "Learned": "7 (the Mountain); 13 (choice)",
-       "Influence": "*Balance:* no Advantage or Disadvantage; can't be moved",
+       "Influence": "*Balance:* no Advantage or Disadvantage",
        "Command": "*Concordance:* a creature can't be moved",
        "Strike": "Force"
       },
@@ -6771,7 +6771,7 @@
          },
          {
           "label": "Influence: Balance",
-          "text": "The creature's D20 Tests can't have Advantage or Disadvantage, and it can't be moved against its will."
+          "text": "The creature's D20 Tests can't have Advantage or Disadvantage."
          },
          {
           "label": "Planar Strike",
