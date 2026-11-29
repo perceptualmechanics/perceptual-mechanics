@@ -208,9 +208,12 @@ const MESH = 16, MESH_B = 1, AXIS_STEPS = 32;
 export const PLENUM_GLOBE = 0.42;
 // The surface runs through the world, which the geometry makes a point; on
 // the page it is a ball this share of the reach across the mount's disc, so
-// the near side of the Plenum passes before it and the far side behind
-// (Scott, 29 November). At any size, realms pass before and behind it too
-// when the Plenum is seen nearly edge on.
+// the near side of the Plenum passes before it and the far side behind.
+// The geometry gives the world no size, so this is chosen, by Scott (29
+// November) from the three drawn for him, 0 (the world a point, as before),
+// 0.2 and 0.35, for the Middle World and near surface crossing the face
+// while the realms and rings keep nearly their places. At any size, realms
+// pass before and behind it too when the Plenum is seen nearly edge on.
 export const WORLD = 0.2;
 
 // ---- Projections ----
