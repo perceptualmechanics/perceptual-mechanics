@@ -9,9 +9,20 @@ import {
   TAU_MAX, RELATIVE_STRENGTH_EXPONENT, lineSigma,
   wavelengthToRGB, luminousEfficiency, wavelengthToHz, visibleLines,
 } from './apollo.text.js';
+import { createApolloGL } from './apollo.gl.js';
 import apolloHtml from './apollo.html?raw';
 import './apollo.css';
 
+
+// A corona strand's gradient along its length, right end to left: where each
+// stop lies and how much of the strand's strength it carries. Both drawings
+// read it (apollo.gl.js builds its shader from it).
+const STRAND_STOPS = [[0, 0], [0.18, 1], [0.7, 0.7], [1, 0]];
+// The emission's glow: how far it reaches above and below the band, as a
+// share of the band's height, and how strong it is against the lines.
+const GLOW_REACH = 0.32, GLOW_STRENGTH = 0.30;
+// A struck line's flash at its brightest.
+const FLASH_PEAK = 0.85;
 
 const BAND_LEFT_NM = VISIBLE_MIN;
 const BAND_RIGHT_NM = VISIBLE_MAX;
@@ -40,14 +51,28 @@ export function createApollo(container, { preview = false, initialArg = null, on
   const claim = claimContainer(container, { position: 'relative', overflow: 'hidden' });
   container.classList.add('apollo-scene');
 
+  // The light (the dark, the corona, the band and its flashes) on a WebGL
+  // canvas (apollo.gl.js), under a 2D one that draws what comes after it: the
+  // band's edges, the struck marks, the ruler and the scale. Without WebGL2,
+  // or once its context is lost, the 2D canvas draws everything.
+  const glCanvas = document.createElement('canvas');
+  glCanvas.setAttribute('aria-hidden', 'true');
+  let gl = null;
+  try { gl = createApolloGL(glCanvas, STRAND_STOPS); } catch (err) { console.warn(`Apollo's light falls back to 2D: ${err.message}`); }
+  if (gl) {
+    Object.assign(glCanvas.style, { position: 'absolute', inset: '0', width: '100%', height: '100%', display: 'block' });
+    container.appendChild(glCanvas);
+    glCanvas.addEventListener('webglcontextlost', () => { gl = null; glCanvas.remove(); if (paused) paint(); });
+  }
   const canvas = document.createElement('canvas');
   canvas.setAttribute('aria-hidden', 'true');
   canvas.style.width = '100%';
   canvas.style.height = '100%';
   canvas.style.display = 'block';
+  canvas.style.position = 'relative';
   canvas.dataset.frames = '0';
   container.appendChild(canvas);
-  const ctx = canvas.getContext('2d', { alpha: false });
+  const ctx = canvas.getContext('2d', { alpha: Boolean(gl) });
 
   const dpr = () => Math.min(2, window.devicePixelRatio || 1);
 
@@ -61,6 +86,7 @@ export function createApollo(container, { preview = false, initialArg = null, on
     W = Math.max(1, Math.round(cw * r));
     H = Math.max(1, Math.round(ch * r));
     canvas.width = W; canvas.height = H;
+    glCanvas.width = W; glCanvas.height = H;
 
     if (preview) {
       bandX = 0; bandW = W;
@@ -158,6 +184,7 @@ export function createApollo(container, { preview = false, initialArg = null, on
       }
     }
     continuumCtx.putImageData(img, 0, 0);
+    gl?.continuum(continuumCanvas);
   }
 
   const density = Object.fromEntries(ELEMENTS.map(e => [e.key, 0]));
@@ -218,6 +245,7 @@ export function createApollo(container, { preview = false, initialArg = null, on
       e.data[o + 3] = 255;
     }
     emitCtx.putImageData(e, 0, 0);
+    gl?.band(maskCanvas, emitCanvas);
     bandDirty = false;
   }
 
@@ -230,6 +258,7 @@ export function createApollo(container, { preview = false, initialArg = null, on
   const FILAMENT_COUNT = preview ? 60 : 260;
   const SEGMENTS = preview ? 8 : 14;
   const filaments = [];
+  gl?.strands(FILAMENT_COUNT, SEGMENTS);
 
   function seedFilaments() {
     filaments.length = 0;
@@ -314,39 +343,64 @@ export function createApollo(container, { preview = false, initialArg = null, on
 
   const struck = [];
 
+  // A strand as it lies this frame: its points on the page into `strand`,
+  // right end first, and its colour and strength. The 2D drawing strokes it;
+  // the WebGL one fills the ribbon a stroke of its width would cover.
+  const strand = new Float64Array(2 * (SEGMENTS + 1)), ink = new Float64Array(4);
+  function strandAt(f, t) {
+    const ph = f.phase + t * f.speed * 6.0;
+    const xRight = f.x, xLeft = f.x - f.len;
+    for (let s = 0; s <= SEGMENTS; s++) {
+      const u = s / SEGMENTS;                 // 0 at the strand's right end
+      const fx = xRight - u * f.len;
+      let fy = f.y
+        + f.slope * u * f.len
+        + f.a1 * Math.sin(f.k1 * u * Math.PI * 2 + ph)
+        + f.a2 * Math.sin(f.k2 * u * Math.PI * 2 - ph * 1.7);
+      fy += disturbanceOffset(fx, fy);
+      strand[2 * s] = fx * W; strand[2 * s + 1] = fy * H;
+    }
+    const depth = 0.5 + 0.5 * Math.min(1, Math.max(0, (xRight + xLeft) * 0.5));
+    ink[0] = 255; ink[1] = 236 - f.warm * 26; ink[2] = 198 - f.warm * 58;
+    ink[3] = f.alpha * depth * coronaScale(f.y);
+  }
+
   function drawCorona() {
     ctx.save();
     ctx.globalCompositeOperation = 'lighter';
     ctx.lineCap = 'round';
-    const t = clock.elapsed;
     for (const f of filaments) {
-      const ph = f.phase + t * f.speed * 6.0;
-      const xRight = f.x, xLeft = f.x - f.len;
+      strandAt(f, clock.elapsed);
       ctx.beginPath();
-      for (let s = 0; s <= SEGMENTS; s++) {
-        const u = s / SEGMENTS;                 // 0 at the strand's right end
-        const fx = xRight - u * f.len;
-        let fy = f.y
-          + f.slope * u * f.len
-          + f.a1 * Math.sin(f.k1 * u * Math.PI * 2 + ph)
-          + f.a2 * Math.sin(f.k2 * u * Math.PI * 2 - ph * 1.7);
-        fy += disturbanceOffset(fx, fy);
-        const px = fx * W, py = fy * H;
-        if (s === 0) ctx.moveTo(px, py); else ctx.lineTo(px, py);
-      }
-      const depth = 0.5 + 0.5 * Math.min(1, Math.max(0, (xRight + xLeft) * 0.5));
-      const a = f.alpha * depth * coronaScale(f.y);
-      const grad = ctx.createLinearGradient(xRight * W, 0, xLeft * W, 0);
-      const warmR = 255, warmG = 236 - f.warm * 26, warmB = 198 - f.warm * 58;
-      grad.addColorStop(0, `rgba(${warmR},${warmG},${warmB},0)`);
-      grad.addColorStop(0.18, `rgba(${warmR},${warmG},${warmB},${a})`);
-      grad.addColorStop(0.7, `rgba(${warmR},${warmG},${warmB},${a * 0.7})`);
-      grad.addColorStop(1, `rgba(${warmR},${warmG},${warmB},0)`);
+      for (let s = 0; s <= SEGMENTS; s++) ctx[s ? 'lineTo' : 'moveTo'](strand[2 * s], strand[2 * s + 1]);
+      const grad = ctx.createLinearGradient(f.x * W, 0, (f.x - f.len) * W, 0), [r, g, b, a] = ink;
+      for (const [at, share] of STRAND_STOPS) grad.addColorStop(at, `rgba(${r},${g},${b},${a * share})`);
       ctx.strokeStyle = grad;
       ctx.lineWidth = f.width * dpr();
       ctx.stroke();
     }
     ctx.restore();
+  }
+
+  // Every strand's ribbon for apollo.gl.js: each point offset along its
+  // normal to a pixel past the stroke's edge, left side then right, nine
+  // floats a vertex (see its STRAND shader).
+  const ribbons = new Float32Array(FILAMENT_COUNT * 2 * (SEGMENTS + 1) * 9);
+  function strandVertices() {
+    let o = 0;
+    for (const f of filaments) {
+      strandAt(f, clock.elapsed);
+      const half = f.width * dpr() / 2, reach = half + 1, x0 = f.x * W, span = -f.len * W;
+      for (let side = 1; side >= -1; side -= 2) for (let s = 0; s <= SEGMENTS; s++) {
+        const a = Math.max(0, s - 1), b = Math.min(SEGMENTS, s + 1);
+        const tx = strand[2 * b] - strand[2 * a], ty = strand[2 * b + 1] - strand[2 * a + 1], n = side * reach / (Math.hypot(tx, ty) || 1);
+        const x = strand[2 * s] - ty * n, y = strand[2 * s + 1] + tx * n;
+        ribbons[o++] = x; ribbons[o++] = y;
+        ribbons[o++] = side * reach; ribbons[o++] = half; ribbons[o++] = (x - x0) / span;
+        ribbons[o++] = ink[0] / 255; ribbons[o++] = ink[1] / 255; ribbons[o++] = ink[2] / 255; ribbons[o++] = ink[3];
+      }
+    }
+    return ribbons;
   }
 
   function drawBand() {
@@ -362,14 +416,16 @@ export function createApollo(container, { preview = false, initialArg = null, on
 
     if (modeMix > 0) {
       ctx.globalCompositeOperation = 'lighter';
-      const glow = Math.round(bandH * 0.32);
-      ctx.globalAlpha = modeMix * 0.30;
+      const glow = Math.round(bandH * GLOW_REACH);
+      ctx.globalAlpha = modeMix * GLOW_STRENGTH;
       ctx.drawImage(emitCanvas, 0, 0, bandW, 1, bandX, bandY - glow, bandW, bandH + glow * 2);
       ctx.globalAlpha = modeMix;
       ctx.drawImage(emitCanvas, 0, 0, bandW, 1, bandX, bandY, bandW, bandH);
     }
     ctx.restore();
+  }
 
+  function drawBandEdges() {
     ctx.save();
     ctx.strokeStyle = `rgba(201,174,116,${(0.30 * (1 - modeMix * 0.62)).toFixed(3)})`;
     ctx.lineWidth = Math.max(1, dpr() * 0.5);
@@ -387,23 +443,47 @@ export function createApollo(container, { preview = false, initialArg = null, on
     for (const s of struck) {
       const age = 1 - s.t / s.life;
       if (age <= 0) continue;
-      const x = xForNm(s.nm);
+      const x = xForNm(s.nm), [cr, cg, cb] = s.rgb;
       ctx.globalCompositeOperation = 'lighter';
-      const [cr, cg, cb] = wavelengthToRGB(s.nm);
       const g = ctx.createLinearGradient(0, bandY, 0, bandY + bandH);
       g.addColorStop(0, `rgba(${cr},${cg},${cb},0)`);
-      g.addColorStop(0.5, `rgba(${cr},${cg},${cb},${0.85 * age})`);
+      g.addColorStop(0.5, `rgba(${cr},${cg},${cb},${FLASH_PEAK * age})`);
       g.addColorStop(1, `rgba(${cr},${cg},${cb},0)`);
       ctx.fillStyle = g;
       ctx.fillRect(x - r, bandY, 2 * r, bandH);
-
       ctx.globalCompositeOperation = 'source-over';
-      ctx.fillStyle = `rgba(240,228,196,${0.9 * age})`;
-      ctx.beginPath();
-      ctx.arc(x, bandY - 7 * r, 2.2 * r, 0, Math.PI * 2);
-      ctx.fill();
+      drawStruckMark(x, age, r);
     }
     ctx.restore();
+  }
+  function drawStruckMark(x, age, r) {
+    ctx.fillStyle = `rgba(240,228,196,${0.9 * age})`;
+    ctx.beginPath();
+    ctx.arc(x, bandY - 7 * r, 2.2 * r, 0, Math.PI * 2);
+    ctx.fill();
+  }
+  // The flashes for apollo.gl.js, kept between frames, and the marks over
+  // them on the 2D canvas.
+  const flashes = [];
+  function struckFlashes() {
+    const r = dpr();
+    let n = 0;
+    for (const s of struck) {
+      const age = 1 - s.t / s.life;
+      if (age <= 0) continue;
+      const f = flashes[n] ??= {};
+      f.x = xForNm(s.nm); f.r = r; f.rgb = s.rgb; f.alpha = FLASH_PEAK * age;
+      n++;
+    }
+    flashes.length = n;
+    return flashes;
+  }
+  function drawStruckMarks() {
+    const r = dpr();
+    for (const s of struck) {
+      const age = 1 - s.t / s.life;
+      if (age > 0) drawStruckMark(xForNm(s.nm), age, r);
+    }
   }
 
   function drawRuler() {
@@ -568,7 +648,7 @@ export function createApollo(container, { preview = false, initialArg = null, on
   }
 
   function markStruck(nm, el, voices = 1) {
-    struck.push({ nm, el, t: 0, life: noteLength(voices, wavelengthToHz(nm)) });
+    struck.push({ nm, el, t: 0, life: noteLength(voices, wavelengthToHz(nm)), rgb: wavelengthToRGB(nm) });
     if (struck.length > 64) struck.shift();
     const x = xForNm(nm);
     disturbAt(x, bandY + bandH * 0.5);
@@ -1000,12 +1080,27 @@ export function createApollo(container, { preview = false, initialArg = null, on
     paint();
   }
 
+  const DARK = '#05070c';
+  // What apollo.gl.js draws, one object kept and refreshed each frame.
+  const light = { dark: [1, 3, 5].map(i => parseInt(DARK.slice(i, i + 2), 16) / 255), band: {}, glowStrength: GLOW_STRENGTH };
   function paint() {
-    ctx.fillStyle = '#05070c';
-    ctx.fillRect(0, 0, W, H);
-    drawCorona();
-    drawBand();
-    drawStruck();
+    if (gl) {
+      if (bandDirty) buildBand();
+      Object.assign(light.band, { x: bandX, y: bandY, w: bandW, h: bandH });
+      light.W = W; light.H = H; light.mix = modeMix; light.glow = Math.round(bandH * GLOW_REACH);
+      light.vertices = strandVertices(); light.flashes = struckFlashes();
+      gl.draw(light);
+      ctx.clearRect(0, 0, W, H);
+      drawBandEdges();
+      drawStruckMarks();
+    } else {
+      ctx.fillStyle = DARK;
+      ctx.fillRect(0, 0, W, H);
+      drawCorona();
+      drawBand();
+      drawBandEdges();
+      drawStruck();
+    }
     drawRuler();
     drawScale();
 
@@ -1101,6 +1196,8 @@ export function createApollo(container, { preview = false, initialArg = null, on
     },
     dispose() {
       disposed = true;
+      gl?.dispose();
+      glCanvas.remove();
       if (animId !== null) cancelAnimationFrame(animId);
       ambientOn = false;
       stopAmbient();

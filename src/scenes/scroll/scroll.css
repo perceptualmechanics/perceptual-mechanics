@@ -135,9 +135,16 @@
    scrolling body content should reuse this pattern. */
 
 
+/* The paper's grain: fractal noise, still, multiplied over everything. It
+   was this layer's own SVG filter, and the candle changes what lies under it
+   every frame, so Firefox ran the turbulence again each time, on the CPU, over
+   the whole window: the scene fell to 24 fps there at 2x. The same filter is
+   now an image (scroll.grain.svg, no viewBox, so a unit is a CSS pixel and
+   the noise lies as it did), rasterized once at the layer's size and only
+   composited after. */
 .scroll-grain {
   position: absolute; inset: 0; z-index: 5; pointer-events: none;
-  filter: url(#scroll-grain);
+  background: url('./scroll.grain.svg') 0 0 / 100% 100%;
   mix-blend-mode: multiply;
   opacity: 0.13;
 }

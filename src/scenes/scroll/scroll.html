@@ -28,12 +28,6 @@
 <div id="scroll-svg-defs">
   <svg width="0" height="0" aria-hidden="true" focusable="false">
     <defs>
-      <filter id="scroll-grain" x="-5%" y="-5%" width="110%" height="110%">
-        <feTurbulence type="fractalNoise" baseFrequency="0.85" numOctaves="2" seed="4" stitchTiles="stitch" result="n"/>
-        <feColorMatrix in="n" type="matrix"
-          values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 0.85 0" result="a"/>
-        <feComposite in="a" in2="SourceGraphic" operator="over"/>
-      </filter>
       <filter id="scroll-rough" x="-25%" y="-25%" width="150%" height="150%">
         <feTurbulence type="fractalNoise" baseFrequency="0.02 0.06" numOctaves="2" seed="7" result="t"/>
         <feDisplacementMap in="SourceGraphic" in2="t" scale="6" xChannelSelector="R" yChannelSelector="G"/>
