@@ -38,7 +38,7 @@ function coastPath(view, world) {
 const MAP_COLORS = ['sea', 'graticule', 'circles', 'land', 'coast', 'river', 'historic', 'glow', 'glow-lit', 'sun', 'rim',
   'waterline', 'relief-shelf', 'relief-abyss', 'relief-land', 'relief-lit', 'relief-shade', 'rhumb', 'rose', 'wheel-low',
   'empyrean', 'heaven-far', 'heaven-near', 'fire', 'air'];
-const SHARED_COLORS = ['frame', 'frame-edge', 'paper', 'ink', 'signal', 'signal-text'];
+const SHARED_COLORS = ['frame', 'frame-edge', 'paper', 'ink', 'signal', 'signal-text', 'accent-bright'];
 export function palette(el) {
   const css = getComputedStyle(el), v = name => css.getPropertyValue(`--${name}`).trim();
   return Object.fromEntries([...MAP_COLORS.map(n => [n, v(`map-${n}`)]), ...SHARED_COLORS.map(n => [n, v(n)])]);
