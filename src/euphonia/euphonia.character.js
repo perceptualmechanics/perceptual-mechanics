@@ -2085,18 +2085,6 @@ export function character(book, state) {
     return w && [w.name, w];
   }).filter(Boolean)).values()];
   const ownAttacks = features.flatMap(f => {
-    // A spell attack a feature makes, not a spell ("a melee spell attack
-    // against a creature within 5 feet of yourself, or a ranged spell attack
-    // … within 60 feet", "the dice shown in the Planar Strike column …, plus
-    // your Wisdom modifier once for each of those dice").
-    const planar = f.text.match(/a melee spell attack against a creature within (\d+) feet of yourself, or a ranged spell attack against a creature within (\d+) feet of yourself/);
-    const planarDice = f.text.match(/the target takes the dice shown in the ([\w ]+) column of the \w+ Features table, plus your (\w+) modifier once for each of those dice/);
-    if (planar && planarDice) {
-      reads(f);
-      const sc = spellcasting.find(x => x.class === f.class), dice = atLevel(f.class, planarDice[1]), n = +dice.match(/^(\d+)d/)[1];
-      const type = f.text.match(/If you have no vista open, it[’']s (\w+) damage/)?.[1];
-      return [{ name: f.name, kind: 'feature', ability: sc?.ability ?? planarDice[2], bonus: sc?.attack ?? mod[planarDice[2]] + bonus, proficient: true, damage: `${dice}${signedMod(n * mod[planarDice[2]])} ${type ? `${type}, or your open vista's type` : 'by your vista'}`, versatile: null, reach: `reach ${planar[1]} feet, or ${planar[2]} feet`, mastery: null }];
-    }
     // A shot that's a spell attack with the class's modifier ("you fire the
     // Arc Gun: make a ranged spell attack with your Mhizha spell attack
     // modifier …"): the casting's attack, so its spell-attack items with it,
@@ -2139,10 +2127,15 @@ export function character(book, state) {
       const improved = cantripTargets.filter(t => t.chosen === sp.name).map(t => features.find(f => (f.key ?? `${f.class} ${f.level} ${f.name}`) === t.key)?.text.match(/You can add your (\w+) modifier to that spell[’']s damage rolls/)?.[1]).filter(Boolean);
       const plus = (addOne && /^1d\d+$/.test(roll) ? mod[addOne] : 0) + improved.reduce((n, a) => n + mod[a], 0) + (sp.dice.plus ? mod[sp.dice.plus] : 0);
       const range = sp.reach ?? (sp.area ? `${sp.range}, a ${sp.area}` : sp.range), feet = range.match(/^(\d+) feet$/);
+      // Cast in place of an attack, beside another attack in the same
+      // action, it adds no modifier ("If you make another attack as part of
+      // that action, you don't add your Wisdom modifier to the Strike's
+      // damage", the Revelator's Planar Strike).
+      const beside = features.find(f => f.class === sc.class && f.text.includes(`with a casting of *${sp.name}*`))?.text.match(/If you make another attack as part of that action, you don[’']t add your (\w+) modifier to the \w+[’']s damage/)?.[1];
       return { name: sp.name, kind: 'spell', class: sc.class, level: sp.level, ability: sc.ability, bonus: sp.attack ? sc.attack : null, save: sp.save ? { ability: sp.save, dc: sc.dc } : null, proficient: true,
         damage: `${roll}${signedMod(plus)} ${damageType(sp)}`, beams: beams > 1 ? beams : null, versatile: null, reach: farther && feet ? `${+feet[1] + farther} feet` : range, mastery: null,
         // A higher slot's effect, in the spell's own sentence.
-        riders: [...onHit, ...(sp.higher ? [`With a higher slot: ${sp.higher.replace(/\.$/, '')}`] : [])] };
+        riders: [...onHit, ...(beside ? [`Beside another attack in the same action: ${roll}${signedMod(plus - mod[beside])} ${damageType(sp)}`] : []), ...(sp.higher ? [`With a higher slot: ${sp.higher.replace(/\.$/, '')}`] : [])] };
     });
   });
   // Those cantrips, by the ability their source gives, and a species'
