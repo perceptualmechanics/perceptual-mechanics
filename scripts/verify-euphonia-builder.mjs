@@ -726,6 +726,13 @@ export function verifyEuphoniaBuilder({ engine = defaultEngine, srd = read('srd'
     fail(`a Fighter's load: ${JSON.stringify(laden)}, not ${kitWeight} lb. of kit`);
   const weak = run(someone([{ class: 'Fighter', level: 1 }], { base: { ...ABLE, Strength: 3 } }), 'Fighter 1, Strength 3')?.load;
   if (!(laden.over === null && weak?.over === srd.overloaded)) fail(`carrying too much: ${weak?.over} at Strength 3, ${laden?.over} at ${ABLE.Strength}`);
+  // "The real money is paper" (The Setting, Money and Trade): a character
+  // carries its kits' coin, and the fortune a high level brings is a bill or
+  // a letter of credit that weighs nothing; at level 1 all of it is coin.
+  const purse = level => run(someone([{ class: 'Fighter', level, subclass: level >= 3 ? 'Champion' : '' }]), `Fighter ${level}'s money`);
+  const [purse1, purse20] = [purse(1), purse(20)];
+  if (!(purse1 && purse20 && purse1.equipment.paper === 0 && purse1.equipment.coin === purse1.equipment.gold && purse20.equipment.coin === purse1.equipment.coin && purse20.equipment.paper === purse20.equipment.gold - purse20.equipment.coin && purse20.load.coins === purse20.equipment.coin / srd.coins_per_pound))
+    fail(`money: a level 1 Fighter's ${JSON.stringify({ gold: purse1?.equipment.gold, coin: purse1?.equipment.coin })}, a level 20's ${JSON.stringify({ gold: purse20?.equipment.gold, coin: purse20?.equipment.coin, paper: purse20?.equipment.paper, coins: purse20?.load.coins })}`);
   // Until there's a size and a Strength, what the character can carry is
   // unknown, and an unknown can't be exceeded.
   for (const [what, extra] of [['no species', { species: '', size: '' }], ['no Strength', { method: 'standard', base: { ...ABLE, Strength: null } }]]) {

@@ -1900,7 +1900,12 @@ export function character(book, state) {
   // own design", the Arc Gun; "You carry a map that draws itself"), named as
   // the feature is.
   const carried = features.filter(f => /(?:^|\.\s+)You carry an? /.test(f.text)).map(f => ({ name: f.name, from: `${f.subclass ?? f.class} ${f.level}` }));
-  const equipment = { carried, buying: { place: market, places, chosen: places.includes(state.market) }, kits: kits.map(k => ({ from: k.from, items: k.items })), bought: gear.spent ? { name: worn.madeFrom ?? worn.name, cost: gear.spent } : null, gold: left, levelGold: higher?.gold ?? 0, roll: higher?.roll ?? null, magicItems, forSale };
+  // "Coin is heavy and roads are bad, so the real money is paper" (The
+  // Setting, Money and Trade): the kits' coin is carried, as much of it as
+  // is left; the rest, a high level's fortune, travels as a bill of exchange
+  // or a letter of credit, and weighs nothing.
+  const coin = Math.min(left, kits.reduce((n, k) => n + k.gold, 0));
+  const equipment = { carried, buying: { place: market, places, chosen: places.includes(state.market) }, kits: kits.map(k => ({ from: k.from, items: k.items })), bought: gear.spent ? { name: worn.madeFrom ?? worn.name, cost: gear.spent } : null, gold: left, coin, paper: left - coin, levelGold: higher?.gold ?? 0, roll: higher?.roll ?? null, magicItems, forSale };
   // What it all weighs, by the SRD's tables: the gear (and its inverted
   // names, "Clothes, Traveler's" for "Traveler's Clothes"), armor, weapons,
   // tools, ammunition by its bundle ("20 Arrows" from "Arrows | 20 | … |
@@ -2320,7 +2325,7 @@ export function character(book, state) {
   // them it's unknown, not zero.
   const capacity = Number.isFinite(scores.Strength) ? W.carrying.find(r => r.sizes.includes(size)) ?? null : null;
   const load = {
-    items: things.filter(x => x.weight !== null).reduce((n, x) => n + x.weight, 0), coins: left / W.coinsPerPound, unweighed,
+    items: things.filter(x => x.weight !== null).reduce((n, x) => n + x.weight, 0), coins: coin / W.coinsPerPound, unweighed,
     carry: capacity ? scores.Strength * capacity.carry : null, drag: capacity ? scores.Strength * capacity.drag : null,
   };
   // More than the character can carry is the rule's to say ("While dragging,
