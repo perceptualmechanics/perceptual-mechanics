@@ -40,10 +40,12 @@ const BAND_ALPHA = 0.07, BAND_EDGE_ALPHA = 0.25;
 const GLOW_REM = 1, MESH_BANDS = 4, MESH_ALPHA = [0.12, 0.32], FACE_ALPHA = 0.8;
 // An earth end's mark, its radius in CSS pixels.
 const END_MARK = 3;
-// The character's own road, as wide as the Wheel's roads nearly twice over
-// (1.4 CSS px theirs); its course's realms lit the more; the plane its first
-// voyage walked ringed, this far out from its point (CSS px).
-const OWN_ROAD = 2.4, OWN_GLOW = 0.35, WALKED_RING = 7;
+// A character in view leads: its road in the theme's accent, as wide as the
+// Wheel's roads nearly twice over (1.4 CSS px theirs), over a soft glow (a
+// wide faint stroke, cheaper than a canvas shadow's blur); every other road
+// at a third of its strength; its course's realms and the plane its build
+// names lit the more and lettered in the accent.
+const OWN_ROAD = 2.4, OWN_ROAD_GLOW = 9, OWN_ROAD_GLOW_ALPHA = 0.22, OTHER_ROADS = 1 / 3, OWN_GLOW = 0.35;
 const smooth = t => t * t * (3 - 2 * t), clamp01 = t => Math.max(0, Math.min(1, t));
 // How long a turned globe stands still before the map draws it at full
 // resolution again (euphonia.map.js), and the Plenum letters its face again.
@@ -63,6 +65,7 @@ export function createPlenum(canvas, face, rim, { wheel, found, colors, top, onF
   // The character in view: its road, the realms on that road's course, and
   // the realm its first voyage walked (setOwn).
   let own = { road: null, course: new Set(), walked: -1 };
+  const ownsRealm = i => own.course.has(geo.realms[i].name) || i === own.walked;
   // The whole mesh projected once a frame, into a buffer made once.
   const meshLength = geo.patches.reduce((s, p) => s + p.length, 0), mesh = new Float32Array(meshLength);
 
@@ -169,13 +172,20 @@ export function createPlenum(canvas, face, rim, { wheel, found, colors, top, onF
       const road = i < geo.roads.length ? geo.roads[i] : own.road, mine = i === geo.roads.length;
       if (!road || (!mine && road === own.road)) continue;
       project(road.pts, rows);
+      const dim = own.road && !mine ? OTHER_ROADS : 1;
+      if (mine) {
+        ctx.strokeStyle = colors['accent-bright'];
+        ctx.lineWidth = OWN_ROAD_GLOW * dpr; ctx.globalAlpha = OWN_ROAD_GLOW_ALPHA * boundary;
+        path(road.pts); ctx.stroke();
+      }
       ctx.lineWidth = (mine ? OWN_ROAD : 1.4) * dpr;
-      ctx.globalAlpha = mine ? 1 : WHEEL_ROAD_ALPHA + (0.85 - WHEEL_ROAD_ALPHA) * boundary;
+      ctx.globalAlpha = mine ? 1 : dim * (WHEEL_ROAD_ALPHA + (0.85 - WHEEL_ROAD_ALPHA) * boundary);
       path(road.pts); ctx.stroke();
       project(road.inward, rows);
       let e = 0;
       while (e < road.inward.length / 4 - 1 && scratch[e * 4 + 2] < endsAt) e++;
-      if (road.spur) { ctx.globalAlpha = (mine ? 1 : 0.85) * boundary; path(road.inward, e); ctx.stroke(); }
+      if (road.spur) { ctx.globalAlpha = (mine ? 1 : 0.85 * dim) * boundary; path(road.inward, e); ctx.stroke(); }
+      ctx.strokeStyle = colors.signal;
       ends.push({ text: road.earthEnd, x: scratch[e * 4], y: scratch[e * 4 + 1] });
     }
     ctx.globalAlpha = boundary; ctx.fillStyle = colors['heaven-far']; ctx.strokeStyle = colors['signal-text']; ctx.lineWidth = 1.2 * dpr;
@@ -187,15 +197,10 @@ export function createPlenum(canvas, face, rim, { wheel, found, colors, top, onF
     ctx.globalCompositeOperation = 'lighter';
     geo.realms.forEach((r, i) => {
       const [x, y] = names[i].anchors[0], depth = dot(rows[2], r.p) / reach, { light } = lights[i];
-      ctx.globalAlpha = Math.min(1, 0.45 + 0.35 * Math.max(-1, Math.min(1, depth)) * boundary + (own.course.has(r.name) ? OWN_GLOW : 0));
+      ctx.globalAlpha = Math.min(1, 0.45 + 0.35 * Math.max(-1, Math.min(1, depth)) * boundary + (ownsRealm(i) ? OWN_GLOW : 0));
       ctx.drawImage(light, x - light.width / 2, y - light.height / 2);
     });
     ctx.globalCompositeOperation = 'source-over';
-    if (own.walked >= 0) {
-      const [x, y] = names[own.walked].anchors[0];
-      ctx.globalAlpha = 1; ctx.strokeStyle = colors['signal-text']; ctx.lineWidth = 1.2 * dpr;
-      ctx.beginPath(); ctx.arc(x, y, WALKED_RING * dpr, 0, 2 * Math.PI); ctx.stroke();
-    }
     const placed = placeNames(names, nameFrame(canvas.width, canvas.height, paged.view, rem, dpr), n => {
       type(ctx, n.kind);
       return { w: ctx.measureText(n.text).width, h: (n.kind === 'road' ? WHEEL_SMALL_REM : WHEEL_REALM_REM) * rem * dpr * NAME_LINE };
@@ -203,8 +208,9 @@ export function createPlenum(canvas, face, rim, { wheel, found, colors, top, onF
     ctx.textBaseline = 'middle'; ctx.textAlign = 'left';
     for (const n of placed.values()) {
       type(ctx, n.kind);
-      const colour = n.kind === 'road' ? colors['signal-text'] : n.kind === 'middle' ? colors.historic : colors.paper;
-      if (n.kind === 'realm') { ctx.globalAlpha = 1; ctx.fillStyle = lights[n.at].color; ctx.beginPath(); ctx.arc(n.anchors[0][0], n.anchors[0][1], 2 * dpr, 0, 2 * Math.PI); ctx.fill(); }
+      const lead = n.kind === 'realm' ? ownsRealm(n.at) : n.kind === 'road' && n.text === own.road?.name;
+      const colour = lead ? colors['accent-bright'] : n.kind === 'road' ? colors['signal-text'] : n.kind === 'middle' ? colors.historic : colors.paper;
+      if (n.kind === 'realm') { ctx.globalAlpha = 1; ctx.fillStyle = lead ? colour : lights[n.at].color; ctx.beginPath(); ctx.arc(n.anchors[0][0], n.anchors[0][1], 2 * dpr, 0, 2 * Math.PI); ctx.fill(); }
       ctx.globalAlpha = WHEEL_TYPE_ALPHA + (1 - WHEEL_TYPE_ALPHA) * boundary;
       ctx.strokeStyle = ctx.fillStyle = colour;
       if (n.far) {

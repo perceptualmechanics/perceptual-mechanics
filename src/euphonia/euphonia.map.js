@@ -727,9 +727,12 @@ export async function initMap(stage) {
       const [x, y] = project([p.lon, p.lat]), { w, h } = g.circleSizes[k];
       boxes.push({ circle: k, x: x + w / 2, y: y - h / 2, ...g.circleSizes[k], claim: -1 });
     });
-    // The book's names.
+    // The book's names, and they too give way while the Plenum letters the
+    // whole world's face (as it does once the mount stands whole); under the
+    // glass the Plenum recedes and they come back.
+    const faceLettered = plenum.flat < 1 && recede() === 1;
     lettered.forEach(({ at: p, region: r, sea }, k) => {
-      if (!r || g.zoom < regionZoom(r) || !faces(v, p)) { g.bookNames[k].hidden = true; return; }
+      if (!r || faceLettered || g.zoom < regionZoom(r) || !faces(v, p)) { g.bookNames[k].hidden = true; return; }
       const [x, y] = project([p.lon, p.lat]), { w, h } = g.bookNameSizes[k];
       // Seaward: the side of the town the sea lies on, east or west, which
       // on the globe's face is always right or left however it turns.
