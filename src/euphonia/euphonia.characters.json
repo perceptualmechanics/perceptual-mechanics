@@ -2,10 +2,10 @@
  "provenance": {
   "source": "Euphonia.md",
   "master": "~/Documents/euphonia/Euphonia.md",
-  "sha256": "af218ba73386740b785cb3d6750c4a44fe234e26bc8c15c2c3ba6cf3def2fae9",
-  "modified": "2026-11-29T12:46:27-05:00",
+  "sha256": "c98672984f45f2efb881711c3ae3936f4b2d2cf4dbc1e97b0ff7ed93a0ce4c28",
+  "modified": "2026-11-29T18:42:10-05:00",
   "exporter": "class-kit/site_export.py",
-  "exporter_version": 42,
+  "exporter_version": 43,
   "rules": {
    "banned": [
     "eladrin",
@@ -586,6 +586,343 @@
   "species_and_people": {
    "text": "Every species takes its traits as written; the setting supplies where it comes from and what 1668 makes of it. Pick the species, then the people: where the family comes from, what that place calls them and what it thinks of them. The trouble comes with the country. The lore behind each is in Peoples.",
    "where": "The Setting, Characters, Species and People"
+  },
+  "gaming_sets": {
+   "where": "The Setting, Characters, Games of 1668",
+   "text": "A Gaming Set is one kind of game. Wherever a rule gives you a Gaming Set of your choice, any game below is a kind you can choose. A set costs and weighs what the core rules' set in the As column does. The core rules' dice and playing cards are here as they are; their dragonchess is chess, and their three-dragon ante is any game played with a deck of playing cards. A game's other names (Also) are the same kind: a sheet can call a seed board *ayò* or *bao*.",
+   "kinds": [
+    {
+     "name": "Dice",
+     "also": [
+      {
+       "name": "hazard",
+       "people": "English"
+      }
+     ],
+     "regions": [],
+     "everywhere": true,
+     "as": "Dice",
+     "note": "Every alehouse and every army plays dice. Hazard, London's game, has a vocabulary of its own; Cotton's *Compleat Gamester* will print its rules in 1674"
+    },
+    {
+     "name": "Knucklebones",
+     "also": [
+      {
+       "name": "shagai",
+       "people": "Mongol"
+      },
+      {
+       "name": "asyk",
+       "people": "Kazakh"
+      }
+     ],
+     "regions": [
+      "The Steppe and the North"
+     ],
+     "everywhere": true,
+     "as": "Dice",
+     "note": "A sheep's ankle bones, thrown like dice or flicked across a felt; on the steppe they tell fortunes too"
+    },
+    {
+     "name": "Playing cards",
+     "also": [
+      {
+       "name": "piquet",
+       "people": null
+      },
+      {
+       "name": "lansquenet",
+       "people": null
+      },
+      {
+       "name": "brelan",
+       "people": null
+      },
+      {
+       "name": "basset",
+       "people": null
+      },
+      {
+       "name": "ombre",
+       "people": null
+      },
+      {
+       "name": "hombre",
+       "people": null
+      }
+     ],
+     "regions": [
+      "Europe"
+     ],
+     "everywhere": false,
+     "as": "Playing cards",
+     "note": "The French court plays for ruinous stakes, and the king likes it that way; ombre, Spain's trick-taking game for three, is spreading"
+    },
+    {
+     "name": "Ganjifa",
+     "also": [
+      {
+       "name": "ganjifeh",
+       "people": "Persian"
+      }
+     ],
+     "regions": [
+      "India",
+      "The Ottomans, Persia and the Horn"
+     ],
+     "everywhere": false,
+     "as": "Playing cards",
+     "note": "Round painted cards in eight suits or more; a fine deck is a gift for a prince"
+    },
+    {
+     "name": "Leaf cards",
+     "also": [
+      {
+       "name": "madiao",
+       "people": null
+      }
+     ],
+     "regions": [
+      "East and Southeast Asia"
+     ],
+     "everywhere": false,
+     "as": "Playing cards",
+     "note": "China's narrow paper cards; moralists blame the craze for the fall of the Ming"
+    },
+    {
+     "name": "Chess",
+     "also": [
+      {
+       "name": "shatranj",
+       "people": "Persian"
+      },
+      {
+       "name": "satranç",
+       "people": "Turkish"
+      }
+     ],
+     "regions": [
+      "Europe",
+      "The Ottomans, Persia and the Horn",
+      "India"
+     ],
+     "everywhere": false,
+     "as": "Dragonchess",
+     "note": "Every court from Paris to Delhi plays it, each with its own pieces and rules"
+    },
+    {
+     "name": "Xiangqi",
+     "also": [],
+     "regions": [
+      "East and Southeast Asia"
+     ],
+     "everywhere": false,
+     "as": "Dragonchess",
+     "note": "China's chess, played on the points of a board split by a river"
+    },
+    {
+     "name": "Weiqi",
+     "also": [
+      {
+       "name": "go",
+       "people": "Japanese"
+      }
+     ],
+     "regions": [
+      "East and Southeast Asia"
+     ],
+     "everywhere": false,
+     "as": "Dragonchess",
+     "note": "A Chinese gentleman's art. Japan's shogunate pays stipends to houses of professional go players, who play before the shogun"
+    },
+    {
+     "name": "Backgammon",
+     "also": [
+      {
+       "name": "tavla",
+       "people": "Turkish"
+      },
+      {
+       "name": "nard",
+       "people": "Persian"
+      },
+      {
+       "name": "tables",
+       "people": "English"
+      },
+      {
+       "name": "trictrac",
+       "people": "French"
+      }
+     ],
+     "regions": [
+      "Europe",
+      "The Ottomans, Persia and the Horn"
+     ],
+     "everywhere": false,
+     "as": "Dragonchess",
+     "note": "Istanbul's coffeehouses play it from noon to night, which the authorities find suspicious"
+    },
+    {
+     "name": "Chaupar",
+     "also": [
+      {
+       "name": "pachisi",
+       "people": null
+      }
+     ],
+     "regions": [
+      "India"
+     ],
+     "everywhere": false,
+     "as": "Dragonchess",
+     "note": "Cowrie shells for dice, on a cross-shaped board; tradition says Akbar played on a courtyard board with people as the pieces"
+    },
+    {
+     "name": "Seed board",
+     "also": [
+      {
+       "name": "ayò",
+       "people": "Yoruba"
+      },
+      {
+       "name": "adji",
+       "people": "Fon"
+      },
+      {
+       "name": "oware",
+       "people": "Akan"
+      },
+      {
+       "name": "kiela",
+       "people": "Mbundu"
+      },
+      {
+       "name": "bao",
+       "people": "Swahili"
+      },
+      {
+       "name": "tsoro",
+       "people": "Shona"
+      },
+      {
+       "name": "mangala",
+       "people": "Turkish"
+      },
+      {
+       "name": "manqala",
+       "people": "Arabic"
+      }
+     ],
+     "regions": [
+      "West and Central Africa",
+      "Mutapa and the Indian Ocean",
+      "The Ottomans, Persia and the Horn"
+     ],
+     "everywhere": false,
+     "as": "Dragonchess",
+     "note": "Rows of pits and a handful of seeds, two rows deep in the west and four in the east; a quick player counts the whole board in a glance"
+    },
+    {
+     "name": "The peach-stone game",
+     "also": [
+      {
+       "name": "the bowl game",
+       "people": null
+      }
+     ],
+     "regions": [
+      "The Americas"
+     ],
+     "everywhere": false,
+     "as": "Dice",
+     "note": "The Haudenosaunee shake six stones, burnt black on one side, in a wooden bowl; at Midwinter it is played as a ceremony, one half of the nation against the other"
+    },
+    {
+     "name": "Patolli",
+     "also": [],
+     "regions": [
+      "The Americas"
+     ],
+     "everywhere": false,
+     "as": "Dice",
+     "note": "A Mexica game of beans and a cross-shaped board, played for high stakes; the Spanish tried to stamp it out. By default it lives on quietly in the villages; where the Americas' pantheons have fared better in your campaign, it's played openly"
+    },
+    {
+     "name": "Lafo",
+     "also": [],
+     "regions": [
+      "Oceania"
+     ],
+     "everywhere": false,
+     "as": "Dragonchess",
+     "note": "Tonga's game of discs slid along a mat"
+    }
+   ],
+   "srd": [
+    {
+     "name": "Dice",
+     "book": "Dice"
+    },
+    {
+     "name": "Dragonchess",
+     "book": "Chess"
+    },
+    {
+     "name": "Playing cards",
+     "book": "Playing cards"
+    },
+    {
+     "name": "Three-Dragon Ante",
+     "book": "Playing cards"
+    }
+   ],
+   "accept": [
+    "Dice",
+    "Dragonchess",
+    "Playing cards",
+    "Three-Dragon Ante",
+    "hazard",
+    "Knucklebones",
+    "shagai",
+    "asyk",
+    "piquet",
+    "lansquenet",
+    "brelan",
+    "basset",
+    "ombre",
+    "hombre",
+    "Ganjifa",
+    "ganjifeh",
+    "Leaf cards",
+    "madiao",
+    "Chess",
+    "shatranj",
+    "satranç",
+    "Xiangqi",
+    "Weiqi",
+    "go",
+    "Backgammon",
+    "tavla",
+    "nard",
+    "tables",
+    "trictrac",
+    "Chaupar",
+    "pachisi",
+    "Seed board",
+    "ayò",
+    "adji",
+    "oware",
+    "kiela",
+    "bao",
+    "tsoro",
+    "mangala",
+    "manqala",
+    "The peach-stone game",
+    "the bowl game",
+    "Patolli",
+    "Lafo"
+   ]
   }
  }
 }

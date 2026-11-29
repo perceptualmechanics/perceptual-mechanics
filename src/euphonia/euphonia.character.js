@@ -43,6 +43,26 @@ export function languageNotes(paragraphs) {
 const OPEN_CHOICE = /^(?:Choose|Name|Say how|Roll a|Increase one)\b/;
 const NUMBERS = ['zero', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten'];
 const number = s => (s === '—' || s === '–' || s === undefined ? 0 : Number(String(s).replace(/[,+]/g, '').replace('−', '-')));
+// A name as it's matched: case and accents aside, so "ayo" finds "ayò".
+const folded = x => x.normalize('NFD').replace(/\p{M}/gu, '').toLowerCase();
+
+// The Gaming Sets the book allows, from Characters, Games of 1668: each kind
+// by its name and the names it also goes by (each with its people), and the
+// core rules' four under the kind the book makes of each. Each costs and
+// weighs what the core rules' set it plays as does. The book's accept list
+// is every name given here, and the two must agree.
+function gamingSetsOf(games, srdSet) {
+  const goods = name => srdSet.variant_goods.find(v => folded(v.name) === folded(name)) ?? (() => { throw new Error(`Games of 1668: no core rules' Gaming Set "${name}" to cost and weigh as`); })();
+  const all = [
+    ...games.srd.map(g => ({ name: g.name, kind: g.book, as: g.name, people: null, core: true })),
+    ...games.kinds.flatMap(k => [{ name: k.name, kind: k.name, as: k.as, people: null, core: false }, ...k.also.map(a => ({ name: a.name, kind: k.name, as: k.as, people: a.people, core: false }))]),
+  ].filter((g, i, list) => list.findIndex(o => folded(o.name) === folded(g.name)) === i).map(g => ({ ...g, cost: goods(g.as).cost, weight: goods(g.as).weight }));
+  const given = new Set(all.map(g => folded(g.name))), accepted = new Set(games.accept.map(folded));
+  const off = [...given].filter(n => !accepted.has(n)).concat([...accepted].filter(n => !given.has(n)));
+  if (off.length) throw new Error(`Games of 1668: the accept list and the kinds disagree on ${off.join(', ')}`);
+  for (const k of games.kinds) if (!games.srd.some(g => folded(g.name) === folded(k.as))) throw new Error(`Games of 1668: ${k.name} plays as "${k.as}", not one of the core rules' sets`);
+  return all;
+}
 const list = s => s.replace(/\*/g, '').split(/,\s*(?:or\s+|and\s+)?|\s+(?:or|and)\s+/).map(x => x.trim()).filter(Boolean);
 const trait = (c, name) => c.traits.find(t => t.trait === name)?.value ?? '';
 // What a feature says a firearm is ("A firearm is a Pistol, a Musket or a
@@ -228,6 +248,9 @@ function bookSpecies(sp) {
 // weapons.
 export function rulebook(srd, euphonia, setting, added, goods) {
   const skills = srd.tables.skills.map(r => r.Skill);
+  // The SRD's tools, its Gaming Set's variants the book's games.
+  const gamingSets = gamingSetsOf(setting.data.gaming_sets, srd.tools.find(t => t.name === 'Gaming Set'));
+  const tools = srd.tools.map(t => (t.name === 'Gaming Set' ? { ...t, variants: gamingSets.map(g => g.name), variant_goods: gamingSets.map(g => ({ name: g.name, cost: g.cost, weight: g.weight })) } : t));
   const modifiers = srd.tables.ability_modifiers.map(r => {
     const [lo, hi = lo] = r.Score.split('–').map(Number);
     return { lo, hi, mod: number(r.Modifier) };
@@ -393,12 +416,12 @@ export function rulebook(srd, euphonia, setting, added, goods) {
       ...srd.gear.filter(g => g.cost !== null).map(g => ({ name: g.name, kind: 'Adventuring Gear', cost: g.cost })),
       ...Object.entries(srd.forms).flatMap(([item, forms]) => forms.map(f => ({ name: `${item} (${f.name})`, kind: 'Adventuring Gear', cost: f.cost }))),
       ...srd.ammunition.map(a => ({ name: a.name, kind: 'Ammunition', cost: a.cost, bundle: a.amount })),
-      ...srd.tools.flatMap(t => (t.variant_goods ? t.variant_goods.map(v => ({ name: `${t.name} (${v.name})`, kind: 'Tools', cost: v.cost, weight: v.weight })) : [{ name: t.name, kind: 'Tools', cost: t.cost }])),
+      ...tools.flatMap(t => (t.variant_goods ? t.variant_goods.map(v => ({ name: `${t.name} (${v.name})`, kind: 'Tools', cost: v.cost, weight: v.weight })) : [{ name: t.name, kind: 'Tools', cost: t.cost }])),
     ].filter(x => x.cost !== null),
     weights: { gear: srd.gear, ammunition: srd.ammunition, forms: srd.forms, coinsPerPound: srd.coins_per_pound, carrying: srd.carrying, overloaded: srd.overloaded },
     attacks: srd.attacks,
     backgroundIncreases: srd.ability_scores.background,
-    species: [...srd.species, ...(setting.data.book_species ?? []).map(bookSpecies)], feats: srd.feats, armor: srd.armor, weapons: srd.weapons, tools: srd.tools, beasts: srd.beasts, languages: srd.languages, classes,
+    species: [...srd.species, ...(setting.data.book_species ?? []).map(bookSpecies)], feats: srd.feats, armor: srd.armor, weapons: srd.weapons, tools, gamingSets, beasts: srd.beasts, languages: srd.languages, classes,
     classGear: classGearRules(goods.class_gear), speciesAndPeople: setting.data.species_and_people.text,
     backgrounds: [...srd.backgrounds.map(b => ({ ...b, source: 'SRD 5.2.1' })), ...setting.data.backgrounds.map(b => ({ ...b, source: 'Euphonia' }))]
       .map(b => ({ ...b, packages: packagesOf(b.equipment, b.name) })),
@@ -1085,7 +1108,7 @@ export function character(book, state) {
   // choice. Expertise with tools: "Choose two of your tool proficiencies".
   const toolBook = book.tools ?? [];
   const concrete = toolBook.flatMap(t => (t.variants ? t.variants.map(v => `${t.name} (${v})`) : [t.name]));
-  const norm = x => x.replace(/'/g, '’').replace(/^(?:the|a|an) /i, '').trim().toLowerCase();
+  const norm = x => folded(x.replace(/'/g, '’').replace(/^(?:the|a|an) /i, '').trim());
   const toolNamed = x => concrete.find(t => norm(t) === norm(x)) ?? null;
   const classTools = name => {
     const t = book.classNamed(name)?.traits.find(x => x.trait === 'Tool Proficiencies')?.value ?? '';
@@ -1139,7 +1162,8 @@ export function character(book, state) {
       x = { count: 1, from: instead, replaces: x };
     }
     const k = `${key}${parts.length > 1 ? ` ${i + 1}` : ''}${x.replaces ? ` instead of ${x.replaces}` : ''}`;
-    const got = (state.tools?.[k] ?? []).filter(t => x.from.includes(t));
+    // A build may name a tool in any case, with or without its accents.
+    const got = (state.tools?.[k] ?? []).map(t => toolNamed(t) ?? t).filter(t => x.from.includes(t));
     toolChoices.push({ key: k, label: x.replaces ? `${label}, instead of ${x.replaces}` : label, count: x.count, from: x.from, chosen: got });
     if (got.length !== x.count) fail(`tools:${k}`, x.ask ?? `Choose ${x.count} tool${x.count === 1 ? '' : 's'} for ${label}.`, got.length < x.count);
     for (const t of got) ownTool(t, label);
