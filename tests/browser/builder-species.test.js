@@ -65,7 +65,7 @@ describe.each([['phone', PHONE], ['desktop', DESKTOP]])('the books\' species on 
 
     test('before choosing, it says where it comes from', async () => {
       const about = await page.evaluate(name => [...document.querySelectorAll('.b-about')].find(d => d.textContent.includes(`${name}:`))?.textContent ?? '', sp.name);
-      expect(about).toMatch(/From A Player.s Companion, Species/);
+      expect(about).toContain(`From ${sp.where}.`); // e.g. "From A Player's Companion, Species."
     });
 
     test('axe finds no problems with the species notes and traits open', async () => {
