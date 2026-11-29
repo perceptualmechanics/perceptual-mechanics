@@ -14,7 +14,7 @@ import { fromScreen, palette, drawWheel, drawFills, drawLines, drawMarks, drawMo
 import { viewOf, covers, EXTENT, EYE, clampEye } from './euphonia.mount.js';
 import { moonAt } from './euphonia.moon.js';
 import { createAmbient, REALM_REACH_REM } from './euphonia.ambient.js';
-import { createPlenum, FLAT_STAGES } from './euphonia.plenum.ambient.js';
+import { createPlenum, FLAT_STAGES, SETTLE_MS } from './euphonia.plenum.ambient.js';
 import { PLENUM_GLOBE } from './euphonia.plenum.js';
 import { lastSeen } from './euphonia.seer.js';
 import { THEMES } from './euphonia.themes.js';
@@ -571,7 +571,7 @@ export async function initMap(stage) {
   // to the display's frames). Then it turns at the CSS pixel's resolution, a
   // quarter the pixels, and is drawn at full resolution again once it has
   // been still for SETTLE_MS; each full frame measures the cost again.
-  const FRAME_MS = 1000 / 60, SETTLE_MS = 150;
+  const FRAME_MS = 1000 / 60;
   let turned = '', lastTurn = -Infinity, slow = false, settle = 0;
 
   function render() {
@@ -607,8 +607,10 @@ export async function initMap(stage) {
       ambient.setFrame({ view: framed, rim: g.rim, dpr: g.dpr, rem: g.rem, wheel: g.wheel });
       g.wheelKey = framing;
     }
-    const cv = cssView();
-    plenum.setGlobe({ cx: cv.cx * g.dpr, cy: cv.cy * g.dpr, k: cv.k * g.dpr });
+    // The Plenum turns and zooms with the globe, set on the earth at the
+    // theme's home.
+    const cv = cssView(), at = home();
+    plenum.setGlobe({ cx: cv.cx * g.dpr, cy: cv.cy * g.dpr, k: cv.k * g.dpr, lon0: g.lon0, lat0: g.eye, homeLon: at.lon0, homeLat: at.eye });
     // Keyed on where the globe is drawn, its centre and scale, so whatever
     // moves it (a phone's sheet rising or settling among them) redraws it.
     const key = `${turn}|${v.cx}|${v.cy}|${v.k}|${v.width}x${v.height}`, based = key !== g.baseKey;

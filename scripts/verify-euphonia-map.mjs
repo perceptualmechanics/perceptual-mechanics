@@ -673,38 +673,57 @@ export function verifyEuphoniaMap({ mount = mounting, world = worldData(), fixtu
   let realmNearest = Infinity;
   for (let i = 0; i < P.TURN_SAMPLES; i++) { const rows = P.plenumRows(P.turnAt(i)); for (const r of geo.realms) realmNearest = Math.min(realmNearest, WHEEL_REALMS * Math.hypot(P.dot(rows[0], r.p), P.dot(rows[1], r.p)) / reach); }
   if (realmNearest <= outermost) fail(`the Plenum: a realm comes within the boundary's last layer (${realmNearest.toFixed(3)} of ${outermost.toFixed(3)})`);
-  // Its names, framed as the page frames them with the world stepped back, at
-  // the Wheel's window sizes, through a whole turn: none over another, the
-  // mount or the window's edge; on a desktop's window every one placed in
-  // every frame. On the world's face, no two names' glyphs within a line.
+  // Its names, framed as the page frames them with the world stepped back,
+  // at the Wheel's window sizes, as it turns with the globe (every meridian,
+  // eyes from pole to pole) and in its own hidden plane: none over another,
+  // the mount or the window's edge. A turning shape sometimes brings two
+  // realms into line, and then a name waits, as the Wheel's do above a
+  // phone's open sheet: in a window wider than tall, none ever does; in one
+  // taller than wide, at most two at once (measured worst: one at 768x900,
+  // two on a phone). How long the longest waits is reported, not held: it
+  // depends on how finely the turn is sampled, and its worst is a phone
+  // looking straight down at a pole. On the world's face, no two names'
+  // glyphs within a line, on the sphere, so no turn can bring them together.
   const remOf = kind => (kind === 'road' ? WHEEL_SMALL_REM : WHEEL_REALM_REM), NAME_W = (t, kind) => t.length * NAME_EM * remOf(kind) * REM;
-  let plenumFrames = 0, faceLettered = 0;
+  const MERIDIANS = Array.from({ length: 12 }, (_, i) => 30 * i), EYES_SEEN = [-90, -45, 0, mounting.EYE, 45, 90], OWN_TURNS = 24, MOST_WAITING = 2;
+  let plenumFrames = 0, faceLettered = 0, waitedMost = 0, waitedLongest = 0;
   for (const [W, H] of sizes) for (const dpr of [1, 2]) {
     const m = REALM_REACH_REM * REM, f = P.PLENUM_GLOBE * Math.min(W - 2 * m, H - 2 * m) / (2 * mounting.MERIDIAN.outer);
     const view = { cx: W / 2 * dpr, cy: H / 2 * dpr, k: f * dpr }, frame = { view, rim: { x: (W / 2 - m) / f, y: (H / 2 - m) / f }, origin: mounting.MERIDIAN.outer };
-    const kept = new Map(), all = geo.realms.length + 1 + geo.roads.length;
-    for (let i = 0; i < P.TURN_SAMPLES; i++) {
-      const names = P.plenumNames(geo, found, P.plenumRows(P.turnAt(i)), frame, reach, WHEEL_REALMS, 0);
-      const got = [...P.placeNames(names, P.nameFrame(W * dpr, H * dpr, view, REM, dpr), n => ({ w: NAME_W(n.text, n.kind) * dpr, h: remOf(n.kind) * REM * dpr * NAME_LINE }), kept).values()];
-      plenumFrames++;
-      if (W >= 768 && got.length !== all) fail(`the Plenum at ${W}x${H}, turned ${(P.turnAt(i) / RAD).toFixed(0)}°: ${got.length} of ${all} names placed`);
-      got.forEach((n, j) => {
-        const { l, r, t, b } = n.box, near = Math.hypot(Math.max(l, Math.min(view.cx, r)) - view.cx, Math.max(t, Math.min(view.cy, b)) - view.cy);
-        if (l < 0 || r > W * dpr || t < 0 || b > H * dpr) fail(`the Plenum at ${W}x${H}: ${n.text} leaves the window`);
-        if (near < mounting.MERIDIAN.outer * view.k) fail(`the Plenum at ${W}x${H}: ${n.text} runs under the mount`);
-        for (const o of got.slice(j + 1)) if (l < o.box.r && o.box.l < r && t < o.box.b && o.box.t < b) fail(`the Plenum at ${W}x${H}: ${n.text} is over ${o.text}`);
-      });
+    // Every turn of the globe at one density; the second repeats its
+    // geometry, so it takes the home view.
+    for (const lon of dpr === 1 ? MERIDIANS : [0]) for (const lat0 of dpr === 1 ? EYES_SEEN : [mounting.EYE]) {
+      const kept = new Map(), waiting = new Map();
+      for (let i = 0; i < OWN_TURNS; i++) {
+        const own = 2 * Math.PI * i / OWN_TURNS, rows = P.withGlobe(P.plenumRows(own), { lon0: lon, lat0 }, 0);
+        const names = P.plenumNames(geo, found, rows, frame, reach, WHEEL_REALMS, 0);
+        const placed = P.placeNames(names, P.nameFrame(W * dpr, H * dpr, view, REM, dpr), n => ({ w: NAME_W(n.text, n.kind) * dpr, h: remOf(n.kind) * REM * dpr * NAME_LINE }), kept), got = [...placed.values()];
+        plenumFrames++;
+        const where = `the Plenum at ${W}x${H}, the globe facing ${lon}°, ${lat0}°, turned ${(own / RAD).toFixed(0)}°`;
+        const lost = names.filter(n => !placed.has(n.text)).map(n => n.text);
+        for (const n of names) waiting.set(n.text, placed.has(n.text) ? 0 : (waiting.get(n.text) ?? 0) + 1);
+        const longest = Math.max(...waiting.values());
+        waitedMost = Math.max(waitedMost, lost.length); waitedLongest = Math.max(waitedLongest, longest);
+        if (W >= H && lost.length) fail(`${where}: ${lost.join(', ')} not placed`);
+        if (lost.length > MOST_WAITING) fail(`${where}: ${lost.length} names wait at once (${lost.join(', ')})`);
+        got.forEach((n, j) => {
+          const { l, r, t, b } = n.box, near = Math.hypot(Math.max(l, Math.min(view.cx, r)) - view.cx, Math.max(t, Math.min(view.cy, b)) - view.cy);
+          if (l < 0 || r > W * dpr || t < 0 || b > H * dpr) fail(`${where}: ${n.text} leaves the window`);
+          if (near < mounting.MERIDIAN.outer * view.k) fail(`${where}: ${n.text} runs under the mount`);
+          for (const o of got.slice(j + 1)) if (l < o.box.r && o.box.l < r && t < o.box.b && o.box.t < b) fail(`${where}: ${n.text} is over ${o.text}`);
+        });
+      }
     }
     // Small capitals, measured as the Wheel's realms are above.
     const glyphs = (text, px) => [...text].map(() => px * NAME_EM * 0.72);
-    const fit = P.faceFit(P.faceNames(found), view.k, dpr, glyphs, px => found.roads.reduce((sum, r) => sum + glyphs(r.earthEnd, px * 0.92).reduce((x, y) => x + y, 0) + px, 0));
+    const fit = P.faceFit(P.faceNames(found, mounting.EYE), view.k, dpr, glyphs, px => found.roads.reduce((sum, r) => sum + glyphs(r.earthEnd, px * 0.92).reduce((x, y) => x + y, 0) + px, 0));
     const face = [];
-    for (const n of fit.list) P.onSphere(n.x, n.y, n.heading, glyphs(n.text, fit.size).map(w => w / view.k)).forEach(gl => { if (gl.p[2] >= P.FACING) face.push([n.text, view.k * gl.p[0], view.k * gl.p[1]]); });
+    for (const n of fit.list) P.onGreatCircle(n.c, n.t, glyphs(n.text, fit.size).map(w => w / view.k)).forEach(gl => face.push([n.text, ...gl.p.map(v => view.k * v)]));
     const clash = P.clashes(face, fit.size);
     if (clash.length) fail(`the Plenum at ${W}x${H}: on the world's face, ${clash[0]} meet`);
     if (fit.list.length) faceLettered++;
   }
-  plenumSummary = (`the Plenum at degree ${found.degree}; ${geo.realms.length} realms on the surface within ${surfaceWorst.toExponential(0)}, shadows within ${bearingWorst.toExponential(0)}° of their bearings; ${found.roads.length} roads lifted, arriving within ${arrivalWorst.toExponential(1)}; ${boundaryPlanes.length} planes on the boundary, no realm within it (nearest ${(realmNearest / outermost).toFixed(2)}× its depth); names held through ${plenumFrames} frames, the face lettered at ${faceLettered} of ${sizes.length * 2} sizes`);
+  plenumSummary = (`the Plenum at degree ${found.degree}; ${geo.realms.length} realms on the surface within ${surfaceWorst.toExponential(0)}, shadows within ${bearingWorst.toExponential(0)}° of their bearings; ${found.roads.length} roads lifted, arriving within ${arrivalWorst.toExponential(1)}; ${boundaryPlanes.length} planes on the boundary, no realm within it (nearest ${(realmNearest / outermost).toFixed(2)}× its depth); names held through ${plenumFrames} frames as the globe turns (at most ${waitedMost} waiting at once, none for more than ${waitedLongest} of ${OWN_TURNS} steps), the face lettered at ${faceLettered} of ${sizes.length * 2} sizes`);
   }
 
   const log = problems.length
