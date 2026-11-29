@@ -2,8 +2,8 @@
  "provenance": {
   "source": "Euphonia.md",
   "master": "~/Documents/euphonia/Euphonia.md",
-  "sha256": "c38227678dbd281aa44cf15c56144ab2eca65504b0236b98807f196c634f3bf7",
-  "modified": "2026-11-25T11:50:12-05:00",
+  "sha256": "188dfdf9775ed6e0a9eac4705cf0257ddaae121b78e60cec60f5096b29553cb7",
+  "modified": "2026-11-28T19:56:45-05:00",
   "exporter": "class-kit/site_export.py",
   "exporter_version": 42,
   "rules": {
@@ -556,7 +556,7 @@
     },
     "turn": [
      "Initiative: First Through the Door (Ease), onto the stage",
-     "Bonus Action: The Mask, the Captain or Harlequin",
+     "Bonus Action: The Mask, the Captain or the Acrobat",
      "Action: the telling stick, with his Telling Cut on a hit; or Vicious Mockery",
      "Reaction: Not a Hair Out of Place, or The Riposte (Ease)"
     ],
@@ -6958,7 +6958,7 @@
     },
     "turn": [
      "Initiative: Alert, or First Through the Door (Ease)",
-     "Bonus Action: The Mask, Columbine or the Pedant",
+     "Bonus Action: The Mask, the Maid or the Pedant",
      "Action: the smallsword, with her Telling Cut on a hit",
      "Reaction: Not a Hair Out of Place, or The Riposte (Ease)"
     ],
@@ -7495,7 +7495,7 @@
     },
     "turn": [
      "Initiative: First Through the Door (Ease), onto her horse",
-     "Bonus Action: The Mask, Harlequin, fast and impossible to pin down",
+     "Bonus Action: The Mask, the Acrobat, fast and impossible to pin down",
      "Action: Vicious Mockery, a verse no one forgets; or the knife, with her Telling Cut on a hit",
      "Reaction: Not a Hair Out of Place, or The Riposte (Ease)"
     ],
@@ -15362,7 +15362,7 @@
     },
     "turn": [
      "Initiative: First Through the Door (Ease), between the two who are about to fight",
-     "Bonus Action: The Mask, the Captain or Harlequin",
+     "Bonus Action: The Mask, the Captain or the Acrobat",
      "Action: Command (\"Sit.\"), or the staff, with her Telling Cut on a hit",
      "Reaction: Not a Hair Out of Place, or The Riposte (Ease)"
     ],
@@ -20215,7 +20215,7 @@
     },
     "turn": [
      "Initiative: First Through the Door (Ease), toward whoever is about to be mocked",
-     "Bonus Action: The Mask, Harlequin or the Captain",
+     "Bonus Action: The Mask, the Acrobat or the Captain",
      "Action: Vicious Mockery, or the club, with her Telling Cut on a hit",
      "Reaction: Not a Hair Out of Place, or The Riposte (Ease)"
     ],
