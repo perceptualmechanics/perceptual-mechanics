@@ -867,8 +867,11 @@ export function verifyEuphoniaBuilder({ engine = defaultEngine, srd = read('srd'
   // doesn't stack with the others': the larger of those carried counts.
   const focusBonus = m => (m.item.name === 'Atlas of Roads' ? rated('Atlas of Roads', m.rarity) : +(m.item.text.match(/a \+(\d+) bonus to spell attack rolls and to the saving throw DCs/)?.[1] ?? 0));
   const foci = revelator17?.equipment.magicItems.filter(m => ['Atlas of Roads', 'The Inked Wheel', "Walker's Spear"].includes(m.item?.name) && !revelator17.unattuned.includes(m.item.name)) ?? [];
-  if (!(foci.length > 1 && revelator17.unattuned && seer.dc === srd.attacks.spell_save_dc_base + revelator17.mod.Wisdom + revelator17.bonus + Math.max(...foci.map(focusBonus)) && revelator17.unattuned.length === Math.max(0, needing - srd.attunement_max)))
-    fail(`a Revelator 17's items: ${JSON.stringify({ foci: foci.map(m => m.item.name), dc: seer?.dc, unattuned: revelator17?.unattuned })}`);
+  // Walker's Strides raises the DC on its own, beside any focus: "Your spell
+  // save DC and spell attack modifier each increase by 2".
+  const itemRaise = revelator17?.equipment.magicItems.filter(m => !revelator17.unattuned.includes(m.item?.name)).reduce((t, m) => t + +(m.item?.text.match(/spell save DC and spell attack \w+ each increase by (\d+)/)?.[1] ?? 0), 0) ?? 0;
+  if (!(foci.length > 1 && itemRaise > 0 && revelator17.unattuned && seer.dc === srd.attacks.spell_save_dc_base + revelator17.mod.Wisdom + revelator17.bonus + Math.max(...foci.map(focusBonus)) + itemRaise && revelator17.unattuned.length === Math.max(0, needing - srd.attunement_max)))
+    fail(`a Revelator 17's items: ${JSON.stringify({ foci: foci.map(m => m.item.name), itemRaise, dc: seer?.dc, unattuned: revelator17?.unattuned })}`);
   // The Walker's Spear, held to the same character's plain Spear: "a +3 bonus to attack and damage rolls".
   const walkers = hitOf(revelator17, "Walker's Spear (Spear)"), plainSpear = hitOf(revelator17, 'Spear'), walkersN = +items.items.find(i => i.name === "Walker's Spear").text.match(/a \+(\d+) bonus to attack and damage rolls/)[1];
   if (!(walkers?.bonus === plainSpear?.bonus + walkersN && walkers.damage === plainSpear.damage.replace(/\+ (\d+)/, (_, d) => `+ ${+d + walkersN}`))) fail(`the Walker's Spear: ${JSON.stringify(walkers)} beside ${JSON.stringify(plainSpear)}`);

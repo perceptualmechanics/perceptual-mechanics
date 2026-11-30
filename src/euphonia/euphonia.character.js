@@ -530,7 +530,7 @@ const ITEM_WEAPON = /(?:grants|You have|You gain) a \+(\d+) bonus to attack (?:r
 const ITEM_WEAPON_RATED = /bonus to attack and damage rolls made with this magic weapon, determined by its rarity/;
 const ITEM_CASTING = /(?:a \+(\d+) bonus|a bonus(?:, determined by the item[’']s rarity,)?) to (?:spell attack rolls and to the saving throw DCs|the attack rolls and saving throw DCs|attack rolls with [^.]+?, and to the spell attack rolls and spell save DCs) of your (\w+) spells/;
 const ITEM_CASTING_ANY = /a \+(\d+) bonus to spell attack rolls\b(?! and)/;
-const ITEM_CASTING_BOTH = /Your spell save DC and spell attack bonus each increase by (\d+)/;
+const ITEM_CASTING_BOTH = /Your spell save DC and spell attack (?:bonus|modifier) each increase by (\d+)/;
 const ITEM_FEATURE_ATTACK = /to attack rolls with the ([\w ]+?), /;
 
 // A character, worked out. `state` is the choices, as the builder saves them;
