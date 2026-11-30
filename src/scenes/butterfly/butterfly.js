@@ -5,6 +5,7 @@ import {
   sceneChromeRoot,
 } from '../../utils/sceneKit.js';
 import { BUTTERFLY } from './butterfly.text.js';
+import { ringTrail, pushPoint, trailWindow, trailWrites } from './butterfly.trail.js';
 import butterflyHtml from './butterfly.html?raw';
 import './butterfly.css';
 
@@ -162,39 +163,41 @@ export function createButterfly(container, { preview = false } = {}) {
   const root = new THREE.Group();
   scene.add(root);
 
-  const trails = TRAJECTORIES.map(traj => {
-    const posArray = new Float32Array(MAX_PTS * 3);
-    const colArray = new Float32Array(MAX_PTS * 3);
-    const geo = new THREE.BufferGeometry();
-    geo.setAttribute('position', new THREE.BufferAttribute(posArray, 3));
-    geo.setAttribute('color',    new THREE.BufferAttribute(colArray, 3));
+  function trailLine(n, mat) {
+    const t = ringTrail(n), geo = new THREE.BufferGeometry();
+    geo.setAttribute('position', new THREE.BufferAttribute(t.posArray, 3));
+    geo.setAttribute('color',    new THREE.BufferAttribute(t.colArray, 3));
     geo.setDrawRange(0, 0);
-    const mat = new THREE.LineBasicMaterial({
+    const line = new THREE.Line(geo, mat);
+    line.position.set(-center.x, -center.y, -center.z);
+    root.add(line);
+    return Object.assign(t, { geo, mat });
+  }
+  // Draws the newest points, sending the GPU only the slots just written.
+  function showTrail(t, added) {
+    t.geo.setDrawRange(...trailWindow(t));
+    const writes = trailWrites(t, added);
+    for (const attr of [t.geo.attributes.position, t.geo.attributes.color]) {
+      for (const [start, count] of writes) attr.addUpdateRange(start, count);
+      attr.needsUpdate = true;
+    }
+  }
+
+  const trails = TRAJECTORIES.map(traj => ({
+    ...trailLine(MAX_PTS, new THREE.LineBasicMaterial({
       vertexColors: true, transparent: false,
       blending: THREE.AdditiveBlending, depthWrite: false,
-    });
-    const line = new THREE.Line(geo, mat);
-    line.position.set(-center.x, -center.y, -center.z);
-    root.add(line);
-    return { state: { ...traj }, color: traj.color, posArray, colArray, geo, mat, count: 0, head: 0 };
-  });
+    })),
+    state: { ...traj }, color: traj.color,
+  }));
 
-  const glowTrails = !preview ? TRAJECTORIES.map(traj => {
-    const posArray = new Float32Array(GLOW_PTS * 3);
-    const colArray = new Float32Array(GLOW_PTS * 3);
-    const geo = new THREE.BufferGeometry();
-    geo.setAttribute('position', new THREE.BufferAttribute(posArray, 3));
-    geo.setAttribute('color',    new THREE.BufferAttribute(colArray, 3));
-    geo.setDrawRange(0, 0);
-    const mat = new THREE.LineBasicMaterial({
+  const glowTrails = !preview ? TRAJECTORIES.map(traj => ({
+    ...trailLine(GLOW_PTS, new THREE.LineBasicMaterial({
       vertexColors: true, transparent: true, opacity: 0.55,
       blending: THREE.AdditiveBlending, depthWrite: false,
-    });
-    const line = new THREE.Line(geo, mat);
-    line.position.set(-center.x, -center.y, -center.z);
-    root.add(line);
-    return { color: traj.color, posArray, colArray, geo, mat, count: 0, head: 0 };
-  }) : [];
+    })),
+    tint: traj.color.toArray().map(c => Math.min(1, c * 1.4)),
+  })) : [];
 
   const spriteData = [];
   const SPRITE_COUNT = 220;
@@ -402,38 +405,20 @@ export function createButterfly(container, { preview = false } = {}) {
     if (steps > 0) for (const trail of trails) {
       for (let s=0;s<steps;s++) {
         lorenzStep(trail.state);
-        const idx=(trail.head%MAX_PTS)*3;
-        trail.posArray[idx]  =trail.state.x*SCALE;
-        trail.posArray[idx+1]=trail.state.y*SCALE;
-        trail.posArray[idx+2]=trail.state.z*SCALE;
         const b=trail.count<MAX_PTS?0.3+(trail.count/MAX_PTS)*0.7:1.0;
-        trail.colArray[idx]  =trail.color.r*b;
-        trail.colArray[idx+1]=trail.color.g*b;
-        trail.colArray[idx+2]=trail.color.b*b;
-        trail.head++;trail.count=Math.min(trail.count+1,MAX_PTS);
+        pushPoint(trail, trail.state.x*SCALE, trail.state.y*SCALE, trail.state.z*SCALE, trail.color.r*b, trail.color.g*b, trail.color.b*b);
       }
-      trail.geo.attributes.position.needsUpdate=true;
-      trail.geo.attributes.color.needsUpdate=true;
-      trail.geo.setDrawRange(0,trail.count);
+      showTrail(trail, steps);
     }
 
     if (!preview && steps > 0) {
       for (let ti=0;ti<TRAJECTORIES.length;ti++) {
-        const main=trails[ti], glow=glowTrails[ti];
+        const main=trails[ti], glow=glowTrails[ti], [r, g, b]=glow.tint;
         for (let s=0;s<steps;s++) {
-          const srcIdx=((main.head-steps+s+MAX_PTS)%MAX_PTS)*3;
-          const dstIdx=(glow.head%GLOW_PTS)*3;
-          glow.posArray[dstIdx]  =main.posArray[srcIdx];
-          glow.posArray[dstIdx+1]=main.posArray[srcIdx+1];
-          glow.posArray[dstIdx+2]=main.posArray[srcIdx+2];
-          glow.colArray[dstIdx]  =Math.min(1,main.color.r*1.4);
-          glow.colArray[dstIdx+1]=Math.min(1,main.color.g*1.4);
-          glow.colArray[dstIdx+2]=Math.min(1,main.color.b*1.4);
-          glow.head++;glow.count=Math.min(glow.count+1,GLOW_PTS);
+          const src=((main.head-steps+s)%MAX_PTS)*3;
+          pushPoint(glow, main.posArray[src], main.posArray[src+1], main.posArray[src+2], r, g, b);
         }
-        glow.geo.attributes.position.needsUpdate=true;
-        glow.geo.attributes.color.needsUpdate=true;
-        glow.geo.setDrawRange(0,glow.count);
+        showTrail(glow, steps);
       }
 
       const mainTrail = trails[0];
