@@ -2,8 +2,8 @@
  "provenance": {
   "source": "Euphonia.md",
   "master": "~/Documents/euphonia/Euphonia.md",
-  "sha256": "c98672984f45f2efb881711c3ae3936f4b2d2cf4dbc1e97b0ff7ed93a0ce4c28",
-  "modified": "2026-11-29T18:42:10-05:00",
+  "sha256": "ed198c55b1090747062d3163093da88cce2f29c623e4a1e28ff2a73f1f02961d",
+  "modified": "2026-11-30T12:54:35-05:00",
   "exporter": "class-kit/site_export.py",
   "exporter_version": 43,
   "rules": {
@@ -1478,7 +1478,7 @@
        "country": "India"
       },
       "anchor": "place-india-kollur",
-      "text": "Golconda's mines are nearly the world's only source of diamonds. The sultan claims every large stone, so the best diamonds leave with smugglers (Who Holds Power). Kollur, on the south bank of the Krishna, has been dug since about 1619, by tens of thousands of diggers in a good season; the stones go to Golconda to be cut, examined and priced. ✦ The blue ones now go to the sultan's examiners and no farther. Adamant comes from here and nowhere else (Magic, Artifice and Electricity).",
+      "text": "Golconda's mines are nearly the world's only source of diamonds. The sultan claims every large stone, so the best diamonds leave with smugglers (Who Holds Power). Kollur, on the south bank of the Krishna, has been dug since about 1619, by tens of thousands of diggers in a good season; the stones go to Golconda to be cut, examined and priced. ✦ The blue ones now go to the sultan's examiners and no farther. Adamant comes from here and nowhere else.",
       "people": [
        "Ammakka"
       ]
@@ -4323,13 +4323,13 @@
     {
      "kind": "list",
      "items": [
-      "**Simbarashe Moyo**, Mutapa's great artificer (The State of the World, Mutapa and the Indian Ocean, Places, Sofala).",
-      "**Shiri**, Mutapa's foreign intelligence (The State of the World, Mutapa and the Indian Ocean, Places, Sofala).",
-      "**Simon Horowitz**, the Kabbalist of Venice's ghetto and the Venice Job's contact (The State of the World, Europe, Places, Venice).",
-      "**Ilyanor Sael**, Lanternhall's elf: a teacher, a licensing problem for every church and a reason for a Physician party to exist (The State of the World, Europe, Places, Lanternhall).",
-      "**Anselme Lafrenaye**, the Gamester of the French court, a Counsellor's patron, rival or model (The State of the World, Europe, Places, Saint-Germain).",
-      "**Kit Harrow and Ned Ashcombe**, the Sharper and the Wit, a pair written as player characters (The State of the World, Europe, Places, London).",
-      "**Gottlieb von Schleich**, the envoy to the Diet whom nobody invites (The State of the World, Europe, Places, Regensburg)."
+      "**Simbarashe Moyo**, Mutapa's great artificer, at Sofala.",
+      "**Shiri**, Mutapa's foreign intelligence, at Sofala.",
+      "**Simon Horowitz**, the Kabbalist of Venice's ghetto and the Venice Job's contact, in Venice.",
+      "**Ilyanor Sael**, Lanternhall's elf: a teacher, a licensing problem for every church and a reason for a Physician party to exist, at Lanternhall.",
+      "**Anselme Lafrenaye**, the Gamester of the French court, a Counsellor's patron, rival or model, at Saint-Germain.",
+      "**Kit Harrow and Ned Ashcombe**, the Sharper and the Wit, a pair written as player characters, in London.",
+      "**Gottlieb von Schleich**, the envoy to the Diet whom nobody invites, at Regensburg."
      ]
     }
    ]

@@ -2,8 +2,8 @@
  "provenance": {
   "source": "Euphonia.md",
   "master": "~/Documents/euphonia/Euphonia.md",
-  "sha256": "c98672984f45f2efb881711c3ae3936f4b2d2cf4dbc1e97b0ff7ed93a0ce4c28",
-  "modified": "2026-11-29T18:42:10-05:00",
+  "sha256": "ed198c55b1090747062d3163093da88cce2f29c623e4a1e28ff2a73f1f02961d",
+  "modified": "2026-11-30T12:54:35-05:00",
   "exporter": "class-kit/site_export.py",
   "exporter_version": 43,
   "rules": {
@@ -143,7 +143,7 @@
     ],
     "tool": "Tinker's Tools",
     "equipment": "Choose A or B: (A) Tinker's Tools; or (B) 50 GP",
-    "about": "You work abroad for Mutapa, under the cover it gives its people: a Mhizha taught you to retune curiosities (Mutapan Curiosities, below). Every Mutapan lamp in a Viennese drawing room drifts, so a quiet technician with Tinker's Tools enters any great house in Europe and is thanked for it. What you carry home is what you saw. Mutapa's spymaster is brilliant and badly resourced, and her service runs on people like you. You may be a Shona clerk of the House of the Bird (Mutapa's bank), a Khoekhoe go-between from Hoerikwaggo, a diamond buyer at Golconda who asks very quietly after the blue stones, or a foreigner recruited at Sofala; loyal, bought or both. Mhizha, Counsellors and Rogues come this way.",
+    "about": "You work abroad for Mutapa, under the cover it gives its people: a Mhizha taught you to retune curiosities (Mutapan Curiosities, below). Mutapan lamps in Viennese drawing rooms drift, so a quiet technician with Tinker's Tools enters any great house in Europe and is thanked for it. What you carry home is what you saw. Mutapa's spymaster is brilliant and badly resourced, and her service runs on people like you. You may be a Shona clerk of the House of the Bird (Mutapa's bank), a Khoekhoe go-between from Hoerikwaggo, a diamond buyer at Golconda who asks very quietly after the blue stones, or a foreigner recruited at Sofala; loyal, bought or both. Mhizha, Counsellors and Rogues come this way.",
     "door": "Any house that owns a curiosity lets you in to retune it, and thanks you.",
     "debt": "Mutapa's spymaster expects a report."
    },
@@ -287,7 +287,7 @@
     ],
     "tool": "Choose one kind of Musical Instrument",
     "equipment": "Choose A or B: (A) Musical Instrument (same as above), Costume, Mirror, Traveler's Clothes, Bedroll, Tinderbox, Pouch, 24 GP; or (B) 50 GP",
-    "about": "You perform for a living: songs at weddings, stories in a coffeehouse, tumbling in a square, the mbira at an all-night bira where the ancestors are called, hula for a chief on Hawaiʻi, a Kazakh akyn's sung contest at the autumn pasture. In Venice the mountebanks of the Piazza San Marco sell cures between their acts, and gave Europe the word *charlatan*. Women perform everywhere, and since 1660 they have acted on London's stage as well as on those of Paris and Venice. Music is also the oldest road to the Hidden: the best players get asked to play for them, and some come back (Taken, above). Bards, Courtiers of the College of Verse, Warlocks whose patron heard them play, Danae who learned to cross roofs in front of a crowd and Barbarians who dance before they fight come from here.",
+    "about": "You perform for a living: songs at weddings, stories in a coffeehouse, tumbling in a square, the mbira at an all-night bira where the ancestors are called, hula for a chief on Hawaiʻi, a Kazakh akyn's sung contest at the autumn pasture. In Venice the mountebanks of the Piazza San Marco sell cures between their acts, and gave Europe the word *charlatan*. Women perform everywhere, and since 1660 they have acted on London's stage as well as on those of Paris and Venice. Music is also the oldest road to the Hidden: the best players get asked to play for them, and some come back. Bards, Courtiers of the College of Verse, Warlocks whose patron heard them play, Danae who learned to cross roofs in front of a crowd and Barbarians who dance before they fight come from here.",
     "door": "Any fair, festival or great hall makes room for you, and the other performers there share their news and their supper.",
     "debt": "The troupe, the patron or the teacher who made you wants a share of everything you earn."
    },
@@ -305,7 +305,7 @@
     ],
     "tool": "Calligrapher's Supplies",
     "equipment": "Choose A or B: (A) Calligrapher's Supplies, Fine Clothes (your house's livery), Lock, Dagger, 10 sheets of Paper, Lamp, Pouch, 10 GP; or (B) 50 GP",
-    "about": "You served a house (a court, a temple, a city's council, a merchant family or a lord's household) as its secretary, its steward or the guard at its gate. Every power in 1668 runs on people like you: the Ottoman chancery's scribes, a Chinese magistrate's clerks, the secretaries of Venice's Council of Ten, the khipukamayuq who keep the Inca state's accounts in knotted cords, the palace servants who carry the Alaafin's word through Oyo. You know where a house keeps its papers and who reads its post before it does. A license is a paper too, and you know which drawer it's in. Counsellors come from here more than from anywhere (the Spymaster, the Majordomo and the Marshal), and so do Wizards who began as copyists and Revelators who served a court of justice.",
+    "about": "You served a house (a court, a temple, a city's council, a merchant family or a lord's household) as its secretary, its steward or the guard at its gate. The powers of 1668 run on people like you: the Ottoman chancery's scribes, a Chinese magistrate's clerks, the secretaries of Venice's Council of Ten, the khipukamayuq who keep the Inca state's accounts in knotted cords, the palace servants who carry the Alaafin's word through Oyo. You know where a house keeps its papers and who reads its post before it does. A license is a paper too, and you know which drawer it's in. Counsellors come from here more than from anywhere (the Spymaster, the Majordomo and the Marshal), and so do Wizards who began as copyists and Revelators who served a court of justice.",
     "door": "Any great household lets you in by the servants' door, and its people tell you who is rising and who is falling.",
     "debt": "The house you served expects your silence, and someone else will pay well to break it."
    },
@@ -403,7 +403,7 @@
   "book_species": [
    {
     "name": "Elemental-Blood",
-    "lead": "An elemental-blood descends from a being of one of the four elemental spheres that crossed into the world in human shape and in time forgot what it was (*The Setting*, Peoples, Elemental-Bloods). The blood is inherited, a thing about her body. She doesn't cast it, it doesn't build up in her and it never has to be let out, which is how anyone who knows the difference tells her from a sorcerer. Now and then the blood remembers the shape it came in.",
+    "lead": "An elemental-blood descends from a being of one of the four elemental spheres that crossed into the world in human shape and in time forgot what it was. The blood is inherited, a thing about her body. She doesn't cast it, it doesn't build up in her and it never has to be let out, which is how anyone who knows the difference tells her from a sorcerer. Now and then the blood remembers the shape it came in.",
     "creature_type": "Humanoid",
     "size": "Medium (about 4–7 feet tall) or Small (about 3–4 feet tall), chosen when you select this species",
     "speed": "30 feet",
@@ -485,7 +485,7 @@
    },
    {
     "name": "Divine-Blood",
-    "lead": "A divine-blood carries a god's divinity in her body, by one of two strands: descent from the god itself, or the touch of its servants (*The Setting*, Peoples, Divine-Bloods). She did nothing to earn it. A Cleric earns power by devotion, a Warlock bargains for it and a Sorcerer vents a plane pushing through; a divine-blood just has it, by birth, and owes nothing for it. None of these traits is a spell, and none of them asks anything of her: the blood does them on its own.",
+    "lead": "A divine-blood carries a god's divinity in her body, by one of two strands: descent from the god itself, or the touch of its servants. She did nothing to earn it. A Cleric earns power by devotion, a Warlock bargains for it and a Sorcerer vents a plane pushing through; a divine-blood just has it, by birth, and owes nothing for it. None of these traits is a spell, and none of them asks anything of her: the blood does them on its own.",
     "creature_type": "Humanoid",
     "size": "Medium (about 4–7 feet tall) or Small (about 3–4 feet tall), chosen when you select this species",
     "speed": "30 feet",
@@ -584,7 +584,7 @@
    }
   ],
   "species_and_people": {
-   "text": "Every species takes its traits as written; the setting supplies where it comes from and what 1668 makes of it. Pick the species, then the people: where the family comes from, what that place calls them and what it thinks of them. The trouble comes with the country. The lore behind each is in Peoples.",
+   "text": "A species takes its traits as written; the setting supplies where it comes from and what 1668 makes of it. Pick the species, then the people: where the family comes from, what that place calls them and what it thinks of them. The trouble comes with the country. The lore behind each is in Peoples.",
    "where": "The Setting, Characters, Species and People"
   },
   "gaming_sets": {

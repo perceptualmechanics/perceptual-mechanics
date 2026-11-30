@@ -2,8 +2,8 @@
  "provenance": {
   "source": "Euphonia.md",
   "master": "~/Documents/euphonia/Euphonia.md",
-  "sha256": "c98672984f45f2efb881711c3ae3936f4b2d2cf4dbc1e97b0ff7ed93a0ce4c28",
-  "modified": "2026-11-29T18:42:10-05:00",
+  "sha256": "ed198c55b1090747062d3163093da88cce2f29c623e4a1e28ff2a73f1f02961d",
+  "modified": "2026-11-30T12:54:35-05:00",
   "exporter": "class-kit/site_export.py",
   "exporter_version": 43,
   "rules": {
@@ -33,7 +33,7 @@
  "data": [
   {
    "title": "The Great Game: Intrigue in the Courts of Europe",
-   "kind": "Intrigue",
+   "kind": "Espionage",
    "where": "The courts of Europe, and Mutapa's service in them",
    "read_with": "Powers and Factions; in The State of the World, Europe, and Mutapa and the Indian Ocean",
    "summary": "**The pitch.** In 1668 every ministry of magic in Europe has learned two things: it is behind Mutapa, and Spain has Mutapa's metal in the Chocó (see The World in 1668). The Great Game is the espionage that follows, played with licenses, portraits and shewstones by the spymasters who are this setting's secret heroes, and the party is one of their crews.",
@@ -62,7 +62,7 @@
     "The Ten are selling their scryers' report by sealed bid on the last night of the Sensa fair; the French bidder has debts and bravos; the Spanish one hires a crew.",
     "The scryer who made the report left notes the Ten's clerks didn't understand, and Spain's ambassador is looking for her.",
     "A health pass for a ship from Sofala has been forged, and the real ship is at the Lazzaretto with something in its hold.",
-    "The ghetto's golem (The State of the World, Europe, Places, Venice), which lets its own people pass, has stopped a man of the ghetto at the gate, and nobody can tell why.",
+    "The ghetto's golem, which lets its own people pass, has stopped a man of the ghetto at the gate, and nobody can tell why.",
     "A Danae roof-runner will take the job for one price: her own file from the Ten's archive.",
     "A denunciation has gone into a lion's mouth naming one of the party for unlicensed magic; the Ten's men come at dawn."
    ],
@@ -71,11 +71,28 @@
    ]
   },
   {
+   "title": "The Season: A Year at Court",
+   "kind": "Court intrigue",
+   "where": "The courts of Europe, and Edirne, Isfahan and Delhi",
+   "read_with": "Powers and Factions; Europe; *The Classes*, Courtier",
+   "summary": "**The pitch.** In the Great Game a crew works for a spymaster from the back stair; in the Season the characters walk in by the front door. They are the favorites, envoys, wits and duelists of the courts, and the prize is the room. Spring 1668: the ministries of magic have run the numbers on Mutapa's platinum, found themselves behind and will reward anyone who helps them catch up. All the courts license magic, so a license is a favor, and a favor is leverage. The minister who can enter a name in the register can strike it out again. The season moves from capital to capital, and the party moves with it. Underneath are the 2024 rules a table already knows, and one line on the sheet.",
+   "ready": "",
+   "hooks": [
+    "Geneviève de Lanthenay has entered a character's license, and the clerk who wrote it in was arrested the next morning for taking bribes. The ministry means to check each license he entered.",
+    "A character has won the Chevalier de Kerbrat's hawk at ombre, and Kerbrat has challenged the character to a duel of verse before the king to win it back.",
+    "Doña Inés de Arriaza offers a character a place in the queen regent's household, on one condition: carry a letter to Don Juan José at Consuegra, unread.",
+    "Vimbai Shava gives a character a Mutapan lamp in front of the whole court at Whitehall. Three ambassadors ask that afternoon what the character gave her in return.",
+    "Tavernier's great blue reaches Paris in December, and two ministries of magic each want a character to arrange their ten minutes with it, on the same night.",
+    "A scandal sheet names a character as a lady-in-waiting's secret lover, and the character has never been to that court."
+   ],
+   "regions": []
+  },
+  {
    "title": "The Border: The Village and the Hidden",
    "kind": "Frontier",
    "where": "Any village at the edge of the Hidden",
    "read_with": "Running Euphonia; *Euphonia: Life on the Border*",
-   "summary": "The frontier game belongs to no region: every society has villages on its outskirts and a Hidden past them. The Border can be a Highland glen, a Japanese mountain village, a Swedish chapelry in the year the Blåkulla trials begin, or the almost suburban edge of one of Mutapa's fast-growing cities, where modern artifice meets the water spirits of the pools (The State of the World, Mutapa and the Indian Ocean). Pick the border your table knows.",
+   "summary": "The frontier game belongs to no region: every society has villages on its outskirts and a Hidden past them. The Border can be a Highland glen, a Japanese mountain village, a Swedish chapelry in the year the Blåkulla trials begin, or the almost suburban edge of one of Mutapa's fast-growing cities, where modern artifice meets the water spirits of the pools. Pick the border your table knows.",
    "ready": "**Ready to run.** *Euphonia: The Night the Hunt Came* is a one-shot for the resisters: one dark-half night at the new edge of Dambarare, a Mutapan market town, with four level 5 characters ready to play.",
    "hooks": [
     "A child says she was carried to a feast inside a hill, and the examiner who comes to hear it is looking for witches.",
