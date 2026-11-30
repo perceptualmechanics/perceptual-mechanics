@@ -39,11 +39,31 @@ export function orthoUnproject(X, Y, lon0, lat0) {
 // Whether a point of the globe is on land, by Natural Earth's rings: an even
 // number of edges crossed on the way north is outside. The rings are cut at
 // ±180° and Antarctica's runs along the pole, so lon/lat is a plane for them.
+// An edge is crossed only where one end lies east of lon and the other not,
+// so only the edges whose longitudes span lon can count. Each ring's edges
+// are filed once by the whole degrees they span (most, a median 0.13° wide,
+// fall in one) and kept by the ring, since callers hand in rings flattened
+// afresh.
+const filed = new WeakMap();
+function columnsOf(ring) {
+  let cols = filed.get(ring);
+  if (cols) return cols;
+  let west = Infinity;
+  for (const [x] of ring) west = Math.min(west, x);
+  cols = { west: Math.floor(west), edges: [] };
+  for (let i = 0, j = ring.length - 1; i < ring.length; j = i++) {
+    const [xi] = ring[i], [xj] = ring[j];
+    for (let c = Math.floor(Math.min(xi, xj)); c <= Math.floor(Math.max(xi, xj)); c++) (cols.edges[c - cols.west] ??= []).push(i);
+  }
+  filed.set(ring, cols);
+  return cols;
+}
 export function onLand(land, lat, lon) {
   let inside = false;
   for (const ring of land) {
-    for (let i = 0, j = ring.length - 1; i < ring.length; j = i++) {
-      const [xi, yi] = ring[i], [xj, yj] = ring[j];
+    const { west, edges } = columnsOf(ring);
+    for (const i of edges[Math.floor(lon) - west] ?? []) {
+      const [xi, yi] = ring[i], [xj, yj] = ring[i ? i - 1 : ring.length - 1];
       if ((xi > lon) !== (xj > lon) && lat < yi + (yj - yi) * (lon - xi) / (xj - xi)) inside = !inside;
     }
   }

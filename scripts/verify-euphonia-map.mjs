@@ -71,7 +71,14 @@ function ringArea(ring) {
 const VIEWS = [];
 for (let lat0 = -90; lat0 <= 90; lat0 += 15) for (let lon0 = -180; lon0 < 180; lon0 += 15) VIEWS.push({ lon0, lat0 });
 
-export function verifyEuphoniaMap({ mount = mounting, world = worldData(), fixtures = fixturesData(), calendars = calendarsData(), gazetteer = gazetteerData(), regions = vendored('regions')().data, people = vendored('people')().data, relief = reliefData(), roses = rosesData(), borders = bordersData(), geo = projection, moon = lunar, cal = calendar, tide = hidden } = {}) {
+// The Wheel the build works out from the export, and the windows its names
+// and the Plenum's are framed in: phones' and desktops', in CSS px, with the
+// page's rem and a width a little over any face's per em.
+const wheelFrom = () => wheelOf(vendored('wheel')().data, vendored('classes')().data);
+export const SIZES = [[320, 568], [360, 640], [375, 690], [390, 720], [414, 760], [768, 900], [1280, 780], [1920, 960]];
+const REM = 16, NAME_EM = 0.62;
+
+export function verifyMapGeometry({ mount = mounting, world = worldData(), fixtures = fixturesData(), calendars = calendarsData(), gazetteer = gazetteerData(), regions = vendored('regions')().data, people = vendored('people')().data, relief = reliefData(), roses = rosesData(), borders = bordersData(), geo = projection, moon = lunar, cal = calendar, tide = hidden } = {}) {
   const problems = [];
   const fail = m => problems.push(m);
 
@@ -398,19 +405,28 @@ export function verifyEuphoniaMap({ mount = mounting, world = worldData(), fixtu
   // view, each land, lake and shore polygon as d3 clips it and closes it
   // along the limb is held to that. A ring d3 put on the wrong side of the
   // limb fills the disc, π, whatever its size.
-  const drawnArea = (shape, v) => {
+  const unitDisc = v => projectionFor({ ...v, k: 1, cx: 0, cy: 0 });
+  const drawnArea = (shape, projection) => {
     let area = 0, ring = [];
     const close = () => { let a = 0; for (let i = 0; i < ring.length; i++) { const [x1, y1] = ring[i], [x2, y2] = ring[(i + 1) % ring.length]; a += x1 * y2 - x2 * y1; } area += Math.abs(a) / 2; ring = []; };
-    geoPath(projectionFor({ ...v, k: 1, cx: 0, cy: 0 }), { moveTo(x, y) { close(); ring.push([x, y]); }, lineTo(x, y) { ring.push([x, y]); }, closePath: close })(shape);
+    geoPath(projection, { moveTo(x, y) { close(); ring.push([x, y]); }, lineTo(x, y) { ring.push([x, y]); }, closePath: close })(shape);
     close();
     return area;
   };
   const AREA_SLACK = 1e-6;
   let clipped = 0;
-  for (const v of VIEWS) for (const layer of ['land', 'lakes', 'historic']) for (const coordinates of globe[layer].coordinates) {
-    const shape = { type: 'Polygon', coordinates }, drawn = drawnArea(shape, v);
-    if (drawn > geoArea(shape) + AREA_SLACK) { fail(`from ${v.lat0}°, ${v.lon0}°: a ${layer} polygon of ${geoArea(shape).toExponential(2)} sr draws ${drawn.toFixed(4)} of the disc`); break; }
-    clipped++;
+  // Each polygon's area on the sphere, and each view's projection, found once.
+  const polygons = ['land', 'lakes', 'historic'].map(layer => [layer, globe[layer].coordinates.map(coordinates => {
+    const shape = { type: 'Polygon', coordinates };
+    return { shape, area: geoArea(shape) };
+  })]);
+  for (const v of VIEWS) {
+    const projection = unitDisc(v);
+    for (const [layer, list] of polygons) for (const { shape, area } of list) {
+      const drawn = drawnArea(shape, projection);
+      if (drawn > area + AREA_SLACK) { fail(`from ${v.lat0}°, ${v.lon0}°: a ${layer} polygon of ${area.toExponential(2)} sr draws ${drawn.toFixed(4)} of the disc`); break; }
+      clipped++;
+    }
   }
   // And from three views the land d3 draws against the land found by
   // sampling the disc point by point. The sampling's error is about the
@@ -425,7 +441,7 @@ export function verifyEuphoniaMap({ mount = mounting, world = worldData(), fixtu
       disc++;
       if (geo.onLand(world.land ?? [], p.lat, p.lon)) land++;
     }
-    const drawn = drawnArea(globe.land, v) / Math.PI, sampled = land / disc;
+    const drawn = drawnArea(globe.land, unitDisc(v)) / Math.PI, sampled = land / disc;
     clipWorst = Math.max(clipWorst, Math.abs(drawn - sampled));
     if (Math.abs(drawn - sampled) > CLIP_TOLERANCE) fail(`from ${v.lat0}°, ${v.lon0}°: the globe draws land over ${(drawn * 100).toFixed(1)}% of the disc, sampling finds ${(sampled * 100).toFixed(1)}%`);
   }
@@ -601,17 +617,16 @@ export function verifyEuphoniaMap({ mount = mounting, world = worldData(), fixtu
   // upright gives the globe, every realm is named; a road's name may wait for
   // a taller one. Phones' screens, from the first SE to the largest, less the
   // bar above the stage (118 px on a phone, measured for 7.6.0).
-  const wheelData = wheelOf(JSON.parse(readFileSync(new URL('../src/euphonia/euphonia.wheel.json', import.meta.url), 'utf8')).data, JSON.parse(readFileSync(new URL('../src/euphonia/euphonia.classes.json', import.meta.url), 'utf8')).data);
+  const wheelData = wheelFrom();
   // Each road's course as its pathway's opening gives it: the plane it rises
   // in, named there.
   for (const road of wheelData.roads) if (!road.rises) fail(`the Wheel: ${road.name}'s opening names no plane it rises in, so its course can't be read (it runs through ${road.through.join(', ') || 'nothing'})`);
-  const REM = 16, NAME_EM = 0.62, named = wheelData.realms.filter(r => r.at !== 'centre').length + wheelData.roads.length;
-  const sizes = [[320, 568], [360, 640], [375, 690], [390, 720], [414, 760], [768, 900], [1280, 780], [1920, 960]];
+  const named = wheelData.realms.filter(r => r.at !== 'centre').length + wheelData.roads.length;
   const aboveSheet = [[375, 290], [390, 350], [440, 400]];
   const PHONE_BAR = 118;
   const stages = [[320, 568], [360, 640], [375, 667], [375, 812], [390, 844], [414, 736], [414, 896], [430, 932]].map(([W, H]) => [W, H - PHONE_BAR]);
   const realmNames = wheelData.realms.filter(r => r.at !== 'centre').map(r => r.name);
-  for (const [W, H, kind] of [...sizes, ...aboveSheet.map(f => [...f, 'sheet']), ...stages.map(f => [...f, 'stage'])]) for (const dpr of [1, 2]) {
+  for (const [W, H, kind] of [...SIZES, ...aboveSheet.map(f => [...f, 'sheet']), ...stages.map(f => [...f, 'stage'])]) for (const dpr of [1, 2]) {
     const sheet = kind === 'sheet';
     const m = REALM_REACH_REM * REM, f = Math.min(W - 2 * m, H - 2 * m) / (2 * mounting.MERIDIAN.outer);
     const view = { cx: W / 2 * dpr, cy: H / 2 * dpr, k: f * dpr }, rim = { x: (W / 2 - m) / f, y: (H / 2 - m) / f, margin: m / f };
@@ -629,20 +644,35 @@ export function verifyEuphoniaMap({ mount = mounting, world = worldData(), fixtu
       for (const o of got.slice(i + 1)) if (l < o.box.r && o.box.l < r && t < o.box.b && o.box.t < b) fail(`the Wheel at ${W}x${H}: ${n.text} is over ${o.text}`);
     });
   }
+  return { problems, summary: `${points} Natural Earth points under their provenance; the sun within ${sunWorst.toFixed(4)}° of Horizons at ${sunRows.length} instants; ${computed.length} moon phases within ${phaseWorst.toFixed(2)} min of Espenak, lit within ${litWorst.toFixed(4)}; ${regionPlaces} places in ${regions.length} regions and ${calendars.polities.length} seats, each found once in Natural Earth; ${calendars.polities.length} polities' calendars cited, ${conversions.length} Fourmilab conversions and ${calendarDays} days against ICU; the Tide turning at ${eves} eves and holding ${hemispheres} seasons by hemisphere; the globe fills the ${(whole / (4 * Math.PI) * 100).toFixed(1)}% of it that is land, ${cutSeams - leftSeams.length} of its ${cutSeams} seam edges stitched across the cut, ${orphans.length} kept where Natural Earth has no other side; ${clipped} polygons clipped from ${VIEWS.length} views, none drawn larger than it is, the land within ${(clipWorst * 100).toFixed(1)}% of sampling from three; ${roundTrips} points projected and back, within ${d3Worst.toExponential(0)} of d3-geo's orthographic; land and sea right at ${KNOWN.length} known points; the relief right at ${RELIEF_KNOWN.length} known places, its shading's exaggeration its slopes'; ${roses.roses.length} wind roses at their poles; rhumb lines on their bearings; the mounted globe within ${mountWorst.toExponential(0)} of the globe as it stands at ${mountPoints} points, the mount's cover as the eye's line finds it at every one of ${MOUNT_GRID}² points from ${EYES.length} eyes, north and south, its extent the same from all; ${record.length} polities of ${bp.year} from Cliopatria ${bp.release}, each as its region classes it, ${departed.length} ✦ departures and ${(borders.fronts ?? []).length} front from the book, cut at its ${grounds.length} @ground lines, its ${resolved.regions.reduce((n, r) => n + r.peoples.length, 0)} peoples on no firm ground, ${(bp.corrections ?? []).length} corrections sourced, ${segs.length} border segments with ${wet} over the sea` };
+}
 
-  // The Plenum behind the globe when a Revelator is in view, as the build
-  // finds it and the page rebuilds it (euphonia.plenum.js). Its degree is the
-  // number of the Revelator's roads. Every realm lies on the surface and casts
-  // its shadow at its Wheel bearing, so the Wheel is the Plenum's shadow; the
-  // Middle World is real, the Wheel's centre. Every road and every road's way
-  // in lifts onto the surface, arriving where it should, and names its earth
-  // end and its Inner Circuit plane. The boundary's planes are the ones the
-  // Wheel leaves off, every layer has its colour, and no realm comes nearer
-  // the world than the boundary's last layer through a whole turn.
-  let plenumSummary;
-  {
-  const P = plenumMath, classesJson = JSON.parse(readFileSync(new URL('../src/euphonia/euphonia.classes.json', import.meta.url), 'utf8')).data;
+// The Plenum as the build finds it (vite.config.js), and the world's ball
+// in its reach.
+function plenumFound() {
+  const P = plenumMath, wheelData = wheelFrom(), classesJson = JSON.parse(readFileSync(new URL('../src/euphonia/euphonia.classes.json', import.meta.url), 'utf8')).data;
   const found = P.plenumOf(wheelData, classesJson), geo = P.plenumGeometry(wheelData, found), reach = P.reachOf(geo);
+  return { wheelData, found, geo, reach, ball: P.WORLD * reach };
+}
+// The globe's turns it's seen through: every meridian, eyes from pole to
+// pole, and steps of its own hidden plane.
+const MERIDIANS = Array.from({ length: 12 }, (_, i) => 30 * i), EYES_SEEN = [-90, -45, 0, mounting.EYE, 45, 90], OWN_TURNS = 24, MOST_WAITING = 2;
+// Turned with the globe, the Plenum keeps about the world: the Middle World
+// upright through it, and the realms' centre on it, which the surface puts
+// there to Float32's precision (6e-8; the realms are stored in it).
+const UPRIGHT = 1e-12, CENTRE = 1e-6;
+
+// The Plenum behind the globe when a Revelator is in view, as the build
+// finds it and the page rebuilds it (euphonia.plenum.js). Its degree is the
+// number of the Revelator's roads. Every realm lies on the surface and casts
+// its shadow at its Wheel bearing, so the Wheel is the Plenum's shadow; the
+// Middle World is real, the Wheel's centre. Every road and every road's way
+// in lifts onto the surface, arriving where it should, and names its earth
+// end and its Inner Circuit plane. The boundary's planes are the ones the
+// Wheel leaves off, every layer has its colour, and no realm comes nearer
+// the world than the boundary's last layer through a whole turn.
+function plenumShape({ wheelData, found, geo, reach, ball }, fail) {
+  const P = plenumMath;
   const SURFACE_TOLERANCE = 1e-12, BEARING_TOLERANCE = 1e-9, ARRIVAL = 1e-3;
   if (found.degree !== wheelData.roads.length) fail(`the Plenum: degree ${found.degree}, but the Revelator has ${wheelData.roads.length} roads`);
   let surfaceWorst = 0, bearingWorst = 0;
@@ -676,31 +706,11 @@ export function verifyEuphoniaMap({ mount = mounting, world = worldData(), fixtu
   for (const plane of boundaryPlanes) if (!offWheel.some(o => o.includes(plane.replace(/^The /, '').toLowerCase()))) fail(`the Plenum: ${plane} lies on the boundary, but the Wheel's planes list doesn't leave it off`);
   for (const o of offWheel) if (!boundaryPlanes.some(plane => o.includes(plane.replace(/^The /, '').toLowerCase()))) fail(`the Plenum: the Wheel leaves off "${o}", but no boundary layer holds it`);
   for (const g of found.boundary) if (!P.LAYER_COLOUR[g.name]) fail(`the Plenum: the boundary's layer ${g.name} has no colour`);
-  const ball = P.WORLD * reach, depth = r => P.depthOf(r, ball, reach, WHEEL_REALMS);
+  const depth = r => P.depthOf(r, ball, reach, WHEEL_REALMS);
   const { nearest, layers } = P.layersOf(geo, found), outermost = layers.at(-1).share * depth(nearest);
   let realmNearest = Infinity;
   for (let i = 0; i < P.TURN_SAMPLES; i++) { const rows = P.plenumRows(P.turnAt(i)); for (const r of geo.realms) realmNearest = Math.min(realmNearest, depth(Math.hypot(P.dot(rows[0], r.p), P.dot(rows[1], r.p)))); }
   if (realmNearest <= outermost) fail(`the Plenum: a realm comes within the boundary's last layer (${realmNearest.toFixed(3)} of ${outermost.toFixed(3)})`);
-  // Its names, framed as the page frames them with the world stepped back,
-  // at the Wheel's window sizes, as it turns with the globe (every meridian,
-  // eyes from pole to pole) and in its own hidden plane: none over another,
-  // the mount or the window's edge. A turning shape sometimes brings two
-  // realms into line, and then a name waits, as the Wheel's do above a
-  // phone's open sheet: in a window wider than tall, none ever does; in one
-  // taller than wide, at most two at a time (measured: only on the two
-  // smallest phones, in 37 of 3,504 frames there, the eye at the equator or
-  // below, where the Plenum is seen nearly edge on; one before the world was
-  // given its size, which draws the Plenum's near side in toward the globe).
-  // How long the longest waits is reported, not held: it depends on how
-  // finely the turn is sampled. On the world's face, no two names'
-  // glyphs within a line, on the sphere, so no turn can bring them together.
-  const remOf = kind => (kind === 'road' ? WHEEL_SMALL_REM : WHEEL_REALM_REM), NAME_W = (t, kind) => t.length * NAME_EM * remOf(kind) * REM;
-  const MERIDIANS = Array.from({ length: 12 }, (_, i) => 30 * i), EYES_SEEN = [-90, -45, 0, mounting.EYE, 45, 90], OWN_TURNS = 24, MOST_WAITING = 2;
-  let plenumFrames = 0, unsighted = 0, faceLettered = 0, waitedMost = 0, waitedLongest = 0, uprightWorst = 0, centreWorst = 0;
-  // Turned with the globe, the Plenum keeps about the world: the Middle World
-  // upright through it, and the realms' centre on it, which the surface puts
-  // there to Float32's precision (6e-8; the realms are stored in it).
-  const UPRIGHT = 1e-12, CENTRE = 1e-6;
   // The world is a ball WORLD of the reach across, which realms pass before
   // and behind as the Plenum is seen edge on. The page's map meets itself at
   // its edge; the Middle World, through the world's poles, leans as they do,
@@ -750,6 +760,26 @@ export function verifyEuphoniaMap({ mount = mounting, world = worldData(), fixtu
   if (seamWorst > SEAM) fail(`the Plenum: the page's map parts ${seamWorst.toExponential(1)} px at the world's edge`);
   if (cutWorst > ON_WORLD) fail(`the Plenum: a line is cut ${cutWorst.toExponential(1)} of the reach off the world`);
   if (!cuts || meshBefore < worldViews || !axisBefore) fail(`the Plenum: the surface passes before the world in ${meshBefore} of ${worldViews} views, the Middle World in ${axisBefore}`);
+  return { degree: found.degree, realms: geo.realms.length, roads: found.roads.length, boundary: boundaryPlanes.length, nearest: realmNearest / outermost, surfaceWorst, bearingWorst, arrivalWorst, stepWorst, realmClosest, seamWorst, cuts, cutWorst, worldViews, axisBefore };
+}
+
+// Its names, framed as the page frames them with the world stepped back,
+// at the Wheel's window sizes, as it turns with the globe (every meridian,
+// eyes from pole to pole) and in its own hidden plane: none over another,
+// the mount or the window's edge. A turning shape sometimes brings two
+// realms into line, and then a name waits, as the Wheel's do above a
+// phone's open sheet: in a window wider than tall, none ever does; in one
+// taller than wide, at most two at a time (measured: only on the two
+// smallest phones, in 37 of 3,504 frames there, the eye at the equator or
+// below, where the Plenum is seen nearly edge on; one before the world was
+// given its size, which draws the Plenum's near side in toward the globe).
+// How long the longest waits is reported, not held: it depends on how
+// finely the turn is sampled. On the world's face, no two names'
+// glyphs within a line, on the sphere, so no turn can bring them together.
+function plenumNames({ found, geo, reach, ball }, sizes, fail) {
+  const P = plenumMath;
+  const remOf = kind => (kind === 'road' ? WHEEL_SMALL_REM : WHEEL_REALM_REM), NAME_W = (t, kind) => t.length * NAME_EM * remOf(kind) * REM;
+  let plenumFrames = 0, unsighted = 0, faceLettered = 0, waitedMost = 0, waitedLongest = 0, uprightWorst = 0, centreWorst = 0;
   for (const [W, H] of sizes) for (const dpr of [1, 2]) {
     const m = REALM_REACH_REM * REM, f = P.PLENUM_GLOBE * Math.min(W - 2 * m, H - 2 * m) / (2 * mounting.MERIDIAN.outer);
     const view = { cx: W / 2 * dpr, cy: H / 2 * dpr, k: f * dpr }, frame = { view, rim: { x: (W / 2 - m) / f, y: (H / 2 - m) / f }, origin: mounting.MERIDIAN.outer, ball };
@@ -792,15 +822,44 @@ export function verifyEuphoniaMap({ mount = mounting, world = worldData(), fixtu
     if (clash.length) fail(`the Plenum at ${W}x${H}: on the world's face, ${clash[0]} meet`);
     if (fit.list.length) faceLettered++;
   }
+  return { plenumFrames, unsighted, faceLettered, waitedMost, waitedLongest, uprightWorst, centreWorst, sized: 2 * sizes.length };
+}
+
+// The Plenum's checks at the window sizes from SIZES[from] up to SIZES[to],
+// and, with the first, the ones no size enters. The build shares them out
+// among workers (vite.config.js); plenumReport joins what they find, in order.
+export function verifyPlenum(from = 0, to = SIZES.length) {
+  const problems = [], fail = m => problems.push(m), plenum = plenumFound();
+  const shape = from === 0 ? plenumShape(plenum, fail) : null;
+  return { problems, shape, names: plenumNames(plenum, SIZES.slice(from, to), fail) };
+}
+
+// What verifyPlenum's parts find, joined; the first part's shape, and every
+// window size framed once.
+export function plenumReport(...parts) {
+  const problems = parts.flatMap(p => p.problems), fail = m => problems.push(m);
+  const most = key => Math.max(...parts.map(p => p.names[key])), total = key => parts.reduce((n, p) => n + p.names[key], 0);
+  const { degree, realms, roads, boundary, nearest, surfaceWorst, bearingWorst, arrivalWorst, stepWorst, realmClosest, seamWorst, cuts, cutWorst, worldViews, axisBefore } = parts[0].shape;
+  const plenumFrames = total('plenumFrames'), faceLettered = total('faceLettered'), sized = total('sized');
+  const unsighted = most('unsighted'), waitedMost = most('waitedMost'), waitedLongest = most('waitedLongest'), uprightWorst = most('uprightWorst'), centreWorst = most('centreWorst');
+  if (sized !== 2 * SIZES.length) fail(`the Plenum: its names framed at ${sized} of the ${2 * SIZES.length} window sizes and densities`);
   if (uprightWorst > UPRIGHT) fail(`the Plenum: turned with the globe, the Middle World leans ${uprightWorst.toExponential(1)} of its reach off the world's axis`);
   if (centreWorst > CENTRE) fail(`the Plenum: turned with the globe, the realms' centre strays ${centreWorst.toExponential(1)} of its reach from the world`);
-  plenumSummary = (`the Plenum at degree ${found.degree}; ${geo.realms.length} realms on the surface within ${surfaceWorst.toExponential(0)}, shadows within ${bearingWorst.toExponential(0)}° of their bearings; ${found.roads.length} roads lifted, arriving within ${arrivalWorst.toExponential(1)}, no step over ${stepWorst.toFixed(4)}; ${boundaryPlanes.length} planes on the boundary, no realm within it (nearest ${(realmNearest / outermost).toFixed(2)}× its depth); through a world ${P.WORLD} of its reach across (realms as near as ${realmClosest.toFixed(2)}, the map whole at its edge within ${seamWorst.toExponential(0)} px, ${cuts} cuts on it within ${cutWorst.toExponential(0)}, the surface before it in all ${worldViews} views, the Middle World in ${axisBefore}); about the world through ${plenumFrames} frames as the globe turns (the Middle World upright within ${uprightWorst.toExponential(0)}, the realms' centre within ${centreWorst.toExponential(0)}), its names held (at most ${unsighted} out of sight and ${waitedMost} waiting at once, none for more than ${waitedLongest} of ${OWN_TURNS} steps), the face lettered at ${faceLettered} of ${sizes.length * 2} sizes`);
-  }
+  return { problems, summary: `the Plenum at degree ${degree}; ${realms} realms on the surface within ${surfaceWorst.toExponential(0)}, shadows within ${bearingWorst.toExponential(0)}° of their bearings; ${roads} roads lifted, arriving within ${arrivalWorst.toExponential(1)}, no step over ${stepWorst.toFixed(4)}; ${boundary} planes on the boundary, no realm within it (nearest ${nearest.toFixed(2)}× its depth); through a world ${plenumMath.WORLD} of its reach across (realms as near as ${realmClosest.toFixed(2)}, the map whole at its edge within ${seamWorst.toExponential(0)} px, ${cuts} cuts on it within ${cutWorst.toExponential(0)}, the surface before it in all ${worldViews} views, the Middle World in ${axisBefore}); about the world through ${plenumFrames} frames as the globe turns (the Middle World upright within ${uprightWorst.toExponential(0)}, the realms' centre within ${centreWorst.toExponential(0)}), its names held (at most ${unsighted} out of sight and ${waitedMost} waiting at once, none for more than ${waitedLongest} of ${OWN_TURNS} steps), the face lettered at ${faceLettered} of ${sized} sizes` };
+}
 
+// The map's report, the Plenum's after the rest's. The build runs the two in
+// workers side by side (vite.config.js); the command line, one after the other.
+export function mapReport(...parts) {
+  const problems = parts.flatMap(p => p.problems);
   const log = problems.length
     ? [`\neuphonia map: ${problems.length} problem(s):`, ...problems.map(p => `  ${p}`)]
-    : [`ok: ${points} Natural Earth points under their provenance; the sun within ${sunWorst.toFixed(4)}° of Horizons at ${sunRows.length} instants; ${computed.length} moon phases within ${phaseWorst.toFixed(2)} min of Espenak, lit within ${litWorst.toFixed(4)}; ${regionPlaces} places in ${regions.length} regions and ${calendars.polities.length} seats, each found once in Natural Earth; ${calendars.polities.length} polities' calendars cited, ${conversions.length} Fourmilab conversions and ${calendarDays} days against ICU; the Tide turning at ${eves} eves and holding ${hemispheres} seasons by hemisphere; the globe fills the ${(whole / (4 * Math.PI) * 100).toFixed(1)}% of it that is land, ${cutSeams - leftSeams.length} of its ${cutSeams} seam edges stitched across the cut, ${orphans.length} kept where Natural Earth has no other side; ${clipped} polygons clipped from ${VIEWS.length} views, none drawn larger than it is, the land within ${(clipWorst * 100).toFixed(1)}% of sampling from three; ${roundTrips} points projected and back, within ${d3Worst.toExponential(0)} of d3-geo's orthographic; land and sea right at ${KNOWN.length} known points; the relief right at ${RELIEF_KNOWN.length} known places, its shading's exaggeration its slopes'; ${roses.roses.length} wind roses at their poles; rhumb lines on their bearings; the mounted globe within ${mountWorst.toExponential(0)} of the globe as it stands at ${mountPoints} points, the mount's cover as the eye's line finds it at every one of ${MOUNT_GRID}² points from ${EYES.length} eyes, north and south, its extent the same from all; ${record.length} polities of ${bp.year} from Cliopatria ${bp.release}, each as its region classes it, ${departed.length} ✦ departures and ${(borders.fronts ?? []).length} front from the book, cut at its ${grounds.length} @ground lines, its ${resolved.regions.reduce((n, r) => n + r.peoples.length, 0)} peoples on no firm ground, ${(bp.corrections ?? []).length} corrections sourced, ${segs.length} border segments with ${wet} over the sea; ${plenumSummary}`];
+    : [`ok: ${parts.map(p => p.summary).join('; ')}`];
   return { ok: problems.length === 0, failures: problems.length, log };
+}
+
+export function verifyEuphoniaMap(inputs) {
+  return mapReport(verifyMapGeometry(inputs), plenumReport(verifyPlenum()));
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
