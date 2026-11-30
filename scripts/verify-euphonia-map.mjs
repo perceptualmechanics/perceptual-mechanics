@@ -656,7 +656,7 @@ function plenumFound() {
 }
 // The globe's turns it's seen through: every meridian, eyes from pole to
 // pole, and steps of its own hidden plane.
-const MERIDIANS = Array.from({ length: 12 }, (_, i) => 30 * i), EYES_SEEN = [-90, -45, 0, mounting.EYE, 45, 90], OWN_TURNS = 24, MOST_WAITING = 2;
+const MERIDIANS = Array.from({ length: 12 }, (_, i) => 30 * i), EYES_SEEN = [-90, -45, 0, mounting.EYE, 45, 90], OWN_TURNS = 24;
 // Turned with the globe, the Plenum keeps about the world: the Middle World
 // upright through it, and the realms' centre on it, which the surface puts
 // there to Float32's precision (6e-8; the realms are stored in it).
@@ -765,51 +765,50 @@ function plenumShape({ wheelData, found, geo, reach, ball }, fail) {
 
 // Its names, framed as the page frames them with the world stepped back,
 // at the Wheel's window sizes, as it turns with the globe (every meridian,
-// eyes from pole to pole) and in its own hidden plane: none over another,
-// the mount or the window's edge. A turning shape sometimes brings two
-// realms into line, and then a name waits, as the Wheel's do above a
-// phone's open sheet: in a window wider than tall, none ever does; in one
-// taller than wide, at most two at a time (measured: only on the two
-// smallest phones, in 37 of 3,504 frames there, the eye at the equator or
-// below, where the Plenum is seen nearly edge on; one before the world was
-// given its size, which draws the Plenum's near side in toward the globe).
-// How long the longest waits is reported, not held: it depends on how
-// finely the turn is sampled. On the world's face, no two names'
-// glyphs within a line, on the sphere, so no turn can bring them together.
+// eyes from pole to pole) and in its own hidden plane. Each name is set by
+// its point and rides it (euphonia.plenum.js, setNames), the Middle World's
+// below the world: none leaves the
+// window, none beside the world runs legibly (at half strength or more)
+// under the mount, and where two meet, the later fades, so no two are ever
+// both legible over each other. A turning shape sometimes brings two names into line, and
+// then one fades: how many at once, and in how many frames, is reported.
+// On the world's face, no two names' glyphs within a line, on the sphere, so
+// no turn can bring them together.
 function plenumNames({ found, geo, reach, ball }, sizes, fail) {
-  const P = plenumMath;
+  const P = plenumMath, LEGIBLE = 0.5;
   const remOf = kind => (kind === 'road' ? WHEEL_SMALL_REM : WHEEL_REALM_REM), NAME_W = (t, kind) => t.length * NAME_EM * remOf(kind) * REM;
-  let plenumFrames = 0, unsighted = 0, faceLettered = 0, waitedMost = 0, waitedLongest = 0, uprightWorst = 0, centreWorst = 0;
+  let plenumFrames = 0, unsighted = 0, faceLettered = 0, fadedMost = 0, fadedFrames = 0, uprightWorst = 0, centreWorst = 0;
   for (const [W, H] of sizes) for (const dpr of [1, 2]) {
     const m = REALM_REACH_REM * REM, f = P.PLENUM_GLOBE * Math.min(W - 2 * m, H - 2 * m) / (2 * mounting.MERIDIAN.outer);
     const view = { cx: W / 2 * dpr, cy: H / 2 * dpr, k: f * dpr }, frame = { view, rim: { x: (W / 2 - m) / f, y: (H / 2 - m) / f }, origin: mounting.MERIDIAN.outer, ball };
     // Every turn of the globe at one density; the second repeats its
     // geometry, so it takes the home view.
     for (const lon of dpr === 1 ? MERIDIANS : [0]) for (const lat0 of dpr === 1 ? EYES_SEEN : [mounting.EYE]) {
-      const kept = new Map(), waiting = new Map();
       for (let i = 0; i < OWN_TURNS; i++) {
         const own = 2 * Math.PI * i / OWN_TURNS, { spin, eye } = P.withGlobe({ lon0: lon, lat0 }, 0, mounting.EYE), rows = P.plenumRows(own + spin, eye);
         for (let a = 0; a < geo.axis.length; a += 4) uprightWorst = Math.max(uprightWorst, Math.abs(P.dot(rows[0], geo.axis.subarray(a, a + 4))) / reach);
         const mid = k => geo.realms.reduce((s, r) => s + P.dot(rows[k], r.p), 0) / geo.realms.length;
         centreWorst = Math.max(centreWorst, Math.hypot(mid(0), mid(1)) / reach);
         const names = P.plenumNames(geo, found, rows, frame, reach, WHEEL_REALMS, 0);
-        const placed = P.placeNames(names, P.nameFrame(W * dpr, H * dpr, view, REM, dpr), n => ({ w: NAME_W(n.text, n.kind) * dpr, h: remOf(n.kind) * REM * dpr * NAME_LINE }), kept), got = [...placed.values()];
+        const got = P.setNames(names, P.nameFrame(W * dpr, H * dpr, view, REM, dpr), n => ({ w: NAME_W(n.text, n.kind) * dpr, h: remOf(n.kind) * REM * dpr * NAME_LINE }));
         plenumFrames++;
         const where = `the Plenum at ${W}x${H}, the globe facing ${lon}°, ${lat0}°, turned ${(own / RAD).toFixed(0)}°`;
-        // A name with nothing beside the world to stand by (a realm behind it,
-        // the Middle World seen end on) is out of sight, not waiting.
-        const sighted = names.filter(n => n.anchors.some(v => !Number.isNaN(v))), lost = sighted.filter(n => !placed.has(n.text)).map(n => n.text);
-        unsighted = Math.max(unsighted, names.length - sighted.length);
-        for (const n of sighted) waiting.set(n.text, placed.has(n.text) ? 0 : (waiting.get(n.text) ?? 0) + 1);
-        const longest = Math.max(...waiting.values());
-        waitedMost = Math.max(waitedMost, lost.length); waitedLongest = Math.max(waitedLongest, longest);
-        if (W >= H && lost.length) fail(`${where}: ${lost.join(', ')} not placed`);
-        if (lost.length > MOST_WAITING) fail(`${where}: ${lost.length} names wait at once (${lost.join(', ')})`);
+        // A name whose point is behind the world is out of sight, not faded.
+        unsighted = Math.max(unsighted, names.length - got.length);
+        // The Middle World's name stands by its axis's lower end, below the world.
+        const middle = got.find(n => n.kind === 'middle');
+        if (middle && middle.box.ay <= view.cy) fail(`${where}: the Middle World's name stands above the world`);
+        const faded = got.filter(n => n.alpha < LEGIBLE).length;
+        fadedMost = Math.max(fadedMost, faded); if (faded) fadedFrames++;
         got.forEach((n, j) => {
           const { l, r, t, b } = n.box, near = Math.hypot(Math.max(l, Math.min(view.cx, r)) - view.cx, Math.max(t, Math.min(view.cy, b)) - view.cy);
           if (l < 0 || r > W * dpr || t < 0 || b > H * dpr) fail(`${where}: ${n.text} leaves the window`);
-          if (near < mounting.MERIDIAN.outer * view.k && n.where !== P.BEFORE) fail(`${where}: ${n.text} runs under the mount`);
-          for (const o of got.slice(j + 1)) if (l < o.box.r && o.box.l < r && t < o.box.b && o.box.t < b) fail(`${where}: ${n.text} is over ${o.text}`);
+          if (near < mounting.MERIDIAN.outer * view.k && n.where !== P.BEFORE && n.alpha >= LEGIBLE) fail(`${where}: ${n.text} runs legibly under the mount`);
+          // The later of two fades by the share of it the earlier covers.
+          for (const o of got.slice(j + 1)) if (n.alpha >= LEGIBLE && o.alpha >= LEGIBLE && l < o.box.r && o.box.l < r && t < o.box.b && o.box.t < b) {
+            const share = (Math.min(r, o.box.r) - Math.max(l, o.box.l)) * (Math.min(b, o.box.b) - Math.max(t, o.box.t)) / ((o.box.r - o.box.l) * (o.box.b - o.box.t));
+            if (share > P.NAME_FADE / 2) fail(`${where}: ${n.text} and ${o.text} are both legible over each other`);
+          }
         });
       }
     }
@@ -822,7 +821,7 @@ function plenumNames({ found, geo, reach, ball }, sizes, fail) {
     if (clash.length) fail(`the Plenum at ${W}x${H}: on the world's face, ${clash[0]} meet`);
     if (fit.list.length) faceLettered++;
   }
-  return { plenumFrames, unsighted, faceLettered, waitedMost, waitedLongest, uprightWorst, centreWorst, sized: 2 * sizes.length };
+  return { plenumFrames, unsighted, faceLettered, fadedMost, fadedFrames, uprightWorst, centreWorst, sized: 2 * sizes.length };
 }
 
 // The Plenum's checks at the window sizes from SIZES[from] up to SIZES[to],
@@ -841,11 +840,11 @@ export function plenumReport(...parts) {
   const most = key => Math.max(...parts.map(p => p.names[key])), total = key => parts.reduce((n, p) => n + p.names[key], 0);
   const { degree, realms, roads, boundary, nearest, surfaceWorst, bearingWorst, arrivalWorst, stepWorst, realmClosest, seamWorst, cuts, cutWorst, worldViews, axisBefore } = parts[0].shape;
   const plenumFrames = total('plenumFrames'), faceLettered = total('faceLettered'), sized = total('sized');
-  const unsighted = most('unsighted'), waitedMost = most('waitedMost'), waitedLongest = most('waitedLongest'), uprightWorst = most('uprightWorst'), centreWorst = most('centreWorst');
+  const unsighted = most('unsighted'), fadedMost = most('fadedMost'), fadedFrames = total('fadedFrames'), uprightWorst = most('uprightWorst'), centreWorst = most('centreWorst');
   if (sized !== 2 * SIZES.length) fail(`the Plenum: its names framed at ${sized} of the ${2 * SIZES.length} window sizes and densities`);
   if (uprightWorst > UPRIGHT) fail(`the Plenum: turned with the globe, the Middle World leans ${uprightWorst.toExponential(1)} of its reach off the world's axis`);
   if (centreWorst > CENTRE) fail(`the Plenum: turned with the globe, the realms' centre strays ${centreWorst.toExponential(1)} of its reach from the world`);
-  return { problems, summary: `the Plenum at degree ${degree}; ${realms} realms on the surface within ${surfaceWorst.toExponential(0)}, shadows within ${bearingWorst.toExponential(0)}° of their bearings; ${roads} roads lifted, arriving within ${arrivalWorst.toExponential(1)}, no step over ${stepWorst.toFixed(4)}; ${boundary} planes on the boundary, no realm within it (nearest ${nearest.toFixed(2)}× its depth); through a world ${plenumMath.WORLD} of its reach across (realms as near as ${realmClosest.toFixed(2)}, the map whole at its edge within ${seamWorst.toExponential(0)} px, ${cuts} cuts on it within ${cutWorst.toExponential(0)}, the surface before it in all ${worldViews} views, the Middle World in ${axisBefore}); about the world through ${plenumFrames} frames as the globe turns (the Middle World upright within ${uprightWorst.toExponential(0)}, the realms' centre within ${centreWorst.toExponential(0)}), its names held (at most ${unsighted} out of sight and ${waitedMost} waiting at once, none for more than ${waitedLongest} of ${OWN_TURNS} steps), the face lettered at ${faceLettered} of ${sized} sizes` };
+  return { problems, summary: `the Plenum at degree ${degree}; ${realms} realms on the surface within ${surfaceWorst.toExponential(0)}, shadows within ${bearingWorst.toExponential(0)}° of their bearings; ${roads} roads lifted, arriving within ${arrivalWorst.toExponential(1)}, no step over ${stepWorst.toFixed(4)}; ${boundary} planes on the boundary, no realm within it (nearest ${nearest.toFixed(2)}× its depth); through a world ${plenumMath.WORLD} of its reach across (realms as near as ${realmClosest.toFixed(2)}, the map whole at its edge within ${seamWorst.toExponential(0)} px, ${cuts} cuts on it within ${cutWorst.toExponential(0)}, the surface before it in all ${worldViews} views, the Middle World in ${axisBefore}); about the world through ${plenumFrames} frames as the globe turns (the Middle World upright within ${uprightWorst.toExponential(0)}, the realms' centre within ${centreWorst.toExponential(0)}), its names riding their points (at most ${unsighted} out of sight, and ${fadedMost} faded at once where names met, in ${fadedFrames} of ${plenumFrames} frames), the face lettered at ${faceLettered} of ${sized} sizes` };
 }
 
 // The map's report, the Plenum's after the rest's. The build runs the two in

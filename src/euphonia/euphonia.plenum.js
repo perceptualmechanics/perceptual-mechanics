@@ -178,28 +178,33 @@ export function plenumGeometry(wheel, found) {
     const pts = legs.flatMap((leg, i) => (i ? leg.pts.slice(1) : leg.pts));
     // The even steps of the whole road, legs after the first sharing their
     // first point with the last's end.
-    const even = [];
-    legs.reduce((start, leg, i) => { even.push(...(i ? leg.even.slice(1) : leg.even).map(k => start + k - (i ? 1 : 0))); return start + leg.pts.length - (i ? 1 : 0); }, 0);
+    const even = [], spans = [];
+    legs.reduce((start, leg, i) => {
+      const from = even.length;
+      even.push(...(i ? leg.even.slice(1) : leg.even).map(k => start + k - (i ? 1 : 0)));
+      spans.push([i ? from - 1 : from, even.length - 1]);
+      return start + leg.pts.length - (i ? 1 : 0);
+    }, 0);
     let inward;
     if (road.inward.spur) inward = S.lift(S.middle(MIDDLE), S.realm(at.get(road.inner)), road.inward.spur.c, road.inward.spur.swap, ROAD_STEP).pts;
     else {
       const leg = legs[road.inward.leg].pts;
       inward = [...along(MIDDLE, road.crosses), ...(road.inward.reversed ? leg.toReversed() : leg).slice(1)];
     }
-    return { ...road, pts: pack(pts), inward: pack(inward), spur: Boolean(road.inward.spur), misses: [...legs.map(l => l.miss)], stops: stopsOf(even) };
+    return { ...road, pts: pack(pts), inward: pack(inward), spur: Boolean(road.inward.spur), misses: [...legs.map(l => l.miss)], middle: middleOf(even, spans) };
   });
-  return { degree: found.degree, realms, patches, mesh: MESH, axis, axisStops: stopsOf(Array.from({ length: AXIS_STEPS + 1 }, (_, i) => i)), roads };
+  return { degree: found.degree, realms, patches, mesh: MESH, axis, roads };
 }
-// Where a path's names may stand: every even step within ALONG of the middle
-// of its course, nearest the middle first, as offsets into its packed points.
-// Every step, so a name pressed along its line moves by one step, not to the
-// next of a few far-apart stops. A path's points lie closer where it bends
-// round a branch point, so their count isn't a measure of how far along it a
-// point is; its even steps are.
-function stopsOf(even) {
-  const last = even.length - 1, from = Math.round((0.5 - ALONG) * last), to = Math.round((0.5 + ALONG) * last);
-  return even.slice(from, to + 1).map((p, i) => [4 * p, Math.abs((from + i) / last - 0.5)]).sort((a, b) => a[1] - b[1]).map(([p]) => p);
-}
+// Where a road's name stands: the middle of its longest leg, between two of
+// the realms it joins, whose own names stand by them (the middle of the whole
+// course can fall on a realm it passes through), as an offset into its packed
+// points. A path's points lie closer where it bends round a branch point, so
+// their count isn't a measure of how far along it a point is; its even steps,
+// which `spans` gives each leg's first and last of, are.
+const middleOf = (even, spans) => {
+  const [from, to] = spans.reduce((a, b) => (b[1] - b[0] > a[1] - a[0] ? b : a));
+  return 4 * even[Math.round((from + to) / 2)];
+};
 // The mesh drawn of each patch, and how far its imaginary part runs: the
 // surface runs out to infinity, so the drawing is fitted to what is named and
 // the mesh runs on past the window. Steps down the axis.
@@ -340,24 +345,23 @@ export function crossing(S, i, j, dims, ball) {
   for (let k = 0; k < dims; k++) { const a = S[3 * i + k], d = S[3 * j + k] - a; A += d * d; B += 2 * a * d; C += a * a; }
   return Math.max(0, Math.min(1, (-B - Math.sqrt(Math.max(0, B * B - 4 * A * C))) / (2 * A)));
 }
-// The names a frame letters, each with the anchors it may stand by: each
-// realm at its point (filed `filing` of the way out to the Wheel's ring), the
-// Middle World and each road anywhere along its line beside the world. A
-// realm behind the world is hidden with its name; one before it says so
-// (`where`). Anchors are packed x, y; one out of sight is NaN, so the others
-// keep their places.
+// The names a frame letters, each at the point it stands by: each realm at
+// its own (filed `filing` of the way out to the Wheel's ring), the Middle
+// World at its axis's lower end, which no turn moves (the axis stays upright
+// on the page), and each road at the middle of its course. A name whose
+// point is behind the world is hidden with it; one before it says so
+// (`where`). The point is packed x, y, NaN when out of sight.
 export function plenumNames(geo, found, rows, frame, reach, ring, filing) {
   const spot = [0, 0, 0], ball = frame.ball ?? 0;
   const seen = (row, p, i) => row[0] * p[i] + row[1] * p[i + 1] + row[2] * p[i + 2] + row[3] * p[i + 3];
-  const along = (pts, stops) => {
-    const out = new Float64Array(2 * stops.length);
-    stops.forEach((i, j) => {
-      const x = seen(rows[0], pts, i), y = seen(rows[1], pts, i);
-      if (against(x, y, seen(rows[3], pts, i), ball) !== BESIDE) { out[2 * j] = out[2 * j + 1] = NaN; return; }
-      toPage(x, y, frame, reach, ring, spot); out[2 * j] = spot[0]; out[2 * j + 1] = spot[1];
-    });
-    return out;
+  const at = (text, kind, pts, i) => {
+    const x = seen(rows[0], pts, i), y = seen(rows[1], pts, i), where = against(x, y, seen(rows[3], pts, i), ball);
+    if (where === HIDDEN) return { text, kind, where, anchors: Float64Array.of(NaN, NaN) };
+    toPage(x, y, frame, reach, ring, spot);
+    return { text, kind, where, anchors: Float64Array.of(spot[0], spot[1]) };
   };
+  // The Plenum's y runs up the page, so the lower end is the one less far up.
+  const low = seen(rows[1], geo.axis, 0) < seen(rows[1], geo.axis, geo.axis.length - 4) ? 0 : geo.axis.length - 4;
   const { cx, cy, k } = frame.view, rx = k * (frame.origin + (frame.rim.x - frame.origin) * ring), ry = k * (frame.origin + (frame.rim.y - frame.origin) * ring);
   const realms = geo.realms.map((r, i) => {
     const sx = seen(rows[0], r.p, 0), sy = seen(rows[1], r.p, 0), where = against(sx, sy, seen(rows[3], r.p, 0), ball), fx = cx + rx * Math.cos(r.at * RAD), fy = cy - ry * Math.sin(r.at * RAD);
@@ -365,7 +369,7 @@ export function plenumNames(geo, found, rows, frame, reach, ring, filing) {
     const [x, y] = spot;
     return { text: r.name, kind: 'realm', at: i, where, anchors: where === HIDDEN ? Float64Array.of(NaN, NaN) : Float64Array.of(x + (fx - x) * filing, y + (fy - y) * filing) };
   });
-  return [...realms, { text: found.middleWorld, kind: 'middle', anchors: along(geo.axis, geo.axisStops) }, ...geo.roads.map(r => ({ text: r.name, kind: 'road', anchors: along(r.pts, r.stops) }))];
+  return [...realms, at(found.middleWorld, 'middle', geo.axis, low), ...geo.roads.map(r => at(r.name, 'road', r.pts, r.middle))];
 }
 // Each boundary layer in the colour of what it is, by its palette name: the
 // Echoes the page's own paper, the Ethereal the sea's grey-blue waterline,
@@ -374,91 +378,45 @@ export function plenumNames(geo, found, rows, frame, reach, ring, filing) {
 export const LAYER_COLOUR = { 'The Echoes': 'paper', 'The Border Ethereal': 'waterline', 'The Earth Ends': 'signal', 'The Near Planes': 'wheel-low', 'The Crossings': 'sun' };
 
 // ---- Names ----
-// Eight places about a point at six distances, nearest first. A name along
-// a line (a road, the axis) may stand at any of its anchors. A name keeps its
-// last place while that stays clear, so names don't jump as the Plenum turns;
-// when another name or the window's edge takes it, the name moves to the
-// clear place nearest where it stood, not to its first choice, which may lie
-// anywhere along its line.
-const OFFSETS = [[1, 0], [-1, 0], [0, -1], [0, 1], [1, -1], [-1, -1], [1, 1], [-1, 1]];
-export const PLACES = [1, 3, 5, 7, 10, 13].flatMap(d => OFFSETS.map(o => [o, d]));
-// How far from the middle of its line a name may stand, as a share of the
-// line: not out at the realms its road joins, where their own names stand.
-export const ALONG = 0.4;
-// `frame`: the window (w, h), the globe's centre and the radius names keep
-// clear of (the mount's outer edge and a gap), and the gap. `size(name)` is
-// its width and height. `kept` holds each name's place and where it stood, in
-// CSS pixels so a change of resolution alone keeps it. Returns, for each name
-// placed, its box and the anchor it stands by (and which of them).
-// The frame names are placed in: a window w x h, the globe's centre and
-// radius in `view`; names clear the mount's outer edge by a gap, and the
-// window's edge by a little less. Gaps in rem.
-export const NAME_GAP = 0.3;
+// Each name is set by its point, never searched for: it stands out from the
+// world through that point, clear of it by a gap, as the earth ends' names
+// do, so as the Plenum turns every name rides its point and none steps from
+// place to place. One beside the world keeps clear of the mount, standing
+// farther out where its point is close in (a leader joins them, euphonia.
+// plenum.ambient.js); one before the world stands by its point over it. Each
+// is held inside the window, and where that brings it in over the mount (a
+// long name on a narrow phone) it fades as it goes, gone two gaps in. Where
+// names meet, the later fades by how much of it the earlier cover, in the
+// order they come (the realms, the Middle World, the roads): a name a quarter
+// covered (NAME_FADE) is gone. Nothing moves to make room, so nothing jumps.
+//
+// `frame`: the window (w, h), the globe's centre and the radius names beside
+// the world keep clear of (the mount's outer edge and a gap), the gap, and
+// how far names keep in from the window's edge. Gaps in rem. `size(name)` is
+// its width and height. Returns each name in sight, its box and how strongly
+// it's drawn.
+export const NAME_GAP = 0.3, NAME_FADE = 0.25;
 const NAME_EDGE = 0.25;
-export const nameFrame = (w, h, view, rem, dpr) => ({ w, h, cx: view.cx, cy: view.cy, clear: view.k * MERIDIAN.outer + NAME_GAP * rem * dpr, gap: NAME_GAP * rem * dpr, edge: NAME_EDGE * rem * dpr, dpr });
-export function placeNames(names, frame, size, kept = new Map()) {
-  const { w: W, h: H, cx, cy, clear, gap, edge, dpr } = frame, taken = [], out = new Map();
+export const nameFrame = (w, h, view, rem, dpr) => ({ w, h, cx: view.cx, cy: view.cy, clear: view.k * MERIDIAN.outer + NAME_GAP * rem * dpr, gap: NAME_GAP * rem * dpr, edge: NAME_EDGE * rem * dpr });
+const between = (v, lo, hi) => Math.max(lo, Math.min(hi, v));
+export function setNames(names, frame, size) {
+  const { w: W, h: H, cx, cy, clear, gap, edge } = frame, out = [];
   for (const n of names) {
-    const { w, h } = size(n), m = n.anchors.length / 2, tries = m * PLACES.length;
-    const box = k => {
-      const a = Math.floor(k / PLACES.length), ax = n.anchors[2 * a], ay = n.anchors[2 * a + 1];
-      if (Number.isNaN(ax)) return null;
-      const [[ox, oy], d] = PLACES[k % PLACES.length], g = gap * d;
-      const x = ox > 0 ? ax + g : ox < 0 ? ax - g - w : ax - w / 2, y = oy > 0 ? ay + g : oy < 0 ? ay - g - h : ay - h / 2;
-      return { l: x, t: y, r: x + w, b: y + h, ax, ay, a };
-    };
-    // A name before the world may stand over it; the rest keep clear.
-    const free = b => b !== null && b.l >= edge && b.r <= W - edge && b.t >= edge && b.b <= H - edge
-      && (n.where === BEFORE || Math.hypot(Math.max(b.l, Math.min(cx, b.r)) - cx, Math.max(b.t, Math.min(cy, b.b)) - cy) > clear)
-      && !taken.some(o => b.l < o.r && o.l < b.r && b.t < o.b && o.t < b.b);
-    const prev = kept.get(n.text);
-    let k = prev && prev.k < tries && free(box(prev.k)) ? prev.k : -1;
-    if (k < 0 && prev) {
-      let best = Infinity;
-      for (let i = 0; i < tries; i++) {
-        const b = box(i);
-        if (b === null) continue;
-        const d = Math.hypot((b.l + b.r) / 2 - prev.x * dpr, (b.t + b.b) / 2 - prev.y * dpr);
-        if (d < best && free(b)) { best = d; k = i; }
-      }
-    }
-    for (let i = 0; k < 0 && i < tries; i++) if (free(box(i))) k = i;
-    if (k < 0) continue;
-    const b = box(k);
-    kept.set(n.text, { k, x: (b.l + b.r) / 2 / dpr, y: (b.t + b.b) / 2 / dpr });
-    taken.push({ l: b.l - gap / 2, t: b.t, r: b.r + gap / 2, b: b.b });
-    out.set(n.text, { ...n, box: b });
+    const [ax, ay] = n.anchors;
+    if (Number.isNaN(ax)) continue;
+    // Along a unit u, a box w × h reaches (w|ux| + h|uy|) / 2 from its centre.
+    const { w, h } = size(n), d = Math.hypot(ax - cx, ay - cy) || 1, ux = (ax - cx) / d, uy = (ay - cy) / d;
+    const far = (n.where === BEFORE ? gap : Math.max(gap, clear - d)) + (w * Math.abs(ux) + h * Math.abs(uy)) / 2;
+    const x = between(ax + ux * far, edge + w / 2, W - edge - w / 2), y = between(ay + uy * far, edge + h / 2, H - edge - h / 2);
+    const box = { l: x - w / 2, t: y - h / 2, r: x + w / 2, b: y + h / 2, ax, ay };
+    const under = n.where === BEFORE ? 0 : clear - Math.hypot(between(cx, box.l, box.r) - cx, between(cy, box.t, box.b) - cy);
+    let covered = 0;
+    // An earlier name covers as much as it can still be read: wholly from
+    // half strength up.
+    for (const o of out) covered += Math.min(1, 2 * o.alpha) * Math.max(0, Math.min(box.r, o.box.r) - Math.max(box.l, o.box.l)) * Math.max(0, Math.min(box.b, o.box.b) - Math.max(box.t, o.box.t));
+    out.push({ ...n, box, alpha: Math.max(0, Math.min(1 - covered / (w * h) / NAME_FADE, 1 - under / (2 * gap))) });
   }
   return out;
-}
-
-// ---- Gliding ----
-// A name placeNames moves glides to its new place instead of jumping there:
-// its offset from the anchor it stands by follows the new one as a
-// critically damped spring does, starting from rest and settling without
-// overshoot, so it rides its anchor as the Plenum turns and slides from
-// place to place. When it moves to another anchor along its line, its
-// offset is taken again from where it was drawn, so it never jumps. GLIDE_S
-// is the spring's time constant: a move is at its fastest after 60 ms and
-// within a hundredth of its length by 0.4 s, quick enough to keep up with a
-// turning Plenum, slow enough to read as a slide.
-export const GLIDE_S = 0.06;
-// `glide` holds a name's anchor, offset, its speed and drawn centre, in any
-// one unit; `box`, its place this frame. Infinite `dt` sets it there at once.
-// The spring's step is its exact solution over dt, so the glide is the same
-// at any frame rate.
-export function glideName(glide, box, dt) {
-  const tx = (box.l + box.r) / 2 - box.ax, ty = (box.t + box.b) / 2 - box.ay;
-  if (dt === Infinity) Object.assign(glide, { a: box.a, ox: tx, oy: ty, vx: 0, vy: 0 });
-  else {
-    if (glide.a !== box.a) { glide.ox = glide.x - box.ax; glide.oy = glide.y - box.ay; glide.a = box.a; }
-    const w = 1 / GLIDE_S, e = Math.exp(-w * dt);
-    const dx = glide.ox - tx, dy = glide.oy - ty, px = glide.vx + w * dx, py = glide.vy + w * dy;
-    glide.ox = tx + (dx + px * dt) * e; glide.oy = ty + (dy + py * dt) * e;
-    glide.vx = (glide.vx - w * px * dt) * e; glide.vy = (glide.vy - w * py * dt) * e;
-  }
-  glide.x = box.ax + glide.ox; glide.y = box.ay + glide.oy;
-  return glide;
 }
 
 // ---- Lettering on the world ----
