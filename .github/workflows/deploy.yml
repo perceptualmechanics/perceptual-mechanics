@@ -1,15 +1,20 @@
 name: Build and Deploy
 
 # Every push runs the tests and the build. Only a push to main deploys: the
-# steps that hold the server's key or touch the live site say so with
+# job that holds the server's key and touches the live site says so with
 # `if: github.ref == 'refs/heads/main'`, so a branch is checked in full
 # before it's merged, and nothing it does can reach the server.
+#
+# Three jobs: build (the unit tests, the audit and the build, whose dist/ it
+# hands on), browser-tests (that dist/, in halves on two machines at once),
+# and deploy, which waits for both and ships the very dist/ the browser
+# tests passed.
 on:
   push:
     branches:
       - '**'
 
-# The job checks out this repo and rsyncs dist/ over SSH; it never writes
+# The jobs check out this repo and rsync dist/ over SSH; they never write
 # back to GitHub (no releases, no pages, no commit statuses, no package
 # publishing). Left unset it would run with whatever the repo/org default
 # token scope is -- historically read/write on contents -- while also
@@ -39,19 +44,21 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
-  deploy:
+  build:
     runs-on: ubuntu-latest
 
     steps:
       # Actions are pinned to full commit SHAs, not floating tags. A tag is
       # mutable: whoever controls the action's repo can re-point v4 at new
-      # code at any time, and this job runs with secrets.DREAMHOST_SSH_KEY
-      # in its environment, so a re-pointed tag is arbitrary code execution
-      # against the production server. The trailing comment records which
+      # code at any time, and the deploy job runs with
+      # secrets.DREAMHOST_SSH_KEY and ships what this job builds, so a
+      # re-pointed tag is arbitrary code execution against the production
+      # server. The trailing comment records which
       # release each SHA is, since a bare hash is unreadable -- update both
       # together (`git ls-remote --tags https://github.com/actions/<name>`)
       # when bumping. Last bumped 2026-10-11, v4.4.0 -> v7; nothing in the
-      # v5-v7 release notes touches the inputs this job uses.
+      # v5-v7 release notes touches the inputs this job uses. The artifact
+      # actions were pinned 2026-11-30 at upload v7.0.2, download v8.0.2.
       - name: Checkout
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
 
@@ -98,18 +105,81 @@ jobs:
       - name: Build
         run: npm run build
 
-      # The browser tests (tests/browser): the built site served with the
-      # live Content-Security-Policy, driven in the Chrome GitHub's Ubuntu
-      # image ships, at a phone's width and a laptop's. Before the deploy, so
-      # nothing goes live that they fail. CI=true is set by GitHub; the setup
-      # reads it to run Chrome the way this machine needs (tests/browser/setup.js).
+      # dist/ goes to the browser tests and the deploy as it was built, with
+      # its .htaccess files (hidden, so only sent when asked for: without
+      # them the live site would lose its headers, and rsync --delete would
+      # take them off the server). A checksum of every file goes with it, so
+      # the deploy can prove it holds all of it.
+      - name: List what the build made
+        run: (cd dist && find . -type f -print0 | sort -z | xargs -0 sha256sum) > dist.sha256
+
+      - name: Hand on the build
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: dist
+          path: |
+            dist/
+            dist.sha256
+          include-hidden-files: true
+          if-no-files-found: error
+          retention-days: 1
+
+  # The browser tests (tests/browser): the built site served with the live
+  # Content-Security-Policy, driven in the Chrome GitHub's Ubuntu image
+  # ships, at a phone's width and a laptop's. Chrome draws WebGL in software
+  # here, so the files run one at a time on each machine, and the suite is
+  # split by file across two machines (Vitest's --shard, which assigns files
+  # by a hash of their paths) to halve the wait. CI=true is set by GitHub;
+  # the setup reads it to run Chrome the way this machine needs
+  # (tests/browser/setup.js).
+  browser-tests:
+    needs: build
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        shard: [1, 2]
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - name: Set up Node
+        uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: 24
+          cache: 'npm'
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Take the build
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: dist
+
       - name: Browser tests
         env:
           CHROME: /usr/bin/google-chrome
-        run: npm run test:browser
+        run: npm run test:browser -- --shard=${{ matrix.shard }}/${{ strategy.job-total }}
+
+  # Only after the build and every half of the browser tests have passed,
+  # and only from main. It needs nothing of the repo but the build.
+  deploy:
+    needs: [build, browser-tests]
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Take the build
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: dist
+
+      # Every file the build made, here and unchanged, .htaccess included.
+      - name: Check the build is whole
+        run: (cd dist && sha256sum --check --quiet ../dist.sha256)
 
       - name: Set up SSH key
-        if: github.ref == 'refs/heads/main'
         run: |
           mkdir -p ~/.ssh
           echo "${{ secrets.DREAMHOST_SSH_KEY }}" > ~/.ssh/deploy_key
@@ -126,7 +196,6 @@ jobs:
           echo "pdx1-shared-a1-46.dreamhost.com ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIHvz1WV+dN2kbTqFTIgQI8YSVeYA9ZLLnRK69CT/1hW5" >> ~/.ssh/known_hosts
 
       - name: Deploy via rsync
-        if: github.ref == 'refs/heads/main'
         run: |
           # -rlptDzv (was -rlgoDzvc). -g/-o ask to preserve group and
           # owner, which a non-root SSH login cannot do -- they were
@@ -164,7 +233,6 @@ jobs:
       # edge can still hold a copy — see NOTES.md's "verify a deploy through
       # a cache-buster" entry, learned the hard way in 1.7.0.
       - name: Verify live security headers
-        if: github.ref == 'refs/heads/main'
         run: |
           set -euo pipefail
           echo "waiting for the deploy to settle"
@@ -236,7 +304,6 @@ jobs:
       # deliberate: it is the policy that actually governs that page, and a
       # per-directory .htaccess could in principle make them differ.
       - name: Verify the /text/ inline style is allowed by the live policy
-        if: github.ref == 'refs/heads/main'
         run: |
           set -euo pipefail
           python3 - "$GITHUB_SHA" <<'PY'
