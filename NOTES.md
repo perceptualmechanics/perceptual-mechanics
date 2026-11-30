@@ -3113,3 +3113,24 @@ fails on a file it was told to check that's gone. The builder's level sweep now
 asserts every completed build leaves no choice open. And the cleanup the audit
 found: dead code, stale comments, duplicates, the deleted STANDARDS.md cited
 twelve times, one source for the site's breath.
+
+### 7.9.1 — Tuned, the rest
+
+**The Plenum holds its frame in Firefox.** Its roads, wider than a device pixel,
+went through Firefox's slow general stroker and held the p95 frame at 25 ms at
+1440x900@2. A wide line is now filled as the outline its stroke covers, which
+matches the stroke to the eye (in Chrome 0.04-0.24% of pixels differ, by at most
+a quarter step). Firefox's p95 frame falls to 16.7 ms; names' faces and widths,
+now worked out once per frame, keep Chrome's script level with before.
+
+**One accent per scene.** Harmonics drew each piece in its scene's accent from a
+table of eight hand-copied colours. Each accent now lives once, in
+src/scenes/accents.js, read by its scene's code, its stylesheet (as a custom
+property) and Harmonics alike; 842 colour declarations measured the same before
+and after. The Butterfly's is now its trails' colour as shown, #ffce61.
+
+**The Library ships its books, not its cataloguing.** Edition notes nothing on the
+page read, nine flagged for Scott, move to docs/library-catalog.json: 5,775 bytes
+off every visit to the Library.
+
+**bard.js** comes from its own repo, pinned to the engine both copies merged into.
