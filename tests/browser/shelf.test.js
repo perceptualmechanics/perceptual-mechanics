@@ -1,5 +1,5 @@
-// The books' shelf: the books tab, and its row under the Reading's front
-// door. Every book the site publishes is on it, in the export's order under
+// The books' shelf, the books tab, and nowhere else: not on the Reading.
+// Every book the site publishes is on it, in the export's order under
 // its groups, each cover in its own book's theme whatever the page's, with
 // its PDF and, where the site holds the book, the part that holds it. The
 // books, their order, groups and themes come from the data (modules.json,
@@ -68,37 +68,25 @@ describe.each([['phone', PHONE], ['desktop', DESKTOP]])('the shelf on a %s', (_,
   test('no script errors', () => expect(errors).toEqual([]));
 });
 
-describe.each([['phone', PHONE], ['desktop', DESKTOP]])('the books under the front door on a %s', (_, size) => {
+// The Reading is the welcome alone: the books are a tab away, and the
+// contents' "The books" opens them.
+describe.each([['phone', PHONE], ['desktop', DESKTOP]])('the Reading\'s front door on a %s', (_, size) => {
   let page, errors, close;
   beforeAll(async () => {
     ({ page, errors, close } = await open('/euphonia/', size));
-    await page.waitForSelector('.reading.is-door .shelf-row:not([hidden]) .book');
+    await page.waitForSelector('.reading.is-door .r-go', { visible: true });
   });
   afterAll(() => close());
 
-  test('every book, in order, each in its own colours, with its PDF', async () => {
-    expect(await covers(page, '.shelf-row')).toEqual(books.map(b => ({ title: b.title, theme: b.theme, paper: paper(b.theme), pdf: drive(b.pdf), held: null })));
-  });
+  test('holds no books', async () => expect(await page.$$eval('#the-reading .book', bs => bs.length)).toBe(0));
 
-  test('axe finds no problems', async () => expect(await axe(page, '.shelf-row')).toEqual([]));
-
-  test('its link opens the whole shelf, and the contents\' "The books" does too', async () => {
-    await page.click('.shelf-all a');
-    await shelfShowing(page);
-    expect(await page.$eval('#tab-books', t => t.getAttribute('aria-selected'))).toBe('true');
+  test('the contents\' "The books" opens the shelf', async () => {
     await page.click('#tab-map');
     await page.evaluate(() => { location.hash = 'contents'; });
     await page.waitForSelector('.map-panel-contents:not([hidden]) button[data-go="#books"]', { visible: true });
     await page.click('.map-panel-contents button[data-go="#books"]');
     await shelfShowing(page);
-  });
-
-  test('the row leaves with the front door, once the Reading starts', async () => {
-    await page.evaluate(() => { location.hash = 'reading'; });
-    await page.waitForSelector('.reading.is-door .r-go', { visible: true });
-    await page.$eval('.reading .r-go', b => b.click());
-    await page.waitForFunction(() => !document.querySelector('.reading').classList.contains('is-door'));
-    expect(await page.$eval('.shelf-row', r => r.hidden)).toBe(true);
+    expect(await page.$eval('#tab-books', t => t.getAttribute('aria-selected'))).toBe('true');
   });
 
   test('no script errors', () => expect(errors).toEqual([]));

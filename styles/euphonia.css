@@ -681,16 +681,14 @@ fieldset[data-touched] .b-problem, .b-problem.is-broken { color: var(--signal-te
 .r-star { fill: var(--paper); }
 .r-figure { fill: var(--case-edge); }
 .r-flame { fill: var(--accent); }
-.r-door[hidden], .r-doors[hidden], .shelf-row[hidden] { display: none; }
+.r-door[hidden], .r-doors[hidden] { display: none; }
 .r-doors { margin-top: 1.1rem; padding-top: 0.7rem; border-top: 1px solid var(--line); }
 .r-doors ul { display: flex; flex-wrap: wrap; gap: 0.3rem 1.5rem; margin: 0; padding: 0; list-style: none; }
 .r-doors .welcome-open { margin: 0.5rem 0 0; padding: 0; border: 0; }
-/* The books' shelf (the books tab) and its row under the Reading's front
-   door. Each cover is in its own book's theme (data-own-theme), as its PDF
-   opens: the theme's band over its paper, the title in its face's regular
-   (Gentium's and Amiri's bold are files of their own). The row keeps the
-   page's face: five more faces would add some 190 KB to the front door,
-   which Chrome lays out half a screen ahead, row and all. */
+/* The books' shelf, the books tab. Each cover is in its own book's theme
+   (data-own-theme), as its PDF opens: the theme's band over its paper, the
+   title in its face's regular (Gentium's and Amiri's bold are files of their
+   own). */
 .shelf { width: 100%; max-width: 72rem; margin: 0 auto; padding: 0.7rem 0 3rem; display: flex; flex-wrap: wrap; gap: 1.6rem 1.4rem; }
 .shelf[hidden] { display: none; }
 .shelf:focus { outline: none; }
@@ -706,11 +704,6 @@ fieldset[data-touched] .b-problem, .b-problem.is-broken { color: var(--signal-te
 .book-go { display: flex; flex-wrap: wrap; gap: 0.2rem 1rem; margin: auto 0 0; padding-top: 0.3rem; font-size: 0.92rem; }
 .book-go a { color: var(--sheet-mark); }
 .book-go a:focus-visible { outline: 2px solid var(--case); outline-offset: 2px; }
-.shelf-row { margin-top: 2.4rem; }
-.shelf-row .book { flex: 1 1 8.5rem; padding: 0 0.75rem 0.75rem; font-family: inherit; }
-.shelf-row .book::before { margin-inline: -0.75rem; }
-.shelf-row .book-title { font-size: 1rem; }
-.shelf-all { margin: 0.8rem 0 0; }
 @media (max-width: 620px) { .shelf-group { flex-basis: 100%; } .shelf-group .book { flex-grow: 1; } }
 .r-lede { margin: 0; max-width: 40rem; color: var(--text-muted); font-size: 1.12rem; }
 .r-count, .r-label { margin: 0; color: var(--accent); font-size: 0.9rem; letter-spacing: 0.07em; font-variant-caps: small-caps; }

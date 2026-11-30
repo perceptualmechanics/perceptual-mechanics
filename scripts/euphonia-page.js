@@ -146,7 +146,7 @@ function themePick() {
 // so they stand even if the Reading's data doesn't load.
 const READING = new URL('../src/euphonia/euphonia.reading.json', import.meta.url);
 const hasReading = () => existsSync(READING);
-function reading(welcome, books) {
+function reading(welcome) {
   if (!hasReading()) return '';
   const doors = doorNames();
   return `<section class="reading" id="the-reading" role="tabpanel" aria-labelledby="tab-reading" tabindex="-1" hidden>
@@ -160,7 +160,6 @@ function reading(welcome, books) {
 </ul>
 ${forBuilders(welcome)}
 </nav>
-${shelfRow(books)}
 </section>`;
 }
 
@@ -375,11 +374,12 @@ function heldAt(b, modules) {
   const m = modules.find(x => x.pdf === b.pdf);
   return m ? [`#${moduleAddress(m)}`, 'Its sheets and game'] : HELD[b.key];
 }
-function cover(b, modules, links, compact) {
-  const at = !compact && heldAt(b, modules);
+function cover(b, modules, links) {
+  const at = heldAt(b, modules);
   return `<li class="book" data-own-theme="${esc(b.theme)}">
 <h3 class="book-title">${esc(b.title)}</h3>
-${compact ? '' : `<p class="book-line">${inline(b.line)}</p>\n`}<p class="book-go">${at ? `<a href="${at[0]}">${esc(at[1])}</a>` : ''}<a href="${drive(links, b.pdf)}">The PDF<span class="visually-hidden"> of ${esc(b.title)}</span></a></p>
+<p class="book-line">${inline(b.line)}</p>
+<p class="book-go">${at ? `<a href="${at[0]}">${esc(at[1])}</a>` : ''}<a href="${drive(links, b.pdf)}">The PDF<span class="visually-hidden"> of ${esc(b.title)}</span></a></p>
 </li>`;
 }
 // The shelf, the books tab's panel: the covers under their groups' headings.
@@ -391,21 +391,10 @@ ${groups.map(g => {
     return `<section class="shelf-group" aria-labelledby="shelf-${slug(g)}">
 <h2 id="shelf-${slug(g)}" class="shelf-heading">${esc(g)}</h2>
 <ul class="shelf-books">
-${shelved.map(b => cover(b, modules, links, false)).join('\n')}
+${shelved.map(b => cover(b, modules, links)).join('\n')}
 </ul>
 </section>`;
   }).join('\n')}
-</section>`;
-}
-// The same covers in a row under the Reading's front door, smaller and
-// without their lines, for those who came for the books.
-function shelfRow({ books, modules, links }) {
-  return `<section class="shelf-row" aria-labelledby="shelf-row-title">
-<h2 id="shelf-row-title" class="shelf-heading">The books</h2>
-<ul class="shelf-books">
-${books.map(b => cover(b, modules, links, true)).join('\n')}
-</ul>
-<p class="shelf-all"><a href="#books">All ${books.length}, with what each holds</a></p>
 </section>`;
 }
 // A module's page: what a table needs, as the book says it; its
@@ -508,7 +497,7 @@ export function injectEuphonia(html, d = euphoniaFiles(), world = worldData(), f
     .replace('<!--euphonia-tabs-->', tabs())
     .replace('<!--euphonia-map-->', mapStage(d, world, fixtures, calendars, tongues))
     .replace('<!--euphonia-builder-->', `${builder()}\n${shelf(d.modules.data, d.links)}`)
-    .replace('<!--euphonia-reading-->', reading(d.welcome.data, { ...d.modules.data, links: d.links }))
+    .replace('<!--euphonia-reading-->', reading(d.welcome.data))
     .replace('<!--euphonia-colophon-->', colophon(d.welcome.data))
     .replace('<!--euphonia-footer-->', euphoniaFooter(d.legal.data));
 }
