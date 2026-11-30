@@ -49,9 +49,10 @@ describe.each([['phone', PHONE], ['desktop', DESKTOP]])('the Plenum through the 
   describe.each([['moving', 'no-preference'], ['still, under reduced motion', 'reduce']])('%s', (_, motion) => {
     let page, errors, close;
     beforeAll(async () => {
-      ({ page, errors, close } = await open('/euphonia/?theme=letters', size, { media: [{ name: 'prefers-reduced-motion', value: motion }] }));
-      await page.evaluate(() => localStorage.setItem('pm-euphonia-seer', JSON.stringify({ from: 'reading', revelator: true })));
-      await page.reload({ waitUntil: 'networkidle0' });
+      ({ page, errors, close } = await open('/euphonia/?theme=letters', size, {
+        media: [{ name: 'prefers-reduced-motion', value: motion }],
+        storage: { 'pm-euphonia-seer': JSON.stringify({ from: 'reading', revelator: true }) },
+      }));
       await page.click('#tab-map');
       await page.waitForFunction(() => document.querySelector('canvas.map-plenum')?.style.opacity === '1' && document.querySelector('.map-disc').style.getPropertyValue('--globe-x'));
       // The mount drawn, so its edge can be read.

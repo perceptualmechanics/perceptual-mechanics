@@ -19,8 +19,14 @@ const AXE = readFileSync(createRequire(import.meta.url).resolve('axe-core/axe.mi
 //
 // Each page opens in its own browser context, which is like a fresh private
 // window: no saved characters, no remembered theme, nothing left over from
-// another test. Closing the page throws the whole context away.
-export async function open(path, size, { media = [] } = {}) {
+// another test. Closing the page throws the whole context away. `storage`
+// puts entries in localStorage before the page's own scripts run, on every
+// load of the tab, as if an earlier visit had left them.
+//
+// It waits only for the load event: the page's own scripts have run by then,
+// and every test then waits for the state it checks. (Waiting for the network
+// to go quiet as well cost at least half a second an open.)
+export async function open(path, size, { media = [], storage = {} } = {}) {
   const chrome = await puppeteer.connect({ browserWSEndpoint: inject('chrome') });
   const context = await chrome.createBrowserContext();
   const page = await context.newPage();
@@ -29,7 +35,10 @@ export async function open(path, size, { media = [] } = {}) {
   const errors = [];
   page.on('pageerror', e => errors.push(e.message));
   await page.setViewport({ deviceScaleFactor: 1, ...size });
-  await page.goto(inject('origin') + path, { waitUntil: 'networkidle0' });
+  if (Object.keys(storage).length) await page.evaluateOnNewDocument(entries => {
+    for (const [key, value] of Object.entries(entries)) localStorage.setItem(key, value);
+  }, storage);
+  await page.goto(inject('origin') + path, { waitUntil: 'load' });
   return { page, errors, close: async () => { await context.close(); await chrome.disconnect(); } };
 }
 
@@ -40,3 +49,10 @@ export async function axe(page, selector) {
   return page.evaluate(sel => window.axe.run(document.querySelector(sel), { resultTypes: ['violations'] })
     .then(r => r.violations.map(v => `${v.id}: ${v.nodes.length}: ${v.nodes[0].target.join(' ')}`)), selector);
 }
+
+// Wait until nothing inside `selector` is moving: axe reads colours as they
+// are drawn, so a panel still sliding in or a page still fading would be
+// measured half see-through. Endless animations never finish, so they're
+// left to run.
+export const still = (page, selector) => page.waitForFunction(sel => document.querySelector(sel).getAnimations({ subtree: true })
+  .every(a => a.playState !== 'running' || a.effect.getComputedTiming().iterations === Infinity), {}, selector);

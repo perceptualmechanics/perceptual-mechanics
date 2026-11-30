@@ -3,7 +3,7 @@
 // folds there are, which sections a chapter has: all read from the data
 // (people.json, regions.json), so these tests follow the book as it grows.
 import { describe, test, expect, beforeAll, afterAll } from 'vitest';
-import { open, axe, PHONE, DESKTOP } from './page.js';
+import { open, axe, still, PHONE, DESKTOP } from './page.js';
 import { data, THEMES } from './rules.js';
 
 const people = data('people').data.directory;          // everyone, each with a region and a place
@@ -195,19 +195,27 @@ describe.each([['phone', PHONE], ['desktop', DESKTOP]])('the Globe\'s panel on a
 });
 
 // Accessibility in every theme: the People page and two folds, each theme
-// checked by axe. (Colours change per theme, so contrast is worth checking in each.)
+// checked by axe. (Colours change per theme, so contrast is worth checking in
+// each.) One page per theme, moved from address to address as a reader's
+// links move it: each check waits for its own view, in that theme, standing
+// still.
 describe.each(THEMES)('the %s theme', theme => {
+  const europe = regions[0].folds[0].anchor, americas = regions.find(r => r.name === 'The Americas').folds.at(-1).anchor;
+  let page, close;
+  beforeAll(async () => {
+    ({ page, close } = await open(`/euphonia/?theme=${theme}`, DESKTOP));
+  });
+  afterAll(() => close());
+
   test.each([
-    ['People', '#people', '.map-panel-people:not([hidden]) li.person'],
-    ['a fold in Europe', `#${regions[0].folds[0].anchor}`, `.map-panel-content #${regions[0].folds[0].anchor}[open]`],
-    ['a fold in the Americas', `#${regions.find(r => r.name === 'The Americas').folds.at(-1).anchor}`, '.map-panel-content details[open]'],
+    ['People', 'people', () => page.waitForSelector('.map-panel-people:not([hidden]) li.person', { visible: true })],
+    ['a fold in Europe', europe, () => arrived(page, europe)],
+    ['a fold in the Americas', americas, () => arrived(page, americas)],
   ])('axe finds no problems on %s', async (_, hash, ready) => {
-    const { page, close } = await open(`/euphonia/?theme=${theme}${hash}`, DESKTOP);
-    try {
-      await page.waitForSelector(ready);
-      expect(await axe(page, '.map-panel')).toEqual([]);
-    } finally {
-      await close(); // close the tab even if the test failed
-    }
+    await page.evaluate(h => { location.hash = h; }, hash);
+    await ready();
+    await still(page, '.map-panel');
+    expect(await page.evaluate(() => document.documentElement.dataset.theme)).toBe(theme);
+    expect(await axe(page, '.map-panel')).toEqual([]);
   });
 });

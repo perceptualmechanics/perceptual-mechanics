@@ -34,9 +34,11 @@ export default defineConfig({
           // Runs once before any browser test: starts the server and Chrome
           // (see tests/browser/setup.js), and shuts them down at the end.
           globalSetup: ['tests/browser/setup.js'],
-          // One file at a time: they share one Chrome, and software WebGL is
-          // slow enough that two pages at once can starve each other.
-          fileParallelism: false,
+          // In CI, one file at a time: there Chrome draws WebGL in software,
+          // slow enough that two pages at once can starve each other. On a
+          // Mac it draws on the GPU (see setup.js), and the files share the
+          // one Chrome side by side.
+          fileParallelism: !process.env.CI,
           // A page can take several seconds to load and settle in headless
           // Chrome, so each test and each before/after step gets a minute.
           testTimeout: 60_000,
