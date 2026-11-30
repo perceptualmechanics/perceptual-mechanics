@@ -61,24 +61,42 @@ export function bindWheelZoom(container, { onZoom, isBlocked } = {}) {
 }
 
 export function bindGuardedResize(container, onResize) {
-  const handler = () => {
-    const w = container.clientWidth, h = container.clientHeight;
-    if (!w || !h) return;
+  // A window resize reaches here twice, as the window's event and the
+  // container's observer: the second, at the same size and pixel ratio,
+  // would only redo the first. `trigger` always runs.
+  let last = '';
+  const run = force => {
+    const w = container.clientWidth, h = container.clientHeight, at = `${w}x${h}@${window.devicePixelRatio}`;
+    if (!w || !h || (!force && at === last)) return;
+    last = at;
     onResize(w, h);
   };
+  const handler = () => run(false);
   const orientationHandler = () => setTimeout(handler, 100);
   window.addEventListener('resize', handler);
   window.addEventListener('orientationchange', orientationHandler);
+  // A new pixel ratio at the same size (the window taken to another display,
+  // or zoomed) fires neither of those: a query for the present ratio, made
+  // again at each new one, does.
+  let ratio = null;
+  const onRatio = () => { watchRatio(); handler(); };
+  const watchRatio = () => {
+    ratio?.removeEventListener('change', onRatio);
+    ratio = window.matchMedia?.(`(resolution: ${window.devicePixelRatio}dppx)`) ?? null;
+    ratio?.addEventListener('change', onRatio);
+  };
+  watchRatio();
   let observer = null;
   if (typeof ResizeObserver !== 'undefined' && container instanceof Element) {
     observer = new ResizeObserver(handler);
     observer.observe(container);
   }
   return {
-    trigger: handler,
+    trigger: () => run(true),
     dispose() {
       window.removeEventListener('resize', handler);
       window.removeEventListener('orientationchange', orientationHandler);
+      ratio?.removeEventListener('change', onRatio);
       observer?.disconnect();
     },
   };
@@ -434,8 +452,11 @@ const PREVIEW_MAX_PIXEL_RATIO = 1.5;
 export function manageRenderer(renderer, { maxPixelRatio = 2, preview = false, onLost } = {}) {
   const canvas = renderer.domElement;
   const cap = preview ? Math.min(maxPixelRatio, PREVIEW_MAX_PIXEL_RATIO) : maxPixelRatio;
-  const applyPixelRatio = () =>
-    renderer.setPixelRatio(Math.min(cap, window.devicePixelRatio || 1));
+  // Setting the ratio resizes the drawing buffer, so only when it changes.
+  const applyPixelRatio = () => {
+    const ratio = Math.min(cap, window.devicePixelRatio || 1);
+    if (ratio !== renderer.getPixelRatio()) renderer.setPixelRatio(ratio);
+  };
   applyPixelRatio();
 
   const onContextLost = e => {
