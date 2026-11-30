@@ -6,6 +6,7 @@ import { bindOrbitDrag, bindWheelZoom, bindGuardedResize, prefersReducedMotion, 
 import './orrery.css';
 import orreryHtml from './orrery.html?raw';
 import { ORRERY } from './orrery.text.js';
+import { SCENE_ACCENT } from '../accents.js';
 
 const POSTER_EMISSIVE = 0x0c0a08;
 const POSTER_HOVER_EMISSIVE = 0x6b5230;
@@ -1979,7 +1980,7 @@ export function createOrrery(container, { preview = false } = {}) {
     fixed.add(fLight);
   });
 
-  const workLight = new THREE.PointLight(0xffaa55, 0.9, preview ? 9 : 13);
+  const workLight = new THREE.PointLight(SCENE_ACCENT.orrery, 0.9, preview ? 9 : 13);
   if (warehouse.bulbPosition) workLight.position.copy(warehouse.bulbPosition);
   else workLight.position.set(1.2, -0.6, 1.4);
   scene.add(workLight);

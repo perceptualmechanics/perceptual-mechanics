@@ -53,7 +53,7 @@
   margin-right: calc(-1 * var(--tracking));
   font-style: italic; white-space: normal;
   color: rgba(165,255,205,0.8);
-  text-shadow: 0 0 16px rgba(120,255,180,0.35);
+  text-shadow: 0 0 16px rgba(var(--scene-accent-orbiter), 0.35);
 
 	@media (min-width: 601px) {
 		white-space: nowrap; font-size: clamp(0.75rem, 2vw, 1.25rem);
