@@ -5,13 +5,10 @@
   "engines": {
     "node": ">=22.0.0"
   },
-  "workspaces": [
-    "packages/*"
-  ],
   "scripts": {
     "dev": "vite",
     "build": "vite build",
-    "test": "npm test --workspaces --if-present && vitest run --project unit",
+    "test": "node --test 'node_modules/bardjs/test/*.test.js' && vitest run --project unit",
     "test:browser": "vitest run --project browser",
     "preview": "vite preview",
     "verify-links": "node scripts/verify-links.mjs",
@@ -27,7 +24,7 @@
     "euphonia:refresh": "python3 \"${CLASS_KIT:-$HOME/Documents/class-kit}/site_export.py\" src/euphonia --sheets public/euphonia/sheets && node scripts/verify-euphonia.mjs && node scripts/euphonia-ribbon.mjs"
   },
   "dependencies": {
-    "bardjs": "*",
+    "bardjs": "git+https://github.com/perceptualmechanics/bard.git#e57fea7d5a07ece705a4153cbea461117ed4b82f",
     "d3-geo": "3.1.2",
     "three": "^0.187.0"
   },

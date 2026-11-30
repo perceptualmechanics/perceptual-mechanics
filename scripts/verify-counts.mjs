@@ -10,11 +10,6 @@ import { pathToFileURL } from 'node:url';
 
 const ROOT = new URL('../', import.meta.url);
 
-function bardTestCount() {
-  const src = readFileSync(new URL('packages/bardjs/test/fountain.test.js', ROOT), 'utf8');
-  return (src.match(/^\s*test\(/gm) || []).length;
-}
-
 function sphereFaceCount() {
   const src = readFileSync(new URL('src/scenes/sphere/sphere.js', ROOT), 'utf8');
   const m = src.match(/^\s*const detail = (\d+);/m);
@@ -84,11 +79,6 @@ const CLAIMS = [
       /(\S+) CSS2DObject labels\b/, /(\S+) labels\)/, /(\S+) children of a mesh\b/,
       /(\S+) of these run\b/, /(\S+) hard white excerpts\b/, /= (\S+) faces\b/,
     ],
-  },
-  {
-    name: "bardjs's tests",
-    value: bardTestCount(),
-    phrases: [/Its (\S+)[\s\S]{0,40}node --test tests\b/],
   },
   {
     name: 'library CDs',
