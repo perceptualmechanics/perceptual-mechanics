@@ -1,7 +1,7 @@
 import * as THREE from 'three';
 import {
   bindOrbitDrag, bindWheelZoom, bindGuardedResize, bindTapVsDrag,
-  prefersReducedMotion, parseHTML, mountClippedPreviewCanvas, createJumpList,
+  prefersReducedMotion, onReducedMotionChange, breathePhase, parseHTML, mountClippedPreviewCanvas, createJumpList,
   bindPersistedSoundToggle, manageRenderer, createFrameClock, trackTimers, sceneTemplate,
   sceneChromeRoot,
 } from '../../utils/sceneKit.js';
@@ -622,13 +622,11 @@ export function createOutside(container, { preview = false, initialPieceId = nul
   let nextAmbientTime = 0;
   let ambientSchedulerId = null;
 
-  function ambientBreathePhase(t) { return 0.5 + 0.5 * Math.sin(t * BREATHE_FREQ); }
-
   function scheduleAmbientNotes() {
     if (!audioCtx || !soundEnabled) return;
     const now = audioCtx.currentTime;
     while (nextAmbientTime < now + SCHEDULE_AHEAD) {
-      const bp = ambientBreathePhase(nextAmbientTime);
+      const bp = breathePhase(nextAmbientTime);
       const rate = THREE.MathUtils.lerp(AMBIENT_RATE_MIN, AMBIENT_RATE_MAX, bp); // notes/sec
       let idx = Math.floor(Math.random() * AMBIENT_FREQS.length);
       if (AMBIENT_FREQS[idx] === lastAmbientFreq) idx = (idx + 1 + Math.floor(Math.random() * (AMBIENT_FREQS.length - 1))) % AMBIENT_FREQS.length;
@@ -742,13 +740,11 @@ export function createOutside(container, { preview = false, initialPieceId = nul
     CHIME_FNS[psIndex]?.(audioCtx.currentTime);
   }
 
-  const BREATHE_FREQ = 0.11; // ~57s full cycle
-  function breathePhase(t) { return 0.5 + 0.5 * Math.sin(t * BREATHE_FREQ); }
   function petalSway(t, swayIndex) {
     return 1 + 0.03 * Math.sin(t * (0.07 + 0.011 * swayIndex) + swayIndex * 1.9);
   }
 
-  const reduceMotion = prefersReducedMotion();
+  let reduceMotion = prefersReducedMotion();
   let elapsed = 0;
   let animId = null;
   let paused = false;
@@ -817,7 +813,7 @@ export function createOutside(container, { preview = false, initialPieceId = nul
       hoveredInst = hits.length ? petalInstances.find(inst => inst.mesh === hits[0].object) : null;
     }
 
-    const bp = breathePhase(elapsed);
+    const bp = reduceMotion ? 0.5 : breathePhase(elapsed);
     const globalScaleXY = 1 + 0.035 * (bp - 0.5) * 2;
     const globalScaleZ = 1 + 0.12 * (bp - 0.5) * 2;
 
@@ -912,6 +908,16 @@ export function createOutside(container, { preview = false, initialPieceId = nul
   }
   animate();
 
+  // Motion reduced while open: everything comes to rest as it starts when
+  // reduced from the first, the petals rewritten once and the curtains
+  // undisturbed.
+  const reducedWatch = onReducedMotionChange(next => {
+    reduceMotion = next;
+    if (!next) return;
+    petalsBuilt = false;
+    for (const cp of curtainPlanes) { cp.geo.attributes.position.array.set(cp.base); cp.geo.attributes.position.needsUpdate = true; }
+  });
+
   const resize = bindGuardedResize(container, () => {
     const nw = container.clientWidth || window.innerWidth;
     const nh = container.clientHeight || window.innerHeight;
@@ -938,6 +944,7 @@ export function createOutside(container, { preview = false, initialPieceId = nul
       if (animId !== null) cancelAnimationFrame(animId);
       timers.dispose();
       resize.dispose();
+      reducedWatch.dispose();
       orbitDrag?.dispose();
       wheelZoom?.dispose();
       touchGuard?.dispose();

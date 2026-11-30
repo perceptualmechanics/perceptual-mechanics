@@ -15,12 +15,11 @@
 import { wheelGeometry, GOLDEN } from './euphonia.draw.js';
 import { SPHERES, planetsAt } from './euphonia.wheel.js';
 import { PLANETS } from '../bench/bench.text.js';
-import { createFrameClock } from '../utils/sceneKit.js';
+import { createFrameClock, BREATHE_FREQ } from '../utils/sceneKit.js';
 
 const RAD = Math.PI / 180;
-// Outside's breath: its BREATHE_FREQ of 0.11 radians a second, a cycle of
-// about 57 seconds, and how deep the Wheel's glows breathe with it.
-export const BREATHE_FREQ = 0.11, BREATH_DEPTH = 0.25;
+// How deep the Wheel's glows breathe with the site's breath (BREATHE_FREQ).
+export const BREATH_DEPTH = 0.25;
 // A glow's radius in rem, and how bright at the top of the breath.
 const GLOW_REM = 3.2, GLOW_ALPHA = 0.2;
 // Toward the churning side: how deep a glow flickers, and how far it
