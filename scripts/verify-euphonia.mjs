@@ -273,6 +273,19 @@ export function verifyEuphonia(d = euphoniaData()) {
   for (const b of books) if (!/^[\w-]{20,}$/.test(d.links.drive[b.pdf] ?? '')) fail(`euphonia.links.json: ${b.pdf} has no Drive file`);
   for (const pdf of Object.keys(d.links.drive)) if (!books.some(b => b.pdf === pdf)) fail(`euphonia.links.json: ${pdf} isn't a book as published`);
   for (const m of d.modules.data.modules) if (!/^\d+$/.test(String(d.links.roll20[m.key] ?? ''))) fail(`euphonia.links.json: ${m.title} has no Roll20 game`);
+  // The shelf (euphonia-page.js) shows the books in the export's order, under
+  // their groups, each cover in the theme the book build sets it in: every
+  // book needs a group, a clean line and one of the page's themes, and a
+  // group's books stand together, or the shelf would split it.
+  const themeIds = new Set(JSON.parse(read('src/euphonia/euphonia.themes.json')).themes.map(t => t.id));
+  for (const b of books) {
+    if (!themeIds.has(b.theme)) fail(`euphonia.modules.json: ${b.title}'s theme "${b.theme}" isn't one of the page's (euphonia.themes.json)`);
+    if (!b.group) fail(`euphonia.modules.json: ${b.title} has no group on the shelf`);
+    if (!b.line) fail(`euphonia.modules.json: ${b.title} has no line on the shelf`);
+    else { const why = problems(b.line, d.rules); if (why.length) fail(`euphonia.modules.json: ${b.title}'s line has ${why.join(', ')}`); }
+  }
+  const runs = books.map(b => b.group).filter((g, i, all) => g !== all[i - 1]);
+  if (new Set(runs).size !== runs.length) fail(`euphonia.modules.json: a group's books don't stand together on the shelf (${runs.join(', ')})`);
 
   // What the books say is on the site is. Each claim takes one of the forms
   // below, each held to the data; a claim in any other form fails, so a new

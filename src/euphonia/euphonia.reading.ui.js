@@ -18,7 +18,7 @@ const roll = sides => 1 + Math.floor(Math.random() * sides);
 const md = (tag, attrs, text) => h(tag, { ...attrs, html: inline(text) });
 
 export async function initReading(panel) {
-  const stage = panel.querySelector('.r-stage'), door = panel.querySelector('.r-door'), doors = panel.querySelector('.r-doors'), label = panel.querySelector('.r-act'), road = panel.querySelector('.r-road');
+  const stage = panel.querySelector('.r-stage'), door = panel.querySelector('.r-door'), doors = panel.querySelector('.r-doors'), books = panel.querySelector('.shelf-row'), label = panel.querySelector('.r-act'), road = panel.querySelector('.r-road');
   let d;
   try {
     d = (await (await fetch(await files['./euphonia.reading.json']())).json()).data;
@@ -43,9 +43,10 @@ export async function initReading(panel) {
     road.replaceChildren(...order.slice(1).map((_, i) => h('li', { class: i + 1 < at ? 'is-past' : i + 1 === at ? 'is-here' : null })));
     stage.replaceChildren(...children.flat().filter(Boolean));
     stage.classList.toggle('is-question', at > 0 && at < order.indexOf('map'));
-    // The first screen is the front door: the other ways in stand under it.
+    // The first screen is the front door: the other ways in, and the books,
+    // stand under it.
     panel.classList.toggle('is-door', at === 0);
-    doors.hidden = at > 0;
+    doors.hidden = books.hidden = at > 0;
     door.hidden = at <= 0;
     door.href = person() ? linkFor(person()) : answers.map ? builderLink({ ...blank(), homeland: answers.map.region }) : '#builder';
     const title = stage.querySelector('h2');

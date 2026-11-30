@@ -24,15 +24,16 @@ describe.each([['phone', PHONE], ['desktop', DESKTOP]])('the tabs on a %s', (_, 
     return o;
   };
 
-  test('the Reading comes first, then the Globe, then the builder', async () => {
+  test('the Reading comes first, then the Globe, the builder and the books', async () => {
     const { page } = await at('');
-    expect((await tabState(page)).order).toEqual(['tab-reading', 'tab-map', 'tab-builder']);
+    expect((await tabState(page)).order).toEqual(['tab-reading', 'tab-map', 'tab-builder', 'tab-books']);
   });
 
   test.each([
     ['a region\'s address opens the Globe', '#europe', 'tab-map', 'map-figure'],
     ['#builder opens the builder', '#builder', 'tab-builder', 'character-builder'],
     ['#reading opens the Reading', '#reading', 'tab-reading', 'the-reading'],
+    ['#books opens the shelf', '#books', 'tab-books', 'the-books'],
   ])('%s', async (_, hash, tab, panel) => {
     const { page } = await at(hash);
     const s = await tabState(page);
@@ -44,12 +45,12 @@ describe.each([['phone', PHONE], ['desktop', DESKTOP]])('the tabs on a %s', (_, 
     const { page } = await at('#reading');
     await page.focus('#tab-reading');
     const moves = [];
-    for (const key of ['ArrowRight', 'ArrowRight', 'ArrowRight', 'ArrowLeft', 'End', 'Home']) {
+    for (const key of ['ArrowRight', 'ArrowRight', 'ArrowRight', 'ArrowRight', 'ArrowLeft', 'End', 'Home']) {
       await page.keyboard.press(key);
       moves.push(await page.evaluate(() => [document.activeElement.id, document.querySelector('[role=tab][aria-selected=true]').id]));
     }
     // Each move: focus and selection land on the same tab.
-    expect(moves.map(([focus]) => focus)).toEqual(['tab-map', 'tab-builder', 'tab-reading', 'tab-builder', 'tab-builder', 'tab-reading']);
+    expect(moves.map(([focus]) => focus)).toEqual(['tab-map', 'tab-builder', 'tab-books', 'tab-reading', 'tab-books', 'tab-books', 'tab-reading']);
     expect(moves.every(([focus, selected]) => focus === selected)).toBe(true);
   });
 

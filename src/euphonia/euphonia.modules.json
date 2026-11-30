@@ -33,39 +33,60 @@
  "data": {
   "books": [
    {
+    "title": "A First Look",
+    "pdf": "Euphonia - A First Look.pdf",
+    "key": null,
+    "theme": "letters",
+    "group": "Start here",
+    "line": "The opening chapters and a few classes: the quickest way to see what Euphonia is."
+   },
+   {
     "title": "The Setting",
     "pdf": "Euphonia - The Setting.pdf",
-    "key": "setting"
+    "key": "setting",
+    "theme": "qing",
+    "group": "The core",
+    "line": "Our own world in 1668, where magic is real, history keeps its shape, and the African empire of Mutapa never fell."
    },
    {
     "title": "The Classes",
     "pdf": "Euphonia - The Classes.pdf",
-    "key": "classes"
+    "key": "classes",
+    "theme": "mutapa",
+    "group": "The core",
+    "line": "The new classes and subclasses of Euphonia; each chapter stands on its own, so you can go straight to yours."
    },
    {
     "title": "Life on the Border",
     "pdf": "Euphonia - Life on the Border.pdf",
-    "key": "border"
-   },
-   {
-    "title": "A Player's Companion",
-    "pdf": "Euphonia - A Player's Companion.pdf",
-    "key": "font"
+    "key": "border",
+    "theme": "tawantinsuyu",
+    "group": "The border",
+    "line": "The night the Hidden come down off the hill, from both sides of the door, with the classes of the riders and of those who stand against them."
    },
    {
     "title": "The Venice Job",
     "pdf": "Euphonia - The Venice Job.pdf",
-    "key": "venice"
+    "key": "venice",
+    "theme": "ottomans",
+    "group": "Play tonight",
+    "line": "A heist in Venice in May 1668 for five 3rd-level characters, played in one session."
    },
    {
     "title": "The Night the Hunt Came",
     "pdf": "Euphonia - The Night the Hunt Came.pdf",
-    "key": "hunt"
+    "key": "hunt",
+    "theme": "mutapa",
+    "group": "Play tonight",
+    "line": "One night of the Wild Hunt at the edge of Dambarare, for four 5th-level characters, played in one session (for tables with Life on the Border)."
    },
    {
-    "title": "A First Look",
-    "pdf": "Euphonia - A First Look.pdf",
-    "key": null
+    "title": "A Player's Companion",
+    "pdf": "Euphonia - A Player's Companion.pdf",
+    "key": "font",
+    "theme": "hindustan",
+    "group": "More to play with",
+    "line": "The extra options: complete, playable choices kept out of The Classes so a new player meets each class with five subclasses."
    }
   ],
   "modules": [
