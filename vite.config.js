@@ -1,6 +1,8 @@
 import { createHash } from 'crypto';
 import fs from 'fs';
 import { resolve } from 'path';
+import { pathToFileURL } from 'url';
+import { Worker } from 'worker_threads';
 import { defineConfig } from 'vite';
 import { prerender, PAGE_STYLE_SHA256 } from './scripts/prerender.js';
 import { verifyLinks } from './scripts/verify-links.mjs';
@@ -18,9 +20,8 @@ import { wheelOf } from './src/euphonia/euphonia.wheel.js';
 import { plenumOf } from './src/euphonia/euphonia.plenum.js';
 import { themeCss } from './src/euphonia/euphonia.themes.js';
 import { verifyEuphoniaThemes } from './scripts/verify-euphonia-themes.mjs';
-import { verifyEuphoniaMap, placesData } from './scripts/verify-euphonia-map.mjs';
+import { mapReport, plenumReport, placesData, SIZES } from './scripts/verify-euphonia-map.mjs';
 import { verifyEuphoniaSrd } from './scripts/verify-euphonia-srd.mjs';
-import { verifyEuphoniaBuilder } from './scripts/verify-euphonia-builder.mjs';
 import { verifyEuphoniaReading } from './scripts/verify-euphonia-reading.mjs';
 import { readingMap } from './scripts/euphonia-reading-map.mjs';
 import { verifyEuphoniaTongues, verifyTongueRibbons } from './scripts/verify-euphonia-tongues.mjs';
@@ -335,12 +336,35 @@ function euphoniaPlenumPlugin() {
   };
 }
 
+// Gate exports, each call in a worker thread of its own. Rolldown calls
+// buildStart hooks one at a time, so the longest gates start there and are
+// awaited at buildEnd, running beside the other gates and the bundling; a
+// failure still stops the build before anything is written. The promise is
+// handled at once, so one that fails early doesn't end the process first.
+function inWorkers(file, calls) {
+  const done = Promise.all(calls.map(([name, ...args]) => new Promise((settle, reject) => {
+    const worker = new Worker(resolve(HERE, 'scripts/gate-worker.mjs'), { workerData: { file: pathToFileURL(resolve(HERE, file)).href, name, args } });
+    worker.once('message', settle);
+    worker.once('error', reject);
+    worker.once('exit', code => reject(new Error(`${file}: ${name}'s worker exited (${code}) without a result`)));
+  })));
+  done.catch(() => {});
+  return done;
+}
+
 function verifyEuphoniaMapPlugin() {
+  let parts;
   return {
     name: 'pm-verify-euphonia-map',
     apply: 'build',
+    // The Plenum's names, framed at every window size, take longer than the
+    // rest of the map, so each size has a worker of its own.
     buildStart() {
-      const { ok, failures, log } = verifyEuphoniaMap();
+      parts = inWorkers('scripts/verify-euphonia-map.mjs', [['verifyMapGeometry'], ...SIZES.map((_, i) => ['verifyPlenum', i, i + 1])]);
+    },
+    async buildEnd() {
+      const [geometry, ...plenum] = await parts;
+      const { ok, failures, log } = mapReport(geometry, plenumReport(...plenum));
       log.forEach(line => console.log(line));
       if (!ok) {
         this.error(`verify-euphonia-map: ${failures} problem(s) — see above. The map of 1668 draws something its sources don't hold.`);
@@ -388,11 +412,15 @@ function verifyEuphoniaReadingPlugin() {
 }
 
 function verifyEuphoniaBuilderPlugin() {
+  let result;
   return {
     name: 'pm-verify-euphonia-builder',
     apply: 'build',
     buildStart() {
-      const { ok, failures, log } = verifyEuphoniaBuilder();
+      result = inWorkers('scripts/verify-euphonia-builder.mjs', [['verifyEuphoniaBuilder']]);
+    },
+    async buildEnd() {
+      const [{ ok, failures, log }] = await result;
       log.forEach(line => console.log(line));
       if (!ok) {
         this.error(`verify-euphonia-builder: ${failures} problem(s) — see above. The character builder's engine breaks a rule the SRD states, or can't read a class, species or feat.`);
@@ -516,7 +544,8 @@ function verifyStyleHash(outDir, root) {
 }
 
 export default defineConfig({
-  plugins: [landingMarkupPlugin(), euphoniaMarkupPlugin(), euphoniaPlacesPlugin(), euphoniaReadingMapPlugin(), verifyEuphoniaReadingPlugin(), euphoniaWheelPlugin(), euphoniaPlenumPlugin(), euphoniaThemesPlugin(), verifyLinksPlugin(), verifyResonancesPlugin(), verifyScrollMarksPlugin(), verifyLandingPlugin(), verifyAriaPlugin(), verifyCssInvariantsPlugin(), verifyCountsPlugin(), verifyQuizWheelPlugin(), verifyBenchPlugin(), euphoniaSheetsPlugin(), verifyEuphoniaPlugin(), verifyEuphoniaMapPlugin(), verifyEuphoniaSrdPlugin(), verifyEuphoniaBuilderPlugin(), verifyEuphoniaTonguesPlugin(), verifyEuphoniaThemesPlugin(), prerenderTextPages()],
+  // The gates that run in workers come first, so they start before the rest.
+  plugins: [verifyEuphoniaMapPlugin(), verifyEuphoniaBuilderPlugin(), landingMarkupPlugin(), euphoniaMarkupPlugin(), euphoniaPlacesPlugin(), euphoniaReadingMapPlugin(), verifyEuphoniaReadingPlugin(), euphoniaWheelPlugin(), euphoniaPlenumPlugin(), euphoniaThemesPlugin(), verifyLinksPlugin(), verifyResonancesPlugin(), verifyScrollMarksPlugin(), verifyLandingPlugin(), verifyAriaPlugin(), verifyCssInvariantsPlugin(), verifyCountsPlugin(), verifyQuizWheelPlugin(), verifyBenchPlugin(), euphoniaSheetsPlugin(), verifyEuphoniaPlugin(), verifyEuphoniaSrdPlugin(), verifyEuphoniaTonguesPlugin(), verifyEuphoniaThemesPlugin(), prerenderTextPages()],
   build: {
     assetsInlineLimit: inlineUnderPolicy,
     cssMinify: 'esbuild',
