@@ -50,3 +50,9 @@ export async function axe(page, selector) {
     .then(r => r.violations.map(v => `${v.id}: ${v.nodes.length}: ${v.nodes[0].target.join(' ')}`)), selector);
 }
 
+// Wait until nothing inside `selector` is moving: axe reads colours as they
+// are drawn, so a panel still sliding in or a page still fading would be
+// measured half see-through. Endless animations never finish, so they're
+// left to run.
+export const still = (page, selector) => page.waitForFunction(sel => document.querySelector(sel).getAnimations({ subtree: true })
+  .every(a => a.playState !== 'running' || a.effect.getComputedTiming().iterations === Infinity), {}, selector);

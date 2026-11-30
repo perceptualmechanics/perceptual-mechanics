@@ -4,14 +4,14 @@
 // Titles, sheet files, Drive ids and Roll20 games all come from the data
 // (modules.json, links.json).
 import { describe, test, expect, beforeAll, afterAll } from 'vitest';
-import { open, axe, PHONE, DESKTOP } from './page.js';
+import { open, axe, still, PHONE, DESKTOP } from './page.js';
 import { data, THEMES } from './rules.js';
 
 const { books, modules } = data('modules').data;
 const links = data('links');
 const drive = pdf => `https://drive.google.com/file/d/${links.drive[pdf]}/view`;
 // Wait until a panel page (data-page="books", "module-venice" …) is showing.
-const showing = (page, name) => page.waitForSelector(`section[data-page="${name}"]:not([hidden])`);
+const showing = (page, name) => page.waitForSelector(`section[data-page="${name}"]:not([hidden])`, { visible: true });
 
 describe.each([['phone', PHONE], ['desktop', DESKTOP]])('the books and modules on a %s', (_, size) => {
   test('Contents lists both modules and the books', async () => {
@@ -106,13 +106,21 @@ describe.each([['phone', PHONE], ['desktop', DESKTOP]])('the books and modules o
   });
 });
 
-// The books page and each module page in every theme, through axe.
+// The books page and each module page in every theme, through axe: one page
+// per theme, moved from address to address, each check waiting for its own
+// page, in that theme, standing still.
 describe.each(THEMES)('the %s theme', theme => {
+  let page, close;
+  beforeAll(async () => {
+    ({ page, close } = await open(`/euphonia/?theme=${theme}`, DESKTOP));
+  });
+  afterAll(() => close());
+
   test.each(['books', ...modules.map(m => `module-${m.key}`)])('axe finds no problems on #%s', async name => {
-    const { page, close } = await open(`/euphonia/?theme=${theme}#${name}`, DESKTOP);
-    try {
-      await showing(page, name);
-      expect(await axe(page, '.map-panel')).toEqual([]);
-    } finally { await close(); }
+    await page.evaluate(h => { location.hash = h; }, name);
+    await showing(page, name);
+    await still(page, '.map-panel');
+    expect(await page.evaluate(() => document.documentElement.dataset.theme)).toBe(theme);
+    expect(await axe(page, '.map-panel')).toEqual([]);
   });
 });
