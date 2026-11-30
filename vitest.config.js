@@ -16,6 +16,7 @@
 //
 // Add  --watch  (npx vitest --project unit) to re-run tests as you save files.
 import { defineConfig } from 'vitest/config';
+import { GPU } from './tests/browser/setup.js';
 
 export default defineConfig({
   test: {
@@ -34,11 +35,10 @@ export default defineConfig({
           // Runs once before any browser test: starts the server and Chrome
           // (see tests/browser/setup.js), and shuts them down at the end.
           globalSetup: ['tests/browser/setup.js'],
-          // In CI, one file at a time: there Chrome draws WebGL in software,
-          // slow enough that two pages at once can starve each other. On a
-          // Mac it draws on the GPU (see setup.js), and the files share the
-          // one Chrome side by side.
-          fileParallelism: !process.env.CI,
+          // Side by side where Chrome draws on the GPU (setup.js); one file
+          // at a time where it draws WebGL in software, slow enough that two
+          // pages at once can starve each other.
+          fileParallelism: GPU,
           // A page can take several seconds to load and settle in headless
           // Chrome, so each test and each before/after step gets a minute.
           testTimeout: 60_000,
