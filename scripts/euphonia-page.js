@@ -42,7 +42,7 @@ function catalog(items) {
 // there for a screen reader. Everything to read is in
 // its panel: the contents, each region's chapter, the moment shown, how the
 // map is made, the classes and the games.
-function mapStage({ classes, regions, adventures, hidden, people, sheets, welcome, modules, links }, world, fixtures, calendars) {
+function mapStage({ classes, regions, adventures, hidden, people, sheets, welcome, modules, links }, world, fixtures, calendars, tongues) {
   const globe = `<div class="map-cell"><div class="map-disc" tabindex="0" role="group" aria-label="The globe" aria-describedby="map-help map-plenum-about">
 <canvas class="map-ambient" aria-hidden="true"></canvas>
 <canvas class="map-ambient map-plenum" aria-hidden="true"></canvas>
@@ -58,7 +58,7 @@ ${globe}
 <button type="button" class="map-panel-close" aria-label="Close panel">&#215;</button>
 </div>
 <h2 id="map-panel-title" class="map-panel-title" tabindex="-1"></h2>
-${panelSections({ classes, regions, adventures, hidden, people, sheets, welcome, modules, links }, world, fixtures, calendars)}
+${panelSections({ classes, regions, adventures, hidden, people, sheets, welcome, modules, links }, world, fixtures, calendars, tongues)}
 <section class="map-panel-pick" aria-labelledby="map-panel-pick-title" hidden>
 <h3 id="map-panel-pick-title">The place you picked</h3>
 <dl class="map-panel-facts"></dl>
@@ -390,7 +390,7 @@ ${catalog(m.pregens.map(p => `<li><span class="t"><a href="/euphonia/sheets/${es
 </section>`;
 }
 
-function panelSections({ classes, regions, adventures, hidden, people, sheets, welcome, modules, links }, world, fixtures, calendars, relief = reliefData()) {
+function panelSections({ classes, regions, adventures, hidden, people, sheets, welcome, modules, links }, world, fixtures, calendars, tongues, relief = reliefData()) {
   const cited = Object.values(calendars.sources).map(s => `<a href="${esc(s.url)}">${esc(s.title)}</a>`).join(', ');
   const lakes = world.historic.map(l => `${esc(l.name)} (${esc(l.date)})`).join(', ');
   const versions = [...new Set(world.provenance.files.map(f => f.version))].join(' and ');
@@ -441,7 +441,7 @@ ${catalog(adventures.data.map(g => `<li><span class="t">${esc(g.title)}</span><s
 ${booksPage(modules.data, links)}
 ${modules.data.modules.map(m => modulePage(m, links)).join('\n')}
 ${peoplePage(people.data, regions.data, regions.status, sheets.data)}
-${ribbonsPage(tonguesData())}
+${ribbonsPage(tongues)}
 ${regions.data.map(r => `<template class="map-chapter" data-region="${slug(r.name)}">
 ${r.sections.map((sec, i) => {
     const body = globeLinks(sec.heading === 'Places' ? chapterPlaces(r, sec.text, sheets.data, directory) : blocks(sec.text), globeMarks(r));
@@ -471,7 +471,7 @@ export function injectEuphonia(html, d = euphoniaFiles(), world = worldData(), f
     .replace('<!--euphonia-ribbon-top-->', top)
     .replace('<!--euphonia-ribbon-bottom-->', bottom)
     .replace('<!--euphonia-tabs-->', tabs())
-    .replace('<!--euphonia-map-->', mapStage(d, world, fixtures, calendars))
+    .replace('<!--euphonia-map-->', mapStage(d, world, fixtures, calendars, tongues))
     .replace('<!--euphonia-builder-->', builder())
     .replace('<!--euphonia-reading-->', reading(d.welcome.data))
     .replace('<!--euphonia-colophon-->', colophon(d.welcome.data))

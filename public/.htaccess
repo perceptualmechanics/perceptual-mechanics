@@ -254,11 +254,8 @@ RewriteRule ^euphonia/(.*/)?index\.html$ /euphonia/%1 [L,R=301]
 # response where HSTS matters most: the plain-http request that gets
 # redirected is the one a future visitor should never have to make again.
 #
-# HSTS started at 300 seconds on purpose and was RAMPED on 2026-09-02, on
-# evidence — see the header block's own note further down. It has sent
-# max-age=31536000 since. This paragraph described the pre-ramp state in the
-# present tense for four days afterwards, which is the failure this file's
-# neighbour warns about. Two things are
+# HSTS sends a year (max-age=31536000), set on evidence on 2026-09-02 — see
+# the header block's own note further down. Two things are
 # deliberately absent and should stay absent unless someone re-derives the
 # decision: `preload`, because submitting to the preload list is effectively
 # irreversible and bakes the policy into browser binaries; and
@@ -308,34 +305,18 @@ RewriteRule ^euphonia/(.*/)?index\.html$ /euphonia/%1 [L,R=301]
 # is unlocking SharedArrayBuffer and precise timers, which nothing here uses
 # or plans to. It is not an oversight; please don't add it as one.
 #
-# HSTS RAMP — read this before changing the number below.
+# HSTS — read this before changing the number below.
 #
-# 300 seconds is a deliberate first value, not a placeholder someone forgot
-# to finish. Everything HSTS could break here has already been checked
-# against the live site (2026-09-02): http:// has 301'd to https:// site-wide
-# since 2026-07-28 and still does, the homepage loads 34 resources with zero
-# over http, the certificate is valid, and includeSubDomains is omitted, so
-# www and any future subdomain are untouched by this header entirely.
+# A year, set on evidence on 2026-09-02: http:// 301s to https:// site-wide,
+# nothing on the homepage loads over http, the certificate is valid, and the
+# live site was seen sending this header, so DreamHost reads this file,
+# mod_headers is present and `always` survives the 301s. includeSubDomains is
+# omitted, so www and any future subdomain are untouched by it.
 #
-# That leaves exactly one thing the short window is guarding, and it is the
-# one thing that cannot be tested from anywhere but production: whether
-# DreamHost's Apache applies this file at all — mod_headers present,
-# .htaccess read, the override allowed. If it does not, the cost of finding
-# out is five minutes rather than a year.
-#
-# RAMPED 2026-09-02, on evidence rather than on schedule. v4.0 deployed and
-# the live site was fetched: it returned `strict-transport-security:
-# max-age=300` along with nosniff and the cleaned `script-src 'self'`. That
-# is the proof the short window existed to get — DreamHost does read this
-# file, mod_headers is present, and `always` survives the 301s. With that
-# answered there is nothing left for a small max-age to protect against, so
-# this is now a year.
-#
-# The deploy workflow keeps checking. `.github/workflows/deploy.yml`'s
-# "Verify live security headers" step fetches the live site after every
-# rsync and fails the run if any of these headers stops being served, which
-# matters more now than it did at 300 seconds: a year-long pin plus a
-# silently-dropped header is the combination that would hurt.
+# The deploy workflow's "Verify live security headers" step fetches the live
+# site after every rsync and fails the run if any of these headers stops
+# being served: with a year-long pin, a silently dropped header is the
+# combination that would hurt.
 #
 # Still NOT to be added, at any max-age: `preload`. Submission to the
 # browser preload list is effectively irreversible on a human timescale and

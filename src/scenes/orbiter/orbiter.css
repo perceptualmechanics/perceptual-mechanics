@@ -21,7 +21,7 @@
    shared --title-block-bottom var, same as every other scene's title
    block, so this stays clear of #site-title's footer pill by
    construction — same position the original solo caption occupied. */
-/* Mobile-first (standing convention, see NOTES.md/STANDARDS.md): base rule
+/* Mobile-first: base rule
    below targets the smallest viewport by default; the min-width query
    layers the wider-viewport values on top, never the reverse. */
 .orbiter-title {

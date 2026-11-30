@@ -68,7 +68,7 @@
    hint steps out instead: it crossed the panel's × on a desktop and its text
    on a phone. */
 :root:has(.sphere-panel.open) .sphere-hint { visibility: hidden; }
-/* Mobile-first (standing convention, see NOTES.md/STANDARDS.md): base rule
+/* Mobile-first: base rule
    below targets the smallest viewport by default; the min-width query
    layers the wider-viewport values on top, never the reverse. */
 .sphere-panel {

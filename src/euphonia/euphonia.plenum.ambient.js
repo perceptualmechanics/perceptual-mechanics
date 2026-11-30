@@ -38,12 +38,12 @@ const BAND_ALPHA = 0.07, BAND_EDGE_ALPHA = 0.25;
 const GLOW_REM = 1, MESH_BANDS = 4, MESH_ALPHA = [0.12, 0.32], FACE_ALPHA = 0.8;
 // An earth end's mark, its radius in CSS pixels.
 const END_MARK = 3;
-// A character in view leads: its road in the theme's accent, as wide as the
-// Wheel's roads nearly twice over (1.4 CSS px theirs), over a soft glow (a
-// wide faint stroke, cheaper than a canvas shadow's blur); every other road
+// A character in view leads: its road in the theme's accent, nearly twice
+// as wide as the other roads (CSS px), over a soft glow (a wide faint
+// stroke, cheaper than a canvas shadow's blur); every other road
 // at a third of its strength; its course's realms and the plane its build
 // names lit the more and lettered in the accent.
-const OWN_ROAD = 2.4, OWN_ROAD_GLOW = 9, OWN_ROAD_GLOW_ALPHA = 0.22, OTHER_ROADS = 1 / 3, OWN_GLOW = 0.35;
+const ROAD = 1.4, OWN_ROAD = 2.4, OWN_ROAD_GLOW = 9, OWN_ROAD_GLOW_ALPHA = 0.22, OTHER_ROADS = 1 / 3, OWN_GLOW = 0.35;
 // A name stands off its anchor by a leader once it's further than its
 // nearest places lie (one gap, or √2 corner-wise) and short of the next's
 // three: two gaps, measured from where it's drawn, so a gliding name's
@@ -63,8 +63,8 @@ export function createPlenum(canvas, face, fore, { wheel, found, colors, top, on
   let faceLists = null, faceLat = null;
   const clock = createFrameClock();
   let frame = null, globe = null, running = 0, seen = true, shown = 1, flat = FLAT_STAGES, target = FLAT_STAGES, turn = 0, fit = null;
-  // Each name's place, and where it is drawn gliding to it (glideName), in
-  // device pixels, and the moment it was last drawn.
+  // Each name's place (in CSS pixels), where it is drawn gliding to it
+  // (glideName, in device pixels), and the moment it was last drawn.
   const kept = new Map(), glides = new Map();
   let glidedAt = null;
   let lights = [], scratch = new Float32Array(4), sight = new Float32Array(3), where = new Uint8Array(1);
@@ -251,7 +251,7 @@ export function createPlenum(canvas, face, fore, { wheel, found, colors, top, on
         ctx.lineWidth = OWN_ROAD_GLOW * dpr; ctx.globalAlpha = OWN_ROAD_GLOW_ALPHA * boundary;
         path(road.pts); stroke();
       }
-      ctx.lineWidth = (mine ? OWN_ROAD : 1.4) * dpr;
+      ctx.lineWidth = (mine ? OWN_ROAD : ROAD) * dpr;
       ctx.globalAlpha = mine ? 1 : dim * (WHEEL_ROAD_ALPHA + (0.85 - WHEEL_ROAD_ALPHA) * boundary);
       path(road.pts); stroke();
       project(road.inward, rows);

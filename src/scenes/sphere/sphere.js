@@ -205,16 +205,22 @@ export function createSphere(container, { preview = false, initialPieceId = null
           panel.scrollTop = 0; // .sphere-panel is the scroll container (overflow-y), not its content div
           panelContent.style.opacity = '1';
           panelTitle.style.opacity = '1';
-          panelContent.querySelectorAll('.fragment-link').forEach(link => {
-            const delay = (Math.random() * 12).toFixed(1);
-            const duration = (9 + Math.random() * 7).toFixed(1);
-            link.style.animationDelay = `-${delay}s`;
-            link.style.animationDuration = `${duration}s`;
-            const targetFrag = link.dataset.targetScene === 'sphere'
-              ? fragments.find(f => f.id === Number(link.dataset.targetId))
-              : null;
-            link.setAttribute('aria-label', `Navigate to fragment: ${targetFrag ? targetFrag.title : 'related fragment'}`);
-          });
+          decorateLinks();
+        });
+      }
+
+      // Each link in the panel shimmers on its own clock, and says which
+      // fragment it goes to.
+      function decorateLinks() {
+        panelContent.querySelectorAll('.fragment-link').forEach(link => {
+          const delay = (Math.random() * 12).toFixed(1);
+          const duration = (9 + Math.random() * 7).toFixed(1);
+          link.style.animationDelay = `-${delay}s`;
+          link.style.animationDuration = `${duration}s`;
+          const targetFrag = link.dataset.targetScene === 'sphere'
+            ? fragments.find(f => f.id === Number(link.dataset.targetId))
+            : null;
+          link.setAttribute('aria-label', `Navigate to fragment: ${targetFrag ? targetFrag.title : 'related fragment'}`);
         });
       }
 
@@ -224,16 +230,7 @@ export function createSphere(container, { preview = false, initialPieceId = null
           panelTitle.textContent = fragments[fi].title;
           panelContent.innerHTML = renderFragmentHtml(fragments[fi]);
           facetIdEl.textContent  = withInboundNote(fragments[fi].id, facetLabel ?? `Fragment ${fi + 1} of ${fragments.length}`);
-          panelContent.querySelectorAll('.fragment-link').forEach(link => {
-            const delay = (Math.random() * 12).toFixed(1);
-            const duration = (9 + Math.random() * 7).toFixed(1);
-            link.style.animationDelay = `-${delay}s`;
-            link.style.animationDuration = `${duration}s`;
-            const targetFrag = link.dataset.targetScene === 'sphere'
-              ? fragments.find(f => f.id === Number(link.dataset.targetId))
-              : null;
-            link.setAttribute('aria-label', `Navigate to fragment: ${targetFrag ? targetFrag.title : 'related fragment'}`);
-          });
+          decorateLinks();
         };
 
         const wasOpen = panel.classList.contains('open');

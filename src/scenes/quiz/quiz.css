@@ -8,9 +8,8 @@
    The scrim is not decoration and it is not a taste call. The gyres cross the
    text column at every angle and at varying density; a fixed text colour that
    passes contrast over the darkest part of a spiral fails over the brightest.
-   A scrim fixes the ground the text is measured against, which is what makes
-   the contrast figure in STANDARDS.md a fact about this scene rather than a
-   fact about one frame of it. */
+   A scrim fixes the ground the text is measured against, which makes its
+   contrast a fact about this scene rather than about one frame of it. */
 
 .quiz-canvas {
   position: absolute; inset: 0;
@@ -75,7 +74,7 @@
   color: rgba(216, 205, 180, 0.85);
   font-size: clamp(0.85rem, 2.5vw, 1.6rem);
   /* Negative right margin equal to the tracking, so the invisible gap after
-     the last letter is not centred along with the text. STANDARDS.md. */
+     the last letter is not centred along with the text. */
   --tracking: clamp(0.1em, 1vw, 0.4em);
   letter-spacing: var(--tracking);
   margin-right: calc(-1 * var(--tracking));

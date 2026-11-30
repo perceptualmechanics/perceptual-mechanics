@@ -6,7 +6,7 @@
    or an ARIA idref. orrery-panel-title is the one exception: it keeps a
    real id (target of the panel's aria-labelledby) alongside its class. */
 
-/* Mobile-first (standing convention, see NOTES.md/STANDARDS.md): base rules
+/* Mobile-first: base rules
    below target the smallest viewport by default; each min-width query
    layers the wider-viewport values on top, never the reverse. */
 .orrery-panel {
