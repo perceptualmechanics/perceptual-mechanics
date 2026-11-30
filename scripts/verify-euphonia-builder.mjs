@@ -75,6 +75,8 @@ export function verifyEuphoniaBuilder({ engine = defaultEngine, srd = read('srd'
       const revealed = new Set();
       state.revelations = Object.fromEntries(got.revelationChoices.map(c => { const r = c.options.find(x => !revealed.has(x.name)); revealed.add(r.name); return [c.key, r.name]; }));
       state.spellSets = Object.fromEntries(got.spellSetChoices.map(c => [c.key, c.sets[0].name]));
+      // A spell picked at each level from sets (Attuned Energy): the first offered.
+      state.swaps = Object.fromEntries(got.swapChoices.map(c => [c.key, state.swaps?.[c.key] ?? c.offered[0]]));
       // A spellbook: its first level 1 spells, then the lowest others, to
       // its count; a school's free picks, the first it offers. A class's
       // cantrips, the first on its list (an invocation improves one).
@@ -233,6 +235,9 @@ export function verifyEuphoniaBuilder({ engine = defaultEngine, srd = read('srd'
       const done = complete(someone([{ class: c.name, level: 20, subclass: sub.name }], base), `${c.name} ${sub.name}`);
       const got = run(done, `${c.name} ${sub.name}`);
       if (!got) continue;
+      // Every choice made, nothing is left to ask: each subclass, not only
+      // the SRD's own and each class's first, which are held above.
+      if (got.problems.length) fail(`${c.name} (${sub.name}) at level 20, every choice made: ${got.problems.map(p => p.message).join(' ')}`);
       for (const f of got.features.filter(x => x.class === c.name && (!x.subclass || x.subclass === sub.name) && !x.option && !x.kind && (x.subclass || sub === c.subclasses[0]))) cover(c, got, { ...f, subclass: f.subclass });
       // Each option alone, the first subclass's character taking it.
       if (sub !== c.subclasses[0]) continue;
@@ -977,7 +982,7 @@ export function verifyEuphoniaBuilder({ engine = defaultEngine, srd = read('srd'
 
   const log = problems.length
     ? [`\neuphonia builder: ${problems.length} problem(s):`, ...problems.map(m => `  ${m}`)]
-    : [`ok: the SRD's ${examples.length} worked examples hold; ${classes} classes and the books’ ${booked} subclasses for the SRD’s, offered first, built to level 20, and ${levels} class levels showing their own tables' bonus and slots, none with a choice left open; the gear for each level, armour, shields, magic items, the hit points sentences add, origin feats and spell choices held to their rules; the setting's ${backgrounds} backgrounds built${book.unfinished.length ? `, and ${book.unfinished.join(', ')} set aside as still being written` : ''}; ${book.species.length} species placed and ${book.feats.length} feats read`];
+    : [`ok: the SRD's ${examples.length} worked examples hold; ${classes} classes and the books’ ${booked} subclasses for the SRD’s, offered first, built to level 20; all ${book.classes.reduce((n, c) => n + c.subclasses.length, 0)} subclasses at level 20 with every choice made and nothing left to ask; and ${levels} class levels showing their own tables' bonus and slots, none with a choice left open; the gear for each level, armour, shields, magic items, the hit points sentences add, origin feats and spell choices held to their rules; the setting's ${backgrounds} backgrounds built${book.unfinished.length ? `, and ${book.unfinished.join(', ')} set aside as still being written` : ''}; ${book.species.length} species placed and ${book.feats.length} feats read`];
   return { ok: problems.length === 0, failures: problems.length, log };
 }
 
