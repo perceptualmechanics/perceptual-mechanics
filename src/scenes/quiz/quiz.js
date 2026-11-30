@@ -211,14 +211,18 @@ export function createQuiz(container, { preview = false, initialPieceId = null, 
     animId = null;
     if (disposed || paused) return;
     if (preview) { drawTile(); return; }
-    const dt = clock.tick();
+    // With motion reduced nothing moves on its own: each still picture is
+    // the scene at rest, drawn at the time the clock last stopped.
+    if (reduced) { whirl = whirlTarget; whirlV = 0; markPulse = 0; }
+    else {
+      const dt = clock.tick();
+      const stiff = 46, damp = 9.2;
+      whirlV += (whirlTarget - whirl) * stiff * dt - whirlV * damp * dt;
+      whirl += whirlV * dt;
+      spin += dt * (0.10 + whirl * 5.4);
+      if (markPulse > 0) markPulse = Math.max(0, markPulse - dt * 0.5);
+    }
     const t = clock.elapsed;
-
-    const stiff = 46, damp = 9.2;
-    whirlV += (whirlTarget - whirl) * stiff * dt - whirlV * damp * dt;
-    whirl += whirlV * dt;
-    spin += dt * (0.10 + whirl * 5.4);
-    if (markPulse > 0) markPulse = Math.max(0, markPulse - dt * 0.5);
 
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     ctx.globalCompositeOperation = 'source-over';
@@ -299,7 +303,7 @@ export function createQuiz(container, { preview = false, initialPieceId = null, 
     form.querySelector('input')?.focus?.();
     // With motion reduced no frame is pending: the gyres are drawn here at
     // rest, the wheel gone.
-    if (reduced) { whirl = whirlTarget; whirlV = 0; frame(); }
+    if (reduced) frame();
   }
 
   let verdictTimer = null;
@@ -326,8 +330,11 @@ export function createQuiz(container, { preview = false, initialPieceId = null, 
       verdict.querySelector('.quiz-verdict-name')?.focus?.();
       whirlTarget = 0.42;
       onPieceChange?.(result.n);
+      // With motion reduced no frame is pending: the verdict's gyres are
+      // drawn here, at rest, a turn on from where they stood.
+      if (reduced) frame();
     }, delay);
-    if (reduced) { spin += 2.2; frame(); }
+    if (reduced) spin += 2.2;
   }
 
   if (!preview) {
