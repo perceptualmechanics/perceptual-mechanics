@@ -54,8 +54,8 @@ const folded = x => x.normalize('NFD').replace(/\p{M}/gu, '').toLowerCase();
 function gamingSetsOf(games, srdSet) {
   const goods = name => srdSet.variant_goods.find(v => folded(v.name) === folded(name)) ?? (() => { throw new Error(`Games of 1668: no core rules' Gaming Set "${name}" to cost and weigh as`); })();
   const all = [
-    ...games.srd.map(g => ({ name: g.name, kind: g.book, as: g.name, people: null, core: true })),
     ...games.kinds.flatMap(k => [{ name: k.name, kind: k.name, as: k.as, people: null, core: false }, ...k.also.map(a => ({ name: a.name, kind: k.name, as: k.as, people: a.people, core: false }))]),
+    ...games.srd.map(g => ({ name: g.name, kind: g.book, as: g.name, people: null, core: true })),
   ].filter((g, i, list) => list.findIndex(o => folded(o.name) === folded(g.name)) === i).map(g => ({ ...g, cost: goods(g.as).cost, weight: goods(g.as).weight }));
   const given = new Set(all.map(g => folded(g.name))), accepted = new Set(games.accept.map(folded));
   const off = [...given].filter(n => !accepted.has(n)).concat([...accepted].filter(n => !given.has(n)));
