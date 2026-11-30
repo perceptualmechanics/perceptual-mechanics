@@ -3,7 +3,7 @@ import { pathToFileURL } from 'node:url';
 import { THEMES, CONTRAST } from '../src/euphonia/euphonia.themes.js';
 import { luminance, ratio } from '../src/utils/contrast.js';
 import { placesData } from './verify-euphonia-map.mjs';
-import { khipu as drawKhipu } from '../src/euphonia/euphonia.ornament.js';
+import { khipu as drawKhipu, ORNAMENTS } from '../src/euphonia/euphonia.ornament.js';
 
 const ROOT = new URL('../', import.meta.url);
 const read = rel => readFileSync(new URL(rel, ROOT), 'utf8');
@@ -93,6 +93,19 @@ export function verifyEuphoniaThemes({ themes = THEMES, sources = SOURCES, khipu
     if (!t.home?.why || !(place || Number.isFinite(t.home?.lon0))) errors.push(`${t.id}: its home must name a place the book places, or give lon0, and say why`);
     // An ornament drawn in tokens of its own names ones the theme has.
     for (const part of ['stone', 'joint']) if (t.ornament?.[part] && !(t.ornament[part] in t.tokens)) errors.push(`${t.id}: its ornament's ${part} is "${t.ornament[part]}", not one of its tokens`);
+    // Every theme has an ornament the page can draw: its kind is one the
+    // ornament code knows, and its rule and band are patterns of that kind.
+    // The builder's ground (euphonia.theme.js) is drawn from the band.
+    if (!t.ornament) errors.push(`${t.id}: no ornament; the builder's ground and the sheet's head are drawn from one`);
+    else if (!ORNAMENTS[t.ornament.kind]) errors.push(`${t.id}: its ornament's kind "${t.ornament.kind}" isn't one the ornament code draws (${Object.keys(ORNAMENTS).join(', ')})`);
+    else {
+      // A field of its own, where the theme names one, is drawn the same way.
+      const o = t.ornament, ink = { stone: '#000', joint: '#fff', ring: '#000', dyes: ['#000', '#000', '#fff', '#fff'] };
+      const parts = [['rule', o.kind, o.rule], ['band', o.kind, o.band], ...(o.field ? [['field', o.field.kind, o.field.pattern]] : [])];
+      for (const [part, kind, pattern] of parts) {
+        try { if (!/^<svg[\s\S]*<\/svg>$/.test(ORNAMENTS[kind](pattern, 10, ink, o).svg)) throw new Error('no SVG'); } catch (e) { errors.push(`${t.id}: its ornament's ${part} doesn't draw (${e.message})`); }
+      }
+    }
     if (!t.provenance?.length) errors.push(`${t.id}: no provenance; name the objects its colours and motifs come from`);
     // Each entry names what it gives and where it comes from: a real object or
     // text with a source to check it by, or, honestly, who authored it.
