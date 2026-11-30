@@ -123,7 +123,7 @@ export async function initReading(panel) {
       h('div', {}, h('span', { class: 'r-label' }, 'On your turn'), h('div', { class: 'r-acts' }, h('button', { type: 'button', onclick: attack }, 'Attack', h('small', {}, n.attack.name)), trick,
         h('button', { type: 'button', onclick: () => tell(`You can go up to ${n.speed} feet.`) }, 'Move', h('small', {}, `${n.speed} feet`)), h('button', { type: 'button', onclick: () => tell(d.teach.help) }, 'Help', h('small', { html: inline(d.teach.help_short) })))),
       h('div', {}, h('span', { class: 'r-label' }, 'If you try'), h('div', { class: 'r-acts' }, n.tries.map(t => h('button', { type: 'button', onclick: () => attempt(t) }, d.tries[t.ability], h('small', {}, `${t.ability} ${signed(t.bonus)}`)))))),
-      h('details', {}, h('summary', {}, 'The full sheet'), h('p', {}, `Armor Class ${n.ac} · Initiative ${signed(n.initiative)} · ${Object.entries(n.mods).map(([a, m]) => `${a.slice(0, 3)} ${signed(m)}`).join(' · ')}`), h('p', {}, h('a', { href: p.sheet }, 'Who you could become'), ' · ', h('a', { href: builderLink(build) }, 'Open in the builder'))),
+      h('details', {}, h('summary', {}, 'The full sheet'), h('p', {}, `Armor Class ${n.ac} · Initiative ${signed(n.initiative)} · ${Object.entries(n.mods).map(([a, m]) => `${a.slice(0, 3)} ${signed(m)}`).join(' · ')}`), h('p', {}, h('a', { href: p.sheet, class: 'sheet-link' }, 'Who you could become'), ' · ', h('a', { href: builderLink(build) }, 'Open in the builder'))),
       h('p', { class: 'r-from' }, `${saves.ok ? 'Saved on this device.' : 'This browser can’t save, so this sheet resets when you close it.'}`)));
     paint();
     stage.querySelector('h2').focus({ preventScroll: true });
