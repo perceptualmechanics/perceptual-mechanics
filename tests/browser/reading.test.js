@@ -58,5 +58,20 @@ describe.each([['phone', PHONE], ['desktop', DESKTOP]])('the Reading on a %s', (
   });
 
   test('axe finds no problems on the reveal', async () => expect(await axe(page, 'body')).toEqual([]));
+
+  // Chosen, a person's first sheet links to who they could become: the book's
+  // full sheet, opened over the Reading in the site's dress, not in place of it.
+  test('"Who you could become" opens the full sheet over the Reading', async () => {
+    const name = await page.$eval('.r-card', c => c.querySelector('h3, h2').textContent.trim());
+    await page.$eval('.r-card .r-go', el => el.click());
+    await page.waitForSelector('.r-sheet');
+    const before = await page.evaluate(() => location.pathname);
+    await page.evaluate(() => [...document.querySelectorAll('.r-sheet a')].find(a => a.textContent === 'Who you could become').click());
+    await page.waitForFunction(() => document.querySelector('dialog.sheet-dialog[open] #sheet-dialog-title'));
+    expect(await page.evaluate(() => location.pathname)).toBe(before);
+    expect(await page.$eval('#sheet-dialog-title', h => h.textContent)).toContain(name);
+    expect(await axe(page, 'dialog.sheet-dialog')).toEqual([]);
+    await page.$eval('.sheet-dialog-close', b => b.click());
+  });
   test('no script errors', () => expect(errors).toEqual([]));
 });
