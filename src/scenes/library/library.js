@@ -1,6 +1,7 @@
 import * as THREE from 'three';
 import { libraryItems, cdRackItems } from './library.text.js';
 import { getOutboundLinks, getInboundLinks } from '../../links.js';
+import { SCENE_ACCENT } from '../accents.js';
 import { luminance, ratio } from '../../utils/contrast.js';
 import {
   bindOrbitDrag, bindWheelZoom, bindGuardedResize, bindTapVsDrag, prefersReducedMotion, onReducedMotionChange, createPanelCloser, escapeHtml, parseHTML, wireCrossLinks, formatInboundNote, setPanelSide, clickedLeftHalf, claimContainer, disposeSceneGraph, manageRenderer, createFrameClock, trackTimers, sceneTemplate,
@@ -811,11 +812,10 @@ function buildItems(preview) {
   return { group, meshes };
 }
 
-const HOVER_GLOW_HEX = 0xe6b45f;
 function setSpineHovered(mesh, isHovered) {
   mesh.scale.set(isHovered ? 1.04 : 1, isHovered ? 1.02 : 1, isHovered ? 1.15 : 1);
   const front = mesh.material[1];
-  front.emissive.setHex(isHovered ? HOVER_GLOW_HEX : 0x000000);
+  front.emissive.setHex(isHovered ? SCENE_ACCENT.library : 0x000000);
   front.emissiveIntensity = isHovered ? 0.5 : 0;
 }
 

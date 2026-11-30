@@ -8,21 +8,11 @@ import {
 } from '../../utils/sceneKit.js';
 import { getApprovedResonances, getPendingResonances } from '../../resonances.js';
 import { navigateToPiece } from '../../utils/harmonicsEntry.js';
+import { SCENE_ACCENT } from '../accents.js';
 import { extractQuotes, snippetFor } from '../../utils/resonanceExcerpts.js';
 import harmonicsHtml from './harmonics.html?raw';
 import './harmonics.css';
 
-
-const SCENE_ACCENT = {
-  sphere:    0xffdc78, // sphere.css .fragment-link hover/focus gold
-  orbiter:   0x78ffb4, // orbiter.js's "+phase" particle-cloud green — "the italic/green identity that's orbiter's own"
-  library:   0xe6b45f, // library.js HOVER_GLOW_HEX, the panel's own named gold accent
-  scroll:    0xc17a3d, // scroll.css's drop-cap/rubric ink, "an inscriptional accent"
-  theater:   0xe8b84b, // theater.css's marquee-bulb/bumper gold
-  orrery:    0xffaa55, // orrery.js's workLight, "a plain accent near the machine"
-  beamline:  0x50c878, // beamline.js's own named canonical accent
-  butterfly: 0xff9e1f, // median of butterfly.js's warm gold-to-red-orange trajectory palette
-};
 
 function hashStr01(s) {
   let h = 1779033703 ^ s.length;

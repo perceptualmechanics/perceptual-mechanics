@@ -10,20 +10,19 @@ import './beamline.css';
 import beamlineHtml from './beamline.html?raw';
 import { EPIGRAPH_PRIMARY, EPIGRAPH_SECONDARY, BOUNCES } from './beamline.text.js';
 import { mulberry32, hashSeed } from '../../utils/prng.js';
+import { SCENE_ACCENT, channels } from '../accents.js';
 
-const ACCENT = 0x50C878;        // canonical — rail core, station glow, vessel light, terrain grid
+const ACCENT = SCENE_ACCENT.beamline; // canonical — rail core, station glow, vessel light, terrain grid
 const ACCENT_HALO = 0x8ADAA4;   // lighter tint, same hue — rail halo, dust, shimmer
 const ACCENT_DEEP = 0x309A54;   // darker tint, same hue — vessel/station chassis fill
 const ACCENT_SHADOW = 0x1E6034; // darkest tint, same hue — the bottom stop of the terrain colour ramp (TERRAIN_COLOR_STOPS), i.e. the valleys
 
-function accentCss(hex) {
-  return `rgba(${(hex >> 16) & 0xff},${(hex >> 8) & 0xff},${hex & 0xff},`;
-}
+const accentCss = hex => `rgba(${channels(hex)},`;
 const ACCENT_CSS = accentCss(ACCENT);
 const ACCENT_HALO_CSS = accentCss(ACCENT_HALO);
 
-const GOLD_ACCENT_CSS = 'rgba(255,220,120,'; // canvas fillStyle prefix, same shape as makeGlowTexture's hue param
-const GOLD_ACCENT = 0xffdc78; // numeric form of the same rgb(255,220,120) — Three.js materials want a hex, canvas 2D wants the rgba() string above; both derived from the same Sphere-sourced value, just for different APIs
+const GOLD_ACCENT = SCENE_ACCENT.sphere; // Sphere's gold: the vessel's rim and the bounce labels' text
+const GOLD_ACCENT_CSS = accentCss(GOLD_ACCENT);
 const STATION_CORE_WARM = 0x7ccd78;
 
 const HORIZON_COLOR = 0x1E6034;

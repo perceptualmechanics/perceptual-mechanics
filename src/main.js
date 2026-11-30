@@ -2,6 +2,9 @@ import { initColophon }    from './components/colophon/colophon.js';
 import { initBench }       from './bench/bench.landing.js';
 import { anyPanelOpen, prefersReducedMotion } from './utils/sceneKit.js';
 import { SCENES, sceneAria } from './scenes/registry.js';
+// Every scene's accent, for the scenes' stylesheets; here, so it is on the
+// page before any scene loads.
+import 'virtual:scene-accents.css';
 
 const sceneModules = import.meta.glob([
   './scenes/*/*.js',
