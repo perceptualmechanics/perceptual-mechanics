@@ -6,21 +6,14 @@ import {
 } from '../../utils/sceneKit.js';
 import { BUTTERFLY } from './butterfly.text.js';
 import { ringTrail, pushPoint, trailWindow, trailWrites } from './butterfly.trail.js';
+import { TRAJECTORIES as STARTS } from './butterfly.trajectories.js';
 import butterflyHtml from './butterfly.html?raw';
 import './butterfly.css';
 
 const SIGMA = 10, RHO = 28, BETA = 8 / 3;
 const DT = 0.005;
 
-const TRAJECTORIES = [
-  { x:  0.1,       y: 0.0,      z: 20.0,      color: new THREE.Color(1.0,  1.0,  0.95) },
-  { x:  0.100001,  y: 0.0,      z: 20.0,      color: new THREE.Color(1.0,  0.82, 0.28) },
-  { x:  0.1,       y: 0.000001, z: 20.0,      color: new THREE.Color(1.0,  0.45, 0.05) },
-  { x:  0.1,       y: 0.0,      z: 20.000001, color: new THREE.Color(1.0,  0.62, 0.12) },
-  { x: -0.1,       y: 0.0,      z: 20.0,      color: new THREE.Color(1.0,  0.38, 0.0)  },
-  { x:  0.1,       y: 0.000002, z: 20.0,      color: new THREE.Color(1.0,  0.28, 0.04) },
-  { x:  0.100002,  y: 0.0,      z: 20.0,      color: new THREE.Color(1.0,  0.88, 0.45) },
-];
+const TRAJECTORIES = STARTS.map(({ rgb, ...start }) => ({ ...start, color: new THREE.Color(...rgb) }));
 
 function lorenzStep(p) {
   const dx = SIGMA * (p.y - p.x);

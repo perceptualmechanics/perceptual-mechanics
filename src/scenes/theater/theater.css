@@ -108,7 +108,7 @@
    frame has no mask on it. */
 .tab-screen-frame::before {
   content: ''; position: absolute; inset: 2px; border-radius: 4px;
-  background-image: radial-gradient(circle, #e8b84b 1.5px, transparent 1.8px);
+  background-image: radial-gradient(circle, rgb(var(--scene-accent-theater)) 1.5px, transparent 1.8px);
   background-size: 16px 16px;
   background-position: center;
   opacity: 0.35; pointer-events: none;
@@ -417,7 +417,7 @@
 
 .tab-seat.host {
   opacity: 1;
-  filter: drop-shadow(0 0 5px rgba(232,184,75,0.4));
+  filter: drop-shadow(0 0 5px rgba(var(--scene-accent-theater), 0.4));
 }
 .tab-seat.host::before {
   width: 54%; bottom: 62%;
@@ -476,7 +476,7 @@
   display: flex; flex-direction: column; align-items: center; justify-content: center;
   text-align: center; padding: 1rem;
   background: radial-gradient(ellipse at 50% 40%, #1a120b 0%, #0b0705 80%);
-  color: #e8b84b;
+  color: rgb(var(--scene-accent-theater));
   opacity: 0; pointer-events: none;
   transition: opacity 0.3s ease;
 
@@ -537,7 +537,7 @@
   & > span { grid-area: 1 / 1; }
   &[data-state="playing"] > [data-when="paused"], &[data-state="paused"] > [data-when="playing"] { visibility: hidden; }
 }
-.tab-btn:hover, .tab-btn:focus-visible { background: #2a2018; border-color: #e8b84b; color: #e8b84b; }
+.tab-btn:hover, .tab-btn:focus-visible { background: #2a2018; border-color: rgb(var(--scene-accent-theater)); color: rgb(var(--scene-accent-theater)); }
 .tab-btn:active { transform: translateY(1px); }
 .tab-progress {
   /* .58: the least that reads 4.5:1 (4.51) on the room's lightest stop. */

@@ -19,6 +19,7 @@ import { euphoniaFiles, verifyEuphonia, verifyEuphoniaPages } from './scripts/ve
 import { wheelOf } from './src/euphonia/euphonia.wheel.js';
 import { plenumOf } from './src/euphonia/euphonia.plenum.js';
 import { themeCss } from './src/euphonia/euphonia.themes.js';
+import { accentProperties } from './src/scenes/accents.js';
 import { verifyEuphoniaThemes } from './scripts/verify-euphonia-themes.mjs';
 import { mapReport, plenumReport, placesData, SIZES } from './scripts/verify-euphonia-map.mjs';
 import { verifyEuphoniaSrd } from './scripts/verify-euphonia-srd.mjs';
@@ -278,6 +279,17 @@ function euphoniaPlacesPlugin() {
       if (errors.length) this.error(`euphonia places: ${errors.join('; ')}`);
       return `export default ${JSON.stringify({ seats, regions, people })};`;
     },
+  };
+}
+
+// The scenes' accents, as custom properties their stylesheets read: one
+// source for a scene's own accent and Harmonics' colour for it (accents.js).
+const ACCENTS_ID = 'virtual:scene-accents.css';
+function sceneAccentsPlugin() {
+  return {
+    name: 'pm-scene-accents',
+    resolveId: id => (id === ACCENTS_ID ? `\0${ACCENTS_ID}` : null),
+    load: id => (id === `\0${ACCENTS_ID}` ? accentProperties() : null),
   };
 }
 
@@ -545,7 +557,7 @@ function verifyStyleHash(outDir, root) {
 
 export default defineConfig({
   // The gates that run in workers come first, so they start before the rest.
-  plugins: [verifyEuphoniaMapPlugin(), verifyEuphoniaBuilderPlugin(), landingMarkupPlugin(), euphoniaMarkupPlugin(), euphoniaPlacesPlugin(), euphoniaReadingMapPlugin(), verifyEuphoniaReadingPlugin(), euphoniaWheelPlugin(), euphoniaPlenumPlugin(), euphoniaThemesPlugin(), verifyLinksPlugin(), verifyResonancesPlugin(), verifyScrollMarksPlugin(), verifyLandingPlugin(), verifyAriaPlugin(), verifyCssInvariantsPlugin(), verifyCountsPlugin(), verifyQuizWheelPlugin(), verifyBenchPlugin(), euphoniaSheetsPlugin(), verifyEuphoniaPlugin(), verifyEuphoniaSrdPlugin(), verifyEuphoniaTonguesPlugin(), verifyEuphoniaThemesPlugin(), prerenderTextPages()],
+  plugins: [verifyEuphoniaMapPlugin(), verifyEuphoniaBuilderPlugin(), landingMarkupPlugin(), euphoniaMarkupPlugin(), euphoniaPlacesPlugin(), euphoniaReadingMapPlugin(), verifyEuphoniaReadingPlugin(), euphoniaWheelPlugin(), euphoniaPlenumPlugin(), euphoniaThemesPlugin(), sceneAccentsPlugin(), verifyLinksPlugin(), verifyResonancesPlugin(), verifyScrollMarksPlugin(), verifyLandingPlugin(), verifyAriaPlugin(), verifyCssInvariantsPlugin(), verifyCountsPlugin(), verifyQuizWheelPlugin(), verifyBenchPlugin(), euphoniaSheetsPlugin(), verifyEuphoniaPlugin(), verifyEuphoniaSrdPlugin(), verifyEuphoniaTonguesPlugin(), verifyEuphoniaThemesPlugin(), prerenderTextPages()],
   build: {
     assetsInlineLimit: inlineUnderPolicy,
     cssMinify: 'esbuild',

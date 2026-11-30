@@ -1,6 +1,7 @@
 import { readFileSync, readdirSync } from 'node:fs';
 import { SCENES } from '../src/scenes/registry.js';
 import { luminance } from '../src/utils/contrast.js';
+import { SCENE_ACCENT, channels } from '../src/scenes/accents.js';
 import { pathToFileURL } from 'node:url';
 
 const ROOT = new URL('../', import.meta.url);
@@ -96,7 +97,10 @@ export function verifyCssInvariants() {
   const log = [];
   const say = (...a) => log.push(a.join(' '));
   const problems = [];
-  const sheets = stylesheets().map(([path, url]) => ({ path, entries: flatten(stripComments(readFileSync(url, 'utf8'))) }));
+  const sheets = stylesheets().map(([path, url]) => {
+    const css = stripComments(readFileSync(url, 'utf8'));
+    return { path, css, entries: flatten(css) };
+  });
   const sceneSheets = sheets.filter(({ path }) => isSceneSheet(path));
   const named = e => e.selectors.join(', ').slice(0, 60);
 
@@ -247,10 +251,25 @@ export function verifyCssInvariants() {
     }
   }
 
+  // A scene's accent reaches its stylesheet as var(--scene-accent-<scene>),
+  // from accents.js. A name accents.js lacks leaves the colour invalid, and
+  // the element in whatever colour it inherits; keyframes included, so this
+  // reads the whole sheet. The AA check below reads each accent's value in,
+  // so a translucent accent is held to AA like a written colour.
+  const ACCENT_READ = /var\(--scene-accent-([\w-]+)\)/g;
+  let accentReads = 0;
+  for (const { path, css } of sheets) {
+    for (const [read, scene] of css.matchAll(ACCENT_READ)) {
+      accentReads++;
+      if (!Object.hasOwn(SCENE_ACCENT, scene)) problems.push(`${path}: reads ${read}, but accents.js has no accent "${scene}", so the colour is invalid.`);
+    }
+  }
+  const withAccents = body => body.replace(ACCENT_READ, (read, scene) => Object.hasOwn(SCENE_ACCENT, scene) ? channels(SCENE_ACCENT[scene]) : read);
+
   const AA_SMALL = 4.5;
   for (const { path, entries } of sheets) {
     for (const e of entries) {
-      for (const m of e.body.matchAll(/(?<![-\w])color:\s*rgba\(\s*(\d+)\s*,\s*(\d+)\s*,\s*(\d+)\s*,\s*([\d.]+)\s*\)/g)) {
+      for (const m of withAccents(e.body).matchAll(/(?<![-\w])color:\s*rgba\(\s*(\d+)\s*,\s*(\d+)\s*,\s*(\d+)\s*,\s*([\d.]+)\s*\)/g)) {
         const [r, g, b, a] = [+m[1], +m[2], +m[3], +m[4]];
         const best = (relLuminance([r * a, g * a, b * a]) + 0.05) / 0.05;
         if (best < AA_SMALL) {
@@ -311,7 +330,7 @@ export function verifyCssInvariants() {
     for (const p of problems) say(`  ${p}`);
   } else {
     const rules = sheets.reduce((n, { entries }) => n + entries.length, 0);
-    say(`ok: ${sheets.length} stylesheets (${sceneSheets.length} scenes', and ${sheets.filter(s => !isSceneSheet(s.path)).map(s => s.path).join(', ')}), ${rules} style rules counting nested ones: all ${titleRules} bottom-anchored scene title rules use the shared safe zone, ${centredRules} centred bottom panel(s) clear it, all ${trackedRules} tracked rules give the trailing tracking back (${Object.keys(TRACKING_EXEMPT).length} centred rule exempt with a stated reason), no selector is declared twice over the same property, no rule says one thing twice, and every translucent text colour can reach AA`);
+    say(`ok: ${sheets.length} stylesheets (${sceneSheets.length} scenes', and ${sheets.filter(s => !isSceneSheet(s.path)).map(s => s.path).join(', ')}), ${rules} style rules counting nested ones: all ${titleRules} bottom-anchored scene title rules use the shared safe zone, ${centredRules} centred bottom panel(s) clear it, all ${trackedRules} tracked rules give the trailing tracking back (${Object.keys(TRACKING_EXEMPT).length} centred rule exempt with a stated reason), no selector is declared twice over the same property, no rule says one thing twice, all ${accentReads} scene-accent reads name an accent, and every translucent text colour can reach AA`);
   }
   return { ok: problems.length === 0, failures: problems.length, log };
 }

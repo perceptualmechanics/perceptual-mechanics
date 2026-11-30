@@ -1,6 +1,7 @@
 import * as THREE from 'three';
 import { poems } from './orbiter.text.js';
 import { getOutboundLinks, getInboundLinks } from '../../links.js';
+import { SCENE_ACCENT } from '../accents.js';
 import {
   bindOrbitDrag, bindGuardedResize, bindTapVsDrag, prefersReducedMotion,
   onReducedMotionChange, createPanelCloser, createJumpList, escapeHtml,
@@ -77,7 +78,7 @@ function buildOrbitalCloud(preview) {
   const base = new Float32Array(count * 3);
   const drift = [];
 
-  const colorPos = new THREE.Color(0x78ffb4);
+  const colorPos = new THREE.Color(SCENE_ACCENT.orbiter);
   const colorNeg = new THREE.Color(0xc978ff);
 
   function sampleUpperLobePoint() {
