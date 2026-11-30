@@ -249,19 +249,16 @@ export async function initBuilder(panel) {
     optionRow.hidden = !opts;
     if (opts) {
       optionLabel.textContent = opts.label;
-      if (optionSelect.dataset.for !== species.name) {
-        optionSelect.dataset.for = species.name;
+      if (fresh(optionSelect, species.name)) {
         optionSelect.replaceChildren(...options(opts.names, state.option, `Choose a ${opts.label.toLowerCase()}`));
       }
     }
     const sizes = species?.size.match(/\b(Tiny|Small|Medium|Large)\b/g) ?? [];
     sizeRow.hidden = sizes.length < 2;
-    if (sizes.length > 1 && sizeSelect.dataset.for !== species.name) {
-      sizeSelect.dataset.for = species.name;
+    if (sizes.length > 1 && fresh(sizeSelect, species.name)) {
       sizeSelect.replaceChildren(...options(sizes, state.size, 'Choose a size'));
     }
-    if (speciesTraits.dataset.for !== (species?.name ?? '')) {
-      speciesTraits.dataset.for = species?.name ?? '';
+    if (fresh(speciesTraits, species?.name ?? '')) {
       const placed = species && book.placement(species.name);
       rebuild(speciesTraits, ...(species ? [
         placed ? h('p', { class: 'b-note' }, `In Euphonia${placed.status === 'draft' ? ' (a draft)' : ''}: ${placed.line}.`) : null,
@@ -280,8 +277,7 @@ export async function initBuilder(panel) {
     const bg = result.background;
     const rule = book.backgroundIncreases;
     const key = bg?.name ?? '';
-    if (increases.dataset.for !== key) {
-      increases.dataset.for = key;
+    if (fresh(increases, key)) {
       if (!bg) { increases.replaceChildren(); backgroundAbout.replaceChildren(); return; }
       const [big, small] = rule.choices[0], all = rule.choices[1][0];
       const values = Object.values(state.increases ?? {}).filter(Boolean);
@@ -320,8 +316,7 @@ export async function initBuilder(panel) {
   // scores to buy, or what was rolled.
   function renderScores() {
     const shape = state.method;
-    if (scoreGrid.dataset.for !== shape) {
-      scoreGrid.dataset.for = shape;
+    if (fresh(scoreGrid, shape)) {
       const costs = [...book.pointCosts.keys()];
       scoreGrid.replaceChildren(...ABILITIES.map(a => h('label', { class: 'b-field' }, h('span', {}, a),
         shape === 'standard'
@@ -339,18 +334,20 @@ export async function initBuilder(panel) {
 
   // A choice of so many from a list, as short as its size allows. Every
   // option is listed; one the character has from elsewhere is marked as
-  // theirs and can't be taken twice. A long list (the 37 tools) is a menu for
+  // theirs and can't be taken twice. A long list (the tools) is a menu for
   // each pick, grouped as the SRD groups it; a short one, a box for each. A
   // choice made folds to its picks until the player opens it again, and
   // stays open while they work in it.
-  const MENU_FROM = 12, opened = new Set(), pressedAway = new Set();
-  document.addEventListener('pointerdown', e => { for (const away of [...pressedAway]) away(e.target); });
-  const toolKind = new Map(book.tools.flatMap(t => (t.variants ? t.variants.map(v => [`${t.name} (${v})`, `${t.name}s`]) : [[t.name, t.category === 'Other' ? 'Other Tools' : t.category]])));
+  // A press outside an open choice folds it: each group's handler, keyed by
+  // the group, so one rebuilt away (a keyboard player never presses) goes.
+  const MENU_FROM = 12, opened = new Set(), pressedAway = new Map();
+  document.addEventListener('pointerdown', e => { for (const away of pressedAway.values()) away(e.target); });
   // A Gaming Set under its kind, as the book's Games of 1668 lists them: the
   // kind first, then the names it also goes by, each with its people; the
   // core rules' own names beneath the kind the book makes of them.
   const gamingSet = new Map(book.gamingSets.map(g => [`Gaming Set (${g.name})`, g]));
-  for (const [tool, g] of gamingSet) toolKind.set(tool, `Gaming Sets: ${g.kind}`);
+  const variant = (t, v) => { const name = `${t.name} (${v})`, g = gamingSet.get(name); return [name, g ? `Gaming Sets: ${g.kind}` : `${t.name}s`]; };
+  const toolKind = new Map(book.tools.flatMap(t => (t.variants ? t.variants.map(v => variant(t, v)) : [[t.name, t.category === 'Other' ? 'Other Tools' : t.category]])));
   const toolLabel = t => {
     const g = gamingSet.get(t);
     if (!g) return t;
@@ -387,7 +384,7 @@ export async function initBuilder(panel) {
     const change = h('button', { type: 'button', class: 'b-link', 'data-key': `${dataKey}-change`, 'aria-expanded': 'false', 'aria-controls': body.id, onclick: () => {
       opened.add(key); folded.hidden = true; body.hidden = false; group.classList.remove('is-folded'); body.querySelector('input, select')?.focus();
     } }, 'Change', h('span', { class: 'visually-hidden' }, ` ${legend}`));
-    const folded = h('p', { class: 'b-picked', hidden: shown }, `${chosen.length ? listed(chosen) : 'None'}. `, change);
+    const folded = h('p', { class: 'b-picked', hidden: shown }, `${chosen.length ? listed(chosen.map(label)) : 'None'}. `, change);
     const group = h('fieldset', { class: shown ? 'b-skills' : 'b-skills is-folded', 'aria-describedby': idFor(`${field}:${key}`) }, h('legend', {}, legend), folded, body, problemSlot(`${field}:${key}`));
     // Folds once the player moves on: by focus going to something past it
     // (a Tab), or a press elsewhere. Focus that goes nowhere, or out to the
@@ -398,14 +395,14 @@ export async function initBuilder(panel) {
       const to = e.relatedTarget;
       if (to && !group.contains(to) && !to.contains(group) && done && !body.hidden) fold();
     });
-    const away = target => {
-      if (!group.isConnected) { pressedAway.delete(away); return; }
-      if (done && !body.hidden && !group.contains(target)) fold();
-    };
-    pressedAway.add(away);
+    for (const g of pressedAway.keys()) if (!g.isConnected) pressedAway.delete(g);
+    pressedAway.set(group, target => { if (done && !body.hidden && !group.contains(target)) fold(); });
     return group;
   }
 
+  // A box is rebuilt only when what it shows changes shape, so typing in it
+  // keeps its place.
+  const fresh = (box, shape) => { if (box.dataset.for === shape) return false; box.dataset.for = shape; return true; };
   // The skill choices, as the engine lists them. Proficiency counts once, so
   // a skill the character has without choosing it (a background's, a
   // feature's) or has chosen in another of these choices (Insight by an elf's
@@ -437,8 +434,7 @@ export async function initBuilder(panel) {
   // so typing keeps its place.
   function renderLanguages(result) {
     const shape = JSON.stringify(result.languageChoices.map(c => [c.key, c.count, c.given]));
-    if (languageBox.dataset.for === shape) return;
-    languageBox.dataset.for = shape;
+    if (!fresh(languageBox, shape)) return;
     rebuild(languageBox, ...result.languageChoices.map(c => {
       const names = state.languages?.[c.key] ?? [];
       const read = () => set(s => { s.languages = { ...s.languages, [c.key]: [...group.querySelectorAll('input')].map(x => x.value.trim()).filter(Boolean) }; });
@@ -463,8 +459,7 @@ export async function initBuilder(panel) {
   function renderRevelations(result) {
     const live = result.revelationChoices.filter(c => !c.moot);
     const shape = JSON.stringify(live.map(c => [c.key, c.chosen, c.options.length]));
-    if (revelationBox.dataset.for === shape) return;
-    revelationBox.dataset.for = shape;
+    if (!fresh(revelationBox, shape)) return;
     rebuild(revelationBox, ...live.map(c => {
       const elsewhere = new Set(live.filter(o => o !== c).map(o => o.chosen).filter(Boolean));
       return h('fieldset', { class: 'b-pick', 'aria-describedby': idFor(`revelation:${c.key}`) },
@@ -481,8 +476,7 @@ export async function initBuilder(panel) {
   // the Land's lands): a radio for each, the spells it brings at this level.
   function renderSpellSets(result) {
     const shape = JSON.stringify(result.spellSetChoices.map(c => [c.key, c.chosen, c.sets]));
-    if (spellSetBox.dataset.for === shape) return;
-    spellSetBox.dataset.for = shape;
+    if (!fresh(spellSetBox, shape)) return;
     rebuild(spellSetBox, ...result.spellSetChoices.map(c => h('fieldset', { class: 'b-pick', 'aria-describedby': idFor(`spellset:${c.key}`) },
       h('legend', {}, `${c.label}: your ${c.noun}`),
       c.sets.map(x => h('label', { class: 'b-pick-option' },
@@ -506,7 +500,6 @@ export async function initBuilder(panel) {
       h('label', { class: 'b-field' }, h('span', {}, legend),
         h('select', { 'data-key': `${field}-${c.key}`, 'aria-describedby': idFor(`${field}:${c.key}`), onchange: e => set(s => { s[store] = { ...s[store], [c.key]: e.target.value || undefined }; }) }, options(c.offered, c.chosen, 'Choose'))),
       problemSlot(`${field}:${c.key}`)));
-  const fresh = (box, shape) => { if (box.dataset.for === shape) return false; box.dataset.for = shape; return true; };
   // A box for each level's roll; rebuilt only when the levels change, so
   // typing a roll doesn't lose its place.
   function renderRolls(result) {
@@ -666,8 +659,7 @@ export async function initBuilder(panel) {
   // each option, its rule under its name.
   function renderPicks(result) {
     const shape = JSON.stringify(result.pickChoices.map(c => [c.key, c.chosen]));
-    if (pickBox.dataset.for === shape) return;
-    pickBox.dataset.for = shape;
+    if (!fresh(pickBox, shape)) return;
     rebuild(pickBox, ...result.pickChoices.map(c => h('fieldset', { class: 'b-pick', 'aria-describedby': idFor(`pick:${c.key}`) },
       h('legend', {}, c.label),
       c.offered.map(x => h('label', { class: 'b-pick-option' },
@@ -680,8 +672,7 @@ export async function initBuilder(panel) {
   // once the count is reached.
   function renderMastery(result) {
     const shape = JSON.stringify(result.masteryChoices.map(c => [c.key, c.count, c.from.map(w => w.name), state.mastery?.[c.key]]));
-    if (masteryBox.dataset.for === shape) return;
-    masteryBox.dataset.for = shape;
+    if (!fresh(masteryBox, shape)) return;
     rebuild(masteryBox, ...result.masteryChoices.map(c => {
       const picked = state.mastery?.[c.key] ?? [], full = picked.length >= c.count;
       const groups = [...new Set(c.from.map(w => `${w.category} ${w.range}`))];
@@ -698,8 +689,7 @@ export async function initBuilder(panel) {
   }
   function renderOptions(result) {
     const shape = JSON.stringify([result.optionChoices.map(o => [o.class, o.count, o.extra, o.forgone, o.open.map(x => x.name), o.given.map(g => g.name), o.regard]), state.options, state.optionArts]);
-    if (optionBox.dataset.for === shape) return;
-    optionBox.dataset.for = shape;
+    if (!fresh(optionBox, shape)) return;
     const artPick = (label, arts, chosen, key, onchange) => h('label', { class: 'b-field b-art' }, h('span', {}, label),
       h('select', { 'data-key': key, onchange: e => onchange(e.target.value) }, options(arts, chosen, 'Choose an art')));
     const about = (x, key) => h('details', { class: 'b-about', 'data-key': key, open: openLevels.has(key) || null, ontoggle: e => (e.target.open ? openLevels.add(key) : openLevels.delete(key)) },
@@ -743,8 +733,7 @@ export async function initBuilder(panel) {
     // (qualifies reads all three), and which pickers show on the shape of
     // increase chosen, so they're part of the shape.
     const shape = [result.level, ...ABILITIES.map(a => result.scores[a]), ...result.features.map(f => f.name), ...result.improvements.map(i => `${i.key}:${state.improvements?.[i.key]?.feat ?? ''}:${state.improvements?.[i.key]?.shape ?? ''}`)].join('|');
-    if (featsBox.dataset.for === shape) return;
-    featsBox.dataset.for = shape;
+    if (!fresh(featsBox, shape)) return;
     const background = result.feats.find(f => f.from === result.background?.name);
     rebuild(featsBox,
       background ? h('p', { class: 'b-note' }, `${background.feat.name}${background.note ? ` (${background.note})` : ''}, from your background.`) : null,
@@ -800,8 +789,7 @@ export async function initBuilder(panel) {
   }
   function renderOriginIn(box, choices) {
     const shape = choices.map(c => c.key).join('|');
-    if (box.dataset.for === shape) return;
-    box.dataset.for = shape;
+    if (!fresh(box, shape)) return;
     const origin = book.feats.filter(f => f.category === 'Origin').map(f => f.name);
     rebuild(box, ...choices.map(c => [
       h('label', { class: 'b-field' }, h('span', {}, `${c.label}: an Origin feat`),
@@ -825,8 +813,7 @@ export async function initBuilder(panel) {
   // The Fighting Style feats features grant, and the Expertise they ask.
   function renderStyles(result) {
     const shape = result.styleChoices.map(c => `${c.key}:${state.styles?.[c.key] ?? ''}`).join('|');
-    if (styleBox.dataset.for === shape) return;
-    styleBox.dataset.for = shape;
+    if (!fresh(styleBox, shape)) return;
     const styles = book.feats.filter(f => f.category === 'Fighting Style').map(f => f.name);
     rebuild(styleBox, ...result.styleChoices.map(c => [
       h('label', { class: 'b-field' }, h('span', {}, `${c.label}: a Fighting Style feat${c.instead.length ? ` or ${listed(c.instead.map(x => x.name), 'or')}` : ''}`),
@@ -849,8 +836,7 @@ export async function initBuilder(panel) {
   const openLevels = new Set();
   function renderSpells(result) {
     const shape = [JSON.stringify(result.spellbooks.map(b => [b.key, b.free, b.offered.length, b.chosen.map(sp => sp.name), b.granted.map(sp => sp.name), b.extra.map(x => [x.key, x.count, x.chosen.map(sp => sp.name)])])), ...result.listChoices.map(l => `${l.from}:${l.chosen}`), ...result.spellChoices.map(c => `${c.key}:${c.cantrips}:${c.prepared}:${c.highest}:${c.chosen.map(sp => sp.name).join()}:${c.always.map(sp => sp.name).join()}:${c.given.map(sp => sp.name).join()}:${c.list.map(sp => sp.name).join()}`)].join('|');
-    if (spellsBox.dataset.for === shape) return;
-    spellsBox.dataset.for = shape;
+    if (!fresh(spellsBox, shape)) return;
     for (const d of spellsBox.querySelectorAll('details[data-key]')) if (d.open) openLevels.add(d.dataset.key); else openLevels.delete(d.dataset.key);
     const lists = result.listChoices.map(l => [
       h('label', { class: 'b-field' }, h('span', {}, `${l.feat}, from ${l.from}: its spell list`),
