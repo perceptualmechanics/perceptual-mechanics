@@ -13,26 +13,33 @@ const pick = document.getElementById('theme-pick'), said = document.getElementBy
 const tint = document.querySelector('meta[name="theme-color"]');
 
 export const currentTheme = () => THEMES.find(t => t.id === root.dataset.theme) ?? THEMES[0];
-// The browser's own chrome in the theme's ground; and the theme's ornament,
-// drawn in its own colours at its own size, for the bar's rule and the
-// sheet's head (euphonia.css). A theme without one has none.
-function paint() {
-  const t = currentTheme(), o = t.ornament;
-  tint?.setAttribute('content', t.tokens.ground);
-  if (t.smallCaps) delete root.dataset.caps; else root.dataset.caps = 'none';
-  if (t.khipu) root.dataset.khipu = ''; else delete root.dataset.khipu;
-  if (!o) { delete root.dataset.ornament; return; }
-  const css = getComputedStyle(root), course = parseFloat(css.fontSize) * o.course;
+// A theme's ornament on an element, drawn in the theme's colours as the
+// element has them, at the element's own size: the page's rule and band on
+// the root, for the bar and the sheet's head (euphonia.css); a book's band on
+// its cover. A theme without one has none.
+function ornament(el, t, parts) {
+  const o = t.ornament;
+  if (!o) { delete el.dataset.ornament; return; }
+  const css = getComputedStyle(el), course = parseFloat(css.fontSize) * o.course;
   const v = name => css.getPropertyValue(`--${name}`).trim();
   // Stone and joint are the theme's granite unless its ornament names other
   // tokens (Mutapa's chevron is platinum on its dark surface).
   const colors = { stone: v(o.stone ?? 'frame'), joint: v(o.joint ?? 'frame-edge'), ring: v('accent'), dyes: [v('signal'), v('accent'), v('paper'), v('case')] };
-  for (const part of ['rule', 'band']) {
+  for (const part of parts) {
     const { svg, height } = ORNAMENTS[o.kind](o[part], course, colors, o);
-    root.style.setProperty(`--ornament-${part}`, `url("data:image/svg+xml,${encodeURIComponent(svg)}")`);
-    root.style.setProperty(`--ornament-${part}-height`, `${height}px`);
+    el.style.setProperty(`--ornament-${part}`, `url("data:image/svg+xml,${encodeURIComponent(svg)}")`);
+    el.style.setProperty(`--ornament-${part}-height`, `${height}px`);
   }
-  root.dataset.ornament = o.kind;
+  el.dataset.ornament = o.kind;
+}
+
+// The browser's own chrome in the theme's ground, and the theme's ornament.
+function paint() {
+  const t = currentTheme();
+  tint?.setAttribute('content', t.tokens.ground);
+  if (t.smallCaps) delete root.dataset.caps; else root.dataset.caps = 'none';
+  if (t.khipu) root.dataset.khipu = ''; else delete root.dataset.khipu;
+  ornament(root, t, ['rule', 'band']);
 }
 
 export function setTheme(id) {
@@ -55,3 +62,6 @@ if (pick) {
   pick.closest('label').hidden = false;
 }
 paint();
+// The books' covers keep their own themes whatever the page's, so they're
+// drawn once.
+for (const el of document.querySelectorAll('[data-own-theme]')) ornament(el, THEMES.find(t => t.id === el.dataset.ownTheme), ['band']);

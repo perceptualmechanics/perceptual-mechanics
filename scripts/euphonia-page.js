@@ -146,7 +146,7 @@ function themePick() {
 // so they stand even if the Reading's data doesn't load.
 const READING = new URL('../src/euphonia/euphonia.reading.json', import.meta.url);
 const hasReading = () => existsSync(READING);
-function reading(welcome) {
+function reading(welcome, books) {
   if (!hasReading()) return '';
   const doors = doorNames();
   return `<section class="reading" id="the-reading" role="tabpanel" aria-labelledby="tab-reading" tabindex="-1" hidden>
@@ -160,6 +160,7 @@ function reading(welcome) {
 </ul>
 ${forBuilders(welcome)}
 </nav>
+${shelfRow(books)}
 </section>`;
 }
 
@@ -169,6 +170,7 @@ function tabs() {
   return `<div class="euphonia-tabs" role="tablist" aria-label="Euphonia" hidden>
 ${hasReading() ? '<button type="button" role="tab" id="tab-reading" aria-controls="the-reading" aria-selected="false" tabindex="-1">The Reading</button>\n' : ''}<button type="button" role="tab" id="tab-map" aria-controls="map-figure" aria-selected="true">Globe</button>
 <button type="button" role="tab" id="tab-builder" aria-controls="character-builder" aria-selected="false" tabindex="-1" aria-label="Character builder"><span class="tab-long">Character </span>builder</button>
+<button type="button" role="tab" id="tab-books" aria-controls="the-books" aria-selected="false" tabindex="-1" aria-label="The books"><span class="tab-long">The </span>books</button>
 </div>`;
 }
 
@@ -361,17 +363,49 @@ function bordersNote({ provenance: b, polities, fronts }) {
   return `<p class="note">The states of ${b.year} are Seshat's Cliopatria (<a href="https://github.com/Seshat-Global-History-Databank/cliopatria">release ${esc(b.release)}</a>, <a href="${esc(b.licence)}">CC BY 4.0</a>; ${esc(b.cite)}), cut back from the shore this map draws and simplified as its coasts are. Each region's chapter says which of its states had firm edges and which were zones. A fine line is a firm edge, drawn and argued over. Elsewhere a band of wash runs along the inside of a state's edge, as Dutch colourists coloured boundaries, with no line under it: a people's country, not a surveyor's mark. Changed from the record: ${changes}.</p>
 <p class="note">✦ marks where the book departs from the record, drawn from its chapters: dashed where the book names a firm side, washed where it names a zone, and a dotted ring for a front. ${departs}</p>`;
 }
-// The books, each a PDF on Google Drive (euphonia.links.json), in the order
-// they're published; a module's leads to its page too.
+// The books, as the export lists them for the shelf: in its order, each in
+// its group, with its one line and the theme the book build sets it in. Each
+// cover wears that theme (data-own-theme) and offers its PDF on Google Drive
+// (euphonia.links.json) and, where the site holds the book, the part that
+// holds it: the globe's chapters, the classes, a module's page.
 const drive = (links, pdf) => `https://drive.google.com/file/d/${links.drive[pdf]}/view`;
 const moduleAddress = m => `module-${m.key}`;
-function booksPage({ books, modules }, links) {
-  return `<section class="map-panel-page" data-page="books" data-title="The books" data-address hidden>
-<p class="note">Each of the books as a PDF, on Google Drive.</p>
-${catalog(books.map(b => {
-    const m = modules.find(x => x.pdf === b.pdf);
-    return `<li><span class="t">${esc(b.title)}</span><span class="e"><a href="${drive(links, b.pdf)}">The PDF</a>${m ? ` · <a href="#${moduleAddress(m)}">its page</a>` : ''}</span></li>`;
-  }))}
+const HELD = { setting: ['#contents', 'Its world on the globe'], classes: ['#classes', 'Its classes'] };
+function heldAt(b, modules) {
+  const m = modules.find(x => x.pdf === b.pdf);
+  return m ? [`#${moduleAddress(m)}`, 'Its sheets and game'] : HELD[b.key];
+}
+function cover(b, modules, links, compact) {
+  const at = !compact && heldAt(b, modules);
+  return `<li class="book" data-own-theme="${esc(b.theme)}">
+<h3 class="book-title">${esc(b.title)}</h3>
+${compact ? '' : `<p class="book-line">${inline(b.line)}</p>\n`}<p class="book-go">${at ? `<a href="${at[0]}">${esc(at[1])}</a>` : ''}<a href="${drive(links, b.pdf)}">The PDF<span class="visually-hidden"> of ${esc(b.title)}</span></a></p>
+</li>`;
+}
+// The shelf, the books tab's panel: the covers under their groups' headings.
+function shelf({ books, modules }, links) {
+  const groups = [...new Set(books.map(b => b.group))];
+  return `<section class="shelf" id="the-books" role="tabpanel" aria-labelledby="tab-books" tabindex="-1" hidden>
+${groups.map(g => {
+    const shelved = books.filter(b => b.group === g);
+    return `<section class="shelf-group" aria-labelledby="shelf-${slug(g)}">
+<h2 id="shelf-${slug(g)}" class="shelf-heading">${esc(g)}</h2>
+<ul class="shelf-books">
+${shelved.map(b => cover(b, modules, links, false)).join('\n')}
+</ul>
+</section>`;
+  }).join('\n')}
+</section>`;
+}
+// The same covers in a row under the Reading's front door, smaller and
+// without their lines, for those who came for the books.
+function shelfRow({ books, modules, links }) {
+  return `<section class="shelf-row" aria-labelledby="shelf-row-title">
+<h2 id="shelf-row-title" class="shelf-heading">The books</h2>
+<ul class="shelf-books">
+${books.map(b => cover(b, modules, links, true)).join('\n')}
+</ul>
+<p class="shelf-all"><a href="#books">All ${books.length}, with what each holds</a></p>
 </section>`;
 }
 // A module's page: what a table needs, as the book says it; its
@@ -399,7 +433,7 @@ function panelSections({ classes, regions, adventures, hidden, people, sheets, w
   // A game whose "Ready to run" one-shot is a module ("*Euphonia: The Venice
   // Job*, …") leads to that module's page.
   const moduleOf = g => modules.data.modules.find(m => g.ready?.includes(`*Euphonia: ${m.title}*`));
-  const pages = [['welcome', 'Welcome'], ['moment', 'This moment'], ['about', 'About the map'], ['classes', 'The classes'], ['people', 'People'], ['games', 'Adventures and Hooks'], ...modules.data.modules.map(m => [moduleAddress(m), m.title]), ['books', 'The books'], ['ribbons', 'The ribbons']];
+  const pages = [['welcome', 'Welcome'], ['moment', 'This moment'], ['about', 'About the map'], ['classes', 'The classes'], ['people', 'People'], ['games', 'Adventures and Hooks'], ...modules.data.modules.map(m => [moduleAddress(m), m.title]), ['ribbons', 'The ribbons']];
   return `<nav class="map-panel-page map-panel-contents" aria-label="Contents" data-title="Contents" data-address hidden>
 <h3>The State of the World</h3>
 <ul>
@@ -407,7 +441,8 @@ ${regions.data.map(r => `<li><button type="button" data-region="${slug(r.name)}"
 </ul>
 <h3>The book</h3>
 <ul>
-${hasReading() ? '<li><button type="button" data-go="#reading">The Reading</button></li>\n' : ''}${pages.map(([id, name]) => `<li><button type="button" data-page="${id}">${name}</button></li>`).join('\n')}
+${hasReading() ? '<li><button type="button" data-go="#reading">The Reading</button></li>\n' : ''}<li><button type="button" data-go="#books">The books</button></li>
+${pages.map(([id, name]) => `<li><button type="button" data-page="${id}">${name}</button></li>`).join('\n')}
 </ul>
 ${regions.status === 'draft' ? `${DRAFT_NOTE_HTML}\n` : ''}</nav>
 ${welcomePage(welcome.data, adventures.data)}
@@ -439,7 +474,6 @@ ${catalog(classes.data.map(c => `<li><span class="t">${esc(c.name)}</span><span 
 <section class="map-panel-page" data-page="games" data-title="Adventures and Hooks" data-address hidden>
 ${catalog(adventures.data.map(g => `<li><span class="t">${esc(g.title)}</span><span class="e">${[g.kind, g.where].filter(Boolean).map(inline).join(' · ')}</span>${g.summary ? `<span class="n">${inline(g.summary)}</span>` : ''}${g.ready ? `<span class="n">${inline(g.ready)}</span>` : ''}${moduleOf(g) ? `<span class="n"><a href="#${moduleAddress(moduleOf(g))}">${esc(moduleOf(g).title)}: its sheets, its Roll20 game and its PDF</a></span>` : ''}${g.hooks.length ? `<details><summary>Hooks</summary><ul>${g.hooks.map(h => `<li>${inline(h)}</li>`).join('')}</ul></details>` : ''}</li>`))}
 </section>
-${booksPage(modules.data, links)}
 ${modules.data.modules.map(m => modulePage(m, links)).join('\n')}
 ${peoplePage(people.data, regions.data, regions.status, sheets.data)}
 ${ribbonsPage(tongues)}
@@ -473,8 +507,8 @@ export function injectEuphonia(html, d = euphoniaFiles(), world = worldData(), f
     .replace('<!--euphonia-ribbon-bottom-->', bottom)
     .replace('<!--euphonia-tabs-->', tabs())
     .replace('<!--euphonia-map-->', mapStage(d, world, fixtures, calendars, tongues))
-    .replace('<!--euphonia-builder-->', builder())
-    .replace('<!--euphonia-reading-->', reading(d.welcome.data))
+    .replace('<!--euphonia-builder-->', `${builder()}\n${shelf(d.modules.data, d.links)}`)
+    .replace('<!--euphonia-reading-->', reading(d.welcome.data, { ...d.modules.data, links: d.links }))
     .replace('<!--euphonia-colophon-->', colophon(d.welcome.data))
     .replace('<!--euphonia-footer-->', euphoniaFooter(d.legal.data));
 }

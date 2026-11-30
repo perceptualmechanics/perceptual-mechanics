@@ -1,7 +1,8 @@
 // The page's themes (euphonia.themes.json) as the stylesheet reads them: each
 // theme's tokens as custom properties, the first theme's on the root, every
-// theme's under its own data-theme. Pure, so the build serves it to the page
-// and the gates hold it to its data.
+// theme's under its own data-theme, and under data-own-theme on a part of the
+// page set in a theme of its own (a book's cover, in its book's). Pure, so
+// the build serves it to the page and the gates hold it to its data.
 import themes from './euphonia.themes.json' with { type: 'json' };
 
 export const THEMES = themes.themes;
@@ -11,7 +12,7 @@ export const THEME_KEY = 'pm-euphonia-theme', THEME_PARAM = 'theme';
 
 const declarations = t => [...Object.entries(t.tokens).map(([k, v]) => `--${k}: ${v};`), `--type: ${t.type};`].join(' ');
 export const themeCss = (list = THEMES) =>
-  [`:root { ${declarations(list[0])} }`, ...list.map(t => `:root[data-theme="${t.id}"] { ${declarations(t)} }`)].join('\n');
+  [`:root { ${declarations(list[0])} }`, ...list.map(t => `:root[data-theme="${t.id}"], [data-own-theme="${t.id}"] { ${declarations(t)} }`)].join('\n');
 
 // Which roles the page sets on which, for the contrast gate: text needs 4.5
 // to 1 (WCAG 2.2 AA, 1.4.3), and the marks that show a control's state or

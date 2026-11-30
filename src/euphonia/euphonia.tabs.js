@@ -1,18 +1,19 @@
 // The tabs over /euphonia/: the Reading first, once the book exports it, then
-// the map and the character builder. The address says which is open (#builder; #reading
-// and its steps; any other address is the map's, a region's chapter included),
+// the map, the character builder and the books' shelf. The address says which
+// is open (#builder; #books; #reading and its steps; any other address is the
+// map's, a region's chapter included),
 // so a link to any of them opens it. Their code loads when the tab first opens.
 import { LAST, landing } from './euphonia.door.js';
 import { PARAM, decode } from './euphonia.build.js';
 import { saw } from './euphonia.seer.js';
 
-const BUILDER_HASH = '#builder', READING_HASH = '#reading';
+const BUILDER_HASH = '#builder', READING_HASH = '#reading', BOOKS_HASH = '#books';
 
 function initTabs(list) {
   const tabs = [...list.querySelectorAll('[role=tab]')];
   const panels = tabs.map(t => document.getElementById(t.getAttribute('aria-controls')));
   const top = list.closest('.euphonia-top');
-  const mapTab = tabs.findIndex(t => t.id === 'tab-map'), builderTab = tabs.findIndex(t => t.id === 'tab-builder'), readingTab = tabs.findIndex(t => t.id === 'tab-reading');
+  const mapTab = tabs.findIndex(t => t.id === 'tab-map'), builderTab = tabs.findIndex(t => t.id === 'tab-builder'), readingTab = tabs.findIndex(t => t.id === 'tab-reading'), booksTab = tabs.findIndex(t => t.id === 'tab-books');
   // With the tabs running, the map's stage is a tab's panel, not a region of
   // its own.
   const map = panels[mapTab];
@@ -20,7 +21,7 @@ function initTabs(list) {
   map.removeAttribute('aria-label');
   map.setAttribute('aria-labelledby', tabs[mapTab].id);
 
-  const fromAddress = () => (location.hash === BUILDER_HASH ? builderTab : readingTab >= 0 && location.hash.startsWith(READING_HASH) ? readingTab : mapTab);
+  const fromAddress = () => (location.hash === BUILDER_HASH ? builderTab : location.hash === BOOKS_HASH ? booksTab : readingTab >= 0 && location.hash.startsWith(READING_HASH) ? readingTab : mapTab);
   let builder = null, reading = null, open = -1;
   // The character the builder holds, as the address carries it.
   const built = () => { const code = new URLSearchParams(location.search).get(PARAM); return code ? decode(code) : null; };
@@ -33,12 +34,12 @@ function initTabs(list) {
       t.tabIndex = k === i ? 0 : -1;
       panels[k].hidden = k !== i;
     });
-    const isBuilder = i === builderTab, isReading = i === readingTab;
+    const isBuilder = i === builderTab, isReading = i === readingTab, isBooks = i === booksTab;
     top.classList.toggle('is-builder', i !== mapTab);
     // The sheet is what prints while the builder is open.
-    document.documentElement.dataset.tab = isBuilder ? 'builder' : isReading ? 'reading' : 'map';
+    document.documentElement.dataset.tab = isBuilder ? 'builder' : isReading ? 'reading' : isBooks ? 'books' : 'map';
     if (focus) tabs[i].focus();
-    if (record) history.replaceState(history.state, '', `${location.pathname}${location.search}${isBuilder ? BUILDER_HASH : isReading ? (location.hash.startsWith(READING_HASH) ? location.hash : READING_HASH) : ''}`);
+    if (record) history.replaceState(history.state, '', `${location.pathname}${location.search}${isBuilder ? BUILDER_HASH : isBooks ? BOOKS_HASH : isReading ? (location.hash.startsWith(READING_HASH) ? location.hash : READING_HASH) : ''}`);
     if (isBuilder && !builder) builder = import('./euphonia.builder.js').then(m => m.initBuilder(panels[i]));
     if (isReading && !reading) reading = import('./euphonia.reading.ui.js').then(m => m.initReading(panels[i]));
     // Where to come back to; the colophon, down the page, is no place to open.

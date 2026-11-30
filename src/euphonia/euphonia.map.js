@@ -405,7 +405,8 @@ export async function initMap(stage) {
     const b = e.target.closest('button');
     if (!b) return;
     if (b.dataset.page) { showPage(b.dataset.page); panelTitle.focus(); return; }
-    if (b.dataset.go) { opener = document.getElementById('tab-reading'); closer.close(); location.hash = b.dataset.go; return; }
+    // A tab's address (#reading, #books): the focus goes back to its tab.
+    if (b.dataset.go) { opener = document.getElementById(`tab-${b.dataset.go.slice(1)}`); closer.close(); location.hash = b.dataset.go; return; }
     const r = regions.find(x => x.id === b.dataset.region);
     showRegion(r);
     clearMention();

@@ -1,6 +1,7 @@
-// The books and the two adventure modules in the Globe's panel: Contents lists
-// them, the books page links each PDF on Google Drive, and each module's page
-// links its pregenerated characters' sheets, its Roll20 game and its PDF.
+// The two adventure modules in the Globe's panel: Contents lists them and the
+// books (whose shelf, tests/browser/shelf.test.js, links each PDF), and each
+// module's page links its pregenerated characters' sheets, its Roll20 game and
+// its PDF.
 // Titles, sheet files, Drive ids and Roll20 games all come from the data
 // (modules.json, links.json).
 import { readFileSync } from 'node:fs';
@@ -8,11 +9,11 @@ import { describe, test, expect, beforeAll, afterAll } from 'vitest';
 import { open, axe, still, PHONE, DESKTOP } from './page.js';
 import { data, THEMES } from './rules.js';
 
-const { books, modules } = data('modules').data;
+const { modules } = data('modules').data;
 const links = data('links');
 const EXPERT = modules.flatMap(m => m.pregens).find(p => /class=["']dot ex["']/.test(readFileSync(new URL(`../../public/euphonia/sheets/${p.file}`, import.meta.url), 'utf8')));
 const drive = pdf => `https://drive.google.com/file/d/${links.drive[pdf]}/view`;
-// Wait until a panel page (data-page="books", "module-venice" …) is showing.
+// Wait until a panel page (data-page="games", "module-venice" …) is showing.
 const showing = (page, name) => page.waitForSelector(`section[data-page="${name}"]:not([hidden])`, { visible: true });
 // Open a pregenerated character's sheet from its module's page and wait for
 // it in the dialog, titled by the sheet itself.
@@ -26,31 +27,10 @@ describe.each([['phone', PHONE], ['desktop', DESKTOP]])('the books and modules o
     const { page, close } = await open('/euphonia/#contents', size);
     try {
       await page.waitForSelector('.map-panel-contents:not([hidden])');
-      const listed = await page.$$eval('.map-panel-contents button[data-page]', bs => bs.map(b => b.textContent).join('\n'));
+      const listed = await page.$$eval('.map-panel-contents button', bs => bs.map(b => b.textContent).join('\n'));
       for (const m of modules) expect(listed).toContain(m.title);
       expect(listed).toContain('The books');
     } finally { await close(); }
-  });
-
-  describe('the books page', () => {
-    let page, close;
-    beforeAll(async () => {
-      ({ page, close } = await open('/euphonia/#books', size));
-      await showing(page, 'books');
-    });
-    afterAll(() => close());
-
-    test('every book, in order, each with its PDF on Drive, and the modules linked to their pages', async () => {
-      const got = await page.$$eval('[data-page=books] li', ls => ls.map(l => ({
-        title: l.querySelector('.t').textContent,
-        pdf: l.querySelector('a').href,
-        page: l.querySelector('a[href^="#module-"]')?.getAttribute('href') ?? null,
-      })));
-      expect(got).toEqual(books.map(b => {
-        const m = modules.find(x => x.pdf === b.pdf);
-        return { title: b.title, pdf: drive(b.pdf), page: m ? `#module-${m.key}` : null };
-      }));
-    });
   });
 
   describe.each(modules)('$title\'s page', m => {
@@ -147,7 +127,7 @@ describe.each([['phone', PHONE], ['desktop', DESKTOP]])('the books and modules o
   });
 });
 
-// The books page and each module page in every theme, through axe: one page
+// Each module page in every theme, through axe: one page
 // per theme, moved from address to address, each check waiting for its own
 // page, in that theme, standing still.
 describe.each(THEMES)('the %s theme', theme => {
@@ -157,7 +137,7 @@ describe.each(THEMES)('the %s theme', theme => {
   });
   afterAll(() => close());
 
-  test.each(['books', ...modules.map(m => `module-${m.key}`)])('axe finds no problems on #%s', async name => {
+  test.each(modules.map(m => `module-${m.key}`))('axe finds no problems on #%s', async name => {
     await page.evaluate(h => { location.hash = h; }, name);
     await showing(page, name);
     await still(page, '.map-panel');
