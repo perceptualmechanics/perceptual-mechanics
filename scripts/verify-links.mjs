@@ -197,7 +197,7 @@ export function verifyLinks() {
   return { ok: failures === 0, failures, log };
 }
 
-if (import.meta.url === pathToFileURL(process.argv[1]).href) {
+if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
   const { ok, failures, log } = verifyLinks();
   log.forEach(line => console.log(line));
   console.log('');

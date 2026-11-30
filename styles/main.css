@@ -603,7 +603,6 @@ html, body {
 }
 
 .preview-container {
-  position: relative;   
   background: none;
   border: none;
   font: inherit;

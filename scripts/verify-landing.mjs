@@ -242,7 +242,7 @@ if (failures.length) {
   return { ok: failed === 0, failures: failed, log };
 }
 
-if (import.meta.url === pathToFileURL(process.argv[1]).href) {
+if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
   const { ok, log } = verifyLanding();
   log.forEach(line => console.log(line));
   if (!ok) process.exit(1);

@@ -171,7 +171,9 @@ export function verifyCounts() {
   const seen = new Set();
   for (const rel of files) {
     let text;
-    try { text = readFileSync(new URL(rel, ROOT), 'utf8'); } catch { continue; }
+    // Every walked file exists; one listed by name that doesn't is a list
+    // gone stale, not a file with nothing to check.
+    try { text = readFileSync(new URL(rel, ROOT), 'utf8'); } catch { problems.push(`${rel}: listed to be checked, but there is no such file`); continue; }
     const lines = text.split('\n');
     const units = [
       ...lines.map((text, i) => ({ text, line: i + 1 })),
@@ -208,7 +210,7 @@ export function verifyCounts() {
   return { ok: problems.length === 0, failures: problems.length, log };
 }
 
-if (import.meta.url === pathToFileURL(process.argv[1]).href) {
+if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
   const { ok, log } = verifyCounts();
   log.forEach(l => console.log(l));
   if (!ok) process.exit(1);

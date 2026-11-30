@@ -241,7 +241,6 @@ export function plenumRows(turn, eye = PLENUM_EYE) {
   const x = [0, -Math.sin(turn), 0, Math.cos(turn)], y = [0, Math.cos(turn), 0, Math.sin(turn)];
   return [x, y.map((v, i) => Math.sin(eye) * v + Math.cos(eye) * UP[i]), DEPTH, y.map((v, i) => Math.sin(eye) * UP[i] - Math.cos(eye) * v)];
 }
-export const WHEEL_ROWS = plenumRows(0, WHEEL_EYE);
 export const dot = (a, b) => a[0] * b[0] + a[1] * b[1] + a[2] * b[2] + a[3] * b[3];
 // Flattening into the Wheel by `s` (0 to 1): the spin comes home the short
 // way as the eye rises to look straight down the Middle World.
