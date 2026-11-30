@@ -93,15 +93,20 @@ describe.each([['phone', PHONE], ['desktop', DESKTOP]])('the books and modules o
     });
   });
 
-  // Every pregenerated character's sheet opens on its own, titled with their name.
+  // Every pregenerated character's sheet opens on its own, titled with their
+  // name. One tab, opened by the first and moved from sheet to sheet: the
+  // sheets run no script, so a fresh one each time bought nothing.
+  let sheets;
+  afterAll(() => sheets?.close());
   describe.each(modules.flatMap(m => m.pregens))('$name\'s sheet', p => {
     test('opens, titled with their name, with the sheet\'s text', async () => {
-      const { page, errors, close } = await open(`/euphonia/sheets/${p.file}`, size);
-      try {
-        expect(await page.title()).toBe(p.name);
-        expect(await page.evaluate(() => document.body.innerText.length)).toBeGreaterThan(2000);
-        expect(errors).toEqual([]);
-      } finally { await close(); }
+      sheets ??= await open('/euphonia/sheets/', size);
+      const { page, errors } = sheets;
+      errors.length = 0;
+      await page.goto(`${new URL(page.url()).origin}/euphonia/sheets/${p.file}`, { waitUntil: 'load' });
+      expect(await page.title()).toBe(p.name);
+      expect(await page.evaluate(() => document.body.innerText.length)).toBeGreaterThan(2000);
+      expect(errors).toEqual([]);
     });
   });
 });
