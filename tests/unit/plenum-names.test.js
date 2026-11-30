@@ -1,11 +1,11 @@
-// Unit tests for how the Plenum places its names (placeNames in
+// Unit tests for how the Plenum places its names (placeNames and glideName in
 // src/euphonia/euphonia.plenum.js). The Plenum turns all the time, so each
 // name is placed again every frame; these check that a name stays put while
-// it can, and moves only a little when it can't.
+// it can, moves only a little when it can't, and glides when it moves.
 //
 // Run them with `npm test`. Each was seen failing once before it was trusted.
 import { describe, test, expect } from 'vitest';
-import { placeNames } from '../../src/euphonia/euphonia.plenum.js';
+import { placeNames, glideName, GLIDE_S } from '../../src/euphonia/euphonia.plenum.js';
 
 // A plain frame: a 1000 x 1000 window with the world far off it, so only the
 // names themselves get in each other's way. Device pixels equal CSS pixels.
@@ -47,5 +47,37 @@ describe('the Plenum\'s names', () => {
     // The old rule took the first clear place in its order of preference,
     // across its point (120 px here); the nearest clear place is closer.
     expect(Math.hypot(centre(after)[0] - before[0], centre(after)[1] - before[1])).toBeLessThan(SIZES.road.w);
+  });
+});
+
+describe('a moved name glides', () => {
+  // A box 100 x 20 placed 10 px right of anchor a at (ax, ay).
+  const at = (a, ax, ay, dx = 10) => ({ l: ax + dx, r: ax + dx + 100, t: ay - 10, b: ay + 10, ax, ay, a });
+  const FRAME_S = 1 / 60;
+
+  test('a name newly placed starts in its place', () => {
+    expect(glideName({ a: -1, x: 0, y: 0, ox: 0, oy: 0, vx: 0, vy: 0 }, at(0, 500, 300), Infinity)).toMatchObject({ x: 560, y: 300 });
+  });
+
+  test('a name rides its anchor as the anchor moves', () => {
+    const g = glideName({ a: -1, x: 0, y: 0, ox: 0, oy: 0, vx: 0, vy: 0 }, at(0, 500, 300), Infinity);
+    expect(glideName(g, at(0, 507, 296), FRAME_S)).toMatchObject({ x: 567, y: 296 });
+  });
+
+  test('moved to another anchor, it starts from where it was drawn', () => {
+    const g = glideName({ a: -1, x: 0, y: 0, ox: 0, oy: 0, vx: 0, vy: 0 }, at(0, 500, 300), Infinity);
+    // The next anchor along, its place 120 px to the left: starting from
+    // rest, in the first frame a critically damped spring covers
+    // 1 - (1 + t/τ)e^(-t/τ) of the way.
+    glideName(g, at(1, 440, 300, -110), FRAME_S);
+    const share = 1 - (1 + FRAME_S / GLIDE_S) * Math.exp(-FRAME_S / GLIDE_S);
+    expect(g.x).toBeCloseTo(560 + (440 - 110 + 50 - 560) * share, 9);
+  });
+
+  test('and arrives, without overshooting: within a hundredth of a pixel in a second', () => {
+    const g = glideName({ a: -1, x: 0, y: 0, ox: 0, oy: 0, vx: 0, vy: 0 }, at(0, 500, 300), Infinity);
+    const xs = Array.from({ length: 60 }, () => glideName(g, at(0, 500, 300, -110), FRAME_S).x);
+    expect(Math.min(...xs)).toBeGreaterThanOrEqual(440);
+    expect(Math.abs(g.x - 440)).toBeLessThan(0.01);
   });
 });

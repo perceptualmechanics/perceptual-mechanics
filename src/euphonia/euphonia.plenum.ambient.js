@@ -21,7 +21,7 @@
 // It draws only while it can be seen and motion is allowed: under reduced
 // motion, or paused with the bar's button, it holds one still frame, turned
 // as the Wheel is, and the flattening is a step, not a turn.
-import { plenumGeometry, reachOf, layersOf, flattening, dot, toPage, plenumNames, placeNames, nameFrame, faceNames, faceFit, onGreatCircle, turnVector, withGlobe, against, crossing, depthOf, WORLD, BESIDE, BEFORE, HIDDEN, FLAT_STAGES, FLAT_STAGE_S, FACING, LAYER_COLOUR, NAME_GAP } from './euphonia.plenum.js';
+import { plenumGeometry, reachOf, layersOf, flattening, dot, toPage, plenumNames, placeNames, nameFrame, glideName, faceNames, faceFit, onGreatCircle, turnVector, withGlobe, against, crossing, depthOf, WORLD, BESIDE, BEFORE, HIDDEN, FLAT_STAGES, FLAT_STAGE_S, FACING, LAYER_COLOUR, NAME_GAP } from './euphonia.plenum.js';
 import { WHEEL_REALMS, WHEEL_REALM_REM, WHEEL_SMALL_REM, WHEEL_TYPE_ALPHA, WHEEL_ROAD_ALPHA, NAME_LINE } from './euphonia.draw.js';
 import { BREATHE_FREQ, BREATH_DEPTH, sprite, mix } from './euphonia.ambient.js';
 import { MERIDIAN } from './euphonia.mount.js';
@@ -44,6 +44,11 @@ const END_MARK = 3;
 // at a third of its strength; its course's realms and the plane its build
 // names lit the more and lettered in the accent.
 const OWN_ROAD = 2.4, OWN_ROAD_GLOW = 9, OWN_ROAD_GLOW_ALPHA = 0.22, OTHER_ROADS = 1 / 3, OWN_GLOW = 0.35;
+// A name stands off its anchor by a leader once it's further than its
+// nearest places lie (one gap, or √2 corner-wise) and short of the next's
+// three: two gaps, measured from where it's drawn, so a gliding name's
+// leader grows with it.
+const LEADER_GAPS = 2;
 const smooth = t => t * t * (3 - 2 * t), clamp01 = t => Math.max(0, Math.min(1, t));
 // How long a turned globe stands still before the map draws it at full
 // resolution again (euphonia.map.js), and the Plenum letters its face again.
@@ -58,7 +63,10 @@ export function createPlenum(canvas, face, fore, { wheel, found, colors, top, on
   let faceLists = null, faceLat = null;
   const clock = createFrameClock();
   let frame = null, globe = null, running = 0, seen = true, shown = 1, flat = FLAT_STAGES, target = FLAT_STAGES, turn = 0, fit = null;
-  const kept = new Map();
+  // Each name's place, and where it is drawn gliding to it (glideName), in
+  // device pixels, and the moment it was last drawn.
+  const kept = new Map(), glides = new Map();
+  let glidedAt = null;
   let lights = [], scratch = new Float32Array(4), sight = new Float32Array(3), where = new Uint8Array(1);
   // The character in view: its road, the realms on that road's course, and
   // the realm its first voyage walked (setOwn).
@@ -144,13 +152,14 @@ export function createPlenum(canvas, face, fore, { wheel, found, colors, top, on
     // so the names keep theirs.
     const per = (f, key) => f.view[key] / f.dpr, rescaled = frame && ['cx', 'cy', 'k'].every(key => Math.abs(per(next, key) - per(frame, key)) <= 1e-9 * Math.abs(per(frame, key)))
       && next.rim === frame.rim && next.rem === frame.rem && next.font === frame.font && next.smallCaps === frame.smallCaps;
+    if (rescaled) for (const g of glides.values()) for (const key of ['x', 'y', 'ox', 'oy', 'vx', 'vy']) g[key] *= next.dpr / frame.dpr;
     frame = next;
     const { dpr, rem } = frame, glow = GLOW_REM * rem * dpr;
     lights = geo.realms.map(r => {
       const height = Math.sin(r.at * RAD), color = height < 0 ? mix(colors['wheel-low'], colors.paper, 1 + height) : mix(colors.paper, colors.sun, height);
       return { color: `rgb(${color.join(',')})`, light: sprite(glow, color) };
     });
-    if (!rescaled) kept.clear();
+    if (!rescaled) { kept.clear(); glides.clear(); }
     // The type or the theme may have changed with the frame: fit the face again.
     fit = null; faceKey = '';
     draw(clock.elapsed);
@@ -272,7 +281,16 @@ export function createPlenum(canvas, face, fore, { wheel, found, colors, top, on
       return { w: ctx.measureText(n.text).width, h: (n.kind === 'road' ? WHEEL_SMALL_REM : WHEEL_REALM_REM) * rem * dpr * NAME_LINE };
     }, kept);
     for (const c of [ctx, rctx]) { c.textBaseline = 'middle'; c.textAlign = 'left'; }
+    // Held still, a name is set in its place; moving, it glides there. One
+    // newly placed starts there.
+    const dt = still || glidedAt === null ? Infinity : Math.max(0, t - glidedAt);
+    glidedAt = t;
+    for (const name of glides.keys()) if (!placed.has(name)) glides.delete(name);
     for (const n of placed.values()) {
+      let g = glides.get(n.text);
+      if (!g) glides.set(n.text, g = { a: -1, x: 0, y: 0, ox: 0, oy: 0, vx: 0, vy: 0 });
+      const { x, y } = glideName(g, n.box, g.a < 0 ? Infinity : dt), w = n.box.r - n.box.l, h = n.box.b - n.box.t;
+      const l = x - w / 2, top = y - h / 2, { ax, ay } = n.box;
       const c = on(n);
       type(c, n.kind);
       const lead = n.kind === 'realm' ? ownsRealm(n.at) : n.kind === 'road' && n.text === own.road?.name;
@@ -280,13 +298,13 @@ export function createPlenum(canvas, face, fore, { wheel, found, colors, top, on
       if (n.kind === 'realm') { c.globalAlpha = 1; c.fillStyle = lead ? colour : lights[n.at].color; c.beginPath(); c.arc(n.anchors[0], n.anchors[1], 2 * dpr, 0, 2 * Math.PI); c.fill(); }
       c.globalAlpha = WHEEL_TYPE_ALPHA + (1 - WHEEL_TYPE_ALPHA) * boundary;
       c.strokeStyle = c.fillStyle = colour;
-      if (n.far) {
-        const { l, r, t: top, b, ax, ay } = n.box;
+      const ex = Math.max(l, Math.min(ax, l + w)), ey = Math.max(top, Math.min(ay, top + h));
+      if (Math.hypot(ex - ax, ey - ay) > LEADER_GAPS * NAME_GAP * rem * dpr) {
         c.lineWidth = 0.6 * dpr; c.globalAlpha /= 2;
-        c.beginPath(); c.moveTo(ax, ay); c.lineTo(Math.max(l, Math.min(ax, r)), Math.max(top, Math.min(ay, b))); c.stroke();
+        c.beginPath(); c.moveTo(ax, ay); c.lineTo(ex, ey); c.stroke();
         c.globalAlpha *= 2;
       }
-      c.fillText(n.text, n.box.l, (n.box.t + n.box.b) / 2);
+      c.fillText(n.text, l, y);
     }
     ctx.fontVariantCaps = rctx.fontVariantCaps = 'normal';
     // Lettered on the whole world only: under the glass the Plenum recedes,

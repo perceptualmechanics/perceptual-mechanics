@@ -390,8 +390,7 @@ export const ALONG = 0.4;
 // clear of (the mount's outer edge and a gap), and the gap. `size(name)` is
 // its width and height. `kept` holds each name's place and where it stood, in
 // CSS pixels so a change of resolution alone keeps it. Returns, for each name
-// placed, its box, the anchor it stands by and whether it stands off far
-// enough to want a leader.
+// placed, its box and the anchor it stands by (and which of them).
 // The frame names are placed in: a window w x h, the globe's centre and
 // radius in `view`; names clear the mount's outer edge by a gap, and the
 // window's edge by a little less. Gaps in rem.
@@ -407,7 +406,7 @@ export function placeNames(names, frame, size, kept = new Map()) {
       if (Number.isNaN(ax)) return null;
       const [[ox, oy], d] = PLACES[k % PLACES.length], g = gap * d;
       const x = ox > 0 ? ax + g : ox < 0 ? ax - g - w : ax - w / 2, y = oy > 0 ? ay + g : oy < 0 ? ay - g - h : ay - h / 2;
-      return { l: x, t: y, r: x + w, b: y + h, ax, ay };
+      return { l: x, t: y, r: x + w, b: y + h, ax, ay, a };
     };
     // A name before the world may stand over it; the rest keep clear.
     const free = b => b !== null && b.l >= edge && b.r <= W - edge && b.t >= edge && b.b <= H - edge
@@ -429,9 +428,38 @@ export function placeNames(names, frame, size, kept = new Map()) {
     const b = box(k);
     kept.set(n.text, { k, x: (b.l + b.r) / 2 / dpr, y: (b.t + b.b) / 2 / dpr });
     taken.push({ l: b.l - gap / 2, t: b.t, r: b.r + gap / 2, b: b.b });
-    out.set(n.text, { ...n, box: b, far: PLACES[k % PLACES.length][1] > 1 });
+    out.set(n.text, { ...n, box: b });
   }
   return out;
+}
+
+// ---- Gliding ----
+// A name placeNames moves glides to its new place instead of jumping there:
+// its offset from the anchor it stands by follows the new one as a
+// critically damped spring does, starting from rest and settling without
+// overshoot, so it rides its anchor as the Plenum turns and slides from
+// place to place. When it moves to another anchor along its line, its
+// offset is taken again from where it was drawn, so it never jumps. GLIDE_S
+// is the spring's time constant: a move is at its fastest after 60 ms and
+// within a hundredth of its length by 0.4 s, quick enough to keep up with a
+// turning Plenum, slow enough to read as a slide.
+export const GLIDE_S = 0.06;
+// `glide` holds a name's anchor, offset, its speed and drawn centre, in any
+// one unit; `box`, its place this frame. Infinite `dt` sets it there at once.
+// The spring's step is its exact solution over dt, so the glide is the same
+// at any frame rate.
+export function glideName(glide, box, dt) {
+  const tx = (box.l + box.r) / 2 - box.ax, ty = (box.t + box.b) / 2 - box.ay;
+  if (dt === Infinity) Object.assign(glide, { a: box.a, ox: tx, oy: ty, vx: 0, vy: 0 });
+  else {
+    if (glide.a !== box.a) { glide.ox = glide.x - box.ax; glide.oy = glide.y - box.ay; glide.a = box.a; }
+    const w = 1 / GLIDE_S, e = Math.exp(-w * dt);
+    const dx = glide.ox - tx, dy = glide.oy - ty, px = glide.vx + w * dx, py = glide.vy + w * dy;
+    glide.ox = tx + (dx + px * dt) * e; glide.oy = ty + (dy + py * dt) * e;
+    glide.vx = (glide.vx - w * px * dt) * e; glide.vy = (glide.vy - w * py * dt) * e;
+  }
+  glide.x = box.ax + glide.ox; glide.y = box.ay + glide.oy;
+  return glide;
 }
 
 // ---- Lettering on the world ----
