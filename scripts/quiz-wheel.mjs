@@ -166,7 +166,7 @@ export function verifyQuizWheel() {
   return { ok: failures === 0, failures, log };
 }
 
-if (import.meta.url === (await import('node:url')).pathToFileURL(process.argv[1]).href) {
+if (process.argv[1] && import.meta.url === (await import('node:url')).pathToFileURL(process.argv[1]).href) {
   const { ok } = verifyQuizWheel();
   process.exit(ok ? 0 : 1);
 }

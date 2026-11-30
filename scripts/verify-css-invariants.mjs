@@ -126,6 +126,13 @@ export function verifyCssInvariants() {
     for (const e of entries) {
       const key = `${e.condition} ${e.selectors.join(', ')}`;
       const props = declaredProperties(e.body);
+      // Within one rule a second, different value may be a deliberate
+      // fallback; the same value twice is only a line to delete.
+      const said = new Set();
+      for (const d of e.body.split(';').map(d => d.replace(/\s+/g, ' ').trim()).filter(d => /^[a-z-]+ ?:/.test(d))) {
+        if (said.has(d)) problems.push(`${path}: "${e.selectors.join(', ')}"${e.condition ? ` inside ${e.condition}` : ''} says "${d}" twice. Delete one.`);
+        said.add(d);
+      }
       const seen = byRule.get(key);
       if (seen) {
         const clash = props.filter(p => seen.has(p));
@@ -274,7 +281,10 @@ export function verifyCssInvariants() {
     (/(?:^|[\s;{])left:\s*50%/.test(decls) && /translateX\(\s*-50%/.test(decls));
 
   let centredRules = 0;
-  if (clearRem !== null) {
+  // The band's height is what every centred panel is held to: one that can't
+  // be read (renamed, or a clamp() or calc()) would pass them all unchecked.
+  if (clearRem === null) problems.push('styles/main.css: --title-block-clear is missing or not a plain rem/px length, so no centred bottom panel can be checked against the title band.');
+  else {
     for (const { path, entries } of sceneSheets.filter(({ path }) => path.split('/')[2] in SCENES)) {
       for (const e of entries) {
         if (e.selectors.some(sel => TITLE_SELECTOR.test(sel))) continue;   // the title is the band
@@ -301,12 +311,12 @@ export function verifyCssInvariants() {
     for (const p of problems) say(`  ${p}`);
   } else {
     const rules = sheets.reduce((n, { entries }) => n + entries.length, 0);
-    say(`ok: ${sheets.length} stylesheets (${sceneSheets.length} scenes', and ${sheets.filter(s => !isSceneSheet(s.path)).map(s => s.path).join(', ')}), ${rules} style rules counting nested ones: all ${titleRules} bottom-anchored scene title rules use the shared safe zone, ${centredRules} centred bottom panel(s) clear it, all ${trackedRules} tracked rules give the trailing tracking back (${Object.keys(TRACKING_EXEMPT).length} centred rule exempt with a stated reason), no selector is declared twice over the same property, and every translucent text colour can reach AA`);
+    say(`ok: ${sheets.length} stylesheets (${sceneSheets.length} scenes', and ${sheets.filter(s => !isSceneSheet(s.path)).map(s => s.path).join(', ')}), ${rules} style rules counting nested ones: all ${titleRules} bottom-anchored scene title rules use the shared safe zone, ${centredRules} centred bottom panel(s) clear it, all ${trackedRules} tracked rules give the trailing tracking back (${Object.keys(TRACKING_EXEMPT).length} centred rule exempt with a stated reason), no selector is declared twice over the same property, no rule says one thing twice, and every translucent text colour can reach AA`);
   }
   return { ok: problems.length === 0, failures: problems.length, log };
 }
 
-if (import.meta.url === pathToFileURL(process.argv[1]).href) {
+if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
   const { ok, log } = verifyCssInvariants();
   log.forEach(l => console.log(l));
   if (!ok) process.exit(1);
