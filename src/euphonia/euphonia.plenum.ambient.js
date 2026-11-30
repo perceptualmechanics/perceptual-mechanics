@@ -26,6 +26,7 @@ import { WHEEL_REALMS, WHEEL_REALM_REM, WHEEL_SMALL_REM, WHEEL_TYPE_ALPHA, WHEEL
 import { BREATH_DEPTH, sprite, mix } from './euphonia.ambient.js';
 import { MERIDIAN } from './euphonia.mount.js';
 import { createFrameClock, BREATHE_FREQ } from '../utils/sceneKit.js';
+import { newRuns, addPoint, strokeRuns, fillOutline } from './euphonia.outline.js';
 
 const RAD = Math.PI / 180;
 // The boundary's bands: how bright, at the top of the breath, and their
@@ -114,9 +115,9 @@ export function createPlenum(canvas, face, fore, { wheel, found, colors, top, on
     toPage(cut[0], cut[1], paged, reach, WHEEL_REALMS, cut, 0);
   }
   function piece(side, i, x0, y0, x1, y1, j) {
-    const before = side === BEFORE, c = before ? rctx : ctx, pen = before ? 1 : 0;
-    if (i < 0 || pens[pen] !== i) c.moveTo(x0, y0);
-    c.lineTo(x1, y1); pens[pen] = j;
+    const before = side === BEFORE, pen = before ? 1 : 0;
+    if (i < 0 || pens[pen] !== i) runPoint(pen, x0, y0, true);
+    runPoint(pen, x1, y1, false); pens[pen] = j;
     if (before) foreInk = true;
   }
   function segment(P, S, W, i, j) {
@@ -136,14 +137,22 @@ export function createPlenum(canvas, face, fore, { wheel, found, colors, top, on
     }
   }
   function path(pts, from = 0) {
-    ctx.beginPath(); rctx.beginPath(); pens[0] = pens[1] = -1;
+    pens[0] = pens[1] = -1;
+    for (const r of runs) r.n = r.count = 0;
     for (let i = from; i + 1 < pts.length / 4; i++) segment(scratch, sight, where, i, i + 1);
   }
-  // Both canvases' paths in the back canvas's pen.
+  // Both canvases' paths in the back canvas's pen. A line wider than a
+  // device pixel is filled as the outline its stroke covers
+  // (euphonia.outline.js): stroked, the roads held the Plenum's p95 frame
+  // at 25 ms in Firefox at 2x. A hairline stays a stroke.
   function stroke() {
     rctx.globalAlpha = ctx.globalAlpha; rctx.strokeStyle = ctx.strokeStyle; rctx.lineWidth = ctx.lineWidth;
-    ctx.stroke(); rctx.stroke();
+    if (ctx.lineWidth <= 1) { strokeRuns(ctx, runs[0]); strokeRuns(rctx, runs[1]); return; }
+    fillOutline(ctx, runs[0]); fillOutline(rctx, runs[1]);
   }
+  // The runs of points path() lays out for each canvas, drawn by stroke().
+  const runs = [newRuns(), newRuns()];
+  const runPoint = (pen, x, y, start) => addPoint(runs[pen], x, y, start);
 
   // Everything that depends on the window: the frame, the realms' lights.
   function setFrame(next) {
@@ -154,6 +163,7 @@ export function createPlenum(canvas, face, fore, { wheel, found, colors, top, on
       && next.rim === frame.rim && next.rem === frame.rem && next.font === frame.font && next.smallCaps === frame.smallCaps;
     if (rescaled) for (const g of glides.values()) for (const key of ['x', 'y', 'ox', 'oy', 'vx', 'vy']) g[key] *= next.dpr / frame.dpr;
     frame = next;
+    setTypes();
     const { dpr, rem } = frame, glow = GLOW_REM * rem * dpr;
     lights = geo.realms.map(r => {
       const height = Math.sin(r.at * RAD), color = height < 0 ? mix(colors['wheel-low'], colors.paper, 1 + height) : mix(colors.paper, colors.sun, height);
@@ -278,10 +288,7 @@ export function createPlenum(canvas, face, fore, { wheel, found, colors, top, on
       if (c === rctx) foreInk = true;
     });
     ctx.globalCompositeOperation = rctx.globalCompositeOperation = 'source-over';
-    const placed = placeNames(names, nameFrame(canvas.width, canvas.height, paged.view, rem, dpr), n => {
-      type(ctx, n.kind);
-      return { w: ctx.measureText(n.text).width, h: (n.kind === 'road' ? WHEEL_SMALL_REM : WHEEL_REALM_REM) * rem * dpr * NAME_LINE };
-    }, kept);
+    const placed = placeNames(names, nameFrame(canvas.width, canvas.height, paged.view, rem, dpr), nameSize, kept);
     for (const c of [ctx, rctx]) { c.textBaseline = 'middle'; c.textAlign = 'left'; }
     // Held still, a name is set in its place; moving, it glides there. One
     // newly placed starts there.
@@ -318,9 +325,29 @@ export function createPlenum(canvas, face, fore, { wheel, found, colors, top, on
   // The realms in small capitals where the theme's face has them, the roads
   // in italic, as the Wheel letters them.
   function type(c, kind) {
+    const t = kind === 'road' ? types.road : types.realm;
+    c.font = t.font; c.fontVariantCaps = t.caps;
+  }
+  // The two faces as the frame sets them, and each name's width in its face:
+  // both change only with the frame, so they're worked out once for it.
+  let types = null;
+  const named = new Map();
+  function setTypes() {
     const { rem, dpr, font, smallCaps } = frame;
-    c.font = `${kind === 'road' ? 'italic ' : ''}${(kind === 'road' ? WHEEL_SMALL_REM : WHEEL_REALM_REM) * rem * dpr}px ${font}`;
-    c.fontVariantCaps = kind === 'road' || !smallCaps ? 'normal' : 'small-caps';
+    types = {
+      road: { font: `italic ${WHEEL_SMALL_REM * rem * dpr}px ${font}`, caps: 'normal' },
+      realm: { font: `${WHEEL_REALM_REM * rem * dpr}px ${font}`, caps: smallCaps ? 'small-caps' : 'normal' },
+    };
+    named.clear();
+  }
+  function nameSize(n) {
+    let size = named.get(n.text);
+    if (!size) {
+      type(ctx, n.kind);
+      size = { w: ctx.measureText(n.text).width, h: (n.kind === 'road' ? WHEEL_SMALL_REM : WHEEL_REALM_REM) * frame.rem * frame.dpr * NAME_LINE };
+      named.set(n.text, size);
+    }
+    return size;
   }
 
   // The boundary's planes on the world. They stand still on the world, so
