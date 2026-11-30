@@ -180,7 +180,9 @@ export function createPlenum(canvas, face, fore, { wheel, found, colors, top, on
   }
 
   function draw(t, still = !moving()) {
-    if (!frame) return;
+    // Nothing drawn here shows while it's faded out (every canvas takes
+    // visible() as its opacity), and it's drawn again on the way back in.
+    if (!frame || !visible()) return;
     ctx.setTransform(1, 0, 0, 1, 0, 0);
     ctx.clearRect(0, 0, canvas.width, canvas.height);
     if (foreInk) { rctx.clearRect(0, 0, fore.width, fore.height); foreInk = false; }
