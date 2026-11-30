@@ -748,11 +748,11 @@ fieldset[data-touched] .b-problem, .b-problem.is-broken { color: var(--signal-te
 }
 .sheet[hidden] { display: none; }
 .sheet:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
-.sheet-head h2, .sheet-person header h2 { font-size: 1.7rem; margin: 0 0 0.2rem; color: var(--case); font-weight: 600; font-variant-caps: small-caps; letter-spacing: 0.03em; }
+.sheet-head h2, .sheet-person header h2, .sheet-print .hdr h2 { font-size: 1.7rem; margin: 0 0 0.2rem; color: var(--case); font-weight: 600; font-variant-caps: small-caps; letter-spacing: 0.03em; }
 .sheet-head p { margin: 0 0 0.2rem; }
 .sheet-level { color: var(--sheet-muted); font-size: 0.9rem; }
 .sheet-block { margin: 1.4rem 0 0; }
-.sheet-block h3, .sheet-person section > h3 { font-size: 1.05rem; font-weight: 600; letter-spacing: 0.06em; font-variant-caps: small-caps; color: var(--case); margin: 0 0 0.5rem; border-bottom: 1px solid var(--frame-edge); padding-bottom: 0.15rem; }
+.sheet-block h3, .sheet-person section > h3, .sheet-print h3 { font-size: 1.05rem; font-weight: 600; letter-spacing: 0.06em; font-variant-caps: small-caps; color: var(--case); margin: 0 0 0.5rem; border-bottom: 1px solid var(--frame-edge); padding-bottom: 0.15rem; }
 .sheet-block h4 { font-size: 1rem; margin: 0.9rem 0 0.3rem; }
 .sheet-source { color: var(--sheet-muted); font-weight: 400; font-size: 0.85rem; }
 .sheet-columns { margin: 0 0 0.4rem; font-size: 0.92rem; font-variant-numeric: tabular-nums; }
@@ -820,7 +820,9 @@ fieldset[data-touched] .b-problem, .b-problem.is-broken { color: var(--signal-te
 .sheet-dialog { width: min(64rem, calc(100% - 2rem)); max-width: none; max-height: calc(100svh - 2rem); padding: 0; border: 0; background: transparent; overflow: visible; }
 .sheet-dialog::backdrop { background: var(--veil); }
 .sheet-person { max-height: calc(100svh - 2rem); overflow-y: auto; scrollbar-width: thin; }
-.sheet-dialog-bar { position: sticky; top: -1.2rem; display: flex; justify-content: flex-end; margin: -0.4rem 0 0; padding: 0.4rem 0; background: var(--paper); z-index: 1; }
+.sheet-dialog-print { color: var(--sheet-mark); }
+.sheet-dialog-print[hidden] { display: none; }
+.sheet-dialog-bar { position: sticky; top: -1.2rem; display: flex; justify-content: flex-end; align-items: center; gap: 1.2rem; margin: -0.4rem 0 0; padding: 0.4rem 0; background: var(--paper); z-index: 1; }
 .sheet-person h2:focus { outline: none; }
 .sheet-person header .sub { color: var(--sheet-muted); font-style: italic; margin: 0 0 0.5rem; }
 .sheet-person .tag { display: inline-block; font-size: 0.78rem; color: var(--case); border: 1px solid var(--frame-edge); padding: 0 0.5rem; margin: 0 0.3rem 0.3rem 0; }
@@ -845,6 +847,39 @@ fieldset[data-touched] .b-problem, .b-problem.is-broken { color: var(--signal-te
 .sheet-person p { margin: 0 0 0.4rem; }
 @media (max-width: 760px) { .sheet-person .cols { grid-template-columns: 1fr; } }
 @media (max-width: 620px) { .sheet-person .abil { grid-template-columns: repeat(3, 1fr); } }
+/* A module's pregenerated character, from its printed sheet's markup: the
+   header with the night it's for, the scores and stats in boxes, the attacks
+   with their notes under them, and the sheet's second page (who they are,
+   how to play them, features) run on after the first. The features stay in
+   one column: paper's two only read well a page at a time. */
+.sheet-print .hdr { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0.3rem 1.4rem; border-bottom: 1px solid var(--frame-edge); padding-bottom: 0.5rem; margin: 0 0 0.6rem; }
+.sheet-print .role { color: var(--sheet-muted); font-style: italic; }
+.sheet-print .hr { color: var(--sheet-muted); font-style: italic; font-size: 0.85rem; text-align: right; }
+.sheet-print .row { display: grid; gap: 0.5rem; margin: 0.5rem 0; }
+.sheet-print .abs { grid-template-columns: repeat(6, 1fr); }
+.sheet-print .sts { grid-template-columns: repeat(auto-fit, minmax(7rem, 1fr)); }
+.sheet-print :is(.ab, .st) { border: 1px solid var(--sheet-rule); padding: 0.4rem 0.5rem; text-align: center; }
+.sheet-print :is(.ab, .st) .l { font-size: 0.72rem; color: var(--sheet-muted); letter-spacing: 0.04em; }
+.sheet-print :is(.ab, .st) .b { font-size: 1.3rem; line-height: 1.2; font-weight: 700; font-variant-numeric: tabular-nums; }
+.sheet-print :is(.ab, .st) .s { font-size: 0.78rem; color: var(--sheet-muted); }
+.sheet-print .pr .s { color: var(--sheet-mark); }
+.sheet-print .acl { color: var(--sheet-muted); font-style: italic; font-size: 0.85rem; text-align: center; }
+.sheet-print .dot { display: inline-block; width: 0.55rem; height: 0.55rem; border: 1px solid var(--sheet-mark); border-radius: 50%; margin-right: 0.4rem; }
+.sheet-print .dot:is(.pf, .ex) { background: var(--sheet-mark); }
+.sheet-print .dot.ex { box-shadow: 0 0 0 2px var(--paper), 0 0 0 3px var(--sheet-mark); }
+.sheet-print small { color: var(--sheet-muted); font-size: 0.8em; }
+.sheet-print .at th { color: var(--case); font-variant-caps: small-caps; }
+.sheet-print .at tr:has(+ .nt) td { border-bottom: 0; }
+.sheet-print .nt td { color: var(--sheet-muted); font-size: 0.85rem; }
+.sheet-print :is(.spb, .who) { border: 1px solid var(--sheet-rule); padding: 0.5rem 0.8rem; margin: 0.6rem 0 0; }
+.sheet-print :is(.spb, .who) p { margin: 0.2rem 0; }
+.sheet-print ul.res { list-style: none; padding: 0; columns: 2 14rem; column-gap: 1.4rem; }
+.sheet-print ul.res li { break-inside: avoid; }
+.sheet-print table.turn td.k { width: 9em; color: var(--case); }
+.sheet-print .sc { font-variant-caps: small-caps; font-weight: 700; color: var(--case); }
+.sheet-print .htp { border-left: 3px solid var(--case); padding: 0.2rem 0.9rem; margin: 0.9rem 0; font-style: italic; }
+.sheet-print .htp .sc { font-style: normal; }
+@media (max-width: 620px) { .sheet-print .abs { grid-template-columns: repeat(3, 1fr); } .sheet-print .hr { text-align: left; } }
 
 /* Printed, it's a document: dark ink on the page, nothing to navigate. */
 @media print {

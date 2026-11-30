@@ -226,7 +226,8 @@ export function verifyEuphonia(d = euphoniaData()) {
 
   // The character sheets the People page links (euphonia.sheets.json, copied
   // into public/euphonia/sheets): each one a person the page shows, its file
-  // there and titled with their name and the class it lists, its text clean,
+  // there, laid out as the sheet dialog reads it (euphonia.sheet.js) and
+  // titled with their name and the class it lists, its text clean,
   // with no script and nothing from elsewhere, its one link back to the
   // People page; no other page in the folder; and the folder's own policy,
   // which lets the sheets' inline styles through and runs no script.
@@ -243,13 +244,14 @@ export function verifyEuphonia(d = euphoniaData()) {
     const src = sheetText(sh.file), title = unescape(src.match(/<title>([\s\S]*?)<\/title>/)?.[1] ?? '').trim();
     if (title !== `${sh.name} (${sh.line})`) fail(`${at}: titled "${title}", not ${sh.name} (${sh.line})`);
     if (/<script|<iframe|<object|<embed|\son\w+\s*=/i.test(src)) fail(`${at}: it carries a script`);
+    if (!/<main class=["']wrap["']>/.test(src)) fail(`${at}: it has no <main class="wrap">, which the sheet dialog reads`);
     const links = [...src.matchAll(/(?:src|href)\s*=\s*["']([^"']*)/g)].map(m => m[1]);
     if (links.some(l => l !== '/euphonia/#people') || /url\((?!["']?(?:data:|#))/.test(src)) fail(`${at}: it links or loads ${links.filter(l => l !== '/euphonia/#people').join(', ') || 'something from elsewhere'}`);
     const why = problems(unescape(src.replace(/<style[\s\S]*?<\/style>|<[^>]+>/g, ' ')), d.rules);
     if (why.length) fail(`${at}: its text has ${why.join(', ')}`);
   }
   // Each module's pregenerated characters, the same way: their sheets, from
-  // another generator, titled by name alone and linking nowhere.
+  // another generator, printed pages titled by name alone and linking nowhere.
   const pregens = d.modules.data.modules.flatMap(m => m.pregens.map(p => ({ ...p, module: m.title })));
   for (const p of pregens) {
     const at = `${p.module}'s sheet ${p.file}`;
@@ -257,6 +259,7 @@ export function verifyEuphonia(d = euphoniaData()) {
     const src = sheetText(p.file), title = unescape(src.match(/<title>([\s\S]*?)<\/title>/)?.[1] ?? '').trim();
     if (title !== p.name) fail(`${at}: titled "${title}", not ${p.name}`);
     if (/<script|<iframe|<object|<embed|\son\w+\s*=/i.test(src)) fail(`${at}: it carries a script`);
+    if (!/<main>\s*<div class=["']pg["']>(?:(?!class=["']pg["'])[\s\S])*?<h1\b/.test(src)) fail(`${at}: its first page isn't the first thing in <main> with the name as its <h1>, as the sheet dialog reads it`);
     if (/(?:src|href)\s*=/.test(src) || /url\((?!["']?(?:data:|#))/.test(src)) fail(`${at}: it links or loads something`);
     const why = problems(unescape(src.replace(/<style[\s\S]*?<\/style>|<[^>]+>/g, ' ')), d.rules);
     if (why.length) fail(`${at}: its text has ${why.join(', ')}`);
