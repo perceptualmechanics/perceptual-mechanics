@@ -45,6 +45,7 @@ export function verifyEuphoniaBuilder({ engine = defaultEngine, srd = read('srd'
     for (let pass = 0; pass < 4; pass++) {
       const got = run(state, where);
       if (!got) return state;
+      const was = JSON.stringify(state);
       const styles = book.feats.filter(f => f.category === 'Fighting Style').map(f => f.name);
       state = { ...state, styles: Object.fromEntries(got.styleChoices.map((c, i) => [c.key, state.styles?.[c.key] ?? styles[i]])) };
       const taken = new Set();
@@ -88,10 +89,14 @@ export function verifyEuphoniaBuilder({ engine = defaultEngine, srd = read('srd'
       state.forms = Object.fromEntries(got.formChoices.map(c => [c.key, c.from.slice(0, c.count).map(b => b.name)]));
       state.notes = Object.fromEntries(got.noteChoices.map(c => [c.key, `A ${c.what}`]));
       state.walked = Object.fromEntries(got.walkedChoices.map(c => [c.key, c.offered[0]]));
+      // A pass that changes nothing would change nothing again.
+      if (JSON.stringify(state) === was) break;
     }
     return state;
   };
   const level = n => book.advancement[n - 1];
+  // Every Ability Score Improvement a class's table gives, taken as one.
+  const improved = c => Object.fromEntries(c.improvements.map(i => [`${c.name} ${i.level}`, { feat: 'Ability Score Improvement', increases: { Dexterity: 1, Wisdom: 1 } }]));
 
   // The SRD's worked examples.
   const examples = [
@@ -149,7 +154,7 @@ export function verifyEuphoniaBuilder({ engine = defaultEngine, srd = read('srd'
     if (!c?.subclasses.some(x => x.name === s.name)) continue;
     const state = someone([{ class: c.name, level: 20, subclass: s.name }], {
       method: 'point', base: POINT_BUY,
-      improvements: Object.fromEntries(c.improvements.map(i => [`${c.name} ${i.level}`, { feat: 'Ability Score Improvement', increases: { Dexterity: 1, Wisdom: 1 } }])),
+      improvements: improved(c),
       skills: { [c.name]: c.skills.from.slice(0, c.skills.count), 'Human Skillful': ['Arcana'] },
     });
     const got = run(complete(state, `${c.name} ${s.name}`), `${c.name} ${s.name}`);
@@ -223,15 +228,16 @@ export function verifyEuphoniaBuilder({ engine = defaultEngine, srd = read('srd'
   for (const c of book.classes) {
     for (const sub of c.subclasses) {
       const base = { method: 'point', base: POINT_BUY, skills: { [c.name]: c.skills.from.slice(0, c.skills.count), 'Human Skillful': ['Arcana'] },
-        improvements: Object.fromEntries(c.improvements.map(i => [`${c.name} ${i.level}`, { feat: 'Ability Score Improvement', increases: { Dexterity: 1, Wisdom: 1 } }])),
+        improvements: improved(c),
         optional: Object.fromEntries((c.optional_rules ?? []).map(r => [`${c.name} ${r.name}`, { taken: true, rites: { 4: 'passed', 8: 'failed', 12: 'failed', 16: 'passed' }, final: 'Mastery' }])) };
-      const got = run(complete(someone([{ class: c.name, level: 20, subclass: sub.name }], base), `${c.name} ${sub.name}`), `${c.name} ${sub.name}`);
+      const done = complete(someone([{ class: c.name, level: 20, subclass: sub.name }], base), `${c.name} ${sub.name}`);
+      const got = run(done, `${c.name} ${sub.name}`);
       if (!got) continue;
       for (const f of got.features.filter(x => x.class === c.name && (!x.subclass || x.subclass === sub.name) && !x.option && !x.kind && (x.subclass || sub === c.subclasses[0]))) cover(c, got, { ...f, subclass: f.subclass });
       // Each option alone, the first subclass's character taking it.
       if (sub !== c.subclasses[0]) continue;
       for (const o of got.optionChoices) for (const x of [...o.open, ...o.given]) {
-        const one = run({ ...complete(someone([{ class: c.name, level: 20, subclass: sub.name }], base), c.name), options: { [c.name]: [{ name: x.name, art: x.arts?.[0] }] } }, `${c.name} ${x.name}`);
+        const one = run({ ...done, options: { [c.name]: [{ name: x.name, art: x.arts?.[0] }] } }, `${c.name} ${x.name}`);
         const f = one?.features.find(y => y.option && y.name === x.name);
         if (f) cover(c, one, f);
       }
@@ -244,9 +250,8 @@ export function verifyEuphoniaBuilder({ engine = defaultEngine, srd = read('srd'
   // left open.
   let classes = 0;
   for (const c of book.classes) {
-    const improvements = Object.fromEntries(c.improvements.map(i => [`${c.name} ${i.level}`, { feat: 'Ability Score Improvement', increases: { Dexterity: 1, Wisdom: 1 } }]));
     const state = someone([{ class: c.name, level: 20, subclass: c.subclasses[0].name }], {
-      method: 'point', base: POINT_BUY, improvements,
+      method: 'point', base: POINT_BUY, improvements: improved(c),
       skills: { [c.name]: c.skills.from.slice(0, c.skills.count), 'Human Skillful': ['Arcana'] },
     });
     const got = run(complete(state, c.name), c.name);
@@ -275,12 +280,15 @@ export function verifyEuphoniaBuilder({ engine = defaultEngine, srd = read('srd'
   // Each class alone, level by level, shows its own table's Proficiency
   // Bonus and spell slots; and through the Multiclass Spellcaster table, at
   // the level its count gives, the same slots, as the SRD's table is built.
+  // Its choices filled as above, it leaves none open at any level.
   let levels = 0;
   for (const c of book.classes) {
     for (let l = 1; l <= 20; l++) {
       const row = c.table.rows[l - 1];
-      const got = run(complete(someone([{ class: c.name, level: l, subclass: c.subclasses[0].name }], { skills: { [c.name]: c.skills.from.slice(0, c.skills.count), 'Human Skillful': ['Arcana'] } }), `${c.name} ${l}`), `${c.name} ${l}`);
+      const got = run(complete(someone([{ class: c.name, level: l, subclass: c.subclasses[0].name }], { improvements: improved(c), skills: { [c.name]: c.skills.from.slice(0, c.skills.count), 'Human Skillful': ['Arcana'] } }), `${c.name} ${l}`), `${c.name} ${l}`);
       if (!got) continue;
+      const open = got.problems.filter(p => p.open);
+      if (open.length) fail(`${c.name} ${l}: a choice left open: ${open.map(p => p.message).join(' ')}`);
       if (got.bonus !== Number(row['Proficiency Bonus'].replace('+', ''))) fail(`${c.name} ${l}: Proficiency Bonus +${got.bonus}, its table's ${row['Proficiency Bonus']}`);
       const own = Array.from({ length: 9 }, (_, i) => Number(row[i + 1] === undefined || /^[—–]$/.test(row[i + 1]) ? 0 : row[i + 1]));
       if (got.slots.join() !== own.join()) fail(`${c.name} ${l}: slots ${got.slots.join(',')}, its table's ${own.join(',')}`);
@@ -966,7 +974,7 @@ export function verifyEuphoniaBuilder({ engine = defaultEngine, srd = read('srd'
 
   const log = problems.length
     ? [`\neuphonia builder: ${problems.length} problem(s):`, ...problems.map(m => `  ${m}`)]
-    : [`ok: the SRD's ${examples.length} worked examples hold; ${classes} classes and the books’ ${booked} subclasses for the SRD’s, offered first, built to level 20, and ${levels} class levels showing their own tables' bonus and slots; the gear for each level, armour, shields, magic items, the hit points sentences add, origin feats and spell choices held to their rules; the setting's ${backgrounds} backgrounds built${book.unfinished.length ? `, and ${book.unfinished.join(', ')} set aside as still being written` : ''}; ${book.species.length} species placed and ${book.feats.length} feats read`];
+    : [`ok: the SRD's ${examples.length} worked examples hold; ${classes} classes and the books’ ${booked} subclasses for the SRD’s, offered first, built to level 20, and ${levels} class levels showing their own tables' bonus and slots, none with a choice left open; the gear for each level, armour, shields, magic items, the hit points sentences add, origin feats and spell choices held to their rules; the setting's ${backgrounds} backgrounds built${book.unfinished.length ? `, and ${book.unfinished.join(', ')} set aside as still being written` : ''}; ${book.species.length} species placed and ${book.feats.length} feats read`];
   return { ok: problems.length === 0, failures: problems.length, log };
 }
 
