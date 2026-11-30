@@ -187,4 +187,4 @@
 		cursor: pointer;
 	}
 }
-.fragment-link:hover,.fragment-link:focus{color:rgba(255,220,120,.95);cursor:pointer;animation:none;text-shadow:0 0 12px rgba(255,220,120,.3);}
+.fragment-link:hover,.fragment-link:focus{color:rgba(var(--scene-accent-sphere),.95);cursor:pointer;animation:none;text-shadow:0 0 12px rgba(var(--scene-accent-sphere),.3);}
