@@ -331,6 +331,11 @@ export function onReducedMotionChange(onChange) {
   return { dispose() { mq.removeEventListener('change', handler); } };
 }
 
+// The site's slow breath, first Outside's and shared by the Wheel's glows:
+// 0.11 radians a second, a cycle of about 57 seconds. The phase runs 0 to 1.
+export const BREATHE_FREQ = 0.11;
+export const breathePhase = t => 0.5 + 0.5 * Math.sin(t * BREATHE_FREQ);
+
 export function createFrameClock({ maxDelta = 0.05 } = {}) {
   let last = performance.now();
   let elapsed = 0;

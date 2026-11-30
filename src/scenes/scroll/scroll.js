@@ -1,6 +1,6 @@
 
 import { getOutboundLinks, getInboundLinks } from '../../links.js';
-import { escapeHtml, parseHTML, wireCrossLinks, prefersReducedMotion, claimContainer, trackTimers } from '../../utils/sceneKit.js';
+import { escapeHtml, parseHTML, wireCrossLinks, prefersReducedMotion, onReducedMotionChange, claimContainer, trackTimers } from '../../utils/sceneKit.js';
 import { createFlame } from './scroll.flame.js';
 import { TONES, RUBRICS, INTENSITIES, OGHAM_LINES, OPENING_GROUP } from './scroll.marks.js';
 import scrollHtml from './scroll.html?raw';
@@ -294,6 +294,14 @@ export function createScroll(container, { preview = false, initialPieceId = null
     flameStop = null;
   }
 
+  // Motion reduced while open: the flame goes out to the stylesheet's
+  // steady light; allowed again, it comes back unless the scroll is paused.
+  let paused = false;
+  const reducedWatch = onReducedMotionChange(reduce => {
+    if (!reduce) { if (!paused) startFlame(); return; }
+    stopFlame();
+    for (const p of ['--flame', '--flame-x', '--flame-y']) root?.style.removeProperty(p);
+  });
 
   return {
     openPieceById(id) {
@@ -301,13 +309,15 @@ export function createScroll(container, { preview = false, initialPieceId = null
       const targetPatch = patchesRef.find(p => p.pieceId === id);
       if (targetPatch) jumpToPatchRef(targetPatch, { smooth: false });
     },
-    setPaused(paused) {
+    setPaused(next) {
+      paused = next;
       root?.classList.toggle('scroll-paused', paused);
       if (paused) stopFlame(); else startFlame();
     },
     dispose() {
       disposed = true;
       timers.dispose();
+      reducedWatch.dispose();
       stopFlame();
       if (scroll && onLinkClick) scroll.removeEventListener('click', onLinkClick);
       if (root) root.remove();

@@ -23,9 +23,9 @@
 // as the Wheel is, and the flattening is a step, not a turn.
 import { plenumGeometry, reachOf, layersOf, flattening, dot, toPage, plenumNames, placeNames, nameFrame, glideName, faceNames, faceFit, onGreatCircle, turnVector, withGlobe, against, crossing, depthOf, WORLD, BESIDE, BEFORE, HIDDEN, FLAT_STAGES, FLAT_STAGE_S, FACING, LAYER_COLOUR, NAME_GAP } from './euphonia.plenum.js';
 import { WHEEL_REALMS, WHEEL_REALM_REM, WHEEL_SMALL_REM, WHEEL_TYPE_ALPHA, WHEEL_ROAD_ALPHA, NAME_LINE } from './euphonia.draw.js';
-import { BREATHE_FREQ, BREATH_DEPTH, sprite, mix } from './euphonia.ambient.js';
+import { BREATH_DEPTH, sprite, mix } from './euphonia.ambient.js';
 import { MERIDIAN } from './euphonia.mount.js';
-import { createFrameClock } from '../utils/sceneKit.js';
+import { createFrameClock, BREATHE_FREQ } from '../utils/sceneKit.js';
 
 const RAD = Math.PI / 180;
 // The boundary's bands: how bright, at the top of the breath, and their
