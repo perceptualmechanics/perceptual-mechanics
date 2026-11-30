@@ -5,7 +5,7 @@
 import { planetaryHours, equalHours, hourAt } from './bench.sky.js';
 
 // zone.tab coordinates are ISO 6709: ±DDMM±DDDMM or ±DDMMSS±DDDMMSS.
-export function parseIso6709(s) {
+function parseIso6709(s) {
   const m = /^([+-])(\d{2})(\d{2})(\d{2})?([+-])(\d{3})(\d{2})(\d{2})?$/.exec(s);
   if (!m) return null;
   const deg = (sign, d, mm, ss = '0') => (sign === '-' ? -1 : 1) * (Number(d) + Number(mm) / 60 + Number(ss) / 3600);
@@ -13,7 +13,7 @@ export function parseIso6709(s) {
 }
 
 // "America/Argentina/Buenos_Aires" is Buenos Aires.
-export const cityOf = zone => zone.split('/').pop().replace(/_/g, ' ');
+const cityOf = zone => zone.split('/').pop().replace(/_/g, ' ');
 
 export function parseZoneTab(text) {
   const zones = new Map();

@@ -183,7 +183,7 @@ function sectionOptions(c) {
 // Spells", "Circle Spells"). A feature with several, one per land, names
 // each set in bold above it.
 const SPELL_TABLE = /(?:^\*\*([^*\n]+)\*\*\n\n)?^\| *[^|\n]*Level *\| *[^|\n]*Spells? *\|\n\|[-| :]+\|\n((?:\|[^\n]*\|\n?)+)/gm;
-export function spellTables(f) {
+function spellTables(f) {
   if (f.spells) return [{ set: null, rows: f.spells }];
   return [...f.text.matchAll(SPELL_TABLE)].map(m => ({
     set: m[1] ?? null,

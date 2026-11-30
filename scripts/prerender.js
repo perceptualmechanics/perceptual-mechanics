@@ -71,7 +71,7 @@ function lines(text) {
 }
 
 // The reading pages' one stylesheet, inlined into each /text/ page (its hash is
-// in .htaccess's style-src) and linked by /euphonia/, so the two can't drift.
+// in .htaccess's style-src).
 export const PAGE_STYLE = fs.readFileSync(new URL('../styles/page.css', import.meta.url), 'utf8');
 
 export const PAGE_STYLE_SHA256 = 'sha256-w0NjfRopbzxtRWwZe5YNL9Hc9YqKRbjw6//gEPJeCSE=';

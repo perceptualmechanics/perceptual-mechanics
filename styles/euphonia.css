@@ -849,7 +849,7 @@ fieldset[data-touched] .b-problem, .b-problem.is-broken { color: var(--signal-te
 /* Printed, it's a document: dark ink on the page, nothing to navigate. */
 @media print {
   body { background: var(--print-paper); color: var(--print-ink); }
-  a, footer, footer.legal h2, .kicker, .note, .meta, ul.catalog .n, ul.catalog .e { color: var(--print-ink); }
+  a, footer, footer.legal h2, .note, ul.catalog .n, ul.catalog .e { color: var(--print-ink); }
   .skip-link, .euphonia-aside, .ribbon, footer.legal > p:first-child, .map-globe, .map-help { display: none; }
   .map-stage, .euphonia-top { height: auto; min-height: 0; }
   .euphonia-tabs { display: none; }
@@ -860,7 +860,6 @@ fieldset[data-touched] .b-problem, .b-problem.is-broken { color: var(--signal-te
   [data-tab=builder] .builder { display: block; padding: 0; }
   [data-tab=builder] .sheet { position: static; max-height: none; overflow: visible; border: 0; box-shadow: none; background: none; padding: 0; color: var(--print-ink); }
   [data-tab=builder] .sheet * { color: var(--print-ink); border-color: var(--print-rule); }
-  [data-tab=builder] .sheet-scroll { overflow: visible; }
   /* The theme's band heads the printed sheet too, printed as drawn (it is
      the theme's one mark there; the text stays black), and at the text's
      edge, now the sheet has no padding to bleed it into. */

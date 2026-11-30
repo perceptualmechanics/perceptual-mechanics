@@ -266,11 +266,7 @@ export function createScroll(container, { preview = false, initialPieceId = null
     }
     jumpToPatchRef = jumpToPatch;
 
-    function openPieceByIdImpl(id) {
-      const targetPatch = PATCHES.find(p => p.pieceId === id);
-      if (targetPatch) jumpToPatch(targetPatch, { smooth: false });
-    }
-    if (initialPieceId !== null) openPieceByIdImpl(initialPieceId);
+    if (initialPieceId !== null) openPieceById(initialPieceId);
 
     timers.after(100, () => scroll.focus());
   });
@@ -303,12 +299,13 @@ export function createScroll(container, { preview = false, initialPieceId = null
     for (const p of ['--flame', '--flame-x', '--flame-y']) root?.style.removeProperty(p);
   });
 
+  function openPieceById(id) {
+    const targetPatch = patchesRef?.find(p => p.pieceId === id);
+    if (targetPatch) jumpToPatchRef?.(targetPatch, { smooth: false });
+  }
+
   return {
-    openPieceById(id) {
-      if (!patchesRef || !jumpToPatchRef) return;
-      const targetPatch = patchesRef.find(p => p.pieceId === id);
-      if (targetPatch) jumpToPatchRef(targetPatch, { smooth: false });
-    },
+    openPieceById,
     setPaused(next) {
       paused = next;
       root?.classList.toggle('scroll-paused', paused);

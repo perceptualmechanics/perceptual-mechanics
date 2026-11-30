@@ -45,7 +45,7 @@ export const TILES_MARKER = '<!--scene-tiles-->';
 // later one starts at its own indent. Take the line's leading whitespace with
 // the marker. The replacement is a function so a `$&` in the markup is literal.
 const markerLine = (marker) =>
-  new RegExp(`^[ \\t]*${marker.replace(/[.*+?^${}()|[\\]\\\\]/g, '\\\\$&')}`, 'm');
+  new RegExp(`^[ \\t]*${marker.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}`, 'm');
 
 export function injectLanding(html) {
   const missing = [NAV_MARKER, TILES_MARKER].filter(m => !html.includes(m));

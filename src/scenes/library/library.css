@@ -29,7 +29,7 @@
    hint steps out instead: it crossed the panel's × on a desktop and its text
    on a phone. */
 :root:has(.library-panel.open) .library-hint { visibility: hidden; }
-/* Mobile-first (standing convention, see NOTES.md/STANDARDS.md): base rule
+/* Mobile-first: base rule
    below targets the smallest viewport by default; the min-width query
    layers the wider-viewport values on top, never the reverse. */
 .library-panel {
@@ -60,9 +60,8 @@
 
 	/* The reduced-motion block in this file only ever covered .library-link's
 	   glimmer; the panel's own half-second slide across the viewport — much
-	   the larger movement of the two — went straight through it. !important
-	   per STANDARDS.md's accessibility-override category, and so this still
-	   wins over the .no-transition/.from-left rules below. */
+	   the larger movement of the two — went straight through it. !important,
+	   so this still wins over the .no-transition/.from-left rules below. */
 	@media (prefers-reduced-motion: reduce) {
 		transition: none !important;
 	}
@@ -294,9 +293,6 @@
   cursor: pointer; transition: color .2s;
   animation: library-glimmer 12s ease-in-out infinite;
 
-	/* Nested here from the file's old top-level block, per STANDARDS.md's
-	   "nest on touch" rule for a selector whose responsive/media override
-	   gets edited again. */
 	@media (prefers-reduced-motion: reduce) {
 		animation: none;
 	}

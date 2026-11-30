@@ -1,3 +1,4 @@
+import { mulberry32 } from '../../utils/prng.js';
 
 export const CUP = {
   mass: 1.0,
@@ -186,15 +187,6 @@ export function stepDwell(d, cup, letters, dt, scale) {
 
 export function clearDwellMemory(d, cup) {
   if (d.last && Math.hypot(d.last.x - cup.x, d.last.y - cup.y) > DWELL_RADIUS * 2.2) d.last = null;
-}
-
-function mulberry32(a) {
-  return function () {
-    a |= 0; a = (a + 0x6D2B79F5) | 0;
-    let t = Math.imul(a ^ (a >>> 15), 1 | a);
-    t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
-    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
-  };
 }
 
 export function createWander(seed = 0x5EA9CE) {

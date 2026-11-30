@@ -74,7 +74,7 @@ export function dayRuler(weekday) {
   return CHALDEAN[(sun + weekday * HOURS_PER_DAY) % CHALDEAN.length];
 }
 
-export const rulerOfHour = (ruler, k) =>
+const rulerOfHour = (ruler, k) =>
   CHALDEAN[(CHALDEAN.indexOf(ruler) + k) % CHALDEAN.length];
 
 // The weekday at a longitude by local mean solar time, so it does not depend on

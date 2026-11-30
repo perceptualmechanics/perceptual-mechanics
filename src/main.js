@@ -63,16 +63,13 @@ function navIconFor(sceneName) {
   return document.querySelector(`.nav-icon[data-scene="${sceneName}"]`);
 }
 
-const PUBLIC_SLUG = { harmonics: 'harmonics', outside: 'outside' };
-const SLUG_TO_INTERNAL = Object.fromEntries(Object.entries(PUBLIC_SLUG).map(([k, v]) => [v, k]));
 
 function parseHash() {
   const raw = decodeURIComponent(location.hash.replace(/^#/, ''));
   const slash = raw.indexOf('/');
   const rawKey = slash === -1 ? raw : raw.slice(0, slash);
   const rest = slash === -1 ? undefined : raw.slice(slash + 1);
-  const sceneKey = SLUG_TO_INTERNAL[rawKey] ?? rawKey;
-  const scene = Object.hasOwn(SCENES, sceneKey) ? sceneKey : null;
+  const scene = Object.hasOwn(SCENES, rawKey) ? rawKey : null;
   const isPiece = rest !== undefined && /^\d+$/.test(rest);
   return {
     scene,
@@ -83,9 +80,8 @@ function parseHash() {
 
 function setHash(sceneName, pieceId, { push = true, arg = null } = {}) {
   syncingHash = true;
-  const publicName = sceneName ? (PUBLIC_SLUG[sceneName] ?? sceneName) : sceneName;
   const suffix = pieceId ? `/${pieceId}` : (arg ? `/${arg}` : '');
-  const next = publicName ? `${publicName}${suffix}` : '';
+  const next = sceneName ? `${sceneName}${suffix}` : '';
   if (next) {
     if (push) {
       location.hash = next;
@@ -459,7 +455,6 @@ document.addEventListener('visibilitychange', () => {
 window.addEventListener('pagehide', () => {
   try { fullInstance?.dispose?.(); } catch {  }
   fullInstance = null;
-  previewsSuspended = true;
   for (const instance of Object.values(previews)) {
     try { instance?.setPaused?.(true); } catch {  }
   }
