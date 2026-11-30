@@ -79,7 +79,7 @@ describe.each([['phone', PHONE], ['desktop', DESKTOP]])('the books and modules o
     let page, close;
     beforeAll(async () => {
       ({ page, close } = await open('/euphonia/#games', size));
-      await page.waitForSelector('[data-page=games]:not([hidden])');
+      await showing(page, 'games');
     });
     afterAll(() => close());
 

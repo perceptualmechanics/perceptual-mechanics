@@ -20,6 +20,10 @@ const AXE = readFileSync(createRequire(import.meta.url).resolve('axe-core/axe.mi
 // Each page opens in its own browser context, which is like a fresh private
 // window: no saved characters, no remembered theme, nothing left over from
 // another test. Closing the page throws the whole context away.
+//
+// It waits only for the load event: the page's own scripts have run by then,
+// and every test then waits for the state it checks. (Waiting for the network
+// to go quiet as well cost at least half a second an open.)
 export async function open(path, size, { media = [] } = {}) {
   const chrome = await puppeteer.connect({ browserWSEndpoint: inject('chrome') });
   const context = await chrome.createBrowserContext();
@@ -29,7 +33,7 @@ export async function open(path, size, { media = [] } = {}) {
   const errors = [];
   page.on('pageerror', e => errors.push(e.message));
   await page.setViewport({ deviceScaleFactor: 1, ...size });
-  await page.goto(inject('origin') + path, { waitUntil: 'networkidle0' });
+  await page.goto(inject('origin') + path, { waitUntil: 'load' });
   return { page, errors, close: async () => { await context.close(); await chrome.disconnect(); } };
 }
 
