@@ -375,13 +375,14 @@ ${catalog(books.map(b => {
 </section>`;
 }
 // A module's page: what a table needs, as the book says it; its
-// pregenerated characters' sheets, each a page of its own; its Roll20 game,
-// where its DM invites the players; and its PDF.
+// pregenerated characters' sheets, each opened over the page and printable as
+// a page of its own; its Roll20 game, where its DM invites the players; and
+// its PDF.
 function modulePage(m, links) {
   return `<section class="map-panel-page" data-page="${moduleAddress(m)}" data-title="${esc(m.title)}" data-address hidden>
 <p><strong>You need</strong> ${inline(m.need)}</p>
 <h3>The pregenerated characters</h3>
-${catalog(m.pregens.map(p => `<li><span class="t"><a href="/euphonia/sheets/${esc(p.file)}">${esc(p.name)}</a></span><span class="e">${esc(p.line)}${p.role ? ` · ${esc(p.role)}` : ''}</span></li>`))}
+${catalog(m.pregens.map(p => `<li><span class="t"><a class="sheet-link" href="/euphonia/sheets/${esc(p.file)}">${esc(p.name)}</a></span><span class="e">${esc(p.line)}${p.role ? ` · ${esc(p.role)}` : ''}</span></li>`))}
 <h3>To play</h3>
 <ul>
 <li><a href="https://app.roll20.net/campaigns/details/${links.roll20[m.key]}">The game on Roll20</a>, where its DM invites the players</li>

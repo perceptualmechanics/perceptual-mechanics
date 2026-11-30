@@ -3,15 +3,23 @@
 // links its pregenerated characters' sheets, its Roll20 game and its PDF.
 // Titles, sheet files, Drive ids and Roll20 games all come from the data
 // (modules.json, links.json).
+import { readFileSync } from 'node:fs';
 import { describe, test, expect, beforeAll, afterAll } from 'vitest';
 import { open, axe, still, PHONE, DESKTOP } from './page.js';
 import { data, THEMES } from './rules.js';
 
 const { books, modules } = data('modules').data;
 const links = data('links');
+const EXPERT = modules.flatMap(m => m.pregens).find(p => /class=["']dot ex["']/.test(readFileSync(new URL(`../../public/euphonia/sheets/${p.file}`, import.meta.url), 'utf8')));
 const drive = pdf => `https://drive.google.com/file/d/${links.drive[pdf]}/view`;
 // Wait until a panel page (data-page="books", "module-venice" …) is showing.
 const showing = (page, name) => page.waitForSelector(`section[data-page="${name}"]:not([hidden])`, { visible: true });
+// Open a pregenerated character's sheet from its module's page and wait for
+// it in the dialog, titled by the sheet itself.
+const sheetOver = async (page, p) => {
+  await page.click(`.map-panel a.sheet-link[href$="/${p.file}"]`);
+  await page.waitForFunction(() => document.querySelector('dialog.sheet-dialog[open] h2#sheet-dialog-title'), { timeout: 20_000 });
+};
 
 describe.each([['phone', PHONE], ['desktop', DESKTOP]])('the books and modules on a %s', (_, size) => {
   test('Contents lists both modules and the books', async () => {
@@ -72,6 +80,34 @@ describe.each([['phone', PHONE], ['desktop', DESKTOP]])('the books and modules o
     });
 
     test('axe finds no problems', async () => expect(await axe(page, '.map-panel')).toEqual([]));
+
+    // Over the module's page, in the site's dress, as the people's sheets
+    // open: the printed sheet's two pages run together without the second's
+    // running head or either folio, and the page to print a link away.
+    test.each(m.pregens)('$name\'s sheet opens over the page, printable a link away', async p => {
+      const before = await page.evaluate(() => location.href);
+      await sheetOver(page, p);
+      const got = await page.evaluate(() => {
+        const d = document.querySelector('dialog.sheet-dialog');
+        const print = d.querySelector('.sheet-dialog-print');
+        return {
+          at: location.href,
+          title: d.querySelector('#sheet-dialog-title').textContent,
+          focused: document.activeElement.id,
+          heads: d.querySelectorAll('.hdr').length,
+          folios: d.querySelectorAll('.ft').length,
+          sections: [...d.querySelectorAll('h3')].map(h => h.textContent),
+          print: print.checkVisibility() && print.getAttribute('href'),
+          styled: getComputedStyle(d.querySelector('.ab')).borderTopStyle,
+        };
+      });
+      expect(got).toMatchObject({ at: before, title: p.name, focused: 'sheet-dialog-title', heads: 1, folios: 0, print: `/euphonia/sheets/${p.file}`, styled: 'solid' });
+      expect(got.sections).toEqual(expect.arrayContaining(['Skills', 'Attacks', 'Who You Are', 'Features']));
+      expect(await axe(page, 'dialog.sheet-dialog')).toEqual([]);
+      await page.click('.sheet-dialog-close');
+      expect(await page.evaluate(f => document.activeElement.getAttribute('href')?.endsWith(`/${f}`), p.file)).toBe(true);
+    });
+
     test('no script errors', () => expect(errors).toEqual([]));
   });
 
@@ -127,5 +163,17 @@ describe.each(THEMES)('the %s theme', theme => {
     await still(page, '.map-panel');
     expect(await page.evaluate(() => document.documentElement.dataset.theme)).toBe(theme);
     expect(await axe(page, '.map-panel')).toEqual([]);
+  });
+
+  // A pregenerated character's sheet in the dialog: its boxes, notes and
+  // marks take the theme's colours, so its contrast is checked in each, on a
+  // sheet with every mark (an Expertise among them).
+  test('axe finds no problems in a pregenerated character\'s sheet', async () => {
+    const m = modules.find(x => x.pregens.some(p => p.file === EXPERT.file)), p = EXPERT;
+    await page.evaluate(h => { location.hash = h; }, `module-${m.key}`);
+    await showing(page, `module-${m.key}`);
+    await sheetOver(page, p);
+    expect(await axe(page, 'dialog.sheet-dialog')).toEqual([]);
+    await page.click('.sheet-dialog-close');
   });
 });
