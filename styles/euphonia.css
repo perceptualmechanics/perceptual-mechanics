@@ -212,9 +212,10 @@ body { background: var(--ground); font-family: var(--type); }
   .ribbon-track { animation: none; }
   .ribbon-top .ribbon-copy { display: none; }
 }
-/* A theme whose Latin face has no small capitals sets those headings in
-   plain case rather than let the browser fake them. */
-:root[data-caps=none] :is(.b-section > legend, .sheet-head h2, .sheet-block h3) { font-variant-caps: normal; }
+/* A theme whose Latin face has no small capitals sets them in plain case
+   rather than let the browser fake them: one inherited rule, so it holds
+   for every small-caps rule here, present and future. */
+:root[data-caps=none] { font-synthesis-small-caps: none; }
 /* A theme's ornament (euphonia.ornament.js), where it has one: the bar
    stands on its rule, and the sheet's head carries its band, edge to edge
    inside the frame. */
@@ -704,7 +705,6 @@ fieldset[data-touched] .b-problem, .b-problem.is-broken { color: var(--signal-te
 .r-card h3, .r-sheet h2 { margin: 0; color: var(--case); font-weight: 600; font-variant-caps: small-caps; letter-spacing: 0.03em; line-height: 1.1; }
 .r-card h3 { font-size: 1.5rem; }
 .r-sheet h2 { font-size: clamp(1.6rem, 4vw, 2.1rem); }
-:root[data-caps=none] :is(.r-card h3, .r-sheet h2, .r-act) { font-variant-caps: normal; }
 .r-card p, .r-sheet p { margin: 0; }
 .r-more { display: grid; gap: 0.7rem; }
 .r-more > summary { cursor: pointer; color: var(--sheet-mark); font-weight: 600; }
