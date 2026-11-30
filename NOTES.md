@@ -3068,3 +3068,48 @@ names it. A reveal card folds its scene and reasons under More (536 words to
 **People open the level 3 build.** A person's Character sheet opens the build the
 Reading plays, and the book's full-level sheet follows as At full strength. The
 placeholder notice moves to the foot of each page. Master b117dd86.
+
+### 7.9.0 — Tuned
+
+**The Butterfly's stray line is gone.** Each trail is a ring of points drawn as
+one line, and once it wrapped (1.25 s for the glow, 42 s for the trail, 7.5 s in
+the landing preview) the line joined its newest point straight to its oldest,
+a chord across the attractor. Each point is now kept twice, so the newest lie
+in one unbroken run, and only the slots just written go to the GPU.
+
+**Walker's Strides counts.** The book words one rule two ways, "spell attack
+bonus" and "spell attack modifier", and the builder read only the first, so a
+Revelator from level 17 lost the Strides' +2 to spell attacks and save DCs that
+the PDF sheets give. The builder gate's own expected DC had left it out too.
+
+**Motion reduced means still.** The Quiz's verdict was drawn partway through its
+spin, 0.115 of the way, not at its 0.42 rest, and every resize drew another
+picture; it is now one still picture. Outside and the Scroll now follow reduced
+motion turned on mid-visit, as the other scenes already did.
+
+**No faked small capitals.** The Ottomans theme has none, and its override named
+selectors by hand and missed five, the globe's book names among them. One
+inherited rule now covers every one, present and future.
+
+**Sharp on any display.** A new pixel ratio at the same window size (a window
+taken to a Retina screen) fired nothing, so a scene kept its old resolution: in
+Firefox, 1x to 2x now takes Sphere from 1,200 to 2,400 device px. A resize resets
+each canvas once, not four times (52 resets to 21 on the landing).
+
+**The globe turns lighter.** The Plenum was drawn on every turn of the globe while
+faded out to nothing, 6,240 strokes in an 8 s drag. Script during that drag in
+Chrome falls from 76 to 47 ms a second at 1440x900@2 and from 73 to 40 at
+390x844@3; frame rates hold at 60 in Chrome and Firefox.
+
+**A 10-second build.** `npm run build` falls from 52 s to 10 s with every gate as
+strict: land lookups 8× faster with the same answers at 317,709 points, the
+builder's choices settled once, and the two long gates in worker threads. The
+browser suite runs files side by side on a Mac, 167 s to 57 s, and in halves on
+two machines in CI, 703 s to 278 s for the slower half.
+
+**Gates that can't pass by checking nothing.** The CSS gate fails if it can't read
+the title band, and on a rule that says the same thing twice; the counts gate
+fails on a file it was told to check that's gone. The builder's level sweep now
+asserts every completed build leaves no choice open. And the cleanup the audit
+found: dead code, stale comments, duplicates, the deleted STANDARDS.md cited
+twelve times, one source for the site's breath.
