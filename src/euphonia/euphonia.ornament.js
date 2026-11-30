@@ -148,5 +148,50 @@ export function khipu(numbers) {
   return `<svg xmlns="http://www.w3.org/2000/svg" width="${width}" height="${height}" viewBox="0 0 ${width} ${height}">${out}</svg>`;
 }
 
+// Printers' flowers (the Republic of Letters): the type ornaments
+// seventeenth-century printers set in rows round a title page, each a sort
+// on a square body, constructed with compass and rule. `rows` of sorts,
+// stacked, each row one sort repeated.
+// - rosette: four petals on the body's diagonals, each the lens two equal
+//   circles make where they cross, round a boss, with a pip at each side's
+//   middle, so set side by side the sorts join into a running border;
+// - astroid: a lozenge whose sides bow in, quarter arcs struck from the
+//   body's corners, with a pip at its heart.
+const PETAL = 0.62, PETAL_ARC = 0.4, BOSS = 0.1, PIP = 0.05;
+const FLOWERS = {
+  rosette: (x, y, s, stone, joint) => {
+    const cx = x + s / 2, cy = y + s / 2, l = PETAL * s / 2 * Math.SQRT2, r = PETAL_ARC * s;
+    const petals = [1, 3, 5, 7].map(k => {
+      const a = k * Math.PI / 4, tx = cx + l * Math.cos(a), ty = cy + l * Math.sin(a);
+      return `M${cx} ${cy}A${r} ${r} 0 0 1 ${tx} ${ty}A${r} ${r} 0 0 1 ${cx} ${cy}Z`;
+    }).join('');
+    const pips = [[cx, y], [x + s, cy], [cx, y + s], [x, cy]].map(([px, py]) => `<circle cx="${px}" cy="${py}" r="${PIP * s}" fill="${stone}"/>`).join('');
+    return `<path d="${petals}" fill="${stone}"/><circle cx="${cx}" cy="${cy}" r="${BOSS * s}" fill="${stone}"/><circle cx="${cx}" cy="${cy}" r="${BOSS * s / 2}" fill="${joint}"/>${pips}`;
+  },
+  astroid: (x, y, s, stone, joint) => {
+    const m = JOINT * s, cx = x + s / 2, cy = y + s / 2, r = Math.hypot(s / 2, m);
+    const [t, rt, b, l] = [[cx, y + m], [x + s - m, cy], [cx, y + s - m], [x + m, cy]];
+    return `<path d="M${t}A${r} ${r} 0 0 0 ${rt}A${r} ${r} 0 0 0 ${b}A${r} ${r} 0 0 0 ${l}A${r} ${r} 0 0 0 ${t}Z" fill="${stone}"/><circle cx="${cx}" cy="${cy}" r="${PIP * s * 1.6}" fill="${joint}"/>`;
+  },
+};
+export function flowers(rows, s, { stone, joint }) {
+  const width = s, height = rows.length * s;
+  const sorts = rows.map((name, j) => FLOWERS[name](0, j * s, s, stone, joint)).join('');
+  return { height, svg: `<svg xmlns="http://www.w3.org/2000/svg" width="${width}" height="${height}" viewBox="0 0 ${width} ${height}"><rect width="100%" height="100%" fill="${joint}"/>${sorts}</svg>` };
+}
+
+// Warp-faced cloth (Tawantinsuyu's ground, where its t'oqapu may not go):
+// the warp threads alone, as the weave shows them, each passing over a weft
+// for half a repeat and under for half, neighbours a quarter out of step.
+// `threads` across a repeat of side s.
+export function warp(threads, s, { stone, joint }) {
+  const w = s / threads, t = w * 0.7, float = s / 2 - JOINT * s;
+  let floats = '';
+  for (let i = 0; i < threads; i++) for (const y of [-s / 2, 0, s / 2].map(y => y + (i % 2) * s / 4)) {
+    floats += `<rect x="${i * w + (w - t) / 2}" y="${y + JOINT * s / 2}" width="${t}" height="${float}" rx="${t / 2}" fill="${stone}"/>`;
+  }
+  return { height: s, svg: `<svg xmlns="http://www.w3.org/2000/svg" width="${s}" height="${s}" viewBox="0 0 ${s} ${s}"><rect width="100%" height="100%" fill="${joint}"/>${floats}</svg>` };
+}
+
 // Each kind a theme can name.
-export const ORNAMENTS = { coursing, tocapu, star, jali, fret };
+export const ORNAMENTS = { coursing, tocapu, star, jali, fret, flowers, warp };

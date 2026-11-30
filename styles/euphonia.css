@@ -491,7 +491,19 @@ mark.map-mention:focus { outline: 1px solid var(--accent); outline-offset: 1px; 
   .sheet { position: sticky; top: 1rem; max-height: calc(100svh - 2rem); overflow-y: auto; scrollbar-width: thin; }
 }
 .builder-status { color: var(--text-muted); }
-.builder-form { display: grid; gap: 1.2rem; font-size: 0.95rem; }
+.builder-form { display: grid; gap: 1.2rem; font-size: 0.95rem; padding: 1rem 1.2rem; background: var(--ground); box-shadow: 0 0 0 1px var(--rule); }
+/* The builder's ground: the theme's band in its ink (euphonia.theme.js),
+   tiled behind the builder at a twentieth of the ink's strength, a texture
+   that's gone once you're reading; and on a wide screen one repeat of it,
+   drawn large in the space the form leaves under it. The form and the sheet
+   stand on solid ground and paper, so nothing is read over it. Gone where
+   more contrast is asked for, and never printed. */
+.builder { position: relative; isolation: isolate; }
+:root[data-ornament] .builder::before { content: ''; position: absolute; inset: 0; z-index: -1; background: var(--ornament-field); opacity: 0.05; pointer-events: none; }
+@media (min-width: 1200px) {
+  :root[data-ornament] .builder::after { content: ''; position: absolute; left: 0; bottom: 3rem; width: min(18rem, 25%); aspect-ratio: 1; z-index: -1; background: var(--ornament-emblem) center / contain no-repeat; opacity: 0.08; pointer-events: none; }
+}
+@media (prefers-contrast: more) { .builder::before, .builder::after { display: none; } }
 @media (min-width: 1200px) {
   .builder-form { display: block; columns: 2 22rem; column-gap: 2.5rem; }
   .builder-form > * { break-inside: avoid; margin-block-end: 1.2rem; }
@@ -920,6 +932,7 @@ fieldset[data-touched] .b-problem, .b-problem.is-broken { color: var(--signal-te
   [data-tab=builder] .skip-link, [data-tab=builder] header.masthead, [data-tab=builder] .builder-form,
   [data-tab=builder] main ~ .euphonia-foot, [data-tab=builder] .b-jump { display: none; }
   [data-tab=builder] .builder { display: block; padding: 0; }
+  .builder::before, .builder::after { display: none; }
   [data-tab=builder] .sheet { position: static; max-height: none; overflow: visible; border: 0; box-shadow: none; background: none; padding: 0; color: var(--print-ink); }
   [data-tab=builder] .sheet * { color: var(--print-ink); border-color: var(--print-rule); }
   /* The theme's band heads the printed sheet too, printed as drawn (it is

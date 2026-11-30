@@ -86,6 +86,14 @@
           }
         },
         {
+          "what": "ornament: printers' flowers (the rosette and the astroid)",
+          "from": "the fleurons and arabesque sorts that printers of the sixteenth and seventeenth centuries set in rows round title pages and headpieces; drawn here with compass and rule on a square body, not traced",
+          "source": {
+            "title": "Fleuron (typography), Wikipedia",
+            "url": "https://en.wikipedia.org/wiki/Fleuron_(typography)"
+          }
+        },
+        {
           "what": "frame, frame-edge, case, case-edge, paper: the globe's mount and the sheet",
           "from": "Willem Janszoon Blaeu's terrestrial globe, Amsterdam, 1645–48: its brass meridian ring, its wooden horizon and stand, and its printed paper horizon",
           "source": {
@@ -120,7 +128,17 @@
           "authored": "Scott Cohen, the parent site's palette"
         }
       ],
-      "ornament": null,
+      "ornament": {
+        "kind": "flowers",
+        "course": 0.6,
+        "rule": [
+          "rosette"
+        ],
+        "band": [
+          "rosette",
+          "astroid"
+        ]
+      },
       "smallCaps": true
     },
     {
@@ -402,12 +420,16 @@
           "checked",
           "nested",
           "stepped"
-        ]
+        ],
+        "field": {
+          "kind": "warp",
+          "pattern": 4
+        }
       },
       "khipu": true,
       "provenance": [
         {
-          "what": "ornament: the cells; text and paper: undyed cotton; signal: red; accent: yellow",
+          "what": "ornament: the cells, and the builder’s ground, the warp they’re woven on; text and paper: undyed cotton; signal: red; accent: yellow",
           "from": "fine qompi almost entirely covered in t'oqapu, on warps of undyed cotton: one in alternating red and yellow, one a black-and-white checkerboard with a red collar. T'oqapu marked rank and was worn by a designated few, so the page uses only a short row of cells, never a field of them",
           "source": {
             "title": "All T'oqapu Tunic, 1450–1540, Dumbarton Oaks (PC.B.518)",

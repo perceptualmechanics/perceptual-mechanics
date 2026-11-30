@@ -15,8 +15,15 @@ const tint = document.querySelector('meta[name="theme-color"]');
 export const currentTheme = () => THEMES.find(t => t.id === root.dataset.theme) ?? THEMES[0];
 // A theme's ornament on an element, drawn in the theme's colours as the
 // element has them, at the element's own size: the page's rule and band on
-// the root, for the bar and the sheet's head (euphonia.css); a book's band on
-// its cover. A theme without one has none.
+// the root, for the bar and the sheet's head (euphonia.css), and the
+// builder's ground; a book's band on its cover. A theme without one has none.
+//
+// The ground is the band again in ink alone, the text's colour on the
+// ground's, which the stylesheet fades as a whole: a field of it tiled
+// behind the builder, unless the theme names a field of its own (Tawantinsuyu
+// sets no field of t'oqapu), and one repeat of the band (a course, a cell, a
+// sort, a tile) as an emblem.
+const one = pattern => (Array.isArray(pattern) ? pattern.slice(0, 1) : 1);
 function ornament(el, t, parts) {
   const o = t.ornament;
   if (!o) { delete el.dataset.ornament; return; }
@@ -25,8 +32,11 @@ function ornament(el, t, parts) {
   // Stone and joint are the theme's granite unless its ornament names other
   // tokens (Mutapa's chevron is platinum on its dark surface).
   const colors = { stone: v(o.stone ?? 'frame'), joint: v(o.joint ?? 'frame-edge'), ring: v('accent'), dyes: [v('signal'), v('accent'), v('paper'), v('case')] };
+  const ink = { stone: v('text'), joint: v('ground'), ring: v('text'), dyes: [v('text'), v('text'), v('ground'), v('ground')] };
+  const drawn = { rule: [o.rule, colors], band: [o.band, colors], field: [o.band, ink], emblem: [one(o.band), ink] };
   for (const part of parts) {
-    const { svg, height } = ORNAMENTS[o.kind](o[part], course, colors, o);
+    const [kind, pattern] = part === 'field' && o.field ? [o.field.kind, o.field.pattern] : [o.kind, drawn[part][0]];
+    const { svg, height } = ORNAMENTS[kind](pattern, course, drawn[part][1], o);
     el.style.setProperty(`--ornament-${part}`, `url("data:image/svg+xml,${encodeURIComponent(svg)}")`);
     el.style.setProperty(`--ornament-${part}-height`, `${height}px`);
   }
@@ -39,7 +49,7 @@ function paint() {
   tint?.setAttribute('content', t.tokens.ground);
   if (t.smallCaps) delete root.dataset.caps; else root.dataset.caps = 'none';
   if (t.khipu) root.dataset.khipu = ''; else delete root.dataset.khipu;
-  ornament(root, t, ['rule', 'band']);
+  ornament(root, t, ['rule', 'band', 'field', 'emblem']);
 }
 
 export function setTheme(id) {
