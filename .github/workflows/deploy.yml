@@ -77,15 +77,12 @@ jobs:
       - name: Install dependencies
         run: npm ci
 
-      # packages/bardjs is a workspace, not a toy: src/scenes/theater/theater.js
-      # imports Player, compileLegacyScript, shuffle and asciiBubble from it,
-      # which makes it the Theater scene's whole timing engine. Its 21
-      # node --test tests existed and passed all along but nothing ever ran
-      # them in CI, so a regression there shipped silently. The root
-      # `npm test` fans out to every workspace that declares one
-      # (--if-present), so adding a test script to a future workspace wires
-      # it in here automatically, then runs the site's Vitest unit tests
-      # (tests/unit). The browser tests need the build, so they run after it.
+      # bard.js is the Theater scene's whole timing engine: src/scenes/theater/
+      # theater.js imports Player, compileLegacyScript, shuffle and asciiBubble
+      # from it. It comes from its own repo, pinned to a commit in
+      # package.json, and `npm test` runs that commit's own tests (they come
+      # with the package) before the site's Vitest unit tests (tests/unit).
+      # The browser tests need the build, so they run after it.
       # Runs before the build: no reason to spend build time on code whose
       # tests already fail.
       - name: Test
