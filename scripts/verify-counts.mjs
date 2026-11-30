@@ -179,17 +179,16 @@ export function verifyCounts() {
     let text;
     try { text = readFileSync(new URL(rel, ROOT), 'utf8'); } catch { continue; }
     const lines = text.split('\n');
+    const units = [
+      ...lines.map((text, i) => ({ text, line: i + 1 })),
+      ...commentBlocks(lines).map(b => ({ text: b.text, line: b.start + 1 })),
+    ].map(unit => ({ ...unit, quotes: quotedSpans(unit.text) }));
     for (const claim of CLAIMS) {
       for (const phrase of claim.phrases) {
         const re = new RegExp(phrase.source, 'gi');
-        const units = [
-          ...lines.map((text, i) => ({ text, line: i + 1 })),
-          ...commentBlocks(lines).map(b => ({ text: b.text, line: b.start + 1 })),
-        ];
         for (const unit of units) {
-          const quotes = quotedSpans(unit.text);
           for (const m of unit.text.matchAll(re)) {
-            if (quotes.some(([a, b]) => m.index >= a && m.index < b)) continue;
+            if (unit.quotes.some(([a, b]) => m.index >= a && m.index < b)) continue;
             const raw = String(m.groups?.n ?? m[1]).toLowerCase().replace(/[.,;:]+$/, '');
             const n = /^\d[\d,]*$/.test(raw) ? Number(raw.replace(/,/g, '')) : NUMBER_WORDS[raw];
             if (!Number.isFinite(n)) continue;

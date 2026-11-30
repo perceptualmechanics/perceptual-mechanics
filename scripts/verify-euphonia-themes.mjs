@@ -75,6 +75,7 @@ export function verifyEuphoniaThemes({ themes = THEMES, sources = SOURCES, khipu
   }
   // Every theme: whole, readable, and sourced.
   const keys = Object.keys(themes[0].tokens);
+  const placed = placesData().regions.flatMap(r => r.places);
   for (const t of themes) {
     for (const k of keys) if (!(k in t.tokens)) errors.push(`${t.id}: no ${k}`);
     for (const [k, v] of Object.entries(t.tokens)) if (!channels(v)) errors.push(`${t.id}: ${k} is "${v}", not a colour the gate can read`);
@@ -88,7 +89,7 @@ export function verifyEuphoniaThemes({ themes = THEMES, sources = SOURCES, khipu
     }
     // The globe's home: a place the book names, or a turn in degrees. A place
     // opens in the globe's middle, the eye at its latitude.
-    const place = t.home?.place && placesData().regions.flatMap(r => r.places).find(p => p.name === t.home.place);
+    const place = t.home?.place && placed.find(p => p.name === t.home.place);
     if (!t.home?.why || !(place || Number.isFinite(t.home?.lon0))) errors.push(`${t.id}: its home must name a place the book places, or give lon0, and say why`);
     // An ornament drawn in tokens of its own names ones the theme has.
     for (const part of ['stone', 'joint']) if (t.ornament?.[part] && !(t.ornament[part] in t.tokens)) errors.push(`${t.id}: its ornament's ${part} is "${t.ornament[part]}", not one of its tokens`);
