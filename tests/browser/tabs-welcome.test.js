@@ -71,7 +71,7 @@ describe.each([['phone', PHONE], ['desktop', DESKTOP]])('the welcome page on a %
   test('"More about Euphonia" holds the whole welcome, and the colophon points to it', async () => {
     const { page, errors, close } = await open('/euphonia/#welcome', size);
     try {
-      await page.waitForSelector('[data-page=welcome]:not([hidden])');
+      await page.waitForSelector('section[data-page=welcome]:not([hidden])');
       // One paragraph for each of the book's opening and world paragraphs.
       expect(await page.$$eval('.welcome-more p', ps => ps.length)).toBe(welcome.opening.length + welcome.world.length);
       const colophon = await page.$eval('.colophon', c => ({ paragraphs: c.querySelectorAll('p').length, toWelcome: !!c.querySelector('a[href="#welcome"]') }));
