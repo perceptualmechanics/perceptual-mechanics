@@ -156,6 +156,13 @@ export function bindTapVsDrag(container) {
   };
 }
 
+// How far ahead a scene's sound is scheduled while its page is hidden. The
+// listen pieces play on in a hidden tab (Scott, 2026-12-01), and browsers run
+// a hidden page's timers at most once a second (Chrome's standard tier, which
+// a page that has sounded in the last 30 seconds never drops below; Firefox's
+// background minimum), so three seconds rides out two late ticks.
+export const HIDDEN_LOOKAHEAD = 3;
+
 export function bindPersistedSoundToggle(container, toggleEl, setSoundEnabled, sceneKey) {
   if (!toggleEl) return { dispose() {} };
   const KEY = `pm-sound-enabled:${sceneKey}`;

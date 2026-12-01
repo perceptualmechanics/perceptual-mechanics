@@ -4,7 +4,7 @@ import {
   prefersReducedMotion, parseHTML, createJumpList, createPanelCloser, escapeHtml,
   mountClippedPreviewCanvas, bindPersistedSoundToggle, setPanelSide, clickedLeftHalf,
   manageRenderer, createFrameClock, trackTimers, sceneTemplate,
-  sceneChromeRoot,
+  sceneChromeRoot, HIDDEN_LOOKAHEAD,
 } from '../../utils/sceneKit.js';
 import { getApprovedResonances, getPendingResonances } from '../../resonances.js';
 import { navigateToPiece } from '../../utils/harmonicsEntry.js';
@@ -868,12 +868,16 @@ const btns = document.querySelectorAll('.pm-jumplist button');
 
   const soundToggle = bindPersistedSoundToggle(container, soundToggleEl, setSoundEnabled, 'harmonics');
 
+  // The sound plays on in a hidden tab (with it off, the context sleeps). A
+  // hidden page draws no frames, so a timer steps the oscillators instead.
   const onVisibilityChange = () => {
     if (disposed) return;
     if (document.hidden) {
-      if (audioCtx && audioCtx.state === 'running') audioCtx.suspend();
+      if (soundEnabled && voices) startHiddenVoices();
+      else if (audioCtx && audioCtx.state === 'running') audioCtx.suspend();
       return;
     }
+    stopHiddenVoices();
     clock.resync();
     if (soundEnabled && audioCtx && audioCtx.state === 'suspended') audioCtx.resume();
   };
@@ -908,16 +912,75 @@ const btns = document.querySelectorAll('.pm-jumplist button');
   const GAIN_UPDATE_INTERVAL = 0.05; // seconds — ~20Hz
   let gainAccum = GAIN_UPDATE_INTERVAL;
 
+  // What the picture and the sound share, a step at a time: the camera's
+  // slow turn and the oscillators' phases.
+  function turn(dt) {
+    if (!autoRotate || (orbitDrag && orbitDrag.isDragging)) return;
+    // Radians a second: 0.0018 and 0.0006 a frame at 60 Hz, at any rate.
+    theta0 += dt * (preview ? 0.108 : 0.036);
+    updateCamera();
+  }
+  function stepPhases(dt) {
+    for (let i = 0; i < N; i++) {
+      let coupling = 0;
+      for (let k = adjStart[i]; k < adjStart[i + 1]; k++) coupling += Math.sin(theta[adjIdx[k]] - theta[i]);
+      const dtheta = omega[i] + KURAMOTO_K * coupling;
+      effHz[i] = Math.abs(dtheta) / (2 * Math.PI);
+      thetaNext[i] = theta[i] + dt * dtheta;
+    }
+    theta.set(thetaNext);
+  }
+  const DIST_FLOOR = 0.12;
+  function voiceGain(i) {
+    const pulse = 0.5 + 0.5 * Math.sin(theta[i]);
+    const dist = camera.position.distanceTo(nodeList[i].pos);
+    const distFactor = THREE.MathUtils.clamp(1 - (dist - CAM_MIN) / (CAM_MAX - CAM_MIN), DIST_FLOOR, 1);
+    return Math.min(1, (0.03 + 0.22 * pulse) * (1 + boost[i] * 0.2)) * VOICE_SCALE * distFactor;
+  }
+
+  // While the page is hidden the voices are written ahead of the audio clock
+  // instead of each frame: every tick steps the oscillators in the frames'
+  // own gain interval up to HIDDEN_LOOKAHEAD past now, ramping each voice to
+  // where it is at each step. The frames take back over once those ramps
+  // have played (hiddenUntil).
+  const HIDDEN_TICK = 250; // ms, as the other listen pieces' schedulers
+  let hiddenTimer = null;
+  let hiddenUntil = 0;
+  function writeHiddenVoices() {
+    const now = audioCtx.currentTime;
+    // Time the timers were held back for is skipped, not caught up at once.
+    if (hiddenUntil < now) hiddenUntil = now;
+    while (hiddenUntil < now + HIDDEN_LOOKAHEAD) {
+      if (!reduceMotion) { turn(GAIN_UPDATE_INTERVAL); stepPhases(GAIN_UPDATE_INTERVAL); }
+      hiddenUntil += GAIN_UPDATE_INTERVAL;
+      for (let i = 0; i < N; i++) {
+        const f = pitchForEffHz(effHz[i]);
+        voices[i].osc.frequency.linearRampToValueAtTime(f, hiddenUntil);
+        voices[i].osc2.frequency.linearRampToValueAtTime(f, hiddenUntil);
+        voices[i].gain.gain.linearRampToValueAtTime(voiceGain(i), hiddenUntil);
+      }
+    }
+  }
+  function startHiddenVoices() {
+    if (hiddenTimer !== null || disposed) return;
+    writeHiddenVoices();
+    hiddenTimer = setInterval(writeHiddenVoices, HIDDEN_TICK);
+  }
+  function stopHiddenVoices() {
+    if (hiddenTimer === null) return;
+    clearInterval(hiddenTimer);
+    hiddenTimer = null;
+    // The frames write a pitch only when it changes; after the ramps, every
+    // voice needs one.
+    lastFreq.fill(-1);
+  }
+
   function animate(now) {
     animId = requestAnimationFrame(animate);
     const dt = clock.tick();
 
     if (!reduceMotion) {
-      if (autoRotate && !(orbitDrag && orbitDrag.isDragging)) {
-        // Radians a second: 0.0018 and 0.0006 a frame at 60 Hz, at any rate.
-        theta0 += dt * (preview ? 0.108 : 0.036);
-        updateCamera();
-      }
+      turn(dt);
       galaxy.points.rotation.y += dt * 0.012;
       dustLanes.points.rotation.y -= dt * 0.008;
 
@@ -946,16 +1009,7 @@ const btns = document.querySelectorAll('.pm-jumplist button');
       }
     }
 
-    if (!reduceMotion) {
-      for (let i = 0; i < N; i++) {
-        let coupling = 0;
-        for (let k = adjStart[i]; k < adjStart[i + 1]; k++) coupling += Math.sin(theta[adjIdx[k]] - theta[i]);
-        const dtheta = omega[i] + KURAMOTO_K * coupling;
-        effHz[i] = Math.abs(dtheta) / (2 * Math.PI);
-        thetaNext[i] = theta[i] + dt * dtheta;
-      }
-      theta.set(thetaNext);
-    }
+    if (!reduceMotion) stepPhases(dt);
 
     const targetHoverScale = hoveredIdx !== -1 ? 1 : 0;
     hoverScale = reduceMotion ? targetHoverScale : hoverScale + (targetHoverScale - hoverScale) * Math.min(1, dt * 10);
@@ -1008,9 +1062,8 @@ const btns = document.querySelectorAll('.pm-jumplist button');
       pPosAttr.needsUpdate = true;
     }
 
-    if (soundEnabled && audioCtx && voices && !document.hidden) {
+    if (soundEnabled && audioCtx && voices && audioCtx.currentTime >= hiddenUntil) {
       const now2 = audioCtx.currentTime;
-      const DIST_FLOOR = 0.12;
       gainAccum += dt;
       const writeGain = gainAccum >= GAIN_UPDATE_INTERVAL;
       if (writeGain) gainAccum = 0;
@@ -1022,11 +1075,7 @@ const btns = document.querySelectorAll('.pm-jumplist button');
           voices[i].osc2.frequency.setTargetAtTime(targetFreq, now2, 0.4);
         }
         if (!writeGain) continue;
-        const pulse = 0.5 + 0.5 * Math.sin(theta[i]);
-        const dist = camera.position.distanceTo(nodeList[i].pos);
-        const distFactor = THREE.MathUtils.clamp(1 - (dist - CAM_MIN) / (CAM_MAX - CAM_MIN), DIST_FLOOR, 1);
-        const targetGain = Math.min(1, (0.03 + 0.22 * pulse) * (1 + boost[i] * 0.2)) * VOICE_SCALE * distFactor;
-        voices[i].gain.gain.setTargetAtTime(targetGain, now2, 0.35);
+        voices[i].gain.gain.setTargetAtTime(voiceGain(i), now2, 0.35);
       }
     }
 
@@ -1057,6 +1106,7 @@ const btns = document.querySelectorAll('.pm-jumplist button');
     dispose() {
       disposed = true;
       if (animId !== null) cancelAnimationFrame(animId);
+      stopHiddenVoices();
       timers.dispose();
       resize.dispose();
       orbitDrag?.dispose();

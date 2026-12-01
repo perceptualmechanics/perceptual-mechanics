@@ -2,7 +2,7 @@ import {
   bindGuardedResize, prefersReducedMotion, onReducedMotionChange, parseHTML,
   createFrameClock, trackTimers, claimContainer, bindPersistedSoundToggle,
   createJumpList, sceneTemplate,
-  sceneChromeRoot,
+  sceneChromeRoot, HIDDEN_LOOKAHEAD,
 } from '../../utils/sceneKit.js';
 import {
   ELEMENTS, ELEMENT_BY_KEY, VISIBLE_MIN, VISIBLE_MAX, CHORD_CAP, SOLAR_MIXTURE,
@@ -717,9 +717,6 @@ export function createApollo(container, { preview = false, initialArg = null, on
   const AMBIENT_RATE = 0.55;              // notes per second, mean
   const AMBIENT_AHEAD = 1.2;              // seconds of lookahead per tick
   const AMBIENT_TICK = 250;               // ms — under the first background-throttle tier
-  const AMBIENT_AHEAD_HIDDEN = 3.0;       // seconds
-  const BACKGROUND_GRACE = 600;           // seconds
-  let backgroundUntil = null;
   let ambientOn = false;
   let ambientTimer = null;
   let ambientNext = 0;
@@ -760,10 +757,6 @@ export function createApollo(container, { preview = false, initialArg = null, on
 
   function ambientTickFn() {
     if (disposed || !ambientOn) return;
-    if (document.hidden && backgroundUntil !== null && ambientNow() >= backgroundUntil) {
-      endBackgroundAudio();
-      return;
-    }
     const isAudio = !!(audioCtx && audioCtx.state !== 'closed');
     if (isAudio !== ambientClockWasAudio) {
       ambientClockWasAudio = isAudio;
@@ -775,7 +768,10 @@ export function createApollo(container, { preview = false, initialArg = null, on
       while (ambientPending.length && ambientPending[0].at <= now) ambientPending.shift();
     }
     let guard = 0;
-    const ahead = document.hidden ? AMBIENT_AHEAD_HIDDEN : AMBIENT_AHEAD;
+    // Lines whose moment passed while the timers were held back are skipped,
+    // not played all at once.
+    if (ambientNext < now) ambientNext = now;
+    const ahead = document.hidden ? HIDDEN_LOOKAHEAD : AMBIENT_AHEAD;
     while (ambientNext < now + ahead && guard++ < 64) {
       const line = pickAmbientLine();
       if (!line) { ambientNext = now + 1; break; }
@@ -802,7 +798,6 @@ export function createApollo(container, { preview = false, initialArg = null, on
     !preview && soundEnabled && ambientOn && !!audioCtx && audioCtx.state !== 'closed';
 
   function endBackgroundAudio() {
-    backgroundUntil = null;
     stopAmbient();
     if (audioCtx && audioCtx.state === 'running') audioCtx.suspend();
   }
@@ -1162,14 +1157,9 @@ export function createApollo(container, { preview = false, initialArg = null, on
   const onVisibilityChange = () => {
     if (disposed) return;
     if (document.hidden) {
-      if (backgroundAudible()) {
-        backgroundUntil = ambientNow() + BACKGROUND_GRACE;
-        return;
-      }
-      endBackgroundAudio();
+      if (!backgroundAudible()) endBackgroundAudio();
       return;
     }
-    backgroundUntil = null;
     clock.resync(); uiClock.resync();
     if (soundEnabled && audioCtx && audioCtx.state === 'suspended') audioCtx.resume();
     if (ambientOn && !paused) startAmbient();
