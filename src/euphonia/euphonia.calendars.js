@@ -2,7 +2,7 @@
 // Day Numbers (the day whose noon is that integer Julian Date); each calendar
 // is arithmetic on them. Pure; verify-euphonia-map holds the arithmetic to
 // Fourmilab's converter and, for the Hijri dates, to ICU's.
-import { solarParams, solarEvents } from '../bench/bench.sky.js';
+import { solarParams, solarEvents } from './euphonia.sun.js';
 
 const DAY_MS = 86400000;
 const MINUTE_MS = 60000;

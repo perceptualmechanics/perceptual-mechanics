@@ -12,9 +12,8 @@ import { verifyLanding } from './scripts/verify-landing.mjs';
 import { verifyAria } from './scripts/verify-aria.mjs';
 import { verifyCssInvariants } from './scripts/verify-css-invariants.mjs';
 import { verifyCounts } from './scripts/verify-counts.mjs';
-import { injectLanding } from './scripts/landing.js';
+import { injectLanding, landingProperties } from './scripts/landing.js';
 import { verifyQuizWheel } from './scripts/quiz-wheel.mjs';
-import { verifyBench } from './scripts/verify-bench.mjs';
 import { euphoniaFiles, verifyEuphonia, verifyEuphoniaPages } from './scripts/verify-euphonia.mjs';
 import { wheelOf } from './src/euphonia/euphonia.wheel.js';
 import { plenumOf } from './src/euphonia/euphonia.plenum.js';
@@ -32,10 +31,15 @@ const HERE = import.meta.dirname;
 
 // Fills index.html's two markers from the registry, in dev and in build alike,
 // so the shipped HTML is complete for a crawler and for a reader with
-// scripting off. Doing it in main.js would leave both empty.
+// scripting off. Doing it in main.js would leave both empty. The counts the
+// stylesheet sizes the nav and the shelves by come from the same place, as
+// custom properties (virtual:landing.css).
+const LANDING_ID = 'virtual:landing.css';
 function landingMarkupPlugin() {
   return {
     name: 'pm-landing-markup',
+    resolveId: id => (id === LANDING_ID ? `\0${LANDING_ID}` : null),
+    load: id => (id === `\0${LANDING_ID}` ? landingProperties() : null),
     transformIndexHtml: {
       order: 'pre',
       handler: (html, { filename }) => filename === resolve(HERE, 'index.html') ? injectLanding(html) : html,
@@ -67,9 +71,9 @@ function verifyLandingPlugin() {
       const { ok, failures, log } = verifyLanding();
       log.forEach(line => console.log(line));
       if (!ok) {
-        this.error(`verify-landing: ${failures} check(s) failed — see above. The landing page would not fit every scene above the fold at one or more viewports.`);
+        this.error(`verify-landing: ${failures} check(s) failed — see above. The shelves and the pieces on them disagree.`);
       } else {
-        console.log(`  ✓ verify-landing: the landing requirement holds across the viewport matrix`);
+        console.log(`  ✓ verify-landing: every piece on one shelf, every shelf known, the nav and the shelves in one order`);
       }
     },
   };
@@ -137,22 +141,6 @@ function verifyCountsPlugin() {
         this.error(`verify-counts: ${failures} stated count(s) the data disagrees with — see above.`);
       } else {
         console.log(`  ✓ verify-counts: every stated count matches the data`);
-      }
-    },
-  };
-}
-
-function verifyBenchPlugin() {
-  return {
-    name: 'pm-verify-bench',
-    apply: 'build',
-    buildStart() {
-      const { ok, failures, log } = verifyBench();
-      log.forEach(line => console.log(line));
-      if (!ok) {
-        this.error(`verify-bench: ${failures} problem(s) — see above. The workbench says something its sources do not.`);
-      } else {
-        console.log('  ✓ verify-bench: the hours and the sigils hold to their sources');
       }
     },
   };
@@ -557,7 +545,7 @@ function verifyStyleHash(outDir, root) {
 
 export default defineConfig({
   // The gates that run in workers come first, so they start before the rest.
-  plugins: [verifyEuphoniaMapPlugin(), verifyEuphoniaBuilderPlugin(), landingMarkupPlugin(), euphoniaMarkupPlugin(), euphoniaPlacesPlugin(), euphoniaReadingMapPlugin(), verifyEuphoniaReadingPlugin(), euphoniaWheelPlugin(), euphoniaPlenumPlugin(), euphoniaThemesPlugin(), sceneAccentsPlugin(), verifyLinksPlugin(), verifyResonancesPlugin(), verifyScrollMarksPlugin(), verifyLandingPlugin(), verifyAriaPlugin(), verifyCssInvariantsPlugin(), verifyCountsPlugin(), verifyQuizWheelPlugin(), verifyBenchPlugin(), euphoniaSheetsPlugin(), verifyEuphoniaPlugin(), verifyEuphoniaSrdPlugin(), verifyEuphoniaTonguesPlugin(), verifyEuphoniaThemesPlugin(), prerenderTextPages()],
+  plugins: [verifyEuphoniaMapPlugin(), verifyEuphoniaBuilderPlugin(), landingMarkupPlugin(), euphoniaMarkupPlugin(), euphoniaPlacesPlugin(), euphoniaReadingMapPlugin(), verifyEuphoniaReadingPlugin(), euphoniaWheelPlugin(), euphoniaPlenumPlugin(), euphoniaThemesPlugin(), sceneAccentsPlugin(), verifyLinksPlugin(), verifyResonancesPlugin(), verifyScrollMarksPlugin(), verifyLandingPlugin(), verifyAriaPlugin(), verifyCssInvariantsPlugin(), verifyCountsPlugin(), verifyQuizWheelPlugin(), euphoniaSheetsPlugin(), verifyEuphoniaPlugin(), verifyEuphoniaSrdPlugin(), verifyEuphoniaTonguesPlugin(), verifyEuphoniaThemesPlugin(), prerenderTextPages()],
   build: {
     assetsInlineLimit: inlineUnderPolicy,
     cssMinify: 'esbuild',

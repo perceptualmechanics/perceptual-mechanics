@@ -1,6 +1,6 @@
 {
   "name": "perceptual-mechanics",
-  "version": "7.9.2",
+  "version": "7.10.0",
   "type": "module",
   "engines": {
     "node": ">=22.0.0"
@@ -15,7 +15,6 @@
     "verify-resonances": "node scripts/verify-resonances.mjs",
     "verify-scroll-marks": "node scripts/verify-scroll-marks.mjs",
     "verify-landing": "node scripts/verify-landing.mjs",
-    "verify-bench": "node scripts/verify-bench.mjs",
     "verify-euphonia": "node scripts/verify-euphonia.mjs",
     "verify-euphonia-map": "node scripts/verify-euphonia-map.mjs",
     "verify-euphonia-srd": "node scripts/verify-euphonia-srd.mjs",

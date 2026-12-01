@@ -3158,3 +3158,45 @@ to 53 s, Harmonics' level moving through its 0.2 Hz pulse (20 distinct levels in
 sounds at the end as at the start. Harmonics still holds 60 fps in GPU Chrome
 and the display's 120 Hz in Firefox, dragged with its sound on, at 1440x900@2
 and 390x844@3: script 0.4 ms a frame median in Chrome, as before.
+
+### 7.10.0 — Shelves
+
+**Four shelves, named for what a visitor does.** The landing's grid of fourteen
+becomes read, listen, watch and play, each a row of one-size tiles under a
+lowercase heading and a hairline. A piece stands on one shelf, by its main way
+in: each scene carries a `shelf` in the registry, the shelves and their order
+live in one list beside it, and the nav and the tiles both read `shelved()`, so
+the nav runs in shelf order too. Every tile has its name under it, which opens
+it as the tile does.
+
+**Euphonia gets a tile**, at the head of play, and a place in the nav's play
+group in place of its tool slot. It's a link, not a scene: a separate `LINKS`
+entry, no overlay. The tile is the globe itself, made by
+`scripts/euphonia-tile.mjs` from the built page in a GPU Chrome, cropped to the
+mount where a transparent pass measures it (1534px square, brought to 640). "Read
+the writing on its own" moves under read; the bottom-left links are gone.
+
+**Rows by CSS alone.** The fit that sized tiles from the window in script, the
+per-tile scale and nudge, the seeded drift and their gate are gone. One grid rule
+gives every shelf the same columns: the widest shelf's six in a row from 968px
+(136px tiles) up to 13rem at 1440, never fewer than two on a phone; measured at
+13 widths from 320 to 2560, one row per shelf from 968, no sideways scroll at any.
+The counts it needs (15 nav slots, a widest shelf of 6) come from the registry as
+custom properties. Butterfly's tile, drawn on bare black, gets a faint disc like
+every tile, so it no longer reads as a gap.
+
+**The workbench comes off.** The hour line, "use your sky", the sigils and their
+drift, the zone table, Unicode excerpt and verify-bench go; the landing's script
+falls from 27,193 to 21,308 bytes (10,218 to 7,807 gzipped), and
+`Permissions-Policy` denies geolocation again. What Euphonia used stays and
+moves to it: the sun's position and risings (`euphonia.sun.js`), held by
+verify-euphonia-map to Horizons and now to the USNO's nine risings and settings
+(worst 0.49 min, as before); the Chaldean order, in the Wheel.
+
+**Held.** verify-landing fails on a scene with no shelf, a shelf misspelled or
+removed, an empty shelf, a piece twice and a link with no picture, each tried. The
+USNO check fails on a sunrise two minutes late, one invented in polar night, one
+removed and no file. axe is clean at 1440 and 390. Frames hold 60 in Chrome and a
+real Firefox window at 1440x900@2 and 390x844@3, idle and under wheel scrolling:
+median gaps 16.7 ms in Chrome (8.3 in Firefox's 120 Hz window), p95 within
+16.8 and 9.2, script per frame 1.2-3.0 ms median against 2.0-3.1 before.

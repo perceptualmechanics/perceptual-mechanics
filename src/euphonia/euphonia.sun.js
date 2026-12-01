@@ -1,8 +1,8 @@
-// Sunrise, sunset and the planetary hours, computed here rather than looked up.
-// The solar position is NOAA's (the equations behind its Solar Calculator,
-// after Meeus, Astronomical Algorithms); verify-bench holds the results to the
-// US Naval Observatory's published times.
-import { CHALDEAN, HOURS_PER_DAY } from './bench.text.js';
+// The sun's place, and sunrise and sunset, computed here rather than looked
+// up. The solar position is NOAA's (the equations behind its Solar Calculator,
+// after Meeus, Astronomical Algorithms); verify-euphonia-map holds it to JPL
+// Horizons and the risings and settings to the US Naval Observatory's
+// published times (euphonia.usno.json).
 
 const RAD = Math.PI / 180;
 const DAY_MS = 86400000;
@@ -66,58 +66,3 @@ export function solarEvents(fromMs, toMs, lat, lon) {
   }
   return events.sort((a, b) => a.t - b.t);
 }
-
-// A planetary day is named for the planet of its first hour; each day's ruler
-// is HOURS_PER_DAY steps on from the last. Sunday is the Sun's.
-export function dayRuler(weekday) {
-  const sun = CHALDEAN.indexOf('sun');
-  return CHALDEAN[(sun + weekday * HOURS_PER_DAY) % CHALDEAN.length];
-}
-
-const rulerOfHour = (ruler, k) =>
-  CHALDEAN[(CHALDEAN.indexOf(ruler) + k) % CHALDEAN.length];
-
-// The weekday at a longitude by local mean solar time, so it does not depend on
-// the clock the visitor's device happens to keep.
-export const meanSolarWeekday = (ms, lon) => new Date(ms + lon / 15 * 3600000).getUTCDay();
-
-// Twelve hours from sunrise to sunset and twelve from sunset to the next sunrise.
-// Returns null where there is no such run today: polar day or polar night.
-export function planetaryHours(now, lat, lon) {
-  const events = solarEvents(now - 2 * DAY_MS, now + 2 * DAY_MS, lat, lon);
-  const riseIdx = events.findLastIndex(e => e.kind === 'rise' && e.t <= now);
-  if (riseIdx < 0) return null;
-  const rise = events[riseIdx];
-  const set = events[riseIdx + 1];
-  const next = events[riseIdx + 2];
-  if (!set || set.kind !== 'set' || !next || next.kind !== 'rise') return null;
-  const ruler = dayRuler(meanSolarWeekday(rise.t, lon));
-  return buildHours(ruler, rise.t, set.t, next.t);
-}
-
-// Equal hours, the day beginning at 06:00. With a longitude the clock is local
-// mean solar time there; without one it is the device's own.
-export function equalHours(now, lon = null) {
-  const offsetMs = lon === null
-    ? -new Date(now).getTimezoneOffset() * MINUTE_MS
-    : lon / 15 * 3600000;
-  const local = now + offsetMs;
-  const sixAm = Math.floor((local - 6 * 3600000) / DAY_MS) * DAY_MS + 6 * 3600000;
-  const start = sixAm - offsetMs;
-  const ruler = dayRuler(new Date(sixAm).getUTCDay());
-  return buildHours(ruler, start, start + DAY_MS / 2, start + DAY_MS);
-}
-
-function buildHours(ruler, rise, set, nextRise) {
-  const day = (set - rise) / 12;
-  const night = (nextRise - set) / 12;
-  const hours = [];
-  for (let k = 0; k < HOURS_PER_DAY; k++) {
-    const start = k < 12 ? rise + k * day : set + (k - 12) * night;
-    const end = k < 11 ? rise + (k + 1) * day : k === 11 ? set : k < 23 ? set + (k - 11) * night : nextRise;
-    hours.push({ k, planet: rulerOfHour(ruler, k), start, end, daylight: k < 12 });
-  }
-  return { ruler, rise, set, nextRise, hours };
-}
-
-export const hourAt = (table, now) => table.hours.find(h => now >= h.start && now < h.end) ?? null;

@@ -1,7 +1,7 @@
 
 import fs from 'fs';
 import path from 'path';
-import { NAV_MARKER, TILES_MARKER } from './landing.js';
+import { NAV_MARKER, SHELVES_MARKER } from './landing.js';
 
 import { scrollPieces } from '../src/scenes/scroll/scroll.text.js';
 import { poems } from '../src/scenes/orbiter/orbiter.text.js';
@@ -41,7 +41,7 @@ import {
   REACHABLE,
 } from '../src/scenes/quiz/quiz.text.js';
 import { SENTENCE_SPLIT } from '../src/utils/corpus.js';
-import { SCENES, TEXT_EXEMPT } from '../src/scenes/registry.js';
+import { SCENES, LINKS, TEXT_EXEMPT } from '../src/scenes/registry.js';
 import { injectLanding } from './landing.js';
 import { getOutboundLinks } from '../src/links.js';
 
@@ -811,15 +811,15 @@ export function prerender(outDir) {
       // that the registry can produce it and that nobody has put a second copy
       // back by hand.
       const src = fs.readFileSync(path.join(import.meta.dirname, '..', 'index.html'), 'utf8');
-      for (const marker of [NAV_MARKER, TILES_MARKER]) {
+      for (const marker of [NAV_MARKER, SHELVES_MARKER]) {
         if (!src.includes(marker)) problems.push(`index.html has no ${marker} — the generated landing markup has nowhere to go`);
       }
-      if (/class="nav-icon"|class="preview-wrapper"/.test(src)) {
+      if (/class="nav-icon"|class="preview-wrapper"|class="shelf"/.test(src)) {
         problems.push('index.html contains hand-written nav or tile markup — it is generated from the registry, so a second copy will be the one that drifts');
       }
-      // Exactly one well-formed <svg> per scene: a missing or malformed one
+      // Exactly one well-formed <svg> per piece: a missing or malformed one
       // reaches the page as an empty button rather than as an error.
-      for (const [key, spec] of Object.entries(SCENES)) {
+      for (const [key, spec] of Object.entries({ ...SCENES, ...LINKS })) {
         const svg = typeof spec.icon === 'string' ? spec.icon.trim() : '';
         const opens = (svg.match(/<svg[\s>]/g) || []).length;
         const closes = (svg.match(/<\/svg>/g) || []).length;
@@ -830,8 +830,8 @@ export function prerender(outDir) {
       const generated = injectLanding(src);
       const nIcons = (generated.match(/class="nav-icon"/g) || []).length;
       const nTiles = (generated.match(/class="preview-wrapper"/g) || []).length;
-      const n = Object.keys(SCENES).length;
-      if (nIcons !== n || nTiles !== n) problems.push(`the registry has ${n} scenes but generates ${nIcons} nav icons and ${nTiles} tiles`);
+      const n = Object.keys(SCENES).length + Object.keys(LINKS).length;
+      if (nIcons !== n || nTiles !== n) problems.push(`the registry has ${n} pieces but generates ${nIcons} nav icons and ${nTiles} tiles`);
       // The generated block was once compared against the markup it replaced
       // and found identical, while the shipped page was not — so the marker's
       // own indentation survived in front of the block's first element and

@@ -1,5 +1,5 @@
 import { SCENES, tileAria } from '../src/scenes/registry.js';
-import { previewTilesHtml } from './landing.js';
+import { shelvesHtml } from './landing.js';
 import { pathToFileURL } from 'node:url';
 
 const GESTURES = ['drag', 'scroll', 'click', 'touch', 'press', 'point', 'walk', 'move', 'tap'];
@@ -16,7 +16,7 @@ export function verifyAria() {
   // Reads what the build emits, not index.html, which no longer holds the
   // tiles. Not a tautology: it exercises the escaping, and an aria string
   // carrying a quote would break the attribute rather than the build.
-  const html = previewTilesHtml();
+  const html = shelvesHtml();
   const unescape = s => s.replace(/&quot;/g, '"').replace(/&#39;/g, "'").replace(/&amp;/g, '&');
 
   for (const [key, spec] of Object.entries(SCENES)) {

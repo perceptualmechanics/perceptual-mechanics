@@ -1,10 +1,11 @@
 import { initColophon }    from './components/colophon/colophon.js';
-import { initBench }       from './bench/bench.landing.js';
 import { anyPanelOpen, prefersReducedMotion } from './utils/sceneKit.js';
 import { SCENES, sceneAria } from './scenes/registry.js';
 // Every scene's accent, for the scenes' stylesheets; here, so it is on the
 // page before any scene loads.
 import 'virtual:scene-accents.css';
+// The counts the nav and the shelves are sized by, from the registry.
+import 'virtual:landing.css';
 
 const sceneModules = import.meta.glob([
   './scenes/*/*.js',
@@ -283,7 +284,7 @@ function returnToGallery() {
   else setTimeout(finish, CROSSFADE_MS);
 }
 
-document.querySelectorAll('.nav-icon').forEach(btn => {
+document.querySelectorAll('.nav-icon[data-scene]').forEach(btn => {
   const scene = btn.dataset.scene;
   btn.addEventListener('pointerenter', () => { prefetchScene(scene); pmGlimpse(scene); });
   btn.addEventListener('touchstart', () => prefetchScene(scene), { passive: true });
@@ -318,7 +319,7 @@ document.addEventListener('keydown', e => {
   }
 });
 
-document.querySelectorAll('.preview-wrapper').forEach(w => {
+document.querySelectorAll('.preview-wrapper[data-scene]').forEach(w => {
   const container = w.querySelector('.preview-container');
   const scene = w.dataset.scene;
   container.addEventListener('pointerenter', () => { prefetchScene(scene); pmGlimpse(scene); });
@@ -338,8 +339,9 @@ const previewVisibility = 'IntersectionObserver' in window
   : null;
 
 // A preview is created the first time its tile comes within a screen of view.
-// On desktop every tile is above the fold, so all of them start at once; on a
-// phone the column below the fold costs nothing until it is scrolled toward.
+// On desktop the shelves end within a screen of the fold, so all of them start
+// at once; on a phone a shelf further down costs nothing until it is scrolled
+// toward.
 async function createPreview(name, el) {
   try {
     const create = await loadSceneCreate(name);
@@ -370,83 +372,6 @@ function initPreviews() {
   }, { rootMargin: '100% 0px' });
   for (const [, el] of entries) creator.observe(el);
 }
-
-const SCENE_COUNT = Object.keys(SCENES).length;
-
-import { tileLayout, tileScale, tileNudge, tileDrift, MAX_TILE_SCALE } from './utils/tileLayout.js';
-
-function applyDerivedLayout() {
-  const list = document.getElementById('scene-previews');
-  const nav = document.getElementById('pm-nav');
-  const landing = document.getElementById('landing');
-  const tiles = list ? [...list.querySelectorAll('.preview-wrapper')] : [];
-  const icons = nav ? nav.querySelectorAll('.nav-icon').length : 0;
-
-  if (icons !== SCENE_COUNT || tiles.length !== SCENE_COUNT) {
-    console.warn(`landing layout: registry has ${SCENE_COUNT} scenes but the page has ${icons} nav icons and ${tiles.length} tiles — the derived nav and grid sizing assume all three agree`);
-  }
-  if (nav) nav.style.setProperty('--nav-count', String(SCENE_COUNT));
-  if (!list || !landing) return;
-
-  const desktop = window.matchMedia('(min-width: 601px)').matches;
-  const width = landing.clientWidth;
-  const cs = getComputedStyle(landing);
-  const height = landing.clientHeight
-    - parseFloat(cs.paddingTop) - parseFloat(cs.paddingBottom);
-  // The stylesheet changes the gap at a breakpoint, so the fit and the drift
-  // take the one in force now; a resize across it re-runs this.
-  const gap = parseFloat(getComputedStyle(list).columnGap);
-  const fit = desktop ? tileLayout(SCENE_COUNT, width, height, gap) : null;
-
-  list.classList.toggle('rows-forced', Boolean(fit));
-  list.dataset.laidOut = '';
-  if (fit) {
-    list.style.setProperty('--tile', `${fit.base}px`);
-    list.style.setProperty('--tile-row', `${Math.round(fit.base * (1 + (MAX_TILE_SCALE - 1) * fit.v))}px`);
-  } else {
-    list.style.removeProperty('--tile');
-  }
-  tiles.forEach((el) => {
-    const key = el.querySelector('[id^="preview-"]')?.id.slice('preview-'.length);
-    const spec = key ? SCENES[key] : null;
-    if (fit && !spec) {
-      console.warn(`landing layout: tile "${key || '(no id)'}" has no registry entry — it will draw at the base size`);
-    }
-    // The drift is a transform, so it does not depend on the fit and does not
-    // feed back into it. Both layouts get it; a tile with no key does not,
-    // since the seed is the key.
-    if (key) {
-      const d = tileDrift(key, gap);
-      el.style.setProperty('--tile-drift-x', `${d.x}px`);
-      el.style.setProperty('--tile-drift-y', `${d.y}px`);
-    }
-    if (!fit || !spec) {
-      el.style.removeProperty('--tile-self');
-      el.style.removeProperty('--tile-nudge');
-      return;
-    }
-    el.style.setProperty('--tile-self', `${Math.round(fit.base * tileScale(spec, fit))}px`);
-    el.style.setProperty('--tile-nudge', `${Math.round(fit.base * tileNudge(spec, fit))}px`);
-  });
-
-  list.querySelectorAll('.preview-row-break').forEach(el => el.remove());
-  if (fit) {
-    for (let i = fit.cols; i < tiles.length; i += fit.cols) {
-      const br = document.createElement('li');
-      br.className = 'preview-row-break';
-      br.setAttribute('aria-hidden', 'true');
-      tiles[i].before(br);
-    }
-  }
-}
-
-let layoutTimer = 0;
-window.addEventListener('resize', () => {
-  clearTimeout(layoutTimer);
-  layoutTimer = setTimeout(applyDerivedLayout, 120);
-}, { passive: true });
-
-applyDerivedLayout();
 
 initPreviews();
 
@@ -491,7 +416,6 @@ window.addEventListener('pm:navigate', e => {
 });
 
 initColophon();
-initBench();
 
 const PM_GLIMPSE_WORDS = {
   sphere: 'zen archery',

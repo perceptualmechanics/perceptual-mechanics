@@ -5,7 +5,6 @@
 // bearing. The books leave Law's side open; it is on the left, as the
 // Setting's table reads its "ordered" column first (Scott, 2026-11-12).
 // Pure, so the gate can hold it to the export.
-import { CHALDEAN, PLANETS } from '../bench/bench.text.js';
 import { plain } from './euphonia.markdown.js';
 
 // Bearings in degrees, counterclockwise from the right, with Good at the top.
@@ -18,11 +17,14 @@ export const SIXTEENTH = (AXES.Good - AXES.Chaos) * TOWARD;
 const RAD = Math.PI / 180;
 const CENTRE = 'Neutral, the center';
 
+// The seven classical planets in Chaldean order, slowest apparent motion first.
+const CHALDEAN = ['Saturn', 'Jupiter', 'Mars', 'Sun', 'Venus', 'Mercury', 'Moon'];
+
 // The spheres from the earth outward: the elements past earth and water,
 // which are the globe, fire's just below the Moon; then the planets, slowest
 // outermost, so the Chaldean order reversed; then the Fixed Stars and the
 // Empyrean.
-export const SPHERES = ['Air', 'Fire', ...CHALDEAN.toReversed().map(p => PLANETS[p].name.replace(/^the /, '')), 'Fixed Stars', 'Empyrean'];
+export const SPHERES = ['Air', 'Fire', ...CHALDEAN.toReversed(), 'Fixed Stars', 'Empyrean'];
 
 // Where the Wheel files a plane: a bearing in degrees, 'centre', or null for
 // the planes beside, above or within the world, which have no place on it.

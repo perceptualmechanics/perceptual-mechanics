@@ -14,7 +14,7 @@
 // place's calendar is unknown, it is as the DM says.
 // Pure; verify-euphonia-map holds it.
 import { phases } from './euphonia.moon.js';
-import { solarEvents } from '../bench/bench.sky.js';
+import { solarEvents } from './euphonia.sun.js';
 import { christianMonthDay, localDay } from './euphonia.calendars.js';
 
 const DAY_MS = 86400000;
