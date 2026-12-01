@@ -398,9 +398,8 @@ ${shelved.map(b => cover(b, modules, links)).join('\n')}
 </section>`;
 }
 // A module's page: what a table needs, as the book says it; its
-// pregenerated characters' sheets, each opened over the page and printable as
-// a page of its own; its Roll20 game, where its DM invites the players; and
-// its PDF.
+// pregenerated characters' sheets, each opened over the page; its Roll20
+// game, where its DM invites the players; and its PDF.
 function modulePage(m, links) {
   return `<section class="map-panel-page" data-page="${moduleAddress(m)}" data-title="${esc(m.title)}" data-address hidden>
 <p><strong>You need</strong> ${inline(m.need)}</p>

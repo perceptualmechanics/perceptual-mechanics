@@ -250,16 +250,21 @@ export function verifyEuphonia(d = euphoniaData()) {
     const why = problems(unescape(src.replace(/<style[\s\S]*?<\/style>|<[^>]+>/g, ' ')), d.rules);
     if (why.length) fail(`${at}: its text has ${why.join(', ')}`);
   }
-  // Each module's pregenerated characters, the same way: their sheets, from
-  // another generator, printed pages titled by name alone and linking nowhere.
+  // Each module's pregenerated characters, the same way: their sheets come
+  // from the same engine, titled as the people's are from the line the
+  // module lists ("Barbarian (Path of the Faebreaker) 5" is "Barbarian 5,
+  // Path of the Faebreaker"), and link nowhere, the module's page being
+  // theirs. A module keeps its own book's title.
+  for (const m of d.modules.data.modules) if (m.pdf !== `Euphonia - ${m.title}.pdf`) fail(`the module ${m.key}: titled "${m.title}", not its book's (${m.pdf})`);
   const pregens = d.modules.data.modules.flatMap(m => m.pregens.map(p => ({ ...p, module: m.title })));
   for (const p of pregens) {
-    const at = `${p.module}'s sheet ${p.file}`;
+    const at = `${p.module}'s sheet ${p.file}`, line = p.line.match(/^(.+) \((.+)\) (\d+)$/);
+    if (!line) { fail(`${at}: its line "${p.line}" isn't Class (Subclass) level`); continue; }
     if (!files.includes(p.file)) { fail(`${at}: not in ${SHEETS}`); continue; }
     const src = sheetText(p.file), title = unescape(src.match(/<title>([\s\S]*?)<\/title>/)?.[1] ?? '').trim();
-    if (title !== p.name) fail(`${at}: titled "${title}", not ${p.name}`);
+    if (title !== `${p.name} (${line[1]} ${line[3]}, ${line[2]})`) fail(`${at}: titled "${title}", not ${p.name} (${line[1]} ${line[3]}, ${line[2]})`);
     if (/<script|<iframe|<object|<embed|\son\w+\s*=/i.test(src)) fail(`${at}: it carries a script`);
-    if (!/<main>\s*<div class=["']pg["']>(?:(?!class=["']pg["'])[\s\S])*?<h1\b/.test(src)) fail(`${at}: its first page isn't the first thing in <main> with the name as its <h1>, as the sheet dialog reads it`);
+    if (!/<main class=["']wrap["']>/.test(src)) fail(`${at}: it has no <main class="wrap">, which the sheet dialog reads`);
     if (/(?:src|href)\s*=/.test(src) || /url\((?!["']?(?:data:|#))/.test(src)) fail(`${at}: it links or loads something`);
     const why = problems(unescape(src.replace(/<style[\s\S]*?<\/style>|<[^>]+>/g, ' ')), d.rules);
     if (why.length) fail(`${at}: its text has ${why.join(', ')}`);
