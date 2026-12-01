@@ -1,4 +1,5 @@
 import * as THREE from 'three';
+import { mergeGeometries } from 'three/examples/jsm/utils/BufferGeometryUtils.js';
 import {
   bindOrbitDrag, bindWheelZoom, bindGuardedResize, prefersReducedMotion,
   mountClippedPreviewCanvas, parseHTML, claimContainer, manageRenderer,
@@ -321,26 +322,59 @@ function makeLiquidLightTexture() {
   return tex;
 }
 
-function buildStation(point, tangent) {
+// Every station's core is one instance of one mesh, and every ring one of
+// another: two draws for all of them. Each instance carries its own glow,
+// which scales the material's emissive exactly as emissiveIntensity would
+// on a mesh of its own.
+function glowPerInstance(geometry, material, count) {
+  const glow = new THREE.InstancedBufferAttribute(new Float32Array(count).fill(1), 1);
+  geometry.setAttribute('instanceGlow', glow);
+  material.onBeforeCompile = shader => {
+    const vertex = shader.vertexShader.replace('#include <begin_vertex>', '#include <begin_vertex>\n\tvInstanceGlow = instanceGlow;');
+    const fragment = shader.fragmentShader.replace('vec3 totalEmissiveRadiance = emissive;', 'vec3 totalEmissiveRadiance = emissive * vInstanceGlow;');
+    if (vertex === shader.vertexShader || fragment === shader.fragmentShader) throw new Error('beamline: three.js shader changed; station glow has nowhere to hook');
+    shader.vertexShader = 'attribute float instanceGlow;\nvarying float vInstanceGlow;\n' + vertex;
+    shader.fragmentShader = 'varying float vInstanceGlow;\n' + fragment;
+  };
+  return glow;
+}
+
+function buildStations(places) {
+  const n = places.length;
   const coreGeo = new THREE.IcosahedronGeometry(3.2, 0);
   const coreMat = new THREE.MeshStandardMaterial({
     color: 0x0a0d18, metalness: 0.75, roughness: 0.22,
     emissive: STATION_CORE_WARM, emissiveIntensity: 1.0,
   });
-  const core = new THREE.Mesh(coreGeo, coreMat);
-  core.position.copy(point);
+  const coreGlow = glowPerInstance(coreGeo, coreMat, n);
+  const cores = new THREE.InstancedMesh(coreGeo, coreMat, n);
 
   const ringGeo = new THREE.TorusGeometry(6.4, 0.24, 8, 40);
   const ringMat = new THREE.MeshStandardMaterial({
-    color: ACCENT, emissive: ACCENT, emissiveIntensity: 1.3,
+    color: ACCENT, emissive: ACCENT, emissiveIntensity: 1.0,
     metalness: 0.3, roughness: 0.3,
   });
-  const ring = new THREE.Mesh(ringGeo, ringMat);
-  ring.position.copy(point);
-  const q = new THREE.Quaternion().setFromUnitVectors(new THREE.Vector3(0, 0, 1), tangent);
-  ring.quaternion.copy(q);
+  const ringGlow = glowPerInstance(ringGeo, ringMat, n);
+  const rings = new THREE.InstancedMesh(ringGeo, ringMat, n);
 
-  return { core, coreGeo, coreMat, ring, ringGeo, ringMat };
+  const at = new THREE.Object3D();
+  const Z = new THREE.Vector3(0, 0, 1);
+  places.forEach(({ point, tangent }, i) => {
+    at.position.copy(point);
+    at.quaternion.identity();
+    at.updateMatrix();
+    cores.setMatrixAt(i, at.matrix);
+    at.quaternion.setFromUnitVectors(Z, tangent);
+    at.updateMatrix();
+    rings.setMatrixAt(i, at.matrix);
+  });
+  cores.computeBoundingSphere();
+  rings.computeBoundingSphere();
+
+  return {
+    cores, rings, coreGlow, ringGlow,
+    dispose() { cores.dispose(); rings.dispose(); coreGeo.dispose(); coreMat.dispose(); ringGeo.dispose(); ringMat.dispose(); },
+  };
 }
 
 function buildTerminus(point, tangent) {
@@ -363,16 +397,17 @@ function buildTerminus(point, tangent) {
   const tiltQ = new THREE.Quaternion().setFromAxisAngle(new THREE.Vector3(1, 0, 0), 0.5);
   gate2.quaternion.copy(q).multiply(tiltQ);
 
-  const coreGeo = new THREE.IcosahedronGeometry(2.6, 0);
+  // Three crystals, one geometry: they share a material, so one draw.
+  const crystal = new THREE.IcosahedronGeometry(2.6, 0);
+  const coreGeo = mergeGeometries([[0, 0, 0], [1.7, 1.1, 0.3], [-1.5, -1.2, -0.2]].map(([ox, oy, oz]) => {
+    const o = new THREE.Vector3(ox, oy, oz).applyQuaternion(q);
+    return crystal.clone().translate(o.x, o.y, o.z);
+  }));
+  crystal.dispose();
   const coreMat = new THREE.MeshStandardMaterial({
     color: 0x0a0d18, metalness: 0.7, roughness: 0.2, emissive: ACCENT, emissiveIntensity: 1.2,
   });
-  const cores = [];
-  [[0, 0, 0], [1.7, 1.1, 0.3], [-1.5, -1.2, -0.2]].forEach(([ox, oy, oz]) => {
-    const core = new THREE.Mesh(coreGeo, coreMat);
-    core.position.copy(new THREE.Vector3(ox, oy, oz).applyQuaternion(q));
-    cores.push(core);
-  });
+  const core = new THREE.Mesh(coreGeo, coreMat);
 
   const glowTex = makeGlowTexture(ACCENT_HALO_CSS);
   const glowMat = new THREE.SpriteMaterial({
@@ -383,19 +418,26 @@ function buildTerminus(point, tangent) {
 
   const light = new THREE.PointLight(ACCENT, 2.4, 44, 2);
 
-  group.add(gate, gate2, ...cores, glow, light);
+  group.add(gate, gate2, core, glow, light);
 
-  return { group, gate, gateGeo, gateMat, gate2, gate2Geo, gate2Mat, coreGeo, coreMat, cores, glow, glowMat, glowTex, light };
+  return { group, gate, gateGeo, gateMat, gate2, gate2Geo, gate2Mat, coreGeo, coreMat, core, glow, glowMat, glowTex, light };
 }
 
-function buildRailTube(curve, radius, opacity, liquid, segments) {
-  const geo = new THREE.TubeGeometry(curve, segments, radius, 8, false);
-  let map = null;
-  if (liquid) {
-    map = makeLiquidLightTexture();
-    const len = curve.getLength();
-    map.repeat.set(1, Math.max(1, len / 2.4));
-  }
+// One layer of rail for every line, as one mesh: one draw however many lines
+// there are. The liquid light's repeat, once set per line on its texture, is
+// baked into each line's UVs instead, which samples identically.
+function buildRailLayer(lines, radius, opacity, liquid, ringSpacing) {
+  const tubes = lines.map(({ curve, length }) => {
+    const tube = new THREE.TubeGeometry(curve, Math.ceil(length / ringSpacing), radius, 8, false);
+    if (liquid) {
+      const uv = tube.attributes.uv, repeat = Math.max(1, length / 2.4);
+      for (let i = 0; i < uv.count; i++) uv.setY(i, uv.getY(i) * repeat);
+    }
+    return tube;
+  });
+  const geo = mergeGeometries(tubes);
+  tubes.forEach(t => t.dispose());
+  const map = liquid ? makeLiquidLightTexture() : null;
   const mat = new THREE.MeshBasicMaterial({
     color: liquid ? ACCENT : ACCENT_HALO, map, transparent: true, opacity, depthWrite: false,
     blending: THREE.AdditiveBlending, side: THREE.DoubleSide,
@@ -626,32 +668,34 @@ export function createBeamline(container, { preview = false } = {}) {
 
   // Every line keeps the trunk's ring density (it was drawn with 400).
   const ringSpacing = totalLength / 400;
-  const rails = lines.flatMap(({ curve: c, length }) => {
-    const segments = Math.ceil(length / ringSpacing);
-    return [buildRailTube(c, 3.2, 0.12, false, segments), buildRailTube(c, 1.6, 0.35, false, segments), buildRailTube(c, 0.5, 0.95, true, segments)];
-  });
+  const rails = [
+    buildRailLayer(lines, 3.2, 0.12, false, ringSpacing),
+    buildRailLayer(lines, 1.6, 0.35, false, ringSpacing),
+    buildRailLayer(lines, 0.5, 0.95, true, ringSpacing),
+  ];
   rails.forEach(r => root.add(r.mesh));
-  const liquidMaps = rails.filter(r => r.map).map(r => r.map);
+  const liquidMap = rails[2].map;
 
   // The trunk's ten stations where they always stood; the spurs get them at
   // the trunk's own spacing.
   const stationSpacing = totalLength / STATION_ARC_T.length;
   const stationPlaces = [
-    ...STATION_ARC_T.map(t => ({ c: curve, t })),
-    ...spurs.flatMap(({ curve: c, length }) => {
-      const n = Math.round(length / stationSpacing) - 1;
-      return Array.from({ length: n }, (_, k) => ({ c, t: (k + 1) / (n + 1) }));
+    ...STATION_ARC_T.map(t => ({ line: trunk, t })),
+    ...spurs.flatMap(line => {
+      const n = Math.round(line.length / stationSpacing) - 1;
+      return Array.from({ length: n }, (_, k) => ({ line, t: (k + 1) / (n + 1) }));
     }),
   ];
-  const stations = stationPlaces.map(({ c, t }, i) => {
-    const point = c.getPointAt(t);
-    const st = buildStation(point, c.getTangentAt(t).normalize());
-    root.add(st.core, st.ring);
+  const stations = stationPlaces.map(({ line, t }, i) => {
+    const point = line.curve.getPointAt(t);
     return {
-      ...st, point, baseEmissive: 1.0,
+      point, tangent: line.curve.getTangentAt(t).normalize(), line, s: t * line.length, baseEmissive: 1.0,
       pulseSeed: i * 1.732 + 0.6, pulseRate: 0.5 + ((i * 37) % 11) * 0.03, idleGlow: 0,
     };
   });
+
+  const stationMeshes = buildStations(stations);
+  root.add(stationMeshes.cores, stationMeshes.rings);
 
   const startTex = makeGlowTexture('rgba(235,250,255,');
   const startMat = new THREE.SpriteMaterial({ map: startTex, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending });
@@ -681,6 +725,13 @@ export function createBeamline(container, { preview = false } = {}) {
     for (let i = 1; i < cuts.length; i++) link(trunk, cuts[i - 1].s, cuts[i].s, cuts[i - 1].node, cuts[i].node);
     for (const spur of spurs) link(spur, 0, spur.length, spur.junction, { edges: [] });
   }
+  // Where along each edge a vessel can call: its stations, by distance from `a`.
+  for (const edge of edges) {
+    edge.stops = stations
+      .filter(st => st.line === edge.line && st.s > edge.sA && st.s < edge.sA + edge.length)
+      .map(st => st.s - edge.sA)
+      .sort((x, y) => x - y);
+  }
 
   const ringPulseTex = makeRingPulseTexture();
   const STATION_GLOW_RADIUS = 20; // world units from a vessel within which a station counts as lit
@@ -705,6 +756,18 @@ export function createBeamline(container, { preview = false } = {}) {
   // start, as the one vessel always did.
   const VESSEL_COUNT = 5;
   const MAX_ROUTE_LEGS = 16; // LEVY_L_MAX crosses far fewer edges and turnarounds than this
+  // A vessel passing a station calls there this often, and rests while the
+  // station lights. How long it rests follows the slow cycle below.
+  const STOP_CHANCE = 0.35;
+  const DWELL_MIN = 2, DWELL_MAX = 6; // seconds, at the busiest of the cycle
+  // The slow cycle: one long breath of the world's activity, setting how long
+  // vessels rest (up to three times longer when quiet, so the rails empty
+  // out) and how fast the ground's Life runs. It moves no light: the night
+  // stays as dark as it was. A visit lands wherever the wall clock puts it,
+  // so a second visit isn't the first.
+  const CYCLE_SECONDS = 12 * 60;
+  const cycleStart = (Date.now() / 1000) % CYCLE_SECONDS;
+  const activityAt = t => 0.5 - 0.5 * Math.cos(2 * Math.PI * (cycleStart + t) / CYCLE_SECONDS);
   const vessels = Array.from({ length: VESSEL_COUNT }, (_, i) => {
     const parts = buildVessel(ringPulseTex);
     root.add(parts.group);
@@ -716,6 +779,7 @@ export function createBeamline(container, { preview = false } = {}) {
       edge, s: i === 0 ? 0 : levyRng() * edge.length, dir: 1,
       legs: Array.from({ length: MAX_ROUTE_LEGS }, () => ({ edge: null, from: 0, dir: 1, length: 0 })),
       legCount: 0, stepLength: 0, stepStart: 0, stepDuration: 1,
+      calling: false, restUntil: 0, cellNear: -1, cellFar: -1,
       position: new THREE.Vector3(),
     };
   });
@@ -728,16 +792,36 @@ export function createBeamline(container, { preview = false } = {}) {
     for (const e of node.edges) if (e.edge !== from && k-- === 0) return e;
     return null;
   }
+  // The distance to the first station ahead within `reach` that the vessel
+  // decides to call at, or -1. The one it rests at doesn't count.
+  function callAhead(edge, s, dir, reach) {
+    const stops = edge.stops;
+    for (let k = 0; k < stops.length; k++) {
+      const d = (dir > 0 ? stops[k] - s : s - stops[stops.length - 1 - k]);
+      if (d <= 0) continue;
+      if (d > reach) return -1;
+      if (levyRng() < STOP_CHANCE) return d;
+    }
+    return -1;
+  }
   function beginStep(v, now) {
     if (levyRng() >= LEVY_FORWARD_BIAS) v.dir = -v.dir;
     let remaining = sampleLevyStep();
     let edge = v.edge, s = v.s, dir = v.dir;
     v.legCount = 0;
     v.stepLength = 0;
+    v.calling = false;
     while (v.legCount < MAX_ROUTE_LEGS) {
       const toEnd = dir > 0 ? edge.length - s : s;
       const leg = v.legs[v.legCount++];
       leg.edge = edge; leg.from = s; leg.dir = dir;
+      const call = callAhead(edge, s, dir, Math.min(remaining, toEnd));
+      if (call >= 0) {
+        leg.length = call;
+        v.stepLength += call;
+        v.calling = true;
+        break;
+      }
       if (remaining <= toEnd) {
         leg.length = remaining;
         v.stepLength += remaining;
@@ -757,11 +841,14 @@ export function createBeamline(container, { preview = false } = {}) {
     v.stepStart = now;
     v.stepDuration = Math.min(3.2, 0.35 + v.stepLength / (totalLength * 0.05));
   }
-  function endStep(v) {
+  function endStep(v, now) {
     const leg = v.legs[v.legCount - 1];
     v.edge = leg.edge;
     v.s = leg.from + leg.dir * leg.length;
     v.dir = leg.dir;
+    if (v.calling) {
+      v.restUntil = now + (DWELL_MIN + levyRng() * (DWELL_MAX - DWELL_MIN)) * (1 + 2 * (1 - activityAt(now)));
+    }
   }
   // Places the vessel `d` along its current step, facing the way it moves.
   function placeVessel(v, d) {
@@ -927,6 +1014,7 @@ export function createBeamline(container, { preview = false } = {}) {
   }
   function createGrowthTier({ name, cols, rows, cellSize, stepInterval, ease, tex, colorRgb, perimeter }) {
     const rng = mulberry32(hashSeed(`beamline-growth-ca-${name}`));
+    const traceRng = mulberry32(hashSeed(`beamline-trace-${name}`));
     const seedGrid = g => {
       for (let i = 0; i < g.length; i++) g[i] = rng() < CA_SEED_DENSITY ? 1 : 0;
       return g;
@@ -980,11 +1068,28 @@ export function createBeamline(container, { preview = false } = {}) {
       colorAttr.needsUpdate = true;
     }
     writeColors(); // paint the seeded state immediately, don't wait for the first step
+    // What passes over the ground leaves life behind: the cell under a vessel
+    // and TRACE_NEIGHBOURS of its eight neighbours are set alive, and Life
+    // takes it from there. They show at Life's next step, not at once, so
+    // traffic never keeps the grid from settling between steps.
+    function cellAt(x, z) {
+      const cx = Math.round((x - baseX) / cellSize), cy = Math.round((z - baseZ) / cellSize);
+      return cx >= 0 && cx < cols && cy >= 0 && cy < rows ? cy * cols + cx : -1;
+    }
+    function trace(i) {
+      const cx = i % cols, cy = (i - cx) / cols;
+      grid[i] = 1;
+      for (let k = 0; k < TRACE_NEIGHBOURS; k++) {
+        const n = 2 * Math.floor(traceRng() * 8);
+        const nx = cx + NEIGHBOUR_OFFSETS[n], ny = cy + NEIGHBOUR_OFFSETS[n + 1];
+        if (nx >= 0 && nx < cols && ny >= 0 && ny < rows) grid[ny * cols + nx] = 1;
+      }
+    }
     let timer = 0;
     let easeSettled = false;
     const EASE_EPSILON = 1 / 255; // one step of an 8-bit colour channel — below this the upload cannot change a pixel
-    function tick(dt, reduceMotion) {
-      timer += dt;
+    function tick(dt, reduceMotion, tempo) {
+      timer += dt * tempo;
       let stepped = false;
       if (timer >= stepInterval) {
         timer -= stepInterval;
@@ -1015,8 +1120,10 @@ export function createBeamline(container, { preview = false } = {}) {
         writeColors();
       }
     }
-    return { points, geo, mat, tick };
+    return { points, geo, mat, tick, cellAt, trace };
   }
+  const TRACE_NEIGHBOURS = 2;
+  const NEIGHBOUR_OFFSETS = [-1, -1, 0, -1, 1, -1, -1, 0, 1, 0, -1, 1, 0, 1, 1, 1];
   let caNear = null, caFar = null, caGlowTex = null;
   if (!preview) {
     caGlowTex = makeGlowTexture('rgba(120,220,190,'); // slightly green-shifted from ACCENT — reads as young growth, not more current. Shared by both tiers — one texture, not two.
@@ -1045,7 +1152,7 @@ export function createBeamline(container, { preview = false } = {}) {
         updateCamera();
       }
       if (dust) dust.rotation.y += 0.0006 * frames;
-      for (const map of liquidMaps) map.offset.y -= dt * (preview ? 0.5 : 0.85);
+      liquidMap.offset.y -= dt * (preview ? 0.5 : 0.85);
       for (const v of vessels) {
         const engineRate = 0.35 + organicWave(tSec * 0.04, 2.4 + v.seed) * 0.45;
         v.pulseMap.offset.x -= engineRate * dt;
@@ -1097,17 +1204,24 @@ export function createBeamline(container, { preview = false } = {}) {
       });
     }
 
-    caNear?.tick(dt, reduceMotion);
-    caFar?.tick(dt, reduceMotion);
+    const tempo = 0.6 + 0.9 * activityAt(tSec); // Life's pace across the cycle: about 0.4x the busiest at the quietest
+    caNear?.tick(dt, reduceMotion, tempo);
+    caFar?.tick(dt, reduceMotion, tempo);
 
     for (const v of vessels) {
       const rawT = (tSec - v.stepStart) / v.stepDuration;
       if (rawT >= 1) {
         placeVessel(v, v.stepLength);
-        endStep(v);
-        beginStep(v, tSec);
-      } else if (!reduceMotion) {
-        placeVessel(v, v.stepLength * smoothstep01(Math.max(0, rawT)));
+        endStep(v, tSec);
+        beginStep(v, Math.max(tSec, v.restUntil));
+      } else if (!reduceMotion && rawT > 0) {
+        placeVessel(v, v.stepLength * smoothstep01(rawT));
+      }
+      if (caNear) {
+        const near = caNear.cellAt(v.position.x, v.position.z);
+        if (near !== v.cellNear) { v.cellNear = near; if (near >= 0) caNear.trace(near); }
+        const far = caFar.cellAt(v.position.x, v.position.z);
+        if (far !== v.cellFar) { v.cellFar = far; if (far >= 0) caFar.trace(far); }
       }
       // Under reduced motion a vessel hops from rest to rest at each step's
       // end rather than gliding: the journey, and the stations it surfaces,
@@ -1116,12 +1230,15 @@ export function createBeamline(container, { preview = false } = {}) {
       v.glowMat.opacity = flicker * 0.85;
     }
 
-    for (const st of stations) {
+    const { coreGlow, ringGlow } = stationMeshes;
+    stations.forEach((st, i) => {
       let near = 0;
       for (const v of vessels) near = Math.max(near, 1 - v.position.distanceTo(st.point) / STATION_GLOW_RADIUS);
-      st.coreMat.emissiveIntensity = st.baseEmissive + st.idleGlow + near * 1.3;
-      st.ringMat.emissiveIntensity = 1.3 + st.idleGlow * 0.5 + near * 1.0;
-    }
+      coreGlow.array[i] = st.baseEmissive + st.idleGlow + near * 1.3;
+      ringGlow.array[i] = 1.3 + st.idleGlow * 0.5 + near * 1.0;
+    });
+    coreGlow.needsUpdate = true;
+    ringGlow.needsUpdate = true;
 
     renderer.render(scene, camera);
     clippedPreview?.blit();
@@ -1162,7 +1279,7 @@ export function createBeamline(container, { preview = false } = {}) {
 
       skyGeo.dispose(); skyMat.dispose(); skyTex.dispose();
       rails.forEach(r => { r.geo.dispose(); r.mat.dispose(); r.map?.dispose(); });
-      stations.forEach(st => { st.coreGeo.dispose(); st.coreMat.dispose(); st.ringGeo.dispose(); st.ringMat.dispose(); });
+      stationMeshes.dispose();
       startTex.dispose(); startMat.dispose();
       termini.forEach(t => {
         t.gateGeo.dispose(); t.gateMat.dispose();
