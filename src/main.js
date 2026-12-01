@@ -327,6 +327,13 @@ document.querySelectorAll('.preview-wrapper[data-scene]').forEach(w => {
   container.addEventListener('click', () => expandScene(scene, container));
 });
 
+// The tiles scroll inside #landing, which clips them, so both observers
+// measure in #landing's box: with the viewport as root, a margin stops at
+// #landing's edge. A preview plays while its tile is in view, and is made a
+// screen ahead of it, so it is drawn and ready when it scrolls in.
+const PREVIEW_SEEN = { root: landing };
+const PREVIEW_NEAR = { root: landing, rootMargin: '100% 0px' };
+
 const previewVisibility = 'IntersectionObserver' in window
   ? new IntersectionObserver(entries => {
       if (activeScene) return;
@@ -335,7 +342,7 @@ const previewVisibility = 'IntersectionObserver' in window
         if (name) previewOnScreen[name] = entry.isIntersecting;
       }
       syncPreviewPlayback();
-    }, { rootMargin: '100% 0px' })
+    }, PREVIEW_SEEN)
   : null;
 
 // A preview is created the first time its tile comes within a screen of view.
@@ -369,7 +376,7 @@ function initPreviews() {
       creator.unobserve(entry.target);
       createPreview(nameOf.get(entry.target), entry.target);
     }
-  }, { rootMargin: '100% 0px' });
+  }, PREVIEW_NEAR);
   for (const [, el] of entries) creator.observe(el);
 }
 

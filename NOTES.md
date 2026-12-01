@@ -3200,3 +3200,23 @@ removed and no file. axe is clean at 1440 and 390. Frames hold 60 in Chrome and 
 real Firefox window at 1440x900@2 and 390x844@3, idle and under wheel scrolling:
 median gaps 16.7 ms in Chrome (8.3 in Firefox's 120 Hz window), p95 within
 16.8 and 9.2, script per frame 1.2-3.0 ms median against 2.0-3.1 before.
+
+### 7.10.1 — Shelves, ready before they're seen
+
+**A correction to 7.10.0.** On the live site the play shelf's quiz and medium
+sat empty on a desktop until scrolled to, though 7.10.0 said every preview
+starts at once. The tiles scroll inside `#landing`, and the observers measured
+their look-ahead from the window, which `#landing`'s edge clips; the old grid
+fitted one screen on a desktop, so it never showed there. 7.10.0's desktop
+figures were taken with those two never made, 12 of 14 running.
+
+**Both observers now measure in `#landing`.** A preview is made a screen ahead
+of its tile, so it is drawn when it scrolls in, and plays only while in view.
+All 14 are made on load at 1440x900; a phone makes 13 and leaves medium, two
+screens down, until it's near. A browser test holds both and failed on
+7.10.0's code at phone and desktop.
+
+**Frames, remeasured with all 14 made.** 60 in Chrome and a real Firefox window
+at 1440x900@2 and 390x844@3, idle and under wheel scrolling: script per frame
+3.1 ms median on a desktop in Chrome and 2.3 on a phone, against 3.1 and 2.6
+for 7.9.1; Firefox 3.0 and 2.0, as before.
