@@ -34,6 +34,7 @@ function organicWave(t, seed = 0) {
 }
 
 export const FLOOR_Y = -4;
+const ARC_DIVISIONS_PER_SPAN = 64;
 const MOUNTAINS = [
   { cx: 90, cz: 35, radius: 48, height: 40, seed: 11 },
   { cx: 246, cz: -82, radius: 55, height: 55, seed: 47 },
@@ -387,8 +388,8 @@ function buildTerminus(point, tangent) {
   return { group, gate, gateGeo, gateMat, gate2, gate2Geo, gate2Mat, coreGeo, coreMat, cores, glow, glowMat, glowTex, light };
 }
 
-function buildRailTube(curve, radius, opacity, liquid = false) {
-  const geo = new THREE.TubeGeometry(curve, 400, radius, 8, false);
+function buildRailTube(curve, radius, opacity, liquid, segments) {
+  const geo = new THREE.TubeGeometry(curve, segments, radius, 8, false);
   let map = null;
   if (liquid) {
     map = makeLiquidLightTexture();
@@ -472,6 +473,20 @@ export function createBeamline(container, { preview = false } = {}) {
     WAYPOINTS.map(p => new THREE.Vector3(p.x, p.y, p.z)),
     false, 'centripetal',
   );
+  // Fine enough to measure along, and every waypoint lands on an entry.
+  curve.arcLengthDivisions = (WAYPOINTS.length - 1) * ARC_DIVISIONS_PER_SPAN;
+  // A spur grows off the trunk the way a rail yard branches: it leaves a
+  // waypoint along the trunk's own heading for SPUR_LEAD units, so the angle
+  // between them stays shallow, then sweeps wide and long down to the
+  // trunk's low heights and a terminus of its own. It leaves the mountain
+  // station S3, where the trunk already heads its way (southeast), so it
+  // never doubles back, and it reaches no farther from the orbit's centre
+  // than the trunk does (240): the camera is fitted to the trunk and circles
+  // outside it, so rail past that would be flown through.
+  const SPUR_LEAD = 40;
+  const SPURS = [
+    { from: 'S3', sweep: [[160, 24, 128], [250, 12, 160], [330, 14, 145]] },
+  ];
   const STATION_ARC_T = [0.0600, 0.1255, 0.2470, 0.3210, 0.4005, 0.5085, 0.6025, 0.7055, 0.7980, 0.9255];
 
   const CAM_TARGET = new THREE.Vector3(CAM_TARGET_POS.x, CAM_TARGET_POS.y, CAM_TARGET_POS.z);
@@ -556,8 +571,6 @@ export function createBeamline(container, { preview = false } = {}) {
   key.position.set(4, 6, 5);
   scene.add(key);
   scene.add(new THREE.AmbientLight(0x071230, 0.28));
-  const vesselLight = new THREE.PointLight(ACCENT, preview ? 1.8 : 2.9, 11, 2);
-  scene.add(vesselLight);
 
   let terrain = null, terrainGeo = null, terrainMat = null, terrainTex = null;
   {
@@ -593,24 +606,51 @@ export function createBeamline(container, { preview = false } = {}) {
     root.add(terrain);
   }
 
-  const railCore = buildRailTube(curve, 0.5, 0.95, true);
-  const railMid = buildRailTube(curve, 1.6, 0.35);
-  const railOuter = buildRailTube(curve, 3.2, 0.12);
-  root.add(railOuter.mesh, railMid.mesh, railCore.mesh);
   const totalLength = curve.getLength();
+  const trunkArcs = curve.getLengths();
+  const trunk = { curve, length: totalLength };
+  const spurs = SPURS.map(({ from, sweep }) => {
+    const k = WAYPOINTS.findIndex(p => p.name === from);
+    const junction = curve.points[k];
+    const heading = curve.getTangentAt(trunkArcs[k * ARC_DIVISIONS_PER_SPAN] / totalLength);
+    heading.y = 0;
+    heading.normalize();
+    const spurCurve = new THREE.CatmullRomCurve3([
+      junction.clone(), junction.clone().addScaledVector(heading, SPUR_LEAD),
+      ...sweep.map(([x, y, z]) => new THREE.Vector3(x, y, z)),
+    ], false, 'centripetal');
+    return { curve: spurCurve, length: spurCurve.getLength(), junctionArc: trunkArcs[k * ARC_DIVISIONS_PER_SPAN] };
+  });
+  const lines = [trunk, ...spurs];
 
-  const stations = [];
-  for (let i = 0; i < STATION_ARC_T.length; i++) {
-    const t = STATION_ARC_T[i];
-    const point = curve.getPointAt(t);
-    const tangent = curve.getTangentAt(t).normalize();
-    const st = buildStation(point, tangent);
+  // Every line keeps the trunk's ring density (it was drawn with 400).
+  const ringSpacing = totalLength / 400;
+  const rails = lines.flatMap(({ curve: c, length }) => {
+    const segments = Math.ceil(length / ringSpacing);
+    return [buildRailTube(c, 3.2, 0.12, false, segments), buildRailTube(c, 1.6, 0.35, false, segments), buildRailTube(c, 0.5, 0.95, true, segments)];
+  });
+  rails.forEach(r => root.add(r.mesh));
+  const liquidMaps = rails.filter(r => r.map).map(r => r.map);
+
+  // The trunk's ten stations where they always stood; the spurs get them at
+  // the trunk's own spacing.
+  const stationSpacing = totalLength / STATION_ARC_T.length;
+  const stationPlaces = [
+    ...STATION_ARC_T.map(t => ({ c: curve, t })),
+    ...spurs.flatMap(({ curve: c, length }) => {
+      const n = Math.round(length / stationSpacing) - 1;
+      return Array.from({ length: n }, (_, k) => ({ c, t: (k + 1) / (n + 1) }));
+    }),
+  ];
+  const stations = stationPlaces.map(({ c, t }, i) => {
+    const point = c.getPointAt(t);
+    const st = buildStation(point, c.getTangentAt(t).normalize());
     root.add(st.core, st.ring);
-    stations.push({
-      ...st, point, arcT: t, baseEmissive: 1.0,
+    return {
+      ...st, point, baseEmissive: 1.0,
       pulseSeed: i * 1.732 + 0.6, pulseRate: 0.5 + ((i * 37) % 11) * 0.03, idleGlow: 0,
-    });
-  }
+    };
+  });
 
   const startTex = makeGlowTexture('rgba(235,250,255,');
   const startMat = new THREE.SpriteMaterial({ map: startTex, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending });
@@ -619,17 +659,32 @@ export function createBeamline(container, { preview = false } = {}) {
   startSprite.position.copy(curve.getPointAt(0));
   root.add(startSprite);
 
-  const terminus = buildTerminus(curve.getPointAt(1), curve.getTangentAt(1).normalize());
-  root.add(terminus.group);
+  const termini = lines.map(({ curve: c }) => buildTerminus(c.getPointAt(1), c.getTangentAt(1).normalize()));
+  termini.forEach(t => root.add(t.group));
+
+  // The rails as a graph: the trunk cut at its junctions, and the spurs.
+  const edges = [];
+  function link(line, sA, sB, a, b) {
+    const edge = { line, sA, length: sB - sA, a, b };
+    edges.push(edge);
+    a.edges.push({ edge, atA: true });
+    b.edges.push({ edge, atA: false });
+  }
+  {
+    const cuts = [{ s: 0, node: { edges: [] } }];
+    for (const spur of [...spurs].sort((x, y) => x.junctionArc - y.junctionArc)) {
+      spur.junction = { edges: [] };
+      cuts.push({ s: spur.junctionArc, node: spur.junction });
+    }
+    cuts.push({ s: totalLength, node: { edges: [] } });
+    for (let i = 1; i < cuts.length; i++) link(trunk, cuts[i - 1].s, cuts[i].s, cuts[i - 1].node, cuts[i].node);
+    for (const spur of spurs) link(spur, 0, spur.length, spur.junction, { edges: [] });
+  }
 
   const ringPulseTex = makeRingPulseTexture();
-  const vessel = buildVessel(ringPulseTex);
-  root.add(vessel.group);
-  const STATION_GLOW_ARC = 20; // world units of arc-length either side of the vessel's real position that a station counts as "lit"
+  const STATION_GLOW_RADIUS = 20; // world units from a vessel within which a station counts as lit
   const FORWARD_AXIS = new THREE.Vector3(0, 0, 1);
-  const vesselPos = new THREE.Vector3();
-  const vesselTangent = new THREE.Vector3();
-  const vesselQuat = new THREE.Quaternion();
+  const _tangent = new THREE.Vector3();
 
   const LEVY_MU = 2.0;
   const LEVY_L_MIN = totalLength * 0.006;
@@ -641,16 +696,90 @@ export function createBeamline(container, { preview = false } = {}) {
     const L = LEVY_L_MIN * Math.pow(u, -1 / (LEVY_MU - 1));
     return Math.min(L, LEVY_L_MAX); // the safety clamp described above — without it, an extremely small u (rare but possible) could sample a step far larger than the whole rail
   }
-  let vesselArc = 0, stepFromArc = 0, stepDelta = 0, stepStartT = 0, stepDuration = 1;
-  function beginLevyStep(fromArc, atTime) {
-    const L = sampleLevyStep();
-    const sign = levyRng() < LEVY_FORWARD_BIAS ? 1 : -1;
-    stepFromArc = fromArc;
-    stepDelta = sign * L; // signed, NOT wrapped — wrapping happens only when computing the actual on-curve position each frame, so the glide always travels the intended direction even across the loop point
-    stepStartT = atTime;
-    stepDuration = Math.min(3.2, 0.35 + L / (totalLength * 0.05));
+
+  // Each vessel rests at (edge, s, dir): s from the edge's `a` end, dir +1
+  // facing `b`. A step is a Lévy-length walk laid out as legs when it
+  // begins: through a junction by a way chosen at random, and back along the
+  // same rail from a terminus. The first vessel sets out from the trunk's
+  // start, as the one vessel always did.
+  const VESSEL_COUNT = 3;
+  const MAX_ROUTE_LEGS = 16; // LEVY_L_MAX crosses far fewer edges and turnarounds than this
+  const vessels = Array.from({ length: VESSEL_COUNT }, (_, i) => {
+    const parts = buildVessel(ringPulseTex);
+    root.add(parts.group);
+    const light = new THREE.PointLight(ACCENT, preview ? 1.8 : 2.9, 11, 2);
+    scene.add(light);
+    const edge = i === 0 ? edges[0] : edges[Math.floor(levyRng() * edges.length)];
+    return {
+      ...parts, light, seed: i * 2.37,
+      edge, s: i === 0 ? 0 : levyRng() * edge.length, dir: 1,
+      legs: Array.from({ length: MAX_ROUTE_LEGS }, () => ({ edge: null, from: 0, dir: 1, length: 0 })),
+      legCount: 0, stepLength: 0, stepStart: 0, stepDuration: 1,
+      position: new THREE.Vector3(),
+    };
+  });
+  function onwardCount(node, from) {
+    let n = 0;
+    for (const e of node.edges) if (e.edge !== from) n++;
+    return n;
   }
-  beginLevyStep(0, 0);
+  function onwardEdge(node, from, k) {
+    for (const e of node.edges) if (e.edge !== from && k-- === 0) return e;
+    return null;
+  }
+  function beginStep(v, now) {
+    if (levyRng() >= LEVY_FORWARD_BIAS) v.dir = -v.dir;
+    let remaining = sampleLevyStep();
+    let edge = v.edge, s = v.s, dir = v.dir;
+    v.legCount = 0;
+    v.stepLength = 0;
+    while (v.legCount < MAX_ROUTE_LEGS) {
+      const toEnd = dir > 0 ? edge.length - s : s;
+      const leg = v.legs[v.legCount++];
+      leg.edge = edge; leg.from = s; leg.dir = dir;
+      if (remaining <= toEnd) {
+        leg.length = remaining;
+        v.stepLength += remaining;
+        break;
+      }
+      leg.length = toEnd;
+      v.stepLength += toEnd;
+      remaining -= toEnd;
+      const node = dir > 0 ? edge.b : edge.a;
+      const ways = onwardCount(node, edge);
+      if (ways === 0) { s = dir > 0 ? edge.length : 0; dir = -dir; continue; }
+      const next = onwardEdge(node, edge, Math.floor(levyRng() * ways));
+      edge = next.edge;
+      dir = next.atA ? 1 : -1;
+      s = next.atA ? 0 : edge.length;
+    }
+    v.stepStart = now;
+    v.stepDuration = Math.min(3.2, 0.35 + v.stepLength / (totalLength * 0.05));
+  }
+  function endStep(v) {
+    const leg = v.legs[v.legCount - 1];
+    v.edge = leg.edge;
+    v.s = leg.from + leg.dir * leg.length;
+    v.dir = leg.dir;
+  }
+  // Places the vessel `d` along its current step, facing the way it moves.
+  function placeVessel(v, d) {
+    let i = 0;
+    while (i < v.legCount - 1 && d > v.legs[i].length) { d -= v.legs[i].length; i++; }
+    const leg = v.legs[i];
+    const s = leg.from + leg.dir * Math.min(d, leg.length);
+    const { line, sA } = leg.edge;
+    const u = (sA + s) / line.length;
+    line.curve.getPointAt(u, v.position);
+    line.curve.getTangentAt(u, _tangent).multiplyScalar(leg.dir).normalize();
+    v.group.position.copy(v.position);
+    v.group.quaternion.setFromUnitVectors(FORWARD_AXIS, _tangent);
+    v.light.position.copy(v.position);
+  }
+  for (const v of vessels) {
+    beginStep(v, 0);
+    placeVessel(v, 0);
+  }
 
   let title = null, hint = null;
   if (!preview) {
@@ -915,12 +1044,12 @@ export function createBeamline(container, { preview = false } = {}) {
         updateCamera();
       }
       if (dust) dust.rotation.y += 0.0006 * frames;
-      if (railCore.map) {
-        railCore.map.offset.y -= dt * (preview ? 0.5 : 0.85);
+      for (const map of liquidMaps) map.offset.y -= dt * (preview ? 0.5 : 0.85);
+      for (const v of vessels) {
+        const engineRate = 0.35 + organicWave(tSec * 0.04, 2.4 + v.seed) * 0.45;
+        v.pulseMap.offset.x -= engineRate * dt;
+        v.ringMat.emissiveIntensity = 1.4 + organicWave(tSec * 0.6, 7.1 + v.seed) * 1.2;
       }
-      const engineRate = 0.35 + organicWave(tSec * 0.04, 2.4) * 0.45;
-      vessel.pulseMap.offset.x -= engineRate * dt;
-      vessel.ringMat.emissiveIntensity = 1.4 + organicWave(tSec * 0.6, 7.1) * 1.2;
 
       if (shimmerTex) {
         shimmerTex.offset.x = organicWave(tSec * 0.05, 0.3) * 1.4 - 0.7;
@@ -961,43 +1090,37 @@ export function createBeamline(container, { preview = false } = {}) {
       stations.forEach(st => {
         st.idleGlow = organicWave(tSec * (0.3 + st.pulseRate * 0.3), st.pulseSeed + 5) * 0.6;
       });
-      terminus.coreMat.emissiveIntensity = 1.0 + organicWave(tSec * 0.35, 12.3) * 0.7;
-      terminus.glowMat.opacity = 0.55 + organicWave(tSec * 0.3, 8.8) * 0.35;
+      termini.forEach((t, i) => {
+        t.coreMat.emissiveIntensity = 1.0 + organicWave(tSec * 0.35, 12.3 + i * 1.9) * 0.7;
+        t.glowMat.opacity = 0.55 + organicWave(tSec * 0.3, 8.8 + i * 1.9) * 0.35;
+      });
     }
 
     caNear?.tick(dt, reduceMotion);
     caFar?.tick(dt, reduceMotion);
 
-    const rawT = (tSec - stepStartT) / stepDuration;
-    if (rawT >= 1) {
-      vesselArc = ((stepFromArc + stepDelta) % totalLength + totalLength) % totalLength;
-      beginLevyStep(vesselArc, tSec);
-    } else if (reduceMotion) {
-      // Under reduced motion the vessel hops from rest to rest at each step's
+    for (const v of vessels) {
+      const rawT = (tSec - v.stepStart) / v.stepDuration;
+      if (rawT >= 1) {
+        placeVessel(v, v.stepLength);
+        endStep(v);
+        beginStep(v, tSec);
+      } else if (!reduceMotion) {
+        placeVessel(v, v.stepLength * smoothstep01(Math.max(0, rawT)));
+      }
+      // Under reduced motion a vessel hops from rest to rest at each step's
       // end rather than gliding: the journey, and the stations it surfaces,
       // without the continuous travel.
-      vesselArc = ((stepFromArc % totalLength) + totalLength) % totalLength;
-    } else {
-      const eased = smoothstep01(Math.max(0, rawT));
-      const pos = stepFromArc + stepDelta * eased;
-      vesselArc = ((pos % totalLength) + totalLength) % totalLength;
+      const flicker = reduceMotion ? 0.9 : 0.9 + Math.sin(tSec * 17 + v.seed) * 0.1;
+      v.glowMat.opacity = flicker * 0.85;
     }
-    const vesselU = vesselArc / totalLength;
-    curve.getPointAt(vesselU, vesselPos);
-    curve.getTangentAt(vesselU, vesselTangent).normalize();
-    vessel.group.position.copy(vesselPos);
-    vessel.group.quaternion.copy(vesselQuat.setFromUnitVectors(FORWARD_AXIS, vesselTangent));
-    vesselLight.position.copy(vesselPos);
-    const flicker = reduceMotion ? 0.9 : 0.9 + Math.sin(tSec * 17) * 0.1;
-    vessel.glowMat.opacity = flicker * 0.85;
 
-    stations.forEach(st => {
-      let dArc = Math.abs(vesselArc - st.arcT * totalLength);
-      dArc = Math.min(dArc, totalLength - dArc); // wrap-around distance, shortest way round the loop
-      const near = Math.max(0, 1 - dArc / STATION_GLOW_ARC);
+    for (const st of stations) {
+      let near = 0;
+      for (const v of vessels) near = Math.max(near, 1 - v.position.distanceTo(st.point) / STATION_GLOW_RADIUS);
       st.coreMat.emissiveIntensity = st.baseEmissive + st.idleGlow + near * 1.3;
       st.ringMat.emissiveIntensity = 1.3 + st.idleGlow * 0.5 + near * 1.0;
-    });
+    }
 
     renderer.render(scene, camera);
     clippedPreview?.blit();
@@ -1037,18 +1160,20 @@ export function createBeamline(container, { preview = false } = {}) {
       clippedPreview?.dispose();
 
       skyGeo.dispose(); skyMat.dispose(); skyTex.dispose();
-      railCore.geo.dispose(); railCore.mat.dispose(); railCore.map?.dispose();
-      railMid.geo.dispose(); railMid.mat.dispose();
-      railOuter.geo.dispose(); railOuter.mat.dispose();
+      rails.forEach(r => { r.geo.dispose(); r.mat.dispose(); r.map?.dispose(); });
       stations.forEach(st => { st.coreGeo.dispose(); st.coreMat.dispose(); st.ringGeo.dispose(); st.ringMat.dispose(); });
       startTex.dispose(); startMat.dispose();
-      terminus.gateGeo.dispose(); terminus.gateMat.dispose();
-      terminus.gate2Geo.dispose(); terminus.gate2Mat.dispose();
-      terminus.coreGeo.dispose(); terminus.coreMat.dispose();
-      terminus.glowTex.dispose(); terminus.glowMat.dispose();
-      vessel.hullGeo.dispose(); vessel.hullMat.dispose(); vessel.rimMat.dispose(); // rim shares hullGeo, disposed once above
-      vessel.ringGeo.dispose(); vessel.ringMat.dispose(); vessel.pulseMap.dispose();
-      vessel.glowTex.dispose(); vessel.glowMat.dispose();
+      termini.forEach(t => {
+        t.gateGeo.dispose(); t.gateMat.dispose();
+        t.gate2Geo.dispose(); t.gate2Mat.dispose();
+        t.coreGeo.dispose(); t.coreMat.dispose();
+        t.glowTex.dispose(); t.glowMat.dispose();
+      });
+      vessels.forEach(v => {
+        v.hullGeo.dispose(); v.hullMat.dispose(); v.rimMat.dispose(); // rim shares hullGeo, disposed once above
+        v.ringGeo.dispose(); v.ringMat.dispose(); v.pulseMap.dispose();
+        v.glowTex.dispose(); v.glowMat.dispose();
+      });
       ringPulseTex.dispose();
       terrainGeo?.dispose(); terrainMat?.dispose(); terrainTex?.dispose();
       dustGeo?.dispose(); dustMat?.dispose(); dustTex?.dispose();
