@@ -475,14 +475,38 @@ ${r.sections.map((sec, i) => {
 </template>`).join('\n')}`;
 }
 
+// What a link to the page shows where it's posted (Open Graph, which
+// Patreon and most sites read, and X's card): the page's own title, address
+// and description from its head, so they can't drift from what the page
+// says, and its picture, sized from the file itself. The picture is Chat's,
+// made from the site's globe and ribbons (book/site-briefs/og-2026-12-01 in
+// the book's repo).
+const PREVIEW = 'euphonia/og.png';
+const PREVIEW_ALT = 'The Euphonia globe, Africa and the Indian Ocean at its centre, in a ring of planes, above the word Euphonia.';
+function preview(html) {
+  const meta = re => html.match(re)?.[1] ?? (() => { throw new Error(`euphonia/index.html has no ${re.source.slice(1, 30)}…, which its link preview reads`); })();
+  const description = meta(/<meta name="description" content="([^"]*)"/), url = meta(/<link rel="canonical" href="([^"]*)"/);
+  const [title, site] = meta(/<title>([^<]*)<\/title>/).split(' — ');
+  // A PNG names its size in its header: eight bytes of signature, then the
+  // IHDR chunk's length and type, then width and height.
+  const png = readFileSync(new URL(`../public/${PREVIEW}`, import.meta.url));
+  if (png.toString('latin1', 1, 4) !== 'PNG' || png.toString('latin1', 12, 16) !== 'IHDR') throw new Error(`public/${PREVIEW} isn't a PNG`);
+  const tags = {
+    'og:type': 'website', 'og:url': url, 'og:site_name': site, 'og:title': title, 'og:description': description,
+    'og:image': new URL(`/${PREVIEW}`, url).href, 'og:image:type': 'image/png', 'og:image:width': png.readUInt32BE(16), 'og:image:height': png.readUInt32BE(20), 'og:image:alt': PREVIEW_ALT,
+  };
+  return [...Object.entries(tags).map(([k, v]) => `<meta property="${k}" content="${esc(String(v))}"/>`), '<meta name="twitter:card" content="summary_large_image"/>'].join('\n  ');
+}
+
 // Fills euphonia/index.html's markers from the vendored export, in dev
 // and in build alike, the way landing.js fills the landing's.
-const MARKERS = ['<!--euphonia-colophon-->', '<!--euphonia-theme-ids-->', '<!--euphonia-theme-key-->', '<!--euphonia-theme-param-->', '<!--euphonia-theme-pick-->', '<!--euphonia-theme-color-->', '<!--euphonia-ribbon-top-->', '<!--euphonia-tabs-->', '<!--euphonia-reading-->', '<!--euphonia-map-->', '<!--euphonia-builder-->', '<!--euphonia-ribbon-bottom-->', '<!--euphonia-footer-->'];
+const MARKERS = ['<!--euphonia-preview-->', '<!--euphonia-colophon-->', '<!--euphonia-theme-ids-->', '<!--euphonia-theme-key-->', '<!--euphonia-theme-param-->', '<!--euphonia-theme-pick-->', '<!--euphonia-theme-color-->', '<!--euphonia-ribbon-top-->', '<!--euphonia-tabs-->', '<!--euphonia-reading-->', '<!--euphonia-map-->', '<!--euphonia-builder-->', '<!--euphonia-ribbon-bottom-->', '<!--euphonia-footer-->'];
 export function injectEuphonia(html, d = euphoniaFiles(), world = worldData(), fixtures = fixturesData(), calendars = calendarsData(), tongues = tonguesData()) {
   const missing = MARKERS.filter(m => !html.includes(m));
   if (missing.length) throw new Error(`euphonia/index.html is missing ${missing.join(' and ')}: the page has nowhere to go`);
   const [top, bottom] = ribbons(d.regions.data, tongues);
   return html
+    .replace('<!--euphonia-preview-->', preview(html))
     // The browser's own chrome takes the page's ground, from the theme it opens in.
     .replace('<!--euphonia-theme-color-->', THEMES[0].tokens.ground)
     // The themes, for the page's first script, which picks one before the
