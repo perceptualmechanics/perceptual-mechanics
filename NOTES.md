@@ -3134,3 +3134,27 @@ page read, nine flagged for Scott, move to docs/library-catalog.json: 5,775 byte
 off every visit to the Library.
 
 **bard.js** comes from its own repo, pinned to the engine both copies merged into.
+
+### 7.9.2 — The listen pieces play on
+
+**Sound keeps going in a background tab.** Outside and Harmonics suspended their
+audio the moment their tab was hidden, so opening a new tab silenced them while a
+window laid over them didn't; Apollo played on for ten minutes, and only with
+Sunlight on. Scott's call: all three play on, uncapped. Outside's notes were
+already timed off the audio clock; Harmonics' oscillators stepped only in the
+render loop, which a hidden page doesn't run, so while hidden a timer now steps
+them ahead of the audio clock and ramps each voice to where it will be, the
+frames taking back over when those ramps have played. One lookahead,
+`HIDDEN_LOOKAHEAD` (3 s, two late ticks past a hidden page's once-a-second
+timers), serves all three; notes a held-back timer missed are skipped, not played
+at once. With the sound off, the context still sleeps in a hidden tab. Orrery's
+only sound is a poster's two-second riff, which plays out either way.
+
+**Measured in a hidden tab,** sound on, through an analyser at each output, 40 s
+behind a new foreground tab in headless Chrome and a real Firefox window: before,
+Outside's and Harmonics' audio clocks stopped at 12.8 s; after, all three ran
+to 53 s, Harmonics' level moving through its 0.2 Hz pulse (20 distinct levels in
+20 samples) rather than holding a chord. Apollo, hidden for 11.7 minutes, now
+sounds at the end as at the start. Harmonics still holds 60 fps in GPU Chrome
+and the display's 120 Hz in Firefox, dragged with its sound on, at 1440x900@2
+and 390x844@3: script 0.4 ms a frame median in Chrome, as before.

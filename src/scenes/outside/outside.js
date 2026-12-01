@@ -3,7 +3,7 @@ import {
   bindOrbitDrag, bindWheelZoom, bindGuardedResize, bindTapVsDrag,
   prefersReducedMotion, onReducedMotionChange, breathePhase, parseHTML, mountClippedPreviewCanvas, createJumpList,
   bindPersistedSoundToggle, manageRenderer, createFrameClock, trackTimers, sceneTemplate,
-  sceneChromeRoot,
+  sceneChromeRoot, HIDDEN_LOOKAHEAD,
 } from '../../utils/sceneKit.js';
 import { POWER_SOURCES, CENTER_ORIGINS, NEWEST_ORIGINS } from './outside.text.js';
 import outsideHtml from './outside.html?raw';
@@ -617,7 +617,7 @@ export function createOutside(container, { preview = false, initialPieceId = nul
     [osc1, osc2, osc3].forEach(o => { o.start(now); o.stop(stopAt); });
   }
 
-  const SCHEDULE_AHEAD = 1.2;    // seconds — how far past "now" to schedule notes each tick
+  const SCHEDULE_AHEAD = 1.2;    // seconds — how far past "now" to schedule notes each tick (HIDDEN_LOOKAHEAD while hidden)
   const SCHEDULE_INTERVAL = 250; // ms — comfortably under the browser's first (1s) background-throttle tier, so ordinary (non-intensive) backgrounding never even opens a gap
   let nextAmbientTime = 0;
   let ambientSchedulerId = null;
@@ -625,7 +625,11 @@ export function createOutside(container, { preview = false, initialPieceId = nul
   function scheduleAmbientNotes() {
     if (!audioCtx || !soundEnabled) return;
     const now = audioCtx.currentTime;
-    while (nextAmbientTime < now + SCHEDULE_AHEAD) {
+    // Notes whose moment passed while the timers were held back are skipped,
+    // not played all at once.
+    if (nextAmbientTime < now) nextAmbientTime = now;
+    const ahead = document.hidden ? HIDDEN_LOOKAHEAD : SCHEDULE_AHEAD;
+    while (nextAmbientTime < now + ahead) {
       const bp = breathePhase(nextAmbientTime);
       const rate = THREE.MathUtils.lerp(AMBIENT_RATE_MIN, AMBIENT_RATE_MAX, bp); // notes/sec
       let idx = Math.floor(Math.random() * AMBIENT_FREQS.length);
@@ -646,19 +650,17 @@ export function createOutside(container, { preview = false, initialPieceId = nul
   function stopAmbientScheduler() {
     if (ambientSchedulerId != null) { clearInterval(ambientSchedulerId); ambientSchedulerId = null; }
   }
+  // The sound plays on in a hidden tab, on its own timer (with it off, the
+  // context sleeps); coming back resyncs the picture's clock and wakes the
+  // context.
   const onVisibilityChange = () => {
-    if (disposed || !audioCtx || audioCtx.state === 'closed') return;
+    if (disposed) return;
     if (document.hidden) {
-      if (audioCtx.state === 'running') {
-        stopAmbientScheduler();
-        audioCtx.suspend();
-      }
+      if (!soundEnabled && audioCtx && audioCtx.state === 'running') audioCtx.suspend();
       return;
     }
     clock.resync();
-    if (!soundEnabled) return;
-    if (audioCtx.state === 'suspended') audioCtx.resume();
-    startAmbientScheduler();
+    if (soundEnabled && audioCtx && audioCtx.state === 'suspended') audioCtx.resume();
   };
   document.addEventListener('visibilitychange', onVisibilityChange);
 
