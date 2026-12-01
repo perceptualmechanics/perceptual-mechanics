@@ -234,10 +234,13 @@ export async function initBuilder(panel) {
           state.classes.length > 1 ? h('button', { type: 'button', class: 'b-button b-remove', 'data-key': `remove-${i}`, onclick: () => { set(s => { dropChoices(s, classChoices(s.classes[i].class)); s.classes.splice(i, 1); }); classList.querySelector('select')?.focus(); } }, `Remove ${c.class || 'this class'}`) : null);
       }));
     }
-    // A subclass is chosen from the level the class grants one.
+    // A subclass is chosen from the level the class grants one, and shows
+    // only from then (the build has none below it); the pick waits in the
+    // state for the level to come back.
     for (const sel of classList.querySelectorAll('[data-sub]')) {
       const c = state.classes.find(x => x.class === sel.dataset.sub);
       sel.disabled = !(c && c.level >= book.classNamed(c.class).subclassLevel);
+      sel.value = sel.disabled ? '' : c.subclass;
     }
     addClass.disabled = result.level >= MAX_LEVEL;
   }
@@ -353,6 +356,17 @@ export async function initBuilder(panel) {
     if (!g) return t;
     return g.people ? `${g.name} (${g.people})` : g.core && g.name !== g.kind ? `${g.name} (core rules)` : g.name;
   };
+  // Boxes that take at most `max` between them: once that many are ticked,
+  // the rest grey out until one is unticked. A box held for another reason
+  // (data-held: the character's already) stays as it is.
+  function capped(boxes, max) {
+    const sync = () => {
+      const full = boxes.filter(b => b.checked).length >= max;
+      for (const b of boxes) if (!b.hasAttribute('data-held')) b.disabled = full && !b.checked;
+    };
+    for (const b of boxes) b.addEventListener('change', sync);
+    sync();
+  }
   function choiceGroup(result, { key, field, legend, count, from, chosen, taken = () => false, kind = () => null, label = v => v, write, empty }) {
     const options = choiceOptions(from, chosen, taken), open = options.filter(o => !o.held).length;
     // Made when the engine asks nothing more of it (a Skilled may take all
@@ -376,9 +390,10 @@ export async function initBuilder(panel) {
       controls = h('div', { class: 'b-menus' }, menus);
     } else {
       controls = h('div', { class: 'b-checks' }, options.map(o => h('label', { class: o.held ? 'is-yours' : null }, h('input', {
-        type: 'checkbox', value: o.value, 'data-key': `${dataKey}-${o.value}`, checked: chosen.includes(o.value), disabled: o.held || null,
+        type: 'checkbox', value: o.value, 'data-key': `${dataKey}-${o.value}`, checked: chosen.includes(o.value), disabled: o.held || null, 'data-held': o.held || null,
         onchange: () => pick([...controls.querySelectorAll('input:checked')].map(b => b.value)),
       }), ` ${label(o.value)}`, o.held ? h('span', { class: 'b-mark' }, ' (yours)') : null)));
+      capped([...controls.querySelectorAll('input')], count);
     }
     const body = h('div', { class: 'b-choice-body', id: `choice-${idFor(dataKey)}`, hidden: !shown }, controls);
     const change = h('button', { type: 'button', class: 'b-link', 'data-key': `${dataKey}-change`, 'aria-expanded': 'false', 'aria-controls': body.id, onclick: () => {
@@ -612,6 +627,7 @@ export async function initBuilder(panel) {
         crs.map(cr => h('details', {}, h('summary', {}, `Challenge Rating ${crText(cr)}`),
           h('div', { class: 'b-checks' }, c.from.filter(b => b.challenge === cr).map(b => h('label', {}, h('input', { type: 'checkbox', value: b.name, 'data-key': `form-${c.key}-${b.name}`, checked: c.chosen.includes(b.name), onchange: read }), ` ${b.name}`, h('span', { class: 'b-mark' }, ` ${b.size}, ${b.speed}`)))))),
         problemSlot(`forms:${c.key}`));
+      capped([...box.querySelectorAll('input')], c.count);
       return box;
     }));
   }
@@ -674,16 +690,17 @@ export async function initBuilder(panel) {
     const shape = JSON.stringify(result.masteryChoices.map(c => [c.key, c.count, c.from.map(w => w.name), state.mastery?.[c.key]]));
     if (!fresh(masteryBox, shape)) return;
     rebuild(masteryBox, ...result.masteryChoices.map(c => {
-      const picked = state.mastery?.[c.key] ?? [], full = picked.length >= c.count;
+      const picked = state.mastery?.[c.key] ?? [];
       const groups = [...new Set(c.from.map(w => `${w.category} ${w.range}`))];
       const read = () => set(s => { s.mastery = { ...s.mastery, [c.key]: [...box.querySelectorAll('input:checked')].map(x => x.value) }; });
       const box = h('fieldset', { class: 'b-weapons', 'aria-describedby': idFor(`mastery:${c.key}`) },
         h('legend', {}, `${c.label}: ${picked.length} of ${c.count} kinds of weapon`),
         groups.map(g => [h('p', { class: 'b-group' }, `${g} weapons`),
           h('div', { class: 'b-checks' }, c.from.filter(w => `${w.category} ${w.range}` === g).map(w => h('label', {},
-            h('input', { type: 'checkbox', value: w.name, 'data-key': `mastery-${c.key}-${w.name}`, checked: picked.includes(w.name) || null, disabled: (full && !picked.includes(w.name)) || null, onchange: read }),
+            h('input', { type: 'checkbox', value: w.name, 'data-key': `mastery-${c.key}-${w.name}`, checked: picked.includes(w.name) || null, onchange: read }),
             ` ${w.name}`, h('span', { class: 'b-mark' }, ` ${w.mastery}`))))]),
         problemSlot(`mastery:${c.key}`));
+      capped([...box.querySelectorAll('input')], c.count);
       return box;
     }));
   }
@@ -852,7 +869,7 @@ export async function initBuilder(panel) {
       const k = `${key}-${level}`, here = offered.filter(sp => sp.level === level), mine = here.filter(sp => picked.has(sp.name)).map(sp => sp.name);
       return h('details', { 'data-key': k, open: openLevels.has(k) || null }, h('summary', {}, level ? `Level ${level}` : 'Cantrips',
         h('span', { class: 'b-mark' }, ` · ${mine.length ? `${mine.length} ${verb}: ${listed(mine)}` : `none ${verb}`} · ${here.length} to choose from`)),
-        h('div', { class: 'b-checks' }, here.map(sp => h('label', {}, h('input', { type: 'checkbox', value: sp.name, 'data-key': `${prefix}-${key}-${sp.name}`, checked: picked.has(sp.name), onchange: read }),
+        h('div', { class: 'b-checks' }, here.map(sp => h('label', {}, h('input', { type: 'checkbox', value: sp.name, 'data-key': `${prefix}-${key}-${sp.name}`, 'data-level': sp.level, checked: picked.has(sp.name), onchange: read }),
           h('span', {}, sp.name, sp.special && !/^[—–]$/.test(sp.special) ? h('span', { class: 'b-mark' }, ` ${sp.special}`) : null)))));
     }));
     const BOOK = { prefix: 'book', verb: 'written' };
@@ -862,9 +879,11 @@ export async function initBuilder(panel) {
         h('legend', {}, `${b.class}'s spellbook: ${b.chosen.length} of ${b.free} spells of your choice, the first ${b.start} of level 1`),
         b.granted.length ? h('p', { class: 'b-note' }, `Written in by features: ${listed([...new Set(b.granted.map(sp => `${sp.name} (${sp.from})`))])}.`) : null);
       main.append(byLevel(b.key, b.offered, new Set(b.chosen.map(sp => sp.name)), write(b.class, main), BOOK), problemSlot(`spells:${b.key}`));
+      capped([...main.querySelectorAll('input')], b.free);
       const extra = b.extra.map(x => {
         const box = h('fieldset', { class: 'b-spell-choice', 'aria-describedby': idFor(`spells:${x.key}`) }, h('legend', {}, `${x.label}: ${x.chosen.length} of ${x.count} free`));
         box.append(byLevel(x.key, x.from, new Set(x.chosen.map(sp => sp.name)), write(x.key, box), BOOK), problemSlot(`spells:${x.key}`));
+        capped([...box.querySelectorAll('input')], x.count);
         return box;
       });
       return [main, ...extra];
@@ -879,6 +898,13 @@ export async function initBuilder(panel) {
         c.always.length ? h('p', { class: 'b-note' }, `Always prepared, besides these: ${[...new Set(c.always.map(sp => sp.from))].map(from => `${listed(c.always.filter(sp => sp.from === from).map(sp => sp.name))} (${from})`).join('; ')}.`) : null,
         byLevel(c.key, c.list, picked, read, { prefix: 'spell', verb: 'chosen' }),
         problemSlot(`spells:${c.key}`));
+      // Cantrips and spells each up to their own count, or, mixed, together.
+      const boxes = [...box.querySelectorAll('input')];
+      if (c.mixed) capped(boxes, c.prepared);
+      else {
+        capped(boxes.filter(b => b.dataset.level === '0'), c.cantrips);
+        capped(boxes.filter(b => b.dataset.level !== '0'), c.prepared);
+      }
       return box;
     });
     rebuild(spellsBox, ...(lists.length || groups.length || books.length ? [...books, ...lists, ...groups] : [h('p', { class: 'b-note' }, 'Your spellcasting classes and feats bring their spells here.')]));

@@ -116,6 +116,92 @@ describe.each([['phone', PHONE], ['desktop', DESKTOP]])('the builder\'s flow on 
     test('no script errors', () => expect(errors).toEqual([]));
   });
 
+  describe('levelling below a subclass', () => {
+    // A College of Lore Bard taken down to level 2, typed, then back to 3:
+    // below the level the class grants a subclass, the build has none (not
+    // on the sheet, not in the menu, no complaint), and the pick comes back
+    // with the level.
+    const lore = { species: 'Human', size: 'Medium', background: 'Sage', classes: [{ class: 'Bard', level: 3, subclass: 'College of Lore' }], skills: { Bard: ['Perception', 'Stealth', 'Survival'] } };
+    let page, errors, close;
+    beforeAll(async () => {
+      ({ page, errors, close } = await open(link(lore), size));
+      await page.waitForSelector('[data-key=subclass-0]');
+    });
+    afterAll(() => close());
+
+    // Retyped as a person does: the old number deleted, which leaves the
+    // field empty (level 0) on the way, then the new one.
+    const typeLevel = async n => {
+      await page.click('[data-key=level-0]');
+      await page.keyboard.press('End');
+      for (let i = 0; i < 3; i++) await page.keyboard.press('Backspace');
+      await page.keyboard.type(String(n));
+      await page.waitForFunction(n => document.querySelector('.sheet')?.textContent.includes(`Bard ${n}`), {}, n);
+    };
+    const shown = () => page.evaluate(() => {
+      const sel = document.querySelector('[data-key=subclass-0]');
+      return { value: sel.value, disabled: sel.disabled, sheet: document.querySelector('.sheet').textContent.includes('College of Lore'), problem: /gains a subclass|Choose a Bard subclass/.test(document.querySelector('.builder').textContent) };
+    });
+
+    test('at level 2 the subclass is gone from the sheet and the menu', async () => {
+      expect(await shown()).toMatchObject({ value: 'College of Lore', disabled: false, sheet: true });
+      await typeLevel(2);
+      expect(await shown()).toEqual({ value: '', disabled: true, sheet: false, problem: false });
+    });
+
+    test('and back at level 3 it returns', async () => {
+      await typeLevel(3);
+      expect(await shown()).toEqual({ value: 'College of Lore', disabled: false, sheet: true, problem: false });
+      expect(stateOf(page.url()).classes[0].subclass).toBe('College of Lore');
+    });
+
+    test('no script errors', () => expect(errors).toEqual([]));
+  });
+
+  describe('a full choice', () => {
+    // A choice that's full greys out its other boxes, and unticking one
+    // opens them again: a Rogue's skills (three of four chosen, then the
+    // fourth), and a Bard's cantrips, all chosen, which grey out the other
+    // cantrips but none of the spells. The counts are the engine's.
+    const rogue = { species: 'Human', size: 'Medium', background: 'Sage', classes: [{ class: 'Rogue', level: 3, subclass: 'Thief' }], skills: { Rogue: ['Acrobatics', 'Stealth', 'Deception'] } };
+    const bard = { species: 'Human', size: 'Medium', background: 'Sage', classes: [{ class: 'Bard', level: 3, subclass: 'College of Lore' }] };
+    const skills = rules(rogue).choices.find(c => c.key === 'Rogue'), spells = rules(bard).spellChoices.find(c => c.key === 'Bard');
+    bard.spells = { Bard: spells.list.filter(sp => sp.level === 0).slice(0, spells.cantrips).map(sp => sp.name) };
+    const boxes = (page, prefix) => page.$$eval(`input[data-key^="${prefix}"]`, bs => bs.map(b => ({ name: b.value, checked: b.checked, disabled: b.disabled, held: b.hasAttribute('data-held'), level: b.dataset.level })));
+    const unpicked = bs => bs.filter(b => !b.checked && !b.held);
+
+    test('the last skill greys the rest out, and unticking one opens them', async () => {
+      const { page, errors, close } = await open(link(rogue), size);
+      try {
+        await page.waitForSelector('[data-key="skills-Rogue-Insight"]');
+        expect(skills.count).toBe(4);
+        expect(unpicked(await boxes(page, 'skills-Rogue-')).some(b => b.disabled)).toBe(false);
+        await page.click('[data-key="skills-Rogue-Insight"]');
+        const full = await boxes(page, 'skills-Rogue-');
+        expect(full.filter(b => b.checked).length).toBe(skills.count);
+        expect(unpicked(full).length).toBeGreaterThan(0);
+        expect(unpicked(full).every(b => b.disabled)).toBe(true);
+        await page.click('[data-key="skills-Rogue-Stealth"]');
+        expect(unpicked(await boxes(page, 'skills-Rogue-')).some(b => b.disabled)).toBe(false);
+        expect(errors).toEqual([]);
+      } finally { await close(); }
+    });
+
+    test('full cantrips grey out the other cantrips, not the spells', async () => {
+      const { page, errors, close } = await open(link(bard), size);
+      try {
+        await page.waitForSelector('input[data-key^="spell-Bard-"]');
+        const all = await boxes(page, 'spell-Bard-'), cantrips = all.filter(b => b.level === '0'), leveled = all.filter(b => b.level !== '0');
+        expect(cantrips.filter(b => b.checked).length).toBe(spells.cantrips);
+        expect(unpicked(cantrips).length).toBeGreaterThan(0);
+        expect(unpicked(cantrips).every(b => b.disabled)).toBe(true);
+        expect(leveled.length).toBeGreaterThan(0);
+        expect(leveled.some(b => b.disabled)).toBe(false);
+        expect(errors).toEqual([]);
+      } finally { await close(); }
+    });
+  });
+
   describe('Start again', () => {
     // A build with rolled hit points; starting again must put them back to the
     // fixed default, along with everything else.
