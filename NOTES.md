@@ -3349,3 +3349,25 @@ helper, `capped`, does it for all of them, mastery included.
 and fails without either fix (the subclass stays; the `Cantrips` error
 returns); another ticks a Rogue's fourth skill and fills a Bard's cantrips, and
 fails with the helper switched off.
+
+### 7.11.3 — The sheet on paper
+
+**The builder prints as a character sheet.** In print, the sheet is set the way
+the book's own pregen sheets are: who they are, the six abilities in boxes
+(modifier large, score and save under it), the fight's numbers in boxes with
+the attacks, the skills in three columns, then every section in two columns at
+9 pt, folds open without their markers, short sections kept whole. It is the
+screen sheet's own markup restyled for paper, so the two can't drift. A level
+20 Revelator prints on 12 pages, from 26 in Chrome and 31 in Firefox.
+
+**No blank first page in Firefox.** The page around the builder is a grid on
+screen; Firefox moved the whole sheet, a grid item it couldn't split, to page
+2. In print it is a plain block.
+
+**Held.** A print test checks that no ancestor of the sheet is a grid or flex
+box, the page-one order, open folds without markers, and text at the sheet's
+size; four of its checks fail against the old print styles. The browser tests'
+connections now attach only to their own context's pages: a connection
+attached to every page cleared other tests' emulated media when it detached,
+which reset this test's print medium in two of two full runs, and none of two
+since.

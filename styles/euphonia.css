@@ -884,7 +884,10 @@ fieldset[data-touched] .b-problem, .b-problem.is-broken { color: var(--signal-te
   body { background: var(--print-paper); color: var(--print-ink); }
   a, footer, footer.legal h2, .note, ul.catalog .n, ul.catalog .e { color: var(--print-ink); }
   .skip-link, .euphonia-aside, .ribbon, footer.legal > p:first-child, .map-globe, .map-help { display: none; }
+  /* Plain blocks on paper: Firefox moves a grid item it can't fit whole
+     to the next page, which left the builder's first page blank. */
   .map-stage, .euphonia-top { height: auto; min-height: 0; }
+  .euphonia-top { display: block; }
   .euphonia-tabs { display: none; }
   /* With the builder open, the sheet is the page: its details open, its
      ink dark. */
@@ -899,4 +902,74 @@ fieldset[data-touched] .b-problem, .b-problem.is-broken { color: var(--signal-te
      edge, now the sheet has no padding to bleed it into. */
   :root[data-ornament][data-tab=builder] .sheet::before { margin: 0 0 1rem; print-color-adjust: exact; }
   ul.catalog li, header.masthead, footer { border-color: var(--print-rule); }
+
+  /* The sheet as a printed character sheet, in the book's own pregen
+     sheets' order of things: who, the six abilities in boxes, the numbers a
+     fight asks for in boxes, then everything else in two columns, set
+     small, every fold open and nothing split that reads as one. */
+  @page { size: letter; margin: 0.45in; }
+  [data-tab=builder] .sheet { font-size: 9pt; line-height: 1.32; }
+  [data-tab=builder] .sheet-head h2 { font-size: 17pt; margin: 0; }
+  [data-tab=builder] .sheet-head p { font-size: 10pt; margin: 0.1rem 0 0; }
+  [data-tab=builder] .sheet-head .sheet-level { font-size: 8.5pt; padding: 0; }
+  [data-tab=builder] .sheet-block { margin: 0.9rem 0 0; }
+  [data-tab=builder] .sheet-block h3 { font-size: 10.5pt; margin: 0 0 0.3rem; break-after: avoid; }
+  [data-tab=builder] .sheet-block h4 { font-size: 9.5pt; margin: 0.5rem 0 0.2rem; break-after: avoid; }
+  [data-tab=builder] .sheet :is(table, .sheet-skills, .sheet-attacks, .sheet-plain, .sheet-facts, .sheet-casting, .sheet-spell-list, .sheet-items, .sheet-gear, .sheet-columns) { font-size: inherit; }
+  [data-tab=builder] .sheet :is(th, td) { padding: 0.1rem 0.6rem 0.1rem 0; }
+  /* An ability a box: its name, its modifier large, its score and save. */
+  [data-tab=builder] .sheet-abilities { width: 100%; margin: 0; }
+  [data-tab=builder] .sheet-abilities thead { display: none; }
+  [data-tab=builder] .sheet-abilities tbody { display: grid; grid-template-columns: repeat(6, 1fr); gap: 0.35rem; }
+  [data-tab=builder] .sheet-abilities tr { display: flex; flex-direction: column; align-items: center; border: 1px solid var(--print-rule); padding: 0.25rem 0.2rem; break-inside: avoid; }
+  [data-tab=builder] .sheet-abilities :is(th, td) { border: 0; padding: 0; text-align: center; }
+  [data-tab=builder] .sheet-abilities th { font-size: 7.5pt; letter-spacing: 0.06em; font-variant-caps: all-small-caps; font-weight: 600; }
+  [data-tab=builder] .sheet-abilities td:nth-child(3) { order: -1; font-size: 15pt; line-height: 1.15; font-weight: 600; }
+  [data-tab=builder] .sheet-abilities th { order: -2; }
+  [data-tab=builder] .sheet-abilities td:nth-child(2) { font-size: 8pt; }
+  [data-tab=builder] .sheet-abilities td:nth-child(4)::before { content: 'save '; }
+  [data-tab=builder] .sheet-abilities td:nth-child(4) { font-size: 7.5pt; }
+  [data-tab=builder] .sheet-khipu svg { max-height: 0.6in; width: auto; }
+  [data-tab=builder] .sheet-stats { grid-template-columns: repeat(auto-fit, minmax(0.85in, 1fr)); gap: 0.35rem; margin: 0 0 0.5rem; }
+  [data-tab=builder] .sheet-stat { padding: 0.2rem 0.3rem; break-inside: avoid; }
+  [data-tab=builder] .sheet-stat dt { font-size: 7pt; font-variant-caps: all-small-caps; letter-spacing: 0.06em; }
+  [data-tab=builder] .sheet-stat dd { font-size: 13pt; }
+  /* A term runs in ahead of what it says. */
+  [data-tab=builder] .sheet-facts dt { display: inline; font-weight: 600; margin: 0; }
+  [data-tab=builder] .sheet-facts dt::after { content: '.'; }
+  [data-tab=builder] .sheet-facts dd { display: inline; margin: 0 0 0 0.25em; }
+  [data-tab=builder] .sheet-facts dd::after { content: ''; display: block; margin-bottom: 0.15rem; }
+  /* Each section after the abilities runs in two columns, as a whole, so a
+     short entry stays in one; its heading, boxes and tables span them. The
+     skills set in three. */
+  [data-tab=builder] .sheet-block:not(:has(> .sheet-abilities)) { columns: 2; column-gap: 0.3in; }
+  [data-tab=builder] .sheet-block > :is(h3, .sheet-stats, .sheet-slots, .sheet-placement, .sheet-skills) { column-span: all; }
+  [data-tab=builder] .sheet-skills { columns: 3; column-gap: 0.3in; break-inside: avoid; }
+  [data-tab=builder] .sheet :is(.sheet-ability, .sheet-mark, .sheet-source) { font-size: 0.85em; }
+  [data-tab=builder] .sheet .sheet-quiet { font-size: 0.88em; }
+  /* The skills come up beside the fight, where a printed sheet keeps
+     them: who, their background, the abilities, the fight, the skills,
+     then the rest in the screen's order. */
+  [data-tab=builder] .sheet { display: flex; flex-direction: column; }
+  [data-tab=builder] .sheet > * { order: 5; }
+  [data-tab=builder] .sheet::before { order: -1; }
+  [data-tab=builder] .sheet > .sheet-head { order: 0; }
+  [data-tab=builder] .sheet > .sheet-head + .sheet-block { order: 1; }
+  [data-tab=builder] .sheet > .sheet-block:has(> .sheet-abilities) { order: 2; }
+  [data-tab=builder] .sheet > .sheet-block:has(> .sheet-stats) { order: 3; }
+  [data-tab=builder] .sheet > .sheet-block:has(> .sheet-skills) { order: 4; }
+  [data-tab=builder] .sheet-facts > dd { break-inside: avoid; }
+  /* A section with no folds is short, and kept whole: Chrome won't hold a
+     spanning heading to what follows it. The fight runs long with its
+     attacks, and kept whole it cost a level 20 sheet two pages. */
+  [data-tab=builder] .sheet-block:not(:has(details, > .sheet-stats)) { break-inside: avoid; }
+  [data-tab=builder] .sheet :is(.sheet-attacks li, .sheet-stat, .sheet-skills li, .sheet-plain li) { break-inside: avoid; }
+  /* A fold prints open, its title run in bold without the marker. */
+  [data-tab=builder] .sheet summary { list-style: none; font-weight: 600; break-after: avoid; }
+  [data-tab=builder] .sheet summary::-webkit-details-marker { display: none; }
+  [data-tab=builder] .sheet details { padding: 0.15rem 0; }
+  [data-tab=builder] .sheet details > div { padding: 0.1rem 0 0; font-size: inherit; }
+  [data-tab=builder] .sheet :is(.b-note, .sheet-placement, .sheet-spell-head, .sheet-note) { font-size: 8pt; }
+  [data-tab=builder] .sheet details p { margin: 0 0 0.25rem; }
+  [data-tab=builder] .sheet-credit { margin-top: 0.8rem; font-size: 7pt; }
 }

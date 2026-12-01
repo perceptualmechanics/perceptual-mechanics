@@ -26,9 +26,17 @@ const AXE = readFileSync(createRequire(import.meta.url).resolve('axe-core/axe.mi
 // It waits only for the load event: the page's own scripts have run by then,
 // and every test then waits for the state it checks. (Waiting for the network
 // to go quiet as well cost at least half a second an open.)
+//
+// Each test's connection attaches only to its own context's targets. By
+// default a connection attaches to every page in the browser, and when it
+// detaches Chrome clears the emulation it may have touched there: under a
+// full run, other tests' comings and goings reset a page's emulated print
+// medium mid-test.
 export async function open(path, size, { media = [], storage = {} } = {}) {
-  const chrome = await puppeteer.connect({ browserWSEndpoint: inject('chrome') });
+  let mine;
+  const chrome = await puppeteer.connect({ browserWSEndpoint: inject('chrome'), targetFilter: t => t.type() === 'browser' || (mine !== undefined && t.browserContext()?.id === mine) });
   const context = await chrome.createBrowserContext();
+  mine = context.id;
   const page = await context.newPage();
   // Media features to pretend, e.g. [{ name: 'prefers-reduced-motion', value: 'reduce' }].
   if (media.length) await page.emulateMediaFeatures(media);
