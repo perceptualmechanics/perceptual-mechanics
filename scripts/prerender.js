@@ -9,7 +9,6 @@ import { fragments } from '../src/scenes/sphere/sphere.text.js';
 import { libraryItems, cdRackItems } from '../src/scenes/library/library.text.js';
 import { PIECES as theaterPieces } from '../src/scenes/theater/theater.text.js';
 import { ORRERY } from '../src/scenes/orrery/orrery.text.js';
-import { EPIGRAPH_PRIMARY, EPIGRAPH_SECONDARY, BOUNCES } from '../src/scenes/beamline/beamline.text.js';
 import {
   ELEMENTS, ELEMENT_BY_KEY, ALL_LINES, BALMER_LIMIT, RYDBERG_H, AUDIO_DIVISOR,
   SOURCES as APOLLO_SOURCES, SOLAR_MIXTURE, FRAUNHOFER,
@@ -74,7 +73,7 @@ function lines(text) {
 // in .htaccess's style-src).
 export const PAGE_STYLE = fs.readFileSync(new URL('../styles/page.css', import.meta.url), 'utf8');
 
-export const PAGE_STYLE_SHA256 = 'sha256-w0NjfRopbzxtRWwZe5YNL9Hc9YqKRbjw6//gEPJeCSE=';
+export const PAGE_STYLE_SHA256 = 'sha256-WL7ZCmoRcOt+QYERmstUgDdgmpjJ5r7IbI+vpyyNsCM=';
 
 function page({ slugPath, title, description, sceneKey, sceneName, lede, bodyHtml, jsonLd }) {
   const url = `${ORIGIN}/text/${slugPath ? slugPath + '/' : ''}`;
@@ -295,26 +294,6 @@ ${ORRERY.note.split(/\n\s*\n/).map(p => `<p>${lines(p.trim())}</p>`).join('\n')}
   };
 }
 
-function buildBeamline() {
-  const body = `<article class="piece">
-<blockquote class="epigraph">
-<p>${esc(EPIGRAPH_PRIMARY)}</p>
-<p>${esc(EPIGRAPH_SECONDARY)}</p>
-</blockquote>
-${BOUNCES.map((b, i) => `<h2 id="p${b.id}">Station ${i + 1}</h2>\n${pieceLink('beamline', b.id, 'Beamline')}\n<p>${lines(b.text)}</p>`).join('\n')}
-</article>`;
-  return {
-    slugPath: 'beamline',
-    title: 'Beamline',
-    description: 'A vessel travelling a glowing rail across a night wilderness, found text surfacing at ten stations along it — the piece staged in Beamline.',
-    sceneKey: 'beamline', sceneName: 'Beamline',
-    lede: `<p>In <strong>Beamline</strong> a small vessel travels a glowing rail across a night wilderness, and this text surfaces at each of the ten stations strung along it.</p>
-<p>Here it is as one continuous piece, epigraph first.</p>`,
-    bodyHtml: body,
-    jsonLd: creativeWork('Beamline', 'Found text staged across ten stations on a rail.', 'beamline'),
-  };
-}
-
 
 function buildApollo() {
   const hz = nm => wavelengthToHz(nm).toFixed(1);
@@ -489,7 +468,7 @@ ${PSY_SOURCES.map(s => `<li><span class="t">${esc(s.label)}</span>
 
 <h2 id="sources">Where the sentences come from</h2>
 ${sourceList}
-<p>Two scenes are absent, and that is a fact about them rather than an omission. <strong>Harmonics</strong> publishes no writing of its own &mdash; it is a view of the connections between the other scenes. <strong>Outside</strong> publishes five power-source names and two origin labels, none of which are sentences.</p>
+<p>Four scenes are absent, and that is a fact about them rather than an omission. <strong>Harmonics</strong> publishes no writing of its own &mdash; it is a view of the connections between the other scenes. <strong>Outside</strong> publishes five power-source names and two origin labels, none of which are sentences. <strong>Medium</strong> spells its words live, letter by letter, and keeps none. <strong>Beamline</strong> is rails and traffic, and has no words at all.</p>
 <p class="note">The piece column is still counted and still true, and it no longer divides anything in the object. It was the middle rank the branch was built on. It is left here because it is a real fact about the corpus, not because the geometry uses it.</p>
 
 <h2 id="sentences">Where a sentence ends</h2>
@@ -790,7 +769,7 @@ ${pages.map(p => `  <li><a href="/text/${p.slugPath}/">${esc(p.title)}</a><span 
 export function prerender(outDir) {
   const pages = [
     buildScroll(), buildPoems(), buildFragments(),
-    buildTheater(), buildOrrery(), buildBeamline(), buildLibrary(),
+    buildTheater(), buildOrrery(), buildLibrary(),
     buildApollo(), buildPsyshell(), buildMedium(), buildQuiz(),
   ];
   const all = [buildIndex(pages), ...pages];

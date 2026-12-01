@@ -1,61 +1,5 @@
 
 export const RESONANCES = [
-  {
-    id: 1,
-    basis: 'verbatim',
-    a: { scene: 'sphere', id: 14 },
-    b: { scene: 'beamline', id: 5 },
-    rationale: 'Identical text: "here are harps, here are superstrings" opens the same passage in both pieces.',
-    status: 'approved',
-  },
-  {
-    id: 2,
-    basis: 'verbatim',
-    a: { scene: 'sphere', id: 14 },
-    b: { scene: 'beamline', id: 6 },
-    rationale: 'Identical text, two spans: "pluck at them both, send me vibrating, harmonics echoing at mathematically precise points" and "my own bow waits to be bent" — the same passage continuing, split by an ellipsis in Beamline that Sphere carries in full.',
-    status: 'approved',
-  },
-  {
-    id: 3,
-    basis: 'verbatim',
-    a: { scene: 'sphere', id: 14 },
-    b: { scene: 'beamline', id: 9 },
-    rationale: 'Identical text: "Seven-colored, prisms, starlight..." — the shortest of the shared spans (4 words), confirmed by direct reading rather than the mechanical scan\'s 5-word threshold, but the same source passage as #1/#2/#6.',
-    status: 'approved',
-  },
-  {
-    id: 4,
-    basis: 'verbatim',
-    a: { scene: 'sphere', id: 14 },
-    b: { scene: 'beamline', id: 10 },
-    rationale: 'Identical text: "Vibrating at a different frequency. Harmonics, tuning." closes the same passage in both pieces.',
-    status: 'approved',
-  },
-  {
-    id: 5,
-    basis: 'verbatim',
-    a: { scene: 'sphere', id: 11 },
-    b: { scene: 'beamline', id: 7 },
-    rationale: 'Identical text: "Microscopic lightning tetrahedrons shimmering in air for half a second and then phasing out" opens the same passage in both pieces.',
-    status: 'approved',
-  },
-  {
-    id: 6,
-    basis: 'verbatim',
-    a: { scene: 'sphere', id: 11 },
-    b: { scene: 'beamline', id: 8 },
-    rationale: 'Identical text: "union of heaven and earth, union of thought and action, union of spark and fusion, the blend, the soul and psyche, the divine fire" closes the same passage in both pieces — 24 words, the longest exact match found anywhere in the corpus.',
-    status: 'approved',
-  },
-  {
-    id: 7,
-    basis: 'verbatim',
-    a: { scene: 'sphere', id: 15 },
-    b: { scene: 'beamline', id: 1 },
-    rationale: 'Identical text, 23 words: "every solid-state hum of vacuum tubes warming up the channel of electrons, glowing orange-red on the back of the CD cover" — found by the mechanical scan, missed in the first read-through despite being nearly as long an exact match as the id-11/id-7 pair above.',
-    status: 'approved',
-  },
 
   {
     id: 8,
@@ -79,14 +23,6 @@ export const RESONANCES = [
     a: { scene: 'sphere', id: 1 },
     b: { scene: 'orbiter', id: 6 },
     rationale: 'Both pieces reach for the same uncommon word, "boneyard," for the same kind of image: a resting place for what\'s dead that becomes the site of transformation into something else. Flagged explicitly: this is a single shared word, not a shared phrase — real, but weaker evidence than the other connotative rows here, worth Scott\'s own judgment on whether a one-word echo is meaningful or coincidental.',
-    status: 'approved',
-  },
-  {
-    id: 11,
-    basis: 'connotative',
-    a: { scene: 'orbiter', id: 8 },
-    b: { scene: 'beamline', id: 2 },
-    rationale: 'Both use optics — mirrors and light specifically — as the vocabulary for a person becoming physically/emotionally overtaken by another: "The Lovers"\' "hall of mirrors... physics has a heart all its own" against Beamline\'s "I\'m the lasing medium... THE MIRROR — the fucking mirror isn\'t letting anything out." No shared wording, same image system.',
     status: 'approved',
   },
   {
@@ -275,14 +211,6 @@ export const RESONANCES = [
     status: 'approved',
   },
   {
-    id: 35,
-    basis: 'connotative',
-    a: { scene: 'beamline', id: 2 },
-    b: { scene: 'library', id: 127 },
-    rationale: 'Beamline\'s bounce 2 is drawn from Storyline.doc, dated 9/30–10/1/2003 (per beamline.text.js\'s own header) — the same document the library\'s Neuromancer note quotes directly: "I cannot use the word matrix anymore, fuck you very much, Wachowski Brothers," cited as evidence of "Scott\'s own 2003 cosmology-in-progress." Bounce 2\'s "we\'re grasping our way towards an analogy... the fucking mirror isn\'t letting anything out" is that same 2003 project in motion — reaching for original vocabulary (lasing medium, focusing mirror) rather than the borrowed word the library note says he\'d already rejected.',
-    status: 'approved',
-  },
-  {
     id: 36,
     basis: 'connotative',
     a: { scene: 'scroll', id: 8 },
@@ -371,14 +299,6 @@ export const RESONANCES = [
     status: 'approved',
   },
 
-  {
-    id: 47,
-    basis: 'connotative',
-    a: { scene: 'orbiter', id: 4 },
-    b: { scene: 'beamline', id: 5 },
-    rationale: 'Raise a Glass\'s "the glass resonated, the Brownian motion harmonized with a frequency echoed by angels" lands in the same vocabulary as the verbatim harps/superstrings cluster above (rows 1–2, also sourced through Beamline\'s bounce 5) — independently, no shared source text, just the same resonance/vibration register reached for from a different poem entirely.',
-    status: 'approved',
-  },
   {
     id: 48,
     basis: 'connotative',

@@ -29,7 +29,6 @@ export const CORPUS_SOURCES = [
   { key: 'library', read: m => m.libraryItems.filter(i => i.excerpt).map(i => [i.excerpt]) },
   { key: 'orbiter', read: m => m.poems.map(p => p.stanzas) },
   { key: 'apollo', read: m => m.ELEMENTS.map(e => [e.character, e.note]) },
-  { key: 'beamline', read: m => [[m.EPIGRAPH_PRIMARY, m.EPIGRAPH_SECONDARY], ...m.BOUNCES.map(b => [b.text])] },
   { key: 'orrery', read: m => [[m.ORRERY.note]] },
   { key: 'butterfly', read: m => [[m.BUTTERFLY.text]] },
   { key: 'quiz', read: m => [m.PREAMBLE, m.ITEMS.map(i => i.text)] },

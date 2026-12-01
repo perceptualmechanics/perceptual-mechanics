@@ -3220,3 +3220,61 @@ screens down, until it's near. A browser test holds both and failed on
 at 1440x900@2 and 390x844@3, idle and under wheel scrolling: script per frame
 3.1 ms median on a desktop in Chrome and 2.3 on a phone, against 3.1 and 2.6
 for 7.9.1; Firefox 3.0 and 2.0, as before.
+
+### 7.11.0 — Beamline becomes a thing to watch
+
+**The text goes, from the whole project.** Scott: the lines were always the
+weakest. The ten station passages and two epigraphs, their labels, reading
+panel, jump list and live region leave the scene, and `beamline.text.js` is
+deleted. Out of the graph with them: 10 of Harmonics' 64 resonances (all 7
+verbatim rows were Beamline pairs, so 54 connotative remain; the rest keep
+their ids, so every "row N" a rationale cites still points where it did), the
+corpus (3264 to 3244 sentences), the colophon, verify-links, -resonances and
+-counts, and `/text/beamline/` (eleven reading pages now; Beamline joins
+`TEXT_EXEMPT`). The psyshell page's absent scenes said "two" while `ABSENT`
+listed three; it names all four now.
+
+**The rail becomes a network.** The original line, waypoints untouched, is the
+trunk; three loops of way-stations branch off it at their own heights, and four
+lines climb to summits on the far peaks: 22 nodes, 24 edges, 4,584 units of
+rail against the trunk's 788. Branches are laid, not placed: control points
+every 42 units (the trunk's own spacing) are lifted until every sample clears
+the ground by the trunk's closest pass, 6.48, computed from it. Seating the
+summits found a terrain fault: a peak's jag depends on direction all the way
+to its centre, so the apex reads 97.9 at the exact centre and 156.9 a hair
+west. Each gate now sits above the highest ground under its footprint.
+
+**Traffic.** Seven vessels, each on its own Lévy flight through the graph: a
+step crosses junctions, picks a way at random, and ends at a station a third
+of the time it passes one, where the vessel rests 2 to 6 seconds while the
+station lights. Summits always hold a vessel before it turns back. Each vessel
+seeds Life in the cells it passes over, near tier and far, and the ground
+grows from where traffic has been. Vessels glow white-hot so they read on
+emerald rail.
+
+**Slow change.** A 12-minute cycle, placed by the wall clock so a second visit
+lands elsewhere in it, sets Life's pace (0.6x to 1.5x), how long vessels rest
+(up to 3x when quiet), and the grid's and sky light's strength (0.8x to 1.2x).
+Left alone, the camera climbs 0.3 rad above the opening's ground-level view
+and settles back every 150 s, and drifts back to that path over about a
+minute after a drag. Under reduced motion the camera holds, vessels arrive by
+hops, and the cycle, which moves only light, still runs.
+
+**Cheaper per rail, and the light flows.** All lines are one tube per layer,
+three draw calls for the network. The core's liquid-light texture was mapped
+around the tube, so its "flow" turned in place; it now runs along the rail.
+Stations share their geometry, vessels share theirs, and one glow texture
+serves every halo sprite and point cloud, where each made its own.
+
+**Held.** Every gate the text touched failed first and was answered: the
+corpus count, psyshell's ABSENT, the text-page exemption, the page style's CSP
+hash, the stated page count. The line layer throws if a branch can't clear the
+ground, and did, on the summit fault above. axe is clean at 1440 and 390; four
+close-and-reopen cycles leave the same canvases and contexts as 7.10.1.
+Frames hold 60 at 1440x900@2 and 390x844@3, idle, orbiting and zooming: Chrome
+16.7 ms median gaps, p95 within 16.8, script 1.0-1.1 ms median against
+0.5-1.0 before; Firefox's 120 Hz window 8.3 ms median, p95 within 9.8 against
+9.0. On the landing, with Firefox timers at full precision, the new tile costs
+nothing measurable (idle 5.4-5.7 ms against 5.3-5.6). Scrolling is 0.5 ms
+dearer, and the old scene moved to the watch shelf alone is as dear: the tile's
+new row, not the scene.

@@ -6,18 +6,17 @@ import * as sphere from '../sphere/sphere.text.js';
 import * as library from '../library/library.text.js';
 import * as orbiter from '../orbiter/orbiter.text.js';
 import * as apollo from '../apollo/apollo.text.js';
-import * as beamline from '../beamline/beamline.text.js';
 import * as orrery from '../orrery/orrery.text.js';
 import * as butterfly from '../butterfly/butterfly.text.js';
 import * as quiz from '../quiz/quiz.text.js';
 
-const MODULES = { scroll, theater, sphere, library, orbiter, apollo, beamline, orrery, butterfly, quiz };
+const MODULES = { scroll, theater, sphere, library, orbiter, apollo, orrery, butterfly, quiz };
 
-const ORDER = ['sphere', 'butterfly', 'scroll', 'theater', 'orbiter', 'orrery', 'library', 'beamline', 'apollo', 'quiz'];
+const ORDER = ['sphere', 'butterfly', 'scroll', 'theater', 'orbiter', 'orrery', 'library', 'apollo', 'quiz'];
 const LABELS = {
   sphere: 'The Sphere', butterfly: 'Chaos Butterfly', scroll: 'Selected Works', quiz: 'Quiz',
   theater: 'The Theater', orbiter: 'Orbiter', orrery: 'The Orrery of Los Feliz',
-  library: 'The Library', beamline: 'Beamline', apollo: 'Apollo',
+  library: 'The Library', apollo: 'Apollo',
 };
 
 const corpus = readCorpus(MODULES);
@@ -42,7 +41,7 @@ export const FILAPIXEL_COUNT = TEXTS.length;
 export const PIECE_COUNT = SOURCES.reduce((a, s) => a + s.pieces, 0);
 export const CORPUS_WORDS = SOURCES.reduce((a, s) => a + s.words, 0);
 
-export const ABSENT = ['harmonics', 'medium', 'outside'];
+export const ABSENT = ['beamline', 'harmonics', 'medium', 'outside'];
 
 {
   const summed = SOURCES.reduce((a, s) => a + s.count, 0);

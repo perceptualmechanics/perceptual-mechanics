@@ -168,7 +168,7 @@ RewriteRule ^euphonia/(.*/)?index\.html$ /euphonia/%1 [L,R=301]
 # scroll.html) moved into real CSS rules/classes.
 #
 # What that audit missed is that this domain serves pages that are not the
-# SPA. The twelve prerendered pages under /text/ each carry one inline
+# SPA. The eleven prerendered pages under /text/ each carry one inline
 # <style> and link no stylesheet at all, on purpose: scripts/prerender.js's
 # page() builds them to render fully even if every other asset on the domain
 # is unreachable. 'self' does not cover an inline block, so from the moment
@@ -236,7 +236,7 @@ RewriteRule ^euphonia/(.*/)?index\.html$ /euphonia/%1 [L,R=301]
 # via a real header, not a <meta> tag, hence delivering this here rather than
 # in index.html.
 <IfModule mod_headers.c>
-  Header set Content-Security-Policy "default-src 'self'; script-src 'self'; style-src 'self' 'sha256-w0NjfRopbzxtRWwZe5YNL9Hc9YqKRbjw6//gEPJeCSE='; font-src 'self'; img-src 'self' data: https://i.ytimg.com https://covers.openlibrary.org; connect-src 'self'; frame-src https://www.youtube-nocookie.com; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'; upgrade-insecure-requests"
+  Header set Content-Security-Policy "default-src 'self'; script-src 'self'; style-src 'self' 'sha256-WL7ZCmoRcOt+QYERmstUgDdgmpjJ5r7IbI+vpyyNsCM='; font-src 'self'; img-src 'self' data: https://i.ytimg.com https://covers.openlibrary.org; connect-src 'self'; frame-src https://www.youtube-nocookie.com; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'; upgrade-insecure-requests"
 </IfModule>
 
 # ─── The other security response headers, 2026-09-01 (4.0) ──────────────────

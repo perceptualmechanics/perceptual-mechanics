@@ -7,7 +7,6 @@
 import { fragments } from '../src/scenes/sphere/sphere.text.js';
 import { poems } from '../src/scenes/orbiter/orbiter.text.js';
 import { scrollPieces } from '../src/scenes/scroll/scroll.text.js';
-import { BOUNCES } from '../src/scenes/beamline/beamline.text.js';
 import { libraryItems, cdRackItems } from '../src/scenes/library/library.text.js';
 import { PIECES as theaterPieces, BEATS as theaterBeats } from '../src/scenes/theater/theater.text.js';
 import { ORRERY } from '../src/scenes/orrery/orrery.text.js';
@@ -38,10 +37,6 @@ function resolveEndpoint(ep) {
       const p = libraryItems.find(f => f.id === ep.id) ?? cdRackItems.find(f => f.id === ep.id);
       const rawText = [p.excerpt, p.note].filter(Boolean).join(' — ') || '(no excerpt/note on this catalog entry)';
       return { title: `Library — "${p.title}" (#${p.id})`, rawText };
-    }
-    case 'beamline': {
-      const p = BOUNCES.find(f => f.id === ep.id);
-      return { title: `Beamline — bounce #${p.id}`, rawText: p.text };
     }
     case 'orrery': {
       return { title: `Orrery — "${ORRERY.name}"`, rawText: ORRERY.note };
@@ -121,9 +116,10 @@ centered on the actual matched text rather than truncated from the start.
 If an excerpt is instead labeled as not matching any rationale quote,
 that's flagged explicitly rather than silently passed off as relevant.
 
-Proposed by two passes: a corpus-wide read across all seven prose/verse
-found-text scenes (sphere, orbiter, library, scroll, beamline, theater,
-orrery) for connotative candidates, and the mechanical scan above for
+Proposed by two passes: a corpus-wide read across what were then seven
+prose/verse found-text scenes (sphere, orbiter, library, scroll, beamline,
+theater, orrery; Beamline's text and its rows have since left the site) for
+connotative candidates, and the mechanical scan above for
 verbatim ones. Butterfly was added afterward, addressed by its single line
 of found text — its own placard title, "Chaos Butterfly in Phase Space,
 2026" — once it was pointed out that the title itself is worth checking

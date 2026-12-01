@@ -3,7 +3,6 @@ import { SCENES, TEXT_EXEMPT } from '../src/scenes/registry.js';
 import { RESONANCES } from '../src/resonances.js';
 import { LINKS } from '../src/links.js';
 import { BEATS as theaterBeats, PIECES as theaterPieces } from '../src/scenes/theater/theater.text.js';
-import { BOUNCES } from '../src/scenes/beamline/beamline.text.js';
 import { FILAPIXEL_COUNT } from '../src/scenes/psyshell/psyshell.text.js';
 import { libraryItems, cdRackItems } from '../src/scenes/library/library.text.js';
 import { pathToFileURL } from 'node:url';
@@ -84,16 +83,6 @@ const CLAIMS = [
     name: 'library CDs',
     value: cdRackItems.length,
     phrases: [/(\S+) CDs\b(?! (?:in the rack|it))/],
-  },
-  {
-    name: "the Beamline's fragments",
-    value: BOUNCES.length,
-    phrases: [/(\S+) fragments total\b/, /all (\S+) bounces\b/, /(\S+) station waypoints\b/],
-  },
-  {
-    name: "the Beamline's found passages",
-    value: new Set(BOUNCES.map(b => b.passage)).size,
-    phrases: [/(\S+) found passages\b/],
   },
   {
     name: 'library films',
