@@ -3327,3 +3327,25 @@ at 1440x900@2 and 390x844@3, idle, orbiting and zooming: Chrome 16.7 ms median
 gaps, p95 within 16.8, script 1.2-1.8 ms median against the original's 1.3-1.6
 in the same runs; Firefox's 120 Hz window 8.3 ms, p95 within 10.2, the same as
 the original.
+
+### 7.11.2 — The builder keeps up
+
+**A subclass leaves with its level.** Taking a College of Lore Bard below level
+3 left the subclass on the sheet and in its (disabled) menu, with a complaint
+under it. The engine now gives a class no subclass below the level that grants
+one; the pick waits in the form and comes back with the level.
+
+**Retyping a level no longer stops the builder.** Clearing the level field
+(level 0 for a moment) or typing past 20 read a class table row that isn't
+there, and every later edit threw until reload. The engine still says what's
+wrong, then builds at the nearest level the class has.
+
+**A full choice greys out the rest.** Skills, tools, Expertise, Beast forms,
+spellbooks and spells now disable their unticked boxes once the count is met,
+as weapon masteries did; cantrips and spells each to their own count. One
+helper, `capped`, does it for all of them, mastery included.
+
+**Held.** A browser test types a Bard 3 down to 2 and back as a person does,
+and fails without either fix (the subclass stays; the `Cantrips` error
+returns); another ticks a Rogue's fourth skill and fills a Bard's cantrips, and
+fails with the helper switched off.

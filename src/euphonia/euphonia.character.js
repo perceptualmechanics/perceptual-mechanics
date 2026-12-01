@@ -584,8 +584,13 @@ export function character(book, state) {
     raise(state.increases, rule.max);
   }
 
-  // The classes, the first the one the character began in.
-  const classes = (state.classes ?? []).map(c => ({ ...c, rules: book.classNamed(c.class) }));
+  // The classes, the first the one the character began in. Below the level
+  // its class grants one, a class has no subclass: one picked earlier is
+  // the form's to keep, for when the level comes back up.
+  const classes = (state.classes ?? []).map(c => {
+    const rules = book.classNamed(c.class);
+    return { ...c, rules, subclass: rules && c.level >= rules.subclassLevel ? c.subclass : '' };
+  });
   for (const c of classes) if (c.class && !c.rules) fail('classes', `There's no class "${c.class}".`);
   const known = classes.filter(c => c.rules);
   if (!known.length) fail('classes', 'Choose a class.');
@@ -593,6 +598,9 @@ export function character(book, state) {
   for (const c of known) if (!(Number.isInteger(c.level) && c.level >= 1)) fail('classes', `Give ${c.class} a level of 1 or more.`);
   const level = known.reduce((n, c) => n + (c.level || 0), 0);
   if (level > MAX_LEVEL) fail('classes', `That's level ${level}; characters go up to ${MAX_LEVEL}.`);
+  // Said, the build goes on at the nearest level its class has (a field
+  // being retyped passes through 0 and 32), so the sheet keeps up.
+  for (const c of known) c.level = Math.min(Math.max(Math.trunc(c.level) || 1, 1), MAX_LEVEL);
   const total = Math.min(Math.max(level, 1), MAX_LEVEL);
   const advancement = book.advancement[total - 1];
 
@@ -614,7 +622,7 @@ export function character(book, state) {
       const sub = c.rules.subclasses.find(s => s.name === c.subclass);
       if (!sub) fail(`subclass:${c.class}`, `Choose a ${c.class} subclass.`);
       else for (const f of sub.features) if (f.level <= c.level) features.push({ class: c.class, subclass: sub.name, level: f.level, name: f.name, text: f.text });
-    } else if (c.subclass) fail(`subclass:${c.class}`, `${c.class} gains a subclass at level ${c.rules.subclassLevel}.`);
+    }
     for (const imp of c.rules.improvements) if (imp.level <= c.level) { improvements.push({ key: `${c.class} ${imp.level}`, class: c.class, ...imp }); reads({ class: c.class, level: imp.level, name: imp.kind }); }
     if (c.level >= c.rules.subclassLevel) reads({ class: c.class, level: c.rules.subclassLevel, name: c.rules.subclassFeature });
   }
@@ -629,7 +637,7 @@ export function character(book, state) {
   for (const c of known) {
     const o = c.rules.choices;
     if (!o) continue;
-    const sub = c.level >= c.rules.subclassLevel ? c.rules.subclasses.find(x => x.name === c.subclass) : null;
+    const sub = c.rules.subclasses.find(x => x.name === c.subclass) ?? null;
     const forgone = sub ? o.forgoes[sub.name] : null;
     const artsOf = x => x.arts.filter(a => a !== forgone);
     const open = o.list.filter(x => x.level <= c.level && (!x.arts.length || artsOf(x).length));
@@ -1665,7 +1673,7 @@ export function character(book, state) {
   // character of its homeland. A rarity no item fits is left for the DM to
   // fill.
   const has = cls => known.some(k => k.class === cls);
-  const subclassOf = cls => known.find(k => k.class === cls && k.level >= k.rules.subclassLevel)?.subclass || null;
+  const subclassOf = cls => known.find(k => k.class === cls)?.subclass || null;
   const memberFor = item => item.members.find(mb => mb.subclass === subclassOf(item.place.class_name)) ?? null;
   const homeland = state.homeland || null;
   const usable = item => (!item.living || item.living.includes(homeland)) && (!item.who || (has(item.who.class) && (!item.who.subclasses || item.who.subclasses.includes(subclassOf(item.who.class))))) && (!item.bound || memberFor(item));

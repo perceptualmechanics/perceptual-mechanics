@@ -636,6 +636,7 @@ fieldset[data-touched] .b-problem, .b-problem.is-broken { color: var(--signal-te
 .b-language > legend { color: var(--text-quiet); font-size: 0.88rem; padding: 0; margin-bottom: 0.3rem; }
 /* A skill the character has without choosing it, in a choice that offers it. */
 .b-checks .is-yours { color: var(--text-dim); }
+.b-checks label:has(> input:disabled) { color: var(--text-dim); }
 .b-facts { display: grid; grid-template-columns: auto 1fr; gap: 0.25rem 0.9rem; margin: 0 0 0.8rem; font-size: 0.9rem; }
 .b-facts dt { color: var(--text-faint); }
 /* A term may have more than one value, so each sits in its own column
