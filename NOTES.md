@@ -3278,3 +3278,52 @@ Frames hold 60 at 1440x900@2 and 390x844@3, idle, orbiting and zooming: Chrome
 nothing measurable (idle 5.4-5.7 ms against 5.3-5.6). Scrolling is 0.5 ms
 dearer, and the old scene moved to the watch shelf alone is as dear: the tile's
 new row, not the scene.
+
+### 7.11.1 — Beamline, grown from the original
+
+**A correction to 7.11.0.** Its network went live before Scott had seen it,
+and it wasn't Beamline: loops crossing at random, four summit lines jabbing
+at the sky, a camera that rose until the fog turned the ground into an even
+green, and vessels that were hard to find. Scott: "this ain't it." 7.11.1
+starts again from the original scene with only the text taken out (a pure
+deletion: 318 lines out, 7 changed, nothing added), and grows it in the
+original's own language. 7.11.0's removal of the text from the rest of the
+site stands.
+
+**Two spurs, and no more.** Each leaves a trunk station along the trunk's own
+heading for 40 units, so it branches at a shallow angle, then sweeps wide at
+the trunk's low heights to a gate of its own: one off the mountain station S3
+to the southeast (295 units), one off S5 to the north around the ridge
+(315). Each turns no tighter than 1.6° per unit (the trunk's sharpest is
+6.9), clears the ground by at least 8.7 (the trunk's own closest pass is
+6.48), and reaches no farther from the orbit's centre than the trunk does
+(240), so the camera, fitted to the trunk, never flies through one. A third
+line inside that reach could only hook, so there isn't one.
+
+**Traffic.** Five vessels, each on its own Lévy flight: a way chosen at random
+at a junction, back along the rail from a gate. A vessel passing a station
+calls a third of the time and rests 2 to 6 seconds while the station lights;
+over 30 seconds they rested 24% of the time, on all three lines. Each seeds
+Life in the cells it passes over, and the ground grows from there.
+
+**A slow cycle.** Twelve minutes, placed by the wall clock, so a second visit
+lands elsewhere in it: quiet stretches hold vessels up to three times longer
+and run Life at 0.4x the busiest pace. It moves no light; the night is the
+original's.
+
+**The same cost as the original.** The additions first measured about 0.5 ms
+more script per frame in Chrome, and splitting the frame showed it was draw
+calls (41 to 76-80), not the scene's logic (0.1-0.2 ms) and not the five
+vessel lights (one light or five measured the same). All sixteen stations now
+draw as two instanced meshes, each instance carrying its own glow into the
+emissive exactly as `emissiveIntensity` did; each gate's three crystals are
+one mesh; and every line's rail is one mesh per layer, the liquid light's
+per-line repeat baked into its UVs. 38-42 draw calls against the original's
+41, and 2x crops match the original's.
+
+**Held.** Every build gate, the unit tests, axe clean at 1440 and 390, the
+same canvases and contexts across four close-and-reopen cycles. Frames hold 60
+at 1440x900@2 and 390x844@3, idle, orbiting and zooming: Chrome 16.7 ms median
+gaps, p95 within 16.8, script 1.2-1.8 ms median against the original's 1.3-1.6
+in the same runs; Firefox's 120 Hz window 8.3 ms, p95 within 10.2, the same as
+the original.
