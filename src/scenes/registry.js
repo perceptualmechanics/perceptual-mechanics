@@ -77,21 +77,6 @@ export const SCENES = {
                blurb: 'orbiter',
                hint: 'drag to orbit &nbsp;·&nbsp; click a satellite to read a poem &nbsp;·&nbsp; click the nucleus to look inside',
                controls: 'Drag to orbit, click a satellite to read a poem, click the nucleus to look inside.' },
-  beamline:  { shelf: 'read',
-               exportName: 'createBeamline',
-               icon: `
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round">
-        <path d="M2 17.5 C8 19 14 6 22 6.5"/>
-        <path d="M4.64 15.02 L6.59 18.74"/>
-        <path d="M9.83 10.83 L12.67 13.92"/>
-        <path d="M16.46 5.73 L18.39 9.46"/>
-        <circle cx="14.45" cy="9.57" r="2.3" fill="currentColor" stroke="none"/>
-      </svg>`,
-               label: 'beamline',
-               blurb: 'beamline',
-               hint: 'drag to orbit &nbsp;·&nbsp; scroll to zoom &nbsp;·&nbsp; click a station to read',
-               srLive: true,
-               controls: 'Drag to orbit, scroll to zoom, click a station to read.' },
   psyshell:  { shelf: 'read',
                exportName: 'createPsyshell',
                icon: `
@@ -221,6 +206,20 @@ export const SCENES = {
                blurb: 'butterfly',
                hint: 'drag to orbit &nbsp;&middot;&nbsp; scroll to zoom',
                controls: 'Drag to orbit, scroll to zoom.' },
+  beamline:  { shelf: 'watch',
+               exportName: 'createBeamline',
+               icon: `
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M2 17.5 C8 19 14 6 22 6.5"/>
+        <path d="M4.64 15.02 L6.59 18.74"/>
+        <path d="M9.83 10.83 L12.67 13.92"/>
+        <path d="M16.46 5.73 L18.39 9.46"/>
+        <circle cx="14.45" cy="9.57" r="2.3" fill="currentColor" stroke="none"/>
+      </svg>`,
+               label: 'beamline',
+               blurb: 'beamline',
+               hint: 'drag to orbit &nbsp;·&nbsp; scroll to zoom',
+               controls: 'Drag to orbit, scroll to zoom.' },
   quiz:      { shelf: 'play',
                exportName: 'createQuiz',
                icon: `
@@ -258,5 +257,6 @@ export const tileAria  = spec => `${spec.blurb}`;
 export const TEXT_EXEMPT = {
   butterfly: 'Its entire found text is its own placard title, which the scene shows on screen to everyone who opens it. A page would hold that one line and nothing else.',
   harmonics: 'It publishes no text of its own — it is a view of the connections between other scenes, each of which has its own page.',
+  beamline:  'It is wordless: rails, traffic and the life on the ground, with nothing to read.',
   outside:   'It is wordless by design. Its jump list names each petal by its angel and device; the Folk Origins along them and Magi and Psi at the center are unnamed points. There is no passage to publish.',
 };

@@ -8,7 +8,7 @@ Scott has read the rationale for a given row and marked it `approved` in
 `src/resonances.js` (a `rejected` row stays in the data — kept, not deleted —
 so the full discovery pass output stays auditable).
 
-**64 candidates: 7 verbatim, 57 connotative — 64 approved, 0 pending, 0 rejected.**
+**54 candidates: 0 verbatim, 54 connotative — 54 approved, 0 pending, 0 rejected.**
 
 Two different kinds of claim, reviewed differently:
 
@@ -29,9 +29,10 @@ centered on the actual matched text rather than truncated from the start.
 If an excerpt is instead labeled as not matching any rationale quote,
 that's flagged explicitly rather than silently passed off as relevant.
 
-Proposed by two passes: a corpus-wide read across all seven prose/verse
-found-text scenes (sphere, orbiter, library, scroll, beamline, theater,
-orrery) for connotative candidates, and the mechanical scan above for
+Proposed by two passes: a corpus-wide read across what were then seven
+prose/verse found-text scenes (sphere, orbiter, library, scroll, beamline,
+theater, orrery; Beamline's text and its rows have since left the site) for
+connotative candidates, and the mechanical scan above for
 verbatim ones. Butterfly was added afterward, addressed by its single line
 of found text — its own placard title, "Chaos Butterfly in Phase Space,
 2026" — once it was pointed out that the title itself is worth checking
@@ -41,94 +42,13 @@ smaller, defensible list beats a large, noisy one.
 
 ---
 
-## Verbatim (7)
+## Verbatim (0)
 
-### 1. [APPROVED]
-
-**Sphere — "Quiver" (#14)**
-> …ppropriate. A song — How your eyes light up the sky How I loved to tell you why You mean the world to me — keeps me moving past yearning and sorrow and regret. Here are harps, here are superstrings. Pluck at them both, send me vibrating, harmonics echoing at mathematically precise points. The higher the note, the higher the breath. Your breath and mine, s…
-
-**Beamline — bounce #5**
-> Here are harps, here are superstrings.
-
-**Rationale:** Identical text: "here are harps, here are superstrings" opens the same passage in both pieces.
-
----
-
-### 2. [APPROVED]
-
-**Sphere — "Quiver" (#14)**
-> …t up the sky How I loved to tell you why You mean the world to me — keeps me moving past yearning and sorrow and regret. Here are harps, here are superstrings. Pluck at them both, send me vibrating, harmonics echoing at mathematically precise points. The higher the note, the higher the breath. Your breath and mine, swirling, searching for it. A song lost in feedback, when you don't have any other way to en…
-
-**Beamline — bounce #6**
-> Pluck at them both, send me vibrating, harmonics echoing at mathematically precise points... my own bow waits to be bent.
-
-**Rationale:** Identical text, two spans: "pluck at them both, send me vibrating, harmonics echoing at mathematically precise points" and "my own bow waits to be bent" — the same passage continuing, split by an ellipsis in Beamline that Sphere carries in full.
-
----
-
-### 3. [APPROVED]
-
-**Sphere — "Quiver" (#14)**
-> …ack the same target, no bending left or right, no words left except how my red-gold-green heart isn't the same, how my own bow waits to be bent. (Oh, naughty.) Seven-colored, prisms, starlight. All these things, and not you. Vibrating at a different frequency. Harmonics, tuning. Hear the timbre of voice as the chords express themselves. Your sweet vo…
-
-**Beamline — bounce #9**
-> Seven-colored, prisms, starlight...
-
-**Rationale:** Identical text: "Seven-colored, prisms, starlight..." — the shortest of the shared spans (4 words), confirmed by direct reading rather than the mechanical scan's 5-word threshold, but the same source passage as #1/#2/#6.
-
----
-
-### 4. [APPROVED]
-
-**Sphere — "Quiver" (#14)**
-> …pt how my red-gold-green heart isn't the same, how my own bow waits to be bent. (Oh, naughty.) Seven-colored, prisms, starlight. All these things, and not you. Vibrating at a different frequency. Harmonics, tuning. Hear the timbre of voice as the chords express themselves. Your sweet voice.
-
-**Beamline — bounce #10**
-> Vibrating at a different frequency. Harmonics, tuning.
-
-**Rationale:** Identical text: "Vibrating at a different frequency. Harmonics, tuning." closes the same passage in both pieces.
-
----
-
-### 5. [APPROVED]
-
-**Sphere — "Matrices" (#11)**
-> Microscopic lightning tetrahedrons shimmering in air for half a second and then phasing out. Red warm tunnels, waves and bands of cyclonic turbulence. A golden/blue paisley fractal lazily radiating from my star. Your astounding geologic warmth, a fire running through earth, permeating everything. Flashes of telepathy. Union of heaven and earth, union of thought and action, union of spark and fusion, the blend, the soul and psyche, the divine fire. The slow, profound swirl around us.
-
-**Beamline — bounce #7**
-> Microscopic lightning tetrahedrons shimmering in air for half a second and then phasing out...
-
-**Rationale:** Identical text: "Microscopic lightning tetrahedrons shimmering in air for half a second and then phasing out" opens the same passage in both pieces.
-
----
-
-### 6. [APPROVED]
-
-**Sphere — "Matrices" (#11)**
-> Microscopic lightning tetrahedrons shimmering in air for half a second and then phasing out. Red warm tunnels, waves and bands of cyclonic turbulence. A golden/blue paisley fractal lazily radiating from my star. Your astounding geologic warmth, a fire running through earth, permeating everything. Flashes of telepathy. Union of heaven and earth, union of thought and action, union of spark and fusion, the blend, the soul and psyche, the divine fire. The slow, profound swirl around us.
-
-**Beamline — bounce #8**
-> union of heaven and earth, union of thought and action, union of spark and fusion, the blend, the soul and psyche, the divine fire.
-
-**Rationale:** Identical text: "union of heaven and earth, union of thought and action, union of spark and fusion, the blend, the soul and psyche, the divine fire" closes the same passage in both pieces — 24 words, the longest exact match found anywhere in the corpus.
-
----
-
-### 7. [APPROVED]
-
-**Sphere — "Circumstance" (#15)**
-> …own filth. You came in at precisely 2:37:82 P.M. which is where we will mark the beginning. The note chimes here, slice it down to sixteenths, thirty-seconds, every solid-state hum of vacuum tubes warming up the channel of electrons, glowing orange-red on the back of the CD cover. Walking tall on the range, here we go, indestructible soul energies like plutonium discovered and created simultaneously. Where the feathers fall, we just don…
-
-**Beamline — bounce #1**
-> ...every solid-state hum of vacuum tubes warming up the channel of electrons, glowing orange-red on the back of the CD cover.
-
-**Rationale:** Identical text, 23 words: "every solid-state hum of vacuum tubes warming up the channel of electrons, glowing orange-red on the back of the CD cover" — found by the mechanical scan, missed in the first read-through despite being nearly as long an exact match as the id-11/id-7 pair above.
 
 
 ---
 
-## Connotative (57)
+## Connotative (54)
 
 ### 8. [APPROVED]
 
@@ -163,18 +83,6 @@ smaller, defensible list beats a large, noisy one.
 > …he peacock of fire, Beloved me, first born of facewear, Whose elegant touch refines the spun web Into garments of moonsilk, a latticework ladder Ascending from boneyard to Arcadia. / Take this, nail it on the door, and pray they understand.
 
 **Rationale:** Both pieces reach for the same uncommon word, "boneyard," for the same kind of image: a resting place for what's dead that becomes the site of transformation into something else. Flagged explicitly: this is a single shared word, not a shared phrase — real, but weaker evidence than the other connotative rows here, worth Scott's own judgment on whether a one-word echo is meaningful or coincidental.
-
----
-
-### 11. [APPROVED]
-
-**Orbiter — "The Lovers" (#8)**
-> Their fingers, calloused and tired, Still glowed with a magnetic Pull nearly impossible to resist. The hall of mirrors, the floor show, The seeing eye did their best To polarize them, but it seems Physics has a heart all its own.
-
-**Beamline — bounce #2**
-> …er! And me thinking about lasers and whatnot as a useful metaphor – jesus, there's a gem in my heart focusing all this light within and through me – oh my god, I'm the lasing medium…and the laser…no, wait, the light pours through me…and my psyche and mind and body are the medium…and the laser light is that which comes out of me. We're gras…
-
-**Rationale:** Both use optics — mirrors and light specifically — as the vocabulary for a person becoming physically/emotionally overtaken by another: "The Lovers"' "hall of mirrors... physics has a heart all its own" against Beamline's "I'm the lasing medium... THE MIRROR — the fucking mirror isn't letting anything out." No shared wording, same image system.
 
 ---
 
@@ -456,18 +364,6 @@ Our investigation into Peter Hight is pending, but from all appearances he appea
 
 ---
 
-### 35. [APPROVED]
-
-**Beamline — bounce #2**
-> …ing medium…and the laser…no, wait, the light pours through me…and my psyche and mind and body are the medium…and the laser light is that which comes out of me. We're grasping our way towards an analogy, but jumping jesus…this could be something…and my third eye is the focusing mechanism – THE MIRROR – the fucking mirror isn't letting anything out
-
-**Library — "Neuromancer" (#127)**
-> The sky above the port was the color of television, tuned to a dead channel.
-
-**Rationale:** Beamline's bounce 2 is drawn from Storyline.doc, dated 9/30–10/1/2003 (per beamline.text.js's own header) — the same document the library's Neuromancer note quotes directly: "I cannot use the word matrix anymore, fuck you very much, Wachowski Brothers," cited as evidence of "Scott's own 2003 cosmology-in-progress." Bounce 2's "we're grasping our way towards an analogy... the fucking mirror isn't letting anything out" is that same 2003 project in motion — reaching for original vocabulary (lasing medium, focusing mirror) rather than the borrowed word the library note says he'd already rejected.
-
----
-
 ### 36. [APPROVED]
 
 **Scroll — "The Calamity" (#8)**
@@ -597,18 +493,6 @@ Our investigation into Peter Hight is pending, but from all appearances he appea
 > (no excerpt/note on this catalog entry)
 
 **Rationale:** Alex and Jeff's drunk 3am bit — "I want to be God Emperor of the planet" / "And what does that make me?" / "Goddess Empress" — is played entirely for laughs, but it's structurally the same fantasy Nobilis builds an entire game around, per the library's note: "players anchor a Power — Death, the Sun, Entropy itself — into a human vessel." One is a joke two friends make up on a couch; the other is a whole rules system for taking the same joke seriously.
-
----
-
-### 47. [APPROVED]
-
-**Orbiter — "Raise a Glass" (#4)**
-> …ork is undamaged. No coat of paint needs to be reapplied. / Carpenters and chanteuses occupy the middle lodge. The sickly-sweet liquid was brought before them, the glass resonated, the Brownian motion harmonized with a frequency echoed by angels. Nothing bubbled over, thank Goodness. / Distilled, concentrated, a single drop dabbed into either eye, this project thrust back into azure-blue and bumblebee,…
-
-**Beamline — bounce #5**
-> Here are harps, here are superstrings.
-
-**Rationale:** Raise a Glass's "the glass resonated, the Brownian motion harmonized with a frequency echoed by angels" lands in the same vocabulary as the verbatim harps/superstrings cluster above (rows 1–2, also sourced through Beamline's bounce 5) — independently, no shared source text, just the same resonance/vibration register reached for from a different poem entirely.
 
 ---
 

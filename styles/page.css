@@ -50,8 +50,8 @@
   .meta { color: #8c8377; font-size: 0.8rem; letter-spacing: 0.08em; margin: 0 0 1.3rem; }
   /* .note is one look worn by two different things, and the markup says
      which is which. An editorial caveat in this site's own voice is a
-     p.note; a passage quoted from outside the document — Beamline's
-     two found epigraphs, Psyshell's manuscript source — is a blockquote,
+     p.note; a passage quoted from outside the document — Medium's
+     epigraph, Psyshell's manuscript source — is a blockquote,
      .epigraph or .note, and wears the same rule. Its margin also replaces
      blockquote's user-agent one, since the border-left is doing the
      setting-apart. */

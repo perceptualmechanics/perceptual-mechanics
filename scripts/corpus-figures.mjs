@@ -12,12 +12,11 @@ import * as sphere from '../src/scenes/sphere/sphere.text.js';
 import * as library from '../src/scenes/library/library.text.js';
 import * as orbiter from '../src/scenes/orbiter/orbiter.text.js';
 import * as apollo from '../src/scenes/apollo/apollo.text.js';
-import * as beamline from '../src/scenes/beamline/beamline.text.js';
 import * as orrery from '../src/scenes/orrery/orrery.text.js';
 import * as butterfly from '../src/scenes/butterfly/butterfly.text.js';
 import * as quiz from '../src/scenes/quiz/quiz.text.js';
 
-const MODULES = { scroll, theater, sphere, library, orbiter, apollo, beamline, orrery, butterfly, quiz };
+const MODULES = { scroll, theater, sphere, library, orbiter, apollo, orrery, butterfly, quiz };
 const corpus = readCorpus(MODULES);
 const flat = flatSentences(corpus);
 

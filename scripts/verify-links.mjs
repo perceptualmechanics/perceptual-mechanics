@@ -2,7 +2,6 @@
 import { fragments } from '../src/scenes/sphere/sphere.text.js';
 import { poems } from '../src/scenes/orbiter/orbiter.text.js';
 import { scrollPieces } from '../src/scenes/scroll/scroll.text.js';
-import { BOUNCES } from '../src/scenes/beamline/beamline.text.js';
 import { libraryItems, cdRackItems } from '../src/scenes/library/library.text.js';
 import { PIECES as theaterPieces } from '../src/scenes/theater/theater.text.js';
 import { ORRERY } from '../src/scenes/orrery/orrery.text.js';
@@ -28,7 +27,6 @@ export function verifyLinks() {
   checkIds('sphere', fragments);
   checkIds('orbiter', poems);
   checkIds('scroll', scrollPieces);
-  checkIds('beamline', BOUNCES);
   checkIds('library (items)', libraryItems);
   checkIds('library (cds)', cdRackItems);
   checkIds('theater', theaterPieces.flatMap(p => p.scenes));

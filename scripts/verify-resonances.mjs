@@ -2,7 +2,6 @@
 import { fragments } from '../src/scenes/sphere/sphere.text.js';
 import { poems } from '../src/scenes/orbiter/orbiter.text.js';
 import { scrollPieces } from '../src/scenes/scroll/scroll.text.js';
-import { BOUNCES } from '../src/scenes/beamline/beamline.text.js';
 import { libraryItems, cdRackItems } from '../src/scenes/library/library.text.js';
 import { PIECES as theaterPieces, BEATS as theaterBeats } from '../src/scenes/theater/theater.text.js';
 import { ORRERY } from '../src/scenes/orrery/orrery.text.js';
@@ -18,7 +17,6 @@ const RESOLVERS = {
   sphere: ep => fragments.find(it => it.id === ep.id),
   orbiter: ep => poems.find(it => it.id === ep.id),
   scroll: ep => scrollPieces.find(it => it.id === ep.id),
-  beamline: ep => BOUNCES.find(it => it.id === ep.id),
   orrery: ep => (ORRERY.id === ep.id ? ORRERY : undefined),
   butterfly: ep => (BUTTERFLY.id === ep.id ? BUTTERFLY : undefined),
   library: ep => libraryItems.find(it => it.id === ep.id) ?? cdRackItems.find(it => it.id === ep.id),
