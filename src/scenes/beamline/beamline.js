@@ -475,17 +475,18 @@ export function createBeamline(container, { preview = false } = {}) {
   );
   // Fine enough to measure along, and every waypoint lands on an entry.
   curve.arcLengthDivisions = (WAYPOINTS.length - 1) * ARC_DIVISIONS_PER_SPAN;
-  // A spur grows off the trunk the way a rail yard branches: it leaves a
+  // Spurs grow off the trunk the way a rail yard branches: each leaves a
   // waypoint along the trunk's own heading for SPUR_LEAD units, so the angle
-  // between them stays shallow, then sweeps wide and long down to the
-  // trunk's low heights and a terminus of its own. It leaves the mountain
-  // station S3, where the trunk already heads its way (southeast), so it
-  // never doubles back, and it reaches no farther from the orbit's centre
-  // than the trunk does (240): the camera is fitted to the trunk and circles
-  // outside it, so rail past that would be flown through.
+  // between them stays shallow, then sweeps wide and long at the trunk's low
+  // heights to a terminus of its own. Each leaves where the trunk already
+  // heads its way (S3 southeast, off the mountain; S5 northeast, before the
+  // ridge), so neither doubles back, and neither reaches farther from the
+  // orbit's centre than the trunk does (240): the camera is fitted to the
+  // trunk and circles outside it, so rail past that would be flown through.
   const SPUR_LEAD = 40;
   const SPURS = [
     { from: 'S3', sweep: [[160, 24, 128], [250, 12, 160], [330, 14, 145]] },
+    { from: 'S5', sweep: [[195, 12, -105], [120, 12, -150], [30, 12, -150]] },
   ];
   const STATION_ARC_T = [0.0600, 0.1255, 0.2470, 0.3210, 0.4005, 0.5085, 0.6025, 0.7055, 0.7980, 0.9255];
 
@@ -702,7 +703,7 @@ export function createBeamline(container, { preview = false } = {}) {
   // begins: through a junction by a way chosen at random, and back along the
   // same rail from a terminus. The first vessel sets out from the trunk's
   // start, as the one vessel always did.
-  const VESSEL_COUNT = 3;
+  const VESSEL_COUNT = 5;
   const MAX_ROUTE_LEGS = 16; // LEVY_L_MAX crosses far fewer edges and turnarounds than this
   const vessels = Array.from({ length: VESSEL_COUNT }, (_, i) => {
     const parts = buildVessel(ringPulseTex);
