@@ -11,7 +11,8 @@ import { data, THEMES } from './rules.js';
 
 const { modules } = data('modules').data;
 const links = data('links');
-const EXPERT = modules.flatMap(m => m.pregens).find(p => /class=["']dot ex["']/.test(readFileSync(new URL(`../../public/euphonia/sheets/${p.file}`, import.meta.url), 'utf8')));
+// A sheet with every mark: a proficient save and an Expertise (●●).
+const EXPERT = modules.flatMap(m => m.pregens).find(p => /class=["']prof["'][\s\S]*●●/.test(readFileSync(new URL(`../../public/euphonia/sheets/${p.file}`, import.meta.url), 'utf8')));
 const drive = pdf => `https://drive.google.com/file/d/${links.drive[pdf]}/view`;
 // Wait until a panel page (data-page="games", "module-venice" …) is showing.
 const showing = (page, name) => page.waitForSelector(`section[data-page="${name}"]:not([hidden])`, { visible: true });
@@ -61,28 +62,25 @@ describe.each([['phone', PHONE], ['desktop', DESKTOP]])('the books and modules o
 
     test('axe finds no problems', async () => expect(await axe(page, '.map-panel')).toEqual([]));
 
-    // Over the module's page, in the site's dress, as the people's sheets
-    // open: the printed sheet's two pages run together without the second's
-    // running head or either folio, and the page to print a link away.
-    test.each(m.pregens)('$name\'s sheet opens over the page, printable a link away', async p => {
+    // Over the module's page, in the site's dress: the people's sheets'
+    // layout, from the same engine, with nothing only a printed page needs.
+    test.each(m.pregens)('$name\'s sheet opens over the page', async p => {
       const before = await page.evaluate(() => location.href);
       await sheetOver(page, p);
       const got = await page.evaluate(() => {
         const d = document.querySelector('dialog.sheet-dialog');
-        const print = d.querySelector('.sheet-dialog-print');
         return {
           at: location.href,
           title: d.querySelector('#sheet-dialog-title').textContent,
           focused: document.activeElement.id,
-          heads: d.querySelectorAll('.hdr').length,
-          folios: d.querySelectorAll('.ft').length,
+          scores: d.querySelectorAll('.abil > .stat').length,
+          links: d.querySelectorAll('.sheet-dialog-body a').length,
           sections: [...d.querySelectorAll('h3')].map(h => h.textContent),
-          print: print.checkVisibility() && print.getAttribute('href'),
-          styled: getComputedStyle(d.querySelector('.ab')).borderTopStyle,
+          styled: getComputedStyle(d.querySelector('.abil > .stat')).borderTopStyle,
         };
       });
-      expect(got).toMatchObject({ at: before, title: p.name, focused: 'sheet-dialog-title', heads: 1, folios: 0, print: `/euphonia/sheets/${p.file}`, styled: 'solid' });
-      expect(got.sections).toEqual(expect.arrayContaining(['Skills', 'Attacks', 'Who You Are', 'Features']));
+      expect(got).toMatchObject({ at: before, title: p.name, focused: 'sheet-dialog-title', scores: 6, links: 0, styled: 'solid' });
+      expect(got.sections).toEqual(expect.arrayContaining(['Skills', 'Attacks', 'Who you are', 'Features']));
       expect(await axe(page, 'dialog.sheet-dialog')).toEqual([]);
       await page.click('.sheet-dialog-close');
       expect(await page.evaluate(f => document.activeElement.getAttribute('href')?.endsWith(`/${f}`), p.file)).toBe(true);
@@ -109,18 +107,21 @@ describe.each([['phone', PHONE], ['desktop', DESKTOP]])('the books and modules o
     });
   });
 
-  // Every pregenerated character's sheet opens on its own, titled with their
-  // name. One tab, opened by the first and moved from sheet to sheet: the
+  // Every pregenerated character's sheet opens on its own, titled as the
+  // people's are, with their name and the line the module lists in the
+  // sheet's order ("Barbarian (Path of the Faebreaker) 5" is "Barbarian 5,
+  // Path of the Faebreaker"). One tab, opened by the first and moved from sheet to sheet: the
   // sheets run no script, so a fresh one each time bought nothing.
   let sheets;
   afterAll(() => sheets?.close());
   describe.each(modules.flatMap(m => m.pregens))('$name\'s sheet', p => {
-    test('opens, titled with their name, with the sheet\'s text', async () => {
+    test('opens, titled with their name and class, with the sheet\'s text', async () => {
       sheets ??= await open('/euphonia/sheets/', size);
       const { page, errors } = sheets;
       errors.length = 0;
       await page.goto(`${new URL(page.url()).origin}/euphonia/sheets/${p.file}`, { waitUntil: 'load' });
-      expect(await page.title()).toBe(p.name);
+      const [, cls, sub, level] = p.line.match(/^(.+) \((.+)\) (\d+)$/);
+      expect(await page.title()).toBe(`${p.name} (${cls} ${level}, ${sub})`);
       expect(await page.evaluate(() => document.body.innerText.length)).toBeGreaterThan(2000);
       expect(errors).toEqual([]);
     });

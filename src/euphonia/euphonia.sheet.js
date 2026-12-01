@@ -1,9 +1,9 @@
 // A person's character sheet, opened over the page in the site's own dress.
 // The sheets are the book's (public/euphonia/sheets, held script-free,
 // self-contained and in the shape read here by verify-euphonia), each a page
-// of its own with its generator's styles: the people's sheets are web pages,
-// the modules' pregenerated characters printed pages. Here a sheet's content is read from that page and set
-// in the builder's sheet, the generator's styles left behind: its classes
+// of its own with the class sheet engine's styles, the people's and the
+// modules' pregenerated characters alike. Here a sheet's content is read from
+// that page and set in the builder's sheet, the generator's styles left behind: its classes
 // (stat, abil, feat …) are styled by euphonia.css from the site's themes.
 // Without script, the link opens the page itself.
 
@@ -11,12 +11,11 @@ const dialog = document.createElement('dialog');
 dialog.className = 'sheet-dialog';
 dialog.setAttribute('aria-labelledby', 'sheet-dialog-title');
 dialog.innerHTML = `<article class="sheet sheet-person">
-<p class="sheet-dialog-bar"><a class="sheet-dialog-print" hidden>The printable sheet</a> <button type="button" class="b-button sheet-dialog-close">Close</button></p>
+<p class="sheet-dialog-bar"><button type="button" class="b-button sheet-dialog-close">Close</button></p>
 <div class="sheet-dialog-body" aria-live="polite"></div>
 </article>`;
 const body = dialog.querySelector('.sheet-dialog-body');
 const article = dialog.querySelector('.sheet-person');
-const printable = dialog.querySelector('.sheet-dialog-print');
 dialog.querySelector('.sheet-dialog-close').addEventListener('click', () => dialog.close());
 // A click on the backdrop, outside the sheet, closes it as Escape does.
 dialog.addEventListener('click', e => { if (e.target === dialog) dialog.close(); });
@@ -42,8 +41,8 @@ async function sheetOf(href) {
   // held to plain markup by verify-euphonia, so their style markup is regular.
   const html = (await pages.get(href)).replace(/<style\b[\s\S]*?<\/style>/gi, '').replace(/\sstyle=(?:"[^"]*"|'[^']*')/gi, '');
   const doc = new DOMParser().parseFromString(html, 'text/html');
-  const print = !doc.querySelector('main.wrap');
-  const wrap = print ? leavesOf(doc) : doc.querySelector('main.wrap');
+  const wrap = doc.querySelector('main.wrap');
+  if (!wrap) throw new Error('not a sheet');
   wrap.querySelectorAll('nav.back, script, style, link').forEach(n => n.remove());
   for (const el of wrap.querySelectorAll('*')) {
     for (const a of [...el.attributes]) if (a.name === 'style' || a.name.startsWith('on')) el.removeAttribute(a.name);
@@ -51,20 +50,7 @@ async function sheetOf(href) {
   for (const h of wrap.querySelectorAll('h2')) h.replaceWith(Object.assign(document.createElement('h3'), { innerHTML: h.innerHTML }));
   const title = wrap.querySelector('h1');
   if (title) title.replaceWith(Object.assign(document.createElement('h2'), { id: 'sheet-dialog-title', innerHTML: title.innerHTML }));
-  return { print, nodes: [...wrap.childNodes].map(n => document.importNode(n, true)) };
-}
-
-// A printed sheet's pages run together, without what only paper needs: each
-// later page's running head and every page's folio.
-function leavesOf(doc) {
-  const leaves = doc.querySelectorAll('main > .pg');
-  if (!leaves.length) throw new Error('not a sheet');
-  const run = doc.createElement('div');
-  leaves.forEach((pg, i) => {
-    pg.querySelectorAll(i ? ':scope > .hdr, :scope > .ft' : ':scope > .ft').forEach(n => n.remove());
-    run.append(...pg.childNodes);
-  });
-  return run;
+  return [...wrap.childNodes].map(n => document.importNode(n, true));
 }
 
 async function open(link) {
@@ -72,18 +58,11 @@ async function open(link) {
   // Until the sheet's own title arrives, the line saying it's coming names
   // the dialog.
   body.replaceChildren(Object.assign(document.createElement('p'), { className: 'sheet-level', id: 'sheet-dialog-title', textContent: 'Opening the sheet…' }));
-  article.classList.remove('sheet-print');
-  printable.hidden = true;
   if (!dialog.isConnected) document.body.append(dialog);
   dialog.showModal();
   article.scrollTop = 0;
   try {
-    const { print, nodes } = await sheetOf(link.href);
-    body.replaceChildren(...nodes);
-    // A printed sheet is for the table: the page itself stays a link away.
-    article.classList.toggle('sheet-print', print);
-    printable.hidden = !print;
-    printable.href = link.getAttribute('href');
+    body.replaceChildren(...await sheetOf(link.href));
     dialog.querySelector('#sheet-dialog-title')?.setAttribute('tabindex', '-1');
     dialog.querySelector('#sheet-dialog-title')?.focus();
   } catch {
