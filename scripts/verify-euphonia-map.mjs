@@ -9,7 +9,7 @@ import * as lunar from '../src/euphonia/euphonia.moon.js';
 import * as calendar from '../src/euphonia/euphonia.calendars.js';
 import * as hidden from '../src/euphonia/euphonia.tide.js';
 import { resolvePlaces, regionShape, apart, lookup } from '../src/euphonia/euphonia.places.js';
-import { solarEvents } from '../src/bench/bench.sky.js';
+import { solarEvents } from '../src/euphonia/euphonia.sun.js';
 import * as mounting from '../src/euphonia/euphonia.mount.js';
 import { nearestVertex, parallelStep } from './euphonia-borders.mjs';
 import { wheelNames, WHEEL_REALMS, WHEEL_REALM_REM, WHEEL_SMALL_REM, NAME_LINE } from '../src/euphonia/euphonia.draw.js';
@@ -31,6 +31,7 @@ export const reliefData = () => ({ ...vendored('relief')(), bytes: new Int8Array
 export const rosesData = vendored('roses');
 export const bordersData = vendored('borders');
 export const gazetteerData = vendored('gazetteer');
+export const usnoData = vendored('usno');
 // The seats, the regions' places and the people's, looked up in the gazetteer.
 export const placesData = () =>
   resolvePlaces({ gazetteer: gazetteerData(), regions: vendored('regions')().data, calendars: calendarsData(), people: vendored('people')().data });
@@ -44,6 +45,9 @@ const SUN_TOLERANCE = 0.02;
 // agree within his rounding; quarters stray up to 0.94 min either way. A
 // minute is a fifth of the map's 5-minute time step.
 const PHASE_TOLERANCE_MIN = 1;
+// The risings and settings against the US Naval Observatory, which rounds its
+// times to the minute, so a minute either way is the tightest honest tolerance.
+const RISE_TOLERANCE_MIN = 1;
 // At a quarter the Moon is 90° of longitude from the Sun, which leaves it
 // lit 0.0013 over a half because the Sun is 389 lunar distances away, not
 // infinitely far; (48.4)'s phase angle adds at most 0.0011 here. Half a
@@ -78,7 +82,7 @@ const wheelFrom = () => wheelOf(vendored('wheel')().data, vendored('classes')().
 export const SIZES = [[320, 568], [360, 640], [375, 690], [390, 720], [414, 760], [768, 900], [1280, 780], [1920, 960]];
 const REM = 16, NAME_EM = 0.62;
 
-export function verifyMapGeometry({ mount = mounting, world = worldData(), fixtures = fixturesData(), calendars = calendarsData(), gazetteer = gazetteerData(), regions = vendored('regions')().data, people = vendored('people')().data, relief = reliefData(), roses = rosesData(), borders = bordersData(), geo = projection, moon = lunar, cal = calendar, tide = hidden } = {}) {
+export function verifyMapGeometry({ mount = mounting, world = worldData(), fixtures = fixturesData(), calendars = calendarsData(), gazetteer = gazetteerData(), regions = vendored('regions')().data, people = vendored('people')().data, relief = reliefData(), roses = rosesData(), borders = bordersData(), usno = usnoData(), geo = projection, moon = lunar, cal = calendar, tide = hidden } = {}) {
   const problems = [];
   const fail = m => problems.push(m);
 
@@ -115,6 +119,27 @@ export function verifyMapGeometry({ mount = mounting, world = worldData(), fixtu
     const off = Math.max(dLon, Math.abs(s.lat - dec));
     if (!(off <= SUN_TOLERANCE)) { fail(`the sun at ${utc} stands ${off.toFixed(4)}° from where Horizons puts it`); break; }
     sunWorst = Math.max(sunWorst, off);
+  }
+
+  // Sunrise and sunset, against the USNO, where the sun's place alone can't
+  // say the horizon is right: midsummer and midwinter, the equator, and the
+  // polar day and night, when there is no rising or no setting to find.
+  if (!/Naval Observatory/.test(usno.source ?? '') || !usno.fixtures?.length) fail('euphonia.usno.json: no USNO risings and settings');
+  let riseWorst = 0;
+  for (const f of usno.fixtures ?? []) {
+    const d0 = Date.parse(`${f.date}T00:00:00Z`);
+    const events = solarEvents(d0, d0 + DAY_MS, f.lat, f.lon);
+    for (const kind of ['rise', 'set']) {
+      const want = f[kind], got = events.find(e => e.kind === kind);
+      if (want === null && got) fail(`${f.place} ${f.date}: the USNO has no sun${kind}; euphonia.sun.js puts one at ${new Date(got.t).toISOString()}`);
+      else if (want !== null && !got) fail(`${f.place} ${f.date}: the USNO has sun${kind} at ${want} UTC; euphonia.sun.js has none`);
+      else if (want !== null) {
+        const [h, m] = want.split(':').map(Number);
+        const off = Math.abs((got.t - d0) / 60000 - (h * 60 + m));
+        if (!(off <= RISE_TOLERANCE_MIN)) fail(`${f.place} ${f.date}: sun${kind} ${off.toFixed(2)} min from the USNO's ${want} UTC`);
+        riseWorst = Math.max(riseWorst, off);
+      }
+    }
   }
 
   // The moon's phases, against Espenak's catalogue: the same phases in the
@@ -644,7 +669,7 @@ export function verifyMapGeometry({ mount = mounting, world = worldData(), fixtu
       for (const o of got.slice(i + 1)) if (l < o.box.r && o.box.l < r && t < o.box.b && o.box.t < b) fail(`the Wheel at ${W}x${H}: ${n.text} is over ${o.text}`);
     });
   }
-  return { problems, summary: `${points} Natural Earth points under their provenance; the sun within ${sunWorst.toFixed(4)}° of Horizons at ${sunRows.length} instants; ${computed.length} moon phases within ${phaseWorst.toFixed(2)} min of Espenak, lit within ${litWorst.toFixed(4)}; ${regionPlaces} places in ${regions.length} regions and ${calendars.polities.length} seats, each found once in Natural Earth; ${calendars.polities.length} polities' calendars cited, ${conversions.length} Fourmilab conversions and ${calendarDays} days against ICU; the Tide turning at ${eves} eves and holding ${hemispheres} seasons by hemisphere; the globe fills the ${(whole / (4 * Math.PI) * 100).toFixed(1)}% of it that is land, ${cutSeams - leftSeams.length} of its ${cutSeams} seam edges stitched across the cut, ${orphans.length} kept where Natural Earth has no other side; ${clipped} polygons clipped from ${VIEWS.length} views, none drawn larger than it is, the land within ${(clipWorst * 100).toFixed(1)}% of sampling from three; ${roundTrips} points projected and back, within ${d3Worst.toExponential(0)} of d3-geo's orthographic; land and sea right at ${KNOWN.length} known points; the relief right at ${RELIEF_KNOWN.length} known places, its shading's exaggeration its slopes'; ${roses.roses.length} wind roses at their poles; rhumb lines on their bearings; the mounted globe within ${mountWorst.toExponential(0)} of the globe as it stands at ${mountPoints} points, the mount's cover as the eye's line finds it at every one of ${MOUNT_GRID}² points from ${EYES.length} eyes, north and south, its extent the same from all; ${record.length} polities of ${bp.year} from Cliopatria ${bp.release}, each as its region classes it, ${departed.length} ✦ departures and ${(borders.fronts ?? []).length} front from the book, cut at its ${grounds.length} @ground lines, its ${resolved.regions.reduce((n, r) => n + r.peoples.length, 0)} peoples on no firm ground, ${(bp.corrections ?? []).length} corrections sourced, ${segs.length} border segments with ${wet} over the sea` };
+  return { problems, summary: `${points} Natural Earth points under their provenance; the sun within ${sunWorst.toFixed(4)}° of Horizons at ${sunRows.length} instants, rising and setting within ${riseWorst.toFixed(2)} min of the USNO at ${(usno.fixtures ?? []).length} places and dates; ${computed.length} moon phases within ${phaseWorst.toFixed(2)} min of Espenak, lit within ${litWorst.toFixed(4)}; ${regionPlaces} places in ${regions.length} regions and ${calendars.polities.length} seats, each found once in Natural Earth; ${calendars.polities.length} polities' calendars cited, ${conversions.length} Fourmilab conversions and ${calendarDays} days against ICU; the Tide turning at ${eves} eves and holding ${hemispheres} seasons by hemisphere; the globe fills the ${(whole / (4 * Math.PI) * 100).toFixed(1)}% of it that is land, ${cutSeams - leftSeams.length} of its ${cutSeams} seam edges stitched across the cut, ${orphans.length} kept where Natural Earth has no other side; ${clipped} polygons clipped from ${VIEWS.length} views, none drawn larger than it is, the land within ${(clipWorst * 100).toFixed(1)}% of sampling from three; ${roundTrips} points projected and back, within ${d3Worst.toExponential(0)} of d3-geo's orthographic; land and sea right at ${KNOWN.length} known points; the relief right at ${RELIEF_KNOWN.length} known places, its shading's exaggeration its slopes'; ${roses.roses.length} wind roses at their poles; rhumb lines on their bearings; the mounted globe within ${mountWorst.toExponential(0)} of the globe as it stands at ${mountPoints} points, the mount's cover as the eye's line finds it at every one of ${MOUNT_GRID}² points from ${EYES.length} eyes, north and south, its extent the same from all; ${record.length} polities of ${bp.year} from Cliopatria ${bp.release}, each as its region classes it, ${departed.length} ✦ departures and ${(borders.fronts ?? []).length} front from the book, cut at its ${grounds.length} @ground lines, its ${resolved.regions.reduce((n, r) => n + r.peoples.length, 0)} peoples on no firm ground, ${(bp.corrections ?? []).length} corrections sourced, ${segs.length} border segments with ${wet} over the sea` };
 }
 
 // The Plenum as the build finds it (vite.config.js), and the world's ball

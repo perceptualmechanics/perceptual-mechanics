@@ -100,10 +100,12 @@
   --title-block-clear-mobile: 8rem;
 
   --footer-safe-zone: 4.5rem;
-  /* #landing-bottom-fade's height. #landing keeps the same band as scroll
-     padding, so a tile reached by Tab scrolls clear of the fade instead of
-     counting as on screen beneath it. */
-  --landing-fade: 10rem;
+  /* #landing-bottom-fade's height: the band the title and the colophon sit
+     in, from the window's bottom to the colophon's top (1.5rem + 48px) and a
+     little air. #landing keeps the same band as padding and scroll padding,
+     so the last shelf scrolls clear of it and a tile reached by Tab is never
+     counted as on screen beneath it. */
+  --landing-fade: 6rem;
   /* #site-title's distance from the bottom, which a scene's own controls
      can share (Theater, in a short landscape window). */
   --site-title-bottom: 1.2rem;
@@ -151,13 +153,13 @@ html, body {
 
 
 #pm-nav {
-  --nav-count: 14;
-  /* The tools shown without scripting: the Euphonia link. Where the browser
-     offers fullscreen, its button makes two, known before the first paint
-     (public/landing-first.js) so the slots never resize; main.js recounts
-     the shown tools all the same. */
-  --nav-extra: 1;
-  :root[data-fullscreen] & { --nav-extra: 2; }
+  /* --nav-count, the pieces' buttons, comes from the registry
+     (virtual:landing.css). The tools after them: none without scripting, and
+     the fullscreen button where the browser offers it, known before the
+     first paint (public/landing-first.js) so the slots never resize; main.js
+     recounts the shown tools all the same. */
+  --nav-extra: 0;
+  :root[data-fullscreen] & { --nav-extra: 1; }
   --nav-units: calc(var(--nav-count) + var(--nav-extra));
   --nav-pad: 0.5rem;
   --nav-rule: 1.5rem;
@@ -220,20 +222,6 @@ html, body {
   border-radius: 3px;
 }
 .nav-icon svg { width: 22px; height: 22px; display: block; }
-/* The scene's sigil on the workbench sits over its icon and takes its place on
-   hover and focus. */
-.nav-icon .nav-scene,
-.nav-icon .nav-sigil { transition: opacity 0.25s; }
-.nav-icon .nav-sigil { position: absolute; inset: 0; margin: auto; opacity: 0; }
-.nav-icon:focus-visible .nav-scene { opacity: 0; }
-.nav-icon:focus-visible .nav-sigil { opacity: 1; }
-/* A touch screen keeps :hover after a tap, which would strand a sigil. */
-@media (hover: hover) {
-  .nav-icon:hover .nav-scene { opacity: 0; }
-  .nav-icon:hover .nav-sigil { opacity: 1; }
-}
-/* The scene whose planet rules the current hour. */
-.nav-icon.is-hour { opacity: 1; filter: drop-shadow(0 0 4px rgba(255, 255, 255, 0.45)); }
 
 
 #site-title-row {
@@ -324,95 +312,6 @@ html, body {
 }
 
 
-#landing-links {
-  position: fixed;
-  bottom: calc(5.2rem - 0.375rem); left: 0; right: 0;
-  width: fit-content;
-  margin: 0 auto;
-  z-index: 60;
-  font-size: 0.6rem;
-  /* On the line, not the links, so the separator is tracked like the words
-     and sits evenly between them. */
-  letter-spacing: 0.18em;
-  color: rgba(255,255,255,0.55);
-  text-shadow: 0 1px 5px rgba(0,0,0,0.85);
-
-}
-#landing-textlink, #landing-euphonia {
-  /* The padding makes a 24px target of a 12px line (WCAG 2.5.8); the
-     line's bottom gives it back so the text stays where it was. */
-  display: inline-block;
-  padding-block: 0.375rem;
-  text-transform: uppercase;
-  color: inherit;
-  text-decoration: none;
-  transition: color 0.2s;
-
-	@media (prefers-reduced-motion: reduce) {
-		transition: none;
-	}
-}
-#landing-textlink:hover, #landing-euphonia:hover { color: rgba(255,255,255,0.9); }
-#landing-textlink:focus-visible, #landing-euphonia:focus-visible, #bench-hour-text:focus-visible { outline: none; box-shadow: var(--focus-ring-outer); }
-
-/* The planetary hour, one line above the text link. Prerendered empty and
-   hidden, so filling it in never moves anything. */
-#bench-hour {
-  position: fixed;
-  bottom: 6.9rem; left: 1rem; right: 1rem;
-  z-index: 60;
-  text-align: center;
-  text-wrap: balance;
-  font-size: 0.6rem;
-  --tracking: 0.08em;
-  letter-spacing: var(--tracking);
-  /* The tracking lands after the last character too; the right side gives it
-     back so a centred line sits where it looks centred. */
-  margin-block: 0;
-  margin-right: calc(-1 * var(--tracking));
-  line-height: 1.6;
-  color: rgba(255,255,255,0.55);
-  text-shadow: 0 1px 5px rgba(0,0,0,0.85);
-}
-/* The footer's two layouts. Stacked and centred, the links and the hour stand
-   above the title; side by side, they sit in its band at the bottom left.
-   Side by side needs the links clear of the centred title by the same 1.5rem
-   they keep from the window's edge: 2 x (24 + 269.9 + 24) + 239.6 = 875.4px,
-   the links' run and the title's width measured in Electrolize. At 601px, where
-   it used to change, the title covered the last 30% of "euphonia" through
-   iPad portrait. One query, so the three can't disagree. */
-@media (min-width: 876px) {
-	#landing { padding-bottom: var(--footer-safe-zone); }
-	#landing-links {
-		bottom: calc(1.6rem - 0.375rem); left: 1.5rem; right: auto;
-		margin-inline: 0;
-	}
-	#bench-hour {
-		bottom: 2.9rem; left: 1.5rem; right: auto;
-		text-align: left;
-	}
-}
-#bench-sky {
-  background: none;
-  border: 0;
-  padding: 0 0.25rem;
-  min-height: 24px;
-  font: inherit;
-  letter-spacing: inherit;
-  color: rgba(255,255,255,0.75);
-  text-decoration: underline;
-  text-decoration-color: rgba(255,255,255,0.35);
-  text-underline-offset: 0.2em;
-  cursor: pointer;
-}
-#bench-sky:hover { color: rgba(255,255,255,0.95); }
-#bench-sky:focus-visible { outline: none; box-shadow: var(--focus-ring-outer); border-radius: 2px; }
-
-/* The tile whose planet rules the hour. A drop shadow on the wrapper follows the
-   tile's circular mask in both layouts, where a box shadow on the tile is clipped. */
-.preview-wrapper.is-hour { filter: drop-shadow(0 0 18px rgba(255, 255, 255, 0.14)); }
-
-
 #noscript-fallback {
   position: fixed;
   inset: 0;
@@ -434,8 +333,8 @@ html, body {
 #noscript-fallback a { color: #fff; }
 
 
-/* The tools after the scenes (Euphonia, and fullscreen where the browser
-   allows it), set off from them by a rule before the first. */
+/* The tools after the pieces (fullscreen, where the browser allows it), set
+   off from them by a rule before the first. */
 .nav-tool {
   flex: 0 0 auto;
   position: relative;
@@ -477,75 +376,88 @@ html, body {
 #landing {
   width: 100%; height: 100%;
   display: flex;
-  align-items: flex-start;
   justify-content: center;
-  padding-top: 3.5rem;    
-  /* Clear of the footer stacked above the title (below), whose top line,
-     the planetary hour at 6.9rem, ends inside the title block's clearance. */
-  padding-bottom: var(--title-block-clear-mobile);
+  align-items: flex-start;
+  padding-top: 3.5rem;
+  padding-bottom: var(--landing-fade);
   overflow-y: auto;
   scroll-padding-bottom: var(--landing-fade);
 
-	@media (min-width: 481px) {
-		align-items: center;
-
-		@supports (align-items: safe center) {
-			align-items: safe center;
-		}
+	/* A window taller than the shelves holds them in its middle. */
+	@supports (align-items: safe center) {
+		align-items: safe center;
 	}
 }
 
-/* From 601px the grid is laid out from the window's size by main.js
-   (applyDerivedLayout), after the first paint. Until then the tiles are
-   empty buttons, and drawing them in the fallback grid only to move them
-   100px (a 0.69 layout shift at 1280x720, measured) helps no one, so they
-   wait unseen. Without scripting the fallback grid is the layout, and shows. */
-#scene-previews:not([data-laid-out]) {
-	@media (scripting: enabled) and (min-width: 601px) {
-		visibility: hidden;
-	}
-}
-#scene-previews {
-  list-style: none;
-  margin: 0;
-  width: 100%;
+/* The shelves, one under another, as wide as the widest shelf's row at the
+   largest tile (--shelf-most, from the registry in virtual:landing.css), so
+   every shelf's tiles stand on the same columns. */
+#shelves {
+  --shelf-pad: 1rem;
+  --tile-gap: 1rem;
+  --tile-max: 13rem;
+  /* The smallest a tile is drawn before its shelf gives up a column: from
+     968px across the widest shelf keeps one row. */
+  --tile-floor: 8.5rem;
+  width: min(100%, calc(var(--shelf-most) * (var(--tile-max) + var(--tile-gap)) - var(--tile-gap) + 2 * var(--shelf-pad)));
   display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  align-items: center;
-  flex-direction: row;
-  gap: 1rem;
-  padding: 1rem 1rem 8rem;
-
-	@media (min-width: 601px) {
-		padding: 1rem;
-	}
+  flex-direction: column;
+  gap: 2.5rem;
+  padding: 1.75rem var(--shelf-pad) 1rem;
 
 	@media (min-width: 769px) {
-		gap: 1.5rem;
-	}
-
-	/* No fit, so the grid scrolls and there is width going spare: let each row
-	   reach the edges instead of sitting in a centred block. Four per row with
-	   two left over means the last pair lands between the columns above rather
-	   than under them, which is the point — the grid should not read as ruled. */
-	&:not(.rows-forced) {
-		justify-content: space-evenly;
+		--tile-gap: 1.5rem;
 	}
 }
 
-.preview-row-break {
-  flex-basis: 100%;
-  width: 0;
-  height: 0;
-  margin: 0;
-  padding: 0;
-  display: none;
-
-	#scene-previews.rows-forced & {
-		display: block;
-	}
+.shelf-name {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  margin-bottom: 1.1rem;
+  font-size: 0.7rem;
+  font-weight: 400;
+  letter-spacing: 0.3em;
+  color: rgba(255, 255, 255, 0.6);
 }
+/* The shelf: a hairline from the name to the row's end. */
+.shelf-name::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: rgba(255, 255, 255, 0.16);
+}
+
+/* Columns no narrower than the floor, and never fewer than two, until a row
+   can hold the widest shelf; then exactly that many, which the shelves'
+   width brings to --tile-max at most. Half a pixel off each minimum, so a
+   row that holds exactly that many columns isn't lost to rounding. */
+.shelf-tiles {
+  list-style: none;
+  display: grid;
+  gap: 1.25rem var(--tile-gap);
+  grid-template-columns: repeat(auto-fill, minmax(max(
+    min(var(--tile-floor), (100% - var(--tile-gap)) / 2 - 0.5px),
+    (100% - (var(--shelf-most) - 1) * var(--tile-gap)) / var(--shelf-most) - 0.5px), 1fr));
+}
+
+.shelf-more {
+  margin-top: 0.9rem;
+  font-size: 0.65rem;
+  letter-spacing: 0.16em;
+}
+.shelf-more a {
+  /* The padding makes a 24px target of the line (WCAG 2.5.8). */
+  display: inline-block;
+  padding-block: 0.375rem;
+  color: rgba(255, 255, 255, 0.55);
+  text-decoration: underline;
+  text-decoration-color: rgba(255, 255, 255, 0.22);
+  text-underline-offset: 0.3em;
+  transition: color 0.2s;
+}
+.shelf-more a:hover { color: rgba(255, 255, 255, 0.9); }
+.shelf-more a:focus-visible { outline: none; box-shadow: var(--focus-ring-outer); }
 
 
 .pm-panel-close {
@@ -572,76 +484,70 @@ html, body {
     rgba(0,0,0,0.95) 62%,
     rgba(0,0,0,0.55) 80%,
     rgba(0,0,0,0) 100%);
-
-	@media (min-width: 601px) {
-		#landing:has(#scene-previews.rows-forced) & {
-			display: none;
-		}
-	}
 }
 
+/* A tile and its name. The glow on hover is the wrapper's, drawn behind the
+   tile, since the tile's circular mask would clip a shadow of its own. */
 .preview-wrapper {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-
-  /* Set per tile from the registry key in main.js. A transform, so a tile
-     leans off its slot without the slot moving and without the fit changing. */
-  transform: translate(var(--tile-drift-x, 0px), var(--tile-drift-y, 0px));
-
-  flex: 0 0 calc(50% - 0.5rem);
-
-	@media (min-width: 601px) {
-		flex: 0 0 auto;
-	}
-
-	#scene-previews.rows-forced & {
-		flex: 0 0 var(--tile-self, var(--tile));
-		height: var(--tile-row, var(--tile));
-		align-items: center;
-	}
-}
-
-.preview-container {
-  background: none;
-  border: none;
-  font: inherit;
-  display: block;
-  width: min(100%, 200px);
-  aspect-ratio: 1;
-  height: auto;
-  cursor: pointer;
-  border-radius: 50%;
   position: relative;
-  transform: translateY(var(--tile-nudge, 0)) scale(var(--tile-hover, 1));
-  transition: transform 0.3s ease, box-shadow 0.3s ease;
-  -webkit-mask-image: radial-gradient(circle closest-side, #000 99.5%, transparent 100%);
-  mask-image: radial-gradient(circle closest-side, #000 99.5%, transparent 100%);
-
-	@media (min-width: 601px) {
-		width: 224px;
-		height: 224px;
-	}
-
-	#scene-previews.rows-forced & {
-		width: 100%;
-		height: auto;
-		aspect-ratio: 1;
-	}
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.55rem;
+  min-width: 0;
 }
-.preview-container:hover {
-  --tile-hover: 1.04;
-}
-#scene-previews.rows-forced .preview-wrapper { position: relative; }
-#scene-previews.rows-forced .preview-wrapper:has(.preview-container:hover)::before {
+.preview-wrapper::before {
   content: '';
   position: absolute;
-  left: 50%; top: 50%;
-  width: var(--tile-self, var(--tile)); aspect-ratio: 1;
-  transform: translate(-50%, -50%) translateY(var(--tile-nudge, 0)) scale(1.04);
+  left: 0; top: 0;
+  width: 100%; aspect-ratio: 1;
   border-radius: 50%;
   pointer-events: none;
   box-shadow: 0 0 40px 3px rgba(255, 255, 255, 0.16);
+  transform: scale(1.04);
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+.preview-wrapper:has(.preview-container:hover, .tile-name:hover)::before { opacity: 1; }
+
+/* A faint disc under every tile, so one whose scene draws on bare black
+   (butterfly) still reads as a tile on the shelf, not a gap in it. */
+.preview-container {
+  background: rgba(255, 255, 255, 0.045);
+  border: none;
+  font: inherit;
+  display: block;
+  width: 100%;
+  aspect-ratio: 1;
+  cursor: pointer;
+  border-radius: 50%;
+  position: relative;
+  transform: scale(var(--tile-hover, 1));
+  transition: transform 0.3s ease;
+  -webkit-mask-image: radial-gradient(circle closest-side, #000 99.5%, transparent 100%);
+  mask-image: radial-gradient(circle closest-side, #000 99.5%, transparent 100%);
+}
+.preview-wrapper:has(.preview-container:hover, .tile-name:hover) .preview-container {
+  --tile-hover: 1.04;
+}
+.preview-link img {
+  display: block;
+  width: 100%; height: 100%;
+  object-fit: cover;
+}
+
+/* The piece's name, in the site's small lowercase. */
+.tile-name {
+  font-size: 0.7rem;
+  letter-spacing: 0.14em;
+  line-height: 1.4;
+  color: rgba(255, 255, 255, 0.6);
+  text-decoration: none;
+  cursor: pointer;
+  transition: color 0.2s;
+}
+.preview-wrapper:has(.preview-container:hover, .preview-container:focus-visible, .tile-name:hover) .tile-name {
+  color: rgba(255, 255, 255, 0.92);
 }
 .preview-container:focus-visible {
   outline: none;
@@ -806,12 +712,11 @@ html, body {
 
 
 @media (prefers-reduced-motion: reduce) {
-  .preview-container { transition: none; }
+  .preview-container, .preview-wrapper::before, .tile-name, .shelf-more a { transition: none; }
   #experience-overlay { transition: none; }
-  .preview-container:hover { --tile-hover: 1; }
+  .preview-wrapper:has(.preview-container:hover, .tile-name:hover) .preview-container { --tile-hover: 1; }
   .nav-icon { transition: none; }
   .nav-icon:hover { transform: none; }
-  .nav-icon .nav-scene, .nav-icon .nav-sigil { transition: none; }
   #experience-loading { transition: none; }
   #experience-loading::before { animation: none; opacity: 0.7; }
 }

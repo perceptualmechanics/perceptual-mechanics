@@ -14,7 +14,6 @@
 // reduced motion, or paused with the bar's button, it holds one still frame.
 import { wheelGeometry, GOLDEN } from './euphonia.draw.js';
 import { SPHERES, planetsAt } from './euphonia.wheel.js';
-import { PLANETS } from '../bench/bench.text.js';
 import { createFrameClock, BREATHE_FREQ } from '../utils/sceneKit.js';
 
 const RAD = Math.PI / 180;
@@ -93,7 +92,7 @@ export function createAmbient(canvas, { wheel, colors, instant, sky, top }) {
     });
     const planetR = PLANET_REM * rem * dpr;
     const planetLights = Object.entries(planets).map(([p, lon]) => {
-      const i = SPHERES.indexOf(PLANETS[p].name.replace(/^the /, ''));
+      const i = SPHERES.findIndex(name => name.toLowerCase() === p);
       return { at: geo.point(geo.sphereT(i), lon), light: sprite(planetR, rgb(colors.sun)) };
     });
     layout = { realms, roads, planets: planetLights, wander: WANDER_REM * rem * dpr, dpr };

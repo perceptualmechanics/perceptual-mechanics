@@ -9,7 +9,7 @@ import { createGlobe } from './euphonia.gl.js';
 import roseData from './euphonia.roses.json';
 import { orthoLocal, orthoUnproject, subsolar, onLand } from './euphonia.projection.js';
 import { globeWorld, projectionFor, faces } from './euphonia.globe.js';
-import { solarParams, solarEvents } from '../bench/bench.sky.js';
+import { solarParams, solarEvents } from './euphonia.sun.js';
 import { fromScreen, palette, drawWheel, drawFills, drawLines, drawMarks, drawMount, maxZoom } from './euphonia.draw.js';
 import { viewOf, covers, EXTENT, EYE, clampEye } from './euphonia.mount.js';
 import { moonAt } from './euphonia.moon.js';

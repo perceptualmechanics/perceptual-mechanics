@@ -6,7 +6,7 @@
 //
 // Page coordinates are the unit disc, Y up: the globe's centre at (0, 0), its
 // limb at radius 1.
-import { solarParams } from '../bench/bench.sky.js';
+import { solarParams } from './euphonia.sun.js';
 
 const RAD = Math.PI / 180;
 const DAY_MINUTES = 1440;
