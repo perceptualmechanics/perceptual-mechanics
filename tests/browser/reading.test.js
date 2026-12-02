@@ -1,14 +1,20 @@
 // The Reading, played through in the browser: start, answer every symbol
-// round, every dilemma and the map, and look at the reveal. The unit tests
-// (tests/unit/reading.test.js) check who it chooses; this checks the page.
+// round, every dilemma it draws and the map, and look at the reveal. The unit
+// tests (tests/unit/reading.test.js, own.test.js) check who it chooses and
+// what it builds; this checks the page shows the same.
 import { describe, test, expect, beforeAll, afterAll } from 'vitest';
-import { pages, ranked } from '../../src/euphonia/euphonia.reading.js';
+import { pages, ranked, asked } from '../../src/euphonia/euphonia.reading.js';
+import { ownCharacter } from '../../src/euphonia/euphonia.own.js';
+import { rulebook, character, speciesOptions } from '../../src/euphonia/euphonia.character.js';
+import { blank, decode, PARAM } from '../../src/euphonia/euphonia.build.js';
 import { open, axe, PHONE, DESKTOP } from './page.js';
 import { data } from './rules.js';
 
 const reading = data('reading').data;
-// How many answers a full Reading asks for: each symbol round, each dilemma, then the map.
-const ANSWERS = reading.symbols.length + reading.dilemmas.length + 1;
+const book = rulebook(data('srd'), data('classes'), data('characters'), data('subclasses'), data('items').data);
+// How many answers a full Reading asks for: each symbol round, each dilemma
+// drawn, then the map.
+const ANSWERS = reading.symbols.length + asked(reading) + 1;
 
 describe.each([['phone', PHONE], ['desktop', DESKTOP]])('the Reading on a %s', (_, size) => {
   let page, errors, close;
@@ -28,7 +34,8 @@ describe.each([['phone', PHONE], ['desktop', DESKTOP]])('the Reading on a %s', (
     await step('.r-go'); // "Sit down"
     // Answer each step with its first choice.
     for (let i = 0; i < ANSWERS; i++) await step('.r-symbol, .r-pick, .r-regions button');
-    await page.waitForSelector('.r-card');
+    await page.waitForSelector('.r-cards .r-card');
+    await page.waitForSelector('.r-mine:not([aria-busy])');
     // The reveal fades in (a quarter-second CSS animation). Checking colours
     // mid-fade would measure text that's still see-through, so wait until the
     // stage's own animations have finished.
@@ -36,20 +43,43 @@ describe.each([['phone', PHONE], ['desktop', DESKTOP]])('the Reading on a %s', (
   });
   afterAll(() => close());
 
-  test('the reveal shows the people the rule chooses for those answers', async () => {
-    // The same answers, worked out here: each step's first option, and the
-    // first region on the map.
+  // The same answers, worked out here: each step's first option, the
+  // dilemmas the page drew, and the first region on the map.
+  const answered = async () => {
+    const { drawn } = await page.evaluate(() => JSON.parse(localStorage.getItem('pm-euphonia-reading')));
     const answers = { map: { region: reading.regions[0] } };
     reading.symbols.forEach((r, i) => { answers[`s${i + 1}`] = { index: 0, weights: r.options[0].weights }; });
-    reading.dilemmas.forEach((q, i) => { answers[`d${i + 1}`] = { index: 0, weights: q.options[0].weights }; });
+    drawn.forEach((q, i) => { const o = reading.dilemmas[q].options[0]; answers[`d${i + 1}`] = { index: 0, said: o.said, weights: o.weights }; });
+    return { drawn, answers };
+  };
+
+  test('asks the dilemmas it drew: as many as the book says, each once', async () => {
+    const { drawn } = await answered();
+    expect(drawn).toHaveLength(asked(reading));
+    expect(new Set(drawn).size).toBe(drawn.length);
+    expect(drawn.every(i => i >= 0 && i < reading.dilemmas.length)).toBe(true);
+  });
+
+  test('leads with the character the recipe builds from those answers, and opens it in the builder', async () => {
+    const { answers } = await answered();
+    const own = ownCharacter(reading, answers, pages(ranked(reading, answers))[0], { book, character, speciesOptions, blank });
+    const card = await page.$eval('.r-mine', c => ({ name: c.querySelector('h3').textContent, text: c.textContent, href: c.querySelector('a.r-go').getAttribute('href') }));
+    expect(card.name).toBe(own.state.name);
+    expect(card.text).toContain(own.cls);
+    const state = decode(new URL(card.href, 'https://x').searchParams.get(PARAM));
+    expect(state).toEqual({ ...blank(), ...own.state });
+  });
+
+  test('the reveal shows the people the rule chooses for those answers', async () => {
+    const { answers } = await answered();
     const chosen = pages(ranked(reading, answers))[0].map(p => p.name);
-    const shown = await page.$$eval('.r-card', cs => cs.map(c => c.querySelector('h3, h2')?.textContent ?? ''));
+    const shown = await page.$$eval('.r-cards .r-card', cs => cs.map(c => c.querySelector('h3, h2')?.textContent ?? ''));
     expect(shown).toHaveLength(chosen.length);
     chosen.forEach((name, i) => expect(shown[i]).toContain(name));
   });
 
   test('each card keeps its scene and its "why" folded, says how to play, and offers to play', async () => {
-    const cards = await page.$$eval('.r-card', cs => cs.map(c => ({
+    const cards = await page.$$eval('.r-cards .r-card', cs => cs.map(c => ({
       folded: !!c.querySelector('details.r-more:not([open]) .r-scene'),
       toPlay: /To play/.test(c.textContent),
       go: !!c.querySelector('.r-go'),
@@ -62,8 +92,8 @@ describe.each([['phone', PHONE], ['desktop', DESKTOP]])('the Reading on a %s', (
   // Chosen, a person's first sheet links to who they could become: the book's
   // full sheet, opened over the Reading in the site's dress, not in place of it.
   test('"Who you could become" opens the full sheet over the Reading', async () => {
-    const name = await page.$eval('.r-card', c => c.querySelector('h3, h2').textContent.trim());
-    await page.$eval('.r-card .r-go', el => el.click());
+    const name = await page.$eval('.r-cards .r-card', c => c.querySelector('h3, h2').textContent.trim());
+    await page.$eval('.r-cards .r-card .r-go', el => el.click());
     await page.waitForSelector('.r-sheet');
     const before = await page.evaluate(() => location.pathname);
     await page.evaluate(() => [...document.querySelectorAll('.r-sheet a')].find(a => a.textContent === 'Who you could become').click());
