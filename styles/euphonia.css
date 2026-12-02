@@ -132,7 +132,10 @@ body { background: var(--ground); font-family: var(--type); }
 /* The bar wraps upward where it must, so the tabs stay standing on its rule
    and the buttons go above them, each kept whole. */
 .euphonia-bar { display: flex; flex-wrap: wrap-reverse; align-items: end; gap: 0.5rem 1rem; margin: 0.6rem 0 0.7rem; border-bottom: 1px solid var(--line); }
-.euphonia-aside { margin: 0 0 0.35rem auto; display: flex; flex-wrap: wrap; justify-content: end; gap: 0.5rem 1rem; align-items: center; font-size: 0.8rem; white-space: nowrap; }
+/* On one baseline: the buttons are padded for a 24px target, the links bare
+   and the theme list padded again, so centring their boxes set their words
+   up to 5px apart. */
+.euphonia-aside { margin: 0 0 0.35rem auto; display: flex; flex-wrap: wrap; justify-content: end; gap: 0.5rem 1rem; align-items: baseline; font-size: 0.8rem; white-space: nowrap; }
 /* Everything in the bar speaks in one quiet voice: the links that leave the
    page (Patreon, Contact, the site) underlined as links are, the buttons that
    work it bare, and a pressed one (the Plenum, motion paused) marked by a
@@ -148,7 +151,7 @@ body { background: var(--ground); font-family: var(--type); }
 /* The theme switcher, a list in the same voice, its name ruled under it and
    as wide as the name (field-sizing; where it isn't known, as wide as the
    longest). */
-.theme-pick { display: flex; align-items: center; gap: 0.4rem; }
+.theme-pick { display: flex; align-items: baseline; gap: 0.4rem; }
 .theme-pick[hidden] { display: none; }
 .theme-pick select { --pad: 0.2rem; field-sizing: content; font: inherit; letter-spacing: inherit; text-transform: inherit; color: var(--text); background-color: transparent; border: 0; border-bottom: 1px solid var(--line); padding: 0.3rem var(--pad); cursor: pointer; }
 .theme-pick select:hover { border-bottom-color: var(--accent); }
