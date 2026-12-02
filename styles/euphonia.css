@@ -156,12 +156,12 @@ body { background: var(--ground); font-family: var(--type); }
 .theme-pick option { color: var(--text); background-color: var(--surface-deep); }
 /* On a phone the bar is one row: the tabs, and Menu, which opens the bar's
    buttons below it (euphonia.tabs.js); they stacked three rows deep there,
-   220px of a 390x844 screen before the globe. The tabs go compact, "Character
-   builder" says "builder" (its name stays whole), and the bottom ribbon,
+   220px of a 390x844 screen before the globe. The tabs go compact, "The Reading"
+   says "Reading" and "Character builder" "builder" (their names stay whole), and the bottom ribbon,
    which only repeats the top one as a belt, gives its height to the globe. */
 .euphonia-menu-open { display: none; }
 @media (max-width: 700px) {
-	.euphonia-bar.has-menu { position: relative; flex-wrap: nowrap; gap: 0.4rem; }
+	.euphonia-bar.has-menu { position: relative; gap: 0.4rem; }
 	.euphonia-bar.has-menu .euphonia-menu-open {
 		display: block; margin: 0 0 0.35rem auto; font: inherit; font-size: 0.7rem; letter-spacing: 0.2em; text-transform: uppercase;
 		color: var(--text-muted); background: none; border: 1px solid var(--line); padding: 0.55rem 0.7rem; cursor: pointer;
@@ -260,7 +260,8 @@ body { background: var(--ground); font-family: var(--type); }
 .euphonia-tabs [role=tab]:hover { color: var(--accent-bright); }
 .euphonia-tabs [role=tab][aria-selected=true] { color: var(--accent); background: var(--ground); border-bottom-color: var(--ground); box-shadow: inset 0 2px 0 var(--signal); }
 .euphonia-tabs [role=tab]:focus-visible { outline: 2px solid var(--focus); outline-offset: -4px; }
-/* Three tabs and Menu share a phone's width. */
+/* The tabs and Menu share a phone's row; where a face too wide for it can't,
+   Menu goes up a row (the bar's wrap) rather than past the screen's edge. */
 @media (max-width: 700px) {
   .euphonia-tabs { gap: 0.2rem; }
   .euphonia-tabs [role=tab] { font-size: 0.7rem; letter-spacing: 0.05em; padding: 0.45rem 0.45rem 0.4rem; white-space: nowrap; }
@@ -947,6 +948,8 @@ fieldset[data-touched] .b-problem, .b-problem.is-broken { color: var(--signal-te
 .sheet table, .sheet details table { border-collapse: collapse; font-size: 0.92rem; margin: 0 0 0.6rem; }
 .sheet th, .sheet td { text-align: left; padding: 0.2rem 0.9rem 0.2rem 0; border-bottom: 1px solid var(--sheet-rule); vertical-align: top; }
 .sheet th { font-weight: 600; }
+/* Padding parts a cell from the next; the last has none to part from. */
+.sheet :is(th, td):last-child { padding-right: 0; }
 .sheet caption { text-align: left; color: var(--sheet-muted); font-size: 0.85rem; padding-bottom: 0.2rem; }
 .sheet-abilities td, .sheet-slots td { font-variant-numeric: tabular-nums; }
 .sheet-skills { list-style: none; margin: 0; padding: 0; columns: 2 12rem; column-gap: 1.6rem; font-size: 0.92rem; }

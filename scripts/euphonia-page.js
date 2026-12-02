@@ -176,7 +176,7 @@ ${forBuilders(welcome)}
 // them does: without it, the page is the map and its text.
 function tabs() {
   return `<div class="euphonia-tabs" role="tablist" aria-label="Euphonia" hidden>
-${hasReading() ? '<button type="button" role="tab" id="tab-reading" aria-controls="the-reading" aria-selected="false" tabindex="-1">The Reading</button>\n' : ''}<button type="button" role="tab" id="tab-map" aria-controls="map-figure" aria-selected="true">Globe</button>
+${hasReading() ? '<button type="button" role="tab" id="tab-reading" aria-controls="the-reading" aria-selected="false" tabindex="-1" aria-label="The Reading"><span class="tab-long">The </span>Reading</button>\n' : ''}<button type="button" role="tab" id="tab-map" aria-controls="map-figure" aria-selected="true">Globe</button>
 <button type="button" role="tab" id="tab-builder" aria-controls="character-builder" aria-selected="false" tabindex="-1" aria-label="Character builder"><span class="tab-long">Character </span>builder</button>
 <button type="button" role="tab" id="tab-books" aria-controls="the-books" aria-selected="false" tabindex="-1" aria-label="The books"><span class="tab-long">The </span>books</button>
 </div>`;

@@ -4,6 +4,7 @@
 import { describe, test, expect, afterEach } from 'vitest';
 import { open, axe, PHONE, DESKTOP } from './page.js';
 import { data } from './rules.js';
+import { THEMES, THEME_KEY } from '../../src/euphonia/euphonia.themes.js';
 
 // What the tabs look like right now: their order, which is selected, which
 // panels show, and the address.
@@ -52,6 +53,18 @@ describe.each([['phone', PHONE], ['desktop', DESKTOP]])('the tabs on a %s', (_, 
     // Each move: focus and selection land on the same tab.
     expect(moves.map(([focus]) => focus)).toEqual(['tab-map', 'tab-builder', 'tab-books', 'tab-reading', 'tab-books', 'tab-books', 'tab-reading']);
     expect(moves.every(([focus, selected]) => focus === selected)).toBe(true);
+  });
+
+  // Each theme sets its own face, and a wide one (Noto Serif) once pushed the
+  // phone's bar past the screen's edge, so the page scrolled sideways. The
+  // builder's tab holds the bar and the sheet's widest table.
+  test.each(THEMES.map(t => t.id))('in %s, nothing runs past the screen\'s edge', async theme => {
+    const o = await open('/euphonia/#builder', size, { storage: { [THEME_KEY]: theme } });
+    close = o.close;
+    await o.page.waitForSelector('.euphonia-tabs:not([hidden])');
+    await o.page.waitForSelector('.sheet .sheet-abilities');
+    await o.page.evaluate(() => document.fonts.ready);
+    expect(await o.page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth)).toBe(0);
   });
 
   test('the top bar takes the Globe\'s dress only on the Globe', async () => {
