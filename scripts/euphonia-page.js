@@ -1,5 +1,6 @@
 import { existsSync, readFileSync } from 'node:fs';
 import { euphoniaFiles } from './verify-euphonia.mjs';
+import { avifSize } from './euphonia-covers.mjs';
 import { inline, blocks } from '../src/euphonia/euphonia.markdown.js';
 import { slug } from '../src/euphonia/euphonia.places.js';
 import { worldData, fixturesData, calendarsData, reliefData, rosesData, bordersData } from './verify-euphonia-map.mjs';
@@ -370,10 +371,11 @@ function bordersNote({ provenance: b, polities, fronts }) {
 <p class="note">✦ marks where the book departs from the record, drawn from its chapters: dashed where the book names a firm side, washed where it names a zone, and a dotted ring for a front. ${departs}</p>`;
 }
 // The books, as the export lists them for the shelf: in its order, each in
-// its group, with its one line and the theme the book build sets it in. Each
-// cover wears that theme (data-own-theme) and offers its PDF on Google Drive
-// (euphonia.links.json) and, where the site holds the book, the part that
-// holds it: the globe's chapters, the classes, a module's page.
+// its group, with its one line. Each stands as its cover, its PDF's first
+// page (euphonia.covers.json, drawn by scripts/euphonia-covers.mjs), over the
+// book's page count and size, read from the PDF on Google Drive
+// (euphonia.links.json) that it opens, and, where the site holds the book,
+// the part that holds it: the globe's chapters, the classes, a module's page.
 const drive = (links, pdf) => `https://drive.google.com/file/d/${links.drive[pdf]}/view`;
 const moduleAddress = m => `module-${m.key}`;
 const HELD = { setting: ['#contents', 'Its world on the globe'], classes: ['#classes', 'Its classes'] };
@@ -381,16 +383,28 @@ function heldAt(b, modules) {
   const m = modules.find(x => x.pdf === b.pdf);
   return m ? [`#${moduleAddress(m)}`, 'Its sheets and game'] : HELD[b.key];
 }
-function cover(b, modules, links) {
-  const at = heldAt(b, modules);
-  return `<li class="book" data-own-theme="${esc(b.theme)}">
+// Sizes as a reader's file browser gives them: decimal megabytes, to two
+// figures.
+const megabytes = bytes => `${Number((bytes / 1e6).toPrecision(2))} MB`;
+// The cover beside the title says nothing the title doesn't, so it's
+// decorative: its link is the PDF's link again, for the eye and the pointer,
+// out of the tab order and the accessibility tree. Its width and height are
+// the image's own, so the shelf keeps its shape while it loads.
+function cover(b, modules, links, covers) {
+  const at = heldAt(b, modules), c = covers.books[b.pdf], pdf = drive(links, b.pdf);
+  const { width, height } = avifSize(readFileSync(new URL(`../public/${c.cover}`, import.meta.url)));
+  return `<li class="book">
+<a class="book-cover" href="${pdf}" tabindex="-1" aria-hidden="true"><img src="/${esc(c.cover)}" width="${width}" height="${height}" alt="" loading="lazy" decoding="async" data-own-theme="${esc(b.theme)}"></a>
+<div class="book-about">
 <h3 class="book-title">${esc(b.title)}</h3>
 <p class="book-line">${inline(b.line)}</p>
-<p class="book-go">${at ? `<a href="${at[0]}">${esc(at[1])}</a>` : ''}<a href="${drive(links, b.pdf)}">The PDF<span class="visually-hidden"> of ${esc(b.title)}</span></a></p>
+<p class="book-size">${c.pages} pages · ${megabytes(c.bytes)}</p>
+<p class="book-go"><a href="${pdf}">Read the PDF<span class="visually-hidden"> of ${esc(b.title)}</span></a>${at ? `<a href="${at[0]}">${esc(at[1])}</a>` : ''}</p>
+</div>
 </li>`;
 }
-// The shelf, the books tab's panel: the covers under their groups' headings.
-function shelf({ books, modules }, links) {
+// The shelf, the books tab's panel: the books under their groups' headings.
+function shelf({ books, modules }, links, covers) {
   const groups = [...new Set(books.map(b => b.group))];
   return `<section class="shelf" id="the-books" role="tabpanel" aria-labelledby="tab-books" tabindex="-1" hidden>
 ${groups.map(g => {
@@ -398,7 +412,7 @@ ${groups.map(g => {
     return `<section class="shelf-group" aria-labelledby="shelf-${slug(g)}">
 <h2 id="shelf-${slug(g)}" class="shelf-heading">${esc(g)}</h2>
 <ul class="shelf-books">
-${shelved.map(b => cover(b, modules, links)).join('\n')}
+${shelved.map(b => cover(b, modules, links, covers)).join('\n')}
 </ul>
 </section>`;
   }).join('\n')}
@@ -530,7 +544,7 @@ export function injectEuphonia(html, d = euphoniaFiles(), world = worldData(), f
     .replace('<!--euphonia-ribbon-bottom-->', bottom)
     .replace('<!--euphonia-tabs-->', tabs())
     .replace('<!--euphonia-map-->', mapStage(d, world, fixtures, calendars, tongues))
-    .replace('<!--euphonia-builder-->', `${builder()}\n${shelf(d.modules.data, d.links)}`)
+    .replace('<!--euphonia-builder-->', `${builder()}\n${shelf(d.modules.data, d.links, d.covers)}`)
     .replace('<!--euphonia-reading-->', reading(d.welcome.data))
     .replace('<!--euphonia-colophon-->', colophon(d.welcome.data))
     .replace('<!--euphonia-footer-->', euphoniaFooter(d.legal.data, { folded: true }));

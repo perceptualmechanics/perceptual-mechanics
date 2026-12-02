@@ -1,15 +1,17 @@
 // The books' shelf, the books tab, and nowhere else: not on the Reading.
 // Every book the site publishes is on it, in the export's order under
-// its groups, each cover in its own book's theme whatever the page's, with
-// its PDF and, where the site holds the book, the part that holds it. The
-// books, their order, groups and themes come from the data (modules.json,
-// links.json, themes.json), so a book can't drop off the shelf unnoticed.
+// its groups, each as its cover, its PDF's first page, over its page count
+// and size, with its PDF and, where the site holds the book, the part that
+// holds it. The books, their order, groups and themes come from the data
+// (modules.json, links.json, covers.json, themes.json), so a book can't drop
+// off the shelf unnoticed.
 import { describe, test, expect, beforeAll, afterAll } from 'vitest';
 import { open, axe, still, PHONE, DESKTOP } from './page.js';
 import { data, THEMES } from './rules.js';
 
 const { books, modules } = data('modules').data;
 const links = data('links');
+const covered = data('covers').books;
 const themes = data('themes').themes;
 const drive = pdf => `https://drive.google.com/file/d/${links.drive[pdf]}/view`;
 // Where the site holds a book: a module's page, or the globe's part for it.
@@ -21,40 +23,70 @@ const held = b => {
 const rgb = hex => `rgb(${hex.match(/\w\w/g).map(h => parseInt(h, 16)).join(', ')})`;
 const paper = id => rgb(themes.find(t => t.id === id).tokens.paper);
 const shelfShowing = page => page.waitForSelector('#the-books:not([hidden]) .book', { visible: true });
+// Every cover drawn, as the page's Content-Security-Policy lets it load.
+// They load lazily, and on a phone the last are screens below: asked for now,
+// so a busy machine's later start can't leave one waiting.
+const coversLoaded = page => page.$$eval('#the-books .book img', is => Promise.all(is.map(i => { i.loading = 'eager'; return i.decode(); })));
 
-// What each cover on a shelf says and wears.
-const covers = (page, scope) => page.$$eval(`${scope} .book`, bs => bs.map(b => ({
+// What each book on a shelf says and wears.
+const shelved = (page, scope) => page.$$eval(`${scope} .book`, bs => bs.map(b => ({
   title: b.querySelector('.book-title').textContent,
-  theme: b.dataset.ownTheme,
-  paper: getComputedStyle(b).backgroundColor,
-  pdf: [...b.querySelectorAll('a')].find(a => a.href.includes('drive.google'))?.href ?? null,
-  held: [...b.querySelectorAll('a')].find(a => a.getAttribute('href').startsWith('#'))?.getAttribute('href') ?? null,
+  cover: b.querySelector('.book-cover img').getAttribute('src'),
+  paper: getComputedStyle(b.querySelector('.book-cover img')).backgroundColor,
+  pdf: b.querySelector('.book-go a').href,
+  held: [...b.querySelectorAll('.book-go a')].find(a => a.getAttribute('href').startsWith('#'))?.getAttribute('href') ?? null,
 })));
 
-describe.each([['phone', PHONE], ['desktop', DESKTOP]])('the shelf on a %s', (_, size) => {
+describe.each([['phone', PHONE], ['desktop', DESKTOP]])('the shelf on a %s', (name, size) => {
   let page, errors, close;
   beforeAll(async () => {
     ({ page, errors, close } = await open('/euphonia/#books', size));
     await shelfShowing(page);
+    await coversLoaded(page);
   });
   afterAll(() => close());
 
-  test('every published book, in order, under its group, in its own theme, with its PDF and where the site holds it', async () => {
+  test('every published book, in order, under its group, as its cover in its own theme, with its PDF and where the site holds it', async () => {
     expect(books).toHaveLength(Object.keys(links.drive).length);
     expect(await page.$eval('#tab-books', t => t.getAttribute('aria-selected'))).toBe('true');
-    expect(await covers(page, '#the-books')).toEqual(books.map(b => ({ title: b.title, theme: b.theme, paper: paper(b.theme), pdf: drive(b.pdf), held: held(b) })));
+    expect(await shelved(page, '#the-books')).toEqual(books.map(b => ({ title: b.title, cover: `/${covered[b.pdf].cover}`, paper: paper(b.theme), pdf: drive(b.pdf), held: held(b) })));
     expect(await page.$$eval('#the-books .shelf-heading', hs => hs.map(h => h.textContent))).toEqual([...new Set(books.map(b => b.group))]);
-    // Each cover's title is in its own book's face.
-    const faces = await page.$$eval('#the-books .book-title', ts => ts.map(t => getComputedStyle(t).fontFamily.split(',')[0].replace(/["']/g, '')));
-    expect(faces).toEqual(books.map(b => themes.find(t => t.id === b.theme).type.split(',')[0].replace(/["']/g, '')));
   });
 
-  test('a cover whose book has an ornament wears its band', async () => {
-    const bands = await page.$$eval('#the-books .book', bs => bs.map(b => b.dataset.ornament ?? null));
-    expect(bands).toEqual(books.map(b => themes.find(t => t.id === b.theme).ornament?.kind ?? null));
+  // The pages exactly; the size in megabytes to the two figures it's given in.
+  test('each book\'s page count and size are its PDF\'s', async () => {
+    const said = await page.$$eval('#the-books .book-size', ps => ps.map(p => p.textContent));
+    said.forEach((s, i) => {
+      const { pages, bytes } = covered[books[i].pdf];
+      const [, n, mb] = s.match(/^(\d+) pages · ([\d.]+) MB$/);
+      expect(Number(n)).toBe(pages);
+      expect(Number(mb)).toBe(Number((bytes / 1e6).toPrecision(2)));
+    });
   });
 
-  test('a module\'s cover opens its page on the globe', async () => {
+  // Beside its title the cover says nothing more: decorative, and its link
+  // the PDF's again, kept out of the tab order and the accessibility tree.
+  test('each cover is decorative, its link the PDF\'s', async () => {
+    const marks = await page.$$eval('#the-books .book', bs => bs.map(b => {
+      const a = b.querySelector('.book-cover'), img = a.querySelector('img');
+      return { alt: img.getAttribute('alt'), hidden: a.getAttribute('aria-hidden'), tab: a.tabIndex, same: a.href === b.querySelector('.book-go a').href };
+    }));
+    expect(marks).toEqual(books.map(() => ({ alt: '', hidden: 'true', tab: -1, same: true })));
+  });
+
+  // At the size the image gives, so the shelf keeps its shape while covers
+  // load; drawn at twice the width the desktop shelf shows them.
+  test('each cover is sized by its own image, at twice the shelf\'s width', async () => {
+    const sizes = await page.$$eval('#the-books .book-cover img', is => is.map(i => ({ w: i.width, h: i.height, nw: i.naturalWidth, nh: i.naturalHeight, attr: [Number(i.getAttribute('width')), Number(i.getAttribute('height'))] })));
+    for (const s of sizes) {
+      expect(s.attr).toEqual([s.nw, s.nh]);
+      expect(Math.abs(s.h - s.w * s.nh / s.nw)).toBeLessThan(1);
+      if (name === 'desktop') expect(s.nw).toBe(2 * s.w);
+      else expect(s.nw).toBeGreaterThanOrEqual(2 * s.w);
+    }
+  });
+
+  test('a module\'s book opens its page on the globe', async () => {
     const m = modules[0];
     await page.click(`#the-books a[href="#module-${m.key}"]`);
     await page.waitForSelector(`section[data-page="module-${m.key}"]:not([hidden])`, { visible: true });
@@ -65,6 +97,38 @@ describe.each([['phone', PHONE], ['desktop', DESKTOP]])('the shelf on a %s', (_,
 
   test('axe finds no problems', async () => expect(await axe(page, '#the-books')).toEqual([]));
   test('no horizontal scroll', async () => expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth)).toBe(0));
+  test('no script errors', () => expect(errors).toEqual([]));
+});
+
+// The covers held back until the shelf is drawn, then let through: every
+// book's words stand where they stood, because each cover's box was the
+// image's size before it came.
+describe.each([['phone', PHONE], ['desktop', DESKTOP]])('the shelf as its covers load on a %s', (_, size) => {
+  let page, errors, close;
+  beforeAll(async () => ({ page, errors, close } = await open('/euphonia/', size)));
+  afterAll(() => close());
+
+  test('nothing on it moves', async () => {
+    const held = [];
+    await page.setRequestInterception(true);
+    page.on('request', r => (r.url().endsWith('.avif') ? held.push(r) : r.continue()));
+    await page.evaluate(() => { location.hash = 'books'; });
+    await shelfShowing(page);
+    // Where each book's words stand on the shelf.
+    const where = () => page.$$eval('#the-books .book-about', as => as.map(a => {
+      const shelf = document.getElementById('the-books').getBoundingClientRect(), r = a.getBoundingClientRect();
+      return [r.left - shelf.left, r.top - shelf.top];
+    }));
+    await page.waitForFunction(n => document.querySelectorAll('#the-books .book img').length === n, {}, books.length);
+    const before = await where();
+    expect(await page.$$eval('#the-books .book img', is => is.filter(i => i.complete).length)).toBe(0);
+    for (const r of held.splice(0)) r.continue();
+    page.removeAllListeners('request');
+    page.on('request', r => r.continue());
+    await coversLoaded(page);
+    expect(await where()).toEqual(before);
+  });
+
   test('no script errors', () => expect(errors).toEqual([]));
 });
 
@@ -93,20 +157,21 @@ describe.each([['phone', PHONE], ['desktop', DESKTOP]])('the Reading\'s front do
 });
 
 // The shelf in every page theme, through axe: the covers keep their own
-// themes whatever the page's, and the headings and the page round them take
-// the page's.
+// books' paper whatever the page's theme, and the words round them take the
+// page's.
 describe.each(THEMES)('the shelf in the %s theme', theme => {
   let page, close;
   beforeAll(async () => {
     ({ page, close } = await open(`/euphonia/?theme=${theme}#books`, DESKTOP));
     await shelfShowing(page);
+    await coversLoaded(page);
     await still(page, '#the-books');
   });
   afterAll(() => close());
 
   test('the covers keep their books\' themes, and axe finds no problems', async () => {
     expect(await page.evaluate(() => document.documentElement.dataset.theme)).toBe(theme);
-    expect((await covers(page, '#the-books')).map(c => c.paper)).toEqual(books.map(b => paper(b.theme)));
+    expect((await shelved(page, '#the-books')).map(c => c.paper)).toEqual(books.map(b => paper(b.theme)));
     expect(await axe(page, '#the-books')).toEqual([]);
   });
 });

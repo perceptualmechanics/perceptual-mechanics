@@ -93,6 +93,13 @@ RewriteRule ^euphonia/(.*/)?index\.html$ /euphonia/%1 [L,R=301]
 # on the live headers). Every script and stylesheet now asks first, as the
 # HTML does; the hashed ones are named by the hash and keep their year. A
 # later `Header set` replaces an earlier one, so the order is the rule.
+# The books' covers on Euphonia's shelf are AVIF (2026-12-02,
+# scripts/euphonia-covers.mjs), newer than many servers' type tables. Named
+# here so they go out as image/avif, whatever DreamHost's table holds.
+<IfModule mod_mime.c>
+  AddType image/avif .avif
+</IfModule>
+
 <IfModule mod_headers.c>
   <FilesMatch "\.(js|css)$">
     Header set Cache-Control "public, max-age=0, must-revalidate"
