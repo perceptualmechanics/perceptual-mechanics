@@ -51,13 +51,15 @@ describe('the draw', () => {
 });
 
 describe('your own character', () => {
-  // What the book leaves to the player: a Rogue's Thieves' Cant language,
-  // which none of a people's three is. (Reported to the book, 2026-12-02.)
-  const LEFT = { Rogue: ['Name 1 language for Thieves’ Cant (Rogue 1).'] };
   const peoples = Object.entries(d.own.regions).flatMap(([region, rows]) => rows.map(people => ({ region, people })));
+  // A sheet is wrong where the engine leaves anything open or broken, or
+  // where a skill or tool comes from two sources, which the book's step 2
+  // and its order of filling rule out.
+  const twice = o => { const r = character(deps.book, o.state); return [...r.notes.filter(n => n.field === 'skills').map(n => n.message), ...r.tools.filter(t => t.from.length > 1).map(t => `${t.name} from ${t.from.join(' and ')}`)]; };
   const wrongOf = combos => combos.map(c => ({ c, o: ownBuild(d, { ...c, name: c.people.names[0] }, deps) }))
-    .filter(({ c, o }) => JSON.stringify(o.problems) !== JSON.stringify(LEFT[c.profile.class] ?? []))
-    .map(({ c, o }) => `${c.profile.class} / ${o.background.name} / ${c.people.people}: ${o.problems.join(' ') || 'nothing left'}`);
+    .map(({ c, o }) => ({ c, o, wrong: [...o.problems, ...twice(o)] }))
+    .filter(({ wrong }) => wrong.length)
+    .map(({ c, o, wrong }) => `${c.profile.class} / ${o.background.name} / ${c.people.people}: ${wrong.join(' ')}`);
 
   // A people reaches the engine as its species and its languages: every
   // class and row of backgrounds with each species, then every people.
@@ -78,7 +80,30 @@ describe('your own character', () => {
     for (const { class: c } of d.own.classes) expect(won[c] / even, c).toBeGreaterThan(0.5), expect(won[c] / even, c).toBeLessThan(2);
   });
 
-  test('builds the book\'s own sample: a Quechua Ranger, Taken', () => {
+  // The book's samples, as its note gives them (2026-12-02f).
+  const sample = (cls, heart, region, people, name) => {
+    const c = { profile: d.own.classes.find(x => x.class === cls), heart: d.own.backgrounds.find(r => r.heart === heart), region, people: d.own.regions[region].find(p => p.people === people), name };
+    const o = ownBuild(d, c, deps);
+    return { o, r: character(deps.book, o.state) };
+  };
+  const tools = r => r.tools.map(t => t.name.replace(/’/g, "'"));
+  test('builds the book\'s sample: a Venetian Danae, Entertainer', () => {
+    const { o, r } = sample('Danae', 'road', 'Europe', 'Venetian', 'Alvise');
+    expect(o.background.name).toBe('Entertainer');
+    expect([r.scores.Charisma, r.scores.Constitution, r.scores.Dexterity]).toEqual([17, 14, 14]);
+    expect(tools(r).sort()).toEqual(['Herbalism Kit', 'Musical Instrument (Drum)', 'Musical Instrument (Flute)']);
+    expect(o.state.spells.Danae).toEqual(['Vicious Mockery', 'Starry Wisp', 'Ray of Frost', 'Command', 'Faerie Fire', 'Hideous Laughter', 'Sleep']);
+    expect(o.problems).toEqual([]);
+  });
+  test('builds the book\'s sample: a Shona Mhizha, Retainer, not the Mutapan Agent who shares Tinker\'s Tools', () => {
+    const { o, r } = sample('Mhizha', 'loyalty', 'Mutapa and the Indian Ocean', 'Shona', 'Tendai');
+    expect(o.background.name).toBe('Retainer');
+    expect(r.scores.Intelligence).toBe(17);
+    expect(tools(r).sort()).toEqual(["Calligrapher's Supplies", "Smith's Tools", "Tinker's Tools"]);
+    expect(o.state.spells.Mhizha).toEqual(['Guidance', 'Prestidigitation', 'Cure Wounds', 'Faerie Fire']);
+    expect(o.problems).toEqual([]);
+  });
+  test('builds the book\'s sample: a Quechua Ranger, Taken', () => {
     const c = { profile: d.own.classes.find(x => x.class === 'Ranger'), heart: d.own.backgrounds.find(r => r.heart === 'hidden'), region: 'The Americas', people: d.own.regions['The Americas'].find(p => p.people === 'Quechua'), name: 'Chuqui' };
     const o = ownBuild(d, c, deps), r = character(deps.book, o.state);
     expect(o.background.name).toBe('Taken');
