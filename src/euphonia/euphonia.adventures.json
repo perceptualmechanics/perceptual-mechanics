@@ -2,8 +2,8 @@
  "provenance": {
   "source": "Euphonia.md",
   "master": "~/Documents/euphonia/Euphonia.md",
-  "sha256": "021f0397863c41defa14f2db3eb8463cdcea7f763d19fd0565f8e9a6da2a9243",
-  "modified": "2026-12-01T05:24:33-05:00",
+  "sha256": "c0772ef10238dde8ec06301723fa8bd0658c2d05ab8ed462d1d7153fc7cad049",
+  "modified": "2026-12-02T05:22:52-05:00",
   "exporter": "class-kit/site_export.py",
   "exporter_version": 43,
   "rules": {
@@ -62,7 +62,7 @@
     "The Ten are selling their scryers' report by sealed bid on the last night of the Sensa fair; the French bidder has debts and bravos; the Spanish one hires a crew.",
     "The scryer who made the report left notes the Ten's clerks didn't understand, and Spain's ambassador is looking for her.",
     "A health pass for a ship from Sofala has been forged, and the real ship is at the Lazzaretto with something in its hold.",
-    "The ghetto's golem, which lets its own people pass, has stopped a man of the ghetto at the gate, and nobody can tell why.",
+    "The ghetto's golem, which lets its own people pass, has stopped a man of the ghetto at the gate, and the man swears he has never been anyone but himself.",
     "A Danae roof-runner will take the job for one price: her own file from the Ten's archive.",
     "A denunciation has gone into a lion's mouth naming one of the party for unlicensed magic; the Ten's men come at dawn."
    ],
@@ -92,19 +92,21 @@
    "kind": "Frontier",
    "where": "Any village at the edge of the Hidden",
    "read_with": "Running Euphonia; *Euphonia: Life on the Border*",
-   "summary": "The frontier game belongs to no region: every society has villages on its outskirts and a Hidden past them. The Border can be a Highland glen, a Japanese mountain village, a Swedish chapelry in the year the Blåkulla trials begin, or the almost suburban edge of one of Mutapa's fast-growing cities, where modern artifice meets the water spirits of the pools. Pick the border your table knows.",
+   "summary": "The frontier game belongs to no region: every society has villages on its outskirts and the Hidden past them. The Border can be a Highland glen, a Japanese mountain village, a Swedish chapelry in the year the Blåkulla trials begin, or the almost suburban edge of one of Mutapa's fast-growing cities, where modern artifice meets the water spirits of the pools. Pick the border your table knows.",
    "ready": "**Ready to run.** *Euphonia: The Night the Hunt Came* is a one-shot for the resisters: one dark-half night at the new edge of Dambarare, a Mutapan market town, with four level 5 characters ready to play.",
    "hooks": [
     "A child says she was carried to a feast inside a hill, and the examiner who comes to hear it is looking for witches.",
     "The village's Killer is seventy and her knees are going.",
     "A Mutapan survey crew has pegged out a new street across a pool that belongs to someone.",
-    "One of the taken came home last night, ten years gone and not a day older, and she has brought someone back with her."
+    "One of the taken came home last night, ten years gone and not a day older, and she has brought someone back with her.",
+    "A herding camp moving to its winter grazing has no door to ward, and the Hunt has started riding along beside the herd."
    ],
    "regions": [
     "Europe",
     "Mutapa and the Indian Ocean",
     "West and Central Africa",
-    "East and Southeast Asia"
+    "East and Southeast Asia",
+    "The Americas"
    ]
   },
   {
@@ -116,7 +118,8 @@
    "ready": "",
    "hooks": [
     "A county magistrate has found a sealed door in a quarry and wants it opened, inventoried and closed again before his superior hears of it.",
-    "A loyalist society in Suzhou will pay for a prince's jade seal, and won't say which prince.",
+    "Gu Wanzhen keeps a pawnshop in Suzhou and the loyalist society that meets behind it. She will pay for a prince's jade seal, which would show the Zheng on Taiwan that a Ming heir still lives.",
+    "The Lin family has swept a hillside tomb every Qingming since the Ming began, and nobody remembers whose it is; the county has sold the hill to a man who wants to dig.",
     "The tomb robbers of a Henan village went into a hill a month ago and haven't come out, and their families want them, or their shares, back."
    ],
    "regions": [
@@ -137,7 +140,7 @@
     "A Spanish officer wants guides over the pass; the guide he hires has already been paid by the Sapa Inca to lose him.",
     "In Lima, the countess's confessor is passing letters to someone on the high ground, and the letters are written in Quechua.",
     "An English captain at Port Royal has a commission, a chart of the Atrato and no idea who drew the chart.",
-    "A Mutapan factor in Buenos Aires is buying cinchona bark at any price, more than every fever on the Zambezi could use, and nobody knows why."
+    "A Mutapan factor in Buenos Aires is buying cinchona bark at any price, more than every fever on the Zambezi could use, and Spain's factor there has written to Lima that it is for an army."
    ],
    "regions": [
     "The Americas"
@@ -148,7 +151,7 @@
    "kind": "Voyage",
    "where": "The Indian Ocean, from the Cape to Macau and out into the Pacific",
    "read_with": "Mutapa and the Indian Ocean; Powers and Factions, Mutapa's Institutions",
-   "summary": "**The pitch.** The players are traders: a ship, a cargo and a living to make on the monsoon winds. The game is the voyage, the ports, the deals and what a cargo is worth two harbors on. The Indian Ocean in 1668 is the world's busiest sea, and no one owns it. The Portuguese hold forts and are losing them, Oman's fleets are taking them, the Dutch hold the spice islands and search every hold in the straits, the Gujarati houses finance half the trade by *hundi*, and Mutapa holds the gold port at Sofala and the gate at the Cape. A ship out of Sofala can carry what every port wants and no one else can make: Mutapan curiosities under the guild's stamp, legal in every harbor that honors the Bird's paper. The campaign's question arrives the first time someone offers the party more for the same cargo without the stamp.",
+   "summary": "**The pitch.** The players are traders: a ship, a cargo and a living to make on the monsoon winds. The game is the voyage, the ports, the deals and what a cargo is worth two harbors on. The Indian Ocean in 1668 is the world's busiest sea, and no one owns it. The Portuguese hold forts and are losing them, Oman's fleets are taking them, the Dutch hold the spice islands and search every hold in the straits, the Gujarati houses finance half the trade by *hundi*, and Mutapa holds the gold port at Sofala and the harbor at the Cape. A ship out of Sofala can carry what every port wants and no one else can make: Mutapan curiosities under the guild's stamp, legal in every harbor that honors the Bird's paper. The campaign's question arrives the first time someone offers the party more for the same cargo without the stamp.",
    "ready": "",
    "hooks": [
     "A Surat shroff will honor the party's letter on the Bird only if they carry a sealed *hundi* to Mocha and bring back the answer before the coast closes.",

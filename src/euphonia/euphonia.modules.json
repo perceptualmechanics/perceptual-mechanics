@@ -2,8 +2,8 @@
  "provenance": {
   "source": "Euphonia.md",
   "master": "~/Documents/euphonia/Euphonia.md",
-  "sha256": "021f0397863c41defa14f2db3eb8463cdcea7f763d19fd0565f8e9a6da2a9243",
-  "modified": "2026-12-01T05:24:33-05:00",
+  "sha256": "c0772ef10238dde8ec06301723fa8bd0658c2d05ab8ed462d1d7153fc7cad049",
+  "modified": "2026-12-02T05:22:52-05:00",
   "exporter": "class-kit/site_export.py",
   "exporter_version": 43,
   "rules": {
@@ -123,7 +123,7 @@
      },
      {
       "name": "Kudzai Moyo",
-      "role": "The Shield and the Lock",
+      "role": "The Shield and the Oar",
       "line": "Mhizha (Lionskin) 3",
       "file": "venice_pregen_lionskin.html"
      }
@@ -133,7 +133,7 @@
     "key": "hunt",
     "title": "The Night the Hunt Came",
     "pdf": "Euphonia - The Night the Hunt Came.pdf",
-    "need": "*The Classes*, *Life on the Border*, the 2024 core rules and the four pregenerated characters (their sheets and a Roll20 game are on the site, perceptualmechanics.com/euphonia).",
+    "need": "*The Classes*, *Life on the Border*, the 2024 core rules and the four pregenerated characters (their sheets and a Roll20 game are on the site, perceptualmechanics.com/euphonia). *The Setting* is for going further: the night runs without it.",
     "adventure": "The Night the Hunt Came",
     "pregens": [
      {
