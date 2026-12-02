@@ -145,10 +145,12 @@ body { background: var(--ground); font-family: var(--type); }
 .euphonia-aside button:focus-visible { color: var(--text); outline: 2px solid var(--focus); outline-offset: 2px; }
 .euphonia-aside button[aria-pressed=true] { color: var(--text); border-bottom-color: var(--signal); }
 .euphonia-aside button[hidden] { display: none; }
-/* The theme switcher, a list in the same voice, its name ruled under it. */
+/* The theme switcher, a list in the same voice, its name ruled under it and
+   as wide as the name (field-sizing; where it isn't known, as wide as the
+   longest). */
 .theme-pick { display: flex; align-items: center; gap: 0.4rem; }
 .theme-pick[hidden] { display: none; }
-.theme-pick select { --pad: 0.2rem; font: inherit; letter-spacing: inherit; text-transform: inherit; color: var(--text); background-color: transparent; border: 0; border-bottom: 1px solid var(--line); padding: 0.3rem var(--pad); cursor: pointer; }
+.theme-pick select { --pad: 0.2rem; field-sizing: content; font: inherit; letter-spacing: inherit; text-transform: inherit; color: var(--text); background-color: transparent; border: 0; border-bottom: 1px solid var(--line); padding: 0.3rem var(--pad); cursor: pointer; }
 .theme-pick select:hover { border-bottom-color: var(--accent); }
 .theme-pick select:focus-visible { outline: 2px solid var(--focus); outline-offset: 1px; }
 .theme-pick option { color: var(--text); background-color: var(--surface-deep); }
