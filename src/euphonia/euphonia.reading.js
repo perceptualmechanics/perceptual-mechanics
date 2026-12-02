@@ -6,8 +6,19 @@ export const ABILITY_ORDER = ['Strength', 'Dexterity', 'Constitution', 'Intellig
 const PER = ['long rest', 'short rest', 'turn', 'at will'];
 const SHOWN = 3;
 
+// How many dilemmas a reading asks: the book's draw from its pool.
+export const asked = d => d.draw?.count ?? d.dilemmas.length;
 // Every step of the reading, in order, as the address names them.
-export const steps = d => ['start', ...d.symbols.map((_, i) => `s${i + 1}`), ...d.dilemmas.map((_, i) => `d${i + 1}`), 'map', 'reveal', 'tonight'];
+export const steps = d => ['start', ...d.symbols.map((_, i) => `s${i + 1}`), ...Array.from({ length: asked(d) }, (_, i) => `d${i + 1}`), 'map', 'reveal', 'tonight'];
+// The dilemmas a reading asks, in the pool's order: `count` drawn at random,
+// none of them among those the last reading asked while enough are left
+// ("a reading taken again draws five that weren't in the last one").
+export function draw(d, last = [], random = Math.random) {
+  const pool = d.dilemmas.map((_, i) => i), fresh = pool.filter(i => !last.includes(i));
+  const from = fresh.length >= asked(d) ? fresh : pool;
+  for (let i = from.length - 1; i > 0; i--) { const j = Math.floor(random() * (i + 1)); [from[i], from[j]] = [from[j], from[i]]; }
+  return from.slice(0, asked(d)).sort((a, b) => a - b);
+}
 
 // What's wrong with the file, as sentences; none means the screens can use it.
 export function checkReading(d, { regions = [], drawn = [] } = {}) {
@@ -18,8 +29,16 @@ export function checkReading(d, { regions = [], drawn = [] } = {}) {
   for (const key of ['skip', 'restore', 'resume', 'plain_resume']) need(d.frame?.[key], `frame: no "${key}" label`);
   for (const key of ['play', 'explore', 'know']) need(d.frame?.doors?.[key], `frame: no name for the "${key}" door`);
   for (const key of ['intro', 'plain']) need(d.frame?.[key]?.title && d.frame[key].text && d.frame[key].begin, `frame: "${key}" needs a title, text and a way to begin`);
-  for (const key of ['title', 'more', 'plain_title', 'plain_more']) need(d.reveal?.[key], `reveal: no "${key}"`);
-  need(d.symbols?.length, 'no symbol rounds'); need(d.dilemmas?.length, 'no dilemmas'); need(d.roster?.length >= SHOWN, 'too few people');
+  for (const key of ['title', 'more', 'open', 'others']) for (const k of [key, `plain_${key}`]) need(d.reveal?.[k], `reveal: no "${k}"`);
+  // Your Own Character: a profile, picks and ability order for every class,
+  // a row of backgrounds for each Heart, and peoples for every region.
+  const own = d.own ?? {};
+  need(own.classes?.length, 'own: no classes');
+  for (const c of own.classes ?? []) { need(own.picks?.[c.class]?.abilities?.length === ABILITY_ORDER.length, `own: ${c.class} has no ability order`); need(c.traits?.length === 4 && c.traits.every(t => traits[t]), `own: ${c.class} needs four known traits`); }
+  for (const r of own.backgrounds ?? []) need(traits[r.heart]?.axis === 'heart' && r.options?.length, `own: the backgrounds for ${r.heart}`);
+  need(Object.entries(traits).filter(([, t]) => t.axis === 'heart').every(([id]) => (own.backgrounds ?? []).some(r => r.heart === id)), 'own: a Heart has no backgrounds');
+  for (const r of d.regions ?? []) need(own.regions?.[r]?.length && own.regions[r].every(p => p.species && p.common && p.names?.length), `own: no peoples for ${r}`);
+  need(d.symbols?.length, 'no symbol rounds'); need(d.dilemmas?.length, 'no dilemmas'); need(!d.draw || (Number.isInteger(d.draw.count) && d.draw.count > 0 && d.draw.count <= d.dilemmas.length), `the draw asks ${d.draw?.count} of ${d.dilemmas?.length} dilemmas`); need(d.roster?.length >= SHOWN, 'too few people');
   (d.symbols ?? []).forEach((r, i) => {
     need(r.prompt && r.plain_prompt, `symbol round ${i + 1}: needs both prompts`); need(r.options?.length >= 2, `symbol round ${i + 1}: too few symbols`);
     for (const o of r.options ?? []) { need(o.id && o.name && o.description, `symbol round ${i + 1}: every symbol needs an id, a name and a description`); need(drawn.includes(o.id), `symbol "${o.id}" has no drawing`); weighs(o.weights, `symbol "${o.id}"`); }
@@ -60,8 +79,9 @@ export function fnv1a(text) {
   for (const byte of new TextEncoder().encode(text)) h = Math.imul(h ^ byte, 0x01000193) >>> 0;
   return h;
 }
-// The answers as the book's rule writes them: S<symbols>|D<answers>|R<region>.
-export const answerKey = (d, a) => `S${d.symbols.map((_, i) => a[`s${i + 1}`].index).join('')}|D${d.dilemmas.map((_, i) => a[`d${i + 1}`].index).join('')}|R${d.regions.indexOf(a.map.region)}`;
+// The answers as the book's rule writes them, the dilemmas' in the order
+// asked: S<symbols>|D<answers>|R<region>.
+export const answerKey = (d, a) => `S${d.symbols.map((_, i) => a[`s${i + 1}`].index).join('')}|D${Array.from({ length: asked(d) }, (_, i) => a[`d${i + 1}`].index).join('')}|R${d.regions.indexOf(a.map.region)}`;
 export function tally(answers) {
   const w = {};
   for (const a of Object.values(answers)) for (const [t, n] of Object.entries(a.weights ?? {})) w[t] = (w[t] ?? 0) + n;
@@ -90,7 +110,7 @@ export function pages(order, size = SHOWN) {
 }
 // Why the reading chose someone, in the player's own answers.
 export function why(d, p, answers, most = 3) {
-  const said = d.dilemmas.map((_, i) => answers[`d${i + 1}`]).filter(a => a && Object.keys(a.weights).some(t => p.traits.includes(t))).map(a => a.said);
+  const said = Array.from({ length: asked(d) }, (_, i) => answers[`d${i + 1}`]).filter(a => a && Object.keys(a.weights).some(t => p.traits.includes(t))).map(a => a.said);
   if (answers.map?.region === p.region) said.push(`your road starts in ${p.region}`);
   return said.slice(0, most);
 }
