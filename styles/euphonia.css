@@ -686,26 +686,38 @@ fieldset[data-touched] .b-problem, .b-problem.is-broken { color: var(--signal-te
 .r-doors { margin-top: 1.1rem; padding-top: 0.7rem; border-top: 1px solid var(--line); }
 .r-doors ul { display: flex; flex-wrap: wrap; gap: 0.3rem 1.5rem; margin: 0; padding: 0; list-style: none; }
 .r-doors .welcome-open { margin: 0.5rem 0 0; padding: 0; border: 0; }
-/* The books' shelf, the books tab. Each cover is in its own book's theme
-   (data-own-theme), as its PDF opens: the theme's band over its paper, the
-   title in its face's regular (Gentium's and Amiri's bold are files of their
-   own). */
-.shelf { width: 100%; max-width: 72rem; margin: 0 auto; padding: 0.7rem 0 3rem; display: flex; flex-wrap: wrap; gap: 1.6rem 1.4rem; }
+/* The books' shelf, the books tab: each book stands on its group's shelf,
+   its cover over its title, its line, its size and where to read it. A cover
+   is its PDF's first page, drawn at twice --book-cover by
+   scripts/euphonia-covers.mjs; until it loads, its box, sized by the image's
+   own width and height, shows the book's paper (data-own-theme). */
+.shelf { --book-cover: 13rem; --book-gap: 1.6rem; width: 100%; max-width: 72rem; margin: 0 auto; padding: 0.7rem 0 3rem; display: flex; flex-wrap: wrap; gap: 2.4rem 3rem; }
 .shelf[hidden] { display: none; }
 .shelf:focus { outline: none; }
-.shelf-group { display: flex; flex-direction: column; min-width: 0; }
-.shelf-group .shelf-books { flex: 1; }
-.shelf-heading { margin: 0 0 0.6rem; color: var(--accent); font-size: 0.9rem; font-weight: 400; letter-spacing: 0.07em; font-variant-caps: small-caps; }
-.shelf-books { display: flex; flex-wrap: wrap; gap: 0.9rem; margin: 0; padding: 0; list-style: none; }
-.book { flex: 0 1 15rem; display: flex; flex-direction: column; gap: 0.5rem; padding: 0 1rem 1rem; font-family: var(--type); color: var(--ink); background: var(--paper); border: 0.3rem solid var(--case); box-shadow: inset 0 0 0 1px var(--frame), 0 0 0 1px var(--case-edge); }
-.book::before { content: ''; display: block; height: 0.9rem; margin: 0 -1rem 0.3rem; background: var(--case); }
-.book[data-ornament]::before { height: var(--ornament-band-height); background: var(--ornament-band) 0 0 / auto 100% repeat-x var(--case); }
-.book-title { margin: 0; color: var(--case); font-size: 1.3rem; font-weight: 400; line-height: 1.15; }
-.book-line { margin: 0; font-size: 0.95rem; line-height: 1.4; }
-.book-go { display: flex; flex-wrap: wrap; gap: 0.2rem 1rem; margin: auto 0 0; padding-top: 0.3rem; font-size: 0.92rem; }
-.book-go a { color: var(--sheet-mark); }
-.book-go a:focus-visible { outline: 2px solid var(--case); outline-offset: 2px; }
-@media (max-width: 620px) { .shelf-group { flex-basis: 100%; } .shelf-group .book { flex-grow: 1; } }
+.shelf-group { min-width: 0; }
+.shelf-heading { margin: 0 0 0.7rem; color: var(--accent); font-size: 0.9rem; font-weight: 400; letter-spacing: 0.07em; font-variant-caps: small-caps; }
+.shelf-books { display: flex; flex-wrap: wrap; gap: 1.8rem var(--book-gap); margin: 0; padding: 0; list-style: none; }
+.book { display: flex; flex-direction: column; width: var(--book-cover); }
+.book-cover { position: relative; display: block; }
+.book-cover img { display: block; width: 100%; height: auto; background: var(--paper); box-shadow: 0 0 0 1px var(--case-edge); }
+/* The shelf under the covers, half a gap past each, so a group's books
+   share one board and a gap between groups breaks it. */
+.book-cover::after { content: ''; position: absolute; top: 100%; left: calc(var(--book-gap) / -2); right: calc(var(--book-gap) / -2); height: 0.45rem; background: var(--case); border-top: 1px solid var(--frame); border-bottom: 1px solid var(--case-edge); }
+.book-about { display: flex; flex: 1; flex-direction: column; gap: 0.35rem; padding-top: 1.3rem; }
+.book-title { margin: 0; color: var(--text); font-size: 1.2rem; font-weight: 400; line-height: 1.2; }
+.book-line { margin: 0; color: var(--text-soft); font-size: 0.92rem; line-height: 1.4; }
+.book-size { margin: 0; color: var(--text-muted); font-size: 0.85rem; letter-spacing: 0.03em; }
+.book-go { display: flex; flex-direction: column; align-items: flex-start; gap: 0.3rem; margin: 0; padding-top: 0.35rem; font-size: 0.95rem; }
+.book-go a:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+/* On a phone each book has a shelf of its own, the cover and its words
+   both standing on it: the board is the book's, not the cover's. */
+@media (max-width: 620px) {
+  .shelf-group { flex-basis: 100%; }
+  .book { position: relative; flex-direction: row; align-items: flex-end; gap: 1rem; width: 100%; }
+  .book-cover { position: static; flex: 0 0 7.5rem; }
+  .book-cover::after { left: 0; right: 0; }
+  .book-about { padding: 0 0 0.2rem; }
+}
 .r-lede { margin: 0; max-width: 40rem; color: var(--text-muted); font-size: 1.12rem; }
 .r-count, .r-label { margin: 0; color: var(--accent); font-size: 0.9rem; letter-spacing: 0.07em; font-variant-caps: small-caps; }
 .r-label { display: block; }
