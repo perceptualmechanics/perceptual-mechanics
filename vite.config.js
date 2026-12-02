@@ -1,7 +1,7 @@
 import { createHash } from 'crypto';
 import fs from 'fs';
 import { resolve } from 'path';
-import { pathToFileURL } from 'url';
+import { fileURLToPath, pathToFileURL } from 'url';
 import { Worker } from 'worker_threads';
 import { defineConfig } from 'vite';
 import { prerender, PAGE_STYLE_SHA256 } from './scripts/prerender.js';
@@ -13,6 +13,7 @@ import { verifyAria } from './scripts/verify-aria.mjs';
 import { verifyCssInvariants } from './scripts/verify-css-invariants.mjs';
 import { verifyCounts } from './scripts/verify-counts.mjs';
 import { injectLanding, landingProperties } from './scripts/landing.js';
+import { ESSAYS, essayFile, readEssay } from './scripts/essays.js';
 import { verifyQuizWheel } from './scripts/quiz-wheel.mjs';
 import { euphoniaFiles, verifyEuphonia, verifyEuphoniaPages } from './scripts/verify-euphonia.mjs';
 import { wheelOf } from './src/euphonia/euphonia.wheel.js';
@@ -281,6 +282,22 @@ function sceneAccentsPlugin() {
   };
 }
 
+// The essays' links for the colophon, each title read from its markdown: the
+// one source the essay's own page is built from (scripts/essays.js).
+const ESSAYS_ID = 'virtual:essays';
+function essaysPlugin() {
+  return {
+    name: 'pm-essays',
+    resolveId: id => (id === ESSAYS_ID ? `\0${ESSAYS_ID}` : null),
+    load(id) {
+      if (id !== `\0${ESSAYS_ID}`) return null;
+      ESSAYS.forEach(e => this.addWatchFile(fileURLToPath(essayFile(e.slug))));
+      const links = ESSAYS.map(e => ({ href: `/text/${e.slug}/`, title: readEssay(e).title }));
+      return `export const ESSAYS = ${JSON.stringify(links)};`;
+    },
+  };
+}
+
 // The themes' tokens, as custom properties the stylesheet imports: one source
 // for the page's colours and type (euphonia.themes.json).
 const THEMES_ID = 'virtual:euphonia-themes.css';
@@ -545,7 +562,7 @@ function verifyStyleHash(outDir, root) {
 
 export default defineConfig({
   // The gates that run in workers come first, so they start before the rest.
-  plugins: [verifyEuphoniaMapPlugin(), verifyEuphoniaBuilderPlugin(), landingMarkupPlugin(), euphoniaMarkupPlugin(), euphoniaPlacesPlugin(), euphoniaReadingMapPlugin(), verifyEuphoniaReadingPlugin(), euphoniaWheelPlugin(), euphoniaPlenumPlugin(), euphoniaThemesPlugin(), sceneAccentsPlugin(), verifyLinksPlugin(), verifyResonancesPlugin(), verifyScrollMarksPlugin(), verifyLandingPlugin(), verifyAriaPlugin(), verifyCssInvariantsPlugin(), verifyCountsPlugin(), verifyQuizWheelPlugin(), euphoniaSheetsPlugin(), verifyEuphoniaPlugin(), verifyEuphoniaSrdPlugin(), verifyEuphoniaTonguesPlugin(), verifyEuphoniaThemesPlugin(), prerenderTextPages()],
+  plugins: [verifyEuphoniaMapPlugin(), verifyEuphoniaBuilderPlugin(), landingMarkupPlugin(), euphoniaMarkupPlugin(), euphoniaPlacesPlugin(), euphoniaReadingMapPlugin(), verifyEuphoniaReadingPlugin(), euphoniaWheelPlugin(), euphoniaPlenumPlugin(), euphoniaThemesPlugin(), sceneAccentsPlugin(), essaysPlugin(), verifyLinksPlugin(), verifyResonancesPlugin(), verifyScrollMarksPlugin(), verifyLandingPlugin(), verifyAriaPlugin(), verifyCssInvariantsPlugin(), verifyCountsPlugin(), verifyQuizWheelPlugin(), euphoniaSheetsPlugin(), verifyEuphoniaPlugin(), verifyEuphoniaSrdPlugin(), verifyEuphoniaTonguesPlugin(), verifyEuphoniaThemesPlugin(), prerenderTextPages()],
   build: {
     assetsInlineLimit: inlineUnderPolicy,
     cssMinify: 'esbuild',

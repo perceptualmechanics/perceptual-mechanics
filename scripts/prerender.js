@@ -43,6 +43,7 @@ import { SENTENCE_SPLIT } from '../src/utils/corpus.js';
 import { SCENES, LINKS, TEXT_EXEMPT } from '../src/scenes/registry.js';
 import { injectLanding } from './landing.js';
 import { getOutboundLinks } from '../src/links.js';
+import { ESSAYS, readEssay } from './essays.js';
 
 const ORIGIN = 'https://perceptualmechanics.com';
 const AUTHOR = 'Scott Jason Cohen';
@@ -75,7 +76,7 @@ export const PAGE_STYLE = fs.readFileSync(new URL('../styles/page.css', import.m
 
 export const PAGE_STYLE_SHA256 = 'sha256-WL7ZCmoRcOt+QYERmstUgDdgmpjJ5r7IbI+vpyyNsCM=';
 
-function page({ slugPath, title, description, sceneKey, sceneName, lede, bodyHtml, jsonLd }) {
+function page({ slugPath, title, description, kicker, sceneKey, sceneName, lede, bodyHtml, jsonLd }) {
   const url = `${ORIGIN}/text/${slugPath ? slugPath + '/' : ''}`;
   const ogType = slugPath ? 'article' : 'website';
   return `<!DOCTYPE html>
@@ -111,7 +112,7 @@ ${JSON.stringify(jsonLd, null, 2)}
 <header class="masthead">
   <a class="home" href="/">perceptual mechanics</a>
   <h1 id="page-title">${esc(title)}</h1>
-  <p class="kicker">${esc(description)}</p>
+  <p class="kicker">${esc(kicker ?? description)}</p>
 </header>
 <main id="main" tabindex="-1">
 ${lede ? `<div class="lede">
@@ -738,6 +739,32 @@ ${PHASES.map(phaseSection).join('\n\n')}
 }
 
 
+// An essay stands on its own rather than inside a scene, so its page is the
+// text and nothing else: the byline where a scene page has its kicker, no
+// lede, and the further reading after it.
+function buildEssay(essay) {
+  const { title, byline, paragraphs } = readEssay(essay);
+  const body = `<article class="piece" aria-labelledby="page-title">
+${paragraphs.map(p => `<p>${esc(p)}</p>`).join('\n')}
+</article>
+<nav class="index" aria-label="Further reading">
+<ul>
+${essay.further.map(f => `  <li><a href="${esc(f.href)}">${esc(f.title)}</a><span class="d">${esc(f.note)}</span></li>`).join('\n')}
+</ul>
+</nav>`;
+  return {
+    slugPath: essay.slug,
+    title,
+    description: essay.description,
+    kicker: byline,
+    sceneKey: null, sceneName: null,
+    lede: null,
+    bodyHtml: body,
+    jsonLd: { ...creativeWork(title, essay.description, essay.slug), '@type': 'Article', headline: title },
+  };
+}
+
+
 function buildIndex(pages) {
   const body = `<nav class="index" aria-label="The writing">
 <ul>
@@ -772,7 +799,7 @@ export function prerender(outDir) {
     buildTheater(), buildOrrery(), buildLibrary(),
     buildApollo(), buildPsyshell(), buildMedium(), buildQuiz(),
   ];
-  const all = [buildIndex(pages), ...pages];
+  const all = [buildIndex(pages), ...pages, ...ESSAYS.map(buildEssay)];
 
   {
     const built = new Set(pages.map(p => p.sceneKey).filter(Boolean));

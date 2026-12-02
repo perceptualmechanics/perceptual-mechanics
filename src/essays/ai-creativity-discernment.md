@@ -1,0 +1,27 @@
+# AI, Creativity, and Artistic Discernment
+
+*by Scott Jason Cohen*
+
+The questions that large language models like Claude (which is what I use for coding and game dev) raise about creativity have been plaguing us since their inception, and the wave of easy-to-churn AI slop has understandably created a backlash. Having both resisted these tools and used them, I want to write about my own experience and how my creative expectations evolved while using them.
+
+First, a little about myself. I've been building for the web for more than twenty years, most recently as a senior front-end engineer at CVS Health. Before that, I earned an M.S. in Film from Boston University, taught screenwriting there for three semesters, and wrote for White Wolf's World of Darkness line. These days I'm building Euphonia, a D&D 5e setting set in 1668, with a team of AI agents doing the heavy lifting while I write, design and decide.
+
+When AI slop began swarming everything online, and when some of the worst humans in the world began promoting AI, it was easy to hate it all. Now that I've used these tools, the case is far more nuanced.
+
+First off: if you ask for slop, you will get slop. If you want a recycled artistic experience that has zero creativity but draws from the entirety of human culture to fart out yet another variation on what you've already seen... well, how is that different from modern Hollywood? But yes, of course AI will provide that for you. If you just want More of the Same, then AI can generate enough More of the Same to keep you going for a lifetime.
+
+Second: If you're using AI to replace humans because you're too cheap or don't know how to find artistic freelancers, or to otherwise replace human creativity with automation, just stop. Just knock it off. There are so many freelancers out there who would love to help you creatively, and here you are asking Meta AI for logos. Come on. Have some dignity. And if you're using AI because you're trying to pass its work off as your own, well, that's just fraud.
+
+Now that the admonitions are out of the way, what is the actual issue here? The replacement of human artistic labor by machines, which is the age-old technological conundrum, except it's never hit painters and filmmakers before, so it feels new. Moreover, this touches on human creativity, and if that's replaceable or replicable with a machine, then what makes it special?
+
+My retort: when Deep Blue beat Garry Kasparov in chess, the world wrung its hands and fretted that human intelligence was doomed. And yet, here we are, decades later, and chess is more popular than ever. There is an entire generation of chess players, perhaps the best that ever existed, who trained against bots. What changed was the expectation that a human brain couldn't be beaten, and in retrospect, that expectation was simply wrong.
+
+Of course a supercomputer specifically designed and programmed to play chess would beat a human grandmaster. And of course an AI infrastructure that is being financed by trillions of dollars and untold amounts of power and human energy will be able to generate a novel. With all that investment, I would hope it could! But an AI-generated work of art isn't going to be as special as a human-generated one, because the AI is so far beyond the infrastructure of one human brain that if it couldn't churn out a novel, there'd be an issue.
+
+What AI delineates are the limits of what a human artistic imagination should be doing. For me, on the Euphonia project, Claude acted not only as a dummy text writer and a testing simulator, but as a research assistant. The sheer global scope of Euphonia's 1668 would not exist without Claude doing extensive historical research on the state of the world then, and more often than not, creativity and design fell out of that research rather than being creatively imposed on it. When I wanted a magical material like diamond but with electrical properties, the research came first: in Sanskrit, vajra means both diamond and thunderbolt, and diamonds carrying boron really do conduct electricity. Then the hit: the stone later cut into the Hope diamond was bought at Golconda in 1666 and sold to Louis XIV in 1668, the very year my game begins. Bigger still, I never decided that the Americas would resist Spain. I applied one ordinary D&D rule, that healers can cure disease, to the year 1500 and asked who had healers. Everyone did. The epidemics became survivable, and history bent on its own.
+
+Beyond research, an AI is an excellent creative sounding board. I might have a vague creative idea, and when I feed it to Claude, it'll give me things I couldn't possibly have known about, and suddenly there are new and exciting avenues to explore beyond what I initially would have considered. AI is also useful for creators in an organizational sense. Setting reminders to do things is helpful for flaky creative types, and keeping track of creative decisions is something Claude does without even trying.
+
+I understand the loathing of AI, because frankly, the discernment, judgment, and artistic genius are what most people and AIs lack right now. If you want to use AI as a tool to help expand, automate, and extend your creativity? It's unparalleled for that, and can help take your artistry to places you wouldn't have imagined. If you want to use AI to replace human creativity? Then I don't really have time for you.
+
+AI will give you what you want. But the real question going forward: is what you want worth asking for?
