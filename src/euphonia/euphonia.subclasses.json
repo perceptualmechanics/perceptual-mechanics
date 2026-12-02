@@ -2,8 +2,8 @@
  "provenance": {
   "source": "Euphonia.md",
   "master": "~/Documents/euphonia/Euphonia.md",
-  "sha256": "fdcfb3f3b641484510be5b4546f4111e4cbfc7050bf8538059a253c7a83663be",
-  "modified": "2026-12-02T07:54:44-05:00",
+  "sha256": "f6653812767792e62bd41137b90bfb718a6e5ac31256befc91c4b5d50e4c30c8",
+  "modified": "2026-12-02T10:52:54-05:00",
   "exporter": "class-kit/site_export.py",
   "exporter_version": 43,
   "rules": {
@@ -96,7 +96,7 @@
     {
      "level": 14,
      "name": "What Stands",
-     "text": "When you roll Initiative and have fewer than two uses of Wild Shape left, you regain one. In addition, your Rampart sections have AC 17 and Resistance to Bludgeoning, Piercing and Slashing damage.\n\n**Permanence.** A structure you raise with Raise the Works that has stood for seven days stays for good: you can't let it go, and it outlasts you. It's as permanent as stone, and it stops growing. It's yours, and the land remembers who asked for it.\n\n> **Playing a Shaper**\n>\n> Timing is the craft. A rampart that rises before the archers loose is a wall; one that rises after is a heap of earth. Watch for the moment before something happens, and say what you raise as you raise it.\n>\n> Put your shapes on the map as blocks or dice, and move them when they move. In a chase, lay the wall flat as a span over the gap and rebuild it ahead of the runner each turn. Out of a fight, ask what the party needs built: a camp in the rain, a ford, a cellar nobody knows about.\n>\n> **A way in.** A town wants its wall raised before the army arrives, and the masons want you gone."
+     "text": "When you roll Initiative and have fewer than two uses of Wild Shape left, you regain one. In addition, while you maintain a shaping from Shape the Land, you and your Rampart sections have Resistance to Bludgeoning, Piercing and Slashing damage, and the sections have AC 17.\n\n**Permanence.** A structure you raise with Raise the Works that has stood for seven days stays for good: you can't let it go, and it outlasts you. It's as permanent as stone, and it stops growing. It's yours, and the land remembers who asked for it.\n\n> **Playing a Shaper**\n>\n> Timing is the craft. A rampart that rises before the archers loose is a wall; one that rises after is a heap of earth. Watch for the moment before something happens, and say what you raise as you raise it.\n>\n> Put your shapes on the map as blocks or dice, and move them when they move. In a chase, lay the wall flat as a span over the gap and rebuild it ahead of the runner each turn. Out of a fight, ask what the party needs built: a camp in the rain, a ford, a cellar nobody knows about.\n>\n> **A way in.** A town wants its wall raised before the army arrives, and the masons want you gone."
     }
    ]
   },
