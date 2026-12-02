@@ -7,7 +7,8 @@ import { blank, builderLink, encode } from './euphonia.build.js';
 import { openSaves } from './euphonia.saves.js';
 import { saw } from './euphonia.seer.js';
 import { inline } from './euphonia.markdown.js';
-import { checkReading, steps, ranked, pages, why, usesOf, freshPlay, act, tonight } from './euphonia.reading.js';
+import { checkReading, steps, asked, draw as drawDilemmas, ranked, pages, why, usesOf, freshPlay, act, tonight } from './euphonia.reading.js';
+import { ownCharacter } from './euphonia.own.js';
 import { SYMBOLS, symbolSvg, sigilSvg, crossroadsSvg } from './euphonia.reading.symbols.js';
 
 const files = import.meta.glob('./euphonia.reading.json', { query: '?url', import: 'default' });
@@ -31,8 +32,15 @@ export async function initReading(panel) {
   const saves = openSaves(), order = steps(d), pinOf = region => map.pins.find(p => p.name === region);
   let kept = {};
   try { kept = JSON.parse(localStorage.getItem(KEPT) ?? '{}'); } catch { /* it lasts as long as the page */ }
-  let answers = kept.answers ?? {}, framed = kept.framed !== false, page = kept.page ?? 0, chosen = kept.chosen ?? null, reached = kept.reached ?? null, rules = null;
-  const keep = () => { try { localStorage.setItem(KEPT, JSON.stringify({ answers, framed, page, chosen, reached })); } catch { /* as above */ } };
+  // `drawn`: the dilemmas this reading asks, as indexes into the book's pool.
+  let answers = kept.answers ?? {}, framed = kept.framed !== false, page = kept.page ?? 0, chosen = kept.chosen ?? null, reached = kept.reached ?? null, drawn = kept.drawn ?? null, rules = null;
+  const keep = () => { try { localStorage.setItem(KEPT, JSON.stringify({ answers, framed, page, chosen, reached, drawn })); } catch { /* as above */ } };
+  // The rules and the engine, which only the player's own character and
+  // tonight's sheet need.
+  const loadRules = async () => {
+    if (!rules) { const [{ loadBook }, engine, { blank: empty }] = await Promise.all([import('./euphonia.book.js'), import('./euphonia.character.js'), import('./euphonia.build.js')]); rules = { book: (await loadBook()).book, character: engine.character, speciesOptions: engine.speciesOptions, blank: empty }; }
+    return rules;
+  };
   const person = () => d.roster.find(p => p.id === chosen) ?? null;
   const linkFor = p => builderLink(p.build);
   const go = step => { keep(); const hash = step === 'start' ? ROUTE : `${ROUTE}-${step}`; if (location.hash === hash) draw(); else location.hash = hash; };
@@ -55,12 +63,14 @@ export async function initReading(panel) {
   }
   const FIRST = 'At the crossroads', SECOND = 'Who is waiting', THIRD = 'Tonight';
   const say = r => (framed ? `“${r.prompt}”` : r.plain_prompt);
+  // A line of the reveal, with the stranger or plainly.
+  const line = key => d.reveal[framed ? key : `plain_${key}`];
 
   function start() {
     const f = framed ? d.frame.intro : d.frame.plain, resume = order.includes(reached);
     show(FIRST, framed ? h('div', { class: 'r-open', html: crossroadsSvg }) : null, h('h2', {}, f.title), md('p', { class: 'r-lede' }, f.text), h('div', { class: 'r-row' },
       resume ? h('button', { type: 'button', class: 'b-button r-go', onclick: () => go(reached) }, framed ? d.frame.resume : d.frame.plain_resume) : null,
-      h('button', { type: 'button', class: resume ? 'b-button' : 'b-button r-go', onclick: () => { answers = {}; page = 0; chosen = null; reached = null; saw('reading', null); go(order[1]); } }, f.begin),
+      h('button', { type: 'button', class: resume ? 'b-button' : 'b-button r-go', onclick: () => { answers = {}; page = 0; chosen = null; reached = null; drawn = drawDilemmas(d, drawn ?? []); saw('reading', null); go(order[1]); } }, f.begin),
       h('button', { type: 'button', class: 'b-button', onclick: () => { framed = !framed; keep(); draw(); } }, framed ? d.frame.skip : d.frame.restore)));
   }
   function symbols(i, step) {
@@ -69,8 +79,8 @@ export async function initReading(panel) {
       h('button', { type: 'button', class: 'r-symbol', 'aria-label': `${o.name}: ${o.description}`, title: o.name, html: symbolSvg(o.id), onclick: () => { answers[step] = { index, weights: o.weights }; go(order[order.indexOf(step) + 1]); } }))));
   }
   function dilemma(i, step) {
-    const q = d.dilemmas[i];
-    show(FIRST, h('p', { class: 'r-count' }, `${i + 1} of ${d.dilemmas.length} · ${q.title}`), md('h2', {}, q.scene), h('div', { class: 'r-picks' }, q.options.map((o, index) =>
+    const q = d.dilemmas[drawn[i]];
+    show(FIRST, h('p', { class: 'r-count' }, `${i + 1} of ${asked(d)} · ${q.title}`), md('h2', {}, q.scene), h('div', { class: 'r-picks' }, q.options.map((o, index) =>
       h('button', { type: 'button', class: 'r-pick', onclick: () => { answers[step] = { index, said: o.said, weights: o.weights }; go(order[order.indexOf(step) + 1]); } }, o.label, o.cost ? h('small', {}, o.cost) : null))));
   }
   function where() {
@@ -84,8 +94,10 @@ export async function initReading(panel) {
   }
   function reveal() {
     const all = pages(ranked(d, answers)), shown = all[page % all.length];
-    const words = framed ? [d.reveal.title, d.reveal.more] : [d.reveal.plain_title, d.reveal.plain_more];
-    show(SECOND, h('h2', {}, words[page ? 1 : 0]), h('div', { class: 'r-cards' }, shown.map(p => {
+    // The player's own character leads; it needs the rules, so it fills in
+    // when they've loaded.
+    const mine = h('article', { class: 'r-card r-mine', 'aria-busy': 'true' }, h('p', { role: 'status' }, 'Making your character…'));
+    show(SECOND, h('h2', {}, line('title')), mine, h('h2', { class: 'r-others' }, line('others')), h('div', { class: 'r-cards' }, shown.map(p => {
       const because = why(d, p, answers);
       return h('article', { class: 'r-card' }, h('div', { class: 'r-head' }, sigil(p), h('div', {}, h('h3', {}, p.name), h('p', { class: 'r-from' }, p.region))), md('p', {}, p.line),
         h('p', {}, h('span', { class: 'r-label' }, 'To play'), h('span', { html: inline(p.play) })),
@@ -93,13 +105,26 @@ export async function initReading(panel) {
         h('details', { class: 'r-more' }, h('summary', {}, 'More', h('span', { class: 'visually-hidden' }, ` about ${p.name}`)),
           md('p', { class: 'r-scene' }, p.scene), because.length ? h('p', {}, h('span', { class: 'r-label' }, 'Why you'), because.join('; ')) : null), md('p', { class: 'r-from' }, `${p.class}. ${p.class_note}`),
         h('div', { class: 'r-row' }, h('button', { type: 'button', class: 'b-button r-go', onclick: () => { chosen = p.id; saw('reading', p.build); go('tonight'); } }, 'This is me'), h('a', { href: linkFor(p) }, 'Change one thing')));
-    })), all.length > 1 ? h('p', {}, h('button', { type: 'button', class: 'b-button', onclick: () => { page = (page + 1) % all.length; keep(); draw(); } }, 'Show me others')) : null);
+    })), all.length > 1 ? h('p', {}, h('button', { type: 'button', class: 'b-button', onclick: () => { page = (page + 1) % all.length; keep(); draw(); } }, line('more'))) : null);
+    yours(mine, shown);
+  }
+  async function yours(card, others) {
+    let o;
+    try { o = ownCharacter(d, answers, others, await loadRules()); } catch (err) { card.replaceChildren(h('p', { role: 'status' }, `The rules didn’t load (${err.message}); reload the page to try again.`)); card.removeAttribute('aria-busy'); return; }
+    if (!card.isConnected) return;
+    const { state, background: bg } = o, link = builderLink(state);
+    door.href = link;
+    card.removeAttribute('aria-busy');
+    card.replaceChildren(h('div', { class: 'r-head' }, sigil({ name: state.name, traits: o.traits, region: o.region }), h('div', {}, h('h3', {}, state.name), h('p', { class: 'r-from' }, `${o.people}, ${o.region}`))),
+      h('p', {}, `${o.cls} · ${state.species} · ${bg.name}`),
+      h('p', {}, h('span', { class: 'r-label' }, 'Door'), h('span', { html: inline(bg.door) })), h('p', {}, h('span', { class: 'r-label' }, 'Debt'), h('span', { html: inline(bg.debt) })),
+      h('div', { class: 'r-row' }, h('a', { class: 'b-button r-go', href: link, onclick: () => saw('reading', state) }, line('open'))));
   }
   async function sheet() {
     const p = person();
     show(THIRD, h('h2', {}, p.name), h('p', { role: 'status' }, 'Opening the sheet…'));
     try {
-      if (!rules) { const [{ loadBook }, engine] = await Promise.all([import('./euphonia.book.js'), import('./euphonia.character.js')]); rules = { book: (await loadBook()).book, character: engine.character, speciesOptions: engine.speciesOptions }; }
+      await loadRules();
     } catch (err) { stage.replaceChildren(h('h2', {}, p.name), h('p', { role: 'status' }, `The rules didn’t load (${err.message}); reload the page to try again.`)); return; }
     if (location.hash !== `${ROUTE}-tonight`) return;
     const build = p.build, built = rules.character(rules.book, build), n = tonight(built), id = `reading-${p.id}`, sig = p.signature;
@@ -132,7 +157,7 @@ export async function initReading(panel) {
     if (!location.hash.startsWith(ROUTE)) return;
     const step = location.hash.slice(ROUTE.length + 1) || 'start', at = order.indexOf(step);
     const missing = order.slice(1, Math.max(at, 1)).filter(s => /^[sd]\d/.test(s) && answers[s]?.index === undefined);
-    if (at < 0 || missing.length || (at > order.indexOf('map') && !answers.map) || (step === 'tonight' && !person())) { go('start'); return; }
+    if (at < 0 || missing.length || (at > 0 && drawn?.length !== asked(d)) || (at > order.indexOf('map') && !answers.map) || (step === 'tonight' && !person())) { go('start'); return; }
     if (step !== 'start' && step !== reached) { reached = step; keep(); }
     if (step === 'start') start();
     else if (step[0] === 's') symbols(+step.slice(1) - 1, step);
