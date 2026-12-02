@@ -67,6 +67,26 @@ describe.each([['phone', PHONE], ['desktop', DESKTOP]])('the tabs on a %s', (_, 
     expect(await o.page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth)).toBe(0);
   });
 
+  // The bar's buttons are padded for their target, its links bare and the
+  // theme list padded again; their words stand on one line all the same. An
+  // empty inline-block's bottom sits on the baseline of what holds it.
+  if (size === DESKTOP) test.each(THEMES.map(t => t.id))('in %s, the bar\'s words share one baseline', async theme => {
+    const o = await open('/euphonia/#europe', size, { storage: { [THEME_KEY]: theme } });
+    close = o.close;
+    await o.page.waitForSelector('.euphonia-tabs:not([hidden])');
+    await o.page.evaluate(() => document.fonts.ready);
+    const lines = await o.page.evaluate(() => [...document.querySelectorAll('.euphonia-aside > :is(button, a, .theme-pick)')].filter(e => e.checkVisibility()).map(e => {
+      const m = document.createElement('span');
+      m.style.cssText = 'display: inline-block; width: 0; height: 0';
+      e.prepend(m);
+      const y = m.getBoundingClientRect().bottom;
+      m.remove();
+      return Math.round(y * 10) / 10;
+    }));
+    expect(lines.length).toBeGreaterThan(4);
+    expect(new Set(lines).size).toBe(1);
+  });
+
   test('the top bar takes the Globe\'s dress only on the Globe', async () => {
     const { page } = await at('#reading');
     const dressed = () => page.$eval('.euphonia-top', t => !t.classList.contains('is-builder'));
