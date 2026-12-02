@@ -12,9 +12,9 @@ const featureOf = label => label.replace(/ \(.*$/, '');
 const pickName = label => norm(featureOf(label)).replace(/\W+/g, '_');
 // Python's string order, which the book sorts by.
 const byPoints = (a, b) => (a < b ? -1 : a > b ? 1 : 0);
-// The book's order for filling: the background's own, the class's, the
-// species', then any feat's.
-const SOURCES = ['background', 'class', 'species', 'feat'];
+// The book's order for filling: the background's own, the species', the
+// class's, then any feat's.
+const SOURCES = ['background', 'species', 'class', 'feat'];
 
 // The first `count` of `order` that `from` offers and the sheet doesn't hold;
 // a default "that lists more than the choice takes is an order". Past the
@@ -46,7 +46,14 @@ export const ownCharacter = (d, answers, others, deps) => ownBuild(d, ownChoice(
 // row, the scores, and every pick.
 export function ownBuild(d, { profile, heart, region, people, name }, { book, character, speciesOptions, blank }) {
   const own = d.own, cls = profile.class, picks = own.picks[cls], order = picks.abilities;
-  const background = heart.options.find(o => o.ability_scores.includes(order[0])) ?? heart.options.find(o => o.ability_scores.includes(order[1])) ?? heart.options[0];
+  // What the class gives outright, as the engine reads it on a sheet of the
+  // class alone, where every choice is still open; a background that gives
+  // any of it again is passed over, so no proficiency comes twice.
+  const alone = character(book, { ...blank(), classes: [{ class: cls, level: 1, subclass: '' }] });
+  const outright = new Set([...alone.skills.filter(x => x.proficient), ...alone.tools].map(x => norm(x.name)));
+  const clear = heart.options.filter(o => { const b = book.backgrounds.find(x => x.name === o.name); return ![...b.skills, b.tool].filter(Boolean).some(p => outright.has(norm(p))); });
+  const background = clear.find(o => o.ability_scores.includes(order[0])) ?? clear.find(o => o.ability_scores.includes(order[1])) ?? clear[0];
+  if (!background) throw new Error(`${cls}: every background in the ${heart.heart} row shares a proficiency the class gives`);
   const [plus2, plus1] = order.filter(a => background.ability_scores.includes(a));
   const array = [...book.standardArray].sort((a, b) => b - a);
 
@@ -96,6 +103,8 @@ export function ownBuild(d, { profile, heart, region, people, name }, { book, ch
         const named = Object.values(picks).find(l => Array.isArray(l) && l.length && l.every(x => names.includes(x))) ?? [];
         state.options[cls] = take(named, names, c.count).map(name => ({ name }));
       },
+      // One more language (a Rogue's Thieves' Cant): the people's other.
+      language: key => { state.languages[key] = [people.other].slice(0, r.languageChoices.find(x => x.key === key).count); },
       origin: key => { state.originFeats[key] = take(defaults(key, 'Versatile') ?? [], book.feats.filter(f => f.category === 'Origin').map(f => f.name), 1, f => r.feats.some(x => x.feat.name === f && !x.feat.repeatable && x.from !== key))[0]; },
       ability: key => { const c = r.abilityChoices.find(x => x.key === key); state.spellAbilities[key] = c.offered.includes(cast) ? cast : 'Wisdom'; },
       // A spellbook's free spells, and a feat's list where it leaves one
