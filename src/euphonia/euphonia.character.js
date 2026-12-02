@@ -24,10 +24,10 @@ function pricesOf(item) {
 // without.
 function classGearRules({ rules, without }) {
   const text = lead => rules.find(r => r.lead === lead)?.text ?? '';
-  // "arrives one rarity ahead", or "the row … that gives the rarity one step
-  // below its own".
-  const said = text('When it arrives').match(/arrives (\w+) rarit(?:y|ies) ahead|gives the rarity (\w+) steps? below its own/);
-  const ahead = NUMBERS.indexOf(said?.[1] ?? said?.[2]);
+  // "arrives one rarity ahead", "arrives one step early", or "the row …
+  // that gives the rarity one step below its own".
+  const said = text('When it arrives').match(/arrives (\w+) rarit(?:y|ies) ahead|arrives (\w+) steps? early|gives the rarity (\w+) steps? below its own/);
+  const ahead = NUMBERS.indexOf(said?.[1] ?? said?.[2] ?? said?.[3]);
   if (ahead < 1) throw new Error(`Class gear: "${text('When it arrives')}" doesn't say how far ahead it arrives`);
   if (!/^A Shield goes only to a character with Shield training\b/.test(text('Shields'))) throw new Error(`Class gear: "${text('Shields')}" isn't the Shield rule`);
   return { ahead, without };
@@ -345,7 +345,9 @@ export function rulebook(srd, euphonia, setting, added, goods) {
   // Chirurgeon"), a class's subclass a family's member is for ("a Counsellor
   // of the Keepsake's Subclass", "a Courtier of the Keepsake's College", the
   // last word the family's own for a subclass), or a class's subclasses in
-  // the item's own chapter ("a Sorcerer of an Origin in This Chapter"). A family's members
+  // the item's own chapter ("a Sorcerer of an Origin in This Chapter"), or
+  // a class's subclasses listed by name ("a Sorcerer of the Earth, Fire or
+  // Storm Origin", each name with the last word one subclass). A family's members
   // each name a subclass of the class whose chapter carries it; one is the
   // member for that subclass only where its line or its text says so ("works
   // only for a Mhizha of that subclass"). A class still being written
@@ -360,6 +362,7 @@ export function rulebook(srd, euphonia, setting, added, goods) {
       const cls = classes.find(c => c.name === (family ?? chapter)?.[1] || c.name === by) ?? classes.find(c => by.endsWith(` ${c.name}`));
       // "in This Chapter or in A Player's Companion": the item's own book, then each book named.
       const books = chapter?.[2].split(' or in ').map(b => b === 'This Chapter' ? item.place.book : `Euphonia: ${b}`);
+      const listed = by.match(/^(.+?) of the ((?:[\w'-]+, )*[\w'-]+ or [\w'-]+) ([\w'-]+)$/);
       if (family && cls) who = { class: cls.name, member: true };
       else if (chapter && cls) {
         const none = books.find(b => !cls.subclasses.some(sc => sc.book === b));
@@ -367,6 +370,12 @@ export function rulebook(srd, euphonia, setting, added, goods) {
         who = { class: cls.name, subclasses: cls.subclasses.filter(sc => books.includes(sc.book)).map(sc => sc.name) };
       }
       else if (cls && cls.name === by) who = { class: cls.name };
+      else if (listed) {
+        const of = classes.find(c => c.name === listed[1]);
+        const subs = of ? listed[2].split(/, | or /).map(n => subclassesNamed(of, `${n} ${listed[3]}`)) : [];
+        if (!of || subs.some(x => x.length !== 1)) throw new Error(`${item.name}: "Requires Attunement by ${item.attunement.by}" lists what isn't each one subclass of ${listed[1]}`);
+        who = { class: of.name, subclasses: subs.map(x => x[0].name) };
+      }
       else {
         const [c, sc] = cls ? [cls, subclassesNamed(cls, by.slice(0, -cls.name.length - 1))] : classes.map(c => [c, subclassesNamed(c, by)]).find(([, x]) => x.length) ?? [];
         if (sc?.length !== 1) throw new Error(`${item.name}: "Requires Attunement by ${item.attunement.by}" names no one class or subclass`);
@@ -651,6 +660,7 @@ export function character(book, state) {
     // One the subclass gives that's taken already gives one more instead,
     // of the art it names: a further choice, after the column's.
     const offered = (sub ? o.given[sub.name] ?? [] : []).filter(g => g.level <= c.level);
+    for (const g of offered) reads({ class: c.class, level: g.level, name: g.from });
     const twice = offered.filter(g => g.instead && picks.slice(0, count).some(p => p?.name === g.name));
     const extra = twice.map(g => ({ art: g.instead, from: g.from }));
     const given = offered.filter(g => !twice.includes(g)).map(g => {
@@ -870,12 +880,12 @@ export function character(book, state) {
     if (!named) fail(`note:${key}`, `Name your ${what.replace(/^(?:court or great house|gaming house, salon, or court)$/, x => x.replace(/, or | or /, ' or '))} for ${f.name}.`);
   }
   // A Revelation that counts as walked (Soul's Journey's First Voyage):
-  // "one Revelation you know counts as walked", the player's, and none the
-  // sentence rules out where it does ("other than your earth end or the
-  // Border Ethereal").
+  // "one Revelation you know, of your choice, counts as walked", the
+  // player's, and none the sentence rules out where it does ("other than
+  // your earth end or the Border Ethereal").
   const walkedChoices = [];
   for (const k of revelationsKnown) for (const f of features.filter(x => x.class === k.class)) {
-    const m = f.text.match(/one Revelation you know(?:, other than (.+?),)? counts as walked/);
+    const m = f.text.match(/one Revelation you know(?:, of your choice)?(?:, other than (.+?))?,? counts as walked/);
     if (!m) continue;
     reads(f);
     const not = m[1]?.split(/,\s*(?:or\s+)?|\s+or\s+/) ?? [], key = `${f.class} ${f.level} ${f.name}`;
@@ -2307,7 +2317,11 @@ export function character(book, state) {
   // A row may gloss its type ("Thunder (the ground's voice)"); the type is the word it opens with.
   const rowResisted = optionRow?.Resistance?.match(/^\w+/)?.[0];
   for (const { f, x } of defenseSources) {
-    if (/\bwhile (?:your|you)\b|\bwhile in\b/.test(x) || !/\b[Yy]ou (?:have|gain|are immune)\b/.test(x)) continue;
+    // A saying is yours where you are its subject ("you also gain"); a
+    // condition on its giver ("unless you have the Incapacitated condition,
+    // each Friendly creature … has Advantage", the Cordon's) isn't.
+    const yours = x.replace(/\bunless you have the \w+ condition\b/g, '');
+    if (/\bwhile (?:your|you)\b|\bwhile in\b/.test(x) || !/\b[Yy]ou (?:also )?(?:have|gain|are immune)\b/.test(yours)) continue;
     for (const m of x.matchAll(/\b(Resistance|Immunity) to ((?:[A-Z]\w+(?:,? (?:and |or )?)?)+) damage\b/g)) list(m[2]).filter(t => book.damageTypes.includes(t)).forEach(t => defenses[m[1] === 'Resistance' ? 'resistances' : 'immunities'].add(t));
     if (/Resistance to the damage type determined by your Draconic Ancestry/.test(x) && optionRow?.['Damage Type']) defenses.resistances.add(optionRow['Damage Type']);
     if (/\bResistance to its damage type\b/.test(x) && book.damageTypes.includes(rowResisted)) defenses.resistances.add(rowResisted);
