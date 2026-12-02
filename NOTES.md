@@ -3469,3 +3469,25 @@ globe; frame rates are main's.
 speaks in one voice**, its buttons in the links' small capitals, a pressed
 one ruled under. **The licences fold behind a Licence line**, opened by
 their address and by a print; the sheets carry them open.
+
+### 7.14.0 — A character of your own
+
+**The Reading's reveal leads with your own level 1 character**, built from
+your answers by the book's five steps (Your Own Character, release
+2026-12-02f): class, background, people, scores, then every choice the
+builder's engine still asks, answered from the book's defaults until it asks
+nothing more. "Make it yours" opens it in the builder; the book's three
+people follow under "Others on your road." All 19 classes x 9 Hearts x
+every species, and every people, build with nothing open and no proficiency
+from two sources; the book's samples (Alvise, Tendai, Chuqui) are held.
+
+**A reading asks five of the twelve dilemmas**, and a retake asks five the
+last one didn't. A level 1 Sorcerer no longer asks for an option its class
+gives only later.
+
+**A phone's bar never runs past the screen.** With the Books tab, four tabs
+and Menu outgrew a 375 px row: Menu ran 6 px over in Letters and 11 px in
+Hindustan, and the page scrolled sideways. "The Reading" goes compact as the
+other tabs do, and Menu takes a row of its own where a face is too wide; a
+test holds all six themes at both widths. The Setting's cover is redrawn
+from the new book.
