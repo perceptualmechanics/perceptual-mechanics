@@ -3432,3 +3432,40 @@ Shapers' What Stands now protects the Druid too while a shaping stands; that's
 a condition, not a standing defense, so the builder's effects ledger is
 unchanged, and its gate agrees. The Adder Stone's flavor line is italic on
 Hywel Bowen's sheet, as the book sets it.
+
+### 7.13.0 — Shallow waters
+
+**Scott's site pass (2026-12-02), all but the Reading's own character**,
+which waits on the recipe Chat is writing into the book.
+
+**The builder reads as chapters.** Each step is a numbered card, the one in
+hand framed in the theme's colour under its ornament band; class and species
+are cards with the book's own line and their facts (primary ability, Hit
+Point Die, subclasses; creature type, size, speed); a rail of chapters, each
+marked done or to do, stands beside the build from 1200 px; the sheet draws
+the theme's rule under what a choice changed (CSS only, never under reduced
+motion or paused motion). A skeleton of the opening chapters replaces
+"Loading the rules…". Print is unchanged: every element's box identical in
+all six themes, before and after. 60 fps in Chrome and Firefox at
+1440x900@2 and 390x844@3, with no script per frame.
+
+**The Books tab is a shelf of the real books**: each one's cover, its PDF's
+first page drawn by `scripts/euphonia-covers.mjs`, over its line, its page
+count and size (read from the PDF on Drive, held by verify-euphonia) and
+where to read it. Seven covers, 76 kB of AVIF.
+
+**A region's chapter opens on its story**: At a Glance, with the one thing to
+remember, then Playing Here. Its places, already on the map, fold last under
+"Places on the map (N)"; India's used to open the panel with 19 links.
+
+**The globe's names give way.** A lesser name that would cover a greater one
+steps out of sight until there's room, instead of stacking over it; one comes
+back only with half an em clear, and among equals the one standing keeps its
+place. On the whole globe the Cape's and Mutapa's names no longer pile up.
+Quick toggles while dragging fell from 43 to 1 in Firefox on the desktop
+globe; frame rates are main's.
+
+**The Plenum for everyone**, not only once a Revelator is in view. **The bar
+speaks in one voice**, its buttons in the links' small capitals, a pressed
+one ruled under. **The licences fold behind a Licence line**, opened by
+their address and by a print; the sheets carry them open.
