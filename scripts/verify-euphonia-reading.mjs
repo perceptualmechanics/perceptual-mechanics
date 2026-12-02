@@ -4,7 +4,7 @@
 import { existsSync, readFileSync } from 'node:fs';
 import { pathToFileURL } from 'node:url';
 import * as engine from '../src/euphonia/euphonia.character.js';
-import { checkReading, steps, ranked, pages, why, fnv1a, answerKey, usesOf, freshPlay, act, tonight } from '../src/euphonia/euphonia.reading.js';
+import { checkReading, steps, ranked, pages, why, fnv1a, answerKey, usesOf, freshPlay, act, tonight, asked } from '../src/euphonia/euphonia.reading.js';
 import { SYMBOLS } from '../src/euphonia/euphonia.reading.symbols.js';
 import { openSaves } from '../src/euphonia/euphonia.saves.js';
 import { landing } from '../src/euphonia/euphonia.door.js';
@@ -53,8 +53,8 @@ export function verifyEuphoniaReading({ exported = existsSync(EXPORT) ? json(EXP
     // Who the answers lead to: the book's rule, worked by hand for one path.
     const a = { map: { region: d.regions[4] } };
     d.symbols.forEach((r, i) => { a[`s${i + 1}`] = { index: 1, weights: r.options[1].weights }; });
-    d.dilemmas.forEach((q, i) => { a[`d${i + 1}`] = { index: 0, said: q.options[0].said, weights: q.options[0].weights }; });
-    if (answerKey(d, a) !== `S${'1'.repeat(d.symbols.length)}|D${'0'.repeat(d.dilemmas.length)}|R4`) fail(`the answer string: ${answerKey(d, a)}`);
+    d.dilemmas.slice(0, asked(d)).forEach((q, i) => { a[`d${i + 1}`] = { index: 0, said: q.options[0].said, weights: q.options[0].weights }; });
+    if (answerKey(d, a) !== `S${'1'.repeat(d.symbols.length)}|D${'0'.repeat(asked(d))}|R4`) fail(`the answer string: ${answerKey(d, a)}`);
     const w = {}; for (const x of Object.values(a)) for (const [t, n] of Object.entries(x.weights ?? {})) w[t] = (w[t] ?? 0) + n;
     const N = d.roster.length, lot = fnv1a(answerKey(d, a)) % N, score = p => p.traits.reduce((t, x) => t + (w[x] ?? 0), 0) + (p.region === a.map.region ? d.map.weight : 0);
     const order = ranked(d, a), top = Math.max(...d.roster.map(score));
@@ -67,7 +67,7 @@ export function verifyEuphoniaReading({ exported = existsSync(EXPORT) ? json(EXP
     if (pages(twoClasses)[0].map(p => p.class).join() !== 'A,B,C' || pages(twoClasses)[1].length !== 3) fail('a reveal doesn\'t reach past a repeated class, or the rest don\'t fill up');
     const fit = order.find(p => p.traits.some(t => t in a.d1.weights));
     if (!why(d, fit, a).includes(a.d1.said)) fail(`why ${fit.name} doesn't use the player's answer`);
-    if (steps(d).length !== 1 + d.symbols.length + d.dilemmas.length + 3) fail(`the steps: ${steps(d)}`);
+    if (steps(d).length !== 1 + d.symbols.length + asked(d) + 3) fail(`the steps: ${steps(d)}`);
     // Every person has a sheet to play from tonight.
     const book = engine.rulebook(src('srd'), src('classes'), src('characters'), src('subclasses'), src('items').data);
     for (const p of d.roster ?? []) {
