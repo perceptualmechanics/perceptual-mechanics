@@ -3,6 +3,7 @@ import { bindEscapeClose, parseHTML } from '../../utils/sceneKit.js';
 import './colophon.css';
 import colophonHtml from './colophon.html?raw';
 import { BIBLIOGRAPHY } from './colophon.text.js';
+import { ESSAYS } from 'virtual:essays';
 
 function buildBibliographyHTML() {
   return BIBLIOGRAPHY.map(group => `
@@ -23,6 +24,13 @@ export function initColophon() {
   document.body.appendChild(backdrop);
 
   panel.querySelector('.colophon-bib').innerHTML = buildBibliographyHTML();
+  panel.querySelector('.colophon-essays').append(...ESSAYS.map(({ href, title }) => {
+    const p = document.createElement('p'), a = document.createElement('a');
+    a.href = href;
+    a.textContent = title;
+    p.append(a);
+    return p;
+  }));
 
   const title = panel.querySelector('#colophon-title');
   const closeBtn = panel.querySelector('.colophon-close');

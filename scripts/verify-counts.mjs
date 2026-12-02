@@ -6,6 +6,7 @@ import { BEATS as theaterBeats, PIECES as theaterPieces } from '../src/scenes/th
 import { FILAPIXEL_COUNT } from '../src/scenes/psyshell/psyshell.text.js';
 import { libraryItems, cdRackItems } from '../src/scenes/library/library.text.js';
 import { pathToFileURL } from 'node:url';
+import { ESSAYS } from './essays.js';
 
 const ROOT = new URL('../', import.meta.url);
 
@@ -35,7 +36,7 @@ const CLAIMS = [
   },
   {
     name: 'prerendered /text/ pages',
-    value: Object.keys(SCENES).length - Object.keys(TEXT_EXEMPT).length + 1, // +1: the /text/ index
+    value: Object.keys(SCENES).length - Object.keys(TEXT_EXEMPT).length + 1 + ESSAYS.length, // +1: the /text/ index
     phrases: [/(\S+) prerendered pages?\b/, /prerenders? (\S+) pages?\b/, /all (\S+) (?:published |text )?pages\b/],
   },
   {

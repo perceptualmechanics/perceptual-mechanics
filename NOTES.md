@@ -3371,3 +3371,27 @@ connections now attach only to their own context's pages: a connection
 attached to every page cleared other tests' emulated media when it detached,
 which reset this test's print medium in two of two full runs, and none of two
 since.
+
+### 7.12.0 — An essay
+
+**"AI, Creativity, and Artistic Discernment" is at
+`/text/ai-creativity-discernment/`.** Scott's essay, title, byline and twelve
+paragraphs, built by `prerender` into the reading pages' own document: one
+h1, the byline under it, the 40rem column (48 characters a line at 390 wide,
+78 at 1440), then links to "How Euphonia Is Made" and to Euphonia. The
+colophon links to it under Essays; the landing and the shelves don't.
+
+**The markdown is the source.** `src/essays/ai-creativity-discernment.md` is
+the approved file byte for byte (sha256 `5ce47530…`). `scripts/essays.js`
+reads its exact shape (a title, an italic byline, plain paragraphs) and throws
+on any other markup, so nothing reaches the page half-converted. The page and
+the colophon's link both take the title from it, the colophon through
+`virtual:essays`. The count gate now counts essays among the prerendered
+pages, and caught `.htaccess` still saying eleven.
+
+**Held.** A browser test puts the markdown back together from the rendered
+page and compares it byte for byte, then runs axe on the whole document at 390
+and 1440, preferring light and dark (the reading pages have one theme, so both
+must pass). The colophon test finds the link by its title. Each check failed
+when broken: a dropped "?", a second h1, a missing `lang`, the link pointed
+elsewhere.
