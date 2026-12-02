@@ -2,8 +2,8 @@
  "provenance": {
   "source": "Euphonia.md",
   "master": "~/Documents/euphonia/Euphonia.md",
-  "sha256": "55d9c87d9b2368e0164d749cfd69703f858d647b89f17f23afe766ba20cfbe3d",
-  "modified": "2026-12-02T06:42:13-05:00",
+  "sha256": "fdcfb3f3b641484510be5b4546f4111e4cbfc7050bf8538059a253c7a83663be",
+  "modified": "2026-12-02T07:54:44-05:00",
   "exporter": "class-kit/site_export.py",
   "exporter_version": 43,
   "rules": {
@@ -601,9 +601,6 @@
       }
      ],
      "skills": {
-      "Courtier 3 The Boards instead of Performance": [
-       "Investigation"
-      ],
       "Courtier": [
        "Perception",
        "Sleight of Hand",
@@ -632,9 +629,6 @@
       "Courtier": [
        "Gaming Set (nard)"
       ],
-      "tools Courtier 3 The Boards instead of Disguise Kit": [
-       "Painter’s Supplies"
-      ],
       "feat Entertainer": [
        "Musical Instrument (Flute)",
        "Musical Instrument (Lute)",
@@ -642,6 +636,9 @@
       ],
       "feat Versatile (Human)": [
        "Calligrapher’s Supplies"
+      ],
+      "tools Courtier accomplishment 4": [
+       "Painter’s Supplies"
       ]
      },
      "originFeats": {
@@ -691,10 +688,14 @@
         "art": "Society"
        },
        {
-        "name": "The Library"
+        "name": "The Library",
+        "art": "Letters"
        },
        {
         "name": "A Secret"
+       },
+       {
+        "name": "An Instrument of Your Art"
        }
       ]
      }
@@ -5847,7 +5848,8 @@
         "art": "Society"
        },
        {
-        "name": "The Library"
+        "name": "The Library",
+        "art": "Letters"
        },
        {
         "name": "An Instrument of Your Art"
@@ -7411,9 +7413,6 @@
       }
      ],
      "skills": {
-      "Courtier 3 The Boards instead of Performance": [
-       "Survival"
-      ],
       "Courtier": [
        "Perception",
        "Sleight of Hand",
@@ -7437,12 +7436,12 @@
       "Courtier": [
        "Gaming Set (Dice)"
       ],
-      "tools Courtier 3 The Boards instead of Disguise Kit": [
-       "Leatherworker’s Tools"
-      ],
       "feat Entertainer": [
        "Musical Instrument (Viol)",
        "Musical Instrument (Flute)"
+      ],
+      "tools Courtier accomplishment 4": [
+       "Musical Instrument (Drum)"
       ]
      },
      "originFeats": {
@@ -7500,6 +7499,9 @@
        },
        {
         "name": "A Secret"
+       },
+       {
+        "name": "An Instrument of Your Art"
        }
       ]
      }
@@ -20131,9 +20133,6 @@
       }
      ],
      "skills": {
-      "Courtier 3 The Boards instead of Performance": [
-       "Athletics"
-      ],
       "Courtier": [
        "Perception",
        "Sleight of Hand",
@@ -20156,9 +20155,6 @@
       ],
       "Courtier": [
        "Weaver’s Tools"
-      ],
-      "tools Courtier 3 The Boards instead of Disguise Kit": [
-       "Woodcarver’s Tools"
       ],
       "feat Entertainer": [
        "Musical Instrument (Flute)",
@@ -20221,8 +20217,15 @@
        },
        {
         "name": "A Secret"
+       },
+       {
+        "name": "Patronage",
+        "art": "Muses"
        }
       ]
+     },
+     "notes": {
+      "Courtier accomplishment 4": "the ariʻi of Opoa, keepers of ʻOro's marae"
      }
     }
    },

@@ -3395,3 +3395,29 @@ and 1440, preferring light and dark (the reading pages have one theme, so both
 must pass). The colophon test finds the link by its title. Each check failed
 when broken: a dropped "?", a second h1, a missing `lang`, the link pointed
 elsewhere.
+
+### 7.12.1 — Euphonia's second build
+
+**The book's 2026-12-01 fix pass and the 2026-12-02 releases are on the site**
+(master `fdcfb3f3`): about 1,570 edits across every book, the sim queue's 61,
+the College of Grace's The Cut Direct, the Mesoamerica section, the Orang Laut
+back in Mutapa's new-border hook, and the four Reading builds the new Courtier
+rules asked for.
+
+**The builder reads what the fix pass reworded.** An attunement that lists a
+class's subclasses ("a Sorcerer of the Earth, Fire, Frost, Kinetic, Light or
+Storm Origin"), class gear that "arrives one step early", Soul's Journey's "one
+Revelation you know, of your choice, counts as walked", and a defense said
+with "you also" (Miasma's Poison resistance; the Counsellor's 18th-level
+Charmed immunity, in the book all along and missed until now). The Cordon's
+"unless you have the Incapacitated condition, each Friendly creature … has
+Advantage" no longer gives the Plague Doctor that Advantage. Each new reading
+refuses a wording it can't place, tried with a wrong Origin and a gear line
+that names no step. The effects ledger took 14 changes, each checked against
+the book: the seven Counsellors' immunity, two renamed Courtier features, and
+Verse's The Boards giving The Stage.
+
+**The ribbon's Georgian is კეთილხმოვანება**, euphony, cited from the Margaliti
+English–Georgian dictionary, in place of Chubinov's მეხმეობა (harmony): Scott's
+choice, recorded on the entry, as the file's rule now allows. The faces were
+cut again for its six new letters and the fix pass's text.
