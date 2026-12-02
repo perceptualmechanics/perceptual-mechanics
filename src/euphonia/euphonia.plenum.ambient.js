@@ -229,6 +229,10 @@ export function createPlenum(canvas, face, fore, { wheel, found, colors, top, on
       ctx.globalAlpha = boundary * BAND_EDGE_ALPHA; ctx.lineWidth = 0.8 * dpr;
       ctx.beginPath(); ctx.ellipse(cx, cy, kx(t), ky(t), 0, 0, 2 * Math.PI); ctx.stroke();
     });
+    // The cores that leave the axis's ends, already in the mesh, in its ink
+    // as well: the Middle World joins the surface there.
+    ctx.globalAlpha = ink * MESH_ALPHA[1] * (1 - turning / 2); ctx.strokeStyle = colors.historic; ctx.lineWidth = Math.min(1, width);
+    for (const c of geo.cores) { project(c, rows); path(c); stroke(); }
     // The Middle World, the still axis.
     project(geo.axis, rows);
     ctx.globalAlpha = 0.9; ctx.strokeStyle = colors.historic; ctx.lineWidth = 1.6 * dpr;

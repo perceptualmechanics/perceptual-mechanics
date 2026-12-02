@@ -172,6 +172,11 @@ export function plenumGeometry(wheel, found) {
   const pack = list => { const out = new Float32Array(list.length * 4); list.forEach((f, i) => out.set(rel(f), i * 4)); return out; };
   const along = (from, to) => Array.from({ length: AXIS_STEPS + 1 }, (_, i) => flat(S.middle(from + (to - from) * i / AXIS_STEPS)));
   const axis = pack(along(0, Math.PI / 2));
+  // The axis ends at branch points, z2 = 0 and then z1 = 0, where the real
+  // cores of the patches beside it in the table begin: (0, ±1) at one end,
+  // (±1, 0) at the other.
+  const n = found.degree, core = (k1, k2) => pack(Array.from({ length: AXIS_STEPS + 1 }, (_, i) => flat(S.point(k1, k2, (Math.PI / 2) * i / AXIS_STEPS, 0))));
+  const cores = [[0, 1], [0, n - 1], [1, 0], [n - 1, 0]].map(([k1, k2]) => core(k1, k2));
   const roads = found.roads.map(road => {
     const place = name => (name === found.middleWorld ? S.middle(road.crosses) : S.realm(at.get(name)));
     const legs = road.legs.map((leg, i) => S.lift(place(road.names[i]), place(road.names[i + 1]), leg.c, leg.swap, ROAD_STEP));
@@ -193,7 +198,7 @@ export function plenumGeometry(wheel, found) {
     }
     return { ...road, pts: pack(pts), inward: pack(inward), spur: Boolean(road.inward.spur), misses: [...legs.map(l => l.miss)], middle: middleOf(even, spans) };
   });
-  return { degree: found.degree, realms, patches, mesh: MESH, axis, roads };
+  return { degree: found.degree, realms, patches, mesh: MESH, axis, cores, roads };
 }
 // Where a road's name stands: the middle of its longest leg, between two of
 // the realms it joins, whose own names stand by them (the middle of the whole
