@@ -1,0 +1,91 @@
+// Unit tests for the player's own character (src/euphonia/euphonia.own.js)
+// and the draw of dilemmas (euphonia.reading.js), against Your Own Character
+// and How the Reading Chooses (The Reading in Full).
+//
+// Run them with `npm test`. Each was seen failing once before it was trusted.
+import { describe, test, expect } from 'vitest';
+import { readFileSync } from 'node:fs';
+import { rulebook, character, speciesOptions } from '../../src/euphonia/euphonia.character.js';
+import { blank } from '../../src/euphonia/euphonia.build.js';
+import { asked, draw, answerKey, ranked, pages } from '../../src/euphonia/euphonia.reading.js';
+import { ownChoice, ownBuild } from '../../src/euphonia/euphonia.own.js';
+
+const data = name => JSON.parse(readFileSync(new URL(`../../src/euphonia/euphonia.${name}.json`, import.meta.url), 'utf8'));
+const d = data('reading').data;
+const deps = { book: rulebook(data('srd'), data('classes'), data('characters'), data('subclasses'), data('items').data), character, speciesOptions, blank };
+// A seeded random number, so a failure can be run again.
+const seeded = seed => () => ((seed = (Math.imul(seed ^ (seed >>> 15), 2246822507) + 0x9e3779b9) >>> 0) / 2 ** 32);
+function reading(random, region = d.regions[Math.floor(random() * d.regions.length)]) {
+  const a = {};
+  d.symbols.forEach((r, i) => { const k = Math.floor(random() * r.options.length); a[`s${i + 1}`] = { index: k, weights: r.options[k].weights }; });
+  draw(d, [], random).forEach((q, i) => { const k = Math.floor(random() * 2), o = d.dilemmas[q].options[k]; a[`d${i + 1}`] = { index: k, said: o.said, weights: o.weights }; });
+  a.map = { region };
+  return a;
+}
+
+describe('the draw', () => {
+  test('asks the book\'s count of its pool, each once, in the pool\'s order', () => {
+    expect(asked(d)).toBe(d.draw.count);
+    expect(d.draw.of).toBe(d.dilemmas.length);
+    const random = seeded(1);
+    for (let i = 0; i < 200; i++) {
+      const got = draw(d, [], random);
+      expect(got).toHaveLength(asked(d));
+      expect(got).toEqual([...new Set(got)].sort((a, b) => a - b));
+    }
+  });
+  test('a reading taken again asks none of the last one\'s', () => {
+    const random = seeded(2);
+    let last = draw(d, [], random);
+    for (let i = 0; i < 200; i++) { const next = draw(d, last, random); expect(next.filter(q => last.includes(q))).toEqual([]); last = next; }
+  });
+  test('every dilemma in the pool is drawn', () => {
+    const random = seeded(3), seen = new Set();
+    for (let i = 0; i < 200; i++) for (const q of draw(d, [], random)) seen.add(q);
+    expect(seen.size).toBe(d.dilemmas.length);
+  });
+  test('the lot\'s key holds the answers in the order asked', () => {
+    const a = reading(seeded(4));
+    expect(answerKey(d, a)).toMatch(new RegExp(`^S\\d{${d.symbols.length}}\\|D[01]{${asked(d)}}\\|R\\d+$`));
+  });
+});
+
+describe('your own character', () => {
+  // What the book leaves to the player: a Rogue's Thieves' Cant language,
+  // which none of a people's three is. (Reported to the book, 2026-12-02.)
+  const LEFT = { Rogue: ['Name 1 language for Thieves’ Cant (Rogue 1).'] };
+  const peoples = Object.entries(d.own.regions).flatMap(([region, rows]) => rows.map(people => ({ region, people })));
+  const wrongOf = combos => combos.map(c => ({ c, o: ownBuild(d, { ...c, name: c.people.names[0] }, deps) }))
+    .filter(({ c, o }) => JSON.stringify(o.problems) !== JSON.stringify(LEFT[c.profile.class] ?? []))
+    .map(({ c, o }) => `${c.profile.class} / ${o.background.name} / ${c.people.people}: ${o.problems.join(' ') || 'nothing left'}`);
+
+  // A people reaches the engine as its species and its languages: every
+  // class and row of backgrounds with each species, then every people.
+  test('is complete and legal at level 1 for every class, background and species', () => {
+    const species = [...new Map(peoples.map(p => [p.people.species, p])).values()];
+    expect(species.length).toBeGreaterThan(1);
+    expect(wrongOf(d.own.classes.flatMap(profile => d.own.backgrounds.flatMap(heart => species.map(p => ({ profile, heart, ...p })))))).toEqual([]);
+  }, 30_000);
+  test('takes every people\'s species, Common and languages', () => {
+    const profile = d.own.classes.find(c => c.class === 'Fighter'), heart = d.own.backgrounds[0];
+    expect(wrongOf(peoples.map(p => ({ profile, heart, ...p })))).toEqual([]);
+  });
+
+  test('every class comes up from the answers, within half to double of an even share', () => {
+    const random = seeded(5), won = {}, n = 3000;
+    for (let i = 0; i < n; i++) { const a = reading(random), c = ownChoice(d, a, pages(ranked(d, a))[0]).profile.class; won[c] = (won[c] ?? 0) + 1; }
+    const even = n / d.own.classes.length;
+    for (const { class: c } of d.own.classes) expect(won[c] / even, c).toBeGreaterThan(0.5), expect(won[c] / even, c).toBeLessThan(2);
+  });
+
+  test('builds the book\'s own sample: a Quechua Ranger, Taken', () => {
+    const c = { profile: d.own.classes.find(x => x.class === 'Ranger'), heart: d.own.backgrounds.find(r => r.heart === 'hidden'), region: 'The Americas', people: d.own.regions['The Americas'].find(p => p.people === 'Quechua'), name: 'Chuqui' };
+    const o = ownBuild(d, c, deps), r = character(deps.book, o.state);
+    expect(o.background.name).toBe('Taken');
+    expect(r.scores.Dexterity).toBe(17);
+    expect(o.state.spells.Ranger).toEqual(['Cure Wounds', 'Goodberry']);
+    // Magic Initiate's spell falls past Cure Wounds, which the Ranger has.
+    expect(o.state.spells['feat Taken']).toEqual(['Guidance', 'Produce Flame', 'Healing Word']);
+    expect(o.problems).toEqual([]);
+  });
+});

@@ -641,11 +641,12 @@ export function character(book, state) {
   // subclass gives. Each counts as one of its arts, the player's choice where
   // two are left, and Regard is how many different arts they make. Each one
   // taken is a feature from then on, so what it grants is read as any
-  // feature's is.
+  // feature's is. None comes before the feature that gives them (a
+  // Sorcerer's Metamagic, at 2).
   const optionChoices = [];
   for (const c of known) {
     const o = c.rules.choices;
-    if (!o) continue;
+    if (!o || c.level < c.rules.features.find(f => f.name === o.feature).level) continue;
     const sub = c.rules.subclasses.find(x => x.name === c.subclass) ?? null;
     const forgone = sub ? o.forgoes[sub.name] : null;
     const artsOf = x => x.arts.filter(a => a !== forgone);
