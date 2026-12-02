@@ -8,6 +8,7 @@ import { ABILITIES } from '../src/euphonia/euphonia.character.js';
 import { wheelOf } from '../src/euphonia/euphonia.wheel.js';
 import { RELEASE, releasedMaster, stampsBeside } from './euphonia-release.mjs';
 import { DRAFT_NOTE, DRAFT_NOTE_HTML, HELP_URL } from './euphonia-draft-note.mjs';
+import { avifSize, bookDir, builtPdf, coverPixels, pdfPages, sha256 } from './euphonia-covers.mjs';
 
 const ROOT = new URL('../', import.meta.url);
 const read = rel => readFileSync(new URL(rel, ROOT), 'utf8');
@@ -23,6 +24,7 @@ export function euphoniaFiles() {
   const d = Object.fromEntries(FILES.map(f => [f, JSON.parse(read(`src/euphonia/euphonia.${f}.json`))]));
   d.rules = JSON.parse(read('src/euphonia/euphonia.rules.json'));
   d.links = JSON.parse(read('src/euphonia/euphonia.links.json'));
+  d.covers = JSON.parse(read('src/euphonia/euphonia.covers.json'));
   d.release = existsSync(RELEASE) ? JSON.parse(readFileSync(RELEASE, 'utf8')) : null;
   return d;
 }
@@ -291,6 +293,36 @@ export function verifyEuphonia(d = euphoniaData()) {
   }
   const runs = books.map(b => b.group).filter((g, i, all) => g !== all[i - 1]);
   if (new Set(runs).size !== runs.length) fail(`euphonia.modules.json: a group's books don't stand together on the shelf (${runs.join(', ')})`);
+  // Every book on the shelf stands as its cover, with its page count and
+  // size (euphonia.covers.json, scripts/euphonia-covers.mjs): drawn at twice
+  // the shelf's cover width, from the PDFs built from the released master.
+  // Where the book is on this machine, the numbers are the PDF's own, and the
+  // PDF is the one on Drive.
+  const covers = d.covers.books, rerun = 'run node scripts/euphonia-covers.mjs';
+  if (d.covers.master !== d.release?.sha256) fail(`euphonia.covers.json: the covers are from master ${d.covers.master?.slice(0, 12)}…, not the released ${d.release?.sha256?.slice(0, 12)}…; ${rerun}`);
+  for (const pdf of Object.keys(covers)) if (!books.some(b => b.pdf === pdf)) fail(`euphonia.covers.json: ${pdf} isn't on the shelf; ${rerun}`);
+  const dir = d.stamps && bookDir(d.release);
+  for (const b of books) {
+    const c = covers[b.pdf];
+    if (!c) { fail(`euphonia.covers.json: ${b.title} has no cover; ${rerun}`); continue; }
+    if (!Number.isInteger(c.pages) || c.pages < 1 || !Number.isInteger(c.bytes) || c.bytes < 1 || !/^[0-9a-f]{64}$/.test(c.sha256 ?? '')) fail(`euphonia.covers.json: ${b.title} has no page count, size or hash`);
+    const file = new URL(`public/${c.cover}`, ROOT);
+    if (!existsSync(file)) { fail(`euphonia.covers.json: ${b.title}'s cover, public/${c.cover}, isn't there; ${rerun}`); continue; }
+    try {
+      const { width } = avifSize(readFileSync(file));
+      if (width !== coverPixels()) fail(`public/${c.cover}: ${width}px wide, where the shelf draws covers at ${coverPixels() / 2}px; ${rerun}`);
+    } catch (e) { fail(`public/${c.cover}: ${e.message}`); }
+    if (!dir) continue;
+    if (d.stamps[`drive:${b.pdf}`]?.sha256 !== c.sha256) fail(`euphonia.covers.json: ${b.pdf} on Drive isn't the PDF its cover and numbers were read from; ${rerun}`);
+    const built = builtPdf(dir, b.pdf);
+    if (!built || !existsSync(built.path)) continue;
+    const pdf = readFileSync(built.path);
+    if (sha256(pdf) !== c.sha256) fail(`euphonia.covers.json: ${built.local} has changed since its cover was drawn; ${rerun}`);
+    else {
+      if (pdf.length !== c.bytes) fail(`euphonia.covers.json: ${b.title} says ${c.bytes} bytes; its PDF is ${pdf.length}`);
+      try { if (pdfPages(pdf) !== c.pages) fail(`euphonia.covers.json: ${b.title} says ${c.pages} pages; its PDF has ${pdfPages(pdf)}`); } catch (e) { fail(`${built.local}: its pages can't be counted: ${e.message}`); }
+    }
+  }
 
   // What the books say is on the site is. Each claim takes one of the forms
   // below, each held to the data; a claim in any other form fails, so a new
@@ -364,7 +396,7 @@ export function verifyEuphonia(d = euphoniaData()) {
     for (const p of problemsFound) log.push(`  ${p}`);
   } else {
     const n = k => d[k].data.length;
-    log.push(`ok: one export (${prov[0].sha256.slice(0, 12)}…, exporter v${prov[0].exporter_version}) under this gate's rules; ${checked} strings clean; ${n('classes')} classes, ${n('subclasses')} subclasses for the SRD's classes, ${d.items.data.items.length} items and ${d.items.data.weapons.length} period weapons, ${people.directory.length} people in ${anchors.length} places, ${d.sheets.data.length} character sheets shown (${d.sheets.withheld.length} waiting), ${n('regions')} regions (draft), ${n('adventures')} games, ${d.characters.data.backgrounds.length} backgrounds, ${wheel.realms.length} places on the Wheel and ${wheel.roads.length} roads; the ORC Notice is ${legal.orc_notice_status === 'draft' ? `a draft with ${legal.orc_open_slots.length} open slots` : 'final'}`);
+    log.push(`ok: one export (${prov[0].sha256.slice(0, 12)}…, exporter v${prov[0].exporter_version}) under this gate's rules; ${checked} strings clean; ${n('classes')} classes, ${n('subclasses')} subclasses for the SRD's classes, ${d.items.data.items.length} items and ${d.items.data.weapons.length} period weapons, ${people.directory.length} people in ${anchors.length} places, ${d.sheets.data.length} character sheets shown (${d.sheets.withheld.length} waiting), ${n('regions')} regions (draft), ${n('adventures')} games, ${d.characters.data.backgrounds.length} backgrounds, ${wheel.realms.length} places on the Wheel and ${wheel.roads.length} roads; ${books.length} books on the shelf, each with its cover, page count and size${d.stamps ? ', read from the PDFs on Drive' : ''}; the ORC Notice is ${legal.orc_notice_status === 'draft' ? `a draft with ${legal.orc_open_slots.length} open slots` : 'final'}`);
   }
   return { ok: problemsFound.length === 0, failures: problemsFound.length, log, warnings };
 }

@@ -1,0 +1,121 @@
+// Draws each book's cover on the shelf (public/euphonia/covers/) from its
+// published PDF's first page, and records what the shelf says of the book,
+// its page count and its size, read from the PDF itself, in
+// src/euphonia/euphonia.covers.json with where each number came from. A
+// deliberate step at release, after the book is built and published, never
+// part of the build; it runs where the book is, on macOS:
+//   node scripts/euphonia-covers.mjs
+// The PDFs are the ones on Drive: each must be the file the book's stamps
+// say build_euphonia.py built from the released master and publish.py sent
+// to Drive, or the numbers would describe something no reader can download.
+import { createHash } from 'node:crypto';
+import { execFileSync } from 'node:child_process';
+import { mkdirSync, mkdtempSync, readdirSync, readFileSync, renameSync, rmSync, writeFileSync } from 'node:fs';
+import { homedir, tmpdir } from 'node:os';
+import { basename, dirname, join } from 'node:path';
+import { fileURLToPath, pathToFileURL } from 'node:url';
+import { stampsBeside } from './euphonia-release.mjs';
+
+const ROOT = new URL('../', import.meta.url);
+const COVERS = new URL('../src/euphonia/euphonia.covers.json', import.meta.url);
+const COVER_DIR = 'euphonia/covers/';
+const MASTER = 'euphonia/Euphonia.md';
+// AVIF quality: at 0.8 the covers' small type stays as sharp as the PNG to
+// the eye at 2x, and the seven come to well under 100 kB.
+const QUALITY = 0.8;
+
+// The width the shelf draws a cover at, in CSS pixels: its one source is the
+// shelf's --book-cover in styles/euphonia.css, in rem of the page's 16px.
+export function coverWidth() {
+  const rem = readFileSync(new URL('styles/euphonia.css', ROOT), 'utf8').match(/--book-cover:\s*([\d.]+)rem/)?.[1];
+  if (!rem) throw new Error('styles/euphonia.css sets no --book-cover, the shelf\'s cover width');
+  return Number(rem) * 16;
+}
+// Drawn at twice that, for a 2x screen.
+export const coverPixels = () => 2 * coverWidth();
+
+// A PDF's page count from its own page tree, by the trailer's /Root and its
+// /Pages: an independent read of what Core Graphics counts, so the gate can hold the
+// number to the file. The books' PDFs (pypdf) keep one classic cross-reference
+// table; anything else is refused rather than guessed at.
+export function pdfPages(pdf) {
+  const text = pdf.toString('latin1');
+  const start = Number(/startxref\s+(\d+)\s+%%EOF\s*$/.exec(text)?.[1]);
+  if (!text.startsWith('xref', start)) throw new Error('its cross-references aren\'t a classic table');
+  const end = text.indexOf('trailer', start), trailer = text.slice(end, text.indexOf('startxref', end));
+  if (/\/Prev\b/.test(trailer)) throw new Error('it has been updated in place, with more than one cross-reference table');
+  const offsets = new Map(), t = text.slice(start + 4, end).trim().split(/\s+/);
+  for (let i = 0; i < t.length;) {
+    const [first, count] = [Number(t[i]), Number(t[i + 1])];
+    i += 2;
+    for (let k = 0; k < count; k++, i += 3) if (t[i + 2] === 'n') offsets.set(first + k, Number(t[i]));
+  }
+  const object = n => text.slice(offsets.get(n), text.indexOf('endobj', offsets.get(n)));
+  const ref = (s, key) => Number(new RegExp(`/${key}\\s+(\\d+)\\s+0\\s+R`).exec(s)?.[1]);
+  const count = /\/Count\s+(\d+)/.exec(object(ref(object(ref(trailer, 'Root')), 'Pages')))?.[1];
+  if (!count) throw new Error('its page tree has no count');
+  return Number(count);
+}
+
+// An AVIF's size in pixels, from its image spatial extents ('ispe') box:
+// four bytes of version and flags, then width and height.
+export function avifSize(avif) {
+  if (avif.toString('latin1', 4, 12) !== 'ftypavif') throw new Error('not an AVIF');
+  const at = avif.indexOf('ispe', 0, 'latin1');
+  if (at < 0) throw new Error('an AVIF with no ispe box');
+  return { width: avif.readUInt32BE(at + 8), height: avif.readUInt32BE(at + 12) };
+}
+
+// The book's folder, beside the master the release pins, and where in it
+// the PDF Drive has by a name stands: publish.json names each built PDF by
+// the name it has on Drive, the name the export gives the shelf.
+export const bookDir = release => dirname(release.master.replace(/^~(?=\/)/, homedir()));
+export function builtPdf(dir, pdf) {
+  const local = Object.entries(JSON.parse(readFileSync(join(dir, 'publish.json'), 'utf8')).publish).find(([, drive]) => drive === pdf)?.[0];
+  return local && { local, path: join(dir, local) };
+}
+
+export const sha256 = buf => createHash('sha256').update(buf).digest('hex');
+const slug = s => s.toLowerCase().replace(/['’]/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+
+if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
+  const read = name => JSON.parse(readFileSync(new URL(`src/euphonia/euphonia.${name}.json`, ROOT), 'utf8'));
+  const { books } = read('modules').data, release = read('release');
+  const stamps = stampsBeside(release.master);
+  if (!stamps) throw new Error(`no build-stamps.json beside ${release.master}; the covers are drawn where the book is`);
+  const dir = bookDir(release);
+  const made = books.map(b => {
+    const { local, path } = builtPdf(dir, b.pdf) ?? {};
+    if (!local) throw new Error(`publish.json doesn't publish ${b.pdf}`);
+    const pdf = readFileSync(path), sha = sha256(pdf);
+    const built = stamps[`${basename(dir)}/${local}`], sent = stamps[`drive:${b.pdf}`];
+    if (built?.sha256 !== sha) throw new Error(`${local} isn't the PDF the book's stamps say build_euphonia.py built; rebuild the book`);
+    if (built.sources?.[MASTER] !== release.sha256) throw new Error(`${local} was built from master ${built.sources?.[MASTER]?.slice(0, 12)}…, not the released ${release.sha256.slice(0, 12)}…`);
+    if (sent?.sha256 !== sha) throw new Error(`${local} isn't the PDF on Drive; publish it first`);
+    return { b, path, pdf, sha, built, file: `${COVER_DIR}${slug(b.title)}-${sha.slice(0, 8)}.avif` };
+  });
+
+  const tmp = mkdtempSync(join(tmpdir(), 'euphonia-covers-'));
+  const swift = fileURLToPath(new URL('scripts/euphonia-covers.swift', ROOT));
+  const out = execFileSync('swift', [swift, String(coverPixels()), String(QUALITY), ...made.flatMap((m, i) => [m.path, join(tmp, `${i}.avif`)])], { encoding: 'utf8' }).trim().split('\n');
+  const record = {};
+  made.forEach((m, i) => {
+    const pages = Number(out[i].split(' ')[0]);
+    if (pages !== pdfPages(m.pdf)) throw new Error(`${m.b.pdf}: Core Graphics counts ${pages} pages, its page tree ${pdfPages(m.pdf)}`);
+    record[m.b.pdf] = { cover: m.file, pages, bytes: m.pdf.length, sha256: m.sha, built: m.built.at };
+  });
+  // A cover is named by its PDF's hash, so a new build's is a new file and
+  // no browser keeps the old one; the old ones go.
+  const covers = fileURLToPath(new URL(`public/${COVER_DIR}`, ROOT));
+  mkdirSync(covers, { recursive: true });
+  for (const f of readdirSync(covers)) if (!made.some(m => m.file === `${COVER_DIR}${f}`)) rmSync(join(covers, f));
+  made.forEach((m, i) => renameSync(join(tmp, `${i}.avif`), fileURLToPath(new URL(`public/${m.file}`, ROOT))));
+  rmSync(tmp, { recursive: true });
+  writeFileSync(COVERS, `${JSON.stringify({
+    about: 'Each book on the shelf: its cover, the first page of its PDF drawn by scripts/euphonia-covers.mjs, and its page count and size in bytes, read from the PDF that is on Drive (its sha256, as build-stamps.json records it), built from the released master.',
+    master: release.sha256,
+    books: record,
+  }, null, 2)}\n`);
+  const weight = made.reduce((n, m) => n + readFileSync(new URL(`public/${m.file}`, ROOT)).length, 0);
+  console.log(`euphonia.covers.json: ${made.length} covers at ${coverPixels()}px wide, ${(weight / 1000).toFixed(1)} kB in all, from master ${release.sha256.slice(0, 12)}…`);
+}
