@@ -2,10 +2,10 @@
  "provenance": {
   "source": "Euphonia.md",
   "master": "~/Documents/euphonia/Euphonia.md",
-  "sha256": "f6653812767792e62bd41137b90bfb718a6e5ac31256befc91c4b5d50e4c30c8",
-  "modified": "2026-12-02T10:52:54-05:00",
+  "sha256": "cbd1d13fc3f13609fb291bb370f681aa9a47c060fae77dc3d01ce5248b08a368",
+  "modified": "2026-12-02T14:25:04-05:00",
   "exporter": "class-kit/site_export.py",
-  "exporter_version": 43,
+  "exporter_version": 44,
   "rules": {
    "banned": [
     "eladrin",
@@ -40,7 +40,7 @@
    },
    "plain": {
     "title": "A Few Questions",
-    "text": "Four questions with pictures, five with two answers and a map. Then three people from this book who fit your answers, each ready to play in a first session.",
+    "text": "Four questions with pictures, five with two answers and a map. Then a character of your own, ready to play, and three people from this book who fit your answers.",
     "begin": "Begin"
    },
    "begin": "Sit down",
@@ -55,10 +55,14 @@
    }
   },
   "reveal": {
-   "title": "These are waiting on your road.",
-   "plain_title": "Three people who fit your answers.",
-   "more": "Not them? There are others on the road.",
-   "plain_more": "None of these? See three more, or build your own."
+   "title": "This one is yours. Take it up.",
+   "plain_title": "Your character, made from your answers.",
+   "more": "Not them? There are more on the road.",
+   "plain_more": "None of these? See three more.",
+   "open": "Make it yours",
+   "plain_open": "Open it in the builder",
+   "others": "Others on your road.",
+   "plain_others": "Others who fit your answers."
   },
   "traits": {
    "steel": {
@@ -496,8 +500,1781 @@
       }
      }
     ]
+   },
+   {
+    "title": "The cunning woman of the Murg valley",
+    "scene": "A village court in the Black Forest will try a cunning woman tomorrow, for a cure that worked. The lock on her cell is old.",
+    "options": [
+     {
+      "label": "Speak for her in court",
+      "said": "you stood up in court and spoke for her",
+      "cost": "If the court won't hear it, your name is the next on its list",
+      "weights": {
+       "justice": 2,
+       "words": 1
+      }
+     },
+     {
+      "label": "Get her out tonight",
+      "said": "you got her out of the cell by night",
+      "cost": "She lives as an outlaw, and the valley knows who helped her",
+      "weights": {
+       "cunning": 2,
+       "mercy": 1
+      }
+     }
+    ]
+   },
+   {
+    "title": "The galley off Malta",
+    "scene": "The Knights' galley you sail with has boarded an Ottoman merchantman, and both ships are burning. Below decks is a scholar's library in three scripts; on deck, the knight you swore to serve is fighting for his life.",
+    "options": [
+     {
+      "label": "Go below for the books",
+      "said": "you went below for the books",
+      "cost": "Your knight fights on without you",
+      "weights": {
+       "lore": 2,
+       "truth": 1
+      }
+     },
+     {
+      "label": "Fight at your knight's side",
+      "said": "you kept your oath and fought at your knight's side",
+      "cost": "The books go down with the ship, unread",
+      "weights": {
+       "steel": 2,
+       "faith": 1
+      }
+     }
+    ]
+   },
+   {
+    "title": "The horse lines at Oyo Ile",
+    "scene": "The Alaafin's cavalry rides north at dawn, and your name is on the roll. Your mother's compound needs every hand for the yam harvest.",
+    "options": [
+     {
+      "label": "Ride with the cavalry",
+      "said": "you rode north with the Alaafin's cavalry",
+      "cost": "The harvest comes in short, and your family carries it",
+      "weights": {
+       "loyalty": 2,
+       "guard": 1
+      }
+     },
+     {
+      "label": "Stay for the harvest",
+      "said": "you stayed to bring the harvest in",
+      "cost": "The Alaafin's men remember the name that wasn't there",
+      "weights": {
+       "family": 2,
+       "nature": 1
+      }
+     }
+    ]
+   },
+   {
+    "title": "The buyer at Golconda",
+    "scene": "At the diamond market a buyer in a merchant's coat is paying for stones with gold that you can see is leaves. He is one of the Hidden, and he smiles at you because you saw.",
+    "options": [
+     {
+      "label": "Tell the market",
+      "said": "you told the market what the buyer's gold was",
+      "cost": "The Hidden don't forget who spoiled their market",
+      "weights": {
+       "truth": 2,
+       "words": 1
+      }
+     },
+     {
+      "label": "Follow him home",
+      "said": "you followed the buyer home to see where he went",
+      "cost": "You come back with what you saw, and something there knows your face",
+      "weights": {
+       "hidden": 2,
+       "cunning": 1
+      }
+     }
+    ]
+   },
+   {
+    "title": "The stones of Nan Madol",
+    "scene": "A trader off the Monsoon Road offers your family a fortune if you'll sail with him and teach his masters how Nan Madol's basalt was raised.",
+    "options": [
+     {
+      "label": "Sail with him and teach it",
+      "said": "you sailed away to teach how the stones were raised",
+      "cost": "You leave Pohnpei, and what you teach is out in the world for good",
+      "weights": {
+       "craft": 2,
+       "road": 1
+      }
+     },
+     {
+      "label": "Keep the stones' secret",
+      "said": "you kept the stones' secret",
+      "cost": "The fortune sails on, to ask someone who might tell",
+      "weights": {
+       "faith": 2,
+       "guard": 1
+      }
+     }
+    ]
+   },
+   {
+    "title": "The autumn pasture",
+    "scene": "The Kazakh camp moves to the autumn pasture at first light. In the grass you find one of the little beaked beasts, with a broken wing.",
+    "options": [
+     {
+      "label": "Stay and splint the wing",
+      "said": "you stayed behind to splint a beaked beast's wing",
+      "cost": "The camp moves without you, and you ride alone to catch it",
+      "weights": {
+       "wonder": 2,
+       "care": 1
+      }
+     },
+     {
+      "label": "Ride with the camp",
+      "said": "you rode on with the camp at first light",
+      "cost": "You leave the creature to the steppe",
+      "weights": {
+       "road": 2,
+       "nature": 1
+      }
+     }
+    ]
+   },
+   {
+    "title": "The river in the Chocó",
+    "scene": "At a mining camp on the upper San Juan, the overseer is driving enslaved men into the flooded river after the white metal Spain throws away.",
+    "options": [
+     {
+      "label": "Bring the flood down on the overseer",
+      "said": "you brought the flood down on the overseer",
+      "cost": "The camp is ruined, and the governor sends soldiers after whoever did it",
+      "weights": {
+       "power": 2,
+       "justice": 1
+      }
+     },
+     {
+      "label": "Pull the men out and tend them",
+      "said": "you pulled the men from the river and tended them",
+      "cost": "The overseer is still there in the morning, with more men",
+      "weights": {
+       "mercy": 2,
+       "care": 1
+      }
+     }
+    ]
    }
   ],
+  "draw": {
+   "count": 5,
+   "of": 12,
+   "fresh": true
+  },
+  "own": {
+   "level": 1,
+   "classes": [
+    {
+     "class": "Barbarian",
+     "traits": [
+      "steel",
+      "guard",
+      "family",
+      "hidden"
+     ]
+    },
+    {
+     "class": "Bard",
+     "traits": [
+      "words",
+      "cunning",
+      "wonder",
+      "loyalty"
+     ]
+    },
+    {
+     "class": "Cleric",
+     "traits": [
+      "care",
+      "power",
+      "faith",
+      "mercy"
+     ]
+    },
+    {
+     "class": "Druid",
+     "traits": [
+      "nature",
+      "care",
+      "faith",
+      "hidden"
+     ]
+    },
+    {
+     "class": "Fighter",
+     "traits": [
+      "steel",
+      "guard",
+      "loyalty",
+      "road"
+     ]
+    },
+    {
+     "class": "Monk",
+     "traits": [
+      "steel",
+      "care",
+      "justice",
+      "road"
+     ]
+    },
+    {
+     "class": "Paladin",
+     "traits": [
+      "guard",
+      "care",
+      "justice",
+      "faith"
+     ]
+    },
+    {
+     "class": "Ranger",
+     "traits": [
+      "nature",
+      "cunning",
+      "road",
+      "hidden"
+     ]
+    },
+    {
+     "class": "Rogue",
+     "traits": [
+      "cunning",
+      "craft",
+      "family",
+      "road"
+     ]
+    },
+    {
+     "class": "Sorcerer",
+     "traits": [
+      "power",
+      "cunning",
+      "wonder",
+      "family"
+     ]
+    },
+    {
+     "class": "Warlock",
+     "traits": [
+      "cunning",
+      "lore",
+      "hidden",
+      "wonder"
+     ]
+    },
+    {
+     "class": "Wizard",
+     "traits": [
+      "lore",
+      "power",
+      "truth",
+      "loyalty"
+     ]
+    },
+    {
+     "class": "Counsellor",
+     "traits": [
+      "lore",
+      "words",
+      "justice",
+      "loyalty"
+     ]
+    },
+    {
+     "class": "Courtier",
+     "traits": [
+      "words",
+      "craft",
+      "loyalty",
+      "mercy"
+     ]
+    },
+    {
+     "class": "Danae",
+     "traits": [
+      "cunning",
+      "power",
+      "hidden",
+      "road"
+     ]
+    },
+    {
+     "class": "Mhizha",
+     "traits": [
+      "craft",
+      "lore",
+      "loyalty",
+      "truth"
+     ]
+    },
+    {
+     "class": "Natural Philosopher",
+     "traits": [
+      "lore",
+      "craft",
+      "truth",
+      "wonder"
+     ]
+    },
+    {
+     "class": "Physician",
+     "traits": [
+      "care",
+      "lore",
+      "mercy",
+      "justice"
+     ]
+    },
+    {
+     "class": "Revelator",
+     "traits": [
+      "care",
+      "nature",
+      "wonder",
+      "road"
+     ]
+    }
+   ],
+   "backgrounds": [
+    {
+     "heart": "faith",
+     "options": [
+      {
+       "name": "Schooled",
+       "ability_scores": [
+        "Intelligence",
+        "Wisdom",
+        "Charisma"
+       ],
+       "feat": "Magic Initiate (Cleric or Wizard, your choice)",
+       "door": "Your letters get answered across a war, and any college of your order gives you a room and a library.",
+       "debt": "Your school's masters (the Society of Jesus, a bishop, a madrasa's teachers or a university's chair) want your loyalty, and expect to read your letters before you send them."
+      },
+      {
+       "name": "Buccaneer",
+       "ability_scores": [
+        "Strength",
+        "Dexterity",
+        "Constitution"
+       ],
+       "feat": "Savage Attacker",
+       "door": "Any free port's taverns know the articles you signed, and a crew there will take you on.",
+       "debt": "Spain wants you hanged, and every governor who used you will eventually agree."
+      }
+     ]
+    },
+    {
+     "heart": "truth",
+     "options": [
+      {
+       "name": "Company Factor",
+       "ability_scores": [
+        "Intelligence",
+        "Wisdom",
+        "Charisma"
+       ],
+       "feat": "Skilled",
+       "door": "Any company's factory or counting house in a port opens its books to you and finds you a bed.",
+       "debt": "Your old employers want you back, and a rival company's factor keeps a file on you."
+      },
+      {
+       "name": "Artisan",
+       "ability_scores": [
+        "Strength",
+        "Dexterity",
+        "Intelligence"
+       ],
+       "feat": "Skilled",
+       "door": "Any workshop of your craft gives you a bench and a meal, and its people talk shop with you.",
+       "debt": "Your old master's house says you still owe it years or a share, and a former partner wants your secrets."
+      }
+     ]
+    },
+    {
+     "heart": "mercy",
+     "options": [
+      {
+       "name": "Cunning Folk",
+       "ability_scores": [
+        "Constitution",
+        "Intelligence",
+        "Wisdom"
+       ],
+       "feat": "Magic Initiate (Druid)",
+       "door": "Your network knows who's safe and who's informing in any district, and hides its own.",
+       "debt": "You practiced for years without a license, and someone can prove it."
+      },
+      {
+       "name": "Entertainer",
+       "ability_scores": [
+        "Strength",
+        "Dexterity",
+        "Charisma"
+       ],
+       "feat": "Skilled",
+       "door": "Any fair, festival or great hall makes room for you, and the other performers there share their news and their supper.",
+       "debt": "The troupe, the patron or the teacher who made you wants a share of everything you earn."
+      }
+     ]
+    },
+    {
+     "heart": "justice",
+     "options": [
+      {
+       "name": "Border-Born",
+       "ability_scores": [
+        "Dexterity",
+        "Constitution",
+        "Wisdom"
+       ],
+       "feat": "Alert",
+       "door": "Any border village takes you in and asks you to look at its doors.",
+       "debt": "Somebody you knew was taken, and nobody has brought them back."
+      },
+      {
+       "name": "Noble",
+       "ability_scores": [
+        "Strength",
+        "Intelligence",
+        "Charisma"
+       ],
+       "feat": "Skilled",
+       "door": "Any house of your rank receives you as a guest, and its head will hear what you came to say.",
+       "debt": "Your family expects you to win back what it has lost, and a rival house is waiting for you to fail."
+      }
+     ]
+    },
+    {
+     "heart": "loyalty",
+     "options": [
+      {
+       "name": "Mutapan Agent",
+       "ability_scores": [
+        "Dexterity",
+        "Intelligence",
+        "Charisma"
+       ],
+       "feat": "Skilled",
+       "door": "Any house that owns a curiosity lets you in to retune it, and thanks you.",
+       "debt": "Mutapa's spymaster expects a report."
+      },
+      {
+       "name": "Veteran of the German Wars",
+       "ability_scores": [
+        "Strength",
+        "Constitution",
+        "Wisdom"
+       ],
+       "feat": "Alert",
+       "door": "Any mercenary colonel's camp feeds you, and most will hire you.",
+       "debt": "The Agitators think you owe the villages the war ate, and they've come to collect."
+      }
+     ]
+    },
+    {
+     "heart": "family",
+     "options": [
+      {
+       "name": "Farmer",
+       "ability_scores": [
+        "Strength",
+        "Constitution",
+        "Wisdom"
+       ],
+       "feat": "Alert",
+       "door": "Any farming village takes you in for a day's work, and tells you what the landlord and the Hidden have been doing.",
+       "debt": "Your family's land is owed to someone (a landlord, a lord, a temple or a moneylender), and the rent is due."
+      },
+      {
+       "name": "Court Creature",
+       "ability_scores": [
+        "Dexterity",
+        "Intelligence",
+        "Charisma"
+       ],
+       "feat": "Alert",
+       "door": "The house that raised you gets you into its court, and its servants still talk to you.",
+       "debt": "Whoever holds that house's license now owns a piece of you, and a younger cousin who wanted your place keeps count of what you owe."
+      }
+     ]
+    },
+    {
+     "heart": "wonder",
+     "options": [
+      {
+       "name": "Guide",
+       "ability_scores": [
+        "Dexterity",
+        "Constitution",
+        "Wisdom"
+       ],
+       "feat": "Magic Initiate (Druid)",
+       "door": "Any village, camp or harbor on the routes you know takes your word on the way ahead, and feeds you for news of it.",
+       "debt": "Someone you once led didn't come back, and their family holds you to it."
+      },
+      {
+       "name": "Noble",
+       "ability_scores": [
+        "Strength",
+        "Intelligence",
+        "Charisma"
+       ],
+       "feat": "Skilled",
+       "door": "Any house of your rank receives you as a guest, and its head will hear what you came to say.",
+       "debt": "Your family expects you to win back what it has lost, and a rival house is waiting for you to fail."
+      }
+     ]
+    },
+    {
+     "heart": "road",
+     "options": [
+      {
+       "name": "Merchant",
+       "ability_scores": [
+        "Constitution",
+        "Intelligence",
+        "Charisma"
+       ],
+       "feat": "Skilled",
+       "door": "Any market or caravanserai on your routes knows your name, and someone there will give you credit.",
+       "debt": "A creditor holds your paper, and a tax farmer would like to see it called in."
+      },
+      {
+       "name": "Buccaneer",
+       "ability_scores": [
+        "Strength",
+        "Dexterity",
+        "Constitution"
+       ],
+       "feat": "Savage Attacker",
+       "door": "Any free port's taverns know the articles you signed, and a crew there will take you on.",
+       "debt": "Spain wants you hanged, and every governor who used you will eventually agree."
+      }
+     ]
+    },
+    {
+     "heart": "hidden",
+     "options": [
+      {
+       "name": "Taken",
+       "ability_scores": [
+        "Dexterity",
+        "Constitution",
+        "Charisma"
+       ],
+       "feat": "Magic Initiate (Druid)",
+       "door": "The Hidden of one court know you by sight, and will parley with you where they'd raid anyone else.",
+       "debt": "Something there still wants you back."
+      },
+      {
+       "name": "Cunning Folk",
+       "ability_scores": [
+        "Constitution",
+        "Intelligence",
+        "Wisdom"
+       ],
+       "feat": "Magic Initiate (Druid)",
+       "door": "Your network knows who's safe and who's informing in any district, and hides its own.",
+       "debt": "You practiced for years without a license, and someone can prove it."
+      }
+     ]
+    }
+   ],
+   "choices": {
+    "Schooled": {
+     "Magic Initiate list": [
+      "Cleric"
+     ]
+    },
+    "Noble": {
+     "Gaming Set": [
+      "Gaming Set (dice)",
+      "Gaming Set (playing cards)"
+     ]
+    },
+    "Artisan": {
+     "Artisan's Tools": [
+      "Smith's Tools",
+      "Carpenter's Tools"
+     ]
+    },
+    "Entertainer": {
+     "Musical Instrument": [
+      "Musical Instrument (drum)",
+      "Musical Instrument (flute)"
+     ]
+    },
+    "Taken": {
+     "Musical Instrument": [
+      "Musical Instrument (flute)",
+      "Musical Instrument (drum)"
+     ]
+    },
+    "Magic Initiate (Cleric)": {
+     "Cantrips": [
+      "Guidance",
+      "Sacred Flame",
+      "Light",
+      "Thaumaturgy",
+      "Spare the Dying",
+      "Resistance"
+     ],
+     "Level 1 spell": [
+      "Healing Word",
+      "Bless",
+      "Sanctuary",
+      "Shield of Faith"
+     ]
+    },
+    "Magic Initiate (Druid)": {
+     "Cantrips": [
+      "Guidance",
+      "Produce Flame",
+      "Druidcraft",
+      "Resistance"
+     ],
+     "Level 1 spell": [
+      "Cure Wounds",
+      "Healing Word",
+      "Goodberry",
+      "Faerie Fire"
+     ]
+    },
+    "Human": {
+     "Versatile": [
+      "Alert",
+      "Skilled"
+     ]
+    },
+    "Elf": {
+     "Lineage": [
+      "Wood Elf"
+     ],
+     "Keen Senses": [
+      "Perception",
+      "Insight",
+      "Survival"
+     ]
+    }
+   },
+   "regions": {
+    "Europe": [
+     {
+      "people": "English",
+      "species": "Human",
+      "common": "English",
+      "standard": [
+       "French",
+       "Latin"
+      ],
+      "names": [
+       "Kit",
+       "Hester",
+       "Judith",
+       "Ned",
+       "Elias",
+       "Tom"
+      ]
+     },
+     {
+      "people": "Venetian",
+      "species": "Human",
+      "common": "Venetian",
+      "standard": [
+       "Italian",
+       "Lingua Franca"
+      ],
+      "names": [
+       "Cecilia",
+       "Lucieta",
+       "Agnesina",
+       "Alvise",
+       "Girolamo"
+      ]
+     },
+     {
+      "people": "Irish",
+      "species": "Human",
+      "common": "Irish",
+      "standard": [
+       "English",
+       "Latin"
+      ],
+      "names": [
+       "Nóra",
+       "Úna",
+       "Tadhg"
+      ]
+     },
+     {
+      "people": "Welsh",
+      "species": "Dwarf",
+      "common": "Welsh",
+      "standard": [
+       "English",
+       "Dwarvish"
+      ],
+      "names": [
+       "Morfudd",
+       "Hywel"
+      ]
+     }
+    ],
+    "Mutapa and the Indian Ocean": [
+     {
+      "people": "Shona",
+      "species": "Human",
+      "common": "Shona",
+      "standard": [
+       "Portuguese",
+       "Swahili"
+      ],
+      "names": [
+       "Tendai",
+       "Nyasha",
+       "Chiedza",
+       "Rudo",
+       "Tapiwa",
+       "Garikai"
+      ]
+     },
+     {
+      "people": "Swahili",
+      "species": "Human",
+      "common": "Swahili",
+      "standard": [
+       "Arabic",
+       "Portuguese"
+      ],
+      "names": [
+       "Zuhura",
+       "Hadiya",
+       "Bakari",
+       "Abdalla"
+      ]
+     },
+     {
+      "people": "Gujarati of Sofala",
+      "species": "Human",
+      "common": "Gujarati",
+      "standard": [
+       "Shona",
+       "Portuguese"
+      ],
+      "names": [
+       "Manekbai",
+       "Ramji"
+      ]
+     }
+    ],
+    "The Ottomans, Persia and the Horn": [
+     {
+      "people": "Turkish",
+      "species": "Human",
+      "common": "Ottoman Turkish",
+      "standard": [
+       "Arabic",
+       "Persian"
+      ],
+      "names": [
+       "Emine",
+       "Ayşe",
+       "Şerife",
+       "Ömer",
+       "Halil",
+       "Mehmed"
+      ]
+     },
+     {
+      "people": "Persian",
+      "species": "Human",
+      "common": "Persian",
+      "standard": [
+       "Turkish",
+       "Arabic"
+      ],
+      "names": [
+       "Shirin",
+       "Khadijeh",
+       "Roqayyeh",
+       "Bahram",
+       "Qasem"
+      ]
+     },
+     {
+      "people": "Persian, of a pari line",
+      "species": "Elf",
+      "common": "Persian",
+      "standard": [
+       "Turkish",
+       "Arabic"
+      ],
+      "names": [
+       "Farrokh",
+       "Mahin",
+       "Shirin"
+      ]
+     },
+     {
+      "people": "Amhara",
+      "species": "Human",
+      "common": "Amharic",
+      "standard": [
+       "Ge'ez",
+       "Arabic"
+      ],
+      "names": [
+       "Worqnesh",
+       "Yeshaq"
+      ]
+     }
+    ],
+    "West and Central Africa": [
+     {
+      "people": "Yoruba",
+      "species": "Human",
+      "common": "Yoruba",
+      "standard": [
+       "Hausa",
+       "Portuguese"
+      ],
+      "names": [
+       "Ayoka",
+       "Iyabo",
+       "Adunni",
+       "Olaniyi",
+       "Fagbemi",
+       "Akinwale"
+      ]
+     },
+     {
+      "people": "Kongo",
+      "species": "Human",
+      "common": "Kikongo",
+      "standard": [
+       "Portuguese",
+       "Latin"
+      ],
+      "names": [
+       "Nsimba",
+       "Mvita",
+       "Leonor",
+       "Afonso",
+       "Garcia",
+       "Mpanzu"
+      ]
+     },
+     {
+      "people": "Akan",
+      "species": "Human",
+      "common": "Twi",
+      "standard": [
+       "Ga",
+       "Portuguese"
+      ],
+      "names": [
+       "Akosua",
+       "Ama",
+       "Kwame",
+       "Kofi"
+      ]
+     }
+    ],
+    "India": [
+     {
+      "people": "Gujarati",
+      "species": "Human",
+      "common": "Gujarati",
+      "standard": [
+       "Persian",
+       "Hindustani"
+      ],
+      "names": [
+       "Manekbai",
+       "Ramji",
+       "Abdul Wahid"
+      ]
+     },
+     {
+      "people": "Malayali",
+      "species": "Human",
+      "common": "Malayalam",
+      "standard": [
+       "Arabic",
+       "Portuguese"
+      ],
+      "names": [
+       "Kunhi Ayesha",
+       "Kannan",
+       "Kesavan"
+      ]
+     },
+     {
+      "people": "Marathi",
+      "species": "Human",
+      "common": "Marathi",
+      "standard": [
+       "Persian",
+       "Dakhini"
+      ],
+      "names": [
+       "Rakhmabai",
+       "Yesubai",
+       "Tanaji",
+       "Bahirji"
+      ]
+     },
+     {
+      "people": "Telugu of Golconda",
+      "species": "Dwarf",
+      "common": "Telugu",
+      "standard": [
+       "Persian",
+       "Dwarvish"
+      ],
+      "names": [
+       "Ammakka",
+       "Lakshmamma",
+       "Akkanna",
+       "Madanna"
+      ]
+     }
+    ],
+    "East and Southeast Asia": [
+     {
+      "people": "Han",
+      "species": "Human",
+      "common": "Mandarin",
+      "standard": [
+       "Manchu",
+       "Classical Chinese"
+      ],
+      "names": [
+       "Yuezhen",
+       "Lanxin",
+       "Shuyu",
+       "Wenyuan",
+       "Wenbing"
+      ]
+     },
+     {
+      "people": "Japanese",
+      "species": "Human",
+      "common": "Japanese",
+      "standard": [
+       "Classical Chinese",
+       "Dutch"
+      ],
+      "names": [
+       "Chiyo",
+       "Kichibei",
+       "Tadashige"
+      ]
+     },
+     {
+      "people": "Malay",
+      "species": "Human",
+      "common": "Malay",
+      "standard": [
+       "Arabic",
+       "Portuguese"
+      ],
+      "names": [
+       "Fatimah",
+       "Awang"
+      ]
+     }
+    ],
+    "The Americas": [
+     {
+      "people": "Mohawk",
+      "species": "Human",
+      "common": "Mohawk",
+      "standard": [
+       "Onondaga",
+       "Dutch"
+      ],
+      "names": [
+       "Karonhienhawi",
+       "Kawennanoron"
+      ]
+     },
+     {
+      "people": "Quechua",
+      "species": "Human",
+      "common": "Quechua",
+      "standard": [
+       "Aymara",
+       "Spanish"
+      ],
+      "names": [
+       "Kusi",
+       "Quri",
+       "Chuqui",
+       "Willka",
+       "Waman"
+      ]
+     },
+     {
+      "people": "Palmares",
+      "species": "Human",
+      "common": "Portuguese",
+      "standard": [
+       "Kimbundu",
+       "Kikongo"
+      ],
+      "names": [
+       "Ana",
+       "Domingas"
+      ]
+     }
+    ],
+    "Oceania": [
+     {
+      "people": "Pohnpeian",
+      "species": "Human",
+      "common": "Pohnpeian",
+      "standard": [
+       "Carolinian",
+       "Malay"
+      ],
+      "names": [
+       "Sehpin",
+       "Lihpahnu",
+       "Kilimoar"
+      ]
+     },
+     {
+      "people": "Chamorro",
+      "species": "Human",
+      "common": "Chamorro",
+      "standard": [
+       "Carolinian",
+       "Spanish"
+      ],
+      "names": [
+       "Asiga"
+      ]
+     },
+     {
+      "people": "Tongan",
+      "species": "Human",
+      "common": "Tongan",
+      "standard": [
+       "Samoan",
+       "Fijian"
+      ],
+      "names": [
+       "Fusipala"
+      ]
+     }
+    ],
+    "The Steppe and the North": [
+     {
+      "people": "Kazakh",
+      "species": "Human",
+      "common": "Kazakh",
+      "standard": [
+       "Oirat",
+       "Chagatai"
+      ],
+      "names": [
+       "Aisulu",
+       "Gaukhar",
+       "Zhamal",
+       "Kenzhe"
+      ]
+     },
+     {
+      "people": "Oirat",
+      "species": "Human",
+      "common": "Oirat",
+      "standard": [
+       "Mongolian",
+       "Tibetan"
+      ],
+      "names": [
+       "Dolgor",
+       "Tseren",
+       "Dorji"
+      ]
+     },
+     {
+      "people": "Sakha",
+      "species": "Human",
+      "common": "Sakha",
+      "standard": [
+       "Evenki",
+       "Russian"
+      ],
+      "names": [
+       "Sardaana"
+      ]
+     }
+    ]
+   },
+   "picks": {
+    "Barbarian": {
+     "abilities": [
+      "Strength",
+      "Constitution",
+      "Dexterity",
+      "Wisdom",
+      "Intelligence",
+      "Charisma"
+     ],
+     "skill_order": [
+      "Athletics",
+      "Perception",
+      "Survival",
+      "Intimidation",
+      "Animal Handling",
+      "Nature",
+      "Insight",
+      "Stealth",
+      "Acrobatics",
+      "Medicine"
+     ],
+     "weapon_mastery": [
+      "Greataxe",
+      "Handaxe"
+     ]
+    },
+    "Bard": {
+     "abilities": [
+      "Charisma",
+      "Dexterity",
+      "Intelligence",
+      "Constitution",
+      "Wisdom",
+      "Strength"
+     ],
+     "skill_order": [
+      "Persuasion",
+      "Performance",
+      "Insight",
+      "Deception",
+      "Perception",
+      "History",
+      "Acrobatics",
+      "Stealth",
+      "Arcana",
+      "Sleight of Hand"
+     ],
+     "musical_instruments": [
+      "Musical Instrument (lute)",
+      "Musical Instrument (flute)",
+      "Musical Instrument (drum)",
+      "Musical Instrument (viol)"
+     ],
+     "cantrips": [
+      "Vicious Mockery",
+      "Minor Illusion"
+     ],
+     "spells": [
+      "Healing Word",
+      "Dissonant Whispers",
+      "Faerie Fire",
+      "Charm Person"
+     ]
+    },
+    "Cleric": {
+     "abilities": [
+      "Wisdom",
+      "Strength",
+      "Constitution",
+      "Charisma",
+      "Intelligence",
+      "Dexterity"
+     ],
+     "skill_order": [
+      "Insight",
+      "Medicine",
+      "Religion",
+      "Persuasion",
+      "History",
+      "Perception",
+      "Athletics",
+      "Nature",
+      "Investigation",
+      "Survival"
+     ],
+     "divine_order": [
+      "Protector"
+     ],
+     "cantrips": [
+      "Guidance",
+      "Sacred Flame",
+      "Thaumaturgy"
+     ],
+     "spells": [
+      "Bless",
+      "Cure Wounds",
+      "Healing Word",
+      "Guiding Bolt"
+     ]
+    },
+    "Druid": {
+     "abilities": [
+      "Wisdom",
+      "Constitution",
+      "Intelligence",
+      "Dexterity",
+      "Charisma",
+      "Strength"
+     ],
+     "skill_order": [
+      "Nature",
+      "Perception",
+      "Survival",
+      "Medicine",
+      "Animal Handling",
+      "Insight",
+      "Religion",
+      "Arcana",
+      "Athletics",
+      "Stealth"
+     ],
+     "primal_order": [
+      "Warden"
+     ],
+     "cantrips": [
+      "Produce Flame",
+      "Guidance"
+     ],
+     "spells": [
+      "Cure Wounds",
+      "Entangle",
+      "Faerie Fire",
+      "Thunderwave"
+     ]
+    },
+    "Fighter": {
+     "abilities": [
+      "Strength",
+      "Dexterity",
+      "Constitution",
+      "Charisma",
+      "Wisdom",
+      "Intelligence"
+     ],
+     "skill_order": [
+      "Athletics",
+      "Perception",
+      "Intimidation",
+      "Survival",
+      "Insight",
+      "Acrobatics",
+      "Animal Handling",
+      "History",
+      "Persuasion",
+      "Medicine"
+     ],
+     "fighting_style": [
+      "Great Weapon Fighting"
+     ],
+     "weapon_mastery": [
+      "Greatsword",
+      "Flail",
+      "Javelin"
+     ]
+    },
+    "Monk": {
+     "abilities": [
+      "Dexterity",
+      "Wisdom",
+      "Constitution",
+      "Strength",
+      "Intelligence",
+      "Charisma"
+     ],
+     "skill_order": [
+      "Acrobatics",
+      "Stealth",
+      "Insight",
+      "Athletics",
+      "Religion",
+      "History",
+      "Perception",
+      "Medicine",
+      "Survival",
+      "Nature"
+     ],
+     "tool": [
+      "Musical Instrument (flute)",
+      "Musical Instrument (drum)"
+     ]
+    },
+    "Paladin": {
+     "abilities": [
+      "Strength",
+      "Charisma",
+      "Constitution",
+      "Wisdom",
+      "Dexterity",
+      "Intelligence"
+     ],
+     "skill_order": [
+      "Athletics",
+      "Persuasion",
+      "Insight",
+      "Religion",
+      "Medicine",
+      "Intimidation",
+      "Perception",
+      "History",
+      "Survival",
+      "Animal Handling"
+     ],
+     "spells": [
+      "Bless",
+      "Cure Wounds"
+     ],
+     "weapon_mastery": [
+      "Longsword",
+      "Javelin"
+     ]
+    },
+    "Ranger": {
+     "abilities": [
+      "Dexterity",
+      "Wisdom",
+      "Constitution",
+      "Strength",
+      "Charisma",
+      "Intelligence"
+     ],
+     "skill_order": [
+      "Perception",
+      "Stealth",
+      "Survival",
+      "Nature",
+      "Insight",
+      "Animal Handling",
+      "Athletics",
+      "Investigation",
+      "Medicine",
+      "Acrobatics"
+     ],
+     "spells": [
+      "Cure Wounds",
+      "Goodberry"
+     ],
+     "weapon_mastery": [
+      "Longbow",
+      "Shortsword"
+     ]
+    },
+    "Rogue": {
+     "abilities": [
+      "Dexterity",
+      "Intelligence",
+      "Constitution",
+      "Strength",
+      "Wisdom",
+      "Charisma"
+     ],
+     "skill_order": [
+      "Stealth",
+      "Perception",
+      "Sleight of Hand",
+      "Deception",
+      "Acrobatics",
+      "Insight",
+      "Investigation",
+      "Persuasion",
+      "Athletics",
+      "Intimidation"
+     ],
+     "expertise": [
+      "Stealth",
+      "Perception"
+     ],
+     "weapon_mastery": [
+      "Shortsword",
+      "Shortbow"
+     ]
+    },
+    "Sorcerer": {
+     "abilities": [
+      "Charisma",
+      "Constitution",
+      "Dexterity",
+      "Wisdom",
+      "Strength",
+      "Intelligence"
+     ],
+     "skill_order": [
+      "Persuasion",
+      "Arcana",
+      "Insight",
+      "Deception",
+      "Intimidation",
+      "Religion",
+      "Perception",
+      "History",
+      "Performance",
+      "Stealth"
+     ],
+     "cantrips": [
+      "Fire Bolt",
+      "Ray of Frost",
+      "Light",
+      "Prestidigitation"
+     ],
+     "spells": [
+      "Magic Missile",
+      "Sleep"
+     ]
+    },
+    "Warlock": {
+     "abilities": [
+      "Charisma",
+      "Dexterity",
+      "Constitution",
+      "Intelligence",
+      "Wisdom",
+      "Strength"
+     ],
+     "skill_order": [
+      "Arcana",
+      "Deception",
+      "Investigation",
+      "Intimidation",
+      "History",
+      "Religion",
+      "Nature",
+      "Insight",
+      "Persuasion",
+      "Perception"
+     ],
+     "eldritch_invocation": [
+      "Armor of Shadows"
+     ],
+     "cantrips": [
+      "Eldritch Blast",
+      "Minor Illusion"
+     ],
+     "spells": [
+      "Hex",
+      "Protection from Evil and Good"
+     ]
+    },
+    "Wizard": {
+     "abilities": [
+      "Intelligence",
+      "Wisdom",
+      "Constitution",
+      "Dexterity",
+      "Charisma",
+      "Strength"
+     ],
+     "skill_order": [
+      "Arcana",
+      "Investigation",
+      "History",
+      "Insight",
+      "Medicine",
+      "Religion",
+      "Nature",
+      "Perception",
+      "Persuasion",
+      "Stealth"
+     ],
+     "cantrips": [
+      "Fire Bolt",
+      "Mage Hand",
+      "Light"
+     ],
+     "spellbook": [
+      "Magic Missile",
+      "Shield",
+      "Sleep",
+      "Mage Armor",
+      "Detect Magic",
+      "Find Familiar"
+     ],
+     "spells": [
+      "Magic Missile",
+      "Shield",
+      "Sleep",
+      "Mage Armor"
+     ]
+    },
+    "Counsellor": {
+     "abilities": [
+      "Intelligence",
+      "Dexterity",
+      "Constitution",
+      "Wisdom",
+      "Charisma",
+      "Strength"
+     ],
+     "skill_order": [
+      "Insight",
+      "Investigation",
+      "Perception",
+      "Deception",
+      "Stealth",
+      "Medicine",
+      "History",
+      "Sleight of Hand",
+      "Survival",
+      "Nature",
+      "Persuasion"
+     ],
+     "encyclopedic": [
+      "History",
+      "Arcana",
+      "Nature",
+      "Religion"
+     ],
+     "tool": [
+      "Forgery Kit",
+      "Cartographer's Tools"
+     ]
+    },
+    "Courtier": {
+     "abilities": [
+      "Charisma",
+      "Dexterity",
+      "Constitution",
+      "Intelligence",
+      "Wisdom",
+      "Strength"
+     ],
+     "skill_order": [
+      "Persuasion",
+      "Insight",
+      "Perception",
+      "Deception",
+      "History",
+      "Performance",
+      "Acrobatics",
+      "Stealth",
+      "Intimidation",
+      "Investigation"
+     ],
+     "tool": [
+      "Gaming Set (playing cards)",
+      "Calligrapher's Supplies"
+     ],
+     "accomplishments": [
+      "Fencing Style",
+      "A Secret"
+     ],
+     "fencing_style": [
+      "Defense"
+     ],
+     "a_secret": [
+      "Sleep"
+     ],
+     "cantrips": [
+      "Vicious Mockery",
+      "Guidance"
+     ],
+     "spells": [
+      "Euphony",
+      "Healing Word"
+     ]
+    },
+    "Danae": {
+     "abilities": [
+      "Charisma",
+      "Constitution",
+      "Dexterity",
+      "Wisdom",
+      "Intelligence",
+      "Strength"
+     ],
+     "skill_order": [
+      "Persuasion",
+      "Arcana",
+      "Deception",
+      "Nature",
+      "Sleight of Hand",
+      "Intimidation",
+      "History",
+      "Religion",
+      "Perception",
+      "Stealth"
+     ],
+     "tools": [
+      "Musical Instrument (flute)",
+      "Herbalism Kit",
+      "Weaver's Tools",
+      "Woodcarver's Tools"
+     ],
+     "cantrips": [
+      "Vicious Mockery",
+      "Starry Wisp",
+      "Ray of Frost"
+     ],
+     "spells": [
+      "Command",
+      "Faerie Fire",
+      "Hideous Laughter",
+      "Sleep"
+     ]
+    },
+    "Mhizha": {
+     "abilities": [
+      "Intelligence",
+      "Constitution",
+      "Dexterity",
+      "Wisdom",
+      "Charisma",
+      "Strength"
+     ],
+     "skill_order": [
+      "Investigation",
+      "Arcana",
+      "Perception",
+      "Sleight of Hand",
+      "Medicine",
+      "History",
+      "Nature",
+      "Insight",
+      "Athletics",
+      "Stealth"
+     ],
+     "artisans_tools": [
+      "Smith's Tools",
+      "Carpenter's Tools"
+     ],
+     "cantrips": [
+      "Guidance",
+      "Prestidigitation"
+     ],
+     "spells": [
+      "Cure Wounds",
+      "Faerie Fire"
+     ]
+    },
+    "Natural Philosopher": {
+     "abilities": [
+      "Intelligence",
+      "Dexterity",
+      "Constitution",
+      "Wisdom",
+      "Charisma",
+      "Strength"
+     ],
+     "skill_order": [
+      "Investigation",
+      "Nature",
+      "Perception",
+      "Arcana",
+      "Insight",
+      "History",
+      "Medicine",
+      "Survival",
+      "Stealth",
+      "Athletics"
+     ],
+     "tools": [
+      "Alchemist's Supplies",
+      "Tinker's Tools",
+      "Cartographer's Tools",
+      "Navigator's Tools"
+     ],
+     "weapon_mastery": [
+      "Light Crossbow"
+     ]
+    },
+    "Physician": {
+     "abilities": [
+      "Intelligence",
+      "Constitution",
+      "Dexterity",
+      "Wisdom",
+      "Charisma",
+      "Strength"
+     ],
+     "skill_order": [
+      "Insight",
+      "Perception",
+      "Investigation",
+      "Persuasion",
+      "Arcana",
+      "Nature",
+      "History",
+      "Sleight of Hand",
+      "Stealth",
+      "Survival"
+     ],
+     "tool": [
+      "Herbalism Kit",
+      "Alchemist's Supplies"
+     ],
+     "cantrips": [
+      "Poison Spray",
+      "Spare the Dying",
+      "Mending"
+     ],
+     "spellbook": [
+      "Cure Wounds",
+      "Healing Word",
+      "False Life",
+      "Sanctuary",
+      "Detect Poison and Disease",
+      "Inflict Wounds"
+     ],
+     "spells": [
+      "Cure Wounds",
+      "Healing Word",
+      "Sanctuary",
+      "Inflict Wounds"
+     ]
+    },
+    "Revelator": {
+     "abilities": [
+      "Wisdom",
+      "Constitution",
+      "Dexterity",
+      "Intelligence",
+      "Charisma",
+      "Strength"
+     ],
+     "skill_order": [
+      "Perception",
+      "Insight",
+      "Religion",
+      "Survival",
+      "Medicine",
+      "Nature",
+      "Arcana",
+      "History",
+      "Athletics",
+      "Stealth"
+     ],
+     "cantrips": [
+      "Guidance",
+      "Message"
+     ],
+     "spells": [
+      "Cure Wounds",
+      "Protection from Evil and Good"
+     ]
+    }
+   },
+   "where": "The Setting, Appendices, Appendix G: The Reading in Full, Your Own Character"
+  },
   "map": {
    "prompt": "Where does your road begin?",
    "plain_prompt": "Where in the world would you like to start?",
