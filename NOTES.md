@@ -3491,3 +3491,16 @@ Hindustan, and the page scrolled sideways. "The Reading" goes compact as the
 other tabs do, and Menu takes a row of its own where a face is too wide; a
 test holds all six themes at both widths. The Setting's cover is redrawn
 from the new book.
+
+### 7.14.1 — Where the axis meets
+
+**The Middle World joins the Plenum.** The axis ends at two branch points,
+where the real cores of the patches beside it in the table begin; the
+Plenum drew those cores only as mesh lines, so the axis read as two bars
+stopping in empty space. The four now carry the axis's ink as hairlines.
+60 fps in Chrome and Firefox at 1440x900@2 and 390x844@3, frame gaps and
+script work the same as 7.14.0.
+
+**The bar's words share one baseline.** Its buttons, theme list and links
+were centred as boxes of different heights, which set their words up to
+5 px apart (Hindustan); a test holds all six themes.
