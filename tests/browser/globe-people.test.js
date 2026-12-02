@@ -5,6 +5,7 @@
 import { describe, test, expect, beforeAll, afterAll } from 'vitest';
 import { open, axe, still, PHONE, DESKTOP } from './page.js';
 import { data, THEMES } from './rules.js';
+import { slug } from '../../src/euphonia/euphonia.places.js';
 
 const people = data('people').data.directory;          // everyone, each with a region and a place
 const regions = data('regions').data;                    // the nine chapters, each with sections and place folds
@@ -146,15 +147,34 @@ describe.each([['phone', PHONE], ['desktop', DESKTOP]])('the Globe\'s panel on a
     });
     afterAll(() => close());
 
-    test('opens on its first section, the rest folded', async () => {
-      const got = await page.evaluate(() => ({
-        open: [...document.querySelectorAll('.map-panel-content > h3')].map(h => h.textContent),
-        folded: document.querySelectorAll('.map-panel-content details.map-chapter-more:not([open])').length,
-      }));
-      expect(got).toEqual({ open: [europe.sections[0].heading], folded: europe.sections.length - 1 });
+    // What a newcomer reads first stands open, before any list: At a Glance
+    // and Playing Here. The rest folds, and the places, already on the map,
+    // fold last under their count.
+    test('opens on At a Glance and Playing Here, the rest and its places folded', async () => {
+      const got = await page.evaluate(() => {
+        const region = document.querySelector('.map-panel-region');
+        const placed = region.querySelector('.map-panel-placed');
+        return {
+          open: [...region.querySelectorAll('.map-panel-content > h3')].map(h => h.textContent),
+          folded: region.querySelectorAll('.map-panel-content details.map-chapter-more:not([open])').length,
+          placed: { open: placed.open, title: placed.querySelector('summary').textContent, last: placed.compareDocumentPosition(region.querySelector('.map-panel-content')) === Node.DOCUMENT_POSITION_PRECEDING },
+          firstList: [...region.querySelectorAll('ul')].find(u => u.checkVisibility())?.className ?? null,
+        };
+      });
+      expect(got).toEqual({
+        open: ['At a Glance', 'Playing Here'],
+        folded: europe.sections.length - 2,
+        placed: { open: false, title: `Places on the map (${europe.places.length})`, last: true },
+        firstList: expect.not.stringMatching(/map-panel-places/),
+      });
+      expect(europe.sections.slice(0, 2).map(s => s.heading)).toEqual(['At a Glance', 'Playing Here']);
     });
 
-    const pick = name => page.evaluate(n => [...document.querySelectorAll('.map-panel-places button')].find(b => b.textContent.split(',')[0] === n).click(), name);
+    // The places sit in their fold, which the reader opens first.
+    const pick = async name => {
+      await page.$eval('.map-panel-placed summary', s => s.closest('details').open || s.click());
+      await page.evaluate(n => [...document.querySelectorAll('.map-panel-places button')].find(b => b.textContent.split(',')[0] === n).click(), name);
+    };
 
     test(`${withFold.name}, from the place list, opens its fold, focused, clear of the bar`, async () => {
       await pick(withFold.name);
@@ -217,5 +237,53 @@ describe.each(THEMES)('the %s theme', theme => {
     await still(page, '.map-panel');
     expect(await page.evaluate(() => document.documentElement.dataset.theme)).toBe(theme);
     expect(await axe(page, '.map-panel')).toEqual([]);
+  });
+});
+
+// The globe's names stand where they're anchored, and none covers another:
+// a lesser name gives way to a greater until there's room for it (place()
+// in euphonia.map.js). Only regions' names, the chapters' ways in, may meet,
+// one over the other. Read from the page: each shown name's letters, its
+// text's width by an em of its height, on the whole globe and on every
+// chapter's region.
+const meeting = () => {
+  const names = [...document.querySelectorAll(':is(.map-region, .map-circle-name, .map-book-name):not([hidden])')].map(e => {
+    const range = document.createRange();
+    range.selectNodeContents(e.matches('.map-region') ? e.firstChild : e);
+    const r = range.getBoundingClientRect(), em = parseFloat(getComputedStyle(e).fontSize);
+    return { name: e.textContent.replace(', on the globe', ''), region: e.matches('.map-region'), x: r.left + r.width / 2, y: r.top + r.height / 2, w: r.width, em };
+  });
+  const met = [];
+  for (let i = 0; i < names.length; i++) for (let j = i + 1; j < names.length; j++) {
+    const a = names[i], b = names[j];
+    if (a.region && b.region) continue;
+    if (Math.abs(a.x - b.x) < (a.w + b.w) / 2 && Math.abs(a.y - b.y) < (a.em + b.em) / 2) met.push(`${a.name} / ${b.name}`);
+  }
+  return { shown: names.length, met };
+};
+
+describe.each([['phone', PHONE], ['desktop', DESKTOP]])('the globe\'s names on a %s', (_, size) => {
+  test.each([['the whole globe', ''], ...regions.map(r => [r.name, `#${slug(r.name)}`])])('none covers another: %s', async (_, hash) => {
+    const { page, errors, close } = await open(`/euphonia/?theme=letters${hash}`, size);
+    try {
+      if (!hash) await page.click('#tab-map');
+      await page.waitForFunction(() => document.querySelector('.map-stage.is-drawn'));
+      // The glass settled where the address sends it: its names unmoved for
+      // a quarter of a second of frames.
+      await page.evaluate(() => new Promise(done => {
+        let last = '', same = 0;
+        const look = () => {
+          const now = [...document.querySelectorAll('.map-region, .map-book-name')].map(e => `${e.hidden}${e.style.transform}`).join();
+          same = now === last ? same + 1 : 0;
+          last = now;
+          if (same >= 15) done(); else requestAnimationFrame(look);
+        };
+        look();
+      }));
+      const got = await page.evaluate(meeting);
+      expect(got.shown).toBeGreaterThan(0);
+      expect(got.met).toEqual([]);
+      expect(errors).toEqual([]);
+    } finally { await close(); }
   });
 });

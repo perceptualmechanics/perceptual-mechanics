@@ -73,11 +73,11 @@ ${panelSections({ classes, regions, adventures, hidden, people, sheets, welcome,
 <p class="map-panel-nearby" hidden><button type="button" class="map-panel-read"></button></p>
 </section>
 <div class="map-panel-region" hidden>
-<p><button type="button" class="map-panel-zoom">Zoom to it</button></p>
-<p class="map-panel-theme" hidden><button type="button"></button></p>
-<h3 id="map-panel-places-title">Its places on the map</h3>
-<ul class="map-panel-places" aria-labelledby="map-panel-places-title"></ul>
+<p class="map-panel-actions"><button type="button" class="map-panel-zoom">Zoom to it</button> <span class="map-panel-theme" hidden><button type="button"></button></span></p>
 <div class="map-panel-content"></div>
+<details class="map-chapter-more map-panel-placed"><summary><h3 id="map-panel-places-title">Places on the map</h3></summary>
+<ul class="map-panel-places" aria-labelledby="map-panel-places-title"></ul>
+</details>
 ${regions.status === 'draft' ? `${DRAFT_NOTE_HTML}\n` : ''}</div>
 </div>
 <p class="map-status" aria-live="polite"></p>
@@ -420,6 +420,9 @@ ${catalog(m.pregens.map(p => `<li><span class="t"><a class="sheet-link" href="/e
 </section>`;
 }
 
+// How many of a chapter's sections stand open: At a Glance and Playing Here,
+// the first two in every region's chapter (the globe-people test holds them).
+const OPEN_SECTIONS = 2;
 function panelSections({ classes, regions, adventures, hidden, people, sheets, welcome, modules, links }, world, fixtures, calendars, tongues, relief = reliefData()) {
   const cited = Object.values(calendars.sources).map(s => `<a href="${esc(s.url)}">${esc(s.title)}</a>`).join(', ');
   const lakes = world.historic.map(l => `${esc(l.name)} (${esc(l.date)})`).join(', ');
@@ -475,9 +478,10 @@ ${ribbonsPage(tongues)}
 ${regions.data.map(r => `<template class="map-chapter" data-region="${slug(r.name)}">
 ${r.sections.map((sec, i) => {
     const body = globeLinks(sec.heading === 'Places' ? chapterPlaces(r, sec.text, sheets.data, directory) : blocks(sec.text), globeMarks(r));
-    // A chapter opens on its first section, At a Glance; the rest wait, each
-    // under its heading, until the reader opens it.
-    return i ? `<details class="map-chapter-more"><summary><h3>${esc(sec.heading)}</h3></summary>\n${body}\n</details>` : `<h3>${esc(sec.heading)}</h3>\n${body}`;
+    // A chapter opens on what a newcomer reads first, its first two
+    // sections (At a Glance, with the one thing to remember, and Playing
+    // Here); the rest wait, each under its heading, until the reader opens it.
+    return i >= OPEN_SECTIONS ? `<details class="map-chapter-more"><summary><h3>${esc(sec.heading)}</h3></summary>\n${body}\n</details>` : `<h3>${esc(sec.heading)}</h3>\n${body}`;
   }).join('\n')}
 </template>`).join('\n')}`;
 }

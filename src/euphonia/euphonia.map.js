@@ -87,28 +87,39 @@ function cubicBezier(css) {
 
 const regions = places.regions.map(regionShape);
 
-// Each name stays where it's anchored and turns with the globe, over any
-// other name in its way: a name that stepped aside for another would jump
-// and blink as the globe turned. It's drawn while it lies whole on the
-// globe's face (inside its limb, clear of the open panel). Where two names'
-// letters meet (their text's width and an em of height, not the line or the
-// button round it), the one with the greater claim (a region's name by how
-// far its places spread, then the circles', then the book's) stands over the
-// other on a ground of its own, so it reads whole and the other is veiled
-// only where it's covered: no name moves, and none is faded, which would
-// leave it too faint to read. Names over others stack in the order of their
-// claims (`over` is that rank, from 1), so one over a name and under another
-// sits between them. A name may print across the meridian ring, thin brass
-// under its halo. Boxes are centred on (x, y), with each name measured once
-// per type size: reading the layout back each frame would lay out the whole
-// page each time.
+// Each name stays where it's anchored and turns with the globe: a name that
+// stepped aside for another would jump as the globe turned. It's drawn while
+// it lies whole on the globe's face (inside its limb, clear of the open
+// panel), and names stand in the order of their claims: a region's name by
+// how far its places spread, then the circles', then the book's. A lesser
+// name whose letters would meet a standing one's (their text's width and an
+// em of height, not the line or the button round it) gives way, out of
+// sight, until there's room for it again; as the glass closes, names draw
+// apart and the lesser come in. Between equal claims the name already
+// standing keeps its place. One out of sight comes back only with CLEAR_EM of
+// its own em clear on every side, of other names and of the face's edges, so
+// a name at the edge of another, or of the globe, doesn't blink as the globe
+// turns by a pixel. A region's name is a way into its chapter and never
+// gives way: where two meet, the greater stands over the other on a ground of
+// its own (`over`, its rank in the order, which also sets its stacking). A
+// name may print across the meridian ring, thin brass under its halo. Boxes
+// are centred on (x, y), with each name measured once per type size: reading
+// the layout back each frame would lay out the whole page each time; `was`
+// is whether it stood the last time, and `way` marks a region's name.
+const CLEAR_EM = 0.5;
 function place(boxes, open) {
-  for (const b of boxes) { b.shown = [[-1, -1], [1, -1], [-1, 1], [1, 1]].every(([sx, sy]) => open(b.x + sx * b.w / 2, b.y + sy * b.h / 2)); b.over = 0; }
-  const shown = boxes.filter(b => b.shown).sort((a, c) => a.claim - c.claim);
-  for (let i = 0; i < shown.length; i++) for (let j = i + 1; j < shown.length; j++) {
-    const a = shown[i], c = shown[j];
-    if (Math.abs(a.x - c.x) < (a.ink + c.ink) / 2 && Math.abs(a.y - c.y) < (a.em + c.em) / 2) c.over = j + 1;
-  }
+  const order = boxes.filter(b => {
+    b.over = 0;
+    b.pad = b.was ? 0 : CLEAR_EM * b.em;
+    return (b.shown = [[-1, -1], [1, -1], [-1, 1], [1, 1]].every(([sx, sy]) => open(b.x + sx * (b.w / 2 + b.pad), b.y + sy * (b.h / 2 + b.pad))));
+  }).sort((a, c) => c.claim - a.claim || c.was - a.was);
+  const standing = [];
+  order.forEach(b => {
+    const meets = standing.filter(s => Math.abs(s.x - b.x) < (s.ink + b.ink) / 2 + b.pad && Math.abs(s.y - b.y) < (s.em + b.em) / 2 + b.pad);
+    if (meets.length && !b.way) { b.shown = false; return; }
+    for (const s of meets) s.over ||= order.length - order.indexOf(s);
+    standing.push(b);
+  });
 }
 
 // The moon's face on a unit disc: the lit limb is a half circle and the
@@ -341,6 +352,7 @@ export async function initMap(stage) {
   const panel = stage.querySelector('.map-panel');
   const panelTitle = panel.querySelector('.map-panel-title'), panelContent = panel.querySelector('.map-panel-content');
   const panelPlaces = panel.querySelector('.map-panel-places'), panelRegion = panel.querySelector('.map-panel-region');
+  const placed = panel.querySelector('.map-panel-placed'), placedTitle = placed.querySelector('h3');
   const pickSection = panel.querySelector('.map-panel-pick'), pickFacts = panel.querySelector('.map-panel-facts');
   const mentionLine = panel.querySelector('.map-panel-mention');
   const nearby = panel.querySelector('.map-panel-nearby'), readNearby = panel.querySelector('.map-panel-read');
@@ -432,8 +444,11 @@ export async function initMap(stage) {
     if (chosen !== r) {
       chosen = r;
       panelContent.replaceChildren(panel.querySelector(`template[data-region="${r.id}"]`).content.cloneNode(true));
-      // Its places, each lighting on the map under the pointer or focus, and
-      // taking the reader to where the chapter names it.
+      // Its places, folded at the chapter's end (they're on the map already),
+      // each lighting on the map under the pointer or focus, and taking the
+      // reader to where the chapter names it.
+      placed.open = false;
+      placedTitle.textContent = `Places on the map (${r.glows.length})`;
       panelPlaces.replaceChildren(...r.glows.map(g => {
         const li = document.createElement('li'), b = document.createElement('button');
         b.type = 'button';
@@ -721,7 +736,7 @@ export async function initMap(stage) {
     regions.forEach((r, k) => {
       if (!faces(v, r.centre)) { g.buttons[k].hidden = true; return; }
       const [x, y] = project([r.centre.lon, r.centre.lat]);
-      boxes.push({ k, x, y, claim: r.spread, ...g.labelSizes[k] });
+      boxes.push({ k, x, y, claim: r.spread, way: true, was: !g.buttons[k].hidden, ...g.labelSizes[k] });
     });
     // The circles' names, only on the whole globe, left-aligned just above
     // their lines.
@@ -732,7 +747,7 @@ export async function initMap(stage) {
       // with its planes, and the circles' names give way to them.
       if (g.zoom !== 1 || plenum.flat < 1 || !faces(v, p)) { g.circleNames[k].hidden = true; return; }
       const [x, y] = project([p.lon, p.lat]), { w, h } = g.circleSizes[k];
-      boxes.push({ circle: k, x: x + w / 2, y: y - h / 2, ...g.circleSizes[k], claim: -1 });
+      boxes.push({ circle: k, x: x + w / 2, y: y - h / 2, ...g.circleSizes[k], claim: -1, was: !g.circleNames[k].hidden });
     });
     // The book's names, and they too give way while the Plenum letters the
     // whole world's face (as it does once the mount stands whole); under the
@@ -744,7 +759,7 @@ export async function initMap(stage) {
       // Seaward: the side of the town the sea lies on, east or west, which
       // on the globe's face is always right or left however it turns.
       const side = sea ? Math.sign(((sea.lon - p.lon) % 360 + 540) % 360 - 180) : 0;
-      boxes.push({ bookName: k, x: x + side * w / 2, y, ...g.bookNameSizes[k], claim: -2 });
+      boxes.push({ bookName: k, x: x + side * w / 2, y, ...g.bookNameSizes[k], claim: -2, was: !g.bookNames[k].hidden });
     });
     place(boxes, open);
     for (const { k, circle, bookName, x, y, shown, over } of boxes) {
