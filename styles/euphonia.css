@@ -526,7 +526,6 @@ mark.map-mention:focus { outline: 1px solid var(--accent); outline-offset: 1px; 
   border: 1px solid var(--frame-edge); margin: 0; padding: 0 var(--card-pad) 0.4rem; min-width: 0; background: var(--surface);
   counter-increment: chapter;
 }
-.b-section[hidden] { display: none; }
 :is(.b-section, .b-ghost)::before {
   content: ''; display: block; height: var(--ornament-band-height, 0); margin: 0 calc(-1 * var(--card-pad)) 0.6rem;
   background: var(--ornament-band) 0 0 / auto 100% repeat-x; opacity: 0;
@@ -662,7 +661,6 @@ fieldset[data-touched] .b-problem, .b-problem.is-broken { color: var(--signal-te
 .b-card-facts { color: var(--text-muted); font-size: 0.8rem; margin-top: auto; }
 .b-card.is-chosen { cursor: default; margin: 0.3rem 0 0.4rem; }
 .b-deck-chosen { margin: 0 0 0.3rem; }
-.b-deck-chosen[hidden], .b-deck-body[hidden] { display: none; }
 /* The rail of chapters: a list down the left on a wide window, on the form's
    ground, each a numbered way to its chapter. A lozenge, as printers set
    between words, marks each: hollow while something's left, filled in the
@@ -670,7 +668,6 @@ fieldset[data-touched] .b-problem, .b-problem.is-broken { color: var(--signal-te
 .b-rail { padding: 0.8rem 0.6rem; background: var(--ground); box-shadow: 0 0 0 1px var(--rule); }
 .b-rail ol { list-style: none; margin: 0; padding: 0; counter-reset: step; }
 .b-rail li { counter-increment: step; }
-.b-rail li[hidden] { display: none; }
 .b-step {
   display: grid; grid-template-columns: 0.9rem 1.8rem minmax(0, 1fr); align-items: baseline; width: 100%; text-align: left;
   font: inherit; font-size: 0.88rem; color: var(--text-muted); background: none; border: 0; border-left: 2px solid transparent; padding: 0.3rem 0.3rem 0.3rem 0.4rem; cursor: pointer;
