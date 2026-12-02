@@ -196,7 +196,7 @@ export async function initMap(stage) {
   const ambient = createAmbient(ambientCanvas, {
     wheel, colors, instant, sky: { sun: solarParams(instant).longitude, moon: moonAt(instant) }, top: document.querySelector('.euphonia-top'),
   });
-  // The Plenum in the Wheel's place while a Revelator is in view: the globe
+  // The Plenum in the Wheel's place when the reader turns to it: the globe
   // steps back as it unfolds and comes forward as it flattens, and the
   // Wheel's drawing comes up over its last stage.
   const plenum = createPlenum(plenumCanvas, faceCanvas, foreCanvas, {
@@ -1215,10 +1215,11 @@ export async function initMap(stage) {
   draw();
   contentsOpen.hidden = false;
 
-  // The Plenum while a Revelator is in view (the character last built, or
-  // the person last drawn in the Reading), unless the reader chose the Wheel
-  // this visit. The bar's button says which shows, and is there only while a
-  // Revelator is; the page opens on whichever was showing, without the turn.
+  // The Plenum or the Wheel, as the reader chose this visit; until they
+  // choose, the Plenum while a Revelator is in view (the character last
+  // built, or the person last drawn in the Reading), whose own road it
+  // marks. The bar's button says which shows, for everyone; the page opens
+  // on whichever was showing, without the turn.
   const plenumToggle = document.querySelector('.map-plenum-toggle'), plenumAbout = stage.querySelector('#map-plenum-about');
   const about = plenum.describe(), listed = items => (items.length > 1 ? `${items.slice(0, -1).join(', ')} and ${items.at(-1)}` : items[0]);
   const plenumText = `Behind the globe, the Plenum as a Revelator sees it, with the Wheel's realms on it and the world as its axis. On the world's surface lie ${listed(about.layers.map(g => `${g.name} (${listed(g.planes)})`))}. The Revelator's roads leave the world at their earth ends: ${listed(about.roads.map(r => `${r.name} from ${r.earthEnd}, by ${r.inner}`))}.`;
@@ -1231,11 +1232,10 @@ export async function initMap(stage) {
     return [r && `Yours is ${r.name}, through ${listed(r.course)}.`, w && `Your first voyage walked ${w}.`].filter(Boolean).join(' ');
   };
   function seer(seen, instant = false) {
-    const revelator = Boolean(seen?.revelator), on = revelator && choice() !== 'wheel';
-    plenumToggle.hidden = !revelator;
+    const revelator = Boolean(seen?.revelator), chose = choice(), on = chose ? chose === 'plenum' : revelator;
     plenumToggle.setAttribute('aria-pressed', String(on));
     plenum.setOwn(revelator ? seen : null);
-    plenumAbout.textContent = on ? [plenumText, ownWords(seen)].filter(Boolean).join(' ') : '';
+    plenumAbout.textContent = on ? [plenumText, revelator && ownWords(seen)].filter(Boolean).join(' ') : '';
     plenum.show(on, { instant });
   }
   plenumToggle.addEventListener('click', () => {
@@ -1245,6 +1245,7 @@ export async function initMap(stage) {
   });
   document.addEventListener('euphonia:seer', e => seer(e.detail));
   seer(lastSeen(), true);
+  plenumToggle.hidden = false;
   moonLine.hidden = false;
   datesTable.hidden = false;
   tideLine.hidden = false;

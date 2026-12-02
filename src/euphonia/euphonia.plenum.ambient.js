@@ -1,4 +1,4 @@
-// The Plenum about the globe when a Revelator is in view (euphonia.plenum.js
+// The Plenum about the globe when the reader turns to it (euphonia.plenum.js
 // has its geometry): on a canvas of its own under the globe, as the Wheel's
 // ambient life is, on one between the globe and the mount's front, where the
 // boundary's planes are lettered on the world, and on one over the mount,

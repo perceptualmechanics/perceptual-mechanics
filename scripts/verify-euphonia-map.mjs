@@ -687,8 +687,8 @@ const MERIDIANS = Array.from({ length: 12 }, (_, i) => 30 * i), EYES_SEEN = [-90
 // there to Float32's precision (6e-8; the realms are stored in it).
 const UPRIGHT = 1e-12, CENTRE = 1e-6;
 
-// The Plenum behind the globe when a Revelator is in view, as the build
-// finds it and the page rebuilds it (euphonia.plenum.js). Its degree is the
+// The Plenum behind the globe, as the build finds it and the page rebuilds
+// it (euphonia.plenum.js). Its degree is the
 // number of the Revelator's roads. Every realm lies on the surface and casts
 // its shadow at its Wheel bearing, so the Wheel is the Plenum's shadow; the
 // Middle World is real, the Wheel's centre. Every road and every road's way
