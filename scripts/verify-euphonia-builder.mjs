@@ -602,8 +602,8 @@ export function verifyEuphoniaBuilder({ engine = defaultEngine, srd = read('srd'
   if (book.classNamed('Courtier')) {
     const courtier = (lv, sub, options, extra = {}) => run(someone([{ class: 'Courtier', level: lv, subclass: sub }], { skills: { Courtier: ['Arcana', 'History', 'Insight'], 'Human Skillful': ['Athletics'] }, options: { Courtier: options }, ...extra }), `Courtier ${lv}`);
     const accomplishments = got => got?.optionChoices.find(o => o.class === 'Courtier');
-    const one = courtier(1, '', [{ name: 'The Library' }, { name: 'Every Table', art: 'Society' }]);
-    const arms = courtier(3, 'Arms', [{ name: 'The Library' }, { name: 'A Secret' }, { name: 'The Stage' }, { name: 'Horse and Bow' }], { optionArts: { 'Courtier The Code': 'Society' } });
+    const one = courtier(1, '', [{ name: 'The Library', art: 'Letters' }, { name: 'Every Table', art: 'Society' }]);
+    const arms = courtier(3, 'Arms', [{ name: 'The Library', art: 'Letters' }, { name: 'A Secret' }, { name: 'The Stage' }, { name: 'Horse and Bow' }], { optionArts: { 'Courtier The Code': 'Society' } });
     const thrice = courtier(5, '', [{ name: 'A Secret' }, { name: 'A Secret' }, { name: 'A Secret' }, { name: 'The Stage' }]);
     const every = one?.choices.find(c => c.key === 'Courtier accomplishment 1');
     const casting = one?.spellChoices.find(c => c.key === 'Courtier');
