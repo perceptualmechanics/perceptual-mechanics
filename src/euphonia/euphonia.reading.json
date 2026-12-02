@@ -2,10 +2,10 @@
  "provenance": {
   "source": "Euphonia.md",
   "master": "~/Documents/euphonia/Euphonia.md",
-  "sha256": "cbd1d13fc3f13609fb291bb370f681aa9a47c060fae77dc3d01ce5248b08a368",
-  "modified": "2026-12-02T14:25:04-05:00",
+  "sha256": "54fc8a27b3201d0bb85caddda100a64d5787db33540be49af8e21c40a3d7029a",
+  "modified": "2026-12-02T17:00:24-05:00",
   "exporter": "class-kit/site_export.py",
-  "exporter_version": 44,
+  "exporter_version": 45,
   "rules": {
    "banned": [
     "eladrin",
@@ -920,15 +920,15 @@
        "debt": "You practiced for years without a license, and someone can prove it."
       },
       {
-       "name": "Entertainer",
+       "name": "Merchant",
        "ability_scores": [
-        "Strength",
-        "Dexterity",
+        "Constitution",
+        "Intelligence",
         "Charisma"
        ],
        "feat": "Skilled",
-       "door": "Any fair, festival or great hall makes room for you, and the other performers there share their news and their supper.",
-       "debt": "The troupe, the patron or the teacher who made you wants a share of everything you earn."
+       "door": "Any market or caravanserai on your routes knows your name, and someone there will give you credit.",
+       "debt": "A creditor holds your paper, and a tax farmer would like to see it called in."
       }
      ]
     },
@@ -974,15 +974,15 @@
        "debt": "Mutapa's spymaster expects a report."
       },
       {
-       "name": "Veteran of the German Wars",
+       "name": "Retainer",
        "ability_scores": [
-        "Strength",
-        "Constitution",
+        "Dexterity",
+        "Intelligence",
         "Wisdom"
        ],
-       "feat": "Alert",
-       "door": "Any mercenary colonel's camp feeds you, and most will hire you.",
-       "debt": "The Agitators think you owe the villages the war ate, and they've come to collect."
+       "feat": "Skilled",
+       "door": "Any great household lets you in by the servants' door, and its people tell you who is rising and who is falling.",
+       "debt": "The house you served expects your silence, and someone else will pay well to break it."
       }
      ]
     },
@@ -1044,26 +1044,26 @@
      "heart": "road",
      "options": [
       {
-       "name": "Merchant",
-       "ability_scores": [
-        "Constitution",
-        "Intelligence",
-        "Charisma"
-       ],
-       "feat": "Skilled",
-       "door": "Any market or caravanserai on your routes knows your name, and someone there will give you credit.",
-       "debt": "A creditor holds your paper, and a tax farmer would like to see it called in."
-      },
-      {
-       "name": "Buccaneer",
+       "name": "Entertainer",
        "ability_scores": [
         "Strength",
         "Dexterity",
-        "Constitution"
+        "Charisma"
        ],
-       "feat": "Savage Attacker",
-       "door": "Any free port's taverns know the articles you signed, and a crew there will take you on.",
-       "debt": "Spain wants you hanged, and every governor who used you will eventually agree."
+       "feat": "Skilled",
+       "door": "Any fair, festival or great hall makes room for you, and the other performers there share their news and their supper.",
+       "debt": "The troupe, the patron or the teacher who made you wants a share of everything you earn."
+      },
+      {
+       "name": "Guide",
+       "ability_scores": [
+        "Dexterity",
+        "Constitution",
+        "Wisdom"
+       ],
+       "feat": "Magic Initiate (Druid)",
+       "door": "Any village, camp or harbor on the routes you know takes your word on the way ahead, and feeds you for news of it.",
+       "debt": "Someone you once led didn't come back, and their family holds you to it."
       }
      ]
     },
@@ -1082,15 +1082,15 @@
        "debt": "Something there still wants you back."
       },
       {
-       "name": "Cunning Folk",
+       "name": "Farmer",
        "ability_scores": [
+        "Strength",
         "Constitution",
-        "Intelligence",
         "Wisdom"
        ],
-       "feat": "Magic Initiate (Druid)",
-       "door": "Your network knows who's safe and who's informing in any district, and hides its own.",
-       "debt": "You practiced for years without a license, and someone can prove it."
+       "feat": "Alert",
+       "door": "Any farming village takes you in for a day's work, and tells you what the landlord and the Hidden have been doing.",
+       "debt": "Your family's land is owed to someone (a landlord, a lord, a temple or a moneylender), and the rent is due."
       }
      ]
     }
@@ -1146,7 +1146,9 @@
       "Guidance",
       "Produce Flame",
       "Druidcraft",
-      "Resistance"
+      "Resistance",
+      "Starry Wisp",
+      "Elementalism"
      ],
      "Level 1 spell": [
       "Cure Wounds",
@@ -1182,6 +1184,7 @@
        "French",
        "Latin"
       ],
+      "other": "Dutch",
       "names": [
        "Kit",
        "Hester",
@@ -1199,6 +1202,7 @@
        "Italian",
        "Lingua Franca"
       ],
+      "other": "Greek",
       "names": [
        "Cecilia",
        "Lucieta",
@@ -1215,6 +1219,7 @@
        "English",
        "Latin"
       ],
+      "other": "French",
       "names": [
        "Nóra",
        "Úna",
@@ -1229,6 +1234,7 @@
        "English",
        "Dwarvish"
       ],
+      "other": "Latin",
       "names": [
        "Morfudd",
        "Hywel"
@@ -1244,6 +1250,7 @@
        "Portuguese",
        "Swahili"
       ],
+      "other": "Arabic",
       "names": [
        "Tendai",
        "Nyasha",
@@ -1261,6 +1268,7 @@
        "Arabic",
        "Portuguese"
       ],
+      "other": "Gujarati",
       "names": [
        "Zuhura",
        "Hadiya",
@@ -1276,6 +1284,7 @@
        "Shona",
        "Portuguese"
       ],
+      "other": "Swahili",
       "names": [
        "Manekbai",
        "Ramji"
@@ -1291,6 +1300,7 @@
        "Arabic",
        "Persian"
       ],
+      "other": "Greek",
       "names": [
        "Emine",
        "Ayşe",
@@ -1308,6 +1318,7 @@
        "Turkish",
        "Arabic"
       ],
+      "other": "Armenian",
       "names": [
        "Shirin",
        "Khadijeh",
@@ -1324,6 +1335,7 @@
        "Turkish",
        "Arabic"
       ],
+      "other": "Armenian",
       "names": [
        "Farrokh",
        "Mahin",
@@ -1338,6 +1350,7 @@
        "Ge'ez",
        "Arabic"
       ],
+      "other": "Tigrinya",
       "names": [
        "Worqnesh",
        "Yeshaq"
@@ -1353,6 +1366,7 @@
        "Hausa",
        "Portuguese"
       ],
+      "other": "Nupe",
       "names": [
        "Ayoka",
        "Iyabo",
@@ -1370,6 +1384,7 @@
        "Portuguese",
        "Latin"
       ],
+      "other": "Kimbundu",
       "names": [
        "Nsimba",
        "Mvita",
@@ -1387,6 +1402,7 @@
        "Ga",
        "Portuguese"
       ],
+      "other": "Dutch",
       "names": [
        "Akosua",
        "Ama",
@@ -1404,6 +1420,7 @@
        "Persian",
        "Hindustani"
       ],
+      "other": "Portuguese",
       "names": [
        "Manekbai",
        "Ramji",
@@ -1418,6 +1435,7 @@
        "Arabic",
        "Portuguese"
       ],
+      "other": "Tamil",
       "names": [
        "Kunhi Ayesha",
        "Kannan",
@@ -1432,6 +1450,7 @@
        "Persian",
        "Dakhini"
       ],
+      "other": "Kannada",
       "names": [
        "Rakhmabai",
        "Yesubai",
@@ -1447,6 +1466,7 @@
        "Persian",
        "Dwarvish"
       ],
+      "other": "Dakhini",
       "names": [
        "Ammakka",
        "Lakshmamma",
@@ -1464,6 +1484,7 @@
        "Manchu",
        "Classical Chinese"
       ],
+      "other": "Cantonese",
       "names": [
        "Yuezhen",
        "Lanxin",
@@ -1480,6 +1501,7 @@
        "Classical Chinese",
        "Dutch"
       ],
+      "other": "Korean",
       "names": [
        "Chiyo",
        "Kichibei",
@@ -1494,6 +1516,7 @@
        "Arabic",
        "Portuguese"
       ],
+      "other": "Javanese",
       "names": [
        "Fatimah",
        "Awang"
@@ -1509,6 +1532,7 @@
        "Onondaga",
        "Dutch"
       ],
+      "other": "French",
       "names": [
        "Karonhienhawi",
        "Kawennanoron"
@@ -1522,6 +1546,7 @@
        "Aymara",
        "Spanish"
       ],
+      "other": "Puquina",
       "names": [
        "Kusi",
        "Quri",
@@ -1538,6 +1563,7 @@
        "Kimbundu",
        "Kikongo"
       ],
+      "other": "Tupi",
       "names": [
        "Ana",
        "Domingas"
@@ -1553,6 +1579,7 @@
        "Carolinian",
        "Malay"
       ],
+      "other": "Chamorro",
       "names": [
        "Sehpin",
        "Lihpahnu",
@@ -1567,6 +1594,7 @@
        "Carolinian",
        "Spanish"
       ],
+      "other": "Tagalog",
       "names": [
        "Asiga"
       ]
@@ -1579,6 +1607,7 @@
        "Samoan",
        "Fijian"
       ],
+      "other": "Uvean",
       "names": [
        "Fusipala"
       ]
@@ -1593,6 +1622,7 @@
        "Oirat",
        "Chagatai"
       ],
+      "other": "Persian",
       "names": [
        "Aisulu",
        "Gaukhar",
@@ -1608,6 +1638,7 @@
        "Mongolian",
        "Tibetan"
       ],
+      "other": "Chagatai",
       "names": [
        "Dolgor",
        "Tseren",
@@ -1622,6 +1653,7 @@
        "Evenki",
        "Russian"
       ],
+      "other": "Yukaghir",
       "names": [
        "Sardaana"
       ]
