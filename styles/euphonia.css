@@ -312,15 +312,16 @@ body { background: var(--ground); font-family: var(--type); }
    beside or within a shape upright, a place fought over in italic. */
 .map-book-name { position: absolute; left: 0; top: 0; white-space: nowrap; pointer-events: none; font-size: 0.7rem; letter-spacing: 0.06em; font-variant-caps: small-caps; color: var(--map-lettering); text-shadow: 0 0 3px var(--ground), 0 0 3px var(--ground); }
 .map-book-name.is-contested { font-style: italic; }
-/* A name over another (euphonia.map.js place()): above it, on a ground of its
-   own, so it reads whole and the name beneath is veiled where it's covered.
+/* A region's name over another's (euphonia.map.js place(); lesser names give
+   way instead): above it, on a ground of its own, so it reads whole and the
+   name beneath is veiled where it's covered.
    The ground is most of the page's, so the globe still shows faintly through
    it, as it does under the names' halos. Its stacking is set with it, in the
    order of the names' claims. A region's name pointed at or focused comes
    up over every other the same way (a rank is at most the number of names
    shown, a few dozen, so 999 is above them all). */
 .map-region:hover, .map-region:focus-visible { z-index: 999 !important; }
-.map-region.is-over::before, .map-circle-name.is-over::before, .map-book-name.is-over::before,
+.map-region.is-over::before,
 .map-region:hover::before, .map-region:focus-visible::before {
   content: ''; position: absolute; inset: -0.1rem -0.15rem; z-index: -1; border-radius: 0.3rem;
   background: var(--ground); opacity: 0.85;
@@ -354,10 +355,9 @@ body { background: var(--ground); font-family: var(--type); }
 .map-panel-read:hover, .map-panel-read:focus-visible { border-color: var(--accent); }
 mark.map-mention { background: var(--mention); color: var(--mention-text); padding: 0 0.1em; }
 mark.map-mention:focus { outline: 1px solid var(--accent); outline-offset: 1px; }
-.map-panel-places { list-style: none; padding: 0; margin: 0 0 1rem; display: flex; flex-wrap: wrap; gap: 0.3rem 0.9rem; }
+.map-panel-places { list-style: none; padding: 0; margin: 0.3rem 0 1rem; display: flex; flex-wrap: wrap; gap: 0.3rem 0.9rem; }
 .map-panel-places button { font: inherit; font-size: 0.92rem; color: var(--text); background: none; border: 0; padding: 0.1rem 0; cursor: pointer; text-decoration: underline dotted var(--line-accent); text-underline-offset: 3px; }
 .map-panel-places button:hover, .map-panel-places button:focus-visible { color: var(--accent-bright); }
-#map-panel-places-title { font-size: 0.85rem; color: var(--text-muted); margin: 1rem 0 0.4rem; font-weight: 600; }
 .map-help { margin: 0; color: var(--text-faint); font-size: 0.8rem; }
 /* How to work the globe, out of sight until the globe has the keyboard's
    focus, when it shows over the globe's foot for whoever is at the keys. */
@@ -428,7 +428,9 @@ mark.map-mention:focus { outline: 1px solid var(--accent); outline-offset: 1px; 
 }
 .map-panel-zoom:hover, .map-panel-zoom:focus-visible, .map-panel-theme button:hover, .map-panel-theme button:focus-visible { border-color: var(--accent); }
 .map-panel-theme[hidden] { display: none; }
-.map-panel-content h3 { font-size: 1rem; margin: 1.2rem 0 0.4rem; color: var(--text-quiet); }
+/* The chapter's two actions share a line under its name. */
+.map-panel-actions { display: flex; flex-wrap: wrap; gap: 0.5rem; margin: 0 0 0.4rem; }
+.map-panel-region h3 { font-size: 1rem; margin: 1.2rem 0 0.4rem; color: var(--text-quiet); }
 /* A chapter's later sections fold under their headings, and in Places each
    place folds the same way under its name. */
 :is(.map-chapter-more, .map-chapter-place) { border-top: 1px solid var(--rule-faint); }
@@ -437,7 +439,7 @@ mark.map-mention:focus { outline: 1px solid var(--accent); outline-offset: 1px; 
 :is(.map-chapter-more, .map-chapter-place) > summary:is(:hover, :focus-visible) :is(h3, h4) { color: var(--accent-bright); }
 :is(.map-chapter-more, .map-chapter-place) > summary:focus-visible { outline: 1px solid var(--accent); outline-offset: 2px; }
 :is(.map-chapter-more, .map-chapter-place)[open] > summary { padding-bottom: 0.2rem; }
-.map-chapter-more:last-child { border-bottom: 1px solid var(--rule-faint); }
+.map-panel-placed { border-bottom: 1px solid var(--rule-faint); }
 .map-panel-content blockquote { margin: 0.8rem 0; padding-left: 1rem; border-left: 2px solid var(--line); color: var(--text-quiet); }
 
 /* The panel's pages: one shown at a time, the contents leading to the rest. */
