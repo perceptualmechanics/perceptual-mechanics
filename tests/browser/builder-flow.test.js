@@ -10,6 +10,8 @@ import { data, rules, link, stateOf } from './rules.js';
 const shownSections = page => page.$$eval('.b-section', fs => fs.filter(f => !f.hidden).map(f => f.querySelector('legend').textContent.trim()));
 // Set a dropdown the way a person would, so the page hears the change.
 const choose = (page, selector, value) => page.select(selector, value);
+// Pick a card from a deck (a class, a species) by pressing it, as a person does.
+const pick = (page, key) => page.click(`.b-card:has([data-key="${key}"])`);
 
 describe.each([['phone', PHONE], ['desktop', DESKTOP]])('the builder\'s flow on a %s', (_, size) => {
   describe('starting blank', () => {
@@ -29,12 +31,12 @@ describe.each([['phone', PHONE], ['desktop', DESKTOP]])('the builder\'s flow on 
     });
 
     test('choosing a class alone keeps it at four', async () => {
-      await choose(page, '.b-classes select', data('classes').data[0].name);
+      await pick(page, `class-0-${data('classes').data[0].name}`);
       expect(await shownSections(page)).toHaveLength(4);
     });
 
     test('species and background as well open the rest, Ability scores first', async () => {
-      await choose(page, 'select[name=species]', 'Human');
+      await pick(page, 'species-Human');
       await choose(page, 'select[name=background]', 'Sage');
       await page.waitForFunction(() => [...document.querySelectorAll('.b-section')].filter(f => !f.hidden).length > 4);
       expect((await shownSections(page))[4]).toBe('Ability scores');
@@ -63,7 +65,7 @@ describe.each([['phone', PHONE], ['desktop', DESKTOP]])('the builder\'s flow on 
     let page, errors, close;
     beforeAll(async () => {
       ({ page, errors, close } = await open(link(physician), size));
-      await page.waitForSelector('[data-key=class-0]');
+      await page.waitForSelector('[data-key=class-0-change]');
     });
     afterAll(() => close());
 
@@ -73,7 +75,8 @@ describe.each([['phone', PHONE], ['desktop', DESKTOP]])('the builder\'s flow on 
 
     test('turned Revelator, none of them stay', async () => {
       // The builder writes the address as it handles the change.
-      await choose(page, '[data-key=class-0]', 'Revelator');
+      await page.click('[data-key=class-0-change]');
+      await pick(page, 'class-0-Revelator');
       expect(stateOf(page.url()).classes[0].class).toBe('Revelator');
       expect(leftOver(stateOf(page.url()))).toEqual([]);
     });
