@@ -3421,3 +3421,14 @@ Verse's The Boards giving The Stage.
 English–Georgian dictionary, in place of Chubinov's მეხმეობა (harmony): Scott's
 choice, recorded on the entry, as the file's rule now allows. The faces were
 cut again for its six new letters and the fix pass's text.
+
+### 7.12.2 — The Danae's fifth warp
+
+**The book's release 2026-12-02d is on the site** (master `f6653812`), the
+second built on the Mac. The Danae's Warps column reads 5 at 3rd and 4th
+level (it was 4), where the sims put the class 17–20% weak, so the builder's
+table and Tilde Zorzut's Venice sheet carry the fifth warp. The Circle of
+Shapers' What Stands now protects the Druid too while a shaping stands; that's
+a condition, not a standing defense, so the builder's effects ledger is
+unchanged, and its gate agrees. The Adder Stone's flavor line is italic on
+Hywel Bowen's sheet, as the book sets it.
