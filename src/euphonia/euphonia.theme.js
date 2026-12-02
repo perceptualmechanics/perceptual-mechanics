@@ -72,6 +72,3 @@ if (pick) {
   pick.closest('label').hidden = false;
 }
 paint();
-// The books' covers keep their own themes whatever the page's, so they're
-// drawn once.
-for (const el of document.querySelectorAll('[data-own-theme]')) ornament(el, THEMES.find(t => t.id === el.dataset.ownTheme), ['band']);
