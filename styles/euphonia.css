@@ -494,16 +494,25 @@ mark.map-mention:focus { outline: 1px solid var(--accent); outline-offset: 1px; 
 
 /* The character builder: the choices beside the sheet they make, across the
    window like the map, the choices taking three parts of its width to the
-   sheet's two, one column on a narrow screen; where the choices have room,
-   their sections run in two columns, read down each. Beside the choices the
-   sheet stays in view as they scroll, scrolling itself where it's the
-   taller, so each choice shows what it makes. */
+   sheet's two, one column on a narrow screen; where the window is wide, the
+   rail of chapters stands to the left of both. Beside the choices the rail
+   and the sheet stay in view as they scroll, the sheet scrolling itself
+   where it's the taller, so each choice shows what it makes. */
 .builder { display: grid; grid-template-columns: minmax(0, 1fr); gap: 2rem 2.5rem; width: 100%; padding: 0.6rem 0 3rem; }
 .builder[hidden] { display: none; }
 .builder:focus { outline: none; }
 @media (min-width: 900px) {
   .builder { grid-template-columns: minmax(0, 3fr) minmax(22rem, 2fr); gap: 2rem 3rem; align-items: start; }
-  .sheet { position: sticky; top: 1rem; max-height: calc(100svh - 2rem); overflow-y: auto; scrollbar-width: thin; }
+  :is(.sheet, .b-rail) { position: sticky; top: 1rem; max-height: calc(100svh - 2rem); overflow-y: auto; scrollbar-width: thin; }
+}
+.b-rail { display: none; }
+@media (min-width: 1200px) {
+  .builder { grid-template-columns: 11rem minmax(0, 3fr) minmax(22rem, 2fr); gap: 2rem 2.5rem; }
+  .b-rail { display: block; }
+  /* Placed, so the form's skeleton stands where the form will, before the
+     rail and the sheet are made. */
+  .builder-form { grid-column: 2; }
+  .sheet { grid-column: 3; }
 }
 .builder-status { color: var(--text-muted); }
 .builder-form { display: grid; gap: 1.2rem; font-size: 0.95rem; padding: 1rem 1.2rem; background: var(--ground); box-shadow: 0 0 0 1px var(--rule); }
@@ -519,17 +528,44 @@ mark.map-mention:focus { outline: 1px solid var(--accent); outline-offset: 1px; 
   :root[data-ornament] .builder::after { content: ''; position: absolute; left: 0; bottom: 3rem; width: min(18rem, 25%); aspect-ratio: 1; z-index: -1; background: var(--ornament-emblem) center / contain no-repeat; opacity: 0.08; pointer-events: none; }
 }
 @media (prefers-contrast: more) { .builder::before, .builder::after { display: none; } }
-@media (min-width: 1200px) {
-  .builder-form { display: block; columns: 2 22rem; column-gap: 2.5rem; }
-  .builder-form > * { break-inside: avoid; margin-block-end: 1.2rem; }
-  /* Firefox lays out a fieldset rebuilt inside a section of these columns
-     but neither draws it nor lets it be clicked (a Skilled grant, after a
-     pick); contained, each lays out on its own and shows. */
-  .b-section fieldset { contain: layout; }
-  .builder-form > .b-tools { column-span: all; }
+/* Each section a chapter: a card on the surface, numbered in Roman as the
+   books number their parts, counting only the chapters shown, so the rail's
+   numbers and the cards' agree. The legend floats into the card, under the
+   band every chapter keeps room for and only the current one shows: the
+   theme's ornament (euphonia.theme.js), edge to edge as on the sheet. A
+   theme always has one; where it hasn't drawn yet, the band's room stays
+   empty. The skeleton's chapters wear the same card while the rules load. */
+.builder-form { counter-reset: chapter; }
+:is(.b-section, .b-ghost) {
+  --card-pad: 1.1rem;
+  border: 1px solid var(--frame-edge); margin: 0; padding: 0 var(--card-pad) 0.4rem; min-width: 0; background: var(--surface);
+  counter-increment: chapter;
 }
-.b-section { border: 0; border-top: 1px solid var(--frame-edge); margin: 0; padding: 0.9rem 0 0; min-width: 0; }
-.b-section > legend { font-size: 1.05rem; font-weight: 600; letter-spacing: 0.06em; font-variant-caps: small-caps; color: var(--paper); padding: 0 0.4rem 0 0; }
+:is(.b-section, .b-ghost)::before {
+  content: ''; display: block; height: var(--ornament-band-height, 0); margin: 0 calc(-1 * var(--card-pad)) 0.6rem;
+  background: var(--ornament-band) 0 0 / auto 100% repeat-x; opacity: 0;
+}
+.b-section[data-current] { border-color: var(--frame); }
+.b-section[data-current]::before { opacity: 1; }
+@media (prefers-reduced-motion: no-preference) {
+  .b-section, .b-section::before { transition: border-color 0.3s, opacity 0.3s; }
+}
+:is(.b-section > legend, .b-ghost-title) {
+  float: left; width: 100%; padding: 0; margin: 0 0 0.8rem;
+  font-size: 1.15rem; font-weight: 600; letter-spacing: 0.06em; font-variant-caps: small-caps; color: var(--paper);
+}
+:is(.b-section > legend, .b-ghost-title)::before {
+  content: counter(chapter, upper-roman) '\2002'; content: counter(chapter, upper-roman) '\2002' / '';
+  color: var(--accent); font-variant-caps: normal; letter-spacing: 0;
+}
+.b-section > legend ~ * { clear: both; }
+/* On a phone the chapters take the width: the form's frame and each card's
+   margin come in, so the cards inside a chapter keep a line's room. */
+@media (max-width: 600px) {
+  .builder-form { padding-inline: 0.6rem; }
+  :is(.b-section, .b-ghost) { --card-pad: 0.75rem; }
+  .b-class { padding-left: 0.6rem; }
+}
 .b-field { display: grid; gap: 0.2rem; margin: 0 0 0.7rem; }
 .b-field > span { color: var(--text-quiet); font-size: 0.88rem; }
 .b-field[hidden], .b-problem[hidden] { display: none; }
@@ -601,9 +637,97 @@ fieldset[data-touched] .b-problem, .b-problem.is-broken { color: var(--signal-te
 .b-levels .b-checks label { display: grid; grid-template-columns: auto minmax(0, 1fr); column-gap: 0.35rem; align-items: baseline; }
 .b-mark { color: var(--text-dim); font-size: 0.8rem; }
 .b-classes { list-style: none; margin: 0 0 0.7rem; padding: 0; display: grid; gap: 0.8rem; }
-.b-class { display: grid; grid-template-columns: minmax(0, 1fr) 5rem; gap: 0 0.8rem; border-left: 2px solid var(--line); padding-left: 0.8rem; }
-.b-class .b-subclass, .b-class .b-problem, .b-class .b-remove { grid-column: 1 / -1; }
+/* A class row: its deck across the row, then its subclass beside its level. */
+.b-class { display: grid; grid-template-columns: minmax(0, 1fr) 5rem; grid-template-areas: 'deck deck' 'sub level'; gap: 0 0.8rem; border-left: 2px solid var(--line); padding-left: 0.8rem; }
+.b-class > .b-deck { grid-area: deck; }
+.b-class > .b-level { grid-area: level; }
+.b-class > .b-subclass { grid-area: sub; }
+.b-class .b-problem, .b-class .b-remove { grid-column: 1 / -1; }
 .b-class .b-remove { justify-self: start; }
+/* A deck of choice cards (a class, a species): each card its name in the
+   chapters' small capitals, the book's line, and its facts, three to a row at
+   most, so a line has room. The chosen card is framed in the accent and
+   wears the theme's rule (the bar's) along its head; a card
+   with the keyboard on it is ringed as a field is. Until one is chosen the
+   others' lines run to three lines; chosen, a card says the whole of it. */
+.b-deck { border: 0; margin: 0 0 0.7rem; padding: 0; min-width: 0; }
+.b-deck > legend { color: var(--text-quiet); font-size: 0.88rem; padding: 0; margin-bottom: 0.3rem; }
+.b-deck-body .b-group:first-child { margin-top: 0; }
+:is(.b-deck-cards, .b-ghost-deck) {
+  --gap: 0.6rem;
+  display: grid; grid-template-columns: repeat(auto-fill, minmax(max(11rem, (100% - 2 * var(--gap)) / 3), 1fr)); gap: var(--gap); margin: 0.3rem 0 0.8rem;
+}
+.b-card {
+  position: relative; display: flex; flex-direction: column; gap: 0.25rem; padding: 0.6rem 0.75rem 0.65rem;
+  background: var(--surface-deep); border: 1px solid var(--frame-edge); cursor: pointer;
+}
+.b-card:hover { border-color: var(--frame); }
+.b-card:has(:focus-visible) { outline: 2px solid var(--focus); outline-offset: 1px; }
+.b-card:is(:has(:checked), .is-chosen) { border-color: var(--accent); box-shadow: inset 0 0 0 1px var(--accent); }
+:root[data-ornament] .b-card:is(:has(:checked), .is-chosen) { padding-top: calc(0.6rem + var(--ornament-rule-height)); }
+:root[data-ornament] .b-card:is(:has(:checked), .is-chosen)::before {
+  content: ''; position: absolute; inset: 1px 1px auto; height: var(--ornament-rule-height);
+  background: var(--ornament-rule) 0 0 / auto 100% repeat-x; pointer-events: none;
+}
+.b-card-name { font-size: 1.05rem; font-weight: 600; letter-spacing: 0.04em; font-variant-caps: small-caps; color: var(--paper); line-height: 1.2; }
+.b-card-line { color: var(--text-soft); font-size: 0.86rem; line-height: 1.4; }
+.b-deck-body .b-card-line { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3; line-clamp: 3; overflow: hidden; }
+.b-deck-body .b-card:has(:checked) .b-card-line { -webkit-line-clamp: unset; line-clamp: none; }
+.b-card-facts { color: var(--text-muted); font-size: 0.8rem; margin-top: auto; }
+.b-card.is-chosen { cursor: default; margin: 0.3rem 0 0.4rem; }
+.b-deck-chosen { margin: 0 0 0.3rem; }
+/* The rail of chapters: a list down the left on a wide window, on the form's
+   ground, each a numbered way to its chapter. A lozenge, as printers set
+   between words, marks each: hollow while something's left, filled in the
+   signal once done; the current chapter in the accent, with a rule beside it. */
+.b-rail { padding: 0.8rem 0.6rem; background: var(--ground); box-shadow: 0 0 0 1px var(--rule); }
+.b-rail ol { list-style: none; margin: 0; padding: 0; counter-reset: step; }
+.b-rail li { counter-increment: step; }
+.b-step {
+  display: grid; grid-template-columns: 0.9rem 1.8rem minmax(0, 1fr); align-items: baseline; width: 100%; text-align: left;
+  font: inherit; font-size: 0.88rem; color: var(--text-muted); background: none; border: 0; border-left: 2px solid transparent; padding: 0.3rem 0.3rem 0.3rem 0.4rem; cursor: pointer;
+}
+.b-step::before {
+  content: ''; width: 0.42rem; height: 0.42rem; transform: rotate(45deg) translateY(-0.05rem); border: 1px solid currentColor; box-sizing: border-box;
+}
+.b-step::after { content: counter(step, upper-roman); content: counter(step, upper-roman) / ''; grid-column: 2; grid-row: 1; color: var(--text-faint); font-size: 0.8rem; }
+.b-step:hover { color: var(--accent-bright); }
+.b-step:focus-visible { outline: 2px solid var(--focus); outline-offset: -2px; }
+.is-done .b-step { color: var(--text-quiet); }
+.is-done .b-step::before { background: var(--signal); border-color: var(--signal); }
+.b-step[aria-current] { color: var(--accent); border-left-color: var(--accent); }
+/* While the rules load, the opening chapters' shape: a label and a field, or
+   a row of cards, in the rule's colour, breathing slowly where motion is
+   welcome. */
+.b-skeleton { display: grid; gap: 1.2rem; }
+.b-ghost { padding-bottom: 1rem; }
+.b-ghost-title { color: var(--text-muted); }
+:is(.b-ghost-label, .b-ghost-field, .b-ghost-card) { display: block; background: var(--rule); }
+.b-ghost-label { width: 8rem; height: 0.8rem; margin: 0 0 0.45rem; clear: both; }
+.b-ghost-field { block-size: 2.2rem; }
+.b-ghost-deck { clear: both; margin: 0; }
+.b-ghost-card { height: 5.5rem; }
+@media (prefers-reduced-motion: no-preference) {
+  .euphonia-top:not(.motion-paused) .b-skeleton { animation: b-breathe 1.6s ease-in-out infinite alternate; }
+  @keyframes b-breathe { to { opacity: 0.55; } }
+}
+/* The sheet takes a choice with a flourish: the theme's rule (the bar's,
+   euphonia.theme.js) drawn in under the heading of each part the choice
+   changed, left to right, then let go. Only where motion is welcome and not
+   paused, and never on paper. */
+@media (prefers-reduced-motion: no-preference) {
+  :root[data-ornament] .euphonia-top:not(.motion-paused) .sheet > .is-changed > :is(h2, h3) { position: relative; }
+  :root[data-ornament] .euphonia-top:not(.motion-paused) .sheet > .is-changed > :is(h2, h3)::after {
+    content: ''; position: absolute; inset: 100% 0 auto; height: var(--ornament-rule-height);
+    background: var(--ornament-rule) 0 0 / auto 100% repeat-x; pointer-events: none;
+    animation: b-flourish 1.4s ease-out both;
+  }
+  @keyframes b-flourish {
+    from { clip-path: inset(0 100% 0 0); }
+    40% { clip-path: inset(0); opacity: 1; }
+    to { clip-path: inset(0); opacity: 0; }
+  }
+}
 .b-choice { display: flex; flex-wrap: wrap; gap: 0.3rem 1.2rem; margin: 0 0 0.7rem; }
 .b-pair { display: grid; grid-template-columns: 1fr 1fr; gap: 0 0.8rem; }
 /* The six scores in two rows of three, at any width. */
@@ -919,7 +1043,7 @@ fieldset[data-touched] .b-problem, .b-problem.is-broken { color: var(--signal-te
   /* With the builder open, the sheet is the page: its details open, its
      ink dark. */
   [data-tab=builder] .skip-link, [data-tab=builder] header.masthead, [data-tab=builder] .builder-form,
-  [data-tab=builder] main ~ .euphonia-foot, [data-tab=builder] .b-jump { display: none; }
+  [data-tab=builder] main ~ .euphonia-foot, [data-tab=builder] .b-jump, .b-rail, .sheet .is-changed > :is(h2, h3)::after { display: none; }
   [data-tab=builder] .builder { display: block; padding: 0; }
   .builder::before, .builder::after { display: none; }
   [data-tab=builder] .sheet { position: static; max-height: none; overflow: visible; border: 0; box-shadow: none; background: none; padding: 0; color: var(--print-ink); }

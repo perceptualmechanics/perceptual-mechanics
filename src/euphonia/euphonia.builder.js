@@ -10,6 +10,7 @@ import places from 'virtual:euphonia-places';
 import { ABILITIES, MAX_LEVEL, languageNotes, character, speciesOptions, featsAllowed, featIncrease, qualifies } from './euphonia.character.js';
 import { inline, blocks } from './euphonia.markdown.js';
 import { khipu } from './euphonia.ornament.js';
+import { OPENING } from './euphonia.steps.js';
 
 // A number the sheet can't know yet (no scores chosen, say) shows as a dash.
 const known = n => (Number.isFinite(n) ? String(n) : '—');
@@ -22,7 +23,9 @@ const options = (values, chosen, prompt) => [
 ];
 // "A", "A and B", "A, B and C" (or "A, B or C").
 const listed = (items, word = 'and') => (items.length < 3 ? items.join(` ${word} `) : `${items.slice(0, -1).join(', ')} ${word} ${items.at(-1)}`);
-const idFor = field => `problem-${field.replace(/[^\w-]+/g, '-')}`;
+// A name as it can stand in an id.
+const token = name => name.replace(/[^\w-]+/g, '-');
+const idFor = field => `problem-${token(field)}`;
 // A species trait as the book writes it: its paragraph, its list, and what
 // follows the list.
 const traitText = t => blocks([`**${t.name}.** ${t.text}`, (t.options ?? []).map(o => `- **${o.name}.** ${o.text}`).join('\n'), t.after].filter(Boolean).join('\n\n'));
@@ -53,6 +56,9 @@ export async function initBuilder(panel) {
   const form = panel.querySelector('.builder-form');
   const sheet = panel.querySelector('.sheet');
   const status = form.querySelector('.builder-status');
+  // The skeleton the page shows while the rules load goes once they have, or
+  // haven't: then the status says why.
+  const loaded = () => { form.querySelector('.b-skeleton').remove(); form.removeAttribute('aria-busy'); };
   let book, srd, languages, tongueNames, legal;
   try {
     const rules = await loadBook();
@@ -61,6 +67,7 @@ export async function initBuilder(panel) {
     // book names (the ribbons' list), then the rules' own languages.
     tongueNames = [...new Set([...rules.tongues.tongues.map(x => x.language), ...book.languages.standard, ...book.languages.rare])];
   } catch (err) {
+    loaded();
     status.textContent = `The rules didn't load (${err.message}); reload the page to try again.`;
     return;
   }
@@ -85,7 +92,7 @@ export async function initBuilder(panel) {
   // Only a character of more than one class needs to know which came first.
   const classNote = h('p', { class: 'b-note', hidden: true }, 'The first is the class you began in. Its levels and the others’ make your character level.');
   const addClass = h('button', { type: 'button', class: 'b-button' }, 'Add another class (multiclass)');
-  const speciesSelect = h('select', { name: 'species', 'aria-describedby': idFor('species') }, options(book.species.map(s => s.name), state.species, 'Choose a species'));
+  const speciesBox = h('div', { class: 'b-deck-slot' });
   const optionLabel = h('span');
   const optionSelect = h('select', { name: 'option', 'aria-describedby': idFor('option') });
   const optionRow = h('label', { class: 'b-field', hidden: true }, optionLabel, optionSelect);
@@ -147,10 +154,12 @@ export async function initBuilder(panel) {
   // The choices a class's own features ask: shown only when there are some.
   const optionSection = h('fieldset', { class: 'b-section', hidden: true }, h('legend', {}, 'Class choices'), kindBox, swapBox, pickBox, revelationBox, walkedBox, spellSetBox, formBox, saveBox, weaponBox, masteryBox, optionBox, targetBox, noteBox, ruleBox);
 
+  loaded();
   status.remove();
   // A newcomer meets four choices first: the name, and the class, species and
   // background everything else follows from. The rest opens once those three
   // are made, in the order a player needs it.
+  const [NAME, CLASS, SPECIES, BACKGROUND] = OPENING.map(o => o.title);
   const nextNote = h('p', { class: 'b-note' }, 'Your other choices open here once you’ve chosen a class, a species and a background.');
   const later = [
     section('Ability scores', methodGroup, scoreGrid, pointsLeft, problemSlot('base'), problemSlot('method')),
@@ -167,12 +176,13 @@ export async function initBuilder(panel) {
     section('Gear', h('p', { class: 'b-note' }, 'What the character carries: take out what it doesn’t, buy with its money, or add what the DM gives.'), gearBox, problemSlot('inventory'), problemSlot('wear')),
     section('Hit points', h('p', { class: 'b-note' }, 'Level 1 takes the Hit Die’s highest. Each level after, take the fixed value or roll the die and enter it.'), hpMethodGroup, rollBox),
   ];
+  const nameSection = section(NAME, h('label', { class: 'b-field' }, h('span', {}, 'Character name'), nameInput));
   form.append(
-    section('Name', h('label', { class: 'b-field' }, h('span', {}, 'Character name'), nameInput)),
-    section('Class', classList, classNote, addClass, problemSlot('classes'),
+    nameSection,
+    section(CLASS, classList, classNote, addClass, problemSlot('classes'),
       book.unfinished.length ? h('p', { class: 'b-note' }, `${listed(book.unfinished.map((n, i) => `${i ? 'the' : 'The'} ${n}`))} ${book.unfinished.length === 1 ? 'is' : 'are'} still being written, and join${book.unfinished.length === 1 ? 's' : ''} the builder when finished.`) : null),
-    section('Species', h('label', { class: 'b-field' }, h('span', {}, 'Species'), speciesSelect), problemSlot('species'), optionRow, problemSlot('option'), sizeRow, problemSlot('size'), originBox, abilityBox, speciesTraits),
-    section('Background', h('label', { class: 'b-field' }, h('span', {}, 'Background'), backgroundSelect), problemSlot('background'), increases, problemSlot('increases'), backgroundAbout),
+    section(SPECIES, speciesBox, problemSlot('species'), optionRow, problemSlot('option'), sizeRow, problemSlot('size'), originBox, abilityBox, speciesTraits),
+    section(BACKGROUND, h('label', { class: 'b-field' }, h('span', {}, 'Background'), backgroundSelect), problemSlot('background'), increases, problemSlot('increases'), backgroundAbout),
     nextNote,
     ...later,
   );
@@ -185,7 +195,6 @@ export async function initBuilder(panel) {
   const touch = e => e.target.closest('.b-section')?.setAttribute('data-touched', '');
   for (const type of ['change', 'input', 'click']) form.addEventListener(type, touch, true);
   nameInput.addEventListener('input', () => set(s => { s.name = nameInput.value; }));
-  speciesSelect.addEventListener('change', () => set(s => { s.species = speciesSelect.value; s.option = ''; s.size = ''; }));
   optionSelect.addEventListener('change', () => set(s => { s.option = optionSelect.value; }));
   sizeSelect.addEventListener('change', () => set(s => { s.size = sizeSelect.value; }));
   backgroundSelect.addEventListener('change', () => set(s => { s.background = backgroundSelect.value; s.increases = {}; }));
@@ -195,7 +204,7 @@ export async function initBuilder(panel) {
   hpMethodGroup.addEventListener('change', e => set(s => { s.hp = { ...s.hp, method: e.target.value }; }));
   addClass.addEventListener('click', () => {
     set(s => { s.classes.push({ class: '', level: 1, subclass: '' }); });
-    classList.lastElementChild?.querySelector('select')?.focus();
+    firstControl(classList.lastElementChild)?.focus();
   });
 
   // A class's subclasses, the setting's first, grouped by where its books
@@ -213,6 +222,9 @@ export async function initBuilder(panel) {
     ['The SRD’s classes, with Euphonia’s subclasses', book.classes.filter(c => c.source === 'SRD 5.2.1' && withOurs(c))],
     ['The SRD’s classes', book.classes.filter(c => c.source === 'SRD 5.2.1' && !withOurs(c))],
   ].filter(([, list]) => list.length);
+  // A class's card: the line the book gives it (the SRD's classes have
+  // none), its primary ability, its Hit Point Die and how many subclasses.
+  const classCard = c => ({ line: c.blurb, facts: `${c.traits.find(t => t.trait === 'Primary Ability').value} · d${c.die} · ${c.subclasses.length} subclass${c.subclasses.length === 1 ? '' : 'es'}` });
   // The class rows: a class, its level, its subclass once it has one.
   let classShape = null;
   function renderClasses(result) {
@@ -221,17 +233,16 @@ export async function initBuilder(panel) {
       classShape = shape;
       rebuild(classList, ...state.classes.map((c, i) => {
         const rules = book.classNamed(c.class);
-        const groups = classGroups.map(([label, list]) => h('optgroup', { label }, options(list.map(x => x.name), c.class)));
         return h('li', { class: 'b-class' },
-          h('label', { class: 'b-field' }, h('span', {}, i ? 'Then' : 'Class'),
-            h('select', { 'data-key': `class-${i}`, 'aria-describedby': idFor('classes'), onchange: e => set(s => { dropChoices(s, classChoices(s.classes[i].class)); s.classes[i] = { ...s.classes[i], class: e.target.value, subclass: '' }; }) }, h('option', { value: '' }, 'Choose a class'), groups)),
+          deck({ key: `class-${i}`, legend: i ? 'Then' : 'Class', groups: classGroups, chosen: c.class, card: classCard, describedBy: idFor('classes'),
+            write: name => set(s => { dropChoices(s, classChoices(s.classes[i].class)); s.classes[i] = { ...s.classes[i], class: name, subclass: '' }; }) }),
           h('label', { class: 'b-field b-level' }, h('span', {}, 'Level'),
             h('input', { 'data-key': `level-${i}`, type: 'number', min: 1, max: MAX_LEVEL, inputmode: 'numeric', value: c.level, oninput: e => set(s => { s.classes[i].level = Number(e.target.value); }) })),
           rules ? h('label', { class: 'b-field b-subclass' }, h('span', {}, `Subclass (from level ${rules.subclassLevel})`),
             h('select', { 'data-key': `subclass-${i}`, 'data-sub': c.class, 'aria-describedby': idFor(`subclass:${c.class}`), onchange: e => set(s => { dropChoices(s, subclassChoices(c.class, rules.subclasses.find(x => x.name === s.classes[i].subclass))); s.classes[i].subclass = e.target.value; }) },
               h('option', { value: '' }, 'Choose a subclass'), subclassGroups(rules.subclasses, c.subclass))) : null,
           rules ? problemSlot(`subclass:${c.class}`) : null,
-          state.classes.length > 1 ? h('button', { type: 'button', class: 'b-button b-remove', 'data-key': `remove-${i}`, onclick: () => { set(s => { dropChoices(s, classChoices(s.classes[i].class)); s.classes.splice(i, 1); }); classList.querySelector('select')?.focus(); } }, `Remove ${c.class || 'this class'}`) : null);
+          state.classes.length > 1 ? h('button', { type: 'button', class: 'b-button b-remove', 'data-key': `remove-${i}`, onclick: () => { set(s => { dropChoices(s, classChoices(s.classes[i].class)); s.classes.splice(i, 1); }); firstControl(classList)?.focus(); } }, `Remove ${c.class || 'this class'}`) : null);
       }));
     }
     // A subclass is chosen from the level the class grants one, and shows
@@ -245,9 +256,21 @@ export async function initBuilder(panel) {
     addClass.disabled = result.level >= MAX_LEVEL;
   }
 
-  // The species' one choice and its size, and its traits to read.
+  // The species, the setting's own first, each with the line the book places
+  // it by and its creature type, size and speed; its one choice and its
+  // size; and its traits to read.
+  const speciesGroups = [['Euphonia’s species', book.species.filter(s => s.where)], ['The SRD’s species', book.species.filter(s => !s.where)]].filter(([, list]) => list.length);
+  const sizesOf = species => species?.size.match(/\b(Tiny|Small|Medium|Large)\b/g) ?? [];
+  const speciesCard = s => {
+    const placed = book.placement(s.name);
+    return { line: placed && `${placed.line}.`, facts: `${s.creature_type} · ${listed(sizesOf(s), 'or')} · speed ${s.speed}${placed?.status === 'draft' ? ' · a draft' : ''}` };
+  };
   function renderSpecies(result) {
     const species = result.species;
+    if (fresh(speciesBox, state.species)) {
+      rebuild(speciesBox, deck({ key: 'species', legend: 'Species', groups: speciesGroups, chosen: state.species, card: speciesCard, describedBy: idFor('species'),
+        write: name => set(s => { s.species = name; s.option = ''; s.size = ''; }) }));
+    }
     const opts = speciesOptions(species);
     optionRow.hidden = !opts;
     if (opts) {
@@ -256,15 +279,14 @@ export async function initBuilder(panel) {
         optionSelect.replaceChildren(...options(opts.names, state.option, `Choose a ${opts.label.toLowerCase()}`));
       }
     }
-    const sizes = species?.size.match(/\b(Tiny|Small|Medium|Large)\b/g) ?? [];
+    const sizes = sizesOf(species);
     sizeRow.hidden = sizes.length < 2;
     if (sizes.length > 1 && fresh(sizeSelect, species.name)) {
       sizeSelect.replaceChildren(...options(sizes, state.size, 'Choose a size'));
     }
     if (fresh(speciesTraits, species?.name ?? '')) {
-      const placed = species && book.placement(species.name);
+      // Where the book places it is on its card, above.
       rebuild(speciesTraits, ...(species ? [
-        placed ? h('p', { class: 'b-note' }, `In Euphonia${placed.status === 'draft' ? ' (a draft)' : ''}: ${placed.line}.`) : null,
         h('details', {}, h('summary', {}, `${species.name}: ${species.creature_type}, ${species.size}, speed ${species.speed}`),
           species.where ? h('p', { class: 'b-note' }, `From ${species.where}.`) : null,
           ...species.traits.map(t => h('div', { html: traitText(t) })),
@@ -341,10 +363,17 @@ export async function initBuilder(panel) {
   // each pick, grouped as the SRD groups it; a short one, a box for each. A
   // choice made folds to its picks until the player opens it again, and
   // stays open while they work in it.
-  // A press outside an open choice folds it: each group's handler, keyed by
-  // the group, so one rebuilt away (a keyboard player never presses) goes.
+  // A press outside an open choice folds it: each group's fold, keyed by the
+  // group, so one rebuilt away (a keyboard player never presses) goes. Which
+  // groups a press is outside is read as it goes down, before what it presses
+  // can rebuild them; they fold on its click, once it has landed, so nothing
+  // moves under the pointer between the two (a deck folding above a card
+  // would move the card away). A group the press itself made is new, and
+  // stays as it is.
   const MENU_FROM = 12, opened = new Set(), pressedAway = new Map();
-  document.addEventListener('pointerdown', e => { for (const away of pressedAway.values()) away(e.target); });
+  let pressedOutside = [];
+  document.addEventListener('pointerdown', e => { pressedOutside = [...pressedAway].filter(([g]) => !g.contains(e.target)).map(([, fold]) => fold); });
+  document.addEventListener('click', e => { if (e.detail) for (const fold of pressedOutside) fold(); pressedOutside = []; });
   // A Gaming Set under its kind, as the book's Games of 1668 lists them: the
   // kind first, then the names it also goes by, each with its people; the
   // core rules' own names beneath the kind the book makes of them.
@@ -396,22 +425,62 @@ export async function initBuilder(panel) {
       capped([...controls.querySelectorAll('input')], count);
     }
     const body = h('div', { class: 'b-choice-body', id: `choice-${idFor(dataKey)}`, hidden: !shown }, controls);
-    const change = h('button', { type: 'button', class: 'b-link', 'data-key': `${dataKey}-change`, 'aria-expanded': 'false', 'aria-controls': body.id, onclick: () => {
-      opened.add(key); folded.hidden = true; body.hidden = false; group.classList.remove('is-folded'); body.querySelector('input, select')?.focus();
-    } }, 'Change', h('span', { class: 'visually-hidden' }, ` ${legend}`));
-    const folded = h('p', { class: 'b-picked', hidden: shown }, `${chosen.length ? listed(chosen.map(label)) : 'None'}. `, change);
+    const folded = h('p', { class: 'b-picked', hidden: shown }, `${chosen.length ? listed(chosen.map(label)) : 'None'}. `, changeButton(dataKey, body, legend, () => unfold()));
     const group = h('fieldset', { class: shown ? 'b-skills' : 'b-skills is-folded', 'aria-describedby': idFor(`${field}:${key}`) }, h('legend', {}, legend), folded, body, problemSlot(`${field}:${key}`));
-    // Folds once the player moves on: by focus going to something past it
-    // (a Tab), or a press elsewhere. Focus that goes nowhere, or out to the
-    // panel around it, doesn't count: a click on a box drops it there in
-    // Safari and in Firefox on a Mac, and so does the rebuild a pick makes.
+    const unfold = folding(key, done, group, body, folded);
+    return group;
+  }
+  // A choice made folds to what was picked, and its Change opens it again,
+  // with focus on what was picked where that's one card of a deck, else on
+  // its first control. It folds once the player moves on: by focus going to
+  // something past it (a Tab), or a press elsewhere. Focus that goes
+  // nowhere, or out to the panel around it, doesn't count: a click on a box
+  // drops it there in Safari and in Firefox on a Mac, and so does the rebuild
+  // a pick makes. Returns what opens it.
+  function folding(key, done, group, body, folded) {
     const fold = () => { opened.delete(key); body.hidden = true; folded.hidden = false; group.classList.add('is-folded'); };
     group.addEventListener('focusout', e => {
       const to = e.relatedTarget;
       if (to && !group.contains(to) && !to.contains(group) && done && !body.hidden) fold();
     });
     for (const g of pressedAway.keys()) if (!g.isConnected) pressedAway.delete(g);
-    pressedAway.set(group, target => { if (done && !body.hidden && !group.contains(target)) fold(); });
+    pressedAway.set(group, () => { if (done && !body.hidden && group.isConnected) fold(); });
+    return () => {
+      opened.add(key); folded.hidden = true; body.hidden = false; group.classList.remove('is-folded');
+      (body.querySelector('input[type=radio]:checked') ?? body.querySelector('input, select'))?.focus();
+    };
+  }
+  const changeButton = (dataKey, body, legend, onclick) => h('button', { type: 'button', class: 'b-link', 'data-key': `${dataKey}-change`, 'aria-expanded': 'false', 'aria-controls': body.id, onclick },
+    'Change', h('span', { class: 'visually-hidden' }, ` ${legend}`));
+
+  // A choice of one among things to read before choosing (a class, a
+  // species): a card for each, its name, its line from the books and its
+  // facts, under the groups the books place them in, the chosen one marked.
+  // Made, it folds to the chosen card, as a choice of so many does. Each
+  // card's radio is named by the card's name alone, its line and facts its
+  // description, so a screen reader hears the name first.
+  function deck({ key, legend, groups, chosen, card, write, describedBy }) {
+    const done = groups.some(([, list]) => list.some(x => x.name === chosen));
+    const shown = !done || opened.has(key);
+    const face = (x, { line, facts }, id) => [h('span', { class: 'b-card-name', id: `${id}-name` }, x.name),
+      line ? h('span', { class: 'b-card-line', id: `${id}-line` }, line) : null,
+      h('span', { class: 'b-card-facts', id: `${id}-facts` }, facts)];
+    const body = h('div', { class: 'b-deck-body', id: `deck-${token(key)}`, hidden: !shown }, groups.map(([label, list]) => {
+      const heading = `deck-${token(key)}-${token(label)}`;
+      return [h('p', { class: 'b-group', id: heading }, label),
+        h('div', { class: 'b-deck-cards', role: 'group', 'aria-labelledby': heading }, list.map(x => {
+          const id = `card-${token(key)}-${token(x.name)}`, about = card(x);
+          return h('label', { class: 'b-card' },
+            h('input', { type: 'radio', class: 'visually-hidden', name: key, value: x.name, 'data-key': `${key}-${x.name}`, checked: x.name === chosen || null,
+              'aria-labelledby': `${id}-name`, 'aria-describedby': [about.line ? `${id}-line` : null, `${id}-facts`, describedBy].filter(Boolean).join(' '),
+              onchange: () => { opened.add(key); write(x.name); } }),
+            face(x, about, id));
+        }))];
+    }));
+    const picked = groups.flatMap(([, list]) => list).find(x => x.name === chosen);
+    const folded = h('div', { class: 'b-deck-chosen', hidden: shown }, picked ? h('div', { class: 'b-card is-chosen' }, face(picked, card(picked), `card-${token(key)}-chosen`)) : null, changeButton(key, body, legend, () => unfold()));
+    const group = h('fieldset', { class: shown ? 'b-deck' : 'b-deck is-folded' }, h('legend', {}, legend), folded, body);
+    const unfold = folding(key, done, group, body, folded);
     return group;
   }
 
@@ -934,6 +1003,11 @@ export async function initBuilder(panel) {
   const passages = srd.adapted.changes.length - renames.length;
   const adaptedNote = srd.adapted.changes.length ? `Adapted to the setting's names${renamed.length ? `: ${renamed.join(', ')}` : ''}${passages ? `, and ${passages} passage${passages === 1 ? '' : 's'}` : ''}.` : '';
   const open = new Set();
+  // What each part of the sheet said when last drawn, by its heading's id:
+  // a part a choice changed is marked as the choice lands, and euphonia.css
+  // draws the theme's rule under its heading for a moment. The first drawing
+  // marks nothing.
+  let said = null;
   function renderSheet(result) {
     for (const d of sheet.querySelectorAll('details[data-key]')) if (d.open) open.add(d.dataset.key); else open.delete(d.dataset.key);
     const det = (key, summary, ...body) => h('details', { 'data-key': key, open: open.has(key) }, h('summary', {}, summary), ...body);
@@ -1107,6 +1181,47 @@ export async function initBuilder(panel) {
         h('p', {}, legal.independence),
         h('p', {}, 'Euphonia’s classes are Scott Cohen’s.')),
     );
+    const parts = [...sheet.children].map(el => [el, el.getAttribute('aria-labelledby') ?? el.localName, el.textContent]);
+    if (said) for (const [el, key, text] of parts) if (said.get(key) !== text) el.classList.add('is-changed');
+    said = new Map(parts.map(([, key, text]) => [key, text]));
+  }
+
+  // ---------- the chapters
+  // A rail of them beside the form where the window has room (euphonia.css),
+  // each a way to its chapter, marked done once the engine asks nothing more
+  // of it. A name is the one thing the engine never asks for; its chapter
+  // waits for one all the same. The current chapter is the one last worked
+  // in, or before that the first with something left, and wears the theme's
+  // band.
+  const chapters = [...form.querySelectorAll(':scope > .b-section')].map(section => {
+    const status = h('span', { class: 'visually-hidden' });
+    const button = h('button', { type: 'button', class: 'b-step', onclick: () => {
+      current = section; renderChapters();
+      section.scrollIntoView({ block: 'start' });
+      firstControl(section)?.focus({ preventScroll: true });
+    } }, section.querySelector(':scope > legend').textContent, status);
+    return { section, item: h('li', {}, button), button, status, done: false };
+  });
+  const rail = h('nav', { class: 'b-rail', 'aria-label': 'Chapters' }, h('ol', {}, chapters.map(c => c.item)));
+  form.before(rail);
+  let current = null;
+  form.addEventListener('focusin', e => {
+    const section = e.target.closest('.b-section');
+    if (section && section !== current) { current = section; renderChapters(); }
+  });
+  function renderChapters() {
+    for (const c of chapters) {
+      c.item.hidden = c.section.hidden;
+      c.done = !c.section.querySelector('.b-problem:not([hidden])') && (c.section !== nameSection || Boolean(state.name.trim()));
+      c.status.textContent = c.done ? ', done' : ', to do';
+      c.item.classList.toggle('is-done', c.done);
+    }
+    const at = current && !current.hidden ? current : chapters.find(c => !c.section.hidden && !c.done)?.section;
+    for (const c of chapters) {
+      const here = c.section === at;
+      c.section.toggleAttribute('data-current', here);
+      if (here) c.button.setAttribute('aria-current', 'step'); else c.button.removeAttribute('aria-current');
+    }
   }
 
   // ---------- one pass from the choices to the page
@@ -1149,6 +1264,7 @@ export async function initBuilder(panel) {
     renderFeats(result);
     renderSpells(result);
     renderProblems(result);
+    renderChapters();
     renderSheet(result);
     const url = new URL(location.href), code = encode(state);
     url.searchParams.set(PARAM, code);
@@ -1165,8 +1281,8 @@ export async function initBuilder(panel) {
     renderSaved();
     for (const el of form.querySelectorAll('[data-for]')) delete el.dataset.for;
     for (const s of form.querySelectorAll('[data-touched]')) delete s.dataset.touched;
-    classShape = null;
-    nameInput.value = ''; speciesSelect.value = ''; backgroundSelect.value = '';
+    classShape = null; current = null;
+    nameInput.value = ''; backgroundSelect.value = '';
     // The two radio groups say what the blank state says, as when the form
     // was first built.
     form.querySelector(`input[name=method][value=${state.method}]`).checked = true;
@@ -1179,6 +1295,12 @@ export async function initBuilder(panel) {
   // of pixels down: a way there and back, moving focus with the view. Not a
   // #link, since the hash names the tab.
   const go = el => { el.scrollIntoView({ block: 'start' }); el.focus({ preventScroll: true }); };
+  // The first control in `el` a person could reach: shown, enabled, and of a
+  // group of radios only the checked one, or the first where none is.
+  function firstControl(el) {
+    return [...el.querySelectorAll('input, select, button, summary')].find(c => c.checkVisibility() && !c.disabled
+      && (c.type !== 'radio' || c.checked || !el.querySelector(`input[type=radio][name="${CSS.escape(c.name)}"]:checked`)));
+  }
   // The saved characters, and Start again, which asks first. Starting again
   // leaves a saved character in the list.
   const savedBox = h('div', { class: 'b-saved' });

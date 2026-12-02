@@ -35,8 +35,8 @@ describe.each([['phone', PHONE], ['desktop', DESKTOP]])('the books\' species on 
     });
     afterAll(() => close());
 
-    test('the species dropdown offers every book species', async () => {
-      const offeredOnPage = await page.$$eval('select[name=species] option', os => os.map(o => o.value));
+    test('the species deck offers every book species', async () => {
+      const offeredOnPage = await page.$$eval('input[name=species]', os => os.map(o => o.value));
       for (const s of bookSpecies) expect(offeredOnPage).toContain(s.name);
     });
 
