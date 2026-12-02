@@ -1,6 +1,6 @@
 // Whether a Revelator is in view: the character the reader last built, or the
 // person last drawn in the Reading, whichever they came from last. The map
-// shows the Plenum behind the globe while one is (euphonia.plenum.ambient.js).
+// opens on the Plenum while one is, and marks its road (euphonia.map.js).
 // Kept on this device so a return to the map remembers; storage can refuse
 // (a private window), and then it lasts as long as the page.
 const KEY = 'pm-euphonia-seer';

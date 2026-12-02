@@ -83,3 +83,20 @@ describe.each([['phone', PHONE], ['desktop', DESKTOP]])('the Plenum through the 
     });
   });
 });
+
+// The Plenum is for everyone: with no Revelator in view the bar offers it,
+// the page opens on the Wheel, and pressing the button turns the globe to it.
+test('a visitor with no Revelator is offered the Plenum, and it opens', { timeout: 60_000 }, async () => {
+  const { page, errors, close } = await open('/euphonia/?theme=letters', DESKTOP);
+  try {
+    await page.click('#tab-map');
+    await page.waitForFunction(() => document.querySelector('.map-stage.is-drawn'));
+    const before = await page.$eval('.map-plenum-toggle', b => ({ shown: b.checkVisibility(), pressed: b.getAttribute('aria-pressed') }));
+    expect(before).toEqual({ shown: true, pressed: 'false' });
+    await page.click('.map-plenum-toggle');
+    await page.waitForFunction(() => document.querySelector('canvas.map-plenum')?.style.opacity === '1');
+    expect(await page.$eval('.map-plenum-toggle', b => b.getAttribute('aria-pressed'))).toBe('true');
+    expect(await page.$eval('#map-plenum-about', p => p.textContent)).toMatch(/^Behind the globe, the Plenum/);
+    expect(errors).toEqual([]);
+  } finally { await close(); }
+});
