@@ -6,6 +6,7 @@ import { worldData, fixturesData, calendarsData, reliefData, rosesData, bordersD
 import { capitalOf, ribbonLine, tonguesData } from './verify-euphonia-tongues.mjs';
 import { THEMES, THEME_KEY, THEME_PARAM } from '../src/euphonia/euphonia.themes.js';
 import { DRAFT_NOTE_HTML } from './euphonia-draft-note.mjs';
+import { OPENING } from '../src/euphonia/euphonia.steps.js';
 
 const esc = s => String(s)
   .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
@@ -340,11 +341,21 @@ function globeLinks(html, marks) {
 // The character builder's panel: its choices beside the sheet they make. The
 // rules load when it first opens, and the script fills both sides. Its id
 // isn't the address's #builder, which names the tab, so opening that address
-// doesn't scroll the tabs away.
+// doesn't scroll the tabs away. Until they load, the form shows the shape of
+// its opening chapters, each a card with its title and the places its fields
+// will stand (the Class's a few choice cards), unread by a screen reader,
+// which hears the status instead.
+// A deck's ghost is one row of cards: three, as many as a deck sets in a row
+// across the form at its widest (euphonia.css, .b-deck).
+const GHOST_ROW = 3;
+const ghost = ({ title, deck }) => `<div class="b-ghost"><p class="b-ghost-title">${esc(title)}</p>${deck
+  ? `<span class="b-ghost-deck">${'<span class="b-ghost-card"></span>'.repeat(GHOST_ROW)}</span>`
+  : '<span class="b-ghost-label"></span><span class="b-ghost-field"></span>'}</div>`;
 function builder() {
   return `<section class="builder" id="character-builder" role="tabpanel" aria-labelledby="tab-builder" tabindex="-1" hidden>
-<form class="builder-form" aria-label="Your character's choices" novalidate>
+<form class="builder-form" aria-label="Your character's choices" aria-busy="true" novalidate>
 <p class="builder-status" role="status">Loading the rules…</p>
+<div class="b-skeleton" aria-hidden="true">${OPENING.map(ghost).join('')}</div>
 </form>
 <article class="sheet" aria-labelledby="sheet-title" tabindex="0" hidden></article>
 </section>`;

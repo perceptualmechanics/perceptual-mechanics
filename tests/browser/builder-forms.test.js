@@ -40,9 +40,10 @@ describe.each([['phone', PHONE], ['desktop', DESKTOP]])('the builder on a %s', (
 
   test('radio buttons only where each option has words to read', async () => {
     // The kits, the score method, hit points and a background's increases each
-    // explain their options in a sentence; everything else is a dropdown.
+    // explain their options in a sentence, and the class and species decks
+    // carry a line from the books on each card; everything else is a dropdown.
     const groups = await inPage(() => [...new Set([...document.querySelectorAll('.builder-form input[type=radio]')].map(r => r.name.replace(/-.*/, '')))]);
-    for (const g of groups) expect(['package', 'method', 'hp', 'shape', 'inc']).toContain(g);
+    for (const g of groups) expect(['package', 'method', 'hp', 'shape', 'inc', 'class', 'species']).toContain(g);
   });
 
   test('Soul\'s Journey is a dropdown of every Revelation offered, with the chosen one selected', async () => {
