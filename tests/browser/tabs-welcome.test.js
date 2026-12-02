@@ -82,3 +82,22 @@ describe.each([['phone', PHONE], ['desktop', DESKTOP]])('the welcome page on a %
     } finally { await close(); }
   });
 });
+
+// The licences fold behind one Licence line under the tabs, a click away;
+// the welcome's link to the ORC Notice opens them at it, and a print carries
+// them in full, then folds them again.
+test('the licences fold behind a Licence line, and open for their address and a print', async () => {
+  const { page, errors, close } = await open('/euphonia/#europe', DESKTOP);
+  try {
+    const fold = () => page.$eval('footer.legal details.licence', d => ({ open: d.open, summary: d.querySelector('summary').textContent, notice: d.querySelector('#orc-notice') !== null, shown: d.querySelector('#orc-notice').checkVisibility() }));
+    expect(await fold()).toEqual({ open: false, summary: 'Licence', notice: true, shown: false });
+    await page.evaluate(() => { dispatchEvent(new Event('beforeprint')); });
+    expect((await fold()).shown).toBe(true);
+    await page.evaluate(() => { dispatchEvent(new Event('afterprint')); });
+    expect((await fold()).open).toBe(false);
+    await page.evaluate(() => { location.hash = '#orc-notice'; });
+    await page.waitForFunction(() => document.querySelector('footer.legal details.licence').open);
+    expect(await page.$eval('#orc-notice', h => h.getBoundingClientRect().top < innerHeight)).toBe(true);
+    expect(errors).toEqual([]);
+  } finally { await close(); }
+});

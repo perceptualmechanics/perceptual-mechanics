@@ -14,12 +14,12 @@ const esc = s => String(s)
 // The footer every Euphonia page carries, in the page's own text so a reader
 // with scripting off and a crawler both have it: the copyright line, the ORC
 // Notice and the SRD 5.2.1 attribution, all from Appendix E via the export.
-export function euphoniaFooter(legal) {
+// Under the globe's tabs the notices fold behind a Licence line, a click
+// away (euphonia.licence.js opens them for an address or a print); a sheet,
+// a page to print, carries them open.
+export function euphoniaFooter(legal, { folded = false } = {}) {
   const slots = legal.orc_open_slots.length;
-  return `<footer class="legal">
-  <p><a href="/">perceptual mechanics</a> · <a href="/text/">All the writing</a></p>
-  <p class="copyright">${esc(legal.copyright)}</p>
-  <section aria-labelledby="orc-notice">
+  const notices = `  <section aria-labelledby="orc-notice">
     <h2 id="orc-notice">ORC Notice</h2>
 ${legal.orc_notice_status === 'draft' ? `    <p class="draft">A draft${slots ? `: this notice still has ${slots} detail${slots === 1 ? '' : 's'} to fill in` : ''}.</p>\n` : ''}${legal.orc_notice.map(p => `    <p>${inline(p)}</p>`).join('\n')}
   </section>
@@ -27,7 +27,14 @@ ${legal.orc_notice_status === 'draft' ? `    <p class="draft">A draft${slots ? `
     <h2 id="srd-attribution">SRD 5.2.1</h2>
     <p>${inline(legal.srd_attribution)}</p>
     <p>${inline(legal.independence)}</p>
-  </section>
+  </section>`;
+  return `<footer class="legal">
+  <p><a href="/">perceptual mechanics</a> · <a href="/text/">All the writing</a></p>
+  <p class="copyright">${esc(legal.copyright)}</p>
+${folded ? `  <details class="licence">
+  <summary>Licence</summary>
+${notices}
+  </details>` : notices}
 </footer>`;
 }
 
@@ -522,5 +529,5 @@ export function injectEuphonia(html, d = euphoniaFiles(), world = worldData(), f
     .replace('<!--euphonia-builder-->', `${builder()}\n${shelf(d.modules.data, d.links)}`)
     .replace('<!--euphonia-reading-->', reading(d.welcome.data))
     .replace('<!--euphonia-colophon-->', colophon(d.welcome.data))
-    .replace('<!--euphonia-footer-->', euphoniaFooter(d.legal.data));
+    .replace('<!--euphonia-footer-->', euphoniaFooter(d.legal.data, { folded: true }));
 }
