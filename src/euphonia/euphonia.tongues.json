@@ -1,5 +1,5 @@
 {
-  "about": "Euphonia in the languages of the cultures the book names, for the ribbons. Each word is printed in the dictionary cited, with the sense quoted from its entry; none is composed or translated here. Where a language's dictionaries give several, the word nearest harmony is taken (harmony or concord, then euphony, then melody, then a sweet voice).",
+  "about": "Euphonia in the languages of the cultures the book names, for the ribbons. Each word is printed in the dictionary cited, with the sense quoted from its entry; none is composed or translated here. Where a language's dictionaries give several, the word nearest harmony is taken (harmony or concord, then euphony, then melody, then a sweet voice), unless the entry says who chose otherwise (chosen).",
   "spelling": "As printed, but for marks a dictionary adds only as a reading aid: Latin vowel lengths, Malay's breve, Italian's stress accent, compound hyphens (Icelandic, Xhosa's noun prefix), Harkavy's double hyphen for the Yiddish maqaf and the middle dot of Carter's Sinhala. Tone and stress marks that belong to the spelling (Twi, Kikongo, Malagasy) are kept. Jäschke prints sgra-dbyaṅs only in his romanisation; it is set here in Tibetan script, letter for letter.",
   "tongues": [
     {
@@ -298,18 +298,18 @@
       "language": "Georgian",
       "lang": "ka",
       "script": "Georgian",
-      "word": "მეხმეობა",
-      "roman": "mexmeoba",
+      "word": "კეთილხმოვანება",
+      "roman": "k'etilkhmovaneba",
       "culture": "Georgian",
       "region": "The Ottomans, Persia and the Horn",
-      "sense": "Гармонія",
+      "sense": "euphony",
       "source": {
-        "title": "Русско-грузинскій словарь",
-        "by": "Chubinov",
-        "year": 1901,
-        "url": "https://archive.org/details/DictRusskoGruzinskiiChubinov/page/n70"
+        "title": "Comprehensive English-Georgian Online Dictionary",
+        "by": "Margaliti, with the Centre for Lexicography and Language Technologies, Ivane Javakhishvili Tbilisi State University",
+        "url": "https://dictionary.ge/en/word/euphony"
       },
-      "dated": null
+      "dated": null,
+      "chosen": "Scott, 2026-12-01: euphony's word, in place of მეხმეობა (Chubinov 1901, Гармонія)"
     },
     {
       "language": "Jewish Aramaic",

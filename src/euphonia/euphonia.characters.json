@@ -2,8 +2,8 @@
  "provenance": {
   "source": "Euphonia.md",
   "master": "~/Documents/euphonia/Euphonia.md",
-  "sha256": "021f0397863c41defa14f2db3eb8463cdcea7f763d19fd0565f8e9a6da2a9243",
-  "modified": "2026-12-01T05:24:33-05:00",
+  "sha256": "c0772ef10238dde8ec06301723fa8bd0658c2d05ab8ed462d1d7153fc7cad049",
+  "modified": "2026-12-02T05:22:52-05:00",
   "exporter": "class-kit/site_export.py",
   "exporter_version": 43,
   "rules": {
@@ -85,7 +85,7 @@
     "equipment": "Choose A or B: (A) Fine Clothes, Gaming Set (playing cards), Perfume, Signet Ring (5 GP), Dagger, Sealing Wax (5 SP), Ink, Ink Pen, 5 sheets of Parchment, 11 GP; or (B) 50 GP",
     "about": "You grew up in a household that lived by a license: a court wizard's royal patent, or a minor noble's place at court. You carried the letters, sat at the gaming tables where posts are won and lost, and learned who was about to fall before they did. You can read a room, forge a seal in a pinch and tell last year's lace from this year's, and the Children of the Emerald Tablet know your face. Counsellors, Wizards and Eldritch Knights (*Player's Handbook*) come out of these houses.",
     "door": "The house that raised you gets you into its court, and its servants still talk to you.",
-    "debt": "Whoever holds that house's license now owns a piece of you, and a rival at court keeps count of what you owe."
+    "debt": "Whoever holds that house's license now owns a piece of you, and a younger cousin who wanted your place keeps count of what you owe."
    },
    {
     "name": "Cunning Folk",
@@ -101,9 +101,9 @@
     ],
     "tool": "Herbalism Kit",
     "equipment": "Choose A or B: (A) Herbalism Kit, Healer's Kit, Quarterstaff, Book (charms and receipts), Traveler's Clothes, 10 Candles, Pouch, 12 GP; or (B) 50 GP",
-    "about": "You healed, found lost things and charmed warts and cattle out of the back room of a family business, because somebody had to. England calls your kind cunning folk; New Spain says curandero, and Kongo nganga. Like most of your kind, you read; in England the law has let unlicensed herb-knowers treat external complaints since 1542. Your magic is Lanternhall's, without its protection: when a healer tells a court her skill came from the fairies, the court writes down the Devil. Your clients live at the edge, so you know the border too (the Hidden Domain, in *Life on the Border*). Druids, Clerics and Physicians who skipped the hospital come from here; the Physician's Hedge Witch is the model.",
+    "about": "From the back room of a family business you healed, found lost things and charmed warts and cattle, because somebody had to. England calls your kind cunning folk; New Spain says curandero, and Kongo nganga. Many of your kind read, and you do; in England the law has let unlicensed herb-knowers treat external complaints since 1542. Your magic is Lanternhall's, without its protection: when a healer tells a court her skill came from the fairies, the court writes down the Devil. Your clients live at the edge, so you know the border too (the Hidden Domain, in *Life on the Border*). Druids, Clerics and Physicians who skipped the hospital come from here; the Physician's Hedge Witch is the model.",
     "door": "Your network knows who's safe and who's informing in any district, and hides its own.",
-    "debt": "You're unlicensed, and someone can prove it."
+    "debt": "You practiced for years without a license, and someone can prove it."
    },
    {
     "name": "Schooled",
@@ -143,7 +143,7 @@
     ],
     "tool": "Tinker's Tools",
     "equipment": "Choose A or B: (A) Tinker's Tools; or (B) 50 GP",
-    "about": "You work abroad for Mutapa, under the cover it gives its people: a Mhizha taught you to retune curiosities (Mutapan Curiosities, below). Mutapan lamps in Viennese drawing rooms drift, so a quiet technician with Tinker's Tools enters any great house in Europe and is thanked for it. What you carry home is what you saw. Mutapa's spymaster is brilliant and badly resourced, and her service runs on people like you. You may be a Shona clerk of the House of the Bird (Mutapa's bank), a Khoekhoe go-between from Hoerikwaggo, a diamond buyer at Golconda who asks very quietly after the blue stones, or a foreigner recruited at Sofala; loyal, bought or both. Mhizha, Counsellors and Rogues come this way.",
+    "about": "You work abroad for Mutapa, under the cover it gives its people: a Mhizha taught you to retune curiosities (Mutapan Curiosities, below). Mutapan lamps in Viennese drawing rooms drift, so a quiet technician with Tinker's Tools enters any great house in Europe and is thanked for it. What you carry home is what you saw. Mutapa's spymaster is brilliant and badly resourced, and her service runs on people like you. You may be a Shona clerk of the House of the Bird (Mutapa's bank), a Khoekhoe go-between from Hoerikwaggo, Mutapa's town under Table Mountain, a diamond buyer at Golconda who asks very quietly after the blue stones (Golconda's rarest diamonds), or a foreigner recruited at Sofala; loyal, bought or both. Mhizha, Counsellors and Rogues come this way.",
     "door": "Any house that owns a curiosity lets you in to retune it, and thanks you.",
     "debt": "Mutapa's spymaster expects a report."
    },
@@ -197,7 +197,7 @@
     ],
     "tool": "Smith's Tools",
     "equipment": "Choose A or B: (A) Smith's Tools, Sling, 20 Sling Bullets, Dagger, Hunting Trap, 10 Iron Spikes, Hooded Lantern, Oil, Traveler's Clothes, Pouch of salt (1 CP), 14 GP; or (B) 50 GP",
-    "about": "You grew up where the Hidden come over. The village ironed and salted its doors every night of the dark half; the smith was the most important person in it, and you were her hand. You know the tide by the moon, which fields nobody plows and why the fiddler who came home last spring is a hundred years out of date. You sleep light: you were indoors before the last open night because you heard it coming. You may have grown up on either side of the border (*Life on the Border*), and your country's name for the Hidden is in The State of the World. In the courts, you notice when the iron is missing from the doorframe.",
+    "about": "You grew up where the Hidden come over. The village ironed and salted its doors every night of the dark half; the smith was the most important person in it, and you were her hand. You know the tide by the moon, which fields nobody plows and why the fiddler who came home last spring is a hundred years out of date. You sleep light: you were indoors before the last open night because you heard it coming. You may have grown up on the world's side of the border or, rarely, the Hidden's (*Life on the Border*), and your country's name for the Hidden is in The State of the World. In the courts, you notice when the iron is missing from the doorframe.",
     "door": "Any border village takes you in and asks you to look at its doors.",
     "debt": "Somebody you knew was taken, and nobody has brought them back."
    },
@@ -253,7 +253,7 @@
     "equipment": "Choose A or B: (A) Artisan's Tools (same as above), Traveler's Clothes, 2 Pouches, 37 GP; or (B) 50 GP",
     "about": "You learned a craft at someone's bench. In London or Florence that meant seven years' apprenticeship and a guild's leave to open a shop; in Benin City, a place in one of the king's guilds, such as the brass casters'; in Gujarat, a family's looms; in Edo, a master's house and, one day, its name; in Sofala, a Mhizha's workshop. You can tell whose hand made a thing by looking at the joins. A craft is a license of its own kind: a guild or a master decides who may set up shop, and work that carries magic answers to the licensing courts as well. Natural Philosophers who build their own instruments, Mhizha, Physicians who learned surgery as a craft and Courtiers of the College of Art come from here, and so does the Hidden Killer who forges her own iron.",
     "door": "Any workshop of your craft gives you a bench and a meal, and its people talk shop with you.",
-    "debt": "Your old master's house says you still owe it years or a share, and a rival shop wants your secrets."
+    "debt": "Your old master's house says you still owe it years or a share, and a former partner wants your secrets."
    },
    {
     "name": "Merchant",
@@ -271,7 +271,7 @@
     "equipment": "Choose A or B: (A) Navigator's Tools, Mule, Traveler's Clothes, Rope, Lamp, Pouch, 13 GP; or (B) 50 GP",
     "about": "You trade on your own account or your family's: a stall in a Yoruba market town, where the market is women's business; a caravan between Bukhara and Astrakhan; a share in a ship on the Monsoon Road; or money lent from a cloth spread in a caravanserai. No company answers for you, only your partners and the paper you've signed (a company's man takes Company Factor instead). Credit is the whole trade: a bill written in Surat is paid in Isfahan because your name is on it, and a name lost in one market is lost in all of them. Counsellors (the Factor and the Gamester above all), Clerics who keep a market's shrine and Sorcerers who sail come from here.",
     "door": "Any market or caravanserai on your routes knows your name, and someone there will give you credit.",
-    "debt": "A creditor holds your paper, and a rival would like to see it called in."
+    "debt": "A creditor holds your paper, and a tax farmer would like to see it called in."
    },
    {
     "name": "Entertainer",
@@ -378,32 +378,38 @@
     "species": [
      "Orc"
     ],
-    "line": "A people made by their own god, as the core books have them, with towns of their own in the hard high country between the empires (by default the Caucasus and the Pamirs, beside the peoples who already live there), where they breed horses and sell escort to the caravans; an orc in Venice or Delhi is a traveler from one of them. They aren't Hidden creatures"
+    "line": "A people made by a god of their own, a god of the high passes whom their neighbors don't share, as the core books have them, with towns of their own in the hard high country between the empires (by default the Caucasus and the Pamirs, beside the peoples who already live there), where they breed horses and sell escort to the caravans, and an orc town's pride is that no caravan it swore to bring through has been lost; an orc in Venice or Delhi is a traveler from one of them. They aren't Hidden creatures"
    },
    {
     "species": [
      "Tiefling"
     ],
-    "line": "A fiendish mark from the hells. In a Europe that burns people for the Devil's pact, a tiefling is proof of a crime nobody committed; Spain's Inquisition, which demands evidence, is safer ground than a prince-bishop's court"
+    "line": "A fiendish mark from the hells. In a Europe that burns people for the Devil's pact, a tiefling is proof of a crime nobody committed. Where the hells are a Buddhist's or a Hindu's, the same mark is likelier to be read as a debt carried from a past life, and pitied more than prosecuted"
    },
    {
     "species": [
      "Elemental-blood"
     ],
-    "line": "Descended from an elemental being that crossed from one of the four elemental spheres in human shape and forgot. Its traits are in *A Player's Companion* (Species)"
+    "line": "Descended from an elemental being of one of the four elemental spheres that came into the world as a person and stayed. Its traits are in *A Player's Companion* (Species)"
    },
    {
     "species": [
      "Divine-blood"
     ],
-    "line": "Divinity in the body, by one of two strands: descent from a god itself, through a line her people records (the Sun's line of the Sapa Inca, Amaterasu's of Japan's emperors), or the touch of a god's servants, the angel tier, in any tradition that has one (a Shinto shrine's priestess, a Kabbalist's child). Some are born holy. Its traits are in *A Player's Companion* (Species)"
+    "line": "Divinity in the body, by one of two strands: descent from a god itself, through a line her people records (the Sun's line of the Sapa Inca, Amaterasu's of Japan's emperors), or the touch of a god's servants or messengers (a Kabbalist's child; a child marked by one of Inari's fox messengers). Some are born holy. Its traits are in *A Player's Companion* (Species)"
+   },
+   {
+    "species": [
+     "Aasimar** (*player's handbook*)"
+    ],
+    "line": "Not forbidden: it plays as written, as one more angel-touched line. Euphonia's own angel-touched people are divine-bloods, above"
    }
   ],
   "species_status": "final",
   "book_species": [
    {
     "name": "Elemental-Blood",
-    "lead": "An elemental-blood descends from a being of one of the four elemental spheres that crossed into the world in human shape and in time forgot what it was. The blood is inherited, a thing about her body. She doesn't cast it, it doesn't build up in her and it never has to be let out, which is how anyone who knows the difference tells her from a sorcerer. Now and then the blood remembers the shape it came in.",
+    "lead": "An elemental-blood descends from a being of one of the four elemental spheres that crossed into the world in human shape and stayed. The blood is inherited, a thing about her body. She doesn't cast it, it doesn't build up in her and it never has to be let out, which is how anyone who knows the difference tells her from a sorcerer.",
     "creature_type": "Humanoid",
     "size": "Medium (about 4–7 feet tall) or Small (about 3–4 feet tall), chosen when you select this species",
     "speed": "30 feet",
@@ -437,7 +443,7 @@
      },
      {
       "name": "Kin of the Sphere",
-      "text": "Elementals of your lineage's sphere know you on sight for one of theirs who forgot. Knowing isn't liking: by default an elemental is curious and wary of you, and the DM can say otherwise."
+      "text": "Elementals of your lineage's sphere know you on sight for kin. Knowing isn't liking: by default an elemental is Indifferent toward you, curious and wary, and the DM can say otherwise."
      },
      {
       "name": "The Sphere's Knack",
@@ -496,7 +502,7 @@
      },
      {
       "name": "Known on Sight",
-      "text": "The god's spirits, servants and sacred animals know what you are when they see you, and its priests feel you come into a room. If you have the Touch, the messengers of the heaven that touched you know you too. None of them is bound to like you, and the god's own people, if they see it, are the dangerous part."
+      "text": "The god's spirits, servants and sacred animals know what you are when they see you, and its priests feel you come into a room. If you have the Touch, the messengers of the heaven that touched you know you too. None of them is bound to like you. The god's own people, if they see the sign on you, are the dangerous part: a temple may want the god's blood under its roof, and a court that claims the god's line may want no rival to it. A party that travels with you finds temple doors open to it, and that court's eye on it."
      }
     ],
     "strands": [
@@ -513,7 +519,7 @@
        },
        {
         "name": "The Blood Shows",
-        "text": "From level 5, the first time you are Bloodied after a Long Rest, the blood shows. For a moment, everyone near you sees the god's province gather around you: the sun through a roof, the smell of rain, spray off nothing, heat, the hum of the ground. Each ally within 30 feet of you who can see you gains Temporary Hit Points equal to your level. Everyone who saw it knows what you are, and a court that claims your line will hear of it by evening."
+        "text": "From level 5, the first time you are Bloodied after a Long Rest, the blood shows. For a moment, everyone near you sees the god's province gather around you: the sun through a roof, the smell of rain, spray off nothing, heat, the hum of the ground, a hush like a court rising for its judge. Each ally within 30 feet of you who can see you gains Temporary Hit Points equal to your level; the blood shows for the people around you, and you gain none yourself. Everyone who saw it knows what you are, and a court that claims your line will hear of it by evening."
        }
       ]
      },
@@ -526,7 +532,7 @@
        },
        {
         "name": "The Messenger's Hand",
-        "text": "When you fall, you descend 60 feet per round and take no damage from the fall, unless you have the Incapacitated condition. Something caught you once, and the air remembers."
+        "text": "When you fall, you descend 60 feet per round and take no damage from the fall, unless you have the Incapacitated condition. Something caught you once."
        },
        {
         "name": "Caught Before the Fall",
@@ -554,12 +560,12 @@
        ],
        [
         "**The sky, the storm or Heaven**",
-        "Tangaloa's through the Tuʻi Tonga, Tengri's through Chinggis Khan, Wākea's through the Hawaiian aliʻi, Zeus's",
+        "Tangaloa's through the Tuʻi Tonga, Tengri's through Chinggis Khan, Wākea's through the Hawaiian aliʻi, Zeus's through the Heraclids",
         "Lightning"
        ],
        [
         "**The sea, a river or the moon**",
-        "Nyikang's, whose mother is the river, through the Shilluk reth, Chandra's through the Rajput houses of the Moon, Poseidon's, Thetis's",
+        "Nyikang's, whose mother is the river, through the Shilluk reth, Chandra's through the Rajput houses of the Moon, Poseidon's through Theseus, Thetis's through Achilles",
         "Cold"
        ],
        [

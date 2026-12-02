@@ -2,8 +2,8 @@
  "provenance": {
   "source": "Euphonia.md",
   "master": "~/Documents/euphonia/Euphonia.md",
-  "sha256": "021f0397863c41defa14f2db3eb8463cdcea7f763d19fd0565f8e9a6da2a9243",
-  "modified": "2026-12-01T05:24:33-05:00",
+  "sha256": "c0772ef10238dde8ec06301723fa8bd0658c2d05ab8ed462d1d7153fc7cad049",
+  "modified": "2026-12-02T05:22:52-05:00",
   "exporter": "class-kit/site_export.py",
   "exporter_version": 43,
   "rules": {
@@ -475,7 +475,7 @@
    },
    {
     "title": "The last night at Nagasaki",
-    "scene": "The Dutch surgeon on Dejima will show the inside of a body to anyone who can get past the guards tonight. Your ship leaves on the morning tide.",
+    "scene": "The Dutch surgeon on Dejima will show the inside of a body to anyone who can get past the guards tonight. Your ship leaves on the morning tide, with the books you came to Nagasaki for in its hold.",
     "options": [
      {
       "label": "Get onto Dejima and watch",
@@ -488,7 +488,7 @@
      },
      {
       "label": "Be aboard by the tide",
-      "said": "you were aboard when the tide turned",
+      "said": "you were aboard with your books when the tide turned",
       "cost": "You'll wonder all your life what you'd have seen",
       "weights": {
        "road": 2,
@@ -601,7 +601,7 @@
       }
      ],
      "skills": {
-      "Courtier 3 The Stage over the Field instead of Performance": [
+      "Courtier 3 The Boards instead of Performance": [
        "Investigation"
       ],
       "Courtier": [
@@ -632,7 +632,7 @@
       "Courtier": [
        "Gaming Set (nard)"
       ],
-      "tools Courtier 3 The Stage over the Field instead of Disguise Kit": [
+      "tools Courtier 3 The Boards instead of Disguise Kit": [
        "Painter’s Supplies"
       ],
       "feat Entertainer": [
@@ -7214,135 +7214,6 @@
     }
    },
    {
-    "id": "people_ganonhsese",
-    "name": "Ganonhsese",
-    "region": "The Americas",
-    "class": "Cleric",
-    "line": "An Onondaga Clan Mother who chooses her clan's chief for the Grand Council, and wants to know why the drumming started with no drummer.",
-    "scene": "A longhouse at Onondaga in midwinter, snow on the roof, the fires down the middle. An older woman shells beans with her daughters while a council chief stands before her and explains himself. She doesn't look up. When he is finished she says three sentences, and he sits down. Outside, faint and steady, a drum is beating in the woods where no one is drumming.",
-    "play": "You speak and the council listens; you bargain with what lives past the edge of things for your people, and when it answers, it answers with force.",
-    "class_note": "Carries a holiness that works, and answers for it to a church or a god.",
-    "traits": [
-     "words",
-     "power",
-     "hidden",
-     "family"
-    ],
-    "sheet": "/euphonia/sheets/people_ganonhsese.html",
-    "signature": {
-     "name": "Strike a Bargain",
-     "line": "A bargain struck through her god, and its people do the work.",
-     "uses": 2,
-     "per": "long rest",
-     "back": "one on a Short Rest"
-    },
-    "turn": [
-     "Before the fight: Parley under the old courtesies with the Jogah",
-     "Action: Strike a Bargain (Channel Divinity), Turn Aside or Bring Back; or Command, a Clan Mother's word",
-     "Bonus Action: Healing Word"
-    ],
-    "level3": {
-     "class": "Cleric",
-     "subclass": "Hidden",
-     "species": "Human",
-     "background": "Noble"
-    },
-    "scores": {
-     "Strength": 8,
-     "Dexterity": 10,
-     "Constitution": 13,
-     "Intelligence": 13,
-     "Wisdom": 15,
-     "Charisma": 16
-    },
-    "build": {
-     "name": "Ganonhsese",
-     "species": "Human",
-     "size": "Medium",
-     "background": "Noble",
-     "homeland": "The Americas",
-     "method": "standard",
-     "base": {
-      "Strength": 8,
-      "Dexterity": 10,
-      "Constitution": 13,
-      "Intelligence": 12,
-      "Wisdom": 15,
-      "Charisma": 14
-     },
-     "increases": {
-      "Charisma": 2,
-      "Intelligence": 1
-     },
-     "classes": [
-      {
-       "class": "Cleric",
-       "level": 3,
-       "subclass": "Hidden Domain"
-      }
-     ],
-     "skills": {
-      "Cleric": [
-       "Insight",
-       "Religion"
-      ],
-      "Human Skillful": [
-       "Perception"
-      ],
-      "feat Noble": [
-       "Intimidation",
-       "Medicine",
-       "Nature"
-      ]
-     },
-     "tools": {
-      "Noble tools": [
-       "Gaming Set (The peach-stone game)"
-      ]
-     },
-     "picks": {
-      "Cleric 1 Divine Order": "Thaumaturge"
-     },
-     "originFeats": {
-      "Human Versatile": "Magic Initiate"
-     },
-     "languages": {
-      "Common": [
-       "Onondaga"
-      ],
-      "standard": [
-       "Mohawk",
-       "Seneca"
-      ]
-     },
-     "featLists": {
-      "Versatile (Human)": "Cleric"
-     },
-     "spellAbilities": {
-      "feat Versatile (Human)": "Wisdom"
-     },
-     "spells": {
-      "Cleric": [
-       "Guidance",
-       "Thaumaturgy",
-       "Spare the Dying",
-       "Light",
-       "Healing Word",
-       "Cure Wounds",
-       "Command",
-       "Bless",
-       "Sanctuary",
-       "Augury"
-      ],
-      "feat Versatile (Human)": [
-       "Sacred Flame",
-       "Mending",
-       "Protection from Evil and Good"
-      ]
-     }
-    }
-   },
-   {
     "id": "show_kinetic_origin",
     "name": "Garabed Vanetsi",
     "region": "The Ottomans, Persia and the Horn",
@@ -7540,7 +7411,7 @@
       }
      ],
      "skills": {
-      "Courtier 3 The Stage over the Field instead of Performance": [
+      "Courtier 3 The Boards instead of Performance": [
        "Survival"
       ],
       "Courtier": [
@@ -7566,7 +7437,7 @@
       "Courtier": [
        "Gaming Set (Dice)"
       ],
-      "tools Courtier 3 The Stage over the Field instead of Disguise Kit": [
+      "tools Courtier 3 The Boards instead of Disguise Kit": [
        "Leatherworker’s Tools"
       ],
       "feat Entertainer": [
@@ -18924,7 +18795,7 @@
     "name": "Shushan Ghukasian",
     "region": "The Ottomans, Persia and the Horn",
     "class": "Counsellor",
-    "line": "The widowed head of a New Julfa silk house, whose credit is good from Amsterdam to Manila.",
+    "line": "The head of a New Julfa silk house, whose credit is good from Amsterdam to Manila.",
     "scene": "A counting room off the Vank cathedral square in New Julfa, bales of raw silk to the ceiling and a clerk copying a bill of exchange into Armenian, Portuguese and Dutch. The widow at the desk reads the bill, then the manifest, then your faces, in that order. Before you have said why you came she offers you a contract for the monsoon, Bandar Abbas to Surat, paid in credit good from Amsterdam to Manila. Then she tells you why you really came: her son.",
     "play": "You pay for results on the spot, and the crew you hire fights harder for knowing it.",
     "class_note": "A brilliant mind without magic, right more often than anyone likes.",
@@ -20260,7 +20131,7 @@
       }
      ],
      "skills": {
-      "Courtier 3 The Stage over the Field instead of Performance": [
+      "Courtier 3 The Boards instead of Performance": [
        "Athletics"
       ],
       "Courtier": [
@@ -20286,7 +20157,7 @@
       "Courtier": [
        "Weaver’s Tools"
       ],
-      "tools Courtier 3 The Stage over the Field instead of Disguise Kit": [
+      "tools Courtier 3 The Boards instead of Disguise Kit": [
        "Woodcarver’s Tools"
       ],
       "feat Entertainer": [
@@ -20490,6 +20361,135 @@
        "Light",
        "Mending",
        "Find Familiar"
+      ]
+     }
+    }
+   },
+   {
+    "id": "people_ganonhsese",
+    "name": "The Turtle Clan Mother",
+    "region": "The Americas",
+    "class": "Cleric",
+    "line": "An Onondaga Clan Mother who chooses her clan's chief for the Grand Council, and wants to know why the drumming started with no drummer.",
+    "scene": "A longhouse at Onondaga in midwinter, snow on the roof, the fires down the middle. An older woman shells beans with her daughters while a council chief stands before her and explains himself. She doesn't look up. When he is finished she says three sentences, and he sits down. Outside, faint and steady, a drum is beating in the woods where no one is drumming.",
+    "play": "You speak and the council listens; you bargain with what lives past the edge of things for your people, and when it answers, it answers with force.",
+    "class_note": "Carries a holiness that works, and answers for it to a church or a god.",
+    "traits": [
+     "words",
+     "power",
+     "hidden",
+     "family"
+    ],
+    "sheet": "/euphonia/sheets/people_ganonhsese.html",
+    "signature": {
+     "name": "Strike a Bargain",
+     "line": "A bargain struck through her god, and its people do the work.",
+     "uses": 2,
+     "per": "long rest",
+     "back": "one on a Short Rest"
+    },
+    "turn": [
+     "Before the fight: Parley under the old courtesies with the Jogah",
+     "Action: Strike a Bargain (Channel Divinity), Turn Aside or Bring Back; or Command, a Clan Mother's word",
+     "Bonus Action: Healing Word"
+    ],
+    "level3": {
+     "class": "Cleric",
+     "subclass": "Hidden",
+     "species": "Human",
+     "background": "Noble"
+    },
+    "scores": {
+     "Strength": 8,
+     "Dexterity": 10,
+     "Constitution": 13,
+     "Intelligence": 13,
+     "Wisdom": 15,
+     "Charisma": 16
+    },
+    "build": {
+     "name": "The Turtle Clan Mother",
+     "species": "Human",
+     "size": "Medium",
+     "background": "Noble",
+     "homeland": "The Americas",
+     "method": "standard",
+     "base": {
+      "Strength": 8,
+      "Dexterity": 10,
+      "Constitution": 13,
+      "Intelligence": 12,
+      "Wisdom": 15,
+      "Charisma": 14
+     },
+     "increases": {
+      "Charisma": 2,
+      "Intelligence": 1
+     },
+     "classes": [
+      {
+       "class": "Cleric",
+       "level": 3,
+       "subclass": "Hidden Domain"
+      }
+     ],
+     "skills": {
+      "Cleric": [
+       "Insight",
+       "Religion"
+      ],
+      "Human Skillful": [
+       "Perception"
+      ],
+      "feat Noble": [
+       "Intimidation",
+       "Medicine",
+       "Nature"
+      ]
+     },
+     "tools": {
+      "Noble tools": [
+       "Gaming Set (The peach-stone game)"
+      ]
+     },
+     "picks": {
+      "Cleric 1 Divine Order": "Thaumaturge"
+     },
+     "originFeats": {
+      "Human Versatile": "Magic Initiate"
+     },
+     "languages": {
+      "Common": [
+       "Onondaga"
+      ],
+      "standard": [
+       "Mohawk",
+       "Seneca"
+      ]
+     },
+     "featLists": {
+      "Versatile (Human)": "Cleric"
+     },
+     "spellAbilities": {
+      "feat Versatile (Human)": "Wisdom"
+     },
+     "spells": {
+      "Cleric": [
+       "Guidance",
+       "Thaumaturgy",
+       "Spare the Dying",
+       "Light",
+       "Healing Word",
+       "Cure Wounds",
+       "Command",
+       "Bless",
+       "Sanctuary",
+       "Augury"
+      ],
+      "feat Versatile (Human)": [
+       "Sacred Flame",
+       "Mending",
+       "Protection from Evil and Good"
       ]
      }
     }
