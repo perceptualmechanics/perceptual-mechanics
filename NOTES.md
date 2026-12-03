@@ -3504,3 +3504,11 @@ script work the same as 7.14.0.
 **The bar's words share one baseline.** Its buttons, theme list and links
 were centred as boxes of different heights, which set their words up to
 5 px apart (Hindustan); a test holds all six themes.
+
+### 7.14.2 — Anticipate
+
+**Release 2026-12-02h.** The Counsellor's Anticipate no longer takes a
+Reaction: the creature you Observe has your computation die taken from its
+first hit before your next turn, and Sidestep keeps the Reaction. The
+builder's Counsellor sheets and Bettina's pregen read it from the export.
+The Classes' and A First Look's covers are redrawn from the new books.
