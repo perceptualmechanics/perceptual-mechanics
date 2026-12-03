@@ -23,7 +23,7 @@
     "euphonia:refresh": "python3 \"${CLASS_KIT:-$HOME/Documents/class-kit}/site_export.py\" src/euphonia --sheets public/euphonia/sheets && node scripts/verify-euphonia.mjs && node scripts/euphonia-ribbon.mjs"
   },
   "dependencies": {
-    "bardjs": "git+https://github.com/perceptualmechanics/bard.git#e57fea7d5a07ece705a4153cbea461117ed4b82f",
+    "bardjs": "git+https://github.com/perceptualmechanics/bard.git#00a4ceb9b60c1f0a70244f997824dfd89ac7270e",
     "d3-geo": "3.1.2",
     "three": "^0.187.0"
   },
