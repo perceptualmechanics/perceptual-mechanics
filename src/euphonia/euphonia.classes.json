@@ -2,8 +2,8 @@
  "provenance": {
   "source": "Euphonia.md",
   "master": "~/Documents/euphonia/Euphonia.md",
-  "sha256": "54fc8a27b3201d0bb85caddda100a64d5787db33540be49af8e21c40a3d7029a",
-  "modified": "2026-12-02T17:00:24-05:00",
+  "sha256": "9fb605e75bcf0fc6308943bcf0884d247b6aa110afe566cf5f3c5d4a08c119b6",
+  "modified": "2026-12-02T18:38:21-05:00",
   "exporter": "class-kit/site_export.py",
   "exporter_version": 45,
   "rules": {
@@ -254,7 +254,7 @@
     {
      "level": 2,
      "name": "Anticipate",
-     "text": "When an Observed creature you can see hits you or a creature within 30 feet of you with an attack roll, you can take a Reaction to roll your computation die and subtract the number rolled from the attack roll, possibly turning the hit into a miss. Anticipate shares its uses with Sidestep.\n\nWhen the hit is on you, you choose: Sidestep for the sure half and a step out of reach, or Anticipate to try to erase it. When it's on an ally, Anticipate is the one you have."
+     "text": "When you Observe a creature, you Anticipate it until the start of your next turn: the first time in that span it hits you or a creature within 30 feet of you with an attack roll, roll your computation die and subtract the number rolled from the attack roll, possibly turning the hit into a miss. You Anticipate one creature at a time, the last one you Observed; to Anticipate a creature that is already Observed, Observe it again. Anticipate takes no Reaction. Anticipate shares its uses with Sidestep.\n\nThe read is in place before the blow comes, so your Reaction stays free: if a hit on you gets through, Sidestep can still take the sure half and a step out of reach. Many tables set the computation die beside the Anticipated creature as a reminder."
     },
     {
      "level": 2,
