@@ -1,4 +1,5 @@
-import { readdirSync, readFileSync } from 'node:fs';
+import { readFileSync } from 'node:fs';
+import { projectFiles } from './project-files.mjs';
 import { pathToFileURL } from 'node:url';
 import { brotliDecompressSync } from 'node:zlib';
 import { euphoniaData } from './verify-euphonia.mjs';
@@ -126,7 +127,7 @@ export const ribbonFile = (regions, tongues) => ({
 
 // The code points each shipped face maps, and those of some characters that
 // none does.
-const shippedMaps = () => readdirSync(new URL(FONTS, ROOT)).filter(f => f.endsWith('.woff2')).map(f => woff2Cmap(readFileSync(new URL(FONTS + f, ROOT))));
+const shippedMaps = () => projectFiles(ROOT, FONTS).filter(f => f.endsWith('.woff2')).map(f => woff2Cmap(readFileSync(new URL(FONTS + f, ROOT))));
 const bareOf = (chars, maps) => chars.filter(c => !maps.some(m => m.has(c.codePointAt(0)))).map(c => `U+${c.codePointAt(0).toString(16).toUpperCase().padStart(4, '0')}`).join(' ');
 
 // The faces euphonia.css declares, by file and family, and the families each
@@ -157,7 +158,7 @@ export function pageText(html = injectEuphonia(read('euphonia/index.html')), dat
   // The themes' file is the record behind the page's looks (its sources'
   // titles, in their own scripts), not text the page sets; the theme names the
   // switcher shows are in the built page.
-  const json = readdirSync(new URL('src/euphonia/', ROOT)).filter(f => f.endsWith('.json') && f !== 'euphonia.themes.json').flatMap(f => strings(JSON.parse(read(`src/euphonia/${f}`))));
+  const json = projectFiles(ROOT, 'src/euphonia/').filter(f => f.endsWith('.json') && f !== 'euphonia.themes.json').flatMap(f => strings(JSON.parse(read(`src/euphonia/${f}`))));
   const shown = decode(html.replace(/<script[\s\S]*?<\/script>|<style[\s\S]*?<\/style>/g, ' ').replace(/<[^>]+>/g, ' '));
   // Attributes a reader meets as text: titles and labels.
   const said = [...html.matchAll(/\s(?:title|aria-label|alt|placeholder)="([^"]*)"/g)].map(m => decode(m[1]));
@@ -215,7 +216,7 @@ export function verifyEuphoniaTongues({ data = tonguesData(), book = euphoniaDat
   }
   // Every face declared is shipped, every face shipped is declared, and every
   // character on the ribbons has a glyph in one of them.
-  const shipped = readdirSync(new URL(FONTS, ROOT)).filter(f => f.endsWith('.woff2'));
+  const shipped = projectFiles(ROOT, FONTS).filter(f => f.endsWith('.woff2'));
   for (const f of faces) if (!shipped.includes(f)) errors.push(`euphonia.css declares ${f}, which isn't in ${FONTS}`);
   for (const f of shipped) if (!faces.includes(f)) errors.push(`${FONTS}${f} is shipped but never declared`);
   for (const { family } of declared.faces) if (!declared.stacks.some(t => t.families.includes(family))) errors.push(`${family} is declared but in no theme's type stack`);

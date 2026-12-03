@@ -51,7 +51,11 @@ function syncPreviewPlayback() {
   }
 }
 
-let syncingHash = false;
+// The hash this page last pushed, until its hashchange arrives. That event is
+// queued as a task, so a flag set and cleared around the push would already be
+// clear when it fires; matching the hash itself is what tells our own push
+// from a visitor's Back or Forward.
+let pushedHash = null;
 
 // Each open scene is its own page to a visitor, so it gets its own title.
 const SITE_TITLE = document.title;
@@ -83,19 +87,20 @@ function parseHash() {
 }
 
 function setHash(sceneName, pieceId, { push = true, arg = null } = {}) {
-  syncingHash = true;
   const suffix = pieceId ? `/${pieceId}` : (arg ? `/${arg}` : '');
   const next = sceneName ? `${sceneName}${suffix}` : '';
   if (next) {
     if (push) {
+      const before = location.hash;
       location.hash = next;
+      // The same hash again fires no event, so there's nothing to expect.
+      if (location.hash !== before) pushedHash = location.hash;
     } else {
       history.replaceState(null, '', `${location.pathname}${location.search}#${next}`);
     }
   } else if (location.hash) {
     history.replaceState(null, '', location.pathname + location.search);
   }
-  syncingHash = false;
 }
 
 const overlay      = document.getElementById('experience-overlay');
@@ -395,6 +400,20 @@ window.addEventListener('pagehide', () => {
   }
 });
 
+// pagehide disposed the open scene, so a page brought back from the
+// back/forward cache shows its overlay empty. The URL still names the scene:
+// mount it again from there. A scene still loading at pagehide mounts itself.
+window.addEventListener('pageshow', e => {
+  if (!e.persisted) return;
+  if (activeScene && !fullInstance && !transitioning) {
+    const scene = activeScene;
+    const { pieceId, arg } = parseHash();
+    activeScene = null; // or expandScene would take it as already open
+    expandScene(scene, lastTrigger, pieceId, arg);
+  }
+  syncPreviewPlayback();
+});
+
 function dropUnknownHash() {
   if (location.hash) history.replaceState(null, '', location.pathname + location.search);
 }
@@ -404,7 +423,9 @@ if (initialHash.scene) expandScene(initialHash.scene, navIconFor(initialHash.sce
 else dropUnknownHash();
 
 window.addEventListener('hashchange', () => {
-  if (syncingHash) return;
+  const ours = location.hash === pushedHash;
+  pushedHash = null;
+  if (ours) return;
   const { scene, pieceId, arg } = parseHash();
   if (scene) expandScene(scene, navIconFor(scene), pieceId, arg);
   else { returnToGallery(); dropUnknownHash(); }

@@ -8,6 +8,7 @@ import { ABILITIES } from '../src/euphonia/euphonia.character.js';
 import { wheelOf } from '../src/euphonia/euphonia.wheel.js';
 import { RELEASE, releasedMaster, stampsBeside } from './euphonia-release.mjs';
 import { DRAFT_NOTE, DRAFT_NOTE_HTML, HELP_URL } from './euphonia-draft-note.mjs';
+import { projectFiles } from './project-files.mjs';
 import { avifSize, bookDir, builtPdf, coverPixels, pdfPages, sha256 } from './euphonia-covers.mjs';
 
 const ROOT = new URL('../', import.meta.url);
@@ -237,7 +238,7 @@ export function verifyEuphonia(d = euphoniaData()) {
   const unescape = t => t.replace(/&#x([0-9a-f]+);/gi, (_, h) => String.fromCodePoint(parseInt(h, 16))).replace(/&#(\d+);/g, (_, n) => String.fromCodePoint(+n))
     .replace(/&(lt|gt|quot|apos|amp);/g, (_, e) => ({ lt: '<', gt: '>', quot: '"', apos: "'", amp: '&' })[e]);
   const shown = new Set([...people.directory.map(p => p.name), ...(d.reading?.data.roster ?? []).map(p => p.name)]);
-  const files = d.sheetFiles ?? (existsSync(new URL(SHEETS, ROOT)) ? readdirSync(new URL(SHEETS, ROOT)).filter(f => f.endsWith('.html')) : []);
+  const files = d.sheetFiles ?? projectFiles(ROOT, SHEETS).filter(f => f.endsWith('.html'));
   const sheetText = d.sheetText ?? (f => read(SHEETS + f));
   for (const sh of d.sheets.data) {
     const at = `character sheet ${sh.file}`;

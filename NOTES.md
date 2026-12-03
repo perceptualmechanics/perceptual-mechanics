@@ -3512,3 +3512,30 @@ Reaction: the creature you Observe has your computation die taken from its
 first hit before your next turn, and Sidestep keeps the Reaction. The
 builder's Counsellor sheets and Bettina's pregen read it from the export.
 The Classes' and A First Look's covers are redrawn from the new books.
+
+### 7.14.3 — Back again
+
+**Back returns to the scene you left.** Leaving a scene for a /text/ page
+disposed it, as it should, but a page restored from the back/forward cache
+came back with its overlay open and empty: Orrery 6 children to 0, Quiz 8
+to 0. The scene is now built again from the URL on restore; both measure
+6 and 8 after Back in Chrome.
+
+**A URL change of our own is recognised as ours.** The guard against
+re-entering a scene on its own hash change was a flag cleared before the
+event fired (measured in Chrome: false at the event), so each push ran the
+scene's open logic twice. The guard now matches the hash pushed.
+
+**Butterfly, Harmonics and Beamline follow reduced motion when it changes**,
+as the other 11 scenes do, not only at load. Switched on mid-scene, Butterfly
+and Harmonics now hold still, and Beamline changes 7 of 20 frames 50 ms
+apart, as when reduced motion is on from the start, where it was 20.
+60 fps in Chrome and Firefox at 1440x900@2 and 390x844@3 for all three,
+frame gaps and script work the same as 7.14.2.
+
+**The gates read only the project's files.** Five gates listed their
+folders from disk and so checked iCloud's conflict copies, two of them a
+stale styles/euphonia.css; they now list through git, tracked or new, never
+ignored. A planted copy fails the old gate and passes the new; a new sheet
+is still caught; a test holds it. A drag also ends on touchcancel, and the
+orientation timer that could outlive its scene is gone.

@@ -37,6 +37,9 @@ export function bindOrbitDrag(container, { onDragStart, onDrag, onDragEnd, sensi
   container.addEventListener('touchstart', onTouchStart, { passive: true });
   window.addEventListener('touchmove', onTouchMove, { passive: true });
   window.addEventListener('touchend', onTouchEnd, { passive: true });
+  // A touch the system takes over (a scroll, a gesture, an alert) ends with
+  // touchcancel and never touchend; without it the drag would stay held.
+  window.addEventListener('touchcancel', onTouchEnd, { passive: true });
 
   return {
     get isDragging() { return dragging; },
@@ -47,6 +50,7 @@ export function bindOrbitDrag(container, { onDragStart, onDrag, onDragEnd, sensi
       container.removeEventListener('touchstart', onTouchStart);
       window.removeEventListener('touchmove', onTouchMove);
       window.removeEventListener('touchend', onTouchEnd);
+      window.removeEventListener('touchcancel', onTouchEnd);
     },
   };
 }
@@ -71,10 +75,10 @@ export function bindGuardedResize(container, onResize) {
     last = at;
     onResize(w, h);
   };
+  // No orientationchange listener: it fires before the new layout, and the
+  // resize and the observer below both report the size after it.
   const handler = () => run(false);
-  const orientationHandler = () => setTimeout(handler, 100);
   window.addEventListener('resize', handler);
-  window.addEventListener('orientationchange', orientationHandler);
   // A new pixel ratio at the same size (the window taken to another display,
   // or zoomed) fires neither of those: a query for the present ratio, made
   // again at each new one, does.
@@ -95,7 +99,6 @@ export function bindGuardedResize(container, onResize) {
     trigger: () => run(true),
     dispose() {
       window.removeEventListener('resize', handler);
-      window.removeEventListener('orientationchange', orientationHandler);
       ratio?.removeEventListener('change', onRatio);
       observer?.disconnect();
     },
@@ -210,19 +213,9 @@ export function bindEscapeClose(onEscape) {
 
 const openPanels = new Set();
 
-const transientOverlays = new Set();
-
-export function registerTransientOverlay(isOpen) {
-  transientOverlays.add(isOpen);
-  return { dispose() { transientOverlays.delete(isOpen); } };
-}
-
 export function anyPanelOpen() {
   for (const panel of openPanels) {
     if (panel.isConnected && panel.classList.contains('open')) return true;
-  }
-  for (const isOpen of transientOverlays) {
-    if (isOpen()) return true;
   }
   return false;
 }
@@ -453,7 +446,7 @@ export function disposeSceneGraph(root) {
   root.clear?.();
 }
 
-// A landing tile is under 450 CSS pixels and up to nine of them draw at once.
+// A landing tile is under 450 CSS pixels, and on desktop every tile draws at once.
 const PREVIEW_MAX_PIXEL_RATIO = 1.5;
 
 export function manageRenderer(renderer, { maxPixelRatio = 2, preview = false, onLost } = {}) {
