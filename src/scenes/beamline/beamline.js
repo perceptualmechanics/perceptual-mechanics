@@ -1,7 +1,7 @@
 import * as THREE from 'three';
 import { mergeGeometries } from 'three/examples/jsm/utils/BufferGeometryUtils.js';
 import {
-  bindOrbitDrag, bindWheelZoom, bindGuardedResize, prefersReducedMotion,
+  bindOrbitDrag, bindWheelZoom, bindGuardedResize, prefersReducedMotion, onReducedMotionChange,
   mountClippedPreviewCanvas, parseHTML, claimContainer, manageRenderer,
   createFrameClock, trackTimers, sceneTemplate, sceneChromeRoot,
 } from '../../utils/sceneKit.js';
@@ -601,7 +601,8 @@ export function createBeamline(container, { preview = false } = {}) {
 
   const root = new THREE.Group();
   scene.add(root);
-  const reduceMotion = prefersReducedMotion();
+  let reduceMotion = prefersReducedMotion();
+  const reduceMotionSub = onReducedMotionChange(v => { reduceMotion = v; });
 
   const skyTex = makeSkyboxTexture();
   const skyGeo = new THREE.SphereGeometry(1400, 32, 20);
@@ -1272,6 +1273,7 @@ export function createBeamline(container, { preview = false } = {}) {
     dispose() {
       cancelAnimationFrame(animId);
       resize.dispose();
+      reduceMotionSub.dispose();
       orbitDrag?.dispose();
       wheelZoom?.dispose();
       timers.dispose();

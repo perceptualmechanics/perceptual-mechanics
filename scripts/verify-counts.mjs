@@ -1,4 +1,5 @@
-import { readFileSync, readdirSync, statSync } from 'node:fs';
+import { readFileSync } from 'node:fs';
+import { projectFiles } from './project-files.mjs';
 import { SCENES, TEXT_EXEMPT } from '../src/scenes/registry.js';
 import { RESONANCES } from '../src/resonances.js';
 import { LINKS } from '../src/links.js';
@@ -108,18 +109,13 @@ const CLAIMS = [
 ];
 
 
-const ROOTS = ['src', 'scripts', 'styles', 'packages', 'docs', '.github'];
+const ROOTS = ['src', 'scripts', 'styles', 'docs', '.github'];
 const FILES = ['index.html', 'vite.config.js', 'public/.htaccess', 'README.md'];
 const EXT = /\.(js|mjs|css|html|md|yml|yaml|txt|htaccess)$|(^|\/)\.htaccess$/;
-const SKIP_FILE = /(^|\/)(NOTES|CHANGELOG|CORRECTED-FACTS|WORKING-COPY)[\w.-]*\.md$|\.archive\.md$|(^|\/)node_modules(\/|$)|(^|\/)dist(\/|$)|(^|\/)PUNCH-LIST-5\.0\.md$|(^|\/)NOTES-/;
+const SKIP_FILE = /(^|\/)(NOTES|CHANGELOG)[\w.-]*\.md$|\.archive\.md$|(^|\/)NOTES-/;
 
-function walk(rel, out = []) {
-  let st;
-  try { st = statSync(new URL(rel, ROOT)); } catch { return out; }
-  if (st.isFile()) { if (!SKIP_FILE.test(rel) && EXT.test(rel)) out.push(rel); return out; }
-  for (const e of readdirSync(new URL(rel + '/', ROOT))) walk(`${rel}/${e}`, out);
-  return out;
-}
+const walk = top => projectFiles(ROOT, `${top}/`, { recursive: true })
+  .map(rel => `${top}/${rel}`).filter(rel => !SKIP_FILE.test(rel) && EXT.test(rel));
 
 const quotedSpans = (text) => {
   const spans = [];

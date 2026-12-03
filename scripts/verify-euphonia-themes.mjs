@@ -1,4 +1,5 @@
-import { readFileSync, readdirSync } from 'node:fs';
+import { readFileSync } from 'node:fs';
+import { projectFiles } from './project-files.mjs';
 import { pathToFileURL } from 'node:url';
 import { THEMES, CONTRAST } from '../src/euphonia/euphonia.themes.js';
 import { luminance, ratio } from '../src/utils/contrast.js';
@@ -31,7 +32,7 @@ const FORMED = new RegExp(`#[0-9a-f]{3,8}\\b|\\b(?:rgba?|hsla?|hwb|lab|lch|oklab
 
 // Where the page's colours may come from: the theme data alone. The ribbons'
 // fade is a mask, whose black and transparent are opacities, not colours.
-const SOURCES = ['styles/euphonia.css', 'scripts/euphonia-page.js', 'euphonia/index.html', ...readdirSync(new URL('src/euphonia/', ROOT)).filter(f => f.endsWith('.js') && f !== 'euphonia.themes.js').map(f => `src/euphonia/${f}`)];
+const SOURCES = ['styles/euphonia.css', 'scripts/euphonia-page.js', 'euphonia/index.html', ...projectFiles(ROOT, 'src/euphonia/').filter(f => f.endsWith('.js') && f !== 'euphonia.themes.js').map(f => `src/euphonia/${f}`)];
 const EXEMPT = /^\s*mask-image:/;
 
 // The literal text of a line's strings: a template's ${…} is code, not text

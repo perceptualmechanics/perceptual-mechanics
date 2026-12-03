@@ -1,6 +1,6 @@
 import * as THREE from 'three';
 import {
-  bindOrbitDrag, bindWheelZoom, bindGuardedResize, prefersReducedMotion, parseHTML,
+  bindOrbitDrag, bindWheelZoom, bindGuardedResize, prefersReducedMotion, onReducedMotionChange, parseHTML,
   claimContainer, manageRenderer, trackTimers, createFrameClock, sceneTemplate,
   sceneChromeRoot,
 } from '../../utils/sceneKit.js';
@@ -320,9 +320,10 @@ export function createButterfly(container, { preview = false } = {}) {
     phi:    Math.acos(camera.position.y / camera.position.length()),
     theta:  Math.atan2(camera.position.x, camera.position.z),
   };
-  const reduceMotion = prefersReducedMotion();
-  let autoJitter = !reduceMotion;
-  let autoRotate = !preview && !reduceMotion; // slow camera orbit
+  let reduceMotion = prefersReducedMotion();
+  const reduceMotionSub = onReducedMotionChange(v => { reduceMotion = v; });
+  let autoJitter = true;
+  const autoRotate = !preview; // slow camera orbit
   const ROTATE_SPEED = 0.0008;
 
   function updateCamera() {
@@ -388,7 +389,7 @@ export function createButterfly(container, { preview = false } = {}) {
       root.rotation.x=rotX;root.rotation.y=rotY;root.rotation.z=rotZ;
     }
 
-    if (autoRotate && !(orbitDrag && orbitDrag.isDragging)) {
+    if (autoRotate && !reduceMotion && !(orbitDrag && orbitDrag.isDragging)) {
       spherical.theta += ROTATE_SPEED;
       updateCamera();
     } else if (!preview) {
@@ -483,6 +484,7 @@ export function createButterfly(container, { preview = false } = {}) {
       cancelAnimationFrame(animId);
       symbolsDisposed = true;
       resizeCtl.dispose();
+      reduceMotionSub.dispose();
       orbitDrag?.dispose();
       wheelZoom?.dispose();
       timers.dispose();

@@ -1,7 +1,7 @@
 import * as THREE from 'three';
 import {
   bindOrbitDrag, bindWheelZoom, bindGuardedResize, bindTapVsDrag,
-  prefersReducedMotion, parseHTML, createJumpList, createPanelCloser, escapeHtml,
+  prefersReducedMotion, onReducedMotionChange, parseHTML, createJumpList, createPanelCloser, escapeHtml,
   mountClippedPreviewCanvas, bindPersistedSoundToggle, setPanelSide, clickedLeftHalf,
   manageRenderer, createFrameClock, trackTimers, sceneTemplate,
   sceneChromeRoot, HIDDEN_LOOKAHEAD,
@@ -883,7 +883,8 @@ const btns = document.querySelectorAll('.pm-jumplist button');
   };
   document.addEventListener('visibilitychange', onVisibilityChange);
 
-  const reduceMotion = prefersReducedMotion();
+  let reduceMotion = prefersReducedMotion();
+  const reduceMotionSub = onReducedMotionChange(v => { reduceMotion = v; });
 
   if (reduceMotion && N) {
     const SETTLE_DT = 0.05;
@@ -1109,6 +1110,7 @@ const btns = document.querySelectorAll('.pm-jumplist button');
       stopHiddenVoices();
       timers.dispose();
       resize.dispose();
+      reduceMotionSub.dispose();
       orbitDrag?.dispose();
       wheelZoom?.dispose();
       touchGuard?.dispose();

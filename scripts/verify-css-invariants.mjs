@@ -1,4 +1,5 @@
-import { readFileSync, readdirSync } from 'node:fs';
+import { readFileSync } from 'node:fs';
+import { projectFiles } from './project-files.mjs';
 import { SCENES } from '../src/scenes/registry.js';
 import { luminance } from '../src/utils/contrast.js';
 import { SCENE_ACCENT, channels } from '../src/scenes/accents.js';
@@ -12,7 +13,7 @@ const ROOT = new URL('../', import.meta.url);
 function stylesheets() {
   const out = [];
   for (const top of ['styles', 'src']) {
-    for (const rel of readdirSync(new URL(`${top}/`, ROOT), { recursive: true })) {
+    for (const rel of projectFiles(ROOT, `${top}/`, { recursive: true })) {
       if (rel.endsWith('.css')) out.push([`${top}/${rel}`, new URL(`${top}/${rel}`, ROOT)]);
     }
   }
