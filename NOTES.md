@@ -3539,3 +3539,12 @@ stale styles/euphonia.css; they now list through git, tracked or new, never
 ignored. A planted copy fails the old gate and passes the new; a new sheet
 is still caught; a test holds it. A drag also ends on touchcancel, and the
 orientation timer that could outlive its scene is gone.
+
+### 7.14.4 — The Holy See
+
+**Release 2026-12-06.** The Setting's Powers and Factions gains the Holy
+See, Rome as a court among courts, and the State of the World's Rome line
+now points to it. At the Table's excommunication closes every door that
+church has licensed. The Venice Job's Holy Office remembers the 1606
+interdict, and the book runs to 22 pages from 21. Both covers are redrawn
+from the new books on Drive; the borders moved only their book hash.
