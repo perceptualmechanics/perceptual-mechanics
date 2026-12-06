@@ -1,55 +1,55 @@
 {
   "about": "Each book on the shelf: its cover, the first page of its PDF drawn by scripts/euphonia-covers.mjs, and its page count and size in bytes, read from the PDF that is on Drive (its sha256, as build-stamps.json records it), built from the released master.",
-  "master": "9fb605e75bcf0fc6308943bcf0884d247b6aa110afe566cf5f3c5d4a08c119b6",
+  "master": "27be55ca32bbeaddfd3e97c79c3ef95b149048e65c8d81ad9e3481c7c7000df8",
   "books": {
     "Euphonia - A First Look.pdf": {
       "cover": "euphonia/covers/a-first-look-587f968f.avif",
       "pages": 56,
       "bytes": 4425761,
       "sha256": "587f968f2e4fdd629318d9540de551ee35d1a5a87277d236ab6df10102a2c50c",
-      "built": "2026-12-02T19:10:24-05:00"
+      "built": "2026-12-06T10:49:50-05:00"
     },
     "Euphonia - The Setting.pdf": {
-      "cover": "euphonia/covers/the-setting-faf2ea8a.avif",
+      "cover": "euphonia/covers/the-setting-9fb93200.avif",
       "pages": 298,
-      "bytes": 21823494,
-      "sha256": "faf2ea8a46fa054e8c01791d3c3b26cd6566a18a19db68906348d819c4dec856",
-      "built": "2026-12-02T19:08:16-05:00"
+      "bytes": 21825354,
+      "sha256": "9fb932000c96f7638bbc729ffc6c3ae18c574b6949099f9e251a7fca24277f23",
+      "built": "2026-12-06T10:47:38-05:00"
     },
     "Euphonia - The Classes.pdf": {
       "cover": "euphonia/covers/the-classes-391d3a89.avif",
       "pages": 212,
       "bytes": 16301590,
       "sha256": "391d3a892c6600100db1d33cd971af1833ec97dc3b6c9b5430a5ef9f32fced52",
-      "built": "2026-12-02T19:09:01-05:00"
+      "built": "2026-12-06T10:48:24-05:00"
     },
     "Euphonia - Life on the Border.pdf": {
       "cover": "euphonia/covers/life-on-the-border-309e6e2c.avif",
       "pages": 85,
       "bytes": 5795207,
       "sha256": "309e6e2c49eead33932fc413b6167d6ca9128726454d1dfd02ee80268e8446b6",
-      "built": "2026-12-02T19:09:29-05:00"
+      "built": "2026-12-06T10:48:52-05:00"
     },
     "Euphonia - The Venice Job.pdf": {
-      "cover": "euphonia/covers/the-venice-job-eea2bebc.avif",
-      "pages": 21,
-      "bytes": 2665930,
-      "sha256": "eea2bebcf596dd9b8c6d71efbab8205d307aa9e21de2aadc5888c9969f7b6791",
-      "built": "2026-12-02T19:09:51-05:00"
+      "cover": "euphonia/covers/the-venice-job-fb39fe6c.avif",
+      "pages": 22,
+      "bytes": 2664363,
+      "sha256": "fb39fe6c2636939ae0672ffda704de2b889430d464bc66ea52a524bbfa708956",
+      "built": "2026-12-06T10:49:16-05:00"
     },
     "Euphonia - The Night the Hunt Came.pdf": {
       "cover": "euphonia/covers/the-night-the-hunt-came-3147b4f1.avif",
       "pages": 24,
       "bytes": 3608230,
       "sha256": "3147b4f1ba82226a0dc00d78939ceaff38da99a81bc09ed03d4dd713c4fcc96e",
-      "built": "2026-12-02T19:09:59-05:00"
+      "built": "2026-12-06T10:49:24-05:00"
     },
     "Euphonia - A Player's Companion.pdf": {
       "cover": "euphonia/covers/a-players-companion-3d773d1b.avif",
       "pages": 49,
       "bytes": 3722653,
       "sha256": "3d773d1bcaae87dd740c3e0b395eb585fe8c41719c19ca5b1ac928188267e81f",
-      "built": "2026-12-02T19:09:42-05:00"
+      "built": "2026-12-06T10:49:06-05:00"
     }
   }
 }
