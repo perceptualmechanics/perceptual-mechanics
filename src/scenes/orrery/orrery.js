@@ -1,8 +1,9 @@
 import * as THREE from 'three';
-import { bindOrbitDrag, bindWheelZoom, bindGuardedResize, prefersReducedMotion, onReducedMotionChange, createPanelCloser, createJumpList, mountClippedPreviewCanvas, bindTapVsDrag, parseHTML, claimContainer, disposeSceneGraph, manageRenderer, createFrameClock, trackTimers,
+import { bindOrbitDrag, bindWheelZoom, bindGuardedResize, prefersReducedMotion, onReducedMotionChange, createPanelCloser, createJumpList, bindTapVsDrag, parseHTML, claimContainer, disposeSceneGraph, createFrameClock, trackTimers,
   sceneTemplate,
   sceneChromeRoot,
 } from '../../utils/sceneKit.js';
+import { mountSceneRenderer } from '../../utils/sceneRenderer.js';
 import './orrery.css';
 import orreryHtml from './orrery.html?raw';
 import { ORRERY } from './orrery.text.js';
@@ -1644,7 +1645,7 @@ function createFirstPersonRig({ container, camera, renderer, colliders, wallLimi
   const velocity = new THREE.Vector2();
   const forward3 = new THREE.Vector3();
   const moveDir = new THREE.Vector2();
-  const canvasEl = renderer.domElement;
+  const canvasEl = renderer.canvas;
 
   const move = { forward: false, back: false, left: false, right: false };
 
@@ -1846,17 +1847,14 @@ export function createOrrery(container, { preview = false } = {}) {
     camera.lookAt(0, -0.15, 0);
   }
 
-  const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
   let animId = null;
-  const managedRenderer = manageRenderer(renderer, {
+  const renderer = mountSceneRenderer(container, {
     preview,
+    clearColor: 0x0a0704,
+    clearAlpha: 1,
     onLost: () => { cancelAnimationFrame(animId); animId = null; },
   });
   renderer.setSize(w, h);
-  renderer.setClearColor(0x0a0704, 1);
-  renderer.domElement.setAttribute('aria-hidden', 'true');
-  const clippedPreview = preview ? mountClippedPreviewCanvas(container, renderer) : null;
-  if (!preview) container.appendChild(renderer.domElement);
 
   const claim = preview ? null : claimContainer(container, {
     position: 'relative', overflow: 'hidden', cursor: 'none', tabIndex: -1,
@@ -2322,7 +2320,6 @@ export function createOrrery(container, { preview = false } = {}) {
     }
 
     renderer.render(scene, camera);
-    clippedPreview?.blit();
   }
   if (reduceMotion) orrery.hitTarget.scale.setScalar(1.0);
   animate();
@@ -2331,7 +2328,6 @@ export function createOrrery(container, { preview = false } = {}) {
     camera.aspect = w / h;
     camera.updateProjectionMatrix();
     renderer.setSize(w, h);
-    managedRenderer.applyPixelRatio();
   });
 
   return {
@@ -2363,9 +2359,8 @@ export function createOrrery(container, { preview = false } = {}) {
         container.removeEventListener('click', onContainerClick);
       }
       if (posterAudioPromise) posterAudioPromise.then(pa => pa.dispose());
-      clippedPreview?.dispose();
       disposeSceneGraph(scene);
-      managedRenderer.dispose();
+      renderer.dispose();
       if (panel) panel.remove();
       if (hint) hint.remove();
       if (vignette) vignette.remove();

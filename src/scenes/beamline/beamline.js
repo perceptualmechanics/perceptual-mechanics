@@ -2,9 +2,10 @@ import * as THREE from 'three';
 import { mergeGeometries } from 'three/examples/jsm/utils/BufferGeometryUtils.js';
 import {
   bindOrbitDrag, bindWheelZoom, bindGuardedResize, prefersReducedMotion, onReducedMotionChange,
-  mountClippedPreviewCanvas, parseHTML, claimContainer, manageRenderer,
+  parseHTML, claimContainer,
   createFrameClock, trackTimers, sceneTemplate, sceneChromeRoot,
 } from '../../utils/sceneKit.js';
+import { mountSceneRenderer } from '../../utils/sceneRenderer.js';
 import './beamline.css';
 import beamlineHtml from './beamline.html?raw';
 import { mulberry32, hashSeed } from '../../utils/prng.js';
@@ -587,13 +588,8 @@ export function createBeamline(container, { preview = false } = {}) {
   }
   updateCamera();
 
-  const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
-  const managedRenderer = manageRenderer(renderer, { preview });
+  const renderer = mountSceneRenderer(container, { preview, clearColor: 0x00020a, clearAlpha: 1 });
   renderer.setSize(w, h);
-  renderer.setClearColor(0x00020a, 1);
-  renderer.domElement.setAttribute('aria-hidden', 'true');
-  if (!preview) container.appendChild(renderer.domElement);
-  const clippedPreview = preview ? mountClippedPreviewCanvas(container, renderer) : null;
 
   const containerClaim = !preview ? claimContainer(container) : null;
 
@@ -1242,7 +1238,6 @@ export function createBeamline(container, { preview = false } = {}) {
     ringGlow.needsUpdate = true;
 
     renderer.render(scene, camera);
-    clippedPreview?.blit();
   }
 
   animate();
@@ -1250,7 +1245,6 @@ export function createBeamline(container, { preview = false } = {}) {
   const resize = bindGuardedResize(container, (nw, nh) => {
     camera.aspect = nw / nh;
     camera.updateProjectionMatrix();
-    managedRenderer.applyPixelRatio();
     renderer.setSize(nw, nh);
   });
 
@@ -1277,7 +1271,6 @@ export function createBeamline(container, { preview = false } = {}) {
       orbitDrag?.dispose();
       wheelZoom?.dispose();
       timers.dispose();
-      clippedPreview?.dispose();
 
       skyGeo.dispose(); skyMat.dispose(); skyTex.dispose();
       rails.forEach(r => { r.geo.dispose(); r.mat.dispose(); r.map?.dispose(); });
@@ -1306,7 +1299,7 @@ export function createBeamline(container, { preview = false } = {}) {
 
       title?.remove();
       hint?.remove();
-      managedRenderer.dispose();
+      renderer.dispose();
       containerClaim?.restore();
     },
   };

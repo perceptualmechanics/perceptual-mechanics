@@ -4,9 +4,10 @@ import { getOutboundLinks, getInboundLinks } from '../../links.js';
 import { SCENE_ACCENT } from '../accents.js';
 import { luminance, ratio } from '../../utils/contrast.js';
 import {
-  bindOrbitDrag, bindWheelZoom, bindGuardedResize, bindTapVsDrag, prefersReducedMotion, onReducedMotionChange, createPanelCloser, escapeHtml, parseHTML, wireCrossLinks, formatInboundNote, setPanelSide, clickedLeftHalf, claimContainer, disposeSceneGraph, manageRenderer, createFrameClock, trackTimers, sceneTemplate,
+  bindOrbitDrag, bindWheelZoom, bindGuardedResize, bindTapVsDrag, prefersReducedMotion, onReducedMotionChange, createPanelCloser, escapeHtml, parseHTML, wireCrossLinks, formatInboundNote, setPanelSide, clickedLeftHalf, claimContainer, disposeSceneGraph, createFrameClock, trackTimers, sceneTemplate,
   sceneChromeRoot,
 } from '../../utils/sceneKit.js';
+import { mountSceneRenderer } from '../../utils/sceneRenderer.js';
 import './library.css';
 import libraryHtml from './library.html?raw';
 
@@ -844,15 +845,13 @@ export function createLibrary(container, { preview = false, initialPieceId = nul
   const VOID_COLOR = 0x120d08;
   scene.fog = new THREE.Fog(VOID_COLOR, 18, 56);
 
-  const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
-  renderer.setSize(w, h);
-  renderer.setClearColor(VOID_COLOR, 1);
-  renderer.domElement.setAttribute('aria-hidden', 'true');
-  container.appendChild(renderer.domElement);
-  const managed = manageRenderer(renderer, {
+  const renderer = mountSceneRenderer(container, {
     preview,
+    clearColor: VOID_COLOR,
+    clearAlpha: 1,
     onLost: () => { cancelAnimationFrame(animId); animId = null; },
   });
+  renderer.setSize(w, h);
 
   const root = new THREE.Group();
   scene.add(root);
@@ -1239,7 +1238,6 @@ export function createLibrary(container, { preview = false, initialPieceId = nul
     camera.aspect = nw / nh;
     camera.updateProjectionMatrix();
     renderer.setSize(nw, nh);
-    managed.applyPixelRatio();
     const zoomRatio = camDist / baseDist;
     recomputeZoomRange();
     camDist = Math.max(minDist, Math.min(maxDist, baseDist * zoomRatio));
@@ -1282,7 +1280,7 @@ export function createLibrary(container, { preview = false, initialPieceId = nul
       if (onContainerMouseEnter) container.removeEventListener('mouseenter', onContainerMouseEnter);
       if (onWindowScroll) window.removeEventListener('scroll', onWindowScroll);
       disposeSceneGraph(root);
-      managed.dispose();
+      renderer.dispose();
       claim?.restore();
       if (hint) hint.remove();
       if (panel) panel.remove();

@@ -1,11 +1,12 @@
 import * as THREE from 'three';
 import {
   bindOrbitDrag, bindWheelZoom, bindGuardedResize, prefersReducedMotion,
-  createJumpList, bindTapVsDrag, mountClippedPreviewCanvas, parseHTML,
-  claimContainer, manageRenderer, createFrameClock,
+  createJumpList, bindTapVsDrag, parseHTML,
+  claimContainer, createFrameClock,
   bindPersistedSoundToggle, onReducedMotionChange, sceneTemplate,
   sceneChromeRoot,
 } from '../../utils/sceneKit.js';
+import { mountSceneRenderer } from '../../utils/sceneRenderer.js';
 import './psyshell.css';
 import psyshellHtml from './psyshell.html?raw';
 import { FILAPIXEL_COUNT } from './psyshell.count.js';
@@ -149,16 +150,11 @@ export function createPsyshell(container, { preview = false } = {}) {
     placeCamera();
   }
 
-  const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: false });
-  const managedRenderer = manageRenderer(renderer, { preview });
+  const renderer = mountSceneRenderer(container, { preview, alpha: false });
   renderer.setSize(w, h);
-  renderer.domElement.setAttribute('aria-hidden', 'true');
-  renderer.domElement.style.width = '100%';
-  renderer.domElement.style.height = '100%';
-  renderer.domElement.style.display = 'block';
-
-  const previewCanvas = preview ? mountClippedPreviewCanvas(container, renderer) : null;
-  if (!preview) container.appendChild(renderer.domElement);
+  renderer.canvas.style.width = '100%';
+  renderer.canvas.style.height = '100%';
+  renderer.canvas.style.display = 'block';
 
   const containerClaim = !preview ? claimContainer(container, { cursor: 'crosshair' }) : null;
   const clock = createFrameClock();
@@ -720,7 +716,7 @@ export function createPsyshell(container, { preview = false } = {}) {
   function onClick(ev) {
     if (touchGuard?.consume()) return;
     if (ev.target.closest?.('.pm-jumplist, .psyshell-sound-toggle')) return;
-    const rect = renderer.domElement.getBoundingClientRect();
+    const rect = renderer.canvas.getBoundingClientRect();
     if (!rect.width || !rect.height) return;
     ndc.x = ((ev.clientX - rect.left) / rect.width) * 2 - 1;
     ndc.y = -((ev.clientY - rect.top) / rect.height) * 2 + 1;
@@ -804,7 +800,6 @@ export function createPsyshell(container, { preview = false } = {}) {
   resizeCtl = bindGuardedResize(container, (cw, ch) => {
     camera.aspect = cw / ch;
     camera.updateProjectionMatrix();
-    managedRenderer.applyPixelRatio();
     renderer.setSize(cw, ch);
     relayout();
   });
@@ -830,7 +825,6 @@ export function createPsyshell(container, { preview = false } = {}) {
       levelsDirty = reads.length > 0 || transmitting || ambient.length > 0;
     }
     renderer.render(scene, camera);
-    previewCanvas?.blit();
   }
 
   relayout();
@@ -880,8 +874,7 @@ export function createPsyshell(container, { preview = false } = {}) {
       stemGeo.dispose(); nubGeo.dispose(); stemMat.dispose(); nubMat.dispose();
       stems.dispose(); nubs.dispose();
       nearWeb.geo.dispose(); farWeb.geo.dispose(); nearMat.dispose(); farMat.dispose();
-      previewCanvas?.dispose();
-      managedRenderer.dispose();
+      renderer.dispose();
       containerClaim?.restore();
     },
   };

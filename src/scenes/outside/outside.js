@@ -1,10 +1,11 @@
 import * as THREE from 'three';
 import {
   bindOrbitDrag, bindWheelZoom, bindGuardedResize, bindTapVsDrag,
-  prefersReducedMotion, onReducedMotionChange, breathePhase, parseHTML, mountClippedPreviewCanvas, createJumpList,
-  bindPersistedSoundToggle, manageRenderer, createFrameClock, trackTimers, sceneTemplate,
+  prefersReducedMotion, onReducedMotionChange, breathePhase, parseHTML, createJumpList,
+  bindPersistedSoundToggle, createFrameClock, trackTimers, sceneTemplate,
   sceneChromeRoot, HIDDEN_LOOKAHEAD,
 } from '../../utils/sceneKit.js';
+import { mountSceneRenderer } from '../../utils/sceneRenderer.js';
 import { POWER_SOURCES, CENTER_ORIGINS, NEWEST_ORIGINS } from './outside.text.js';
 import outsideHtml from './outside.html?raw';
 import './outside.css';
@@ -158,13 +159,8 @@ export function createOutside(container, { preview = false, initialPieceId = nul
   }
   updateCameraPosition();
 
-  const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
-  const managedRenderer = manageRenderer(renderer, { preview });
+  const renderer = mountSceneRenderer(container, { preview, clearColor: 0x000000, clearAlpha: 1 });
   renderer.setSize(w0, h0);
-  renderer.setClearColor(0x000000, 1);
-  renderer.domElement.setAttribute('aria-hidden', 'true');
-  const clippedPreview = preview ? mountClippedPreviewCanvas(container, renderer) : null;
-  if (!preview) container.appendChild(renderer.domElement);
 
   scene.add(new THREE.HemisphereLight(0x6a4fd8, 0x0a0510, 0.7));
   scene.add(new THREE.AmbientLight(0x2a1f45, 0.6));
@@ -906,7 +902,6 @@ export function createOutside(container, { preview = false, initialPieceId = nul
     });
 
     renderer.render(scene, camera);
-    clippedPreview?.blit();
   }
   animate();
 
@@ -926,7 +921,6 @@ export function createOutside(container, { preview = false, initialPieceId = nul
     camera.aspect = nw / nh;
     camera.updateProjectionMatrix();
     renderer.setSize(nw, nh);
-    managedRenderer.applyPixelRatio();
   });
 
   return {
@@ -954,8 +948,7 @@ export function createOutside(container, { preview = false, initialPieceId = nul
       if (onPointerMove) container.removeEventListener('pointermove', onPointerMove);
       if (onPointerLeave) container.removeEventListener('pointerleave', onPointerLeave);
       soundToggle.dispose();
-      managedRenderer.dispose();
-      clippedPreview?.dispose();
+      renderer.dispose();
       starGeo.dispose(); starMat.dispose();
       nebula.geo.dispose(); nebula.mat.dispose();
       curtainPlanes.forEach(cp => { cp.geo.dispose(); cp.mat.dispose(); cp.tex.dispose(); scene.remove(cp.mesh); });

@@ -3564,3 +3564,24 @@ longest frame while the landing starts, in Chrome at 1440x900@2: 250 ms to
 Firefox: 517 to 108 and 318 to 100. Every tile is drawn sooner, and once
 running the previews hold their frame rate as before (16.7 ms in Chrome,
 8.3 ms in Firefox on this 120 Hz display).
+
+### 7.14.6 — One context for the landing
+
+**Safari no longer blanks landing tiles after a few scenes.** Safari allows a
+page 16 WebGL contexts and goes on counting a released one until it is
+collected, and the landing held ten, one per preview. After about six scene
+visits Safari began dropping the oldest, and tiles came back blank: in
+Playwright's WebKit at 390x844@3, 3 runs in 5 on the live site, and 8 in 8
+against the old build locally (20 visits each), losing a tile every time.
+Every three.js preview now draws through one shared renderer
+(`src/utils/sceneRenderer.js`), each in its corner of the shared buffer,
+copied clipped onto its own tile; Apollo keeps its own WebGL2 context, since
+drawn in 2D its preview cost Firefox 0.9 ms more a frame. The landing holds
+2 contexts, not 10, and the same runs came out clean 8 in 8 at 20 visits and
+8 in 8 at 30. A lost shared context is replaced and the tiles draw on
+(forced in Chrome). Psyshell, sphere and butterfly draw pixel for pixel as
+before; the rest match by eye. The longest frame while the landing starts,
+Chrome at 1440x900@2: 150 ms to 67. Once running, Chrome's script per frame
+3.3 ms to 3.0, Firefox's 2.92 to 3.02; at 390x844@3 unchanged. All nine
+scenes, dragged open, hold 16.7 ms in both, as before. A browser test counts
+the landing's contexts and fails on the old build (9 where 1 is right).

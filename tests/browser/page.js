@@ -31,8 +31,9 @@ const AXE = readFileSync(createRequire(import.meta.url).resolve('axe-core/axe.mi
 // default a connection attaches to every page in the browser, and when it
 // detaches Chrome clears the emulation it may have touched there: under a
 // full run, other tests' comings and goings reset a page's emulated print
-// medium mid-test.
-export async function open(path, size, { media = [], storage = {} } = {}) {
+// medium mid-test. `before` is a function run in the page ahead of its own
+// scripts, on every load.
+export async function open(path, size, { media = [], storage = {}, before } = {}) {
   let mine;
   const chrome = await puppeteer.connect({ browserWSEndpoint: inject('chrome'), targetFilter: t => t.type() === 'browser' || (mine !== undefined && t.browserContext()?.id === mine) });
   const context = await chrome.createBrowserContext();
@@ -46,6 +47,7 @@ export async function open(path, size, { media = [], storage = {} } = {}) {
   if (Object.keys(storage).length) await page.evaluateOnNewDocument(entries => {
     for (const [key, value] of Object.entries(entries)) localStorage.setItem(key, value);
   }, storage);
+  if (before) await page.evaluateOnNewDocument(before);
   await page.goto(inject('origin') + path, { waitUntil: 'load' });
   return { page, errors, close: async () => { await context.close(); await chrome.disconnect(); } };
 }

@@ -30,4 +30,41 @@ describe.each([['phone', PHONE], ['desktop', DESKTOP]])('the landing on a %s', (
       expect(errors).toEqual([]);
     } finally { await close(); }
   });
+
+  // Safari allows a page 16 WebGL contexts and goes on counting released ones
+  // until they are collected; with a context per preview, a few scene visits
+  // filled it and tiles came back blank (7.14.6). Apollo's preview draws in
+  // raw WebGL2 and keeps its own, inside its tile.
+  test('its three.js previews share one WebGL context', async () => {
+    const { page, errors, close } = await open('/', size, {
+      before: () => {
+        window.contexts = [];
+        const getContext = HTMLCanvasElement.prototype.getContext;
+        HTMLCanvasElement.prototype.getContext = function (type, ...rest) {
+          const made = getContext.call(this, type, ...rest);
+          if (made && type.startsWith('webgl') && !window.contexts.includes(this)) window.contexts.push(this);
+          return made;
+        };
+        // The tiles that draw from an off-page WebGL canvas: the shared one's.
+        window.sharers = new Set();
+        const drawImage = CanvasRenderingContext2D.prototype.drawImage;
+        CanvasRenderingContext2D.prototype.drawImage = function (source, ...rest) {
+          if (window.contexts.includes(source) && !source.isConnected) window.sharers.add(this.canvas);
+          return drawImage.call(this, source, ...rest);
+        };
+      },
+    });
+    try {
+      await page.evaluate(TILES);
+      await page.waitForFunction(() => window.tiles().every(t => t.where === 'far' || t.made), { timeout: 30_000 });
+      const got = await page.evaluate(() => ({
+        sharers: window.sharers.size,
+        contexts: window.contexts.filter(c => !c.closest('#preview-apollo')).length,
+      }));
+      // At least two tiles drawing, or sharing would go unchecked.
+      expect(got.sharers).toBeGreaterThanOrEqual(2);
+      expect(got.contexts).toBe(1);
+      expect(errors).toEqual([]);
+    } finally { await close(); }
+  });
 });

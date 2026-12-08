@@ -110,40 +110,6 @@ export function prefersReducedMotion() {
     && window.matchMedia?.('(prefers-reduced-motion: reduce)').matches === true;
 }
 
-export function mountClippedPreviewCanvas(container, renderer) {
-  const display = document.createElement('canvas');
-  display.setAttribute('aria-hidden', 'true');
-  display.style.width = '100%';
-  display.style.height = '100%';
-  display.style.display = 'block';
-  display.dataset.blits = '0';
-  container.appendChild(display);
-  const ctx = display.getContext('2d');
-
-  let blits = 0;
-
-  return {
-    blit() {
-      const src = renderer.domElement;
-      const w = src.width, h = src.height;
-      if (!w || !h) return;
-      if (display.width !== w) display.width = w;
-      if (display.height !== h) display.height = h;
-      ctx.save();
-      ctx.clearRect(0, 0, w, h);
-      ctx.beginPath();
-      ctx.ellipse(w / 2, h / 2, w / 2, h / 2, 0, 0, Math.PI * 2);
-      ctx.clip();
-      ctx.drawImage(src, 0, 0, w, h);
-      ctx.restore();
-      blits++;
-      if ((blits & (blits - 1)) === 0) display.dataset.blits = String(blits);
-    },
-    get blits() { return blits; },
-    dispose() { display.remove(); },
-  };
-}
-
 export function bindTapVsDrag(container) {
   let moved = false;
   const onTouchStart = () => { moved = false; };
@@ -444,34 +410,4 @@ export function disposeSceneGraph(root) {
     else disposeMaterial(m);
   });
   root.clear?.();
-}
-
-// A landing tile is under 450 CSS pixels, and on desktop every tile draws at once.
-const PREVIEW_MAX_PIXEL_RATIO = 1.5;
-
-export function manageRenderer(renderer, { maxPixelRatio = 2, preview = false, onLost } = {}) {
-  const canvas = renderer.domElement;
-  const cap = preview ? Math.min(maxPixelRatio, PREVIEW_MAX_PIXEL_RATIO) : maxPixelRatio;
-  // Setting the ratio resizes the drawing buffer, so only when it changes.
-  const applyPixelRatio = () => {
-    const ratio = Math.min(cap, window.devicePixelRatio || 1);
-    if (ratio !== renderer.getPixelRatio()) renderer.setPixelRatio(ratio);
-  };
-  applyPixelRatio();
-
-  const onContextLost = e => {
-    e.preventDefault();
-    onLost?.();
-  };
-  canvas.addEventListener('webglcontextlost', onContextLost);
-
-  return {
-    applyPixelRatio,
-    dispose() {
-      canvas.removeEventListener('webglcontextlost', onContextLost);
-      renderer.dispose();
-      renderer.forceContextLoss?.();
-      canvas.remove();
-    },
-  };
 }

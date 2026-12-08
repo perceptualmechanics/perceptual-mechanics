@@ -1,9 +1,10 @@
 import * as THREE from 'three';
 import {
   bindOrbitDrag, bindWheelZoom, bindGuardedResize, prefersReducedMotion, onReducedMotionChange, parseHTML,
-  claimContainer, manageRenderer, trackTimers, createFrameClock, sceneTemplate,
+  claimContainer, trackTimers, createFrameClock, sceneTemplate,
   sceneChromeRoot,
 } from '../../utils/sceneKit.js';
+import { mountSceneRenderer } from '../../utils/sceneRenderer.js';
 import { BUTTERFLY } from './butterfly.text.js';
 import { ringTrail, pushPoint, trailWindow, trailWrites } from './butterfly.trail.js';
 import { TRAJECTORIES as STARTS } from './butterfly.trajectories.js';
@@ -54,15 +55,11 @@ export function createButterfly(container, { preview = false } = {}) {
   camera.position.set(preview ? 5 : 40, preview ? 15 : 35, preview ? 65 : 130);
   camera.lookAt(0, preview ? 5 : 0, 0);
 
-  const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
-  const managedRenderer = manageRenderer(renderer, { preview });
+  const renderer = mountSceneRenderer(container, { preview });
   renderer.setSize(w, h);
-  renderer.setClearColor(0x000000, 0);
-  renderer.domElement.setAttribute('aria-hidden', 'true');
-  renderer.domElement.style.width  = '100%';
-  renderer.domElement.style.height = '100%';
-  renderer.domElement.style.display = 'block';
-  container.appendChild(renderer.domElement);
+  renderer.canvas.style.width  = '100%';
+  renderer.canvas.style.height = '100%';
+  renderer.canvas.style.display = 'block';
 
   const containerClaim = !preview ? claimContainer(container) : null;
 
@@ -352,7 +349,6 @@ export function createButterfly(container, { preview = false } = {}) {
   const resizeCtl = bindGuardedResize(container, (w, h) => {
     camera.aspect = w / h;
     camera.updateProjectionMatrix();
-    managedRenderer.applyPixelRatio();
     renderer.setSize(w, h);
   });
 
@@ -497,7 +493,7 @@ export function createButterfly(container, { preview = false } = {}) {
       spriteGeo?.dispose();
       spriteMat?.dispose();
       symbolAtlasTex?.dispose();
-      managedRenderer.dispose();
+      renderer.dispose();
       containerClaim?.restore();
     }
   };

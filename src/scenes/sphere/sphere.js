@@ -1,10 +1,11 @@
 import * as THREE from 'three';
 import { CSS2DRenderer, CSS2DObject } from 'three/examples/jsm/renderers/CSS2DRenderer.js';
 import { getOutboundLinks, getInboundLinks } from '../../links.js';
-import { bindOrbitDrag, bindWheelZoom, bindGuardedResize, prefersReducedMotion, onReducedMotionChange, createPanelCloser, createJumpList, bindTapVsDrag, parseHTML, wireCrossLinks, formatInboundNote, setPanelSide, clickedLeftHalf, claimContainer, manageRenderer, trackTimers, createFrameClock,
+import { bindOrbitDrag, bindWheelZoom, bindGuardedResize, prefersReducedMotion, onReducedMotionChange, createPanelCloser, createJumpList, bindTapVsDrag, parseHTML, wireCrossLinks, formatInboundNote, setPanelSide, clickedLeftHalf, claimContainer, trackTimers, createFrameClock,
   sceneTemplate,
   sceneChromeRoot,
 } from '../../utils/sceneKit.js';
+import { mountSceneRenderer } from '../../utils/sceneRenderer.js';
 import { stripHtml } from '../../utils/resonanceExcerpts.js';
 import sphereHtml from './sphere.html?raw';
 import './sphere.css';
@@ -17,14 +18,11 @@ export function createSphere(container, { preview = false, initialPieceId = null
   const camera = new THREE.PerspectiveCamera(45, w / h, 0.1, 100);
   camera.position.z = preview ? 5.5 : 3.8;
 
-  const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
-  const managedRenderer = manageRenderer(renderer, {
+  const renderer = mountSceneRenderer(container, {
     preview,
     onLost: () => { cancelAnimationFrame(animId); animId = 0; },
   });
   renderer.setSize(w, h);
-  renderer.domElement.setAttribute('aria-hidden', 'true'); // visual only
-  container.appendChild(renderer.domElement);
 
   const claim = preview ? null : claimContainer(container, { tabIndex: -1 });
 
@@ -347,7 +345,6 @@ export function createSphere(container, { preview = false, initialPieceId = null
     camera.aspect = nw / nh;
     camera.updateProjectionMatrix();
     renderer.setSize(nw, nh);
-    managedRenderer.applyPixelRatio();
     if (labelRenderer) labelRenderer.setSize(nw, nh);
   });
   resize.trigger();
@@ -447,7 +444,7 @@ export function createSphere(container, { preview = false, initialPieceId = null
       if (labelRenderer) labelRenderer.domElement.remove();
       if (panel) panel.remove();
       if (hint) hint.remove();
-      managedRenderer.dispose();
+      renderer.dispose();
       claim?.restore();
     }
   };

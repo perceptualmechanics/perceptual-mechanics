@@ -6,9 +6,10 @@ import {
   bindOrbitDrag, bindGuardedResize, bindTapVsDrag, prefersReducedMotion,
   onReducedMotionChange, createPanelCloser, createJumpList, escapeHtml,
   parseHTML, wireCrossLinks, formatInboundNote, setPanelSide, clickedLeftHalf,
-  claimContainer, createFrameClock, trackTimers, manageRenderer, disposeSceneGraph, sceneTemplate,
+  claimContainer, createFrameClock, trackTimers, disposeSceneGraph, sceneTemplate,
   sceneChromeRoot,
 } from '../../utils/sceneKit.js';
+import { mountSceneRenderer } from '../../utils/sceneRenderer.js';
 import './orbiter.css';
 import orbiterHtml from './orbiter.html?raw';
 
@@ -330,10 +331,11 @@ export function createOrbiter(container, { preview = false, initialPieceId = nul
   camera.position.set(0, 0.6, preview ? 4.2 : 5.2);
   camera.lookAt(0, 0, 0);
 
-  const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
   let contextLost = false;
-  const managedRenderer = manageRenderer(renderer, {
+  const renderer = mountSceneRenderer(container, {
     preview,
+    clearColor: 0x0a0714,
+    clearAlpha: 1,
     onLost: () => {
       contextLost = true;
       cancelAnimationFrame(animId);
@@ -341,9 +343,6 @@ export function createOrbiter(container, { preview = false, initialPieceId = nul
     },
   });
   renderer.setSize(w, h);
-  renderer.setClearColor(0x0a0714, 1);
-  renderer.domElement.setAttribute('aria-hidden', 'true');
-  container.appendChild(renderer.domElement);
 
   const claim = !preview ? claimContainer(container) : null;
 
@@ -701,7 +700,6 @@ export function createOrbiter(container, { preview = false, initialPieceId = nul
     camera.aspect = w / h;
     camera.updateProjectionMatrix();
     renderer.setSize(w, h);
-    managedRenderer.applyPixelRatio();
     needsRender = true; // a resized drawing buffer is blank until something draws into it
   });
 
@@ -720,7 +718,7 @@ export function createOrbiter(container, { preview = false, initialPieceId = nul
       if (onContainerPointerLeave) container.removeEventListener('pointerleave', onContainerPointerLeave);
       if (onContainerClick) container.removeEventListener('click', onContainerClick);
       disposeSceneGraph(scene);
-      managedRenderer.dispose();
+      renderer.dispose();
       if (title) title.remove();
       if (hint) hint.remove();
       if (panel) panel.remove();

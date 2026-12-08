@@ -2,10 +2,11 @@ import * as THREE from 'three';
 import {
   bindOrbitDrag, bindWheelZoom, bindGuardedResize, bindTapVsDrag,
   prefersReducedMotion, onReducedMotionChange, parseHTML, createJumpList, createPanelCloser, escapeHtml,
-  mountClippedPreviewCanvas, bindPersistedSoundToggle, setPanelSide, clickedLeftHalf,
-  manageRenderer, createFrameClock, trackTimers, sceneTemplate,
+  bindPersistedSoundToggle, setPanelSide, clickedLeftHalf,
+  createFrameClock, trackTimers, sceneTemplate,
   sceneChromeRoot, HIDDEN_LOOKAHEAD,
 } from '../../utils/sceneKit.js';
+import { mountSceneRenderer } from '../../utils/sceneRenderer.js';
 import { getApprovedResonances, getPendingResonances } from '../../resonances.js';
 import { navigateToPiece } from '../../utils/harmonicsEntry.js';
 import { SCENE_ACCENT } from '../accents.js';
@@ -216,13 +217,8 @@ export function createharmonics(container, { preview = false, initialPieceId = n
   scene.background = new THREE.Color(BG_COLOR);
 
   const camera = new THREE.PerspectiveCamera(46, w / h, 0.1, CAM_FAR);
-  const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
-  const managedRenderer = manageRenderer(renderer, { preview });
+  const renderer = mountSceneRenderer(container, { preview, clearColor: 0x000000, clearAlpha: 1 });
   renderer.setSize(w, h);
-  renderer.setClearColor(0x000000, 1);
-  renderer.domElement.setAttribute('aria-hidden', 'true');
-  const clippedPreview = preview ? mountClippedPreviewCanvas(container, renderer) : null;
-  if (!preview) container.appendChild(renderer.domElement);
 
 
   const starCount = preview ? 550 : 1600;
@@ -1081,7 +1077,6 @@ const btns = document.querySelectorAll('.pm-jumplist button');
     }
 
     renderer.render(scene, camera);
-    clippedPreview?.blit();
   }
   animate();
 
@@ -1089,7 +1084,6 @@ const btns = document.querySelectorAll('.pm-jumplist button');
     camera.aspect = nw / nh;
     camera.updateProjectionMatrix();
     renderer.setSize(nw, nh);
-    managedRenderer.applyPixelRatio();
   });
 
   return {
@@ -1122,8 +1116,7 @@ const btns = document.querySelectorAll('.pm-jumplist button');
       container.style.cursor = cursorBefore;
       if (onLeave) container.removeEventListener('pointerleave', onLeave);
       if (onClick) container.removeEventListener('click', onClick);
-      managedRenderer.dispose();
-      clippedPreview?.dispose();
+      renderer.dispose();
 
       starGeo.dispose(); starMat.dispose();
       galaxy.geo.dispose(); galaxy.mat.dispose();
