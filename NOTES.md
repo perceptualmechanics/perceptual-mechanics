@@ -3548,3 +3548,19 @@ now points to it. At the Table's excommunication closes every door that
 church has licensed. The Venice Job's Holy Office remembers the 1606
 interdict, and the book runs to 22 pages from 21. Both covers are redrawn
 from the new books on Drive; the borders moved only their book hash.
+
+### 7.14.5 — The landing starts lighter
+
+**The landing's worst stall is a third of what it was.** Safari's Timelines
+showed the tiles black for over two seconds on load, the page loaded at
+3.1 s and the CPU reached 92%, while every preview was made at once. The
+largest single cost was psyshell's web: each of its rounds joining the
+web's 218 pieces searched every point's twelve nearest again, though the
+points never move. They are found once now, and the web comes out byte for
+byte the same (143 ms in Node, 42 now). Previews are also made one at a
+time, nearest tile first, each after the page has painted the last. The
+longest frame while the landing starts, in Chrome at 1440x900@2: 250 ms to
+83 (733 to 250 with the CPU slowed fourfold); at 390x844@3, 183 to 83. In
+Firefox: 517 to 108 and 318 to 100. Every tile is drawn sooner, and once
+running the previews hold their frame rate as before (16.7 ms in Chrome,
+8.3 ms in Firefox on this 120 Hz display).

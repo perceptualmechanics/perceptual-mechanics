@@ -351,9 +351,9 @@ const previewVisibility = 'IntersectionObserver' in window
   : null;
 
 // A preview is created the first time its tile comes within a screen of view.
-// On desktop the shelves end within a screen of the fold, so all of them start
-// at once; on a phone a shelf further down costs nothing until it is scrolled
-// toward.
+// On desktop the shelves end within a screen of the fold, so all of them are
+// due at once; on a phone a shelf further down costs nothing until it is
+// scrolled toward.
 async function createPreview(name, el) {
   try {
     const create = await loadSceneCreate(name);
@@ -365,13 +365,39 @@ async function createPreview(name, el) {
   syncPreviewPlayback();
 }
 
+// Due previews are made one at a time, the nearest tile first, each after the
+// page has painted the last: made together, a desktop's ten WebGL previews held
+// Safari's tiles black for over two seconds (7.14.4, Safari's Timelines: load
+// at 3.1 s, the CPU at 92%). Their modules still load in parallel as they fall
+// due; only the making waits its turn.
+const duePreviews = [];
+let makingPreviews = false;
+const afterNextPaint = () => new Promise(resolve => requestAnimationFrame(() => setTimeout(resolve)));
+
+function previewDue(name, el) {
+  prefetchScene(name);
+  duePreviews.push([name, el]);
+  if (!makingPreviews) makeDuePreviews();
+}
+
+async function makeDuePreviews() {
+  makingPreviews = true;
+  while (duePreviews.length) {
+    await afterNextPaint();
+    const top = ([, el]) => el.getBoundingClientRect().top;
+    duePreviews.sort((a, b) => top(a) - top(b));
+    await createPreview(...duePreviews.shift());
+  }
+  makingPreviews = false;
+}
+
 function initPreviews() {
   const entries = Object.keys(SCENES)
     .map(name => [name, document.getElementById(`preview-${name}`)])
     .filter(([, el]) => el);
 
   if (!('IntersectionObserver' in window)) {
-    for (const [name, el] of entries) createPreview(name, el);
+    for (const [name, el] of entries) previewDue(name, el);
     return;
   }
   const nameOf = new Map(entries.map(([name, el]) => [el, name]));
@@ -379,7 +405,7 @@ function initPreviews() {
     for (const entry of observed) {
       if (!entry.isIntersecting) continue;
       creator.unobserve(entry.target);
-      createPreview(nameOf.get(entry.target), entry.target);
+      previewDue(nameOf.get(entry.target), entry.target);
     }
   }, PREVIEW_NEAR);
   for (const [, el] of entries) creator.observe(el);

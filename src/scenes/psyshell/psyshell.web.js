@@ -99,20 +99,27 @@ function connectComponents(pos, tree, edges, total, stats) {
     stats.knnLargestShare = Math.max(...sizes.values()) / total;
   }
 
+  // Each point's K nearest, found once: the points and the tree never move, so
+  // every round would find the same ones. Searching afresh each round made the
+  // whole web 143 ms in Node, most of the landing preview's start; 42 ms now.
   const K = 12;
   const best = [];
   for (let b = 0; b < K; b++) best.push({ d: Infinity, j: -1 });
+  const nearJ = new Int32Array(total * K), nearD = new Float64Array(total * K);
+  for (let n = 0; n < total; n++) {
+    knnTree(pos, tree, 0, n, K, best);
+    for (let b = 0; b < K; b++) { nearJ[n * K + b] = best[b].j; nearD[n * K + b] = best[b].d; }
+  }
   const added = [];
   for (let round = 0; round < 24; round++) {
     const cheapest = new Map();   // component root → [d, a, b]
     for (let n = 0; n < total; n++) {
       const rn = find(n);
-      knnTree(pos, tree, 0, n, K, best);
-      for (let b = 0; b < K; b++) {
-        const j = best[b].j;
+      for (let b = n * K; b < (n + 1) * K; b++) {
+        const j = nearJ[b];
         if (j < 0 || find(j) === rn) continue;
         const cur = cheapest.get(rn);
-        if (!cur || best[b].d < cur[0]) cheapest.set(rn, [best[b].d, n, j]);
+        if (!cur || nearD[b] < cur[0]) cheapest.set(rn, [nearD[b], n, j]);
         break;
       }
     }
