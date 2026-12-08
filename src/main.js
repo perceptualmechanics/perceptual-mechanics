@@ -7,9 +7,12 @@ import 'virtual:scene-accents.css';
 // The counts the nav and the shelves are sized by, from the registry.
 import 'virtual:landing.css';
 
+// iCloud's conflict copies ("sphere 2.js") sit beside the scenes in a synced
+// checkout; built, a stale one breaks the build or ships as a stray chunk.
 const sceneModules = import.meta.glob([
   './scenes/*/*.js',
   '!./scenes/*/*.worklet.js',
+  '!./scenes/*/* [0-9]*.js',
 ]);
 function loadSceneModule(name) {
   const id = `./scenes/${name}/${name}.js`;

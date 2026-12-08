@@ -3585,3 +3585,16 @@ Chrome at 1440x900@2: 150 ms to 67. Once running, Chrome's script per frame
 3.3 ms to 3.0, Firefox's 2.92 to 3.02; at 390x844@3 unchanged. All nine
 scenes, dragged open, hold 16.7 ms in both, as before. A browser test counts
 the landing's contexts and fails on the old build (9 where 1 is right).
+
+### 7.14.7 — Conflict copies stay out of the build
+
+**The scene loader skips iCloud's "name 2.js" copies.** Its glob took every
+`.js` in a scene's folder, so a conflict copy was built too: while 7.14.6 was
+measured, copies importing a module the checkout didn't yet hold failed the
+build. A planted broken `sphere 2.js` fails the build without the guard and
+passes with it. A backstop only: the copies come from the checkout living in
+iCloud, and CI builds from git, which never has them.
+
+**One correction to 7.14.6.** After the forced context loss all nine shared
+previews drew on, 30 draws each in 500 ms, library among them; it only looked
+still because its preview shelf doesn't move.
