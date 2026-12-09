@@ -97,7 +97,8 @@ describe.each([['phone', PHONE], ['desktop', DESKTOP]])('the Reading on a %s', (
     await page.waitForSelector('.r-sheet');
     const before = await page.evaluate(() => location.pathname);
     await page.evaluate(() => [...document.querySelectorAll('.r-sheet a')].find(a => a.textContent === 'Who you could become').click());
-    await page.waitForFunction(() => document.querySelector('dialog.sheet-dialog[open] #sheet-dialog-title'));
+    // The sheet's own title is an h2; until it arrives, a line saying it's coming holds the id.
+    await page.waitForFunction(() => document.querySelector('dialog.sheet-dialog[open] h2#sheet-dialog-title'), { timeout: 20_000 });
     expect(await page.evaluate(() => location.pathname)).toBe(before);
     expect(await page.$eval('#sheet-dialog-title', h => h.textContent)).toContain(name);
     expect(await axe(page, 'dialog.sheet-dialog')).toEqual([]);
