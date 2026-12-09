@@ -3632,3 +3632,17 @@ stamps, PDFs and master with `git show` (`bookFile` in
 that fired on any edit of the master now fires only when the book has
 released past the pin. Seen failing first: pinning an older commit fails the
 gate, and a corrupt working `build-stamps.json` doesn't touch it.
+
+### 7.14.10 — Euphonia's pin asks first
+
+**`/euphonia/release.json` is no longer cached for two days.** It is the one
+JSON the build doesn't hash, and it fell to DreamHost's default
+`max-age=172800`. A cache on the way served the previous release's tag after
+the 7.14.9 deploy. `.htaccess` now gives unhashed JSON the scripts'
+`max-age=0, must-revalidate`; hashed JSON keeps its year by the rule after.
+The book's `endcheck.py` also fetches it with a query no cache has seen.
+
+**This pins `release-2026-12-09c`.** The book's exporter (v46) no longer
+writes the master's file time, so an unchanged book exports byte-identical
+data. Its master is `27be55ca`, unchanged. All 15 data files differ only in
+provenance: `modified` gone, `exporter_version` 46.
