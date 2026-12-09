@@ -1,9 +1,9 @@
 {
  "provenance": {
   "source": "Euphonia.md",
-  "master": "~/Documents/euphonia/Euphonia.md",
+  "master": "~/Code/euphonia/euphonia/Euphonia.md",
   "sha256": "27be55ca32bbeaddfd3e97c79c3ef95b149048e65c8d81ad9e3481c7c7000df8",
-  "modified": "2026-12-06T11:02:59-05:00",
+  "modified": "2026-12-09T12:15:46-05:00",
   "exporter": "class-kit/site_export.py",
   "exporter_version": 45,
   "rules": {

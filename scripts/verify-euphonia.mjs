@@ -1,15 +1,13 @@
-import { createHash } from 'node:crypto';
 import { existsSync, readdirSync, readFileSync } from 'node:fs';
-import { homedir } from 'node:os';
 import { join } from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { plain, blocks } from '../src/euphonia/euphonia.markdown.js';
 import { ABILITIES } from '../src/euphonia/euphonia.character.js';
 import { wheelOf } from '../src/euphonia/euphonia.wheel.js';
-import { RELEASE, releasedMaster, stampsBeside } from './euphonia-release.mjs';
+import { RELEASE, bookFile, releasedMaster, stampsAt } from './euphonia-release.mjs';
 import { DRAFT_NOTE, DRAFT_NOTE_HTML, HELP_URL } from './euphonia-draft-note.mjs';
 import { projectFiles } from './project-files.mjs';
-import { avifSize, bookDir, builtPdf, coverPixels, pdfPages, sha256 } from './euphonia-covers.mjs';
+import { avifSize, builtPdf, coverPixels, pdfPages, sha256 } from './euphonia-covers.mjs';
 
 const ROOT = new URL('../', import.meta.url);
 const read = rel => readFileSync(new URL(rel, ROOT), 'utf8');
@@ -32,10 +30,13 @@ export function euphoniaFiles() {
 
 export function euphoniaData() {
   const d = euphoniaFiles();
-  // The master is on Scott's machine and nowhere else, the deploy included.
-  const path = d.classes.provenance?.master?.replace(/^~(?=\/)/, homedir());
-  d.master = path && existsSync(path) ? { path, sha256: createHash('sha256').update(readFileSync(path)).digest('hex') } : null;
-  d.stamps = stampsBeside(d.release?.master);
+  // The book is on Scott's machine and nowhere else, the deploy included:
+  // the pinned commit's stamps and master, and the release the checkout's
+  // main has reached.
+  d.stamps = d.release && stampsAt(d.release.master, d.release.commit);
+  const master = d.stamps && bookFile(d.release.master, d.release.commit, 'Euphonia.md');
+  d.master = master && { text: master.toString('utf8'), sha256: sha256(master) };
+  d.newest = d.release && stampsAt(d.release.master, 'main')?.release?.tag;
   return d;
 }
 
@@ -76,7 +77,7 @@ export function verifyEuphonia(d = euphoniaData()) {
   });
   // From the released master, as pinned (scripts/euphonia-release.mjs); and
   // where the book's stamps are on this machine, the pin is theirs.
-  if (!/^[0-9a-f]{64}$/.test(d.release?.sha256 ?? '') || !d.release?.tag) fail('euphonia.release.json: no release (tag and master) pinned; run node scripts/euphonia-release.mjs');
+  if (!/^[0-9a-f]{64}$/.test(d.release?.sha256 ?? '') || !d.release?.tag || !/^[0-9a-f]{40}$/.test(d.release?.commit ?? '')) fail('euphonia.release.json: no release (tag, master and commit) pinned; run node scripts/euphonia-release.mjs');
   else {
     if (prov[0]?.sha256 !== d.release.sha256) fail(`the export is from master ${prov[0]?.sha256?.slice(0, 12)}…, not the released ${d.release.sha256.slice(0, 12)}…; export from the released master`);
     const released = d.stamps && releasedMaster(d.stamps);
@@ -89,12 +90,10 @@ export function verifyEuphonia(d = euphoniaData()) {
   try { new RegExp(d.rules.fey_type); } catch { fail('euphonia.rules.json: "fey_type" is not a pattern'); }
   const rulesHold = problemsFound.length === rulesFailures;
 
-  // Whether the master has moved on since this export. A warning, not a failure:
-  // a build in the middle of an edit is fine, and the deploy can't see the master.
-  if (typeof prov[0]?.master === 'string') {
-    if (!d.master) log.push(`euphonia: the master (${prov[0].master}) isn't on this machine, so whether it changed since the export isn't checked`);
-    else if (d.master.sha256 !== prov[0].sha256) warnings.push(`Euphonia.md has changed since this export (${prov[0].sha256?.slice(0, 12)}… → ${d.master.sha256.slice(0, 12)}…); run npm run euphonia:refresh to bring the site up to it`);
-  }
+  // Whether the book has released since this pin. A warning, not a failure:
+  // the site follows a release by a deliberate step, and the deploy can't see
+  // the book. Edits between releases are the book's own business.
+  if (d.newest && d.newest !== d.release?.tag) warnings.push(`the book has released ${d.newest} since ${d.release.tag}; run the site step of its PROCESS.md section 6`);
 
   // Nothing forbidden in what's shown, or in the record of what was withheld,
   // once there are rules to check it by.
@@ -302,7 +301,7 @@ export function verifyEuphonia(d = euphoniaData()) {
   const covers = d.covers.books, rerun = 'run node scripts/euphonia-covers.mjs';
   if (d.covers.master !== d.release?.sha256) fail(`euphonia.covers.json: the covers are from master ${d.covers.master?.slice(0, 12)}…, not the released ${d.release?.sha256?.slice(0, 12)}…; ${rerun}`);
   for (const pdf of Object.keys(covers)) if (!books.some(b => b.pdf === pdf)) fail(`euphonia.covers.json: ${pdf} isn't on the shelf; ${rerun}`);
-  const dir = d.stamps && bookDir(d.release);
+  const book = d.stamps && (file => bookFile(d.release.master, d.release.commit, file));
   for (const b of books) {
     const c = covers[b.pdf];
     if (!c) { fail(`euphonia.covers.json: ${b.title} has no cover; ${rerun}`); continue; }
@@ -313,12 +312,12 @@ export function verifyEuphonia(d = euphoniaData()) {
       const { width } = avifSize(readFileSync(file));
       if (width !== coverPixels()) fail(`public/${c.cover}: ${width}px wide, where the shelf draws covers at ${coverPixels() / 2}px; ${rerun}`);
     } catch (e) { fail(`public/${c.cover}: ${e.message}`); }
-    if (!dir) continue;
+    if (!book) continue;
     if (d.stamps[`drive:${b.pdf}`]?.sha256 !== c.sha256) fail(`euphonia.covers.json: ${b.pdf} on Drive isn't the PDF its cover and numbers were read from; ${rerun}`);
-    const built = builtPdf(dir, b.pdf);
-    if (!built || !existsSync(built.path)) continue;
-    const pdf = readFileSync(built.path);
-    if (sha256(pdf) !== c.sha256) fail(`euphonia.covers.json: ${built.local} has changed since its cover was drawn; ${rerun}`);
+    const built = builtPdf(book, b.pdf);
+    if (!built?.pdf) { fail(`euphonia.covers.json: ${b.pdf} isn't in the book at ${d.release.commit.slice(0, 12)}; ${rerun}`); continue; }
+    const { pdf } = built;
+    if (sha256(pdf) !== c.sha256) fail(`euphonia.covers.json: ${built.local} at ${d.release.commit.slice(0, 12)} isn't the PDF its cover was drawn from; ${rerun}`);
     else {
       if (pdf.length !== c.bytes) fail(`euphonia.covers.json: ${b.title} says ${c.bytes} bytes; its PDF is ${pdf.length}`);
       try { if (pdfPages(pdf) !== c.pages) fail(`euphonia.covers.json: ${b.title} says ${c.pages} pages; its PDF has ${pdfPages(pdf)}`); } catch (e) { fail(`${built.local}: its pages can't be counted: ${e.message}`); }

@@ -175,7 +175,7 @@ export function verifyEuphoniaTongues({ data = tonguesData(), book = euphoniaDat
   // The cultures are held to the book: the chapters the site carries, and on
   // Scott's machine the master itself, which carries every one.
   const exported = ['classes', 'regions', 'adventures', 'hidden', 'characters'].map(f => flat(book[f])).join(' ');
-  const master = book.master ? readFileSync(book.master.path, 'utf8') : null;
+  const master = book.master?.text ?? null;
   // A culture's name, or its people's in the plural ("The Armenians of New
   // Julfa" names the Armenians).
   const named = (name, text) => new RegExp(`(?<![\\p{L}])${name.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}s?(?![\\p{L}])`, 'u').test(text);

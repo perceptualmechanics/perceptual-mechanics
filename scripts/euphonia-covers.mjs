@@ -11,10 +11,10 @@
 import { createHash } from 'node:crypto';
 import { execFileSync } from 'node:child_process';
 import { mkdirSync, mkdtempSync, readdirSync, readFileSync, renameSync, rmSync, writeFileSync } from 'node:fs';
-import { homedir, tmpdir } from 'node:os';
-import { basename, dirname, join } from 'node:path';
+import { tmpdir } from 'node:os';
+import { dirname, join } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
-import { stampsBeside } from './euphonia-release.mjs';
+import { bookFile, stampsAt } from './euphonia-release.mjs';
 
 const ROOT = new URL('../', import.meta.url);
 const COVERS = new URL('../src/euphonia/euphonia.covers.json', import.meta.url);
@@ -66,13 +66,13 @@ export function avifSize(avif) {
   return { width: avif.readUInt32BE(at + 8), height: avif.readUInt32BE(at + 12) };
 }
 
-// The book's folder, beside the master the release pins, and where in it
-// the PDF Drive has by a name stands: publish.json names each built PDF by
-// the name it has on Drive, the name the export gives the shelf.
-export const bookDir = release => dirname(release.master.replace(/^~(?=\/)/, homedir()));
-export function builtPdf(dir, pdf) {
-  const local = Object.entries(JSON.parse(readFileSync(join(dir, 'publish.json'), 'utf8')).publish).find(([, drive]) => drive === pdf)?.[0];
-  return local && { local, path: join(dir, local) };
+// The PDF Drive has by a name, as the book holds it: publish.json names each
+// built PDF by the name it has on Drive, the name the export gives the shelf.
+// `book` reads a file of the book (euphonia-release.mjs bookFile).
+export function builtPdf(book, pdf) {
+  const publish = book('publish.json');
+  const local = publish && Object.entries(JSON.parse(publish).publish).find(([, drive]) => drive === pdf)?.[0];
+  return local && { local, pdf: book(local) };
 }
 
 export const sha256 = buf => createHash('sha256').update(buf).digest('hex');
@@ -81,21 +81,24 @@ const slug = s => s.toLowerCase().replace(/['’]/g, '').replace(/[^a-z0-9]+/g, 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
   const read = name => JSON.parse(readFileSync(new URL(`src/euphonia/euphonia.${name}.json`, ROOT), 'utf8'));
   const { books } = read('modules').data, release = read('release');
-  const stamps = stampsBeside(release.master);
-  if (!stamps) throw new Error(`no build-stamps.json beside ${release.master}; the covers are drawn where the book is`);
-  const dir = bookDir(release);
-  const made = books.map(b => {
-    const { local, path } = builtPdf(dir, b.pdf) ?? {};
+  const stamps = stampsAt(release.master, release.commit);
+  if (!stamps) throw new Error(`no build-stamps.json at ${release.commit?.slice(0, 12)} beside ${release.master}; the covers are drawn where the book is`);
+  const book = file => bookFile(release.master, release.commit, file);
+  const tmp = mkdtempSync(join(tmpdir(), 'euphonia-covers-'));
+  const made = books.map((b, i) => {
+    const { local, pdf } = builtPdf(book, b.pdf) ?? {};
     if (!local) throw new Error(`publish.json doesn't publish ${b.pdf}`);
-    const pdf = readFileSync(path), sha = sha256(pdf);
-    const built = stamps[`${basename(dir)}/${local}`], sent = stamps[`drive:${b.pdf}`];
+    if (!pdf) throw new Error(`${local} isn't in the book at ${release.commit.slice(0, 12)}`);
+    // Core Graphics draws from a file: the commit's PDF, written out.
+    const path = join(tmp, `${i}.pdf`), sha = sha256(pdf);
+    writeFileSync(path, pdf);
+    const built = stamps[`${dirname(MASTER)}/${local}`], sent = stamps[`drive:${b.pdf}`];
     if (built?.sha256 !== sha) throw new Error(`${local} isn't the PDF the book's stamps say build_euphonia.py built; rebuild the book`);
     if (built.sources?.[MASTER] !== release.sha256) throw new Error(`${local} was built from master ${built.sources?.[MASTER]?.slice(0, 12)}…, not the released ${release.sha256.slice(0, 12)}…`);
     if (sent?.sha256 !== sha) throw new Error(`${local} isn't the PDF on Drive; publish it first`);
     return { b, path, pdf, sha, built, file: `${COVER_DIR}${slug(b.title)}-${sha.slice(0, 8)}.avif` };
   });
 
-  const tmp = mkdtempSync(join(tmpdir(), 'euphonia-covers-'));
   const swift = fileURLToPath(new URL('scripts/euphonia-covers.swift', ROOT));
   const out = execFileSync('swift', [swift, String(coverPixels()), String(QUALITY), ...made.flatMap((m, i) => [m.path, join(tmp, `${i}.avif`)])], { encoding: 'utf8' }).trim().split('\n');
   const record = {};
