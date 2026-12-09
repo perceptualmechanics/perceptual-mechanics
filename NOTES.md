@@ -3598,3 +3598,18 @@ iCloud, and CI builds from git, which never has them.
 **One correction to 7.14.6.** After the forced context loss all nine shared
 previews drew on, 30 draws each in 500 ms, library among them; it only looked
 still because its preview shelf doesn't move.
+
+### 7.14.8 — Euphonia names its release
+
+**The pin carries the book's release tag.** `euphonia.release.json` now
+names `release-2026-12-09` beside its master (`27be55ca`), read from the
+`release` stamp the book's `tools/tag.py` writes. The pin no longer depends
+on the old `check:bookcheck` stamp. `verify-euphonia` compares the tag as
+well as the master, and fails on an untagged pin.
+
+**The live site says which release it holds.** The build emits
+`/euphonia/release.json` (`{tag, sha256}`), so the book's `endcheck.py` can
+fail when GitHub, Drive and the site disagree. Before this the data shipped
+only under hashed names, and nothing outside could ask. The banned-names
+rules now come from the book's `names.json` and say so in a `from` line. No
+exported content changed: all 15 data files differ only in that provenance.

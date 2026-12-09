@@ -26,7 +26,8 @@
     "Feywild": "Hidden",
     "Shadowfell": "Ghostlands"
    },
-   "renames_because": "The setting's own names for those planes, the first two of the Revelator's Cosmography: the Feywild is the Hidden, the Shadowfell the Ghostlands (setting/whats-out.md, wheel-and-plenum.md). The SRD's \"the Feywild\" reads \"the Hidden\"."
+   "renames_because": "The setting's own names for those planes, the first two of the Revelator's Cosmography: the Feywild is the Hidden, the Shadowfell the Ghostlands (setting/whats-out.md, wheel-and-plenum.md). The SRD's \"the Feywild\" reads \"the Hidden\".",
+   "from": "euphonia/names.json, the book's, written here by class-kit/site_export.py: edit that, not this"
   }
  },
  "withheld": [

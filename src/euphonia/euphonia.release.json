@@ -1,6 +1,7 @@
 {
   "master": "~/Documents/euphonia/Euphonia.md",
   "sha256": "27be55ca32bbeaddfd3e97c79c3ef95b149048e65c8d81ad9e3481c7c7000df8",
-  "checked": "2026-12-06T10:51:22-05:00",
+  "tag": "release-2026-12-09",
+  "released": "2026-12-09T11:08:48-05:00",
   "from": "build-stamps.json, beside the master"
 }
