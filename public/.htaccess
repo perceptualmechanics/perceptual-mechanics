@@ -93,6 +93,13 @@ RewriteRule ^euphonia/(.*/)?index\.html$ /euphonia/%1 [L,R=301]
 # on the live headers). Every script and stylesheet now asks first, as the
 # HTML does; the hashed ones are named by the hash and keep their year. A
 # later `Header set` replaces an earlier one, so the order is the rule.
+#
+# Unhashed JSON, 2026-12-09: /euphonia/release.json (the build's euphonia
+# release plugin) names the release the site holds, under a name that never
+# changes, so the book's endcheck.py can ask. It fell to DreamHost's two-day
+# default, and a cache on the way read the previous release's tag after a
+# deploy. It asks first now, as the unhashed scripts do; hashed JSON keeps
+# its year by the rule after.
 # The books' covers on Euphonia's shelf are AVIF (2026-12-02,
 # scripts/euphonia-covers.mjs), newer than many servers' type tables. Named
 # here so they go out as image/avif, whatever DreamHost's table holds.
@@ -101,7 +108,7 @@ RewriteRule ^euphonia/(.*/)?index\.html$ /euphonia/%1 [L,R=301]
 </IfModule>
 
 <IfModule mod_headers.c>
-  <FilesMatch "\.(js|css)$">
+  <FilesMatch "\.(js|css|json)$">
     Header set Cache-Control "public, max-age=0, must-revalidate"
   </FilesMatch>
   <FilesMatch "-[A-Za-z0-9_-]{8}\.(js|css|json|bin)$">
