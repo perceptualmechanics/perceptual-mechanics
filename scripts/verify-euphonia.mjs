@@ -76,13 +76,13 @@ export function verifyEuphonia(d = euphoniaData()) {
   });
   // From the released master, as pinned (scripts/euphonia-release.mjs); and
   // where the book's stamps are on this machine, the pin is theirs.
-  if (!/^[0-9a-f]{64}$/.test(d.release?.sha256 ?? '')) fail('euphonia.release.json: no released master pinned; run node scripts/euphonia-release.mjs');
+  if (!/^[0-9a-f]{64}$/.test(d.release?.sha256 ?? '') || !d.release?.tag) fail('euphonia.release.json: no release (tag and master) pinned; run node scripts/euphonia-release.mjs');
   else {
     if (prov[0]?.sha256 !== d.release.sha256) fail(`the export is from master ${prov[0]?.sha256?.slice(0, 12)}…, not the released ${d.release.sha256.slice(0, 12)}…; export from the released master`);
     const released = d.stamps && releasedMaster(d.stamps);
     if (!d.stamps) log.push(`euphonia: the book's stamps aren't on this machine, so the pin (${d.release.sha256.slice(0, 12)}…) is taken as released`);
     else if (released.error) fail(`euphonia.release.json: ${released.error}`);
-    else if (released.sha256 !== d.release.sha256) fail(`euphonia.release.json pins ${d.release.sha256.slice(0, 12)}…, but the book released ${released.sha256.slice(0, 12)}…; run node scripts/euphonia-release.mjs`);
+    else if (released.sha256 !== d.release.sha256 || released.tag !== d.release.tag) fail(`euphonia.release.json pins ${d.release.tag} (${d.release.sha256.slice(0, 12)}…), but the book released ${released.tag} (${released.sha256.slice(0, 12)}…); run node scripts/euphonia-release.mjs`);
   }
   const rulesFailures = problemsFound.length;
   if (!Array.isArray(d.rules.banned) || !d.rules.banned.length || !d.rules.banned.every(w => typeof w === 'string' && w)) fail('euphonia.rules.json: "banned" is not a list of names');

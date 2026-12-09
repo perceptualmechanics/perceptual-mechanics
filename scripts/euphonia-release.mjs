@@ -4,8 +4,9 @@
 // step at release (PROCESS.md section 6, step 9), never part of the build:
 //   node scripts/euphonia-release.mjs
 // It reads the book's stamps (build-stamps.json, beside the master), where
-// every generator records the master it read. The released master is the
-// one they all name, which bookcheck passed, and which is installed here.
+// every generator records the master it read, and where the book's
+// tools/tag.py names the release (2026-12-09): the tag and its master, which
+// every stamp must name and which is installed here.
 import { createHash } from 'node:crypto';
 import { existsSync, readFileSync, writeFileSync } from 'node:fs';
 import { homedir } from 'node:os';
@@ -16,14 +17,15 @@ const MASTER = 'euphonia/Euphonia.md';
 export const RELEASE = new URL('../src/euphonia/euphonia.release.json', import.meta.url);
 export const STAMPS = 'build-stamps.json';
 
-// The master every stamp names, and that bookcheck checked; or why there
-// isn't one.
+// The release the stamps name, and its master, which every stamp names; or
+// why there isn't one.
 export function releasedMaster(stamps) {
+  const release = stamps.release;
+  if (!release?.tag || !/^[0-9a-f]{64}$/.test(release.master ?? '')) return { error: "the book's stamps name no release; the book's tools/tag.py names one" };
   const named = new Set(Object.values(stamps).map(s => s.sources?.[MASTER]).filter(Boolean));
   if (named.size !== 1) return { error: `the book's stamps name ${named.size} masters, not one; its release isn't finished` };
-  const [sha256] = named, check = stamps['check:bookcheck'];
-  if (check?.sources?.[MASTER] !== sha256) return { error: 'bookcheck has no stamp for the master the book was built from' };
-  return { sha256, checked: check.at };
+  if (!named.has(release.master)) return { error: `the book was built from master ${[...named][0].slice(0, 12)}…, not ${release.tag}'s ${release.master.slice(0, 12)}…` };
+  return { sha256: release.master, tag: release.tag, at: release.at };
 }
 
 // The stamps beside the master a pin or an export names, where this
@@ -41,6 +43,6 @@ if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) 
   if (released.error) throw new Error(released.error);
   const installed = createHash('sha256').update(readFileSync(master.replace(/^~(?=\/)/, homedir()))).digest('hex');
   if (installed !== released.sha256) throw new Error(`the installed master (${installed.slice(0, 12)}…) isn't the released one (${released.sha256.slice(0, 12)}…); sync the book first`);
-  writeFileSync(RELEASE, `${JSON.stringify({ master, sha256: released.sha256, checked: released.checked, from: `${STAMPS}, beside the master` }, null, 2)}\n`);
-  console.log(`euphonia.release.json: master ${released.sha256.slice(0, 12)}…, checked ${released.checked}`);
+  writeFileSync(RELEASE, `${JSON.stringify({ master, sha256: released.sha256, tag: released.tag, released: released.at, from: `${STAMPS}, beside the master` }, null, 2)}\n`);
+  console.log(`euphonia.release.json: ${released.tag}, master ${released.sha256.slice(0, 12)}…`);
 }
