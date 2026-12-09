@@ -3613,3 +3613,22 @@ fail when GitHub, Drive and the site disagree. Before this the data shipped
 only under hashed names, and nothing outside could ask. The banned-names
 rules now come from the book's `names.json` and say so in a `from` line. No
 exported content changed: all 15 data files differ only in that provenance.
+
+### 7.14.9 — Euphonia from the one checkout
+
+**The book comes from one checkout.** Euphonia is no longer installed into
+`~/Documents/euphonia` and `~/Documents/class-kit`. The site exports from the
+book's checkout at `~/Code/euphonia` (`euphonia:refresh` finds class-kit
+there), on the commit that holds the release and its Drive stamps. This pins
+`release-2026-12-09b`, the first release built that way. Its master is
+`27be55ca`, unchanged, so the export is too: only the pin moved.
+
+**The pin names the book's commit, and the release is read through git.**
+In a working checkout, the files beside the master change with every edit.
+So `euphonia.release.json` now carries the commit as well as the tag, and
+`verify-euphonia`, `euphonia-covers` and the tongues gate read that commit's
+stamps, PDFs and master with `git show` (`bookFile` in
+`scripts/euphonia-release.mjs`). A pin without a commit fails. The warning
+that fired on any edit of the master now fires only when the book has
+released past the pin. Seen failing first: pinning an older commit fails the
+gate, and a corrupt working `build-stamps.json` doesn't touch it.
