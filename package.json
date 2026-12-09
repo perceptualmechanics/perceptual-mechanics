@@ -20,7 +20,7 @@
     "verify-euphonia-srd": "node scripts/verify-euphonia-srd.mjs",
     "verify-euphonia-builder": "node scripts/verify-euphonia-builder.mjs",
     "euphonia:effects": "node scripts/euphonia-effects.mjs",
-    "euphonia:refresh": "python3 \"${CLASS_KIT:-$HOME/Code/euphonia/class-kit}/site_export.py\" src/euphonia --sheets public/euphonia/sheets && node scripts/verify-euphonia.mjs && node scripts/euphonia-ribbon.mjs"
+    "euphonia:refresh": "python3 \"${EUPHONIA_REPO:-$HOME/Code/euphonia}/class-kit/site_export.py\" src/euphonia --sheets public/euphonia/sheets && node scripts/verify-euphonia.mjs && node scripts/euphonia-ribbon.mjs"
   },
   "dependencies": {
     "bardjs": "git+https://github.com/perceptualmechanics/bard.git#00f0f5453c5d154651325cfb8a2df6a4d44c555e",

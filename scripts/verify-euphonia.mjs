@@ -4,7 +4,7 @@ import { pathToFileURL } from 'node:url';
 import { plain, blocks } from '../src/euphonia/euphonia.markdown.js';
 import { ABILITIES } from '../src/euphonia/euphonia.character.js';
 import { wheelOf } from '../src/euphonia/euphonia.wheel.js';
-import { RELEASE, bookFile, releasedMaster, stampsAt } from './euphonia-release.mjs';
+import { BOOK_REPO, RELEASE, bookFile, bookHas, bookHere, releasedMaster, stampsAt } from './euphonia-release.mjs';
 import { DRAFT_NOTE, DRAFT_NOTE_HTML, HELP_URL } from './euphonia-draft-note.mjs';
 import { projectFiles } from './project-files.mjs';
 import { avifSize, builtPdf, coverPixels, pdfPages, sha256 } from './euphonia-covers.mjs';
@@ -33,10 +33,12 @@ export function euphoniaData() {
   // The book is on Scott's machine and nowhere else, the deploy included:
   // the pinned commit's stamps and master, and the release the checkout's
   // main has reached.
-  d.stamps = d.release && stampsAt(d.release.master, d.release.commit);
-  const master = d.stamps && bookFile(d.release.master, d.release.commit, 'Euphonia.md');
+  d.bookHere = bookHere();
+  d.bookHasPin = d.release && bookHas(d.release.commit);
+  d.stamps = d.release && stampsAt(d.release.commit);
+  const master = d.stamps && bookFile(d.release.commit, 'Euphonia.md');
   d.master = master && { text: master.toString('utf8'), sha256: sha256(master) };
-  d.newest = d.release && stampsAt(d.release.master, 'main')?.release?.tag;
+  d.newest = d.release && stampsAt('main')?.release?.tag;
   return d;
 }
 
@@ -70,9 +72,9 @@ export function verifyEuphonia(d = euphoniaData()) {
   FILES.forEach((f, i) => {
     const p = prov[i];
     if (!/^[0-9a-f]{64}$/.test(p?.sha256 ?? '')) fail(`euphonia.${f}.json: no SHA-256 of the master in its provenance`);
-    if (typeof p?.master !== 'string' || !p.master.endsWith('/Euphonia.md')) fail(`euphonia.${f}.json: provenance doesn't say where the master was read`);
+    if (!p?.tag || !/^[0-9a-f]{40}$/.test(p?.commit ?? '')) fail(`euphonia.${f}.json: provenance names no release (tag and commit): export from a released, unedited master`);
     if (p?.exporter !== 'class-kit/site_export.py' || !Number.isInteger(p?.exporter_version)) fail(`euphonia.${f}.json: provenance doesn't name the exporter and its version`);
-    if (p?.sha256 !== prov[0]?.sha256 || p?.exporter_version !== prov[0]?.exporter_version) fail(`euphonia.${f}.json: from a different export than euphonia.classes.json; refresh them all together`);
+    if (p?.sha256 !== prov[0]?.sha256 || p?.commit !== prov[0]?.commit || p?.exporter_version !== prov[0]?.exporter_version) fail(`euphonia.${f}.json: from a different export than euphonia.classes.json; refresh them all together`);
     if (canonical(p?.rules) !== canonical(d.rules)) fail(`euphonia.${f}.json: exported under different rules than euphonia.rules.json holds; run npm run euphonia:refresh`);
   });
   // From the released master, as pinned (scripts/euphonia-release.mjs); and
@@ -80,8 +82,10 @@ export function verifyEuphonia(d = euphoniaData()) {
   if (!/^[0-9a-f]{64}$/.test(d.release?.sha256 ?? '') || !d.release?.tag || !/^[0-9a-f]{40}$/.test(d.release?.commit ?? '')) fail('euphonia.release.json: no release (tag, master and commit) pinned; run node scripts/euphonia-release.mjs');
   else {
     if (prov[0]?.sha256 !== d.release.sha256) fail(`the export is from master ${prov[0]?.sha256?.slice(0, 12)}…, not the released ${d.release.sha256.slice(0, 12)}…; export from the released master`);
+    if (prov[0]?.commit !== d.release.commit || prov[0]?.tag !== d.release.tag) fail(`the export is from ${prov[0]?.tag} at ${prov[0]?.commit?.slice(0, 12)}, but the pin is ${d.release.tag} at ${d.release.commit.slice(0, 12)}; pin and export the same commit`);
     const released = d.stamps && releasedMaster(d.stamps);
-    if (!d.stamps) log.push(`euphonia: the book's stamps aren't on this machine, so the pin (${d.release.sha256.slice(0, 12)}…) is taken as released`);
+    if (d.bookHere && !d.bookHasPin) fail(`euphonia.release.json pins ${d.release.commit.slice(0, 12)}, which the book at ${BOOK_REPO} doesn't hold; run node scripts/euphonia-release.mjs`);
+    else if (!d.stamps) log.push(`euphonia: the book's stamps aren't on this machine, so the pin (${d.release.sha256.slice(0, 12)}…) is taken as released`);
     else if (released.error) fail(`euphonia.release.json: ${released.error}`);
     else if (released.sha256 !== d.release.sha256 || released.tag !== d.release.tag) fail(`euphonia.release.json pins ${d.release.tag} (${d.release.sha256.slice(0, 12)}…), but the book released ${released.tag} (${released.sha256.slice(0, 12)}…); run node scripts/euphonia-release.mjs`);
   }
@@ -301,7 +305,7 @@ export function verifyEuphonia(d = euphoniaData()) {
   const covers = d.covers.books, rerun = 'run node scripts/euphonia-covers.mjs';
   if (d.covers.master !== d.release?.sha256) fail(`euphonia.covers.json: the covers are from master ${d.covers.master?.slice(0, 12)}…, not the released ${d.release?.sha256?.slice(0, 12)}…; ${rerun}`);
   for (const pdf of Object.keys(covers)) if (!books.some(b => b.pdf === pdf)) fail(`euphonia.covers.json: ${pdf} isn't on the shelf; ${rerun}`);
-  const book = d.stamps && (file => bookFile(d.release.master, d.release.commit, file));
+  const book = d.stamps && (file => bookFile(d.release.commit, file));
   for (const b of books) {
     const c = covers[b.pdf];
     if (!c) { fail(`euphonia.covers.json: ${b.title} has no cover; ${rerun}`); continue; }

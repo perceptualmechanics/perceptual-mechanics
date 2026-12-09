@@ -14,7 +14,7 @@ import { mkdirSync, mkdtempSync, readdirSync, readFileSync, renameSync, rmSync, 
 import { tmpdir } from 'node:os';
 import { dirname, join } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
-import { bookFile, stampsAt } from './euphonia-release.mjs';
+import { BOOK_REPO, bookFile, stampsAt } from './euphonia-release.mjs';
 
 const ROOT = new URL('../', import.meta.url);
 const COVERS = new URL('../src/euphonia/euphonia.covers.json', import.meta.url);
@@ -81,9 +81,9 @@ const slug = s => s.toLowerCase().replace(/['’]/g, '').replace(/[^a-z0-9]+/g, 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
   const read = name => JSON.parse(readFileSync(new URL(`src/euphonia/euphonia.${name}.json`, ROOT), 'utf8'));
   const { books } = read('modules').data, release = read('release');
-  const stamps = stampsAt(release.master, release.commit);
-  if (!stamps) throw new Error(`no build-stamps.json at ${release.commit?.slice(0, 12)} beside ${release.master}; the covers are drawn where the book is`);
-  const book = file => bookFile(release.master, release.commit, file);
+  const stamps = stampsAt(release.commit);
+  if (!stamps) throw new Error(`no build-stamps.json at ${release.commit?.slice(0, 12)} in ${BOOK_REPO}; the covers are drawn where the book is (EUPHONIA_REPO)`);
+  const book = file => bookFile(release.commit, file);
   const tmp = mkdtempSync(join(tmpdir(), 'euphonia-covers-'));
   const made = books.map((b, i) => {
     const { local, pdf } = builtPdf(book, b.pdf) ?? {};

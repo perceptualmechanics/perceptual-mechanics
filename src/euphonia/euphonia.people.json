@@ -1,10 +1,11 @@
 {
  "provenance": {
   "source": "Euphonia.md",
-  "master": "~/Code/euphonia/euphonia/Euphonia.md",
   "sha256": "27be55ca32bbeaddfd3e97c79c3ef95b149048e65c8d81ad9e3481c7c7000df8",
+  "tag": "release-2026-12-09c",
+  "commit": "7bed6afc0c0c6fb864f081a9bfc1d75b4005750c",
   "exporter": "class-kit/site_export.py",
-  "exporter_version": 46,
+  "exporter_version": 47,
   "rules": {
    "banned": [
     "eladrin",
