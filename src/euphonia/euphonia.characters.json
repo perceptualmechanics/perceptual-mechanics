@@ -1,9 +1,9 @@
 {
  "provenance": {
   "source": "Euphonia.md",
-  "sha256": "27be55ca32bbeaddfd3e97c79c3ef95b149048e65c8d81ad9e3481c7c7000df8",
-  "tag": "release-2026-12-10",
-  "commit": "29d1767259363dca134cff6d4895026cc26f4b97",
+  "sha256": "f93ccde44c493ad6f37f235cfc134562751bc1b4ee6c108eca4bc883a5aa0e9b",
+  "tag": "release-2026-12-10c",
+  "commit": "96a0f4848e589d02a60ce2f8ea0dded5132513fa",
   "exporter": "class-kit/site_export.py",
   "exporter_version": 47,
   "rules": {
@@ -342,7 +342,7 @@
     ],
     "tool": "Carpenter's Tools",
     "equipment": "Choose A or B: (A) Carpenter's Tools, Sickle, Shovel, Iron Pot, Traveler's Clothes, Blanket, Rope, Pouch, 33 GP; or (B) 50 GP",
-    "about": "Most people in 1668 farm, herd or fish, and you are one of them. You may have grown yams on Pohnpei, rice on Formosa's east coast, millet on Mutapa's plateau, maize and beans in the fields of a Haudenosaunee town, which belong to its women, or wheat on the Dnieper for a lord who never saw it. Your day starts before light, which is why nothing in a camp gets past you, and you know which field the village leaves for the Hidden and what to set on the step on the open nights. A bad harvest is a war, a tax or a curse, and you've lived through all three. Druids and Clerics of the harvest come from here, and so do Barbarians and Fighters who left the farm for a war and the Counsellor who runs a household's granary as if it were a kingdom.",
+    "about": "Most people in 1668 farm, herd or fish, and you are one of them. You may have grown yams on Pohnpei, rice on Formosa's east coast, millet on Mutapa's plateau, maize and beans in the fields of a Haudenosaunee town, which belong to its women, or wheat on the Dnieper for a lord who never saw it. Your day starts before light, which is why nothing in a camp gets past you, and you know which field the village leaves for the Hidden and what to set on the step on the open nights. A bad harvest is a war, a tax or a curse, and you've lived through all three. Druids and Clerics of the harvest come from here, and so do Barbarians and Fighters who left the farm for a war and the Counsellor who runs a household's granary as if it were a kingdom.\n\n*Feats.* Several backgrounds name the same Origin feat. A table with the *Player's Handbook* can swap any background's feat for another of that book's Origin feats where it fits the story (Backgrounds, above).",
     "door": "Any farming village takes you in for a day's work, and tells you what the landlord and the Hidden have been doing.",
     "debt": "Your family's land is owed to someone (a landlord, a lord, a temple or a moneylender), and the rent is due."
    }
@@ -391,13 +391,13 @@
     "species": [
      "Elemental-blood"
     ],
-    "line": "Descended from an elemental being of one of the four elemental spheres that came into the world as a person and stayed. Its traits are in *A Player's Companion* (Species)"
+    "line": "Descended from an elemental being of one of the four elemental spheres that came into the world as a person and stayed (below)"
    },
    {
     "species": [
      "Divine-blood"
     ],
-    "line": "Divinity in the body, by one of two strands: descent from a god itself, through a line her people records (the Sun's line of the Sapa Inca, Amaterasu's of Japan's emperors), or the touch of a god's servants or messengers (a Kabbalist's child; a child marked by one of Inari's fox messengers). Some are born holy. Its traits are in *A Player's Companion* (Species)"
+    "line": "A god's blood by descent, or a god's servants' touch at birth (below)"
    },
    {
     "species": [
@@ -410,7 +410,7 @@
   "book_species": [
    {
     "name": "Elemental-Blood",
-    "lead": "An elemental-blood descends from a being of one of the four elemental spheres that crossed into the world in human shape and stayed. The blood is inherited, a thing about her body. She doesn't cast it, it doesn't build up in her and it never has to be let out, which is how anyone who knows the difference tells her from a sorcerer.",
+    "lead": "An elemental-blood descends from a being of one of the four elemental spheres that crossed into the world in human shape and stayed. The blood is inherited, a thing about her body. How that differs from a sorcerer's plane is in *The Setting* (Peoples, Elemental-Bloods, Not a sorcerer).",
     "creature_type": "Humanoid",
     "size": "Medium (about 4–7 feet tall) or Small (about 3–4 feet tall), chosen when you select this species",
     "speed": "30 feet",
@@ -444,7 +444,7 @@
      },
      {
       "name": "Kin of the Sphere",
-      "text": "Elementals of your lineage's sphere know you on sight for kin. Knowing isn't liking: by default an elemental is Indifferent toward you, curious and wary, and the DM can say otherwise."
+      "text": "Elementals of your lineage's sphere smell their own sphere on you and take you for kin. Knowing isn't liking: by default an elemental is Indifferent toward you, curious and wary, and the DM can say otherwise."
      },
      {
       "name": "The Sphere's Knack",
@@ -492,7 +492,7 @@
    },
    {
     "name": "Divine-Blood",
-    "lead": "A divine-blood carries a god's divinity in her body, by one of two strands: descent from the god itself, or the touch of its servants. She did nothing to earn it. A Cleric earns power by devotion, a Warlock bargains for it and a Sorcerer vents a plane pushing through; a divine-blood just has it, by birth, and owes nothing for it. None of these traits is a spell, and none of them asks anything of her: the blood does them on its own.",
+    "lead": "A divine-blood carries a god's divinity in her body, by one of two strands: descent from the god itself, or the touch of its servants. She did nothing to earn it, and owes nothing for it (*The Setting*, Peoples, Divine-Bloods, Unearned). None of these traits is a spell, and none of them asks anything of her: the blood does them on its own.",
     "creature_type": "Humanoid",
     "size": "Medium (about 4–7 feet tall) or Small (about 3–4 feet tall), chosen when you select this species",
     "speed": "30 feet",
@@ -715,7 +715,7 @@
      ],
      "everywhere": false,
      "as": "Dragonchess",
-     "note": "Every court from Paris to Delhi plays it, each with its own pieces and rules"
+     "note": "The courts of all three regions play it, each with its own pieces and rules"
     },
     {
      "name": "Xiangqi",

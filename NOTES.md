@@ -3679,3 +3679,32 @@ doesn't hold.
 **This pins `release-2026-12-10`.** The export ran from the release worktree,
 and is byte-identical to one from the checkout at the same commit (16 data
 files, 194 sheets). Master `27be55ca`, unchanged.
+
+### 7.14.12 — A class's gear is its chapter's
+
+**This pins `release-2026-12-10c`,** the book after the cold read of
+2026-12-10: Chat's six rounds, and Stage 6, the repeated-prose pass, which cut
+544 words. Master `f93ccde4`. Tseren Dorji is now Sodnom, and his sheet moves
+to `people_sodnom.html`. The covers are redrawn (7 at 416 px, 76.3 kB). The
+borders' geometry is unchanged, checked byte for byte against the last
+drawing; only the master they name moved.
+
+**Class gear is every magic item a class's chapter carries,** as The
+Classes' introduction now words it. The rule used to give only the chapter's
+items rarer than the table's, plus the ones under a heading "for the DM". The
+cold read renamed that heading "Physician Magic Items", and the Ward then went
+to three Physicians without Shield training while the Combat Medic lost it.
+Now a subclass's item goes only to that subclass and a family's only to a
+subclass it has a member for. Each comes one rarity ahead of the table, in the
+rarest it comes in by then. The table's slots take nothing from the
+character's own chapters. Class gear at level 20, one build per class: the
+Revelator 3 → 8, the Counsellor 0 → 6, each SRD class 0 → 1 or 2. The Ward
+is with the Combat Medic and the Chirurgeon again. The Physicians' Repeating
+Crossbow is gone, because the Keepsake now takes the last Attunement.
+
+**The builder reads the Lionskin's models as Lioness and Lion,** the book's
+new names for Infiltrator and Guardian. Tonderai Shumba's Reading build names
+the Lion. The gate's three model checks use the new names.
+
+**A subclass named exactly is that subclass** (from 36183a5): "Doctor"
+no longer matches "Plague Doctor".

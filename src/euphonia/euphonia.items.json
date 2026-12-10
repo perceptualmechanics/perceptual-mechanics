@@ -1,9 +1,9 @@
 {
  "provenance": {
   "source": "Euphonia.md",
-  "sha256": "27be55ca32bbeaddfd3e97c79c3ef95b149048e65c8d81ad9e3481c7c7000df8",
-  "tag": "release-2026-12-10",
-  "commit": "29d1767259363dca134cff6d4895026cc26f4b97",
+  "sha256": "f93ccde44c493ad6f37f235cfc134562751bc1b4ee6c108eca4bc883a5aa0e9b",
+  "tag": "release-2026-12-10c",
+  "commit": "96a0f4848e589d02a60ce2f8ea0dded5132513fa",
   "exporter": "class-kit/site_export.py",
   "exporter_version": 47,
   "rules": {
@@ -61,7 +61,7 @@
     "homelands": [],
     "living": false,
     "prices": [],
-    "text": "Cold iron is no special metal: it's just iron, and its power over the Hidden is that it's mortal, worked by human hands. A **horseshoe** over the door, an **iron nail** in the frame, a **line of salt** across the sill. Those are Europe's. A Persian household keeps iron, onions and garlic by the bed, a Māori one red ochre and a cooking fire, a Malay one a nail or a pair of betel scissors under the pillow. \"Iron and salt\" is the rules' name for all of them, and each works by the same rule.\n\nThis entry is the rule for iron, salt and invitations. Every other mention in these books points here.\n\n- **Warding an opening.** Iron fixed at a door, a window or a chimney, with a line of salt across it, wards that opening until the next dawn. A Hidden creature can't pass inward through a warded opening. The ward is on the opening itself, so breaking down the door or the shutter leaves the ward in place.\n- **Warding a place.** Ten minutes of work wards every opening of a room or a small building (a cottage, a chapel, an inn's ground floor). A great house takes 10 minutes for each floor or wing. While every opening is warded, the place is warded: a Hidden creature can't come in through any of its openings, on foot, carried or in another shape. Iron and salt bar the openings they line and nothing else, so magic that makes its own way in isn't barred: teleportation (a Danae's Gate among it), a Crossing Danae's Door or a way through another plane puts a Hidden creature inside a warded place as it would anyone. A warded place is never thin ground.\n- **Being asked in.** An invitation is the one way through a warded opening. A creature inside the place that isn't a Hidden creature asks the Hidden creature in, aloud. The invitation counts however it was got: given freely, paid for, won by a lie or spoken by a Charmed creature. It admits the creature that was asked and its company (the DM says who that is; the riders of one Hunt are one company). It lasts until the next dawn, or until the one who gave it takes it back, which requires no action. A guest who lodges in the place can be given an invitation that lasts for the stay. When an invitation is taken back, a Hidden creature already inside can stay or leave, but once it leaves it can't come back in.\n- **The voice at the door.** A Hidden creature outside can ask, in its own voice or a borrowed one. A player character who hears it decides for themselves. When the DM wants a roll for anyone else, and that creature hasn't been warned, it makes a Wisdom saving throw against the asker's spell save DC (DC 13 if the asker has none) and asks the Hidden creature in on a failure. A creature that has been told plainly what is asking succeeds without a roll, unless it has the Charmed condition. While the Hidden are at the ebb, the save has Advantage.\n- **Breaking a ward.** Moving the iron or breaking the salt line ends the ward on that opening, and the place is no longer warded until someone irons and salts that opening again. A creature that isn't a Hidden creature can do it with a Utilize action. A new opening, such as a hole torn in thatch or a breached wall, has no ward until someone gives it one, whoever made it: a Hidden creature can tear one from outside, and breaking in is loud enough for everyone inside to hear. Anyone can lay a ward, a Hidden creature included. No Hidden creature can undo one: it can't move the iron or break the salt by hand, with a thrown object or with magic.\n- **What a ward leaves alone.** A Hidden creature that is inside can leave. Voices, sight, missiles and spells pass a warded opening as they pass any open doorway. A house with no ward gives no protection, and a Hidden creature needs no invitation to enter it. A weapon made of iron does no extra harm to a Hidden creature; the Hidden Killer's Cold Iron is a trained art (*Life on the Border*, Hidden Killer).\n- **Walking in anyway.** A feature lets a Hidden creature through a warded opening only if it says so by name. One does: the Naming Danae's Rename (*Life on the Border*). Against magic that makes its own way in, a household needs more than iron: a Hidden Killer's ward on the house stops a Hidden creature teleporting into it.\n- **A player character who is a Hidden creature** is bound like any other. A companion who is already inside and isn't a Hidden creature can ask it in.\n\nVillages know this, and most households do it every night of the dark half. Forgetting is how stories start."
+    "text": "Cold iron is no special metal: it's just iron, and its power over the Hidden is that it's mortal, worked by human hands. A **horseshoe** over the door, an **iron nail** in the frame, a **line of salt** across the sill. Those are Europe's. A Persian household keeps iron, onions and garlic by the bed, a Māori one red ochre and a cooking fire, a Malay one a nail or a pair of betel scissors under the pillow. \"Iron and salt\" is the rules' name for all of them, and each works by the same rule.\n\nThis entry is the rule for iron, salt and invitations. Every other mention in these books points here.\n\n- **Warding an opening.** Iron fixed at a door, a window or a chimney, with a line of salt across it, wards that opening until the next dawn. A Hidden creature can't pass inward through a warded opening. The ward is on the opening itself, so breaking down the door or the shutter leaves the ward in place.\n- **Warding a place.** Ten minutes of work wards every opening of a room or a small building (a cottage, a chapel, an inn's ground floor). A great house takes 10 minutes for each floor or wing. While every opening is warded, the place is warded: a Hidden creature can't come in through any of its openings, on foot, carried or in another shape. Iron and salt bar the openings they line and nothing else, so magic that makes its own way in isn't barred: teleportation (a Danae's Gate among it), a Crossing Danae's Door or a way through another plane puts a Hidden creature inside a warded place as it would anyone. A warded place is never thin ground.\n- **Being asked in.** An invitation is the one way through a warded opening. A creature inside the place that isn't a Hidden creature asks the Hidden creature in, aloud. The invitation counts however it was got: given freely, paid for, won by a lie or spoken by a Charmed creature. It admits the creature that was asked and its company (the DM says who that is; the riders of one Hunt are one company). It lasts until the next dawn, or until the one who gave it takes it back, which requires no action. A guest who lodges in the place can be given an invitation that lasts for the stay. When an invitation is taken back, a Hidden creature already inside can stay or leave, but once it leaves it can't come back in.\n- **The voice at the door.** A Hidden creature outside can ask, in its own voice or a borrowed one. A player character who hears it decides for themselves. When the DM wants a roll for anyone else, and that creature hasn't been warned, it makes a Wisdom saving throw against the asker's spell save DC (DC 13 if the asker has none) and asks the Hidden creature in on a failure. A creature that has been told plainly what is asking succeeds without a roll, unless it has the Charmed condition. While the Hidden are at the ebb, the save has Advantage.\n- **Breaking a ward.** Moving the iron or breaking the salt line ends the ward on that opening, and the place is no longer warded until someone irons and salts that opening again. A creature that isn't a Hidden creature can do it with a Utilize action. A new opening, such as a hole torn in thatch or a breached wall, has no ward until someone gives it one, whoever made it: a Hidden creature can tear one from outside, and breaking in is loud enough for everyone inside to hear. Anyone can lay a ward, a Hidden creature included. No Hidden creature can undo one: it can't move the iron or break the salt by hand, with a thrown object or with magic.\n- **What a ward leaves alone.** A Hidden creature that is inside can leave. Voices, sight, missiles and spells pass a warded opening as they pass any open doorway. A house with no ward gives no protection, and a Hidden creature needs no invitation to enter it. A weapon made of iron does no extra harm to a Hidden creature; the Hidden Killer's Cold Iron is a trained art (*Life on the Border*, Hidden Killer).\n- **Walking in anyway.** A feature lets a Hidden creature through a warded opening only if it says so by name. One does: the Naming Danae's Rename (*Life on the Border*). Against magic that makes its own way in, a household needs more than iron: a Hidden Killer's ward on the house stops a Hidden creature teleporting into it.\n- **A player character who is a Hidden creature** is bound like any other. A companion who is already inside and isn't a Hidden creature can ask it in.\n\nVillages know this, and most households do it every night of the dark half. The iron stays up all year; the salt goes down fresh at dusk, and the ward holds until dawn. By day a house is open unless someone has salted it that day: the Hidden who live nearby can call by daylight, and a player character who is a Hidden creature needs no invitation at noon. Forgetting is how stories start."
    },
    {
     "name": "Adamant",
@@ -123,7 +123,7 @@
     ],
     "living": false,
     "prices": [],
-    "text": "Brass plates engraved for one city's latitude, with a rete of stars and a sighting rule. It works within about a week's travel north or south of that city; a plate for another latitude costs 5 GP from an instrument maker.\n\nWhen you finish a Long Rest, you can spend 10 minutes with the astrolabe to find the day's **auspicious hour**: the DM tells you when it falls (or roll a d12: it falls that many hours after dawn). During that hour, you can cast *Bless* from the astrolabe once without expending a spell slot; cast this way, it doesn't require Concentration and lasts until the hour ends. You also have Advantage on Intelligence (Arcana) and Intelligence (History) checks about omens, calendars and the heavens during the hour. The astrolabe's owner decides when the duel is fought, the audience is begged or the window is forced, and the rest of the party moves with them.\n\nThe DM can also name the day's **inauspicious hour**, and what the stars say goes wrong in it. Nothing in the rules makes it so; everyone at court believes it anyway.\n\nCourt astrologers from Istanbul to Isfahan pick the hours of coronations and campaigns with an instrument like this one.\n\n*Homeland:* The Ottomans, Persia and the Horn."
+    "text": "Brass plates engraved for one city's latitude, with a rete of stars and a sighting rule. It works within about a week's travel north or south of that city; a plate for another latitude costs 5 GP from an instrument maker.\n\nWhen you finish a Long Rest, you can spend 10 minutes with the astrolabe to find the day's **auspicious hour**: the DM tells you when it falls (or roll a d12: it falls that many hours after dawn). During that hour, you can cast *Bless* from the astrolabe once without expending a spell slot; cast this way, it doesn't require Concentration and lasts until the hour ends. You also have Advantage on Intelligence (Arcana) and Intelligence (History) checks about omens, calendars and the heavens during the hour. The astrolabe's owner decides when the duel is fought, the audience is begged or the window is forced, and the rest of the party moves with them.\n\nThe DM can also name the day's **inauspicious hour**, and what the stars say goes wrong in it. Nothing in the rules makes it so; everyone at court believes it anyway.\n\nThe court astrologers of Istanbul and Isfahan pick the hours of coronations and campaigns with an instrument like this one.\n\n*Homeland:* The Ottomans, Persia and the Horn."
    },
    {
     "name": "Inoculation Lancet",
@@ -333,6 +333,68 @@
      }
     ],
     "text": "The fashionable rarity of the day: owning one says you have money and reach, and people think they're charming novelties.\n\nSmall work only. Each curiosity does one thing, and anyone can start it with a touch. Prices are for Sofala, where they're made; abroad, multiply them as the table shows. Malacca and Aceh count as Monsoon Road ports, being on the Road in all but name, and in Japan the only ships let in are the Dutch and Chinese at Nagasaki.\n\n| Where it's bought | Price | Region (The State of the World) |\n|---|---|---|\n| Sofala | As listed | Mutapa and the Indian Ocean |\n| The Swahili coast | ×5 | Mutapa and the Indian Ocean |\n| Surat | ×5 | India |\n| The Red Sea and Gulf ports | ×5 | The Ottomans, Persia and the Horn |\n| Malacca and Aceh | ×5 | East and Southeast Asia |\n| Europe | ×10 | Europe |\n| China | ×10 | East and Southeast Asia |\n| The Americas | ×10 | The Americas |\n| Japan (at Nagasaki) | Whatever the buyer will bear | East and Southeast Asia |\n| A court | Whatever the buyer will bear | Anywhere |\n\n| Curiosity | Cost | What it does |\n|---|---|---|\n| **Self-Lighting Lamp** | 50 GP | Bright Light in a 20-foot radius and Dim Light for 20 feet more, with no flame and no oil; on or off with a touch. |\n| **Cold-Country Stove** | 75 GP | A small iron box that warms a room or boils a pot without fuel or smoke. |\n| **Water Pump** | 100 GP | Lifts water from a well or river by a hand's turn to start it, then keeps lifting for a day. |\n| **Singing Bird** | 50 GP | A Tiny soapstone-and-wire bird that sings at the hour you set, or chimes an alarm. |\n| **Night Watch** | 75 GP | A pocket clock that never needs winding and chimes when anyone opens the box it's kept in. |\n| **Small Loom** | 100 GP | Weaves a plain strip of cloth from thread fed into it, slowly, without a weaver. |\n| **Cold Box** | 75 GP | Keeps food as cold as a winter cellar. |\n\n*Electrical, not magical.* A curiosity is not a magic item. The platinum inside takes in the magic that is everywhere in the world and turns it into current, and the stored current does the work (as in a Mhizha's electrical devices). Four spells come up at the table:\n\n- ***Detect Magic*** shows nothing.\n- ***Identify*** tells the caster the object isn't magical and nothing about how it works. A Mhizha learns that by handling it (*The Classes*, Mhizha, Level 9: How It Works).\n- ***Dispel Magic*** does nothing to it. There is no spell on it to end.\n- **An *Antimagic Field*** doesn't stop it. Inside the field it takes in no new magic and runs on the current it has stored, which outlasts the field.\n\n*Drift.* A curiosity drifts out of calibration. When an adventure begins, and whenever a curiosity has been through hard travel or stood inside a spell's area, roll a d6; on a 1, it stops working until it's retuned. A Mhizha retunes one in 10 minutes with Tinker's Tools; anyone a Mhizha taught takes an hour.\n\n*Homeland:* Mutapa and the Indian Ocean."
+   },
+   {
+    "name": "Navigator's Stick Chart",
+    "kind": "Wondrous Item",
+    "base": null,
+    "magical": true,
+    "rarities": [
+     {
+      "rarity": "Common",
+      "bonus": null,
+      "member": null
+     }
+    ],
+    "attunement": null,
+    "cost": null,
+    "note": null,
+    "place": {
+     "class_name": null,
+     "subclass": null,
+     "section": "Equipment and Firearms",
+     "book": "Euphonia: The Setting"
+    },
+    "dm": false,
+    "members": [],
+    "pieces": [],
+    "homelands": [
+     "Oceania"
+    ],
+    "living": true,
+    "prices": [],
+    "text": "A lattice of coconut-frond ribs lashed with fiber, with small shells tied on where islands lie. It is a chart of the sea's swells: the curved ribs show how the ocean's long waves bend around an island and cross in its lee. Marshallese navigators make them to teach and to plan, study them ashore and leave them there; at sea they read the swells through the hull of the canoe. (The record of them is nineteenth-century; the practice is far older.)\n\nA chart covers one island chain. If you spend an hour studying it before a voyage in the waters it charts, you have Advantage on Wisdom (Survival) checks to keep your course and to tell where land lies beyond sight for the rest of that voyage, with the chart left ashore. It does nothing in other waters, and nothing for someone who wasn't taught to read it; a navigator's family teaches the reading.\n\n*A living tradition.* Stick charts are a real part of Marshallese navigation, and are still made.\n\n*Homeland:* Oceania."
+   },
+   {
+    "name": "Opele",
+    "kind": "Wondrous Item",
+    "base": null,
+    "magical": true,
+    "rarities": [
+     {
+      "rarity": "Common",
+      "bonus": null,
+      "member": null
+     }
+    ],
+    "attunement": null,
+    "cost": null,
+    "note": null,
+    "place": {
+     "class_name": null,
+     "subclass": null,
+     "section": "Equipment and Firearms",
+     "book": "Euphonia: The Setting"
+    },
+    "dm": false,
+    "members": [],
+    "pieces": [],
+    "homelands": [
+     "West and Central Africa"
+    ],
+    "living": true,
+    "prices": [],
+    "text": "A divining chain: eight half-shells of the opele seed strung on a cord, four to a side, with beads between. A *babaláwo*, a priest of Ifá, casts it on a mat. Each half falls open or closed, and the eight together give one of the figures of Ifá, the *odu*, each with its verses, which the priest knows by heart. The great questions go to the sacred palm nuts; the chain is for every day.\n\nIf you are a priest of Ifá or were taught by one, you can spend 10 minutes casting the chain over a course of action you mean to take before the next dawn. The DM tells you whether the verses speak of good, of harm, of both or of neither, as the *Augury* spell does, and names the offering the figure asks, usually a small gift to someone. The chain answers once per dawn.\n\n*A living tradition.* Ifá divination is a real practice of the Yoruba and their neighbors, and of its keepers across the Atlantic.\n\n*Homeland:* West and Central Africa."
    },
    {
     "name": "Shewstones",
@@ -1272,10 +1334,10 @@
     "place": {
      "class_name": "Physician",
      "subclass": null,
-     "section": "Three Items for the DM",
+     "section": "Physician Magic Items",
      "book": "Euphonia: The Classes"
     },
-    "dm": true,
+    "dm": false,
     "members": [],
     "pieces": [],
     "homelands": [],
@@ -1303,10 +1365,10 @@
     "place": {
      "class_name": "Physician",
      "subclass": null,
-     "section": "Three Items for the DM",
+     "section": "Physician Magic Items",
      "book": "Euphonia: The Classes"
     },
-    "dm": true,
+    "dm": false,
     "members": [],
     "pieces": [],
     "homelands": [],
@@ -1334,16 +1396,73 @@
     "place": {
      "class_name": "Physician",
      "subclass": null,
-     "section": "Three Items for the DM",
+     "section": "Physician Magic Items",
      "book": "Euphonia: The Classes"
     },
-    "dm": true,
+    "dm": false,
     "members": [],
     "pieces": [],
     "homelands": [],
     "living": false,
     "prices": [],
     "text": "A round shield of pale wood banded in brass, with a lamp-glass boss that burns without oil.\n\nThe shield hovers beside you rather than hanging on your arm: you don't need a free hand to benefit from it, and you can perform the Somatic components of spells as if you weren't wielding it. A creature can't benefit from this shield and another Shield at once.\n\n- **Lamp.** The boss sheds Bright Light in a 20-foot radius and Dim Light for an additional 20 feet, in the color of your Doctor's Coat if you are wearing one and pale gold if you aren't. A creature in the Bright Light can't be hidden from you.\n- **Bedside.** As a Bonus Action, you can send the shield to hover beside a creature you can see within 60 feet of yourself. While it is there, the shield's AC bonus applies to that creature instead of you, and the Lamp moves with it. If the creature is your patient and is Bloodied, the first time on each turn it would take damage from an attack, you can take a Reaction to reduce that damage by one roll of your Prowess Die plus your Intelligence modifier (no die is expended). The shield returns to you as a Bonus Action, or on its own if the creature is ever more than 60 feet from you."
+   },
+   {
+    "name": "Keepsakes of the Specialties",
+    "kind": "Wondrous Item",
+    "base": null,
+    "magical": true,
+    "rarities": [
+     {
+      "rarity": "Uncommon",
+      "bonus": null,
+      "member": null
+     }
+    ],
+    "attunement": {
+     "by": "a Physician of the Keepsake's Specialty"
+    },
+    "cost": null,
+    "note": null,
+    "place": {
+     "class_name": "Physician",
+     "subclass": null,
+     "section": "Physician Magic Items",
+     "book": "Euphonia: The Classes"
+    },
+    "dm": false,
+    "members": [
+     {
+      "subclass": "Combat Medic",
+      "name": "White-Fletched Quiver",
+      "text": "Once per Long Rest, when you make an Arrow of Healing, you can roll the Prowess Die twice and use either result. The quiver's arrows are fletched white, and soldiers of any army who see it know what you are before they know whose side you're on."
+     },
+     {
+      "subclass": "Doctor",
+      "name": "Pulsilogium",
+      "text": "You can use Stand Back one more time before you finish a Short or Long Rest. Hung by a patient's bed, the little pendulum keeps time with the patient's pulse, and while you're within a mile of it, you know if that pulse quickens, weakens or stops."
+     },
+     {
+      "subclass": "Hedge Witch",
+      "name": "Witch Bottle",
+      "text": "Once per Long Rest, when a creature succeeds on its saving throw against your Ill Wish, you can make it fail instead. Buried under a threshold, the bottle wakes you if anyone crosses it meaning harm to the household, while you sleep within a mile of it."
+     },
+     {
+      "subclass": "Plague Doctor",
+      "name": "Herbal Beak",
+      "text": "While you wear it, you have Advantage on saving throws against disease and against any effect you breathe in, such as a poison gas or *Stinking Cloud*, and you can name any herb, drug or poison by its smell."
+     },
+     {
+      "subclass": "Surgeon",
+      "name": "Needle Case",
+      "text": "When you use Cut and Close, the creature you heal can be within 15 feet of you or of the target, rather than 10. With the case and an hour's work, you can couch a cataract, draw a splinter of iron from an eye or close a wound so finely that it leaves no scar."
+     }
+    ],
+    "pieces": [],
+    "homelands": [],
+    "living": false,
+    "prices": [],
+    "text": "- **White-Fletched Quiver (Combat Medic).** Once per Long Rest, when you make an Arrow of Healing, you can roll the Prowess Die twice and use either result. The quiver's arrows are fletched white, and soldiers of any army who see it know what you are before they know whose side you're on.\n- **Pulsilogium (Doctor).** You can use Stand Back one more time before you finish a Short or Long Rest. Hung by a patient's bed, the little pendulum keeps time with the patient's pulse, and while you're within a mile of it, you know if that pulse quickens, weakens or stops.\n- **Witch Bottle (Hedge Witch).** Once per Long Rest, when a creature succeeds on its saving throw against your Ill Wish, you can make it fail instead. Buried under a threshold, the bottle wakes you if anyone crosses it meaning harm to the household, while you sleep within a mile of it.\n- **Herbal Beak (Plague Doctor).** While you wear it, you have Advantage on saving throws against disease and against any effect you breathe in, such as a poison gas or *Stinking Cloud*, and you can name any herb, drug or poison by its smell.\n- **Needle Case (Surgeon).** When you use Cut and Close, the creature you heal can be within 15 feet of you or of the target, rather than 10. With the case and an hour's work, you can couch a cataract, draw a splinter of iron from an eye or close a wound so finely that it leaves no scar."
    },
    {
     "name": "Atlas of Roads",
@@ -1799,7 +1918,7 @@
     "homelands": [],
     "living": false,
     "prices": [],
-    "text": "While you hold them, you have one more use of your Figures, and you can measure any distance you can see to the inch. In addition, you can spend 10 minutes with them to lay out a building, a road or a camp so that its lines are true: for 24 hours, the place can't be thin ground, and no creature can teleport into or out of it except to or from a space in one of its doorways. Once you do this, you can't do so again until the next dawn."
+    "text": "While you hold them, you have one more use of your Figures, and you can measure any distance you can see to the inch. In addition, you can spend 10 minutes with them to lay out a building, a camp or a stretch of road, no more than 100 feet on a side, so that its lines are true: for 24 hours, the place can't be thin ground, and no creature can teleport into or out of it except to or from a space in one of its doorways. Once you do this, you can't do so again until the next dawn."
    },
    {
     "name": "Lahore Astrolabe",
@@ -1918,7 +2037,7 @@
     "homelands": [],
     "living": false,
     "prices": [],
-    "text": "Each method has its token, the subclass's warp made solid.\n\n| Subclass | Token |\n|---|---|\n| Binding | A spool of gray thread that can't be cut |\n| Changing | A die with a seventh face that only you have ever seen it land on |\n| Crossing | A skeleton key that fits any lock once, and every lock it has fitted ever after |\n| Naming | An uncut Name stave that warms near a lie |\n| Shaping | A mason's lodestone that pulls toward bedrock |\n\nEach token's oddity is real (the thread won't cut, the stave does warm), but by default it is color: the DM may let it matter once in a story, and it never takes the place of a check or a spell. In play the token does only this:\n\nWhen you have no warps left, you can draw on the token (no action required) to regain one expended warp. Once the token is drawn on, it can't be drawn on again until the next dawn."
+    "text": "A token is the subclass's warp made solid, one for each method.\n\n| Subclass | Token |\n|---|---|\n| Binding | A spool of gray thread that can't be cut |\n| Changing | A die with a seventh face that only you have ever seen it land on |\n| Crossing | A skeleton key that fits any lock once, and every lock it has fitted ever after |\n| Naming | An uncut Name stave that warms near a lie |\n| Shaping | A mason's lodestone that pulls toward bedrock |\n\nEach token's oddity is real (the thread won't cut, the stave does warm), but by default it is color: the DM may let it matter once in a story, and it never takes the place of a check or a spell. In play the token does only this:\n\nWhen you have no warps left, you can draw on the token (no action required) to regain one expended warp. Once the token is drawn on, it can't be drawn on again until the next dawn."
    },
    {
     "name": "Wyrdwright's Tools",
@@ -2021,7 +2140,7 @@
     "homelands": [],
     "living": false,
     "prices": [],
-    "text": "While you hold a creature by Hold a Friend and it's wrapped in the mantle, it has Advantage on saving throws against the Charmed and Frightened conditions. When you hold a creature through The Night Turns wrapped in the mantle, the night is won at midnight rather than at dawn."
+    "text": "While you hold a creature by Hold a Friend and it's wrapped in the mantle, it has Advantage on saving throws against the Charmed and Frightened conditions. When you hold a creature through The Night Turns wrapped in the mantle, the night is won at midnight rather than at dawn (if you took hold after midnight, it's won at dawn as usual)."
    },
    {
     "name": "Fiddle of the Hill",
@@ -2086,7 +2205,7 @@
     "text": "While you hold the stone to your eye (raising it takes a Bonus Action, and it keeps that hand busy), you see Hidden creatures within 60 feet of you in their true forms, through any illusion, glamour or shape-change, and you can see Hidden creatures within that range that have the Invisible condition. A Cleric of the Hidden Domain who looks through it at one of the Hidden naming a price also sees the catch in the bargain: the DM tells you, in a sentence, how it could be kept to the letter and still go against you, or that it has no catch."
    },
    {
-    "name": "Fairy Doctor's Bottle",
+    "name": "Go-Between's Bottle",
     "kind": "Wondrous Item",
     "base": null,
     "magical": true,
@@ -2114,7 +2233,7 @@
     "homelands": [],
     "living": false,
     "prices": [],
-    "text": "You can spend 1 minute looking into the bottle to ask the Hidden a question about one creature or place you can see: the bottle shows you the answer as *Augury* would, or tells you whether the creature has been taken, swapped or elf-shot, and by whom. Once used, the bottle can't be used again until the next dawn. If the bottle is ever smashed, everything it has shown you is forgotten."
+    "text": "You can spend 1 minute looking into the bottle to ask the Hidden a question about one creature or place you can see: the bottle shows you the answer as *Augury* would, or tells you whether the creature has been taken, swapped or struck sick by the Hidden, and by whom. Once used, the bottle can't be used again until the next dawn. If the bottle is ever smashed, everything it has shown you is forgotten."
    },
    {
     "name": "Iron Bell",
@@ -2148,7 +2267,7 @@
     "text": "As a Magic action, you can ring the bell. Until the end of your next turn, each Hidden creature of your choice within 60 feet of you that can hear it loses the Invisible condition, can't gain it, and can't teleport. You can ring it this way a number of times equal to your Proficiency Bonus, and you regain all uses when you finish a Long Rest. When you ring it this way at a door, it also tells you whether a Hidden creature has crossed that threshold since the last dawn."
    },
    {
-    "name": "Elf-Arrow",
+    "name": "Thunderstone",
     "kind": "Wondrous Item",
     "base": null,
     "magical": true,
@@ -2174,10 +2293,10 @@
     "homelands": [],
     "living": false,
     "prices": [],
-    "text": "Worn as an amulet, the arrowhead brings its wearer home: if the wearer is Taken, it has Advantage on the saving throws it repeats to find its way back. Dipped in water, it makes that water a cure: a creature that drinks it loses the Poisoned condition, and a creature the Hidden's magic made sick is cured of it. Once the arrowhead makes a cure, it can't do so again until the next dawn. A Mortal Hunter who carries one as a token also has Advantage on checks to track the creature it last shot with Elf-Shot."
+    "text": "Worn as an amulet, the arrowhead brings its wearer home: if the wearer is Taken, it has Advantage on the saving throws it repeats to find its way back. Dipped in water, it makes that water a cure: a creature that drinks it loses the Poisoned condition, and a creature the Hidden's magic made sick is cured of it. Once the arrowhead makes a cure, it can't do so again until the next dawn. A Mortal Hunter who carries one as a token also has Advantage on checks to track the creature it last shot with Sudden Shot."
    },
    {
-    "name": "Fairy Bridle",
+    "name": "Bridle of Bells",
     "kind": "Wondrous Item",
     "base": null,
     "magical": true,
@@ -2208,7 +2327,7 @@
     "text": "As a Magic action, you can shake the bridle to call a horse of the Hunt: it acts as the steed of *Phantom Steed* for 8 hours, except that it can run over water and through standing crops as if they were open ground, and it leaves no tracks. Once you call one, you can't do so again until the next dawn. Riders of the Hunt know the bells and leave you alone while you ride wearing them."
    },
    {
-    "name": "Fairy Cup",
+    "name": "Cup from the Feast",
     "kind": "Wondrous Item",
     "base": null,
     "magical": true,

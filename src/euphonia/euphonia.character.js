@@ -779,12 +779,12 @@ export function character(book, state) {
   // type, other than Force" (the SRD's types, Fiendish Resilience). A choice
   // made inside a "when" is made in play, and isn't one, except one that
   // stands until the next rest ("When you finish a Long Rest, choose the
-  // suit's model, Infiltrator or Guardian"; "…, choose one of your
+  // suit's model, Lioness or Lion"; "…, choose one of your
   // energies", from the list another of the class's features names as
   // them): the sheet shows the one in force. The one chosen is a feature
   // from then on, with what the feature sets beside it: its rows of a table
   // ("| Light | **Spring** |"), or its line of a list ("**Fire.** *Fire
-  // Bolt*, then …", "- *Infiltrator model.* …").
+  // Bolt*, then …", "- *Lioness model.* …").
   const kindChoices = [];
   for (const f of [...features]) {
     const named = f.text.match(/(?:^|[.!]\s+)Choose (?:an? |one of (?:those|these) )([a-z ]+?): ((?:[A-Z][\w']*(?: [A-Z][\w']*)*, )+[A-Z][\w']*(?: [A-Z][\w']*)*,? or [A-Z][\w']*(?: [A-Z][\w']*)*)\./);
@@ -1676,17 +1676,14 @@ export function character(book, state) {
     ...features.flatMap(f => [...f.text.matchAll(/training with ([^,.;]*(?:armor|Shields?)\b)|\b((?:Light|Medium|Heavy) armor) training\b/g)].flatMap(m => trainedIn(m[1] ?? m[2])))])];
   const higher = book.higherLevelEquipment.find(r => total >= r.lo && total <= r.hi) ?? null;
   // Magic items, as many of each rarity as the table gives past level 1,
-  // from the books' own: one for no one in particular, or for one of the
-  // character's classes or its subclass (a family's member for that
-  // subclass), never one the DM hands out or one that comes only in the
-  // story. The builder chooses, as with
-  // armour: first what's made for its subclass (its chapter's, or the
-  // family member for it), then its classes', then the setting's own, then
-  // other classes' chapters, each the homeland's first, then in the books'
-  // order; the rarest slots first, so an item that comes in several rarities
-  // (+1, +2, +3) fills the rarest it can. A living tradition goes only to a
-  // character of its homeland. A rarity no item fits is left for the DM to
-  // fill.
+  // from the books' own, none of the character's own classes' chapters
+  // (that's its class gear, below) and none that comes only in the story.
+  // The builder chooses, as with armour: first what another chapter makes
+  // for one of its classes, then the setting's own, then other classes'
+  // chapters, each the homeland's first, then in the books' order; the
+  // rarest slots first, so an item that comes in several rarities (+1, +2,
+  // +3) fills the rarest it can. A living tradition goes only to a character
+  // of its homeland. A rarity no item fits is left for the DM to fill.
   const has = cls => known.some(k => k.class === cls);
   const subclassOf = cls => known.find(k => k.class === cls)?.subclass || null;
   const memberFor = item => item.members.find(mb => mb.subclass === subclassOf(item.place.class_name)) ?? null;
@@ -1695,26 +1692,29 @@ export function character(book, state) {
   // A rarity a family gives one member ("Uncommon, or Rare for the Spare
   // Barrel") is that member's, and the others take the rest.
   const ratedAt = (item, member) => (item.rarities.some(r => r.member && r.member === member?.name) ? item.rarities.filter(r => r.member === member.name) : item.rarities.filter(r => !r.member));
-  const nearness = item => ((item.place.subclass && item.place.subclass === subclassOf(item.place.class_name)) || memberFor(item) ? 0 : has(item.place.class_name) || (item.who && has(item.who.class)) ? 1 : item.place.class_name ? 3 : 2);
+  const nearness = item => (item.who && has(item.who.class) ? 1 : item.place.class_name ? 3 : 2);
   const athome = item => Number(item.from.includes(homeland) || Boolean(item.living));
   const taken = new Set();
   const RARITIES = ['Common', 'Uncommon', 'Rare', 'Very Rare', 'Legendary', 'Artifact'];
-  // A character also has its class's own gear, what the table never gives:
-  // the chapter's items rarer than any of the table's, those the books
-  // leave the DM to give (Scott, 17 November), and one whose text calls it
-  // "class gear by the rules" (the Bonesaw, with its Chirurgeon in the
-  // Companion). Each comes a rarity ahead of
-  // the table, as The Classes rules (a Very Rare Bonesaw at 11–16, where the
-  // table first gives Rare; the Legendary coat at 17–20), and all of it in
-  // the table's last row; each for one who can use it (the Bonesaw a
-  // Chirurgeon's), a Shield only for one with Shield training, and none a
+  // A character also has its class's own gear, the magic items its chapter
+  // carries (The Classes, Introduction, Class gear): a subclass's only for
+  // that subclass, a family's only for a subclass it has a member for. Each
+  // comes a rarity ahead of the table, as The Classes rules (a Very Rare
+  // Bonesaw at 11–16, where the table first gives Rare; the Legendary coat at
+  // 17–20), in the rarest it comes in by then, and all of it in the table's
+  // last row; a Shield only for one with Shield training, and none a
   // subclass goes without.
-  const tableTop = RARITIES.indexOf(book.higherLevelEquipment.at(-1).magic.at(-1).rarity);
   const gearArrives = r => higher && (higher === book.higherLevelEquipment.at(-1) || RARITIES.indexOf(r) <= RARITIES.indexOf(higher.magic.at(-1)?.rarity) + book.classGear.ahead);
-  const classGear = () => book.items.filter(i => i.magical && !i.story && i.place.class_name && has(i.place.class_name) && usable(i) && !taken.has(i.name)
-    && (i.dm || /\bclass gear by the rules\b/.test(i.text) || i.rarities.every(r => RARITIES.indexOf(r.rarity) > tableTop)) && gearArrives(i.rarities.at(-1).rarity)
+  const ownGear = i => i.place.class_name && has(i.place.class_name);
+  const classGear = () => book.items.filter(i => i.magical && !i.story && ownGear(i) && usable(i) && !taken.has(i.name)
+    && (!i.place.subclass || i.place.subclass === subclassOf(i.place.class_name)) && (!i.members.length || memberFor(i))
     && !(i.kind === 'Armor' && i.base === 'Shield' && !ownTraining.includes('Shield')) && !book.classGear.without.some(w => w.without === i.name && w.subclass === subclassOf(i.place.class_name)))
-    .map(i => { taken.add(i.name); return { rarity: i.rarities.at(-1).rarity, classGear: true, item: { name: i.name, kind: i.kind, base: i.base, member: memberFor(i) && (memberFor(i).name ?? memberFor(i).subclass), bonus: i.rarities.at(-1).bonus, attunement: i.attunement, living: Boolean(i.living), text: i.text } }; });
+    .flatMap(i => {
+      const at = ratedAt(i, memberFor(i)).filter(r => gearArrives(r.rarity)).at(-1);
+      if (!at) return [];
+      taken.add(i.name);
+      return [{ rarity: at.rarity, classGear: true, item: { name: i.name, kind: i.kind, base: i.base, member: memberFor(i) && (memberFor(i).name ?? memberFor(i).subclass), bonus: at.bonus, attunement: i.attunement, living: Boolean(i.living), text: i.text } }];
+    });
   // The inventory the player keeps (a tracker; Scott, 17 November): what
   // it takes out, what it adds, bought or given (a magic item only given,
   // as the DM gives one), and the armor it wears.
@@ -1743,7 +1743,7 @@ export function character(book, state) {
   // go to the most its own (a Chemist's Athanor before any crossbow).
   const open = new Map((higher?.magic ?? []).map(({ count, rarity }) => [rarity, count]));
   const picks = [];
-  for (const item of book.items.filter(i => i.magical && !i.dm && !i.story && !taken.has(i.name) && usable(i) && useful(i)).toSorted((a, b) => nearness(a) - nearness(b) || athome(b) - athome(a))) {
+  for (const item of book.items.filter(i => i.magical && !i.story && !ownGear(i) && !taken.has(i.name) && usable(i) && useful(i)).toSorted((a, b) => nearness(a) - nearness(b) || athome(b) - athome(a))) {
     if (item.attunement && !attuneLeft) continue;
     const member = memberFor(item), at = ratedAt(item, member).filter(r => open.get(r.rarity) > 0).toSorted((x, y) => RARITIES.indexOf(y.rarity) - RARITIES.indexOf(x.rarity))[0];
     if (!at) continue;
@@ -2237,7 +2237,7 @@ export function character(book, state) {
   const faster = Object.values(optionRow ?? {}).join(' ').match(/Your Speed (?:increases to|is) (\d+) feet/)?.[1];
   // And what features add ("Your speed increases by 10 feet while you
   // aren't wearing Heavy armor", Fast Movement; "…, and your Speed increases
-  // by 10 feet", the Infiltrator's model), each while its condition holds of
+  // by 10 feet", the Lioness's model), each while its condition holds of
   // the armour worn, and by its class table's column where the table grows
   // it (Unarmored Movement).
   // A choice that stands until the next rest is in force on the sheet, so
@@ -2250,7 +2250,7 @@ export function character(book, state) {
     return k.chosen ? kept.replace(/(^|[.!]\s+)When you finish a Long Rest, choose one of your \w+: (\w)/, (m, lead, c) => lead + c.toUpperCase()) : kept;
   };
   const holds = condition => !condition || (/^Heavy armor$/.test(condition) ? worn?.category !== 'Heavy' : /^armor or wielding a Shield$/.test(condition) ? !worn && !shield : false);
-  // A clause for one option of a lasting choice ("*Infiltrator:* you have a
+  // A clause for one option of a lasting choice ("*Lioness:* you have a
   // Climb Speed …") counts only as chosen.
   const asChosen = text => text.split(/(?=\*\w+:\*)/).filter(part => { const label = part.match(/^\*(\w+):\*/)?.[1]; return !label || !kindChoices.some(c => c.offered.includes(label)) || kindChoices.some(c => c.chosen === label); }).join(' ');
   // The sentences of a text that hold on the sheet. One framed by a moment

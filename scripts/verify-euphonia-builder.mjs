@@ -385,7 +385,7 @@ export function verifyEuphoniaBuilder({ engine = defaultEngine, srd = read('srd'
   const magic = (cls, level, subclass) => geared([{ class: cls, level, subclass }])?.equipment.magicItems ?? [];
   const named = list => list.map(m => (m.item ? `${m.rarity} ${m.item.name}${m.item.member ? ` (${m.item.member})` : ''}${m.item.bonus ?? ''}` : `${m.rarity} —`));
   const factor = magic('Counsellor', 5, 'Factor'), gunner = magic('Mhizha', 11, 'Gunner'), chemist = magic('Mhizha', 17, 'Chemist');
-  if (named(factor).join() !== 'Common Cipher Wheel,Uncommon Keepsakes of the Disciplines (House Ledger)') fail(`a level 5 Factor Counsellor's magic items: ${named(factor).join(', ')}`);
+  if (named(factor.filter(m => m.classGear)).join() !== 'Common Cipher Wheel,Common Lead-Lined Writing Box,Uncommon Special Commission,Uncommon Back Stair Spyglass,Uncommon Sympathetic Miniature,Uncommon Keepsakes of the Disciplines (House Ledger)') fail(`a level 5 Factor Counsellor's magic items: ${named(factor).join(', ')}`);
   if (!named(gunner).includes("Rare Master's Piece (Spare Barrel)") || named(gunner).some(n => /^Uncommon Master's Piece/.test(n))) fail(`a level 11 Gunner's Master's Piece should be the Rare Spare Barrel: ${named(gunner).join(', ')}`);
   if (!named(chemist).includes("Uncommon Master's Piece (Athanor)") || !named(chemist).includes('Very Rare Tuned Arc Gun+3')) fail(`a level 17 Chemist should have the Athanor and the Tuned Arc Gun at +3: ${named(chemist).join(', ')}`);
   for (const c of book.classes) {
@@ -398,7 +398,6 @@ export function verifyEuphoniaBuilder({ engine = defaultEngine, srd = read('srd'
     const picked = got.equipment.magicItems.filter(m => m.item).map(m => ({ ...book.items.find(i => i.name === m.item.name), classGear: m.classGear }));
     if (new Set(picked.map(i => i.name)).size !== picked.length) fail(`${c.name} 17: an item given twice`);
     for (const i of picked) {
-      if (i.dm && !i.classGear) fail(`${c.name} 17: ${i.name} is one the DM hands out, in a table slot`);
       if (/No one starts play with/.test(i.text)) fail(`${c.name} 17: ${i.name} starts play, though "No one starts play with" one`);
       if (i.who && !(i.who.class === c.name && (!i.who.subclasses || i.who.subclasses.includes(sub.name)))) fail(`${c.name} (${sub.name}) 17: given ${i.name}, which requires Attunement by ${i.attunement.by}`);
     }
@@ -640,16 +639,16 @@ export function verifyEuphoniaBuilder({ engine = defaultEngine, srd = read('srd'
   const CARRIED = [[1, '', 'Arc Gun'], [3, 'Mapmaker', 'Arc Gun,The Map'], [3, 'Gunner', 'Arc Gun']];
   for (const [lv, sub, want] of CARRIED) if (carried(lv, sub) !== want) fail(`a Mhizha ${lv}${sub ? ` ${sub}` : ''} carries ${carried(lv, sub)}, not ${want}`);
 
-  // The Lionskin's model, as its lines say: the Infiltrator quiet in the suit
-  // and 10 feet faster, the Guardian neither. The Fiend's Resilience, any of
+  // The Lionskin's model, as its lines say: the Lioness quiet in the suit
+  // and 10 feet faster, the Lion neither. The Fiend's Resilience, any of
   // the SRD's damage types but the one it rules out. Speed a feature adds,
   // as its condition and its class table allow (Fast Movement; Unarmored
   // Movement's column).
   const model = m => run(someone([{ class: 'Mhizha', level: 3, subclass: 'Lionskin' }], { kinds: { 'Mhizha 3 Powered Suit': m } }), `Lionskin ${m}`);
-  const [infiltrator, guardian] = [model('Infiltrator'), model('Guardian')];
+  const [lioness, lion] = [model('Lioness'), model('Lion')];
   const human = book.species.find(s => s.name === 'Human').speed.match(/^(\d+)/)?.[1];
-  if (!(infiltrator?.speed === +human + 10 && !infiltrator.stealthDisadvantage && guardian?.speed === +human && guardian.stealthDisadvantage))
-    fail(`the Lionskin's models: Infiltrator ${infiltrator?.speed} feet${infiltrator?.stealthDisadvantage ? ', loud' : ''}; Guardian ${guardian?.speed} feet${guardian?.stealthDisadvantage ? '' : ', quiet'}`);
+  if (!(lioness?.speed === +human + 10 && !lioness.stealthDisadvantage && lion?.speed === +human && lion.stealthDisadvantage))
+    fail(`the Lionskin's models: Lioness ${lioness?.speed} feet${lioness?.stealthDisadvantage ? ', loud' : ''}; Lion ${lion?.speed} feet${lion?.stealthDisadvantage ? '' : ', quiet'}`);
   const resilience = run(someone([{ class: 'Warlock', level: 10, subclass: 'Fiend Patron' }]), 'Fiend 10')?.kindChoices.find(c => c.key === 'Warlock 10 Fiendish Resilience')?.offered ?? [];
   if (resilience.join() !== srd.tables.damage_types.map(r => r.Type).filter(t => t !== 'Force').join()) fail(`Fiendish Resilience offers ${resilience.join(', ') || 'nothing'}`);
   const monkRow = lv => +srd.classes.find(c => c.name === 'Monk').table.rows[lv - 1]['Unarmored Movement'].match(/^\+(\d+)/)[1];
@@ -676,7 +675,7 @@ export function verifyEuphoniaBuilder({ engine = defaultEngine, srd = read('srd'
   const casting = wizard5?.spellcasting.find(x => x.class === 'Wizard');
   if (!(casting?.dc === srd.attacks.spell_save_dc_base + wizard5.mod.Intelligence + wizard5.bonus && bolt?.bonus === wizard5.mod.Intelligence + wizard5.bonus && bolt.damage === `${boltSpell.upgrade.steps.filter(([lv]) => lv <= 5).at(-1)[1]} Fire`))
     fail(`a Wizard 5: ${JSON.stringify({ casting: casting && [casting.ability, casting.dc, casting.attack], bolt })}`);
-  const fists = hitOf(model('Guardian'), 'Unarmed Strike'), lion = model('Guardian');
+  const fists = hitOf(lion, 'Unarmed Strike');
   if (!(fists?.ability === 'Intelligence' && fists.damage === `${1 + lion.mod.Intelligence} Force`)) fail(`a Lionskin's gauntlets: ${JSON.stringify(fists)}`);
   const counsellor = run(someone([{ class: 'Counsellor', level: 1 }], { base: { ...ABLE, Intelligence: 18 } }), 'Counsellor 1');
   if (hitOf(counsellor, 'Rapier')?.ability !== 'Intelligence') fail(`Calculation: a Counsellor's Rapier uses ${hitOf(counsellor, 'Rapier')?.ability}`);
@@ -685,7 +684,7 @@ export function verifyEuphoniaBuilder({ engine = defaultEngine, srd = read('srd'
   // an Elf's Darkvision and the Drow's lineage row; a Dragonborn's
   // resistance from its ancestry's row, and none from Rage, whose benefits
   // hold only while it's active; the Lionskin's Climb Speed only as an
-  // Infiltrator, and its Fly Speed at 14; a Rogue's weapons as its class
+  // Lioness, and its Fly Speed at 14; a Rogue's weapons as its class
   // writes them.
   const elfSpecies = srd.species.find(x => x.name === 'Elf'), lineage = n => Object.values(elfSpecies.tables).flat().find(r => Object.values(r)[0] === n);
   const seeing = o => run({ ...someone([{ class: 'Fighter', level: 1 }]), species: 'Elf', option: o, skills: { Fighter: ['Athletics', 'History'], 'Elf Keen Senses': ['Insight'] } }, `${o}`)?.senses.Darkvision;
@@ -697,8 +696,8 @@ export function verifyEuphoniaBuilder({ engine = defaultEngine, srd = read('srd'
   const unraged = run(someone([{ class: 'Barbarian', level: 5, subclass: 'Path of the Berserker' }]), 'Barbarian 5')?.defenses.resistances;
   if (!unraged || unraged.length) fail(`a Barbarian out of Rage resists ${unraged?.join(', ')}`);
   const climbs = (m, lv) => run(someone([{ class: 'Mhizha', level: lv, subclass: 'Lionskin' }], { kinds: { 'Mhizha 3 Powered Suit': m } }), `Lionskin ${lv} ${m}`);
-  const [inf6, grd6, grd14] = [climbs('Infiltrator', 6), climbs('Guardian', 6), climbs('Guardian', 14)];
-  if (!(inf6?.speeds.Climb === inf6.speed && !grd6?.speeds.Climb && grd14?.speeds.Fly === grd14.speed && !grd6.speeds.Fly)) fail(`the Lionskin's speeds: ${JSON.stringify([inf6?.speeds, grd6?.speeds, grd14?.speeds])}`);
+  const [lioness6, lion6, lion14] = [climbs('Lioness', 6), climbs('Lion', 6), climbs('Lion', 14)];
+  if (!(lioness6?.speeds.Climb === lioness6.speed && !lion6?.speeds.Climb && lion14?.speeds.Fly === lion14.speed && !lion6.speeds.Fly)) fail(`the Lionskin's speeds: ${JSON.stringify([lioness6?.speeds, lion6?.speeds, lion14?.speeds])}`);
   const rogueWeapons = run(someone([{ class: 'Rogue', level: 1 }]), 'Rogue 1')?.weaponTraining;
   const finesseMartial = srd.weapons.filter(w => w.category === 'Martial' && w.properties.some(p => /^(?:Finesse|Light)\b/.test(p))).map(w => w.name);
   if (!(rogueWeapons?.categories.join() === 'Simple' && rogueWeapons.named.join() === finesseMartial.join())) fail(`a Rogue's weapons: ${JSON.stringify(rogueWeapons)}`);

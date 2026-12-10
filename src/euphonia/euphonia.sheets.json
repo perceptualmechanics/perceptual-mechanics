@@ -1,9 +1,9 @@
 {
  "provenance": {
   "source": "Euphonia.md",
-  "sha256": "27be55ca32bbeaddfd3e97c79c3ef95b149048e65c8d81ad9e3481c7c7000df8",
-  "tag": "release-2026-12-10",
-  "commit": "29d1767259363dca134cff6d4895026cc26f4b97",
+  "sha256": "f93ccde44c493ad6f37f235cfc134562751bc1b4ee6c108eca4bc883a5aa0e9b",
+  "tag": "release-2026-12-10c",
+  "commit": "96a0f4848e589d02a60ce2f8ea0dded5132513fa",
   "exporter": "class-kit/site_export.py",
   "exporter_version": 47,
   "rules": {
@@ -99,8 +99,8 @@
    "file": "cover_horowitz.html"
   },
   {
-   "name": "Ilyanor Sael",
-   "title": "Ilyanor Sael (Physician 19, Immortalist / Mhizha 1)",
+   "name": "Vitus Perennius",
+   "title": "Vitus Perennius (Physician 19, Immortalist / Mhizha 1)",
    "line": "Physician 19, Immortalist / Mhizha 1",
    "file": "cover_ilyanor.html"
   },
@@ -130,8 +130,8 @@
   },
   {
    "name": "Tonderai Shumba",
-   "title": "Tonderai Shumba (Lionskin, Guardian, 10th)",
-   "line": "Lionskin, Guardian, 10th",
+   "title": "Tonderai Shumba (Lionskin, Lion, 10th)",
+   "line": "Lionskin, Lion, 10th",
    "file": "cover_lion_armorer.html"
   },
   {
@@ -1041,6 +1041,12 @@
    "file": "people_sister_ondine.html"
   },
   {
+   "name": "Sodnom",
+   "title": "Sodnom (Fighter 9, Battle Master)",
+   "line": "Fighter 9, Battle Master",
+   "file": "people_sodnom.html"
+  },
+  {
    "name": "Sol Mataraso",
    "title": "Sol Mataraso (Warlock 6, Envoy)",
    "line": "Warlock 6, Envoy",
@@ -1081,12 +1087,6 @@
    "title": "Tok Awang Senik (Cleric 6, Hidden Domain)",
    "line": "Cleric 6, Hidden Domain",
    "file": "people_tok_awang_senik.html"
-  },
-  {
-   "name": "Tseren Dorji",
-   "title": "Tseren Dorji (Fighter 9, Battle Master)",
-   "line": "Fighter 9, Battle Master",
-   "file": "people_tseren_dorji.html"
   },
   {
    "name": "Úna Ní Lochlainn",

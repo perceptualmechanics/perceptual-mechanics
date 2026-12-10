@@ -1,9 +1,9 @@
 {
  "provenance": {
   "source": "Euphonia.md",
-  "sha256": "27be55ca32bbeaddfd3e97c79c3ef95b149048e65c8d81ad9e3481c7c7000df8",
-  "tag": "release-2026-12-10",
-  "commit": "29d1767259363dca134cff6d4895026cc26f4b97",
+  "sha256": "f93ccde44c493ad6f37f235cfc134562751bc1b4ee6c108eca4bc883a5aa0e9b",
+  "tag": "release-2026-12-10c",
+  "commit": "96a0f4848e589d02a60ce2f8ea0dded5132513fa",
   "exporter": "class-kit/site_export.py",
   "exporter_version": 47,
   "rules": {
@@ -35,7 +35,7 @@
   "tide": [
    "The tide follows the moon alone. From the first quarter to the last, the bright fortnight around the full moon, the Hidden are **at the flood**: strong, present and near. Through the dark fortnight around the new moon they're **at the ebb**: faint, hungry and farther off. Two nights a year are **open nights**, when the Hidden come and go as they please.",
    "The year's halves only set when the Hunt rides. The **dark half** runs from 31 October to 1 May north of the equator and from 1 May to 31 October south of it; the tropics follow their hemisphere. Through it the Wild Hunt raids, hardest at the flood; in the light half it seldom rides. The two open nights are the dark half's first night, the **autumn open night**, and its last, the **spring open night**.",
-   "Those are the rule terms. Every border has its own names for the nights, and some keep them on other dates. The Gaels call them Samhain and Beltane, and this book's European examples use those names. Persians reckon Paristan, the pari's country, nearest at Nowruz, the new year at the spring equinox. In the Andes the earth wakes hungry in the first days of August and is fed before planting. A border that keeps its own nights uses them in place of the two dates here, and the rules for an open night stay the same. The DM says when these times are, and can rule that the tide runs differently at a place of power."
+   "Those are the rule terms. The nights go by other names on other borders, and some are kept on other dates. The Gaels call them Samhain and Beltane, and this book's European examples use those names. Persians reckon Paristan, the pari's country, nearest at Nowruz, the new year at the spring equinox. In the Andes the earth wakes hungry in the first days of August and is fed before planting. A border that keeps its own nights uses them in place of the two dates here, and the rules for an open night stay the same. The DM says when these times are, and can rule that the tide runs differently at a place of power."
   ],
   "where": "The Setting, Running Euphonia, Running the Hidden, The Tide"
  }

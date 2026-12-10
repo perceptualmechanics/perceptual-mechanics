@@ -1,9 +1,9 @@
 {
  "provenance": {
   "source": "Euphonia.md",
-  "sha256": "27be55ca32bbeaddfd3e97c79c3ef95b149048e65c8d81ad9e3481c7c7000df8",
-  "tag": "release-2026-12-10",
-  "commit": "29d1767259363dca134cff6d4895026cc26f4b97",
+  "sha256": "f93ccde44c493ad6f37f235cfc134562751bc1b4ee6c108eca4bc883a5aa0e9b",
+  "tag": "release-2026-12-10c",
+  "commit": "96a0f4848e589d02a60ce2f8ea0dded5132513fa",
   "exporter": "class-kit/site_export.py",
   "exporter_version": 47,
   "rules": {
@@ -624,7 +624,7 @@
    },
    {
     "title": "The autumn pasture",
-    "scene": "The Kazakh camp moves to the autumn pasture at first light. In the grass you find one of the little beaked beasts, with a broken wing.",
+    "scene": "The Kazakh camp moves to the autumn pasture at first light. In the grass you find one of the little beaked beasts, with a broken leg.",
     "options": [
      {
       "label": "Stay and splint the wing",
@@ -677,7 +677,7 @@
    "fresh": true
   },
   "own": {
-   "level": 1,
+   "level": 3,
    "classes": [
     {
      "class": "Barbarian",
@@ -1228,7 +1228,7 @@
       ]
      },
      {
-      "people": "Welsh",
+      "people": "Welsh, of a dwarf line",
       "species": "Dwarf",
       "common": "Welsh",
       "standard": [
@@ -1239,6 +1239,66 @@
       "names": [
        "Morfudd",
        "Hywel"
+      ]
+     },
+     {
+      "people": "Welsh",
+      "species": "Human",
+      "common": "Welsh",
+      "standard": [
+       "English",
+       "Latin"
+      ],
+      "other": "Cornish",
+      "names": [
+       "Angharad",
+       "Gwenllian",
+       "Rhys"
+      ]
+     },
+     {
+      "people": "French",
+      "species": "Human",
+      "common": "French",
+      "standard": [
+       "Latin",
+       "Italian"
+      ],
+      "other": "Spanish",
+      "names": [
+       "Geneviève",
+       "Anselme",
+       "Marguerite"
+      ]
+     },
+     {
+      "people": "Spanish",
+      "species": "Human",
+      "common": "Spanish",
+      "standard": [
+       "Latin",
+       "Portuguese"
+      ],
+      "other": "Italian",
+      "names": [
+       "Inés",
+       "Diego",
+       "Mariana"
+      ]
+     },
+     {
+      "people": "German",
+      "species": "Human",
+      "common": "German",
+      "standard": [
+       "Latin",
+       "French"
+      ],
+      "other": "Czech",
+      "names": [
+       "Gottlieb",
+       "Matthias",
+       "Ursula"
       ]
      }
     ],
@@ -1460,7 +1520,7 @@
       ]
      },
      {
-      "people": "Telugu of Golconda",
+      "people": "Telugu of Golconda, of a dwarf line",
       "species": "Dwarf",
       "common": "Telugu",
       "standard": [
@@ -1473,6 +1533,20 @@
        "Lakshmamma",
        "Akkanna",
        "Madanna"
+      ]
+     },
+     {
+      "people": "Telugu",
+      "species": "Human",
+      "common": "Telugu",
+      "standard": [
+       "Persian",
+       "Dakhini"
+      ],
+      "other": "Kannada",
+      "names": [
+       "Venkamma",
+       "Ramanna"
       ]
      }
     ],
@@ -1569,6 +1643,87 @@
        "Ana",
        "Domingas"
       ]
+     },
+     {
+      "people": "Dakota",
+      "species": "Human",
+      "common": "Dakota",
+      "standard": [
+       "Ojibwe",
+       "Ho-Chunk"
+      ],
+      "other": "Cree",
+      "names": [
+       "Čhaŋté Wašté Wiŋ"
+      ]
+     },
+     {
+      "people": "Nahua",
+      "species": "Human",
+      "common": "Nahuatl",
+      "standard": [
+       "Spanish",
+       "Latin"
+      ],
+      "other": "Otomí",
+      "names": [
+       "Isabel",
+       "Ana",
+       "Martín"
+      ]
+     },
+     {
+      "people": "Itza Maya",
+      "species": "Human",
+      "common": "Itza'",
+      "standard": [
+       "Yucatec Maya",
+       "Spanish"
+      ],
+      "other": "Mopan",
+      "names": [
+       "Aj K'in Kuch"
+      ]
+     },
+     {
+      "people": "Wounaan",
+      "species": "Human",
+      "common": "Wounaan",
+      "standard": [
+       "Emberá",
+       "Spanish"
+      ],
+      "other": "Guna",
+      "names": [
+       "Kima"
+      ]
+     },
+     {
+      "people": "Aymara",
+      "species": "Human",
+      "common": "Aymara",
+      "standard": [
+       "Quechua",
+       "Spanish"
+      ],
+      "other": "Puquina",
+      "names": [
+       "Juana",
+       "Condori"
+      ]
+     },
+     {
+      "people": "Mapuche",
+      "species": "Human",
+      "common": "Mapudungun",
+      "standard": [
+       "Spanish",
+       "Quechua"
+      ],
+      "other": "Puelche",
+      "names": [
+       "Kallfüray"
+      ]
      }
     ],
     "Oceania": [
@@ -1611,6 +1766,60 @@
       "other": "Uvean",
       "names": [
        "Fusipala"
+      ]
+     },
+     {
+      "people": "Māori",
+      "species": "Human",
+      "common": "Māori",
+      "standard": [
+       "Tahitian",
+       "Tongan"
+      ],
+      "other": "Hawaiian",
+      "names": [
+       "Hinewai",
+       "Kaiawa"
+      ]
+     },
+     {
+      "people": "Hawaiian",
+      "species": "Human",
+      "common": "Hawaiian",
+      "standard": [
+       "Tahitian",
+       "Marquesan"
+      ],
+      "other": "Māori",
+      "names": [
+       "Kalehua",
+       "Hoʻolulu"
+      ]
+     },
+     {
+      "people": "Tahitian",
+      "species": "Human",
+      "common": "Tahitian",
+      "standard": [
+       "Marquesan",
+       "Tongan"
+      ],
+      "other": "Hawaiian",
+      "names": [
+       "Tetua"
+      ]
+     },
+     {
+      "people": "Carolinian",
+      "species": "Human",
+      "common": "Carolinian",
+      "standard": [
+       "Pohnpeian",
+       "Chamorro"
+      ],
+      "other": "Yapese",
+      "names": [
+       "Sarongelug"
       ]
      }
     ],
@@ -1657,6 +1866,98 @@
       "other": "Yukaghir",
       "names": [
        "Sardaana"
+      ]
+     },
+     {
+      "people": "Khalkha Mongol",
+      "species": "Human",
+      "common": "Mongolian",
+      "standard": [
+       "Tibetan",
+       "Oirat"
+      ],
+      "other": "Manchu",
+      "names": [
+       "Tsereng"
+      ]
+     },
+     {
+      "people": "Uzbek of Bukhara",
+      "species": "Human",
+      "common": "Uzbek",
+      "standard": [
+       "Persian",
+       "Arabic"
+      ],
+      "other": "Kazakh",
+      "names": [
+       "Oysha"
+      ]
+     },
+     {
+      "people": "Multani",
+      "species": "Human",
+      "common": "Multani",
+      "standard": [
+       "Persian",
+       "Hindustani"
+      ],
+      "other": "Chagatai",
+      "names": [
+       "Sukhdev"
+      ]
+     },
+     {
+      "people": "Armenian of New Julfa",
+      "species": "Human",
+      "common": "Armenian",
+      "standard": [
+       "Persian",
+       "Turkish"
+      ],
+      "other": "Russian",
+      "names": [
+       "Avetik"
+      ]
+     },
+     {
+      "people": "Russian",
+      "species": "Human",
+      "common": "Russian",
+      "standard": [
+       "Church Slavonic",
+       "Tatar"
+      ],
+      "other": "Polish",
+      "names": [
+       "Avdotya",
+       "Ivan"
+      ]
+     },
+     {
+      "people": "Evenki",
+      "species": "Human",
+      "common": "Evenki",
+      "standard": [
+       "Sakha",
+       "Russian"
+      ],
+      "other": "Daur",
+      "names": [
+       "Iliqa"
+      ]
+     },
+     {
+      "people": "Daur",
+      "species": "Human",
+      "common": "Daur",
+      "standard": [
+       "Manchu",
+       "Evenki"
+      ],
+      "other": "Russian",
+      "names": [
+       "Bayartu"
       ]
      }
     ]
@@ -2306,7 +2607,7 @@
      ]
     }
    },
-   "where": "The Setting, Appendices, Appendix G: The Reading in Full, Your Own Character"
+   "where": "class-kit/reading_builder.json"
   },
   "map": {
    "prompt": "Where does your road begin?",
@@ -4459,7 +4760,7 @@
     "name": "Amritnath",
     "region": "India",
     "class": "Physician",
-    "line": "A yogi of the Sandhyānāthāha, a siddha who found the Font of life inside his own body, and burns with it.",
+    "line": "A yogi of the Sandhyānāthas, a siddha who found the Font of life inside his own body, and burns with it.",
     "scene": "Dawn on the pilgrim road above the Ganges plain, the snows white to the north. A man in ash and ochre sits beside a fire he lit last night and hasn't fed since. The great rings in his split ears catch the light. A raja's men have been waiting since moonrise to ask him how to live forever. He doesn't look up. When he finally speaks, the fire leans toward him, and the air over it shakes the way it does over a road in summer, and the oldest of the raja's men realizes he saw this same yogi, looking exactly this age, when he was a boy.",
     "play": "You pay for magic with your own vitality: fire for your foes, healing for your friends, from the same source.",
     "class_note": "The scholar-healer, doing by study what the churches did by grace.",
@@ -11183,138 +11484,6 @@
     }
    },
    {
-    "id": "cover_ilyanor",
-    "name": "Ilyanor Sael",
-    "region": "Europe",
-    "class": "Physician",
-    "line": "The elf who heads Lanternhall's Long Ward at Basel, and already knows the answer.",
-    "scene": "Rounds on the Long Ward at the sixth bell. A tall elf in a coat of pale azure stops at the foot of bed twelve and reads the patient from there: the fever, the pulse in her throat, the one thing in her that is failing. He doesn't touch her. \"Diagnose her,\" he tells the student beside him. \"Then tell me what you'd do. Then don't do it yet.\" Inside the coat his hand rests on the rod, and stays there.",
-    "play": "You diagnose at a glance and heal from your own life's store; at the table you know, and say so.",
-    "class_note": "The scholar-healer, doing by study what the churches did by grace.",
-    "traits": [
-     "care",
-     "power",
-     "truth",
-     "wonder"
-    ],
-    "sheet": "/euphonia/sheets/cover_ilyanor.html",
-    "signature": {
-     "name": "Healing Prowess",
-     "line": "A touch with a little of the Font in it, and a wound closes.",
-     "uses": 2,
-     "per": "long rest",
-     "back": "one on a Short Rest"
-    },
-    "turn": [
-     "Bonus Action: Diagnosis on the patient",
-     "Action: Sacred Flame, his vitality as light (Attuned Energy); or Cure Wounds from a slot or the Font Within",
-     "Bonus Action, after a spell: Healing Prowess, or Life-Fused Casting on a Radiant spell"
-    ],
-    "level3": {
-     "class": "Physician",
-     "subclass": "Immortalist",
-     "species": "Elf (high elf lineage)",
-     "background": "Sage"
-    },
-    "scores": {
-     "Strength": 8,
-     "Dexterity": 13,
-     "Constitution": 15,
-     "Intelligence": 17,
-     "Wisdom": 12,
-     "Charisma": 10
-    },
-    "build": {
-     "name": "Ilyanor Sael",
-     "species": "Elf",
-     "option": "High Elf",
-     "background": "Sage",
-     "homeland": "Europe",
-     "method": "standard",
-     "base": {
-      "Strength": 8,
-      "Dexterity": 13,
-      "Constitution": 14,
-      "Intelligence": 15,
-      "Wisdom": 12,
-      "Charisma": 10
-     },
-     "increases": {
-      "Intelligence": 2,
-      "Constitution": 1
-     },
-     "classes": [
-      {
-       "class": "Physician",
-       "level": 3,
-       "subclass": "Immortalist"
-      }
-     ],
-     "skills": {
-      "Elf Keen Senses": [
-       "Perception"
-      ],
-      "Physician": [
-       "Insight",
-       "Nature"
-      ]
-     },
-     "kinds": {
-      "Physician 3 Attuned Energy": "Radiant"
-     },
-     "tools": {
-      "Physician": [
-       "Alchemist’s Supplies"
-      ]
-     },
-     "spellbooks": {
-      "Physician": [
-       "Healing Word",
-       "Cure Wounds",
-       "Shield of Faith",
-       "Sanctuary",
-       "Lesser Restoration",
-       "Warding Bond",
-       "Aid",
-       "Anaesthesia",
-       "Detect Poison and Disease",
-       "Purify Food and Drink"
-      ]
-     },
-     "languages": {
-      "Common": [
-       "German"
-      ],
-      "standard": [
-       "Elvish",
-       "Latin"
-      ]
-     },
-     "spellAbilities": {
-      "Elf Elven Lineage": "Intelligence",
-      "feat Sage": "Intelligence"
-     },
-     "spells": {
-      "Physician": [
-       "Spare the Dying",
-       "Light",
-       "Message",
-       "Healing Word",
-       "Cure Wounds",
-       "Shield of Faith",
-       "Sanctuary",
-       "Lesser Restoration",
-       "Warding Bond"
-      ],
-      "feat Sage": [
-       "Mage Hand",
-       "Minor Illusion",
-       "Find Familiar"
-      ]
-     }
-    }
-   },
-   {
     "id": "people_isabeau_de_merville",
     "name": "Isabeau de Mérville",
     "region": "Europe",
@@ -12728,7 +12897,7 @@
     "turn": [
      "Initiative: Alert",
      "Bonus Action: Take, a creature Bloodied or held, into the Hidden; or Hunter's Mark",
-     "Action: Attack with the longbow (Slow), Elf-Shot on a hit; he can knock a creature out at range instead of killing it"
+     "Action: Attack with the longbow (Slow), Sudden Shot on a hit; he can knock a creature out at range instead of killing it"
     ],
     "level3": {
      "class": "Ranger",
@@ -21223,6 +21392,117 @@
     }
    },
    {
+    "id": "people_sodnom",
+    "name": "Sodnom",
+    "region": "The Steppe and the North",
+    "class": "Fighter",
+    "line": "A Dzungar noble official in the Ili valley who wants his khan's brother brought home before the half-brothers move.",
+    "scene": "The khan's tent in the Ili valley, felt walls, a feast. A half-brother of the khan raises a cup and gives a long toast to brotherhood. Beside the door a zaisang stands with his hand never far from his saber, and while everyone else listens to the toast he counts the men by the door, and the men outside it, and the horses saddled at this hour of the night.",
+    "play": "You fight like a drilled professional, and your saber finds the opening more often than most.",
+    "class_note": "The trained professional, in the century that made war a trade.",
+    "traits": [
+     "steel",
+     "lore",
+     "loyalty",
+     "justice"
+    ],
+    "sheet": "/euphonia/sheets/people_sodnom.html",
+    "signature": {
+     "name": "Action Surge",
+     "line": "One more action, once between rests: a second charge before the line can turn.",
+     "uses": 1,
+     "per": "short rest"
+    },
+    "turn": [
+     "Initiative: Alert",
+     "Action: Attack with the saber (Nick), or the musket (Slow); Improved Critical widens his chance at a Critical Hit",
+     "Action Surge: one more action, once between rests",
+     "Bonus Action: Second Wind, for a rider who is falling behind"
+    ],
+    "level3": {
+     "class": "Fighter",
+     "subclass": "Champion",
+     "species": "Human",
+     "background": "Noble"
+    },
+    "scores": {
+     "Strength": 17,
+     "Dexterity": 13,
+     "Constitution": 14,
+     "Intelligence": 13,
+     "Wisdom": 10,
+     "Charisma": 8
+    },
+    "build": {
+     "name": "Sodnom",
+     "species": "Human",
+     "size": "Medium",
+     "background": "Noble",
+     "homeland": "The Steppe and the North",
+     "method": "standard",
+     "base": {
+      "Strength": 15,
+      "Dexterity": 13,
+      "Constitution": 14,
+      "Intelligence": 12,
+      "Wisdom": 10,
+      "Charisma": 8
+     },
+     "increases": {
+      "Strength": 2,
+      "Intelligence": 1
+     },
+     "classes": [
+      {
+       "class": "Fighter",
+       "level": 3,
+       "subclass": "Champion"
+      }
+     ],
+     "skills": {
+      "Fighter": [
+       "Insight",
+       "Perception"
+      ],
+      "Human Skillful": [
+       "Survival"
+      ],
+      "feat Noble": [
+       "Animal Handling",
+       "Intimidation",
+       "Investigation"
+      ]
+     },
+     "tools": {
+      "Noble tools": [
+       "Gaming Set (shagai)"
+      ]
+     },
+     "styles": {
+      "Fighter 1 Fighting Style": "Defense"
+     },
+     "originFeats": {
+      "Human Versatile": "Alert"
+     },
+     "mastery": {
+      "Fighter 1 Weapon Mastery": [
+       "Scimitar",
+       "Lance",
+       "Musket"
+      ]
+     },
+     "languages": {
+      "Common": [
+       "Oirat"
+      ],
+      "standard": [
+       "Mongolian",
+       "Tibetan"
+      ]
+     }
+    }
+   },
+   {
     "id": "people_sol_mataraso",
     "name": "Sol Mataraso",
     "region": "The Ottomans, Persia and the Horn",
@@ -22567,7 +22847,7 @@
     "turn": [
      "Action: Attack with the Arc Gun from the Powered Suit, a blow at a man in his face (Gauntlets)",
      "Charged: Kinetic Charge, after a hit taken or blocked, goes out in the next shot",
-     "Reaction: the Guardian model takes part of a blow meant for an ally beside him",
+     "Reaction: the Lion model takes part of a blow meant for an ally beside him",
      "Bonus Action: a Preparation, Flash or Smoke over the gateway"
     ],
     "level3": {
@@ -22640,7 +22920,7 @@
       ]
      },
      "kinds": {
-      "Mhizha 3 Powered Suit": "Guardian"
+      "Mhizha 3 Powered Suit": "Lion"
      },
      "originFeats": {
       "Human Versatile": "Skilled"
@@ -22662,117 +22942,6 @@
        "Faerie Fire",
        "Alarm",
        "Sanctuary"
-      ]
-     }
-    }
-   },
-   {
-    "id": "people_tseren_dorji",
-    "name": "Tseren Dorji",
-    "region": "The Steppe and the North",
-    "class": "Fighter",
-    "line": "A Dzungar noble official in the Ili valley who wants his khan's brother brought home before the half-brothers move.",
-    "scene": "The khan's tent in the Ili valley, felt walls, a feast. A half-brother of the khan raises a cup and gives a long toast to brotherhood. Beside the door a zaisang stands with his hand never far from his saber, and while everyone else listens to the toast he counts the men by the door, and the men outside it, and the horses saddled at this hour of the night.",
-    "play": "You fight like a drilled professional, and your saber finds the opening more often than most.",
-    "class_note": "The trained professional, in the century that made war a trade.",
-    "traits": [
-     "steel",
-     "lore",
-     "loyalty",
-     "justice"
-    ],
-    "sheet": "/euphonia/sheets/people_tseren_dorji.html",
-    "signature": {
-     "name": "Action Surge",
-     "line": "One more action, once between rests: a second charge before the line can turn.",
-     "uses": 1,
-     "per": "short rest"
-    },
-    "turn": [
-     "Initiative: Alert",
-     "Action: Attack with the saber (Nick), or the musket (Slow); Improved Critical widens his chance at a Critical Hit",
-     "Action Surge: one more action, once between rests",
-     "Bonus Action: Second Wind, for a rider who is falling behind"
-    ],
-    "level3": {
-     "class": "Fighter",
-     "subclass": "Champion",
-     "species": "Human",
-     "background": "Noble"
-    },
-    "scores": {
-     "Strength": 17,
-     "Dexterity": 13,
-     "Constitution": 14,
-     "Intelligence": 13,
-     "Wisdom": 10,
-     "Charisma": 8
-    },
-    "build": {
-     "name": "Tseren Dorji",
-     "species": "Human",
-     "size": "Medium",
-     "background": "Noble",
-     "homeland": "The Steppe and the North",
-     "method": "standard",
-     "base": {
-      "Strength": 15,
-      "Dexterity": 13,
-      "Constitution": 14,
-      "Intelligence": 12,
-      "Wisdom": 10,
-      "Charisma": 8
-     },
-     "increases": {
-      "Strength": 2,
-      "Intelligence": 1
-     },
-     "classes": [
-      {
-       "class": "Fighter",
-       "level": 3,
-       "subclass": "Champion"
-      }
-     ],
-     "skills": {
-      "Fighter": [
-       "Insight",
-       "Perception"
-      ],
-      "Human Skillful": [
-       "Survival"
-      ],
-      "feat Noble": [
-       "Animal Handling",
-       "Intimidation",
-       "Investigation"
-      ]
-     },
-     "tools": {
-      "Noble tools": [
-       "Gaming Set (shagai)"
-      ]
-     },
-     "styles": {
-      "Fighter 1 Fighting Style": "Defense"
-     },
-     "originFeats": {
-      "Human Versatile": "Alert"
-     },
-     "mastery": {
-      "Fighter 1 Weapon Mastery": [
-       "Scimitar",
-       "Lance",
-       "Musket"
-      ]
-     },
-     "languages": {
-      "Common": [
-       "Oirat"
-      ],
-      "standard": [
-       "Mongolian",
-       "Tibetan"
       ]
      }
     }
@@ -22892,6 +23061,138 @@
       "Counsellor 2 Mental Index": [
        "Insight",
        "Persuasion"
+      ]
+     }
+    }
+   },
+   {
+    "id": "cover_ilyanor",
+    "name": "Vitus Perennius",
+    "region": "Europe",
+    "class": "Physician",
+    "line": "The elf who heads Lanternhall's Long Ward at Basel, and already knows the answer.",
+    "scene": "Rounds on the Long Ward at the sixth bell. A tall elf in a coat of pale azure stops at the foot of bed twelve and reads the patient from there: the fever, the pulse in her throat, the one thing in her that is failing. He doesn't touch her. \"Diagnose her,\" he tells the student beside him. \"Then tell me what you'd do. Then don't do it yet.\" Inside the coat his hand rests on the rod, and stays there.",
+    "play": "You diagnose at a glance and heal from your own life's store; at the table you know, and say so.",
+    "class_note": "The scholar-healer, doing by study what the churches did by grace.",
+    "traits": [
+     "care",
+     "power",
+     "truth",
+     "wonder"
+    ],
+    "sheet": "/euphonia/sheets/cover_ilyanor.html",
+    "signature": {
+     "name": "Healing Prowess",
+     "line": "A touch with a little of the Font in it, and a wound closes.",
+     "uses": 2,
+     "per": "long rest",
+     "back": "one on a Short Rest"
+    },
+    "turn": [
+     "Bonus Action: Diagnosis on the patient",
+     "Action: Sacred Flame, his vitality as light (Attuned Energy); or Cure Wounds from a slot or the Font Within",
+     "Bonus Action, after a spell: Healing Prowess, or Life-Fused Casting on a Radiant spell"
+    ],
+    "level3": {
+     "class": "Physician",
+     "subclass": "Immortalist",
+     "species": "Elf (high elf lineage)",
+     "background": "Sage"
+    },
+    "scores": {
+     "Strength": 8,
+     "Dexterity": 13,
+     "Constitution": 15,
+     "Intelligence": 17,
+     "Wisdom": 12,
+     "Charisma": 10
+    },
+    "build": {
+     "name": "Vitus Perennius",
+     "species": "Elf",
+     "option": "High Elf",
+     "background": "Sage",
+     "homeland": "Europe",
+     "method": "standard",
+     "base": {
+      "Strength": 8,
+      "Dexterity": 13,
+      "Constitution": 14,
+      "Intelligence": 15,
+      "Wisdom": 12,
+      "Charisma": 10
+     },
+     "increases": {
+      "Intelligence": 2,
+      "Constitution": 1
+     },
+     "classes": [
+      {
+       "class": "Physician",
+       "level": 3,
+       "subclass": "Immortalist"
+      }
+     ],
+     "skills": {
+      "Elf Keen Senses": [
+       "Perception"
+      ],
+      "Physician": [
+       "Insight",
+       "Nature"
+      ]
+     },
+     "kinds": {
+      "Physician 3 Attuned Energy": "Radiant"
+     },
+     "tools": {
+      "Physician": [
+       "Alchemist’s Supplies"
+      ]
+     },
+     "spellbooks": {
+      "Physician": [
+       "Healing Word",
+       "Cure Wounds",
+       "Shield of Faith",
+       "Sanctuary",
+       "Lesser Restoration",
+       "Warding Bond",
+       "Aid",
+       "Anaesthesia",
+       "Detect Poison and Disease",
+       "Purify Food and Drink"
+      ]
+     },
+     "languages": {
+      "Common": [
+       "German"
+      ],
+      "standard": [
+       "Elvish",
+       "Latin"
+      ]
+     },
+     "spellAbilities": {
+      "Elf Elven Lineage": "Intelligence",
+      "feat Sage": "Intelligence"
+     },
+     "spells": {
+      "Physician": [
+       "Spare the Dying",
+       "Light",
+       "Message",
+       "Healing Word",
+       "Cure Wounds",
+       "Shield of Faith",
+       "Sanctuary",
+       "Lesser Restoration",
+       "Warding Bond"
+      ],
+      "feat Sage": [
+       "Mage Hand",
+       "Minor Illusion",
+       "Find Familiar"
       ]
      }
     }
@@ -23178,7 +23479,7 @@
     "turn": [
      "Before the fight: lead them onto thin ground, with Dancing Lights for a lantern",
      "Bonus Action: Hunter's Mark on the one he means to take; once it's Bloodied or held, Take",
-     "Action: Attack with the longbow (Slow), Elf-Shot on a hit; or Sleep on someone still at full strength"
+     "Action: Attack with the longbow (Slow), Sudden Shot on a hit; or Sleep on someone still at full strength"
     ],
     "level3": {
      "class": "Ranger",
