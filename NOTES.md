@@ -3646,3 +3646,36 @@ The book's `endcheck.py` also fetches it with a query no cache has seen.
 writes the master's file time, so an unchanged book exports byte-identical
 data. Its master is `27be55ca`, unchanged. All 15 data files differ only in
 provenance: `modified` gone, `exporter_version` 46.
+
+### 7.14.11 — Where a link lands, it stays
+
+**A fold or a mention the panel jumps to stays put when the fonts arrive.**
+The panel placed it once, measured in whatever face the text had then. The
+page's faces swap in (`font-display: swap`), and one arriving after the
+placing reflowed the text above it. On a phone the fold drifted from 118 px
+under the bar (Letters) to 350 px down the panel (Hindustan), and a mention
+from 12 to 530 px off the middle. `placeAndKeep` in `euphonia.map.js` places
+again once the faces that layout asked for are in (`document.fonts.ready`),
+unless the reader has taken the panel since. Two new tests hold the faces
+back until the jump lands, in every theme at both sizes. On the old code they
+failed 10 of 12 (folds) and 12 of 12 (mentions); now every case passes. This
+is what `globe-people`'s `clearOfBar` check had caught, now and then, on a
+slow run. Two other cures were tried and measured: waiting for the panel's
+slide, and `overflow-anchor` on the bar. Neither held the fold.
+
+**Three more tests wait for what they read.** The builder test reads the
+address from the page, not Puppeteer's copy. Axe checks a panel page once the
+panel is still. The Reading test waits for the clicked step to go.
+
+**The site stores no path to the book.** The exports' `provenance.master`
+and the pin's `master` held a machine path that changed with every release
+worktree. The scripts now find the book from one setting, `EUPHONIA_REPO`
+(default `~/Code/euphonia`), and read the pinned commit through git. The
+exporter (v47) records the release instead: tag, commit and the master's
+sha256. The gate requires them and fails an export from another commit than
+the pin. Where the book is on this machine, it also fails a pin the book
+doesn't hold.
+
+**This pins `release-2026-12-10`.** The export ran from the release worktree,
+and is byte-identical to one from the checkout at the same commit (16 data
+files, 194 sheets). Master `27be55ca`, unchanged.
