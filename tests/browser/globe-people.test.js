@@ -134,6 +134,34 @@ describe.each([['phone', PHONE], ['desktop', DESKTOP]])('the Globe\'s panel on a
     });
   });
 
+  // A slow load: the page's faces (font-display: swap) arrive after the fold
+  // is placed, and the text they reflow above it would carry it away, under
+  // the bar or out of view. The faces are held until the fold has landed,
+  // then let through; it must land again where it was, in every theme.
+  describe.each(THEMES)('a fold\'s address in %s, its faces arriving late', theme => {
+    const americas = regions.find(r => r.name === 'The Americas'), fold = americas.folds.at(-1);
+    test(`#${fold.anchor} stays clear of the bar once its faces arrive`, async () => {
+      const { page, close } = await open('/euphonia/', size);
+      try {
+        const held = [];
+        await page.setRequestInterception(true);
+        page.on('request', r => (r.url().endsWith('.woff2') ? held.push(r) : r.continue()));
+        await page.goto(`${page.url().split('#')[0]}?theme=${theme}#${fold.anchor}`, { waitUntil: 'domcontentloaded' });
+        await arrived(page, fold.anchor);
+        expect(await page.evaluate(() => document.fonts.status)).toBe('loading');
+        for (const r of held.splice(0)) r.continue();
+        await page.evaluate(() => document.fonts.ready);
+        await page.waitForFunction(() => new Promise(r => requestAnimationFrame(() => requestAnimationFrame(r))).then(() => true));
+        expect(await landing(page, fold.anchor)).toMatchObject({ opens: true, inView: true, clearOfBar: true, focused: true });
+        // And still at the panel's top, not carried down it: the panel scrolls
+        // in whole pixels from fractional layout, so a fold lands a pixel or so
+        // under the bar's edge (0.5 to 1.4 in every theme on a fast load).
+        const below = await page.evaluate(id => document.querySelector(`.map-panel-content #${id} > summary`).getBoundingClientRect().top - document.querySelector('.map-panel-bar').getBoundingClientRect().bottom, fold.anchor);
+        expect(below).toBeLessThan(2);
+      } finally { await close(); }
+    });
+  });
+
   describe('a region chapter and its place list', () => {
     const europe = regions[0];
     const folded = new Set(europe.folds.map(f => f.name));

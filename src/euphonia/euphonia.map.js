@@ -510,6 +510,19 @@ export async function initMap(stage) {
   // covers: the bar sticks only once the panel has scrolled, so it's
   // measured stuck.
   const panelBar = panel.querySelector('.map-panel-bar');
+  // Text laid out before its face arrives (font-display: swap) reflows when
+  // it does, and what the panel just placed moves with it: by hundreds of
+  // pixels on a slow load, under the bar or out of view. So a placing runs
+  // again once the faces its layout asked for are in (document.fonts.ready,
+  // taken after that layout), unless the reader has taken the panel since or
+  // another placing has begun.
+  let placings = 0;
+  for (const type of ['wheel', 'touchstart', 'pointerdown', 'keydown']) panel.addEventListener(type, () => { placings++; }, { passive: true });
+  function placeAndKeep(place) {
+    place();
+    const mine = ++placings;
+    document.fonts.ready.then(() => { if (placings === mine) place(); });
+  }
   function scrollUnderBar(el) {
     panel.scrollTo({ top: el.getBoundingClientRect().top - panel.getBoundingClientRect().top + panel.scrollTop });
     const covered = panelBar.getBoundingClientRect().bottom - el.getBoundingClientRect().top;
@@ -519,7 +532,7 @@ export async function initMap(stage) {
   function showFold(fold) {
     for (let d = fold; d; d = d.parentElement.closest('details')) d.open = true;
     requestAnimationFrame(() => {
-      scrollUnderBar(fold);
+      placeAndKeep(() => scrollUnderBar(fold));
       fold.querySelector('summary').focus({ preventScroll: true });
     });
   }
@@ -544,8 +557,10 @@ export async function initMap(stage) {
     // The panel scrolls the mark to its middle; scrollIntoView would scroll
     // the page under the globe as well.
     requestAnimationFrame(() => {
-      const top = mark.getBoundingClientRect().top - panel.getBoundingClientRect().top + panel.scrollTop;
-      panel.scrollTo({ top: top - panel.clientHeight / 2, behavior: smooth && !prefersReducedMotion() ? 'smooth' : 'auto' });
+      placeAndKeep(() => {
+        const top = mark.getBoundingClientRect().top - panel.getBoundingClientRect().top + panel.scrollTop;
+        panel.scrollTo({ top: top - panel.clientHeight / 2, behavior: smooth && !prefersReducedMotion() ? 'smooth' : 'auto' });
+      });
       mark.focus({ preventScroll: true });
     });
     return mark;

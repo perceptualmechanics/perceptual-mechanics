@@ -77,8 +77,11 @@ describe.each([['phone', PHONE], ['desktop', DESKTOP]])('the builder\'s flow on 
       // The builder writes the address as it handles the change.
       await page.click('[data-key=class-0-change]');
       await pick(page, 'class-0-Revelator');
-      expect(stateOf(page.url()).classes[0].class).toBe('Revelator');
-      expect(leftOver(stateOf(page.url()))).toEqual([]);
+      // Read from the page: page.url() is Puppeteer's copy, updated by an event
+      // that can arrive after the click's reply.
+      const state = stateOf(await page.evaluate(() => location.href));
+      expect(state.classes[0].class).toBe('Revelator');
+      expect(leftOver(state)).toEqual([]);
     });
 
     test('and no skill is shown as already the character\'s', async () => {

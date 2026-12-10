@@ -22,14 +22,16 @@ describe.each([['phone', PHONE], ['desktop', DESKTOP]])('the Reading on a %s', (
     // A fresh context (see page.js), so no earlier Reading is remembered.
     ({ page, errors, close } = await open('/euphonia/', size));
     // Each step has its own address (#reading-s1, #reading-d2 …). Click, then
-    // wait for the address to move on: that's the page saying the next step is
-    // up. (A real mouse click can miss while a step is still sliding in, so the
-    // click goes straight to the element.)
+    // wait for the address to move on and the step clicked to be gone: the
+    // next is drawn in the hashchange that follows, a task later, and until
+    // then the old step's buttons would still match. (A real mouse click can
+    // miss while a step is still sliding in, so the click goes straight to the
+    // element.)
     const step = async selector => {
       const before = await page.evaluate(() => location.hash);
-      await page.waitForSelector(selector);
-      await page.$eval(selector, el => el.click());
-      await page.waitForFunction(h => location.hash !== h, {}, before);
+      const el = await page.waitForSelector(selector);
+      await el.evaluate(e => e.click());
+      await page.waitForFunction((h, e) => location.hash !== h && !e.isConnected, {}, before, el);
     };
     await step('.r-go'); // "Sit down"
     // Answer each step with its first choice.

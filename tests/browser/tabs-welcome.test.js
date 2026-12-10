@@ -2,7 +2,7 @@
 // builder): their order, the addresses that open each one, and the keyboard
 // moves a tab list should have (arrows, Home, End). Then the welcome page.
 import { describe, test, expect, afterEach } from 'vitest';
-import { open, axe, PHONE, DESKTOP } from './page.js';
+import { open, axe, still, PHONE, DESKTOP } from './page.js';
 import { data } from './rules.js';
 import { THEMES, THEME_KEY } from '../../src/euphonia/euphonia.themes.js';
 
@@ -110,6 +110,7 @@ describe.each([['phone', PHONE], ['desktop', DESKTOP]])('the welcome page on a %
       expect(await page.$$eval('.welcome-more p', ps => ps.length)).toBe(welcome.opening.length + welcome.world.length);
       const colophon = await page.$eval('.colophon', c => ({ paragraphs: c.querySelectorAll('p').length, toWelcome: !!c.querySelector('a[href="#welcome"]') }));
       expect(colophon).toEqual({ paragraphs: 1, toWelcome: true });
+      await still(page, '.map-panel');
       expect(await axe(page, 'body')).toEqual([]);
       expect(errors).toEqual([]);
     } finally { await close(); }

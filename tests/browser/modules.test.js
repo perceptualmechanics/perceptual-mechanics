@@ -60,7 +60,10 @@ describe.each([['phone', PHONE], ['desktop', DESKTOP]])('the books and modules o
       });
     });
 
-    test('axe finds no problems', async () => expect(await axe(page, '.map-panel')).toEqual([]));
+    test('axe finds no problems', async () => {
+      await still(page, '.map-panel');
+      expect(await axe(page, '.map-panel')).toEqual([]);
+    });
 
     // Over the module's page, in the site's dress: the people's sheets'
     // layout, from the same engine, with nothing only a printed page needs.
