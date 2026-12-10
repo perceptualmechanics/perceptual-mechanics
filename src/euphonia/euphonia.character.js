@@ -352,7 +352,11 @@ export function rulebook(srd, euphonia, setting, added, goods) {
   // member for that subclass only where its line or its text says so ("works
   // only for a Mhizha of that subclass"). A class still being written
   // keeps its items back with it.
-  const subclassesNamed = (cls, words) => cls.subclasses.filter(sc => sc.name === words || new RegExp(`(?:^|\\s)${words.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}(?:\\s|$)`).test(sc.name));
+  // A subclass by its exact name, else every one whose name holds the words: "Doctor" is the Doctor, not the Plague Doctor too.
+  const subclassesNamed = (cls, words) => {
+    const exact = cls.subclasses.filter(sc => sc.name === words);
+    return exact.length ? exact : cls.subclasses.filter(sc => new RegExp(`(?:^|\\s)${words.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}(?:\\s|$)`).test(sc.name));
+  };
   const waiting = new RegExp(`\\b(?:${unfinished.join('|') || '(?!)'})\\b`);
   const items = goods.items.filter(item => !waiting.test(`${item.place.class_name ?? ''} ${item.attunement?.by ?? ''}`)).map(item => {
     const home = classes.find(c => c.name === item.place.class_name) ?? null;
