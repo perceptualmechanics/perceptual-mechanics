@@ -56,18 +56,35 @@ describe('your own character', () => {
   // where a skill or tool comes from two sources, which the book's step 2
   // and its order of filling rule out.
   const twice = o => { const r = character(deps.book, o.state); return [...r.notes.filter(n => n.field === 'skills').map(n => n.message), ...r.tools.filter(t => t.from.length > 1).map(t => `${t.name} from ${t.from.join(' and ')}`)]; };
-  const wrongOf = combos => combos.map(c => ({ c, o: ownBuild(d, { ...c, name: c.people.names[0] }, deps) }))
+  // The first of the class's book people stands in for the mentor where a
+  // test doesn't name one.
+  const mentorOf = cls => d.roster.find(p => p.class === cls);
+  const wrongOf = combos => combos.map(c => ({ c, o: ownBuild(d, { mentor: mentorOf(c.profile.class), ...c, name: c.people.names[0] }, deps) }))
     .map(({ c, o }) => ({ c, o, wrong: [...o.problems, ...twice(o)] }))
     .filter(({ wrong }) => wrong.length)
     .map(({ c, o, wrong }) => `${c.profile.class} / ${o.background.name} / ${c.people.people}: ${wrong.join(' ')}`);
 
   // A people reaches the engine as its species and its languages: every
   // class and row of backgrounds with each species, then every people.
-  test('is complete and legal at level 1 for every class, background and species', () => {
+  test('is complete and legal at the reading\'s level for every class, background and species', () => {
     const species = [...new Map(peoples.map(p => [p.people.species, p])).values()];
     expect(species.length).toBeGreaterThan(1);
     expect(wrongOf(d.own.classes.flatMap(profile => d.own.backgrounds.flatMap(heart => species.map(p => ({ profile, heart, ...p })))))).toEqual([]);
   }, 30_000);
+  // Each mentor's level 2 and 3 picks must fit any sheet of the class.
+  test('is complete and legal with each of the book\'s people of its class as the mentor', () => {
+    const p = peoples[0], heart = d.own.backgrounds[0];
+    expect(wrongOf(d.roster.map(mentor => ({ profile: d.own.classes.find(c => c.class === mentor.class), heart, ...p, mentor })))).toEqual([]);
+  }, 30_000);
+  test('starts at the reading\'s level, with the subclass of the best fit of its class among all the book\'s people', () => {
+    expect(d.own.level).toBe(d.level);
+    const random = seeded(6);
+    for (let i = 0; i < 100; i++) {
+      const a = reading(random), c = ownChoice(d, a, pages(ranked(d, a))[0]);
+      expect(c.mentor).toBe(ranked(d, a).find(p => p.class === c.profile.class));
+      expect(ownBuild(d, c, deps).state.classes).toEqual([{ class: c.profile.class, level: d.level, subclass: c.mentor.build.classes[0].subclass }]);
+    }
+  });
   test('takes every people\'s species, Common and languages', () => {
     const profile = d.own.classes.find(c => c.class === 'Fighter'), heart = d.own.backgrounds[0];
     expect(wrongOf(peoples.map(p => ({ profile, heart, ...p })))).toEqual([]);
@@ -80,9 +97,11 @@ describe('your own character', () => {
     for (const { class: c } of d.own.classes) expect(won[c] / even, c).toBeGreaterThan(0.5), expect(won[c] / even, c).toBeLessThan(2);
   });
 
-  // The book's samples, as its note gives them (2026-12-02f).
+  // The book's samples, as its note gives them (2026-12-02f), now at level 3:
+  // the book's level 1 picks lead, and what level 3 adds is the mentor's, the
+  // first of theirs that fit.
   const sample = (cls, heart, region, people, name) => {
-    const c = { profile: d.own.classes.find(x => x.class === cls), heart: d.own.backgrounds.find(r => r.heart === heart), region, people: d.own.regions[region].find(p => p.people === people), name };
+    const c = { profile: d.own.classes.find(x => x.class === cls), heart: d.own.backgrounds.find(r => r.heart === heart), region, people: d.own.regions[region].find(p => p.people === people), name, mentor: mentorOf(cls) };
     const o = ownBuild(d, c, deps);
     return { o, r: character(deps.book, o.state) };
   };
@@ -92,7 +111,7 @@ describe('your own character', () => {
     expect(o.background.name).toBe('Entertainer');
     expect([r.scores.Charisma, r.scores.Constitution, r.scores.Dexterity]).toEqual([17, 14, 14]);
     expect(tools(r).sort()).toEqual(['Herbalism Kit', 'Musical Instrument (Drum)', 'Musical Instrument (Flute)']);
-    expect(o.state.spells.Danae).toEqual(['Vicious Mockery', 'Starry Wisp', 'Ray of Frost', 'Command', 'Faerie Fire', 'Hideous Laughter', 'Sleep']);
+    expect(o.state.spells.Danae).toEqual(['Vicious Mockery', 'Starry Wisp', 'Ray of Frost', 'Command', 'Faerie Fire', 'Hideous Laughter', 'Sleep', 'Silent Image', 'Disguise Self']);
     expect(o.problems).toEqual([]);
   });
   test('builds the book\'s sample: a Shona Mhizha, Retainer, not the Mutapan Agent who shares Tinker\'s Tools', () => {
@@ -100,15 +119,15 @@ describe('your own character', () => {
     expect(o.background.name).toBe('Retainer');
     expect(r.scores.Intelligence).toBe(17);
     expect(tools(r).sort()).toEqual(["Calligrapher's Supplies", "Smith's Tools", "Tinker's Tools"]);
-    expect(o.state.spells.Mhizha).toEqual(['Guidance', 'Prestidigitation', 'Cure Wounds', 'Faerie Fire']);
+    expect(o.state.spells.Mhizha).toEqual(['Guidance', 'Prestidigitation', 'Cure Wounds', 'Faerie Fire', 'Alarm', 'Feather Fall']);
     expect(o.problems).toEqual([]);
   });
   test('builds the book\'s sample: a Quechua Ranger, Taken', () => {
-    const c = { profile: d.own.classes.find(x => x.class === 'Ranger'), heart: d.own.backgrounds.find(r => r.heart === 'hidden'), region: 'The Americas', people: d.own.regions['The Americas'].find(p => p.people === 'Quechua'), name: 'Chuqui' };
+    const c = { profile: d.own.classes.find(x => x.class === 'Ranger'), heart: d.own.backgrounds.find(r => r.heart === 'hidden'), region: 'The Americas', people: d.own.regions['The Americas'].find(p => p.people === 'Quechua'), name: 'Chuqui', mentor: mentorOf('Ranger') };
     const o = ownBuild(d, c, deps), r = character(deps.book, o.state);
     expect(o.background.name).toBe('Taken');
     expect(r.scores.Dexterity).toBe(17);
-    expect(o.state.spells.Ranger).toEqual(['Cure Wounds', 'Goodberry']);
+    expect(o.state.spells.Ranger).toEqual(['Cure Wounds', 'Goodberry', 'Ensnaring Strike', 'Speak with Animals']);
     // Magic Initiate's spell falls past Cure Wounds, which the Ranger has.
     expect(o.state.spells['feat Taken']).toEqual(['Guidance', 'Produce Flame', 'Healing Word']);
     expect(o.problems).toEqual([]);
