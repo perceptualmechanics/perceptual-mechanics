@@ -162,6 +162,43 @@ describe.each([['phone', PHONE], ['desktop', DESKTOP]])('the Globe\'s panel on a
     });
   });
 
+  // The same for a place the chapter only names: the panel scrolls its
+  // mention to the middle, and the faces arriving must leave it there.
+  describe.each(THEMES)('a mention in %s, its faces arriving late', theme => {
+    const europe = regions[0], folded = new Set(europe.folds.map(f => f.name));
+    const chapter = europe.sections.map(s => s.text).join('\n');
+    const named = europe.places.find(p => !folded.has(p.name) && chapter.includes(p.name));
+    test(`${named.name} stays at the panel's middle once its faces arrive`, async () => {
+      const { page, close } = await open('/euphonia/', size);
+      try {
+        const held = [];
+        await page.setRequestInterception(true);
+        page.on('request', r => (r.url().endsWith('.woff2') ? held.push(r) : r.continue()));
+        await page.goto(`${page.url().split('#')[0]}?theme=${theme}#${europe.name.toLowerCase()}`, { waitUntil: 'domcontentloaded' });
+        await page.waitForSelector('.map-panel-region:not([hidden]) .map-chapter-more');
+        await page.$eval('.map-panel-placed summary', s => s.closest('details').open || s.click());
+        await page.evaluate(n => [...document.querySelectorAll('.map-panel-places button')].find(b => b.textContent.split(',')[0] === n).click(), named.name);
+        await page.waitForFunction(n => document.activeElement?.matches('mark.map-mention') && document.activeElement.textContent.includes(n), {}, named.name);
+        expect(await page.evaluate(() => document.fonts.status)).toBe('loading');
+        for (const r of held.splice(0)) r.continue();
+        await page.evaluate(() => document.fonts.ready);
+        // The panel scrolls there smoothly: wait for it to stop.
+        await page.evaluate(() => new Promise(done => {
+          const panel = document.querySelector('.map-panel');
+          let last = -1, same = 0;
+          const look = () => { same = panel.scrollTop === last ? same + 1 : 0; last = panel.scrollTop; if (same >= 10) done(); else requestAnimationFrame(look); };
+          look();
+        }));
+        const got = await page.evaluate(() => {
+          const panel = document.querySelector('.map-panel'), mark = document.activeElement;
+          return { pinned: panel.scrollTop === 0 || panel.scrollTop >= panel.scrollHeight - panel.clientHeight - 1, fromMiddle: mark.getBoundingClientRect().top - panel.getBoundingClientRect().top - panel.clientHeight / 2 };
+        });
+        expect(got.pinned).toBe(false);
+        expect(Math.abs(got.fromMiddle)).toBeLessThan(2);
+      } finally { await close(); }
+    });
+  });
+
   describe('a region chapter and its place list', () => {
     const europe = regions[0];
     const folded = new Set(europe.folds.map(f => f.name));
