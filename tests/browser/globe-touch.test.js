@@ -30,9 +30,14 @@ describe('a finger on the globe, on a phone', () => {
   });
   afterAll(() => close());
 
+  // A swipe the page doesn't hold is scrolled by the compositor, and the page
+  // learns its new scroll only at its next frame; on a slow machine that is
+  // well after the swipe ends. Two frames on, it has.
+  const settled = () => page.evaluate(() => new Promise(done => requestAnimationFrame(() => requestAnimationFrame(done))));
   const swipe = async ({ x, y }, dx, dy) => {
     const before = await page.evaluate(() => scrollY), turned = await page.evaluate(names);
     await cdp.send('Input.synthesizeScrollGesture', { x, y, xDistance: dx, yDistance: dy, gestureSourceType: 'touch', speed: 800, preventFling: true });
+    await settled();
     return { scrolled: await page.evaluate(() => scrollY) - before, turned: await page.evaluate(names) !== turned };
   };
 
