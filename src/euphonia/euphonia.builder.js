@@ -4,8 +4,9 @@
 // so a link is the character, and this browser remembers the last one.
 import { loadBook } from './euphonia.book.js';
 import { h, present } from './euphonia.dom.js';
-import { PARAM, blank, encode, decode, choiceOptions, placeGroups, dropChoices, classChoices, subclassChoices } from './euphonia.build.js';
+import { PARAM, blank, encode, decode, builderLink, choiceOptions, placeGroups, dropChoices, classChoices, subclassChoices } from './euphonia.build.js';
 import { openSaves } from './euphonia.saves.js';
+import { brought } from './euphonia.address.js';
 import places from 'virtual:euphonia-places';
 import { ABILITIES, MAX_LEVEL, languageNotes, character, speciesOptions, featsAllowed, featIncrease, qualifies } from './euphonia.character.js';
 import { inline, blocks } from './euphonia.markdown.js';
@@ -73,10 +74,10 @@ export async function initBuilder(panel) {
   }
 
   // A link opens its character without touching the saved ones; it joins them
-  // only once the player changes it.
+  // only once the player changes it. Without one, the character on the
+  // screen when the player left.
   const saved = openSaves();
-  const params = new URLSearchParams(location.search);
-  let state = (await personBuild(params.get('person'))) ?? decode(params.get(PARAM) ?? '') ?? decode(saved.current()?.code ?? '') ?? blank();
+  let state = (await personBuild(brought.get('person'))) ?? decode(brought.get(PARAM) ?? '') ?? decode(saved.shown() ?? '') ?? decode(saved.current()?.code ?? '') ?? blank();
   let savedCode = encode(state), savedId = saved.list().find(c => c.code === savedCode)?.id ?? null, edited = false;
   if (savedId) saved.select(savedId);
 
@@ -1266,9 +1267,8 @@ export async function initBuilder(panel) {
     renderProblems(result);
     renderChapters();
     renderSheet(result);
-    const url = new URL(location.href), code = encode(state);
-    url.searchParams.set(PARAM, code);
-    history.replaceState(history.state, '', url);
+    const code = encode(state);
+    saved.show(code);
     if (edited && code !== savedCode) { savedCode = code; savedId = saved.put(savedId, state.name, code); renderSaved(); }
   }
 
@@ -1304,6 +1304,12 @@ export async function initBuilder(panel) {
   // The saved characters, and Start again, which asks first. Starting again
   // leaves a saved character in the list.
   const savedBox = h('div', { class: 'b-saved' });
+  // A link that opens this character for anyone: the build, never its play.
+  const copied = h('span', { class: 'b-note', role: 'status' });
+  async function copyLink() {
+    const link = new URL(builderLink(state), location.origin).href;
+    try { await navigator.clipboard.writeText(link); copied.textContent = 'Link copied.'; } catch { copied.textContent = `Copy this link: ${link}`; }
+  }
   let asking = false;
   const nameOf = (c, i) => decode(c.code)?.name?.trim() || c.name || `Character ${i + 1}`;
   function renderSaved() {
@@ -1314,10 +1320,10 @@ export async function initBuilder(panel) {
         h('button', { type: 'button', class: 'b-button', 'data-key': 'again-no', onclick: () => { asking = false; renderSaved(); savedBox.querySelector('[data-key=again]').focus(); } }, 'Keep working')]
         : h('button', { type: 'button', class: 'b-button', 'data-key': 'again', onclick: () => { asking = true; renderSaved(); savedBox.querySelector('[data-key=again-no]').focus(); } }, 'Start again'),
       list.length ? h('label', { class: 'b-saved-pick' }, h('span', {}, 'Saved characters'),
-        h('select', { 'data-key': 'saved', onchange: e => { const c = list.find(x => x.id === e.target.value); if (c) { saved.select(c.id); location.assign(`${location.pathname}?${PARAM}=${c.code}#builder`); } } },
+        h('select', { 'data-key': 'saved', onchange: e => { const c = list.find(x => x.id === e.target.value); if (c) { saved.select(c.id); saved.show(c.code); location.reload(); } } },
           h('option', { value: '', selected: !savedId }, savedId ? 'Choose one' : 'This one isn’t saved'), list.map((c, i) => h('option', { value: c.id, selected: c.id === savedId }, nameOf(c, i))))) : null,
       savedId ? h('button', { type: 'button', class: 'b-link', 'data-key': 'forget', onclick: () => { saved.remove(savedId); savedId = null; savedCode = ''; renderSaved(); } }, 'Remove from saved') : null,
-      saved.ok ? null : h('span', { class: 'b-note' }, 'This browser can’t save, so keep the address.'),
+      saved.ok ? null : h('span', { class: 'b-note' }, 'This browser can’t save, so copy a link to keep this character.'),
     ]));
   }
   renderSaved();
@@ -1325,7 +1331,8 @@ export async function initBuilder(panel) {
     h('button', { type: 'button', class: 'b-button', onclick: () => print() }, 'Print the sheet'),
     savedBox,
     h('button', { type: 'button', class: 'b-link b-jump', onclick: () => go(sheet.querySelector('#sheet-title')) }, 'See your sheet'),
-    h('p', { class: 'b-note' }, 'The address holds this character: copy it to share it.'));
+    h('button', { type: 'button', class: 'b-link', onclick: copyLink }, 'Copy a link to this character'),
+    copied);
   form.prepend(tools);
   // A printed sheet has every feature's text: closed disclosures don't print,
   // so they open for it and close again after.

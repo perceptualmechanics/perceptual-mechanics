@@ -3820,3 +3820,36 @@ the slow line** (1.6 Mbps, 150 ms, CPU 4x), before → after:
 
 All four fail on 7.14.14: the world is asked for at once, the stranger shows
 for 4 frames, and its art stands 156 px tall.
+
+### 7.14.16 — The address is the page and its tab
+
+**The builder no longer writes the character into the address.** Every change
+used to rewrite `?c=…`, a base64 trail of 1292 characters for a typical
+Reading build, up to 2045, and 2783 for a level 20 Revelator. The build on the
+screen is now kept on the device, beside the saved characters
+(`shown` in `euphonia.saves.js`), so a reload, the map and the saved list all
+find it there. The theme picker no longer adds `?theme=…`; it already kept the
+choice in storage.
+
+**Links still bring what they carry.** A character's link (`?c=`), a person's
+from the People page (`?person=`) and a theme's (`?theme=`) open as before.
+`euphonia.address.js` reads them once as the page opens, the builder and the
+door read that copy, and the address goes back to `/euphonia/` and its tab.
+A theme a link names becomes the reader's theme, so a reload keeps it.
+
+**Sharing is a button,** "Copy a link to this character", in place of the note
+saying the address held the character. It copies the same link the address
+used to carry: the build, never its play. Where the clipboard refuses, it
+shows the link to copy by hand. A browser that can't save is told to copy a
+link, not to keep the address.
+
+**`address.test.js`,** five browser tests:
+- a character's link opens it, the address comes out `/euphonia/#builder`,
+  and a reload keeps it;
+- an edit keeps the build on the device and out of the address;
+- a person's link opens their build;
+- a theme's link opens in it and keeps it;
+- the copied link opens the same build.
+
+All five fail on 7.14.15. The builder's flow tests read the build from the
+page's storage, through the page's own saves.

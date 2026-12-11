@@ -9,7 +9,9 @@
 // line and thread from the Reading the visitor came for.
 import { LAST, landing, framed } from './euphonia.door.js';
 import { initMap } from './euphonia.map.js';
-import { PARAM, decode } from './euphonia.build.js';
+import { decode } from './euphonia.build.js';
+import { openSaves } from './euphonia.saves.js';
+import { brought } from './euphonia.address.js';
 import { saw } from './euphonia.seer.js';
 
 const BUILDER_HASH = '#builder', READING_HASH = '#reading', BOOKS_HASH = '#books';
@@ -34,8 +36,8 @@ function initTabs(list) {
   const fromAddress = () => (location.hash === BUILDER_HASH ? builderTab : location.hash === BOOKS_HASH ? booksTab : readingTab >= 0 && location.hash.startsWith(READING_HASH) ? readingTab : mapTab);
   let builder = null, reading = null, globe = null, open = -1;
   const startGlobe = () => { globe ??= initMap(map); };
-  // The character the builder holds, as the address carries it.
-  const built = () => { const code = new URLSearchParams(location.search).get(PARAM); return code ? decode(code) : null; };
+  // The character the builder holds.
+  const built = () => { const code = openSaves().shown(); return code ? decode(code) : null; };
   function select(i, { focus = false, record = true } = {}) {
     // Leaving the builder, the map learns whether a Revelator stands in it.
     if (open === builderTab && i !== builderTab) saw('builder', built());
@@ -50,7 +52,7 @@ function initTabs(list) {
     // The sheet is what prints while the builder is open.
     document.documentElement.dataset.tab = isBuilder ? 'builder' : isReading ? 'reading' : isBooks ? 'books' : 'map';
     if (focus) tabs[i].focus();
-    if (record) history.replaceState(history.state, '', `${location.pathname}${location.search}${isBuilder ? BUILDER_HASH : isBooks ? BOOKS_HASH : isReading ? (location.hash.startsWith(READING_HASH) ? location.hash : READING_HASH) : ''}`);
+    if (record) history.replaceState(history.state, '', `${location.pathname}${isBuilder ? BUILDER_HASH : isBooks ? BOOKS_HASH : isReading ? (location.hash.startsWith(READING_HASH) ? location.hash : READING_HASH) : ''}`);
     if (i === mapTab) startGlobe();
     if (isBuilder && !builder) builder = import('./euphonia.builder.js').then(m => m.initBuilder(panels[i]));
     if (isReading && !reading) {
@@ -81,7 +83,7 @@ function initTabs(list) {
   list.hidden = false;
   let last = null;
   try { last = localStorage.getItem(LAST); } catch { /* as above */ }
-  const door = landing({ hash: location.hash, search: location.search, last, hasReading: readingTab >= 0 });
+  const door = landing({ hash: location.hash, search: brought.toString(), last, hasReading: readingTab >= 0 });
   if (door) history.replaceState(history.state, '', `${location.pathname}${door}`);
   select(fromAddress(), { record: false });
   if (open === readingTab) reading.then(startGlobe, startGlobe);

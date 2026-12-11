@@ -5,6 +5,7 @@
 import { readFileSync } from 'node:fs';
 import { rulebook, character } from '../../src/euphonia/euphonia.character.js';
 import { builderLink, decode } from '../../src/euphonia/euphonia.build.js';
+import { openSaves } from '../../src/euphonia/euphonia.saves.js';
 
 // Any of the site's data files by its short name: data('reading') reads
 // src/euphonia/euphonia.reading.json.
@@ -20,8 +21,16 @@ export const rules = state => character(book, state);
 // The builder's address for a build: /euphonia/?c=<encoded>#builder
 export const link = builderLink;
 
-// A build read back out of a builder address (e.g. a fixture file).
+// A build read back out of a builder link (e.g. a fixture file).
 export const stateOf = address => decode(new URLSearchParams(address.split('?')[1].split('#')[0]).get('c'));
+
+// The build on the builder's screen, as the page keeps it on the device: read
+// from a copy of the page's storage through the page's own saves.
+export async function shownIn(page) {
+  const copy = new Map(Object.entries(await page.evaluate(() => ({ ...localStorage }))));
+  const store = { getItem: k => copy.get(k) ?? null, setItem: (k, v) => copy.set(k, v), removeItem: k => copy.delete(k) };
+  return decode(openSaves(store).shown() ?? '');
+}
 
 // Every theme the page offers (The Republic of Letters, Mutapa, …), by id.
 export const THEMES = data('themes').themes.map(t => t.id);

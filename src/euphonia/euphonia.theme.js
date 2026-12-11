@@ -2,10 +2,10 @@
 // euphonia.themes.json, which the stylesheet and the globe's drawing read;
 // and the switcher. The theme the page opens in is set before it's drawn
 // (public/euphonia/theme-first.js). Choosing one here keeps it for this
-// reader where the browser allows, puts it in the address so a link carries
-// it, says so aloud, and tells the globe, which recolours itself.
+// reader where the browser allows, says so aloud, and tells the globe, which
+// recolours itself.
 import 'virtual:euphonia-themes.css';
-import { THEMES, THEME_KEY, THEME_PARAM } from './euphonia.themes.js';
+import { THEMES, THEME_KEY } from './euphonia.themes.js';
 import { ORNAMENTS } from './euphonia.ornament.js';
 
 const root = document.documentElement;
@@ -56,10 +56,7 @@ export function setTheme(id) {
   if (id === root.dataset.theme || !THEMES.some(t => t.id === id)) return;
   root.dataset.theme = id;
   delete root.dataset.themeFirst;
-  try { localStorage.setItem(THEME_KEY, id); } catch { /* not kept: the address still carries it */ }
-  const url = new URL(location.href);
-  url.searchParams.set(THEME_PARAM, id);
-  history.replaceState(history.state, '', url);
+  try { localStorage.setItem(THEME_KEY, id); } catch { /* not kept: it lasts as long as the page */ }
   if (pick) pick.value = id;
   paint();
   if (said) said.textContent = `The page is now in the colours of ${currentTheme().name}.`;

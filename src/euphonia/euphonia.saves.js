@@ -1,6 +1,7 @@
-// The characters kept on this device: each one's build, as the address carries
-// it, and apart from it what happens to them in play, so a shared link never
-// carries someone's wounds. Storage can be missing or refuse (a private
+// The characters kept on this device: each one's build, in the code a link
+// carries, and apart from it what happens to them in play, so a shared link
+// never carries someone's wounds. Beside them, the build on the builder's
+// screen, saved or not, so a reload or the map finds it there. Storage can be missing or refuse (a private
 // window), and then this lasts as long as the page and says so through `ok`.
 const LIST = 'pm-euphonia-saved', OLD = 'pm-euphonia-character', PLAY = 'pm-euphonia-play:';
 
@@ -17,7 +18,7 @@ export function openSaves(given) {
   try { store ??= localStorage; } catch { store = null; }
   const ok = Boolean(store) && usable(store);
   if (!ok) store = memory();
-  const read = () => { try { return { list: [], open: null, ...JSON.parse(store.getItem(LIST) ?? '{}') }; } catch { return { list: [], open: null }; } };
+  const read = () => { try { return { list: [], open: null, shown: null, ...JSON.parse(store.getItem(LIST) ?? '{}') }; } catch { return { list: [], open: null, shown: null }; } };
   const write = v => store.setItem(LIST, JSON.stringify(v));
   // The one character the builder used to keep becomes the first of the list.
   const old = store.getItem(OLD);
@@ -31,6 +32,8 @@ export function openSaves(given) {
     list: () => read().list,
     current: () => { const v = read(); return v.list.find(c => c.id === v.open) ?? null; },
     select(id) { write({ ...read(), open: id }); },
+    shown: () => read().shown,
+    show(code) { write({ ...read(), shown: code }); },
     put(id, name, code) {
       const v = read(), key = id ?? `c${Date.now().toString(36)}${Math.random().toString(36).slice(2, 6)}`;
       const at = v.list.findIndex(c => c.id === key), entry = { id: key, name, code };
@@ -40,7 +43,7 @@ export function openSaves(given) {
     },
     remove(id) {
       const v = read();
-      write({ list: v.list.filter(c => c.id !== id), open: v.open === id ? null : v.open });
+      write({ ...v, list: v.list.filter(c => c.id !== id), open: v.open === id ? null : v.open });
       store.removeItem(PLAY + id);
     },
     play(id) { try { return JSON.parse(store.getItem(PLAY + id) ?? 'null'); } catch { return null; } },

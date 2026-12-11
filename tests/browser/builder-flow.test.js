@@ -4,7 +4,7 @@
 // choices keeps them folded, opening one at a time into grouped menus.
 import { describe, test, expect, beforeAll, afterAll } from 'vitest';
 import { open, axe, PHONE, DESKTOP } from './page.js';
-import { data, rules, link, stateOf } from './rules.js';
+import { data, rules, link, shownIn } from './rules.js';
 
 // The names of the builder's sections that are showing, in order.
 const shownSections = page => page.$$eval('.b-section', fs => fs.filter(f => !f.hidden).map(f => f.querySelector('legend').textContent.trim()));
@@ -56,7 +56,7 @@ describe.each([['phone', PHONE], ['desktop', DESKTOP]])('the builder\'s flow on 
   describe('leaving a class', () => {
     // A Physician with a choice in each of the fields a class keeps them in,
     // then turned Revelator: none of the Physician's may stay behind, in the
-    // address or in the pickers, which counted them as the character's own.
+    // kept build or in the pickers, which counted them as the character's own.
     // Its skills are two the Revelator is offered and the Sage doesn't give.
     const physician = { species: 'Human', size: 'Medium', background: 'Sage', classes: [{ class: 'Physician', level: 8, subclass: '' }],
       skills: { Physician: ['Insight', 'Medicine'] }, improvements: { 'Physician 4': { feat: 'Ability Score Improvement' } },
@@ -69,17 +69,15 @@ describe.each([['phone', PHONE], ['desktop', DESKTOP]])('the builder\'s flow on 
     });
     afterAll(() => close());
 
-    test('the Physician\'s choices are in the address to begin with', async () => {
-      expect(leftOver(stateOf(page.url()))).not.toEqual([]);
+    test('the Physician\'s choices are in the kept build to begin with', async () => {
+      expect(leftOver(await shownIn(page))).not.toEqual([]);
     });
 
     test('turned Revelator, none of them stay', async () => {
-      // The builder writes the address as it handles the change.
+      // The builder keeps the build as it handles the change.
       await page.click('[data-key=class-0-change]');
       await pick(page, 'class-0-Revelator');
-      // Read from the page: page.url() is Puppeteer's copy, updated by an event
-      // that can arrive after the click's reply.
-      const state = stateOf(await page.evaluate(() => location.href));
+      const state = await shownIn(page);
       expect(state.classes[0].class).toBe('Revelator');
       expect(leftOver(state)).toEqual([]);
     });
@@ -95,7 +93,7 @@ describe.each([['phone', PHONE], ['desktop', DESKTOP]])('the builder\'s flow on 
   describe('leaving a subclass', () => {
     // A College of Lore Bard with its Bonus Proficiencies picked, then made a
     // Hidden Bard: the Lore feature's skills may not stay behind, in the
-    // address or in the Bard's own skill picker, which counted them as held.
+    // kept build or in the Bard's own skill picker, which counted them as held.
     const lore = { species: 'Human', size: 'Medium', background: 'Sage', classes: [{ class: 'Bard', level: 3, subclass: 'College of Lore' }],
       skills: { Bard: ['Perception', 'Stealth', 'Survival'], 'Bard 3 Bonus Proficiencies': ['Insight', 'Medicine', 'Nature'] } };
     let page, errors, close;
@@ -105,10 +103,10 @@ describe.each([['phone', PHONE], ['desktop', DESKTOP]])('the builder\'s flow on 
     });
     afterAll(() => close());
 
-    test('made a Hidden Bard, the Lore feature\'s skills are gone from the address', async () => {
-      expect(stateOf(page.url()).skills['Bard 3 Bonus Proficiencies']).toEqual(['Insight', 'Medicine', 'Nature']);
+    test('made a Hidden Bard, the Lore feature\'s skills are gone from the kept build', async () => {
+      expect((await shownIn(page)).skills['Bard 3 Bonus Proficiencies']).toEqual(['Insight', 'Medicine', 'Nature']);
       await choose(page, '[data-key=subclass-0]', 'Hidden Bard');
-      const state = stateOf(page.url());
+      const state = await shownIn(page);
       expect(state.classes[0].subclass).toBe('Hidden Bard');
       expect(state.skills['Bard 3 Bonus Proficiencies']).toBeUndefined();
       expect(state.skills.Bard).toEqual(['Perception', 'Stealth', 'Survival']);
@@ -158,7 +156,7 @@ describe.each([['phone', PHONE], ['desktop', DESKTOP]])('the builder\'s flow on 
     test('and back at level 3 it returns', async () => {
       await typeLevel(3);
       expect(await shown()).toEqual({ value: 'College of Lore', disabled: false, sheet: true, problem: false });
-      expect(stateOf(page.url()).classes[0].subclass).toBe('College of Lore');
+      expect((await shownIn(page)).classes[0].subclass).toBe('College of Lore');
     });
 
     test('no script errors', () => expect(errors).toEqual([]));
