@@ -8,6 +8,11 @@ import { PARAM, decode } from './euphonia.build.js';
 import { saw } from './euphonia.seer.js';
 
 const BUILDER_HASH = '#builder', READING_HASH = '#reading', BOOKS_HASH = '#books';
+// The Reading's file, fetched beside its code rather than after it: one after
+// the other, they were most of a first visit's wait for the crossroads. The
+// glob is eager, so the address is in this module, not a chunk of its own,
+// and finds nothing where the book has no Reading.
+const [readingFile] = Object.values(import.meta.glob('./euphonia.reading.json', { query: '?url', import: 'default', eager: true }));
 
 function initTabs(list) {
   const tabs = [...list.querySelectorAll('[role=tab]')];
@@ -41,7 +46,10 @@ function initTabs(list) {
     if (focus) tabs[i].focus();
     if (record) history.replaceState(history.state, '', `${location.pathname}${location.search}${isBuilder ? BUILDER_HASH : isBooks ? BOOKS_HASH : isReading ? (location.hash.startsWith(READING_HASH) ? location.hash : READING_HASH) : ''}`);
     if (isBuilder && !builder) builder = import('./euphonia.builder.js').then(m => m.initBuilder(panels[i]));
-    if (isReading && !reading) reading = import('./euphonia.reading.ui.js').then(m => m.initReading(panels[i]));
+    if (isReading && !reading) {
+      const file = fetch(readingFile).then(r => r.json());
+      reading = import('./euphonia.reading.ui.js').then(m => m.initReading(panels[i], file));
+    }
     // Where to come back to; the colophon, down the page, is no place to open.
     try { if (!document.getElementById(location.hash.slice(1))?.closest('.euphonia-foot')) localStorage.setItem(LAST, location.hash); } catch { /* no storage: every visit is a first */ }
   }

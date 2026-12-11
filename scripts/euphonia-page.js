@@ -8,6 +8,7 @@ import { capitalOf, ribbonLine, tonguesData } from './verify-euphonia-tongues.mj
 import { THEMES, THEME_KEY, THEME_PARAM } from '../src/euphonia/euphonia.themes.js';
 import { DRAFT_NOTE_HTML } from './euphonia-draft-note.mjs';
 import { OPENING } from '../src/euphonia/euphonia.steps.js';
+import { crossroadsSvg } from '../src/euphonia/euphonia.reading.symbols.js';
 
 const esc = s => String(s)
   .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
@@ -152,15 +153,18 @@ function themePick() {
 
 // The Reading appears only once the book has exported it, and is then the
 // front door: its first screen carries the other ways in, in the page itself
-// so they stand even if the Reading's data doesn't load.
+// so they stand even if the Reading's data doesn't load. The crossroads is in
+// the page too, as start() in euphonia.reading.ui.js draws it, so a first
+// visit sees it without waiting on the whole file; its buttons come with the
+// file.
 const READING = new URL('../src/euphonia/euphonia.reading.json', import.meta.url);
 const hasReading = () => existsSync(READING);
 function reading(welcome) {
   if (!hasReading()) return '';
-  const doors = doorNames();
-  return `<section class="reading" id="the-reading" role="tabpanel" aria-labelledby="tab-reading" tabindex="-1" hidden>
-<div class="r-bar"><span class="r-act"></span><ol class="r-road" aria-hidden="true"></ol><a class="r-door" href="#builder">${esc(doors.know)}</a></div>
-<div class="r-stage"><p role="status">Opening the reading…</p></div>
+  const { doors, intro } = JSON.parse(readFileSync(READING, 'utf8')).data.frame;
+  return `<section class="reading is-door" id="the-reading" role="tabpanel" aria-labelledby="tab-reading" tabindex="-1" hidden>
+<div class="r-bar"><span class="r-act"></span><ol class="r-road" aria-hidden="true"></ol><a class="r-door" href="#builder" hidden>${esc(doors.know)}</a></div>
+<div class="r-stage is-still"><div class="r-open">${crossroadsSvg}</div><h2>${esc(intro.title)}</h2><p class="r-lede">${inline(intro.text)}</p><p role="status">Opening the reading…</p></div>
 <nav class="r-doors" aria-label="Other ways in">
 <ul>
 <li><a href="#games">${esc(doors.play)}</a></li>

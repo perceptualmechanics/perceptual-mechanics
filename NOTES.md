@@ -3741,3 +3741,39 @@ vertical-ish swipes. It swipes with touch events, not Chrome's synthesized
 gesture: on CI's Linux, that gesture never scrolls the page, so a check that
 the page held still would pass there without testing anything. The swipe
 beside the globe is the control that proves the page can scroll.
+
+### 7.14.14 — The crossroads comes with the page
+
+**A first visit sees the crossroads with the page, not after the whole
+Reading.** The door sends a first visit to the Reading, and its stage showed
+"Opening the reading…" until all of `euphonia.reading.json` had arrived
+(681 kB, 137 kB gzipped: the whole roster and every build). The first screen
+uses about 1 kB of it. That file waited at the end of a chain: the entry, then
+`euphonia.reading.ui.js` (44 kB), then a 124-byte chunk that held only the
+file's address (the lazy `import.meta.glob`), then the file. The globe's
+305 kB of world and borders downloaded beside it, all for a panel the visitor
+can't see.
+
+**Three changes.** The page now carries the crossroads, its title and its
+line, drawn at build time from the same file and the same
+`crossroadsSvg` that `start()` draws. The buttons arrive with the file. The
+tabs fetch the file beside the Reading's code, not after it, and the address
+is inlined (an eager glob), so the 124-byte chunk is gone. When the script
+draws the start screen again it doesn't fade the crossroads in a second time
+(`.r-stage.is-still`, cleared at the first step).
+
+**Measured in a fresh headless Chrome profile, median of 3.** The
+measurement is the first frame with the crossroads on screen, before → after.
+On a slow phone (390×844 at 3x, 1.6 Mbps, 150 ms, CPU 4x) it fell from
+5749 → 2096 ms. On a slow desktop (1440×900 at 2x, same line) it fell from
+5887 → 2065 ms. Unthrottled, phone went 171 → 92 ms and desktop 278 → 92 ms.
+The live 7.14.13 measured 6084 ms on the slow phone, against 5749 locally.
+The crossroads now comes as soon as the page and its entry script have
+arrived. On the slow line the buttons follow at 5.3 s, behind the Reading's
+file and the hidden globe's downloads. The page grew 850 bytes gzipped.
+
+**Two browser tests in `reading.test.js`, on a phone and a desktop.** One
+holds the Reading's file back and expects the crossroads with its title, no
+buttons, and nothing for axe. The other lets the file load and expects the script's crossroads,
+title and line to match the page's, with no animation on the art. Both fail
+on 7.14.13. The second also fails with only the CSS guard removed.

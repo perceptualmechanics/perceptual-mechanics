@@ -926,7 +926,7 @@ fieldset[data-touched] .b-problem, .b-problem.is-broken { color: var(--signal-te
 .r-result { min-height: 5rem; padding-top: 0.65rem; border-top: 1px solid var(--sheet-rule); }
 .r-result strong { color: var(--case); font-size: 1.65rem; font-weight: 600; }
 .r-sheet details { padding-top: 0.5rem; border-top: 1px solid var(--sheet-rule); }
-@media (prefers-reduced-motion: no-preference) { .r-stage > * { animation: r-in 0.26s ease-out both; } @keyframes r-in { from { opacity: 0; transform: translateY(0.3rem); } } }
+@media (prefers-reduced-motion: no-preference) { .r-stage:not(.is-still) > * { animation: r-in 0.26s ease-out both; } @keyframes r-in { from { opacity: 0; transform: translateY(0.3rem); } } }
 @media (max-width: 900px) { .r-cards, .r-sheet { grid-template-columns: minmax(0, 1fr); } }
 @media (max-width: 560px) { .r-symbols { grid-template-columns: repeat(3, minmax(0, 1fr)); } .r-picks { grid-template-columns: minmax(0, 1fr); } .r-pick { min-height: 0; } .r-road { flex-basis: 100%; order: 3; } }
 

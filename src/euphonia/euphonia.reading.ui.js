@@ -1,6 +1,7 @@
 // The Reading's three acts: the crossroads, who is waiting, and tonight. Each
 // step has its own address (#reading-s1, #reading-reveal…), so the Back button
-// walks them. The reading loads only its own file; the rules wait for tonight.
+// walks them. The reading needs only its own file, which the tabs fetch beside
+// this module; the rules wait for tonight.
 import map from 'virtual:euphonia-reading-map';
 import { h } from './euphonia.dom.js';
 import { blank, builderLink, encode } from './euphonia.build.js';
@@ -11,18 +12,18 @@ import { checkReading, steps, asked, draw as drawDilemmas, ranked, pages, why, u
 import { ownCharacter } from './euphonia.own.js';
 import { SYMBOLS, symbolSvg, sigilSvg, crossroadsSvg } from './euphonia.reading.symbols.js';
 
-const files = import.meta.glob('./euphonia.reading.json', { query: '?url', import: 'default' });
 const KEPT = 'pm-euphonia-reading', ROUTE = '#reading';
 const signed = n => (n < 0 ? `−${-n}` : `+${n}`);
 const roll = sides => 1 + Math.floor(Math.random() * sides);
 // The book's words, which carry its emphasis.
 const md = (tag, attrs, text) => h(tag, { ...attrs, html: inline(text) });
 
-export async function initReading(panel) {
+// `file`: the promise of euphonia.reading.json, parsed.
+export async function initReading(panel, file) {
   const stage = panel.querySelector('.r-stage'), door = panel.querySelector('.r-door'), doors = panel.querySelector('.r-doors'), label = panel.querySelector('.r-act'), road = panel.querySelector('.r-road');
   let d;
   try {
-    d = (await (await fetch(await files['./euphonia.reading.json']())).json()).data;
+    d = (await file).data;
     const wrong = checkReading(d, { drawn: Object.keys(SYMBOLS) });
     if (wrong.length) throw new Error(wrong[0]);
   } catch (err) {
@@ -50,6 +51,9 @@ export async function initReading(panel) {
     const at = order.indexOf(location.hash.slice(ROUTE.length + 1) || 'start');
     road.replaceChildren(...order.slice(1).map((_, i) => h('li', { class: i + 1 < at ? 'is-past' : i + 1 === at ? 'is-here' : null })));
     stage.replaceChildren(...children.flat().filter(Boolean));
+    // The crossroads came in the page (euphonia-page.js) and is drawn again
+    // here with its buttons: it fades in only once, with the steps after it.
+    if (at > 0) stage.classList.remove('is-still');
     stage.classList.toggle('is-question', at > 0 && at < order.indexOf('map'));
     // The first screen is the front door: the other ways in stand under it.
     panel.classList.toggle('is-door', at === 0);

@@ -108,3 +108,41 @@ describe.each([['phone', PHONE], ['desktop', DESKTOP]])('the Reading on a %s', (
   });
   test('no script errors', () => expect(errors).toEqual([]));
 });
+
+// The crossroads comes in the page, so a first visit sees it while the
+// Reading's file (the whole roster, every build) is still on its way; on a slow
+// phone that file was most of a four-second blank. Its buttons come with the
+// file, and the script draws the same screen the page did, without fading it in
+// a second time.
+describe.each([['phone', PHONE], ['desktop', DESKTOP]])('the Reading\'s first screen on a %s', (_, size) => {
+  test('shows the crossroads before the Reading\'s file arrives', async () => {
+    // The file never arrives: every fetch of it waits for good.
+    const { page, errors, close } = await open('/euphonia/', size, { before: () => {
+      const fetch = window.fetch;
+      window.fetch = (url, ...rest) => (/\/euphonia\.reading-[^/]*\.json$/.test(String(url)) ? new Promise(() => {}) : fetch(url, ...rest));
+    } });
+    try {
+      await page.waitForFunction(() => !document.getElementById('the-reading').hidden);
+      const shown = await page.$eval('.r-stage', s => ({ art: s.querySelector('.r-open svg')?.getBoundingClientRect().height ?? 0, title: s.querySelector('h2')?.textContent, buttons: s.querySelectorAll('button').length, status: s.querySelector('[role=status]')?.textContent }));
+      expect(shown.art).toBeGreaterThan(0);
+      expect(shown.title).toBe(reading.frame.intro.title);
+      expect(shown.buttons).toBe(0);
+      expect(shown.status).toBe('Opening the reading…');
+      expect(await axe(page, '#the-reading')).toEqual([]);
+      expect(errors).toEqual([]);
+    } finally { await close(); }
+  });
+  test('the script draws the page\'s own crossroads, with its buttons, and doesn\'t fade it in again', async () => {
+    const { page, errors, close } = await open('/euphonia/', size);
+    try {
+      await page.waitForSelector('.r-stage .r-go');
+      const same = await page.evaluate(async () => {
+        const sent = new DOMParser().parseFromString(await (await fetch(location.pathname)).text(), 'text/html').querySelector('.r-stage');
+        const stage = document.querySelector('.r-stage');
+        return { art: stage.querySelector('.r-open').isEqualNode(sent.querySelector('.r-open')), title: stage.querySelector('h2').innerHTML === sent.querySelector('h2').innerHTML, lede: stage.querySelector('.r-lede').isEqualNode(sent.querySelector('.r-lede')), moving: stage.querySelector('.r-open').getAnimations().length };
+      });
+      expect(same).toEqual({ art: true, title: true, lede: true, moving: 0 });
+      expect(errors).toEqual([]);
+    } finally { await close(); }
+  });
+});
