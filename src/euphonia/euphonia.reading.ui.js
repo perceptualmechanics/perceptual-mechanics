@@ -10,9 +10,10 @@ import { saw } from './euphonia.seer.js';
 import { inline } from './euphonia.markdown.js';
 import { checkReading, steps, asked, draw as drawDilemmas, ranked, pages, why, usesOf, freshPlay, act, tonight } from './euphonia.reading.js';
 import { ownCharacter } from './euphonia.own.js';
+import { KEPT } from './euphonia.door.js';
 import { SYMBOLS, symbolSvg, sigilSvg, crossroadsSvg } from './euphonia.reading.symbols.js';
 
-const KEPT = 'pm-euphonia-reading', ROUTE = '#reading';
+const ROUTE = '#reading';
 const signed = n => (n < 0 ? `−${-n}` : `+${n}`);
 const roll = sides => 1 + Math.floor(Math.random() * sides);
 // The book's words, which carry its emphasis.

@@ -1350,6 +1350,3 @@ export async function initMap(stage) {
   // is no number (and the zoom with it, for good).
   measured.then(() => (firstVisit() ? openPage('welcome') : openFromAddress()));
 }
-
-const stage = document.getElementById('map-figure');
-if (stage) initMap(stage);

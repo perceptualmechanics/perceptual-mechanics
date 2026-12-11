@@ -3,7 +3,12 @@
 // is open (#builder; #books; #reading and its steps; any other address is the
 // map's, a region's chapter included),
 // so a link to any of them opens it. Their code loads when the tab first opens.
-import { LAST, landing } from './euphonia.door.js';
+// The globe starts at once, unless the page opens on the Reading: then it waits
+// for the Reading's first screen, or for its own tab, whichever comes first.
+// Its world, borders and relief, and the parsing of them, took a slow phone's
+// line and thread from the Reading the visitor came for.
+import { LAST, landing, framed } from './euphonia.door.js';
+import { initMap } from './euphonia.map.js';
 import { PARAM, decode } from './euphonia.build.js';
 import { saw } from './euphonia.seer.js';
 
@@ -27,7 +32,8 @@ function initTabs(list) {
   map.setAttribute('aria-labelledby', tabs[mapTab].id);
 
   const fromAddress = () => (location.hash === BUILDER_HASH ? builderTab : location.hash === BOOKS_HASH ? booksTab : readingTab >= 0 && location.hash.startsWith(READING_HASH) ? readingTab : mapTab);
-  let builder = null, reading = null, open = -1;
+  let builder = null, reading = null, globe = null, open = -1;
+  const startGlobe = () => { globe ??= initMap(map); };
   // The character the builder holds, as the address carries it.
   const built = () => { const code = new URLSearchParams(location.search).get(PARAM); return code ? decode(code) : null; };
   function select(i, { focus = false, record = true } = {}) {
@@ -45,8 +51,12 @@ function initTabs(list) {
     document.documentElement.dataset.tab = isBuilder ? 'builder' : isReading ? 'reading' : isBooks ? 'books' : 'map';
     if (focus) tabs[i].focus();
     if (record) history.replaceState(history.state, '', `${location.pathname}${location.search}${isBuilder ? BUILDER_HASH : isBooks ? BOOKS_HASH : isReading ? (location.hash.startsWith(READING_HASH) ? location.hash : READING_HASH) : ''}`);
+    if (i === mapTab) startGlobe();
     if (isBuilder && !builder) builder = import('./euphonia.builder.js').then(m => m.initBuilder(panels[i]));
     if (isReading && !reading) {
+      // Before the panel's first paint, so no one sees the other opening first.
+      const shown = framed() ? 'intro' : 'plain';
+      for (const el of panels[i].querySelectorAll('.r-stage [data-frame]')) el.hidden = el.dataset.frame !== shown;
       const file = fetch(readingFile).then(r => r.json());
       reading = import('./euphonia.reading.ui.js').then(m => m.initReading(panels[i], file));
     }
@@ -74,6 +84,8 @@ function initTabs(list) {
   const door = landing({ hash: location.hash, search: location.search, last, hasReading: readingTab >= 0 });
   if (door) history.replaceState(history.state, '', `${location.pathname}${door}`);
   select(fromAddress(), { record: false });
+  if (open === readingTab) reading.then(startGlobe, startGlobe);
+  else startGlobe();
 }
 
 const list = document.querySelector('.euphonia-tabs');

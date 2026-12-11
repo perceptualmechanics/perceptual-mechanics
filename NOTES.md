@@ -3777,3 +3777,46 @@ holds the Reading's file back and expects the crossroads with its title, no
 buttons, and nothing for axe. The other lets the file load and expects the script's crossroads,
 title and line to match the page's, with no animation on the art. Both fail
 on 7.14.13. The second also fails with only the CSS guard removed.
+
+### 7.14.15 — The globe waits for the Reading
+
+**On a visit that opens on the Reading, the globe starts once the Reading has
+drawn.** Until now `euphonia.map.js` started itself as the page loaded, behind
+a hidden tab. Its world and borders (305 kB) shared a slow line with the
+Reading's file. On the slow phone, its 340 ms parse then landed 90 ms after
+the buttons appeared. Now the tabs start the globe: at once for any other
+tab, and for the Reading once its first screen is drawn, or as soon as the
+Globe tab is opened, whichever comes first.
+
+**One who skipped the stranger meets the plain questions from the first
+paint.** The page carries both openings. Before the Reading's panel first
+shows, the tabs read the Reading's own memory (`framed()` in
+`euphonia.door.js`, beside `KEPT`, now its one source) and show that reader's
+opening. On 7.14.14 the stranger was on screen for every frame until the
+file arrived. The page grew 113 bytes (gzip -9), all of it text, with nothing
+added to the Reading's screen.
+
+**Measured in a fresh headless Chrome profile, local build, median of 3, on
+the slow line** (1.6 Mbps, 150 ms, CPU 4x), before → after:
+- The Reading's buttons on the phone (390×844 at 3x): 5290 → 3856 ms.
+- The buttons on the desktop (1440×900 at 2x): 5291 → 4122 ms. An
+  interleaved rerun gave 5146 → 3951 ms.
+- The plain questions' buttons on the phone: 5311 → 3759 ms, and frames
+  showing the stranger first went from all of them to none.
+- The crossroads is unchanged, about 2065 ms on both.
+- Opening the Globe tab as soon as the crossroads shows, the click to a drawn
+  globe took 3739 → 3663 ms on the phone and 3641 → 3653 ms on the desktop,
+  no change. The globe was still downloading then either way.
+- The globe's parse task is still 340 ms, and now runs about 1.7 s after the
+  buttons appear.
+
+**Four browser tests in `reading.test.js`, each on a phone and a desktop.**
+- With the Reading's file held back, the globe's world isn't asked for once
+  the Reading's code has come, and the Globe tab still draws it.
+- Once the Reading has drawn, the world is asked for.
+- A plain reader never sees the stranger: rAF counts the frames that show it,
+  and none may.
+- A plain reader sees the plain title, with the Reading's file held back.
+
+All four fail on 7.14.14: the world is asked for at once, the stranger shows
+for 4 frames, and its art stands 156 px tall.
