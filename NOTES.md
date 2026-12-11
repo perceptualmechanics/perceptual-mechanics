@@ -3737,4 +3737,7 @@ A vertical drag runs at a median of 16.7 ms a frame, p95 16.7 ms, with
 
 **`globe-touch.test.js`** swipes up, down, aslant and across on the globe,
 and up beside it, on a phone. It fails without the fix on the three
-vertical-ish swipes.
+vertical-ish swipes. It swipes with touch events, not Chrome's synthesized
+gesture: on CI's Linux, that gesture never scrolls the page, so a check that
+the page held still would pass there without testing anything. The swipe
+beside the globe is the control that proves the page can scroll.
