@@ -3708,3 +3708,33 @@ the Lion. The gate's three model checks use the new names.
 
 **A subclass named exactly is that subclass** (from 36183a5): "Doctor"
 no longer matches "Plague Doctor".
+
+### 7.14.13 — A finger on the globe turns it every way
+
+**On a phone, one finger turns the globe up and down as well as across.**
+Since 45e3b85 the disc let the browser take any vertical swipe
+(`touch-action: pan-y`), so the page could scroll past a globe that nearly
+fills the screen. That left a finger only the sideways turn: any swipe
+steeper than about 45° scrolled the page, after 2 or 3 moves of the globe.
+Now a touch that lands on the globe is held there (`preventDefault` on
+`touchstart`, where the globe's own hit test finds the globe), and one that
+lands beside it, on the mount, the dark around it or the page below, still
+scrolls. A region's name keeps its tap.
+
+**The listener is on the disc, not the canvas.** Chrome's compositor can't see
+a touch listener on the canvas through the layers drawn over it (the names,
+a GL layer). It sends the touch uncancelable, so the hold silently fails. This
+was reproduced on a bare page: the same canvas, hit-tested by the
+compositor, holds only without composited layers over it.
+
+**Measured at 390×844 at 3x in GPU Chrome, with real touch input**
+(`Input.synthesizeScrollGesture`). On the live 7.14.12, swipes up, down, 30°
+off vertical and at 45° scrolled the page 119 to 152 px. Now each holds the
+page at 0 and turns the globe. Sideways, a pinch, and a swipe beside the globe
+or on the text below behave as before.
+A vertical drag runs at a median of 16.7 ms a frame, p95 16.7 ms, with
+2.4 ms of script, the same as a sideways one.
+
+**`globe-touch.test.js`** swipes up, down, aslant and across on the globe,
+and up beside it, on a phone. It fails without the fix on the three
+vertical-ish swipes.

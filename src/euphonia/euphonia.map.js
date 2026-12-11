@@ -1199,6 +1199,17 @@ export async function initMap(stage) {
     const at = tap && pointAt(e.offsetX, e.offsetY);
     if (at) pickPoint(at);
   };
+  // A finger that lands on the globe turns it every way, up and down too; one
+  // that lands beside it leaves up and down to the page (the disc's
+  // touch-action), so a phone the globe nearly fills still scrolls. It
+  // listens on the disc: Chrome's compositor can't see a listener on the
+  // canvas through the layers drawn over it (the names, a GL layer) and sends
+  // the touch uncancelable. A name keeps its own touch, and so its tap.
+  g.cell.addEventListener('touchstart', e => {
+    const r = g.canvas.getBoundingClientRect();
+    const onGlobe = t => t.target === g.canvas && pointAt(t.clientX - r.left, t.clientY - r.top);
+    if (e.cancelable && [...e.changedTouches].some(onGlobe)) e.preventDefault();
+  }, { passive: false });
   g.canvas.addEventListener('pointerleave', () => { if (!pointers.size) { hover(null); hold(null); } });
   g.canvas.addEventListener('pointerup', lift);
   g.canvas.addEventListener('pointercancel', lift);
