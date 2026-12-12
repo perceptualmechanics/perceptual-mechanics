@@ -8,15 +8,15 @@ below for where things live.
 
 Coding standards (centering technique, vendor-prefix policy, `!important`
 policy, mobile-first convention, and the reasoning behind each) lived in
-`STANDARDS.md`, deleted in 4193f28 — `git show 4193f28^:STANDARDS.md` to
+`STANDARDS.md`, deleted in d101cb9 — `git show d101cb9^:STANDARDS.md` to
 read it before any future "modernize the code" pass. This file stays a dated changelog of what
 shipped when.
 
 **Split at 5.0.** This file had reached 17,500 lines, which put the standing
 sections below — the part that is actually read before doing work — under
 sixteen thousand lines of dated entries. Everything from 1.0 through 4.8.9
-moved to `NOTES.archive.md`, deleted in 4193f28 (`git show
-4193f28^:NOTES.archive.md`); the standing sections and 4.9.0 onward stay here.
+moved to `NOTES.archive.md`, deleted in d101cb9 (`git show
+d101cb9^:NOTES.archive.md`); the standing sections and 4.9.0 onward stay here.
 When this gets long again, the next block moves across the same way.
 
 ## Standing process — periodic best-practices review
@@ -965,7 +965,7 @@ the whole scene painting.
 **The audit, and four things Scott saw that it didn't.** 5.0 is two halves. The
 first is `PUNCH-LIST-5.0.md` — ninety-four findings from eight parallel audits of
 the whole tree, worked through in four tiers and landed across nine commits
-(`4d63748` through `de7827b`). That file is the record; it is not repeated here.
+(`6628824` through `ef2a6e1`). That file is the record; it is not repeated here.
 The second half is this entry: four things Scott noticed by looking at the site,
 after an audit that had read every line of it.
 
@@ -2101,8 +2101,8 @@ corner doesn't read as an invitation).
 ## Older releases — 4.8.9 and back
 
 Moved to **`NOTES.archive.md`** at 5.0: 1.0 (2026-07-17) through 4.8.9, sixteen
-thousand lines of it. That file was deleted in 4193f28 and survives in git
-history (`git show 4193f28^:NOTES.archive.md`). The standing sections above and every release from 4.9.0
+thousand lines of it. That file was deleted in d101cb9 and survives in git
+history (`git show d101cb9^:NOTES.archive.md`). The standing sections above and every release from 4.9.0
 on stay here.
 
 That file is history and is worth reading for exactly one thing — why a decision
@@ -3706,13 +3706,13 @@ Crossbow is gone, because the Keepsake now takes the last Attunement.
 new names for Infiltrator and Guardian. Tonderai Shumba's Reading build names
 the Lion. The gate's three model checks use the new names.
 
-**A subclass named exactly is that subclass** (from 36183a5): "Doctor"
+**A subclass named exactly is that subclass** (from 6f577b6): "Doctor"
 no longer matches "Plague Doctor".
 
 ### 7.14.13 — A finger on the globe turns it every way
 
 **On a phone, one finger turns the globe up and down as well as across.**
-Since 45e3b85 the disc let the browser take any vertical swipe
+Since b833fef the disc let the browser take any vertical swipe
 (`touch-action: pan-y`), so the page could scroll past a globe that nearly
 fills the screen. That left a finger only the sideways turn: any swipe
 steeper than about 45° scrolled the page, after 2 or 3 moves of the globe.
