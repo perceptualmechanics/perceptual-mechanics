@@ -3964,3 +3964,22 @@ the new save mark changed; it matches the class now.
 most 16.8 ms at p95. Firefox, on a 120 Hz screen, holds 8.3 ms, and at most
 16.7 ms at p95 on a Mac busy with other work. Scroll, not changed here, misses
 in Firefox at 1440×900: 33 to 42 ms at p95 while it scrolls, on 7.14.17 too.
+
+### 7.14.19 — The Orrery's rings are its orbits
+
+**The planets stay on their rings.** They already moved on true ellipses, but
+the rings were circles: Mercury ran from 0.69 to 1.05 on a ring of 0.87. Each
+ring is now its planet's own ellipse with the mast, the Sun, at the focus, and
+ring and planet read one function (`orrery.orbit.js`). Pluto's crosses
+Neptune's, as it does. The bolts, the arms and what you bump into follow.
+
+**The rings are rounder.** They had 20 flat sides, which alone left Pluto
+0.068 off its path, over three times the tube's radius. The number of sides now
+comes from the tube: never more than half its radius off the orbit.
+
+**Tests:** `orrery-orbit.test.js` walks a planet round and measures its
+distance from the metal. It fails on the 20-sided rings.
+
+**Frame rates,** at 1440×900 at 2x and 390×844 at 3x: Chrome holds a 16.7 ms
+median gap, 16.8 ms at p95; Firefox, on a 120 Hz screen, 8.3 and 9.0 ms.
+Script time matches 7.14.18's.

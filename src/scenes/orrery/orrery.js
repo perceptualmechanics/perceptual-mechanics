@@ -8,6 +8,7 @@ import './orrery.css';
 import orreryHtml from './orrery.html?raw';
 import { ORRERY } from './orrery.text.js';
 import { SCENE_ACCENT } from '../accents.js';
+import { orbitPoint, orbitRing, semiMinor, solveEccentricAnomaly } from './orrery.orbit.js';
 
 const POSTER_EMISSIVE = 0x0c0a08;
 const POSTER_HOVER_EMISSIVE = 0x6b5230;
@@ -223,23 +224,13 @@ function normalizeAngle(a) {
 
 function secondsSinceEpoch(nowMs) { return (nowMs - J2000_EPOCH_MS) / 1000; }
 
-function solveEccentricAnomaly(M, e) {
-  let E = M;
-  for (let i = 0; i < 6; i++) {
-    E -= (E - e * Math.sin(E) - M) / (1 - e * Math.cos(E));
-  }
-  return E;
-}
-
 function applyKeplerPosition(mesh, orbit, nowMs) {
   const visualYears = (nowMs - J2000_EPOCH_MS) / 1000 / SECONDS_PER_VISUAL_YEAR;
   const M = normalizeAngle(orbit.m0 + (2 * Math.PI * visualYears) / orbit.periodYears);
   const E = solveEccentricAnomaly(M, orbit.e);
-  const rReal = orbit.a * (1 - orbit.e * Math.cos(E));
-  const angle = Math.atan2(Math.sqrt(1 - orbit.e * orbit.e) * Math.sin(E), Math.cos(E) - orbit.e);
-  const rScreen = orbit.screenRadius * (rReal / orbit.a);
-  mesh.position.set(rScreen * Math.cos(angle), 0, -rScreen * Math.sin(angle));
-  mesh.rotation.y = angle;
+  const { x, y } = orbitPoint(orbit.screenRadius, orbit.e, E, mesh.position);
+  mesh.position.set(x, 0, -y); // the orbit's plane laid flat
+  mesh.rotation.y = Math.atan2(y, x);
 }
 
 const MOON_E = 0.06;
@@ -377,11 +368,10 @@ const LOOK_SENS_MOUSE = 0.0022; // pointer-lock's raw, unscaled movementX/Y
 const PITCH_LIMIT = 1.3;        // ~74°, keeps the view from flipping over
 
 const _boltMatrix = new THREE.Matrix4();
-function addBolts(parent, geo, mat, count, ringGeoRadius) {
+function addBolts(parent, geo, mat, count, curve) {
   const bolts = new THREE.InstancedMesh(geo, mat, count);
   for (let i = 0; i < count; i++) {
-    const a = (i / count) * Math.PI * 2;
-    _boltMatrix.makeTranslation(Math.cos(a) * ringGeoRadius, Math.sin(a) * ringGeoRadius, 0);
+    _boltMatrix.makeTranslation(curve.getPointAt(i / count));
     bolts.setMatrixAt(i, _boltMatrix);
   }
   bolts.instanceMatrix.needsUpdate = true;
@@ -606,18 +596,19 @@ function buildOrrery(preview, suspendTopY, rafterY) {
     const size = lerp(minSize, maxSize, (sqrtDia[i] - diaMin) / (diaMax - diaMin));
     const tilt = TILT_BASE + (Math.random() - 0.5) * TILT_JITTER;
     const yOffset = ringYBase + i * (preview ? 0.06 : 0.05);
-    ringInfo.push({ radius, yOffset, tilt });
+    ringInfo.push({ radius, e: planet.e, yOffset, tilt });
 
-    const ringGeo = new THREE.TorusGeometry(radius, (preview ? 0.011 : 0.014) * HW, 6, 20);
+    const { curve, geometry: ringGeo } = orbitRing(radius, planet.e, (preview ? 0.011 : 0.014) * HW);
     const ring = new THREE.Mesh(ringGeo, brassMat);
     ring.rotation.x = Math.PI / 2 + tilt;
     ring.position.y = yOffset;
     group.add(ring);
-    addBolts(ring, boltGeo, boltMat, 16, radius);
+    addBolts(ring, boltGeo, boltMat, 16, curve);
 
-    [0, Math.PI].forEach(angle => {
+    // Perihelion and aphelion: the two points of a tilted ring level with the mast.
+    [0, Math.PI].forEach(E => {
       const from = new THREE.Vector3(0, yOffset, 0);
-      const to = new THREE.Vector3(Math.cos(angle) * radius * 0.94, yOffset, Math.sin(angle) * radius * 0.94);
+      const to = orbitPoint(radius, planet.e, E, new THREE.Vector3()).multiplyScalar(0.94).setY(yOffset);
       addStrut(group, from, to, (preview ? 0.007 : 0.009) * HW, brassMat);
     });
 
@@ -678,7 +669,6 @@ function buildOrrery(preview, suspendTopY, rafterY) {
         (MOON_PERIOD_BASE_SECONDS * Math.pow(moonRadius / baseMoonRadius, 1.5)) /
         SECONDS_PER_VISUAL_YEAR;
       const moonOrbit = {
-        a: moonRadius,
         e: MOON_E,
         m0: mi * MOON_GOLDEN_ANGLE,
         periodYears: moonPeriodYears,
@@ -693,7 +683,6 @@ function buildOrrery(preview, suspendTopY, rafterY) {
       pivot,
       bodyGroup,
       moons,
-      a: planet.au,
       e: planet.e,
       m0: THREE.MathUtils.degToRad(planet.m0Deg),
       periodYears,
@@ -2133,10 +2122,11 @@ export function createOrrery(container, { preview = false, initialPieceId = null
     const RING_COLLIDER_R = 0.15;
     const RING_SAMPLE_SPACING = 0.55;
     const ringDipColliders = [];
-    orrery.ringInfo.forEach(({ radius, yOffset, tilt }) => {
+    orrery.ringInfo.forEach(({ radius, e, yOffset, tilt }) => {
       const sinTilt = Math.sin(tilt);
+      const depth = semiMinor(radius, e);
       if (Math.abs(sinTilt) < 1e-6) return;
-      const s0 = (yOffset - eyeYAbs) / (radius * sinTilt);
+      const s0 = (yOffset - eyeYAbs) / (depth * sinTilt);
       if (s0 > 1) return; // this ring never reaches eye height
       const theta0 = s0 < -1 ? 0 : Math.asin(s0);
       const theta1 = s0 < -1 ? Math.PI * 2 : Math.PI - theta0;
@@ -2146,8 +2136,8 @@ export function createOrrery(container, { preview = false, initialPieceId = null
       for (let i = 0; i <= steps; i++) {
         const theta = theta0 + ((theta1 - theta0) * i) / steps;
         ringDipColliders.push({
-          x: radius * Math.cos(theta),
-          z: radius * Math.sin(theta) * cosTilt,
+          x: radius * (Math.cos(theta) - e),
+          z: depth * Math.sin(theta) * cosTilt,
           r: RING_COLLIDER_R,
         });
       }
