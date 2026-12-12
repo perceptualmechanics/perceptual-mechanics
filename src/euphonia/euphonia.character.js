@@ -589,7 +589,7 @@ export function character(book, state) {
 
   // The background's increases.
   const scores = { ...base };
-  const raise = (increases, max) => { for (const [a, v] of Object.entries(increases ?? {})) if (v) scores[a] = Math.min(max, scores[a] + v); };
+  const raise = (increases, max) => { for (const [a, v] of Object.entries(increases ?? {})) if (v) scores[a] = Math.max(scores[a], Math.min(max, scores[a] + v)); };
   if (background) {
     const rule = book.backgroundIncreases;
     if (!fits(state.increases, background.ability_scores, rule.choices)) fail('increases', `Increase one of ${background.ability_scores.join(', ')} by ${rule.choices[0][0]} and another by ${rule.choices[0][1]}, or all three by ${rule.choices[1][0]}.`);
@@ -947,6 +947,15 @@ export function character(book, state) {
       else raise(pick.increases, inc.max);
     }
     feats.push({ from: `${imp.class} ${imp.level}`, feat });
+  }
+  // A feature that raises scores itself ("Your Strength and Constitution
+  // scores increase by 4, to a maximum of 25"), after the feats, as these come
+  // at level 20.
+  for (const f of features) {
+    const m = f.text.match(/\bYour (\w+(?: and \w+)*) scores? increases? by (\d+), to a maximum of (\d+)\./);
+    if (!m) continue;
+    reads(f);
+    raise(Object.fromEntries(m[1].split(' and ').map(a => [a, +m[2]])), +m[3]);
   }
   // A feature that grants "a Fighting Style feat of your choice" (or
   // "another", or "proficiency with Martial weapons and a Fighting Style feat

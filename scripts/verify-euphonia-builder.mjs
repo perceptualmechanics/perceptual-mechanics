@@ -278,8 +278,9 @@ export function verifyEuphoniaBuilder({ engine = defaultEngine, srd = read('srd'
     if (got.features.some((f, i) => i && f.level < got.features[i - 1].level)) fail(`${c.name}: its features aren't in level order`);
     const grant = got.features.findIndex(f => /subclass of your choice/.test(f.text));
     if (got.features.findIndex(f => f.subclass) < grant) fail(`${c.name}: a subclass feature comes before the feature that grants the subclass`);
-    // The class's own hit points; what a sentence adds is held below.
-    if (got.hp - got.hpFrom.reduce((n, x) => n + x.hp, 0) !== c.die + 19 * (c.die / 2 + 1) + 20 * book.modifier(POINT_BUY.Constitution + 1)) fail(`${c.name}: ${got.hp} hit points at level 20`);
+    // The class's own hit points, at the Constitution it has by then (a
+    // Barbarian's Primal Champion raises it); what a sentence adds is held below.
+    if (got.hp - got.hpFrom.reduce((n, x) => n + x.hp, 0) !== c.die + 19 * (c.die / 2 + 1) + 20 * book.modifier(got.scores.Constitution)) fail(`${c.name}: ${got.hp} hit points at level 20`);
     classes++;
   }
   // Each class alone, level by level, shows its own table's Proficiency

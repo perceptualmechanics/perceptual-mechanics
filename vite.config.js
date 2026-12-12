@@ -286,6 +286,26 @@ function euphoniaPlacesPlugin() {
   };
 }
 
+// Euphonia's faces are recut under the names they have (euphonia-fonts.py)
+// whenever the page's characters change, and fonts are cached for a year, so
+// each one's address carries its content's hash: a recut is a new address.
+// The site's other faces are never overwritten (public/.htaccess).
+const FACE_URL = /\/fonts\/euphonia\/[\w-]+\.woff2/g;
+function euphoniaFacesPlugin() {
+  return {
+    name: 'pm-euphonia-faces',
+    enforce: 'pre',
+    transform(code, id) {
+      if (id.split('?')[0] !== resolve(HERE, 'styles/euphonia.css')) return null;
+      return code.replace(FACE_URL, url => {
+        const file = resolve(HERE, `public${url}`);
+        this.addWatchFile(file);
+        return `${url}?v=${createHash('sha256').update(fs.readFileSync(file)).digest('hex').slice(0, 8)}`;
+      });
+    },
+  };
+}
+
 // The scenes' accents, as custom properties their stylesheets read: one
 // source for a scene's own accent and Harmonics' colour for it (accents.js).
 const ACCENTS_ID = 'virtual:scene-accents.css';
@@ -577,7 +597,7 @@ function verifyStyleHash(outDir, root) {
 
 export default defineConfig({
   // The gates that run in workers come first, so they start before the rest.
-  plugins: [verifyEuphoniaMapPlugin(), verifyEuphoniaBuilderPlugin(), landingMarkupPlugin(), euphoniaMarkupPlugin(), euphoniaPlacesPlugin(), euphoniaReadingMapPlugin(), verifyEuphoniaReadingPlugin(), euphoniaWheelPlugin(), euphoniaPlenumPlugin(), euphoniaThemesPlugin(), sceneAccentsPlugin(), essaysPlugin(), verifyLinksPlugin(), verifyResonancesPlugin(), verifyScrollMarksPlugin(), verifyLandingPlugin(), verifyAriaPlugin(), verifyCssInvariantsPlugin(), verifyCountsPlugin(), verifyQuizWheelPlugin(), euphoniaSheetsPlugin(), euphoniaReleasePlugin(), verifyEuphoniaPlugin(), verifyEuphoniaSrdPlugin(), verifyEuphoniaTonguesPlugin(), verifyEuphoniaThemesPlugin(), prerenderTextPages()],
+  plugins: [verifyEuphoniaMapPlugin(), verifyEuphoniaBuilderPlugin(), landingMarkupPlugin(), euphoniaMarkupPlugin(), euphoniaPlacesPlugin(), euphoniaReadingMapPlugin(), verifyEuphoniaReadingPlugin(), euphoniaWheelPlugin(), euphoniaPlenumPlugin(), euphoniaThemesPlugin(), euphoniaFacesPlugin(), sceneAccentsPlugin(), essaysPlugin(), verifyLinksPlugin(), verifyResonancesPlugin(), verifyScrollMarksPlugin(), verifyLandingPlugin(), verifyAriaPlugin(), verifyCssInvariantsPlugin(), verifyCountsPlugin(), verifyQuizWheelPlugin(), euphoniaSheetsPlugin(), euphoniaReleasePlugin(), verifyEuphoniaPlugin(), verifyEuphoniaSrdPlugin(), verifyEuphoniaTonguesPlugin(), verifyEuphoniaThemesPlugin(), prerenderTextPages()],
   build: {
     assetsInlineLimit: inlineUnderPolicy,
     cssMinify: 'esbuild',

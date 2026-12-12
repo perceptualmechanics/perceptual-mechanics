@@ -76,7 +76,9 @@ function navIconFor(sceneName) {
 
 
 function parseHash() {
-  const raw = decodeURIComponent(location.hash.replace(/^#/, ''));
+  let raw;
+  // An address that isn't valid percent-encoding ("#%") names no scene.
+  try { raw = decodeURIComponent(location.hash.replace(/^#/, '')); } catch { return { scene: null, pieceId: null, arg: null }; }
   const slash = raw.indexOf('/');
   const rawKey = slash === -1 ? raw : raw.slice(0, slash);
   const rest = slash === -1 ? undefined : raw.slice(slash + 1);

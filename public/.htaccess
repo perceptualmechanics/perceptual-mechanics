@@ -66,7 +66,9 @@ RewriteRule ^euphonia/(.*/)?index\.html$ /euphonia/%1 [L,R=301]
 # the faces that used to come from (and be cached by) Google's CDN; see
 # the @font-face rules at the top of styles/main.css. They aren't content-hashed,
 # but a font swap means a new filename here by this repo's own convention,
-# never an overwrite, which gives the same guarantee.
+# never an overwrite, which gives the same guarantee. Euphonia's faces are the
+# exception, recut under the same names, so the build puts each one's content
+# hash in its address (vite.config.js, pm-euphonia-faces).
 #
 # html — the exact opposite, and it has already bitten once. index.html is
 # not content-hashed; it is the file that *names* the hashed assets, so a

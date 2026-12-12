@@ -286,7 +286,7 @@ function buildSatellites(preview) {
     const [gz] = gaussianPair();
     const normal = new THREE.Vector3(gx, gy, gz).normalize();
     pivot.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), normal);
-    pivot.rotateZ(Math.random() * Math.PI * 2); // free ascending-node spin around that normal — without this, every orbit's own "reference longitude" would be correlated with how `normal` itself was constructed, instead of independently random
+    pivot.rotateY(Math.random() * Math.PI * 2); // free ascending-node spin around that normal — without this, every orbit's own "reference longitude" would be correlated with how `normal` itself was constructed, instead of independently random
     group.add(pivot);
 
     const body = new THREE.Group();
@@ -616,7 +616,7 @@ export function createOrbiter(container, { preview = false, initialPieceId = nul
       earth.rotation.y = t * (preview ? 0.06 : 0.03);
       aurorae.group.rotation.y = t * 0.008;
       satellites.sats.forEach(s => {
-        s.pivot.rotation.y += s.speed * 0.01 * f;
+        s.pivot.rotateY(s.speed * 0.01 * f); // about the orbit's own normal, so the satellite keeps to its ring
       });
       if (autoRotate && !orbitDrag.isDragging) {
         root.rotation.y += (preview ? 0.0015 : 0.0005) * f;

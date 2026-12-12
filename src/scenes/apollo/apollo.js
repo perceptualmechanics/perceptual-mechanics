@@ -721,12 +721,19 @@ export function createApollo(container, { preview = false, initialArg = null, on
   let ambientTimer = null;
   let ambientNext = 0;
   let ambientLastNm = null;
-  let ambientClockWasAudio = false;
+  let ambientOnAudio = false;
   const ambientPending = [];
 
-  const ambientNow = () => (audioCtx && audioCtx.state !== 'closed')
-    ? audioCtx.currentTime
-    : uiClock.elapsed;
+  // The audio clock stands still while its context is suspended (before the
+  // first click on a direct link, or muted and back from a hidden tab), so
+  // the notes keep it only while it runs, and the page's own clock otherwise.
+  const audioRunning = () => audioCtx?.state === 'running';
+  const ambientNow = () => (ambientOnAudio ? audioCtx.currentTime : uiClock.elapsed);
+  function restartAmbientClock() {
+    ambientOnAudio = audioRunning();
+    ambientNext = ambientNow() + 0.25;
+    ambientPending.length = 0;
+  }
 
   function ambientPool() {
     const pool = [];
@@ -757,12 +764,7 @@ export function createApollo(container, { preview = false, initialArg = null, on
 
   function ambientTickFn() {
     if (disposed || !ambientOn) return;
-    const isAudio = !!(audioCtx && audioCtx.state !== 'closed');
-    if (isAudio !== ambientClockWasAudio) {
-      ambientClockWasAudio = isAudio;
-      ambientNext = ambientNow() + 0.25;
-      ambientPending.length = 0;
-    }
+    if (audioRunning() !== ambientOnAudio) restartAmbientClock();
     const now = ambientNow();
     if (document.hidden) {
       while (ambientPending.length && ambientPending[0].at <= now) ambientPending.shift();
@@ -775,7 +777,7 @@ export function createApollo(container, { preview = false, initialArg = null, on
     while (ambientNext < now + ahead && guard++ < 64) {
       const line = pickAmbientLine();
       if (!line) { ambientNext = now + 1; break; }
-      playLine(line.nm, line.rel, 1, isAudio ? ambientNext : null);
+      if (ambientOnAudio) playLine(line.nm, line.rel, 1, ambientNext);
       ambientPending.push({ nm: line.nm, el: line.el, at: ambientNext });
       ambientNext += -Math.log(1 - Math.random()) / AMBIENT_RATE;
     }
@@ -783,9 +785,7 @@ export function createApollo(container, { preview = false, initialArg = null, on
 
   function startAmbient() {
     if (ambientTimer !== null || disposed) return;
-    ambientClockWasAudio = !!(audioCtx && audioCtx.state !== 'closed');
-    ambientNext = ambientNow() + 0.25;
-    ambientPending.length = 0;
+    restartAmbientClock();
     ambientTickFn();
     ambientTimer = setInterval(ambientTickFn, AMBIENT_TICK);
   }
@@ -795,7 +795,7 @@ export function createApollo(container, { preview = false, initialArg = null, on
   }
 
   const backgroundAudible = () =>
-    !preview && soundEnabled && ambientOn && !!audioCtx && audioCtx.state !== 'closed';
+    !preview && soundEnabled && ambientOn && audioRunning();
 
   function endBackgroundAudio() {
     stopAmbient();

@@ -145,7 +145,7 @@ describe.each([['phone', PHONE], ['desktop', DESKTOP]])('the Globe\'s panel on a
       try {
         const held = [];
         await page.setRequestInterception(true);
-        page.on('request', r => (r.url().endsWith('.woff2') ? held.push(r) : r.continue()));
+        page.on('request', r => (r.resourceType() === 'font' ? held.push(r) : r.continue()));
         await page.goto(`${page.url().split('#')[0]}?theme=${theme}#${fold.anchor}`, { waitUntil: 'domcontentloaded' });
         await arrived(page, fold.anchor);
         expect(await page.evaluate(() => document.fonts.status)).toBe('loading');
@@ -173,7 +173,7 @@ describe.each([['phone', PHONE], ['desktop', DESKTOP]])('the Globe\'s panel on a
       try {
         const held = [];
         await page.setRequestInterception(true);
-        page.on('request', r => (r.url().endsWith('.woff2') ? held.push(r) : r.continue()));
+        page.on('request', r => (r.resourceType() === 'font' ? held.push(r) : r.continue()));
         await page.goto(`${page.url().split('#')[0]}?theme=${theme}#${europe.name.toLowerCase()}`, { waitUntil: 'domcontentloaded' });
         await page.waitForSelector('.map-panel-region:not([hidden]) .map-chapter-more');
         await page.$eval('.map-panel-placed summary', s => s.closest('details').open || s.click());
@@ -182,19 +182,22 @@ describe.each([['phone', PHONE], ['desktop', DESKTOP]])('the Globe\'s panel on a
         expect(await page.evaluate(() => document.fonts.status)).toBe('loading');
         for (const r of held.splice(0)) r.continue();
         await page.evaluate(() => document.fonts.ready);
-        // The panel scrolls there smoothly: wait for it to stop.
-        await page.evaluate(() => new Promise(done => {
-          const panel = document.querySelector('.map-panel');
-          let last = -1, same = 0;
-          const look = () => { same = panel.scrollTop === last ? same + 1 : 0; last = panel.scrollTop; if (same >= 10) done(); else requestAnimationFrame(look); };
-          look();
-        }));
-        const got = await page.evaluate(() => {
+        // The panel glides there again once they have, and on a slow machine
+        // it can stand still for many frames before it starts, where the text
+        // carried it. So wait for the mark to reach the middle and stay there;
+        // a panel that never brings it back times out and fails.
+        await page.waitForFunction(() => new Promise(done => {
           const panel = document.querySelector('.map-panel'), mark = document.activeElement;
-          return { pinned: panel.scrollTop === 0 || panel.scrollTop >= panel.scrollHeight - panel.clientHeight - 1, fromMiddle: mark.getBoundingClientRect().top - panel.getBoundingClientRect().top - panel.clientHeight / 2 };
-        });
-        expect(got.pinned).toBe(false);
-        expect(Math.abs(got.fromMiddle)).toBeLessThan(2);
+          let held = 0;
+          const look = () => {
+            const pinned = panel.scrollTop === 0 || panel.scrollTop >= panel.scrollHeight - panel.clientHeight - 1;
+            const fromMiddle = mark.getBoundingClientRect().top - panel.getBoundingClientRect().top - panel.clientHeight / 2;
+            if (pinned || Math.abs(fromMiddle) >= 2) done(false);
+            else if (++held === 10) done(true);
+            else requestAnimationFrame(look);
+          };
+          look();
+        }), { timeout: 20_000 });
       } finally { await close(); }
     });
   });

@@ -3853,3 +3853,53 @@ link, not to keep the address.
 
 All five fail on 7.14.15. The builder's flow tests read the build from the
 page's storage, through the page's own saves.
+
+### 7.14.17 — Level 20, true orbits, and fonts that arrive
+
+Seven faults a visitor could meet, from a review of the whole site.
+
+**The builder reads the features that raise scores.** Primal Champion, Body
+and Mind and the Counsellor's Checkmate say "Your … scores increase by N, to
+a maximum of M", and the engine never read the sentence. The review's level 20
+Barbarian goes from Strength 16, Constitution 14 and 185 Hit Points to 20, 18
+and 225. The builder's gate expected the 185, so it agreed with the mistake;
+it now counts hit points at the Constitution the character has. The recorded
+effects changed for 13 builds, all of them those three classes.
+
+**A recut font has a new address.** Fonts are cached for a year, and
+Euphonia's are recut under the same names, so an earlier visitor kept the old
+letters. The build now puts each one's content hash in its address
+(`?v=0a19c582`), all 33 of them.
+
+**Orbiter's satellites keep to their rings.** They turned about the wrong
+axis, and the ring tumbled with them: over 500 simulated orbits the median
+strayed 42° from its first plane, the worst 87°. Both are 0 now. The random
+start around each orbit was about the wrong axis too.
+
+**Apollo's Sunlight strikes its lines without sound.** It kept time by the
+audio clock even when the browser held the audio suspended, as it does on a
+direct link until the first click, and nothing was struck. It keeps that clock
+only while it runs.
+
+**An address that can't be decoded** (`/#%`) stopped the page's script partway:
+no colophon, no Back, no skip link. It opens the landing now.
+
+**Five character sheets say "Hit Point" where they mean one**: "+40 Hit Point
+maximum", not "Hit Points". The book's sheet engine made every one plural; the
+fix is there (euphonia 6c777560), and no other sheet on the site changed.
+
+**The flaky globe test** was the test's fault. When the faces arrive, the text
+carries a placed mention 6.5 px off and the panel glides it back, starting
+three or four frames later; the test took ten still frames for arrival, which
+a slow machine can pass before the glide begins. It now waits for the mention
+to reach the middle and stay. With the glide taken out of the page, all 12
+cases fail.
+
+**Tests:** `score-increases.test.js` (four) and `scenes.test.js` (three: the
+address on a phone and a desktop, and Sunlight). All seven fail on 7.14.16.
+
+**Orbiter and Apollo, dragged or struck for 6 s,** before → after, at
+1440×900 at 2x and 390×844 at 3x: Chrome holds a 16.7 ms median gap and at
+most 16.8 ms at p95 in both. Firefox, on a 120 Hz screen, holds 8.3 ms; its
+p95 went from 8.5 to 8.4 and 9.1 to 8.5 ms in Orbiter, and from 16.7 to 8.4
+and 8.3 ms in Apollo. Script work stays at or under 2 ms a frame at p95.
