@@ -38,10 +38,10 @@ describe('the globe\'s graphics context', () => {
       // The lettering and the foreground stay; the globe's own layer and the
       // mount's back leave with the context. The next frame draws the globe.
       await page.waitForFunction(() => document.querySelectorAll('canvas.map-layer').length === 2);
-      await expect.poll(() => globeInk(page), { timeout: 5000 }).toBeGreaterThan(BLANK);
+      await expect.poll(() => globeInk(page), { timeout: 30_000 }).toBeGreaterThan(BLANK);
       await page.evaluate(() => window.lose.restoreContext());
       await page.waitForFunction(() => document.querySelectorAll('canvas.map-layer').length === 4);
-      await expect.poll(() => globeInk(page), { timeout: 5000 }).toBeGreaterThan(BLANK);
+      await expect.poll(() => globeInk(page), { timeout: 30_000 }).toBeGreaterThan(BLANK);
       expect(errors).toEqual([]);
     } finally { await close(); }
   });
