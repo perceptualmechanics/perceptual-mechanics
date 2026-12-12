@@ -1,8 +1,8 @@
 // The scenes themselves and the addresses that open them: an address the
 // site can't read leaves the page whole, quick Backs and Forwards all count,
 // motion reduced stills the panels and Apollo's tile, the Orrery's story opens
-// by address and by touch, and Apollo's Sunlight strikes its lines whether or
-// not the browser lets it sound.
+// by address and by touch, the Theater's headings are said, and Apollo's
+// Sunlight strikes its lines whether or not the browser lets it sound.
 import { describe, test, expect } from 'vitest';
 import { open, PHONE, DESKTOP } from './page.js';
 
@@ -111,6 +111,35 @@ describe('the Orrery\'s story', () => {
       await page.waitForSelector('.orrery-walkpad');
       await page.touchscreen.tap(187, 300);
       expect(await page.evaluate(() => window.locks)).toBe(0);
+      expect(errors).toEqual([]);
+    } finally { await close(); }
+  });
+});
+
+describe('the Theater, to a listener', () => {
+  test('each scene\'s heading is said as it opens, after the intermission and ahead of a line', async () => {
+    const { page, errors, close } = await open('/#theater', DESKTOP, { media: REDUCED });
+    try {
+      await page.waitForSelector('.tab-actor');
+      const { first, card, opening, back } = await page.evaluate(() => {
+        const $ = q => document.querySelector(q);
+        const step = act => $(`.tab-btn[data-act="${act}"]`).click();
+        const now = () => ({ heading: $('.tab-slug').textContent.slice(2, -2), said: $('.tab-sr-live').textContent });
+        const first = now();
+        while (!$('.tab-interstitial').classList.contains('on')) step('next');
+        const card = { ...now(), main: $('.tab-inter-main').textContent };
+        step('next');
+        const opening = now();
+        step('prev'); step('prev');
+        return { first, card, opening, back: now() };
+      });
+      expect(first.said).toBe(first.heading);
+      expect(card.said).toContain(card.main);
+      expect(card.said).not.toContain(card.heading);
+      expect(opening.said).toBe(opening.heading);
+      expect(opening.heading).not.toBe(first.heading);
+      expect(back.heading).toBe(first.heading);
+      expect(back.said.startsWith(`${back.heading} `)).toBe(true);
       expect(errors).toEqual([]);
     } finally { await close(); }
   });

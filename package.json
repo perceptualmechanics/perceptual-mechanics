@@ -1,6 +1,6 @@
 {
   "name": "perceptual-mechanics",
-  "version": "7.14.19",
+  "version": "7.14.20",
   "type": "module",
   "engines": {
     "node": ">=22.0.0"
@@ -23,7 +23,7 @@
     "euphonia:refresh": "python3 \"${EUPHONIA_REPO:-$HOME/Code/euphonia}/class-kit/site_export.py\" src/euphonia --sheets public/euphonia/sheets && node scripts/verify-euphonia.mjs && node scripts/euphonia-ribbon.mjs"
   },
   "dependencies": {
-    "bardjs": "git+https://github.com/perceptualmechanics/bard.git#00f0f5453c5d154651325cfb8a2df6a4d44c555e",
+    "bardjs": "git+https://github.com/perceptualmechanics/bard.git#9983e9db2904bf5f5943aa578aee6f8cd0248e70",
     "d3-geo": "3.1.2",
     "three": "^0.187.0"
   },

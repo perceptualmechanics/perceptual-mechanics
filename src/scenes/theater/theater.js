@@ -155,6 +155,22 @@ class TheaterRenderer {
     this.clipEl = clipEl;
     this.timers = timers;
     this.actors = {};
+    this.scene = null;
+    this.heading = '';
+    this.said = '';
+  }
+
+  // A screen reader hears only what the live region holds once a step is
+  // done, so a step's words are gathered here and written once, behind the
+  // heading of a scene just opened. An intermission comes before its scene
+  // does: the heading waits for what follows it.
+  onStage(_stage, { event, instant }) {
+    if (instant) return;
+    const opens = event.type !== 'intermission';
+    const words = [opens && this.heading, this.said].filter(Boolean).join(' ');
+    if (words) this.srLive.textContent = words;
+    if (opens) this.heading = '';
+    this.said = '';
   }
 
   ensureActor(key) {
@@ -181,7 +197,9 @@ class TheaterRenderer {
   onSceneChange(scene) {
     this.clearActors();
     this.slugEl.textContent = '[ ' + scene.slug + ' ]';
-    this.srLive.textContent = scene.slug;
+    // A jump within a scene opens it again to redraw it, which is nothing to say.
+    if (scene !== this.scene) this.heading = scene.slug;
+    this.scene = scene;
     this.interstitialEl.classList.remove('on');
   }
 
@@ -200,7 +218,7 @@ class TheaterRenderer {
     this.clearBubbles();
     this.captionEl.textContent = text;
     this.captionEl.classList.add('on');
-    this.srLive.textContent = text;
+    this.said = text;
   }
 
   onLine(key, text, { mask, voice, silent } = {}) {
@@ -212,8 +230,7 @@ class TheaterRenderer {
       el.querySelector('pre.sf').textContent = poseFor(ch, mask).join('\n');
     }
 
-    const speakerLine = `${ch.name}${voice ? ' (voice)' : ''}: ${text}`;
-    this.srLive.textContent = speakerLine;
+    this.said = `${ch.name}${voice ? ' (voice)' : ''}: ${text}`;
     if (silent) return; // wordless reaction beat — direction is still announced above, no bubble
 
     if (el) {
@@ -287,7 +304,7 @@ class TheaterRenderer {
       ${card.sub ? `<div class="tab-inter-sub">${escapeHtml(card.sub)}</div>` : ''}
     `;
     this.interstitialEl.classList.add('on');
-    this.srLive.textContent = [card.eyebrow, card.main, card.sub].filter(Boolean).join('. ');
+    this.said = [card.eyebrow, card.main, card.sub].filter(Boolean).join('. ');
   }
 
   dispose() {

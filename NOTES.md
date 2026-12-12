@@ -3983,3 +3983,22 @@ distance from the metal. It fails on the 20-sided rings.
 **Frame rates,** at 1440×900 at 2x and 390×844 at 3x: Chrome holds a 16.7 ms
 median gap, 16.8 ms at p95; Firefox, on a 120 Hz screen, 8.3 and 9.0 ms.
 Script time matches 7.14.18's.
+
+### 7.14.20 — The Theater says its headings
+
+**A screen reader hears where each scene is.** The heading was written to the
+live region and overwritten in the same step by the intermission card, at 15
+of the 16 scenes. A step's words are now written once, when it is done: the
+card first, then the heading as the scene opens, ahead of any line. Stepping
+about within a scene doesn't say it again.
+
+**bard.js moves to 9983e9d.** Its fixes are to reading screenplays and to its
+own renderers, and the Theater uses neither: played through both versions, its
+773 events and the 3,327 calls they make are the same.
+
+**Tests:** one in `scenes.test.js` listens from a first scene to the second and
+back. It fails on 7.14.19.
+
+**Frame rate,** stepping the play five times a second at 1440×900 at 2x and
+390×844 at 3x: Chrome holds a 16.7 ms median gap, 16.8 ms at p95; Firefox, on a
+120 Hz screen, 8.3 and 8.4 ms. A step costs what it did.
