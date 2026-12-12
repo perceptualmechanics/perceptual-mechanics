@@ -14,12 +14,23 @@ import { serve } from '../serve.js';
 
 // puppeteer-core never downloads a browser; it drives one already installed.
 // CHROME overrides the path (CI on Linux will need that).
-const CHROME = process.env.CHROME ?? '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome';
+export const CHROME = process.env.CHROME ?? '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome';
 
 // On a Mac, Chrome draws WebGL on the GPU (Metal); elsewhere (GitHub's Linux
 // machines have no GPU) in software, SwiftShader, which it only does when
 // told it may. The config reads this too: on the GPU, files run side by side.
 export const GPU = process.platform === 'darwin';
+
+// What every Chrome the tests start needs.
+export const LAUNCH_ARGS = [
+  // Software WebGL can fall to hundreds of milliseconds a frame and make
+  // healthy timed checks fail, so the GPU wherever there is one.
+  ...(GPU ? ['--use-angle=metal'] : ['--use-angle=swiftshader', '--enable-unsafe-swiftshader']),
+  // Chrome's sandbox needs a kernel feature GitHub's Ubuntu machines lock
+  // away, so in CI it runs without one. That machine is thrown away after
+  // the run and only ever loads this site's own pages.
+  ...(process.env.CI ? ['--no-sandbox'] : []),
+];
 
 export default async function setup({ provide }) {
   if (!existsSync(fileURLToPath(new URL('../../dist/euphonia/index.html', import.meta.url))))
@@ -31,13 +42,7 @@ export default async function setup({ provide }) {
     executablePath: CHROME,
     headless: true,
     args: [
-      // Software WebGL can fall to hundreds of milliseconds a frame and make
-      // healthy timed checks fail, so the GPU wherever there is one.
-      ...(GPU ? ['--use-angle=metal'] : ['--use-angle=swiftshader', '--enable-unsafe-swiftshader']),
-      // Chrome's sandbox needs a kernel feature GitHub's Ubuntu machines lock
-      // away, so in CI it runs without one. That machine is thrown away after
-      // the run and only ever loads this site's own pages.
-      ...(process.env.CI ? ['--no-sandbox'] : []),
+      ...LAUNCH_ARGS,
       // Classic scrollbars take 15 px of width and throw off layout checks.
       '--hide-scrollbars',
     ],

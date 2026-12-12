@@ -3,8 +3,10 @@
 // motion reduced stills the panels and Apollo's tile, the Orrery's story opens
 // by address and by touch, the Theater's headings are said, and Apollo's
 // Sunlight strikes its lines whether or not the browser lets it sound.
-import { describe, test, expect } from 'vitest';
+import { describe, test, expect, inject } from 'vitest';
+import puppeteer from 'puppeteer-core';
 import { open, PHONE, DESKTOP } from './page.js';
+import { CHROME, LAUNCH_ARGS } from './setup.js';
 
 describe.each([['phone', PHONE], ['desktop', DESKTOP]])('an address that can\'t be decoded, on a %s', (_, size) => {
   test('opens the landing, with everything on it working', async () => {
@@ -162,6 +164,45 @@ describe('Apollo\'s Sunlight, with sound on from an earlier visit', () => {
       // At 0.55 notes a second, sixty silent seconds would be a chance in e^33.
       await page.waitForFunction(() => window.marks > 0, { timeout: 50_000 });
       expect(errors).toEqual([]);
+    } finally { await close(); }
+  });
+});
+
+describe('the Scroll', () => {
+  test('stands centred beside a scrollbar that takes room, and its letter in its box', async () => {
+    // The shared browser hides its scrollbars, so this one is its own.
+    const chrome = await puppeteer.launch({ executablePath: CHROME, headless: true, args: LAUNCH_ARGS, ignoreDefaultArgs: ['--hide-scrollbars'] });
+    try {
+      const page = await chrome.newPage();
+      await page.setViewport(DESKTOP);
+      await page.goto(`${inject('origin')}/#scroll`, { waitUntil: 'load' });
+      await page.waitForSelector('.scroll-patch');
+      const off = await page.evaluate(() => {
+        // A scrollbar styled by the page takes room on every system; a Mac's own may float.
+        const bar = new CSSStyleSheet();
+        bar.replaceSync('.scroll-viewport { scrollbar-width: auto !important; scrollbar-color: auto !important; } .scroll-viewport::-webkit-scrollbar { display: block !important; width: 15px !important; }');
+        document.adoptedStyleSheets = [...document.adoptedStyleSheets, bar];
+        const boxes = q => [...document.querySelectorAll(q)].map(e => e.getBoundingClientRect());
+        const middle = list => (Math.min(...list.map(b => b.left)) + Math.max(...list.map(b => b.right))) / 2 - innerWidth / 2;
+        const view = document.querySelector('.scroll-viewport');
+        return { room: view.offsetWidth - view.clientWidth, column: middle(boxes('.scroll-patch')), letter: middle(boxes('.scroll-ogham-panel .ogham-stem, .scroll-ogham-panel .ogham-stroke')) };
+      });
+      expect(off.room).toBeGreaterThanOrEqual(15);
+      expect(Math.abs(off.column)).toBeLessThan(0.5);
+      expect(Math.abs(off.letter)).toBeLessThan(0.5);
+    } finally { await chrome.close(); }
+  });
+
+  test('is written in seven hands, so a letter drawn once serves again', async () => {
+    const { page, close } = await open('/#scroll', DESKTOP);
+    try {
+      await page.waitForSelector('.scroll-patch');
+      const { paragraphs, hands } = await page.evaluate(() => {
+        const all = [...document.querySelectorAll('.scroll-patch-text p')].filter(p => p.style.fontSize);
+        return { paragraphs: all.length, hands: new Set(all.map(p => `${p.style.fontSize} ${p.style.transform.match(/rotate\([^)]*\)/)}`)).size };
+      });
+      expect(paragraphs).toBeGreaterThan(100);
+      expect(hands).toBe(7);
     } finally { await close(); }
   });
 });

@@ -89,6 +89,10 @@
      the actual bug, not this padding. */
   height: calc(100% - var(--footer-safe-zone));
   overflow-y: auto; overflow-x: hidden;
+  /* A scrollbar that takes room takes it from the right alone, and the column
+     sat half its width left of centre (a Mac with a mouse shows one). Both
+     edges keep the same room; a bar that floats over the page takes none. */
+  scrollbar-gutter: stable both-edges;
   padding: 3.2rem 1.4rem 1.5rem;
   scrollbar-color: rgba(140,105,55,0.4) transparent;
   scrollbar-width: thin;
@@ -670,8 +674,9 @@
   box-shadow: 1px 1px 0 rgba(0,0,0,0.5), -1px -1px 0 rgba(255,224,180,0.12);
   border-radius: 1px;
 }
-.ogham-stem { left: 8%; top: 0; bottom: 0; width: 11%; }
-.ogham-stroke { left: 8%; width: 76%; height: 9%; }
+/* 12% each side of the strokes, so the letter stands centred in its box. */
+.ogham-stem { left: 12%; top: 0; bottom: 0; width: 11%; }
+.ogham-stroke { left: 12%; width: 76%; height: 9%; }
 .ogham-stroke.s1 { top: 6%; }
 .ogham-stroke.s2 { top: 30%; }
 .ogham-stroke.s3 { top: 54%; }

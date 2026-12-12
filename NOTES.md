@@ -4014,3 +4014,21 @@ brackets, which the printed books don't show.
 The page shows that paragraph's first sentence, which is as it was, so nothing
 on it reads differently. The covers are redrawn from the new PDFs, and the
 borders redrawn with the same geometry.
+
+### 7.14.22 — Scroll keeps pace, and stands centred
+
+**Fast scrolling holds 60 fps in Firefox.** Each of the 289 paragraphs had a
+size and a tilt of its own, so Firefox drew every letter anew for each, and
+again for its shadows. They now share seven hands, a size and a tilt each,
+across the same ranges. At 1440×900 at 2x, scrolling 30,000 px in 5 s, the gap
+at p95 was 42 to 50 ms and is 8.5 to 9.0, on a 120 Hz screen. At 390×844 at 3x
+it was 17 to 25 ms and is 8.4 to 9.0. Single frames of 25 to 58 ms remain.
+Chrome holds 16.7 ms at the median and 16.8 at p95, as before.
+
+**The column is centred beside a scrollbar.** One that takes room, as on a Mac
+with a mouse, took 11 px from the right alone and left the column 5.5 px off.
+Both edges now keep the same room. The carved letter at the top stood another
+3.3 px left in its own box, and is centred there too, and on the landing's tile.
+
+**Tests:** two in `scenes.test.js`, one beside a real scrollbar in a browser of
+its own. Each fails without its fix.

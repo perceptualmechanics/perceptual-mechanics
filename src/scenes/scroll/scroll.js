@@ -8,6 +8,18 @@ import './scroll.css';
 
 const MOTIF_CYCLE = ['spiral', 'chevron', 'cupring', 'dots'];
 
+// The hands the scroll is written in, each a size and a tilt; a paragraph
+// takes one at random. A size and a tilt of its own for every paragraph made
+// Firefox draw each letter anew, and again for each shadow under it: 50 ms a
+// frame at p95 in a fast scroll. Letters in a hand already seen are reused.
+// Stepping the tilts by three, which shares no factor with seven, keeps size
+// from telling tilt.
+const HAND_COUNT = 7;
+const HANDS = Array.from({ length: HAND_COUNT }, (_, i) => ({
+  scale: (0.94 + 0.17 * i / (HAND_COUNT - 1)).toFixed(3),
+  tilt: (-0.8 + 1.6 * (i * 3 % HAND_COUNT) / (HAND_COUNT - 1)).toFixed(2),
+}));
+
 
 function buildPatches(scrollPieces) {
   const PATCHES = scrollPieces.map(p => ({
@@ -193,12 +205,11 @@ export function createScroll(container, { preview = false, initialPieceId = null
       const textWrap = document.createElement('div');
       textWrap.className = groupCount > 0 ? 'scroll-patch-text scroll-patch-text--contained' : 'scroll-patch-text';
       const paragraphHtml = patch.body.map((p, idx) => {
-        const rot = (Math.random() * 1.6 - 0.8).toFixed(2);
+        const hand = HANDS[Math.floor(Math.random() * HANDS.length)];
         const dx = (Math.random() * 6 - 3).toFixed(1);
-        const scale = (0.94 + Math.random() * 0.17).toFixed(3);
         const track = (0.01 + Math.random() * 0.035).toFixed(3);
-        const style = `transform: rotate(${rot}deg) translateX(${dx}px); ` +
-          `font-size: calc(var(--scroll-base-size, 1.2rem) * ${scale}); letter-spacing: ${track}em;`;
+        const style = `transform: rotate(${hand.tilt}deg) translateX(${dx}px); ` +
+          `font-size: calc(var(--scroll-base-size, 1.2rem) * ${hand.scale}); letter-spacing: ${track}em;`;
         let out = `<p data-style="${style}">${renderParagraph(patch.pieceId, patch.key, idx, p)}</p>`;
         const insert = SCRIPT_INSERTS.find(s => s.patch === patch.key && s.afterIndex === idx);
         if (insert) out += renderScriptBlock(insert.script);
