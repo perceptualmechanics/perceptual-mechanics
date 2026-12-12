@@ -4002,3 +4002,15 @@ back. It fails on 7.14.19.
 **Frame rate,** stepping the play five times a second at 1440×900 at 2x and
 390×844 at 3x: Chrome holds a 16.7 ms median gap, 16.8 ms at p95; Firefox, on a
 120 Hz screen, 8.3 and 8.4 ms. A step costs what it did.
+
+### 7.14.21 — The books call themselves scaffolding
+
+**The site holds release-2026-12-12.** *The Setting* and *The Classes* now say
+in print that they are scaffolding: the frame is set, and the prose inside it
+is written to be replaced. *The Setting*'s Welcome no longer explains square
+brackets, which the printed books don't show.
+
+**One text changes in the site's data,** the Welcome's "Building on Euphonia".
+The page shows that paragraph's first sentence, which is as it was, so nothing
+on it reads differently. The covers are redrawn from the new PDFs, and the
+borders redrawn with the same geometry.
