@@ -4,7 +4,7 @@ import { getOutboundLinks, getInboundLinks } from '../../links.js';
 import { SCENE_ACCENT } from '../accents.js';
 import { luminance, ratio } from '../../utils/contrast.js';
 import {
-  bindOrbitDrag, bindWheelZoom, bindGuardedResize, bindTapVsDrag, prefersReducedMotion, onReducedMotionChange, createPanelCloser, escapeHtml, parseHTML, wireCrossLinks, formatInboundNote, setPanelSide, clickedLeftHalf, claimContainer, disposeSceneGraph, createFrameClock, trackTimers, sceneTemplate,
+  bindOrbitDrag, bindWheelZoom, bindGuardedResize, bindTapVsDrag, prefersReducedMotion, onReducedMotionChange, createPanelCloser, escapeHtml, parseHTML, wireCrossLinks, formatInboundNote, setPanelSide, crossPanel, clickedLeftHalf, claimContainer, disposeSceneGraph, createFrameClock, trackTimers, sceneTemplate,
   sceneChromeRoot,
 } from '../../utils/sceneKit.js';
 import { mountSceneRenderer } from '../../utils/sceneRenderer.js';
@@ -874,7 +874,6 @@ export function createLibrary(container, { preview = false, initialPieceId = nul
   root.add(items.group);
 
   let hint = null, panel = null, panelTitle = null, panelCreator = null, panelBodyEl = null, panelCloser = null, jumpList = null;
-  let panelSlideMs = 500; // replaced from CSS once the panel is in the document — see below
   const claim = preview ? null : claimContainer(container, { tabIndex: -1 });
 
   const timers = trackTimers();
@@ -893,10 +892,6 @@ export function createLibrary(container, { preview = false, initialPieceId = nul
       closeBtn: panel.querySelector('.library-panel-close'),
       onClose: closePanel,
     });
-
-    const rawSlide = getComputedStyle(panel).getPropertyValue('--library-panel-slide').trim();
-    const slideNum = parseFloat(rawSlide);
-    panelSlideMs = !Number.isFinite(slideNum) ? 500 : (rawSlide.endsWith('ms') ? slideNum : slideNum * 1000);
 
     function navigateToItem(targetScene, targetId) {
       if (targetScene !== 'library') return;
@@ -1148,9 +1143,7 @@ export function createLibrary(container, { preview = false, initialPieceId = nul
 
           const clickedLeft = clickedLeftHalf(e, rect);
           if (panel.classList.contains('from-left') !== clickedLeft) {
-            panel.classList.remove('open');
-            timers.after(panelSlideMs, () => {
-              setPanelSide(panel, clickedLeft);
+            crossPanel(panel, clickedLeft, timers, () => {
               populatePanel(it);
               panel.scrollTop = 0;
               panelBodyEl.style.opacity = '1'; // guard against a same-side fade-out still in flight

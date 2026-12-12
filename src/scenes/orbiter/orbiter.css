@@ -107,6 +107,9 @@
 	@media (min-width: 701px) {
 		width: 38%; padding: 1.4rem 2rem 3rem;
 	}
+	@media (prefers-reduced-motion: reduce) {
+		transition: none !important;
+	}
 }
 /* Enters from whichever side of the screen was actually clicked —
    .from-left is toggled in JS (sceneKit.js's setPanelSide) right before

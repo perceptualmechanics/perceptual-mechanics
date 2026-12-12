@@ -414,14 +414,16 @@ function verifyEuphoniaMapPlugin() {
     buildStart() {
       parts = inWorkers('scripts/verify-euphonia-map.mjs', [['verifyMapGeometry'], ...SIZES.map((_, i) => ['verifyPlenum', i, i + 1])]);
     },
-    async buildEnd() {
+    // Where another gate has failed the build, its error is the one to see.
+    async buildEnd(error) {
+      if (error) return;
       const [geometry, ...plenum] = await parts;
       const { ok, failures, log } = mapReport(geometry, plenumReport(...plenum));
       log.forEach(line => console.log(line));
       if (!ok) {
         this.error(`verify-euphonia-map: ${failures} problem(s) — see above. The map of 1668 draws something its sources don't hold.`);
       } else {
-        console.log('  ✓ verify-euphonia-map: the coasts hold to Natural Earth, the globe to the sphere');
+        console.log('  ✓ verify-euphonia-map: the coasts name their Natural Earth sources, the globe holds to the sphere');
       }
     },
   };
@@ -471,7 +473,8 @@ function verifyEuphoniaBuilderPlugin() {
     buildStart() {
       result = inWorkers('scripts/verify-euphonia-builder.mjs', [['verifyEuphoniaBuilder']]);
     },
-    async buildEnd() {
+    async buildEnd(error) {
+      if (error) return;
       const [{ ok, failures, log }] = await result;
       log.forEach(line => console.log(line));
       if (!ok) {

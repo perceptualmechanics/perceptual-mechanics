@@ -198,3 +198,17 @@ describe.each([['phone', PHONE], ['desktop', DESKTOP]])('the Reading\'s first sc
     } finally { await close(); }
   });
 });
+
+test('the Reading\'s tab comes back to the step it was left at, address and all', async () => {
+  const { page, errors, close } = await open('/euphonia/', DESKTOP);
+  try {
+    await (await page.waitForSelector('.r-go')).evaluate(e => e.click());
+    await page.waitForFunction(() => /^#reading-./.test(location.hash));
+    const left = await page.evaluate(() => location.hash);
+    await page.click('#tab-map');
+    expect(await page.evaluate(() => location.hash)).toBe('');
+    await page.click('#tab-reading');
+    expect(await page.evaluate(() => location.hash)).toBe(left);
+    expect(errors).toEqual([]);
+  } finally { await close(); }
+});

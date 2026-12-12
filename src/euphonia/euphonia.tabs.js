@@ -35,6 +35,8 @@ function initTabs(list) {
 
   const fromAddress = () => (location.hash === BUILDER_HASH ? builderTab : location.hash === BOOKS_HASH ? booksTab : readingTab >= 0 && location.hash.startsWith(READING_HASH) ? readingTab : mapTab);
   let builder = null, reading = null, globe = null, open = -1;
+  // The step the Reading was left at, which is where its tab comes back to.
+  let readingAt = READING_HASH;
   const startGlobe = () => { globe ??= initMap(map); };
   // The character the builder holds.
   const built = () => { const code = openSaves().shown(); return code ? decode(code) : null; };
@@ -52,7 +54,8 @@ function initTabs(list) {
     // The sheet is what prints while the builder is open.
     document.documentElement.dataset.tab = isBuilder ? 'builder' : isReading ? 'reading' : isBooks ? 'books' : 'map';
     if (focus) tabs[i].focus();
-    if (record) history.replaceState(history.state, '', `${location.pathname}${isBuilder ? BUILDER_HASH : isBooks ? BOOKS_HASH : isReading ? (location.hash.startsWith(READING_HASH) ? location.hash : READING_HASH) : ''}`);
+    if (record) history.replaceState(history.state, '', `${location.pathname}${isBuilder ? BUILDER_HASH : isBooks ? BOOKS_HASH : isReading ? readingAt : ''}`);
+    if (isReading) readingAt = location.hash;
     if (i === mapTab) startGlobe();
     if (isBuilder && !builder) builder = import('./euphonia.builder.js').then(m => m.initBuilder(panels[i]));
     if (isReading && !reading) {

@@ -231,17 +231,13 @@ function solveEccentricAnomaly(M, e) {
   return E;
 }
 
-function keplerOrbitPosition(orbit, nowMs) {
+function applyKeplerPosition(mesh, orbit, nowMs) {
   const visualYears = (nowMs - J2000_EPOCH_MS) / 1000 / SECONDS_PER_VISUAL_YEAR;
   const M = normalizeAngle(orbit.m0 + (2 * Math.PI * visualYears) / orbit.periodYears);
   const E = solveEccentricAnomaly(M, orbit.e);
   const rReal = orbit.a * (1 - orbit.e * Math.cos(E));
   const angle = Math.atan2(Math.sqrt(1 - orbit.e * orbit.e) * Math.sin(E), Math.cos(E) - orbit.e);
-  return { rScreen: orbit.screenRadius * (rReal / orbit.a), angle };
-}
-
-function applyKeplerPosition(mesh, orbit, nowMs) {
-  const { rScreen, angle } = keplerOrbitPosition(orbit, nowMs);
+  const rScreen = orbit.screenRadius * (rReal / orbit.a);
   mesh.position.set(rScreen * Math.cos(angle), 0, -rScreen * Math.sin(angle));
   mesh.rotation.y = angle;
 }
@@ -693,7 +689,6 @@ function buildOrrery(preview, suspendTopY, rafterY) {
     });
 
     const periodYears = Math.pow(planet.au, 1.5);
-    const meanAngularVelocity = (2 * Math.PI) / (periodYears * SECONDS_PER_VISUAL_YEAR);
     const orbitRecord = {
       pivot,
       bodyGroup,
@@ -703,7 +698,7 @@ function buildOrrery(preview, suspendTopY, rafterY) {
       m0: THREE.MathUtils.degToRad(planet.m0Deg),
       periodYears,
       screenRadius: radius,
-      speed: meanAngularVelocity / 0.6,
+      omega: (2 * Math.PI) / (periodYears * SECONDS_PER_VISUAL_YEAR), // its mean angular velocity
     };
     applyKeplerPosition(bodyGroup, orbitRecord, buildNowMs);
     orbits.push(orbitRecord);
@@ -738,8 +733,7 @@ function buildOrrery(preview, suspendTopY, rafterY) {
       const to = new THREE.Vector3(Math.cos(angle) * beltRadius * 0.96, 0, Math.sin(angle) * beltRadius * 0.96);
       addStrut(beltGroup, from, to, (preview ? 0.006 : 0.008) * HW, brassMat);
     });
-    const beltSpeed = (orbits[marsIdx].speed + orbits[jupiterIdx].speed) / 2;
-    belt = { group: beltGroup, omega: beltSpeed * 0.6 };
+    belt = { group: beltGroup, omega: (orbits[marsIdx].omega + orbits[jupiterIdx].omega) / 2 };
     beltGroup.rotation.y = normalizeAngle(belt.omega * secondsSinceEpoch(buildNowMs));
   }
 
@@ -1650,7 +1644,10 @@ function createFirstPersonRig({ container, camera, renderer, colliders, wallLimi
   const move = { forward: false, back: false, left: false, right: false };
 
   let locked = false;
-  const canLock = typeof canvasEl.requestPointerLock === 'function';
+  // A touch screen has no pointer to lock, though an Android browser offers
+  // the function: taking the tap for it left the story unopenable.
+  const isCoarse = typeof window.matchMedia === 'function' && window.matchMedia('(pointer: coarse)').matches;
+  const canLock = !isCoarse && typeof canvasEl.requestPointerLock === 'function';
 
   container.appendChild(crosshair);
 
@@ -1662,7 +1659,6 @@ function createFirstPersonRig({ container, camera, renderer, colliders, wallLimi
     promptFadeTimer = setTimeout(() => prompt.classList.add('hidden'), 2400);
   }
 
-  const isCoarse = typeof window.matchMedia === 'function' && window.matchMedia('(pointer: coarse)').matches;
   if (isCoarse) {
     container.appendChild(padEl);
     const bind = (cls, key) => {
@@ -1753,7 +1749,8 @@ function createFirstPersonRig({ container, camera, renderer, colliders, wallLimi
   }
 
   const _pushN = new THREE.Vector2();
-  function resolveCollisions(x, z) {
+  // Walks to (x, z), pushed clear of whatever stands there.
+  function walkTo(x, z) {
     _pushN.set(0, 0);
     for (let pass = 0; pass < 2; pass++) {
       for (const c of colliders) {
@@ -1773,7 +1770,7 @@ function createFirstPersonRig({ container, camera, renderer, colliders, wallLimi
     const cz = Math.max(-wallLimit, Math.min(wallLimit, z));
     if (cx !== x) _pushN.x += cx - x;
     if (cz !== z) _pushN.y += cz - z;
-    return { x: cx, z: cz };
+    pos.set(cx, cz);
   }
   function projectVelocityOntoTangent() {
     if (_pushN.lengthSq() < 1e-12) return;
@@ -1804,9 +1801,8 @@ function createFirstPersonRig({ container, camera, renderer, colliders, wallLimi
     const ease = 1 - Math.exp(-MOVE_ACCEL * dt);
     velocity.lerp(targetVel, ease);
 
-    const next = resolveCollisions(pos.x + velocity.x * dt, pos.y + velocity.y * dt);
+    walkTo(pos.x + velocity.x * dt, pos.y + velocity.y * dt);
     projectVelocityOntoTangent();
-    pos.set(next.x, next.z);
     camera.position.set(pos.x, eyeY, pos.y);
   }
 
@@ -1834,7 +1830,7 @@ function createFirstPersonRig({ container, camera, renderer, colliders, wallLimi
   };
 }
 
-export function createOrrery(container, { preview = false } = {}) {
+export function createOrrery(container, { preview = false, initialPieceId = null, onPieceChange } = {}) {
   const w = container.clientWidth  || window.innerWidth;
   const h = container.clientHeight || window.innerHeight;
 
@@ -2042,6 +2038,7 @@ export function createOrrery(container, { preview = false } = {}) {
         selected = false;
         setEmphasis(hovered);
         claim.setCursor('none');
+        onPieceChange?.(null);
       },
     });
 
@@ -2050,7 +2047,7 @@ export function createOrrery(container, { preview = false } = {}) {
       items: [{ kind: 'panel' }, ...warehouse.posters.map(p => ({ kind: 'poster', band: p.band }))],
       getLabel: item => item.kind === 'panel' ? 'Read the found story (control box)' : `Tune in: ${item.band} flyer`,
       onSelect: item => {
-        if (item.kind === 'panel') { selected = true; setEmphasis(true); openPanel(); }
+        if (item.kind === 'panel') openPanel();
         else playPosterRiff(item.band);
       },
     });
@@ -2074,6 +2071,9 @@ export function createOrrery(container, { preview = false } = {}) {
   }
 
   function openPanel() {
+    selected = true;
+    setEmphasis(true);
+    onPieceChange?.(ORRERY.id);
     panel.classList.add('open');
     hideAmbient(true);
     fp?.releaseLock();
@@ -2109,10 +2109,7 @@ export function createOrrery(container, { preview = false } = {}) {
         return;
       }
       if (hoveredPoster) { playPosterRiff(hoveredPoster.band); return; }
-      if (!hovered) return;
-      selected = true;
-      setEmphasis(true);
-      openPanel();
+      if (hovered) openPanel();
     };
     container.addEventListener('click', onContainerClick);
   }
@@ -2175,6 +2172,7 @@ export function createOrrery(container, { preview = false } = {}) {
   const _scratchFrom = new THREE.Vector3(), _scratchTo = new THREE.Vector3(), _scratchMid = new THREE.Vector3(), _scratchDir = new THREE.Vector3();
   const _UP = new THREE.Vector3(0, 1, 0);
   const _screenCentre = { x: 0, y: 0 };
+  const _hits = [], _impulseDir = [0, 0, 0];
   const _posterMeshes = preview ? [] : warehouse.posters.map(p => p.mesh);
 
   const clock = createFrameClock();
@@ -2192,17 +2190,16 @@ export function createOrrery(container, { preview = false } = {}) {
       fp.update(dt);
 
       raycaster.setFromCamera(_screenCentre, camera);
-      const hits = raycaster.intersectObject(orrery.hitTarget);
-      const newHover = hits.length > 0;
+      _hits.length = 0;
+      const newHover = raycaster.intersectObject(orrery.hitTarget, true, _hits).length > 0;
       if (newHover !== hovered) {
         hovered = newHover;
         if (!selected) setEmphasis(hovered);
       }
       if (warehouse.posters.length) {
-        const posterHits = raycaster.intersectObjects(_posterMeshes);
-        const newPosterHover = posterHits.length
-          ? warehouse.posters.find(p => p.mesh === posterHits[0].object)
-          : null;
+        _hits.length = 0;
+        raycaster.intersectObjects(_posterMeshes, true, _hits);
+        const newPosterHover = _hits.length ? warehouse.posters[_posterMeshes.indexOf(_hits[0].object)] : null;
         if (newPosterHover !== hoveredPoster) {
           if (hoveredPoster) hoveredPoster.mesh.material.emissive.setHex(POSTER_EMISSIVE);
           hoveredPoster = newPosterHover;
@@ -2262,7 +2259,7 @@ export function createOrrery(container, { preview = false } = {}) {
       const strikeJoint = Math.floor(hash3(eventIndex, 0, 0, strikeSeed) * nJoints);
       const strikeTheta = hash3(eventIndex, 1, 0, strikeSeed) * Math.PI * 2;
       const strikeVertical = (hash3(eventIndex, 2, 0, strikeSeed) - 0.5) * 0.5;
-      const impulseDir = [Math.cos(strikeTheta), strikeVertical, Math.sin(strikeTheta)];
+      _impulseDir[0] = Math.cos(strikeTheta); _impulseDir[1] = strikeVertical; _impulseDir[2] = Math.sin(strikeTheta);
       const tSinceStrike = realSeconds - eventIndex * RING_PERIOD;
       const ringActive = tSinceStrike >= 0 && tSinceStrike < RING_WINDOW;
 
@@ -2281,7 +2278,7 @@ export function createOrrery(container, { preview = false } = {}) {
               const omegaD2 = omega * omega - gamma * gamma;
               if (omegaD2 > 1e-6) {
                 const omegaD = Math.sqrt(omegaD2);
-                const v0 = impulseDir[axis] * IMPULSE_STRENGTH * vectors[n][strikeJoint];
+                const v0 = _impulseDir[axis] * IMPULSE_STRENGTH * vectors[n][strikeJoint];
                 q += (v0 / omegaD) * Math.exp(-gamma * tSinceStrike) * Math.sin(omegaD * tSinceStrike);
               }
             }
@@ -2330,7 +2327,12 @@ export function createOrrery(container, { preview = false } = {}) {
     renderer.setSize(w, h);
   });
 
+  const openPieceById = id => { if (id === ORRERY.id) openPanel(); };
+  if (!preview) openPieceById(initialPieceId);
+
   return {
+    openPieceById,
+    closePiece: () => panelCloser?.close(),
     setPaused(next) {
       const want = !!next;
       if (want === paused) return;

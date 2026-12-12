@@ -1,5 +1,5 @@
-// The seven trajectories' starting points, a millionth apart, and their
-// colours as three.js components, warm gold to red-orange. Pure, so the
+// The seven trajectories' starting points, six of them within two millionths
+// of each other and one across the axis from them, and their colours as three.js components, warm gold to red-orange. Pure, so the
 // scene's accent can be taken from these colours without loading the scene.
 export const TRAJECTORIES = [
   { x:  0.1,       y: 0.0,      z: 20.0,      rgb: [1.0,  1.0,  0.95] },

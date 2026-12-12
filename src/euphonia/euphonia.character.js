@@ -9,6 +9,10 @@
 
 export const ABILITIES = ['Strength', 'Dexterity', 'Constitution', 'Intelligence', 'Wisdom', 'Charisma'];
 export const MAX_LEVEL = 20;
+// A score's modifier, the rule the Ability Scores and Modifiers table
+// tabulates: half the score's distance from 10, rounded down. The SRD gate
+// holds it to the table, which stops at 20 and 3 where scores don't.
+export const modifier = score => Math.floor((score - 10) / 2);
 
 // An item's prices by distance, from the place table the book gives it: the
 // home that prices it, its own sentence saying so, and each place's regions
@@ -251,10 +255,6 @@ export function rulebook(srd, euphonia, setting, added, goods) {
   // The SRD's tools, its Gaming Set's variants the book's games.
   const gamingSets = gamingSetsOf(setting.data.gaming_sets, srd.tools.find(t => t.name === 'Gaming Set'));
   const tools = srd.tools.map(t => (t.name === 'Gaming Set' ? { ...t, variants: gamingSets.map(g => g.name), variant_goods: gamingSets.map(g => ({ name: g.name, cost: g.cost, weight: g.weight })) } : t));
-  const modifiers = srd.tables.ability_modifiers.map(r => {
-    const [lo, hi = lo] = r.Score.split('–').map(Number);
-    return { lo, hi, mod: number(r.Modifier) };
-  });
   // A setting class with a class feature withheld (a placeholder the master
   // hasn't filled yet) is still being written: the builder names it and
   // doesn't offer it until its features are whole (Scott, 9 November). The
@@ -403,12 +403,7 @@ export function rulebook(srd, euphonia, setting, added, goods) {
   return {
     items, periodWeapons: goods.weapons,
     skills: srd.tables.skills.map(r => ({ name: r.Skill, ability: r.Ability })),
-    modifier: score => {
-      const band = modifiers.find(b => score >= b.lo && score <= b.hi);
-      // The table runs from 3; a score below it follows the table's rule,
-      // which the gate holds it to.
-      return band ? band.mod : Math.floor((score - 10) / 2);
-    },
+    modifier,
     advancement: srd.tables.advancement.map(r => ({ level: number(r.Level), xp: number(r['Experience Points']), bonus: number(r['Proficiency Bonus']) })),
     multiclassSlots: srd.tables.multiclass_slots.map(r => Array.from({ length: 9 }, (_, i) => number(r[i + 1]))),
     pointCosts: new Map(srd.tables.point_costs.map(r => [number(r.Score), number(r.Cost)])),
@@ -614,7 +609,7 @@ export function character(book, state) {
   // Said, the build goes on at the nearest level its class has (a field
   // being retyped passes through 0 and 32), so the sheet keeps up.
   for (const c of known) c.level = Math.min(Math.max(Math.trunc(c.level) || 1, 1), MAX_LEVEL);
-  const total = Math.min(Math.max(level, 1), MAX_LEVEL);
+  const total = Math.min(Math.max(known.reduce((n, c) => n + c.level, 0), 1), MAX_LEVEL);
   const advancement = book.advancement[total - 1];
 
   // Each class's features to its level, its subclass's from the level it
@@ -1260,8 +1255,6 @@ export function character(book, state) {
   const skills = book.skills.map(s => ({ ...s, proficient: proficient.has(s.name), expertise: expert.has(s.name), extra: checkBonus[s.name] ?? [],
     bonus: mod[s.ability] + (proficient.has(s.name) ? bonus : 0) * (expert.has(s.name) ? 2 : 1) + (checkBonus[s.name] ?? []).reduce((n, x) => n + x.value, 0) }));
 
-  // Hit points: the first class's die at level 1, then each level's fixed
-  // half die plus one, each with the Constitution modifier, at least 1.
   // Hit points: the first class's level 1 from the SRD's table, and each
   // level after either the fixed value or, as the player chooses, the Hit
   // Die rolled ("Roll that die, add your Constitution modifier to the roll,

@@ -2,7 +2,7 @@ import * as THREE from 'three';
 import {
   bindOrbitDrag, bindWheelZoom, bindGuardedResize, bindTapVsDrag,
   prefersReducedMotion, onReducedMotionChange, parseHTML, createJumpList, createPanelCloser, escapeHtml,
-  bindPersistedSoundToggle, setPanelSide, clickedLeftHalf,
+  bindPersistedSoundToggle, setPanelSide, crossPanel, clickedLeftHalf,
   createFrameClock, trackTimers, sceneTemplate,
   sceneChromeRoot, HIDDEN_LOOKAHEAD,
 } from '../../utils/sceneKit.js';
@@ -600,9 +600,7 @@ export function createharmonics(container, { preview = false, initialPieceId = n
     const wasOpen = panel.classList.contains('open');
     const sideMismatch = fromLeft !== undefined && panel.classList.contains('from-left') !== fromLeft;
     if (wasOpen && sideMismatch) {
-      panel.classList.remove('open');
-      timers.after(500, () => {
-        setPanelSide(panel, fromLeft);
+      crossPanel(panel, fromLeft, timers, () => {
         populate();
         panel.classList.add('open');
         timers.after(50, focusPanelTitle);
@@ -631,9 +629,7 @@ export function createharmonics(container, { preview = false, initialPieceId = n
     const wasOpen = panel.classList.contains('open');
     const sideMismatch = fromLeft !== undefined && panel.classList.contains('from-left') !== fromLeft;
     if (wasOpen && sideMismatch) {
-      panel.classList.remove('open');
-      timers.after(500, () => {
-        setPanelSide(panel, fromLeft);
+      crossPanel(panel, fromLeft, timers, () => {
         populate();
         panel.classList.add('open');
         timers.after(50, focusPanelTitle);

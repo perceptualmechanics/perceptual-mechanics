@@ -33,15 +33,6 @@
    below targets the smallest viewport by default; the min-width query
    layers the wider-viewport values on top, never the reverse. */
 .library-panel {
-  /* --library-panel-slide is the panel's own slide-in/out duration, read
-     back by library.js (getComputedStyle) for the one place it has to wait
-     out this transition in JS: the side-flip, which closes the panel,
-     re-anchors it to the other edge, and reopens it. That wait used to be
-     a hand-mirrored `}, 500)` sitting in library.js with a comment saying
-     it matched this line — two numbers that had to agree with nothing
-     enforcing it. Same single-source-of-truth move main.js makes for
-     --scene-crossfade. */
-  --library-panel-slide: .5s;
   position: absolute; top: 0; right: 0; width: 88%; height: 100%;
   background: #0a0806; border-left: 1px solid rgba(230,215,180,0.15);
   padding: 2.2rem 1.3rem var(--footer-safe-zone); transform: translateX(100%);
@@ -49,7 +40,7 @@
      links in the tab order and the accessibility tree. Same delayed-
      visibility pattern as .orbiter-panel. */
   visibility: hidden;
-  transition: transform var(--library-panel-slide) cubic-bezier(.16,1,.3,1), visibility 0s linear var(--library-panel-slide);
+  transition: transform .5s cubic-bezier(.16,1,.3,1), visibility 0s linear .5s;
   overflow-y: auto; z-index: 10;
   scrollbar-color: rgba(230,215,180,0.3) #0a0806; scrollbar-width: thin;
   font-family: 'Arapey', serif;
@@ -68,7 +59,7 @@
 }
 .library-panel.open {
   transform: translateX(0); visibility: visible;
-  transition: transform var(--library-panel-slide) cubic-bezier(.16,1,.3,1), visibility 0s;
+  transition: transform .5s cubic-bezier(.16,1,.3,1), visibility 0s;
 }
 /* Enters from whichever side of the screen was actually clicked --
    same convention as sphere.js. .from-left is toggled in JS right

@@ -321,7 +321,7 @@ export function createButterfly(container, { preview = false } = {}) {
   const reduceMotionSub = onReducedMotionChange(v => { reduceMotion = v; });
   let autoJitter = true;
   const autoRotate = !preview; // slow camera orbit
-  const ROTATE_SPEED = 0.0008;
+  const ROTATE_SPEED = 0.0008; // a sixtieth of a second's turn
 
   function updateCamera() {
     camera.position.x = spherical.radius * Math.sin(spherical.phi) * Math.sin(spherical.theta);
@@ -330,16 +330,16 @@ export function createButterfly(container, { preview = false } = {}) {
     camera.lookAt(0,0,0);
   }
 
-  let orbitDrag = null, wheelZoom = null;
+  let orbitDrag = null, wheelZoom = null, jitterBack = null;
   if (!preview) {
     orbitDrag = bindOrbitDrag(container, {
       sensitivity: 0.005,
-      onDragStart: () => { autoJitter = false; },
+      onDragStart: () => { timers.cancel(jitterBack); autoJitter = false; },
       onDrag: (dx, dy) => {
         spherical.theta -= dx;
         spherical.phi = Math.max(.1, Math.min(Math.PI - .1, spherical.phi + dy));
       },
-      onDragEnd: () => { timers.after(3000, () => { autoJitter = true; }); },
+      onDragEnd: () => { jitterBack = timers.after(3000, () => { autoJitter = true; }); },
     });
     wheelZoom = bindWheelZoom(container, {
       onZoom: deltaY => { spherical.radius = Math.max(40, Math.min(220, spherical.radius + deltaY * 0.08)); },
@@ -366,7 +366,11 @@ export function createButterfly(container, { preview = false } = {}) {
   function animate() {
     animId = requestAnimationFrame(animate);
     const dt = clock.tick();
-    t += 0.008 * dt * 60;
+    // The drifts below are tuned by the sixtieth of a second: `beats` is how
+    // many this frame spans, so they run at one speed on any screen. A random
+    // push adds up as the square root of the time it has had.
+    const beats = dt * 60, push = Math.sqrt(beats);
+    t += 0.008 * beats;
 
     // Under reduced motion the attractor is drawn whole in the first frame
     // and then holds still: the figure without the tracing.
@@ -375,18 +379,19 @@ export function createButterfly(container, { preview = false } = {}) {
     else { stepCarry += PPS * dt; steps = Math.floor(stepCarry); stepCarry -= steps; }
 
     if (autoJitter && !reduceMotion) {
-      rotVelX=rotVelX*.96+(Math.random()-.5)*.0008;
-      rotVelY=rotVelY*.96+(Math.random()-.5)*.0012;
-      rotVelZ=rotVelZ*.96+(Math.random()-.5)*.0004;
-      rotVelX+=(-1.52-rotX)*.003;
-      rotVelY+=(0.0-rotY)*.002;
-      rotVelZ+=(.05-rotZ)*.002;
-      rotX+=rotVelX;rotY+=rotVelY;rotZ+=rotVelZ;
+      const damp = Math.pow(.96, beats);
+      rotVelX=rotVelX*damp+(Math.random()-.5)*.0008*push;
+      rotVelY=rotVelY*damp+(Math.random()-.5)*.0012*push;
+      rotVelZ=rotVelZ*damp+(Math.random()-.5)*.0004*push;
+      rotVelX+=(-1.52-rotX)*.003*beats;
+      rotVelY+=(0.0-rotY)*.002*beats;
+      rotVelZ+=(.05-rotZ)*.002*beats;
+      rotX+=rotVelX*beats;rotY+=rotVelY*beats;rotZ+=rotVelZ*beats;
       root.rotation.x=rotX;root.rotation.y=rotY;root.rotation.z=rotZ;
     }
 
     if (autoRotate && !reduceMotion && !(orbitDrag && orbitDrag.isDragging)) {
-      spherical.theta += ROTATE_SPEED;
+      spherical.theta += ROTATE_SPEED * beats;
       updateCamera();
     } else if (!preview) {
       updateCamera();
@@ -441,14 +446,14 @@ export function createButterfly(container, { preview = false } = {}) {
         geo.attributes.position.needsUpdate = true;
       }
 
-      const b = 70;
+      const b = 70, calm = Math.pow(.99, beats);
       if (!reduceMotion) for (let i = 0; i < SPRITE_COUNT; i++) {
         const d = spriteData[i];
-        d.vx+=(Math.random()-.5)*.001;d.vx*=.99;
-        d.vy+=(Math.random()-.5)*.001;d.vy*=.99;
-        d.vz+=(Math.random()-.5)*.0005;d.vz*=.99;
+        d.vx+=(Math.random()-.5)*.001*push;d.vx*=calm;
+        d.vy+=(Math.random()-.5)*.001*push;d.vy*=calm;
+        d.vz+=(Math.random()-.5)*.0005*push;d.vz*=calm;
         const o = i*3;
-        let ox = spriteOffsets[o]+d.vx, oy = spriteOffsets[o+1]+d.vy, oz = spriteOffsets[o+2]+d.vz;
+        let ox = spriteOffsets[o]+d.vx*beats, oy = spriteOffsets[o+1]+d.vy*beats, oz = spriteOffsets[o+2]+d.vz*beats;
         if (ox > b) ox = -b; else if (ox < -b) ox = b;
         if (oy > b) oy = -b; else if (oy < -b) oy = b;
         if (oz > b) oz = -b; else if (oz < -b) oz = b;

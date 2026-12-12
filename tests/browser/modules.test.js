@@ -12,7 +12,7 @@ import { data, THEMES } from './rules.js';
 const { modules } = data('modules').data;
 const links = data('links');
 // A sheet with every mark: a proficient save and an Expertise (●●).
-const EXPERT = modules.flatMap(m => m.pregens).find(p => /class=["']prof["'][\s\S]*●●/.test(readFileSync(new URL(`../../public/euphonia/sheets/${p.file}`, import.meta.url), 'utf8')));
+const EXPERT = modules.flatMap(m => m.pregens).find(p => /class=["'][^"']*\bprof\b[\s\S]*●●/.test(readFileSync(new URL(`../../public/euphonia/sheets/${p.file}`, import.meta.url), 'utf8')));
 const drive = pdf => `https://drive.google.com/file/d/${links.drive[pdf]}/view`;
 // Wait until a panel page (data-page="games", "module-venice" …) is showing.
 const showing = (page, name) => page.waitForSelector(`section[data-page="${name}"]:not([hidden])`, { visible: true });

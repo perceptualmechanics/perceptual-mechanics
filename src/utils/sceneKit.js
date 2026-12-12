@@ -276,6 +276,18 @@ export function setPanelSide(panel, fromLeft) {
   panel.classList.remove('no-transition');
 }
 
+// A panel open on one side that's asked for on the other closes, crosses over
+// once it has slid out, then opens by `open`. How long the slide takes is the
+// stylesheet's to say, and read at the moment it's needed: with motion reduced
+// there is no slide to wait for.
+export function crossPanel(panel, fromLeft, timers, open) {
+  panel.classList.remove('open');
+  timers.after(parseFloat(getComputedStyle(panel).transitionDuration) * 1000, () => {
+    setPanelSide(panel, fromLeft);
+    open();
+  });
+}
+
 export function clickedLeftHalf(e, rect) {
   return (e.clientX - rect.left) < rect.width / 2;
 }

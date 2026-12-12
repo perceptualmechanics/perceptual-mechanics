@@ -5,7 +5,7 @@ import { SCENE_ACCENT } from '../accents.js';
 import {
   bindOrbitDrag, bindGuardedResize, bindTapVsDrag, prefersReducedMotion,
   onReducedMotionChange, createPanelCloser, createJumpList, escapeHtml,
-  parseHTML, wireCrossLinks, formatInboundNote, setPanelSide, clickedLeftHalf,
+  parseHTML, wireCrossLinks, formatInboundNote, setPanelSide, crossPanel, clickedLeftHalf,
   claimContainer, createFrameClock, trackTimers, disposeSceneGraph, sceneTemplate,
   sceneChromeRoot,
 } from '../../utils/sceneKit.js';
@@ -422,7 +422,7 @@ export function createOrbiter(container, { preview = false, initialPieceId = nul
       closeBtn: panel.querySelector('.orbiter-panel-close'),
       // Closed, the address drops the poem too, so a reload doesn't reopen
       // what the reader closed.
-      onClose: () => { selectedSat = null; onPieceChange?.(null); },
+      onClose: () => onPieceChange?.(null),
     });
 
     panelContent.addEventListener('click', e => {
@@ -439,14 +439,14 @@ export function createOrbiter(container, { preview = false, initialPieceId = nul
       getLabel: item => item === NUCLEUS_JUMP_ITEM ? 'Look inside the nucleus' : poems[item.poemIndex].title,
       onSelect: item => {
         if (item === NUCLEUS_JUMP_ITEM) { toggleNucleusDetail(); return; }
-        selectedSat = item; openPoem(item, { fromLeft: false });
+        openPoem(item, { fromLeft: false });
       },
     });
   }
 
   const raycaster = new THREE.Raycaster();
   const mouse = new THREE.Vector2();
-  let hoveredSat = null, selectedSat = null, hoveredNucleus = false;
+  let hoveredSat = null, hoveredNucleus = false;
   let onContainerMouseMove = null, onContainerPointerLeave = null, onContainerClick = null;
   const touchGuard = !preview ? bindTapVsDrag(container) : null;
   const hitTargets = preview ? null : [...satellites.sats.map(s => s.hit), nucleusHit];
@@ -488,9 +488,7 @@ export function createOrbiter(container, { preview = false, initialPieceId = nul
     const sideMismatch = fromLeft !== undefined && panel.classList.contains('from-left') !== fromLeft;
 
     if (wasOpen && sideMismatch) {
-      panel.classList.remove('open');
-      timers.after(500, () => {
-        setPanelSide(panel, fromLeft);
+      crossPanel(panel, fromLeft, timers, () => {
         renderPoemInto(poem);
         panel.classList.add('open');
         focusPanelTitle();
@@ -524,7 +522,7 @@ export function createOrbiter(container, { preview = false, initialPieceId = nul
   function openPoemById(id) {
     const poemIdx = poems.findIndex(p => p.id === id);
     const sat = poemIdx !== -1 && satellites.sats.find(s => s.poemIndex === poemIdx);
-    if (sat) { selectedSat = sat; openPoem(sat, { fromLeft: false }); }
+    if (sat) openPoem(sat, { fromLeft: false });
   }
   if (!preview && initialPieceId !== null) openPoemById(initialPieceId);
 
@@ -572,9 +570,8 @@ export function createOrbiter(container, { preview = false, initialPieceId = nul
       }
       if (hoveredNucleus) { toggleNucleusDetail(); return; }
       if (!hoveredSat) return;
-      selectedSat = hoveredSat;
       const rect = container.getBoundingClientRect();
-      openPoem(selectedSat, { fromLeft: clickedLeftHalf(e, rect) });
+      openPoem(hoveredSat, { fromLeft: clickedLeftHalf(e, rect) });
     };
     container.addEventListener('click', onContainerClick);
   }

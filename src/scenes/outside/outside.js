@@ -432,6 +432,11 @@ export function createOutside(container, { preview = false, initialPieceId = nul
 
   const psPoints = makePointGroup(PS_ANCHORS.length, preview ? 3.4 : 4.0, preview ? 9 : 11, 0.34);
   const originPoints = makePointGroup(originEntries.length, preview ? 2.6 : 3.0, preview ? 7.5 : 9, 0.3);
+  const podR = SCALE * 0.15;
+  const CENTER_PLACES = [
+    [-podR * 0.42, SCALE * 0.07 + podR * 0.68, podR * 0.22], // magi
+    [podR * 0.42, SCALE * 0.07 + podR * 0.68, -podR * 0.18], // psi
+  ];
   const centerPoints = makePointGroup(CENTER_ORIGINS.length, preview ? 3.0 : 3.5, preview ? 8 : 10, 0.36);
 
   const newestGlow = makePointGroup(NEWEST_ORIGINS.length, preview ? 4 : 5, preview ? 13 : 16, 0.28);
@@ -786,13 +791,8 @@ export function createOutside(container, { preview = false, initialPieceId = nul
   }
 
   function anchorWorldPos(inst, u, out) {
-    const hw = 0; // centerline (w=0)
-    const length = inst._curLength, height = inst._curHeight;
-    const localX = u * length, localY = hw;
-    const y = height * petalHeightProfile(u, 0);
-    const x = localX * inst.cosA - localY * inst.sinA;
-    const zPlane = localX * inst.sinA + localY * inst.cosA;
-    out.set(x, y, zPlane);
+    const along = u * inst._curLength; // on the petal's centreline
+    out.set(along * inst.cosA, inst._curHeight * petalHeightProfile(u, 0), along * inst.sinA);
     return out;
   }
 
@@ -870,10 +870,7 @@ export function createOutside(container, { preview = false, initialPieceId = nul
       newestGlow.geo.attributes.position.needsUpdate = true;
       newestGlow.geo.attributes.color.needsUpdate = true;
 
-      const podR = SCALE * 0.15;
-      const magiPos = [-podR * 0.42, SCALE * 0.07 + podR * 0.68, podR * 0.22];
-      const psiPos = [podR * 0.42, SCALE * 0.07 + podR * 0.68, -podR * 0.18];
-      [magiPos, psiPos].forEach((p, i) => {
+      CENTER_PLACES.forEach((p, i) => {
         centerPoints.pos[i * 3] = p[0]; centerPoints.pos[i * 3 + 1] = p[1]; centerPoints.pos[i * 3 + 2] = p[2];
         tmpColor.setHSL(GOLD_HUE, 0.65, 0.85);
         const boost = pulseBoostAt(p[0], p[1], p[2]);

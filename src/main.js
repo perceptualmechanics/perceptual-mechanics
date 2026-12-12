@@ -179,11 +179,27 @@ function clearSceneLoadError() {
 }
 expReload?.addEventListener('click', () => location.reload());
 
-let transitioning = false;
+// Opening a scene, and fading back to the gallery. A click during either is
+// dropped, but the address has already moved by the time its Back or Forward
+// is heard, so it's followed once the page is free.
+let transitioning = false, returning = false;
+let addressMoved = false;
+
+function followAddress() {
+  if (transitioning || returning) { addressMoved = true; return; }
+  addressMoved = false;
+  const { scene, pieceId, arg } = parseHash();
+  if (scene) expandScene(scene, navIconFor(scene), pieceId, arg);
+  else { returnToGallery(); dropUnknownHash(); }
+}
+const catchUp = () => { if (addressMoved) followAddress(); };
 
 function expandScene(sceneName, triggerEl = null, pieceId = null, sceneArg = null) {
   if (transitioning) return;
-  if (activeScene === sceneName && !sceneLoadFailed) {
+  if (activeScene === sceneName && !returning && !sceneLoadFailed) {
+    // Back and Forward within one crossfade come back to a scene already
+    // faded out.
+    overlay.classList.add('active');
     if (sceneArg) { fullInstance?.applyArg?.(sceneArg); setHash(sceneName, null, { push: false, arg: sceneArg }); return; }
     if (pieceId) fullInstance?.openPieceById?.(pieceId);
     else fullInstance?.closePiece?.();
@@ -194,6 +210,7 @@ function expandScene(sceneName, triggerEl = null, pieceId = null, sceneArg = nul
   const swapping = activeScene !== null;
 
   function mountNext() {
+    if (addressMoved) { transitioning = false; catchUp(); return; }
     if (fullInstance) {
       fullInstance.dispose();
       fullInstance = null;
@@ -246,12 +263,14 @@ function expandScene(sceneName, triggerEl = null, pieceId = null, sceneArg = nul
         if (activeScene === sceneName) expContainer.focus();
       });
       transitioning = false;
+      catchUp();
     }).catch(() => {
       clearTimeout(loadingTimer);
       transitioning = false;
       if (activeScene !== sceneName) return;
       sceneLoadFailed = true;
       showSceneLoadError();
+      catchUp();
     });
   }
 
@@ -266,7 +285,8 @@ function expandScene(sceneName, triggerEl = null, pieceId = null, sceneArg = nul
 }
 
 function returnToGallery() {
-  if (transitioning || !activeScene) return;
+  if (transitioning || returning || !activeScene) return;
+  returning = true;
 
   cancelAnimationFrame(pendingFocusFrame);
   pendingFocusFrame = 0;
@@ -277,6 +297,7 @@ function returnToGallery() {
   setPageTitle(SITE_TITLE);
 
   function finish() {
+    returning = false;
     if (fullInstance) { fullInstance.dispose(); fullInstance = null; expContainer.innerHTML = ''; }
     delete overlay.dataset.scene;
     overlay.style.removeProperty('--overlay-bg');
@@ -288,6 +309,7 @@ function returnToGallery() {
     syncPreviewPlayback();
     window.dispatchEvent(new Event('resize'));
     lastTrigger?.focus();
+    catchUp();
   }
 
   if (prefersReducedMotion()) finish();
@@ -456,10 +478,7 @@ else dropUnknownHash();
 window.addEventListener('hashchange', () => {
   const ours = location.hash === pushedHash;
   pushedHash = null;
-  if (ours) return;
-  const { scene, pieceId, arg } = parseHash();
-  if (scene) expandScene(scene, navIconFor(scene), pieceId, arg);
-  else { returnToGallery(); dropUnknownHash(); }
+  if (!ours) followAddress();
 });
 
 skipLink?.addEventListener('click', e => {

@@ -6,7 +6,7 @@
 import { readFileSync } from 'node:fs';
 import { pathToFileURL } from 'node:url';
 import { problems as ruleProblems } from './verify-euphonia.mjs';
-import { ABILITIES } from '../src/euphonia/euphonia.character.js';
+import { ABILITIES, modifier } from '../src/euphonia/euphonia.character.js';
 
 const read = name => JSON.parse(readFileSync(new URL(`../src/euphonia/euphonia.${name}.json`, import.meta.url), 'utf8'));
 export const srdData = () => read('srd');
@@ -17,9 +17,6 @@ const SRD_LIST_OMITS = ['Bard: Phantasmal Force', 'Sorcerer: Mind Spike', 'Sorce
 const SIZES = ['Tiny', 'Small', 'Medium', 'Large', 'Huge', 'Gargantuan'];
 const LEVELS = 20, SPELL_LEVELS = 9;
 const number = s => (s === '—' ? 0 : Number(String(s).replace(/[,+]/g, '').replace('−', '-')));
-// A score's modifier, the rule the Ability Scores and Modifiers table
-// tabulates: half the score's distance from 10, rounded down.
-const modifier = score => Math.floor((score - 10) / 2);
 
 function* strings(o, path = '') {
   if (typeof o === 'string') yield [path, o];
@@ -73,7 +70,7 @@ export function verifyEuphoniaSrd({ srd = srdData(), rules = read('rules') } = {
   for (const r of t.ability_modifiers ?? []) {
     const [lo, hi = lo] = String(r.Score).split('–').map(Number);
     if (next !== null && lo !== next) fail(`ability modifiers: the band ${r.Score} doesn't follow on from ${next - 1}`);
-    for (let s = lo; s <= hi; s++) if (modifier(s) !== number(r.Modifier)) fail(`ability modifiers: ${s} reads ${r.Modifier}, the rule gives ${modifier(s)}`);
+    for (let s = lo; s <= hi; s++) if (modifier(s) !== number(r.Modifier)) fail(`ability modifiers: ${s} reads ${r.Modifier}, the builder gives ${modifier(s)}`);
     next = hi + 1;
   }
   if (next !== 21) fail(`ability modifiers: the bands end at ${next - 1}, not 20`);

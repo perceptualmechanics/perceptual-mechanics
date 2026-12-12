@@ -17,10 +17,11 @@ export function decode(code) {
 // Proficiencies"), and a class or subclass left or removed must take its
 // choices with it: kept, they rode in the address and the saved character,
 // and the pickers that count what's held elsewhere showed them as the
-// character's own. `owned(key)` says which are its. Changes `state` in place,
+// character's own. A class's Hit Die rolls are kept the same way, a level
+// deeper. `owned(key)` says which are its. Changes `state` in place,
 // as the builder's edits do.
 export function dropChoices(state, owned) {
-  for (const value of Object.values(state)) {
+  for (const value of [...Object.values(state), state.hp?.rolls]) {
     if (!value || typeof value !== 'object' || Array.isArray(value)) continue;
     for (const key of Object.keys(value)) if (owned(key)) delete value[key];
   }

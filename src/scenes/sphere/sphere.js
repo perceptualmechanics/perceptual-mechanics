@@ -1,7 +1,7 @@
 import * as THREE from 'three';
 import { CSS2DRenderer, CSS2DObject } from 'three/examples/jsm/renderers/CSS2DRenderer.js';
 import { getOutboundLinks, getInboundLinks } from '../../links.js';
-import { bindOrbitDrag, bindWheelZoom, bindGuardedResize, prefersReducedMotion, onReducedMotionChange, createPanelCloser, createJumpList, bindTapVsDrag, parseHTML, wireCrossLinks, formatInboundNote, setPanelSide, clickedLeftHalf, claimContainer, trackTimers, createFrameClock,
+import { bindOrbitDrag, bindWheelZoom, bindGuardedResize, prefersReducedMotion, onReducedMotionChange, createPanelCloser, createJumpList, bindTapVsDrag, parseHTML, wireCrossLinks, formatInboundNote, setPanelSide, crossPanel, clickedLeftHalf, claimContainer, trackTimers, createFrameClock,
   sceneTemplate,
   sceneChromeRoot,
 } from '../../utils/sceneKit.js';
@@ -235,9 +235,7 @@ export function createSphere(container, { preview = false, initialPieceId = null
         const sideMismatch = fromLeft !== undefined && panel.classList.contains('from-left') !== fromLeft;
 
         if (wasOpen && sideMismatch) {
-          panel.classList.remove('open');
-          timers.after(500, () => {
-            setPanelSide(panel, fromLeft);
+          crossPanel(panel, fromLeft, timers, () => {
             populate();
             panel.scrollTop = 0;
             panelContent.style.opacity = '1'; // guard against a same-side fade still in flight
@@ -364,8 +362,13 @@ export function createSphere(container, { preview = false, initialPieceId = null
       worldNormal.copy(normal).applyMatrix3(normalMatrix).normalize();
       const dot = worldNormal.dot(cameraDir);
       if (dot < -0.1) {
-        const opacity = Math.min(0.25, (-dot - 0.1) * 0.35);
-        div.style.setProperty('--base-opacity', opacity.toFixed(3));
+        // Written only when it would read differently: a string and a style
+        // for each of 180 labels a frame is work for nothing while it's still.
+        const opacity = Math.round(Math.min(0.25, (-dot - 0.1) * 0.35) * 1000);
+        if (entry.opacity !== opacity) {
+          div.style.setProperty('--base-opacity', String(opacity / 1000));
+          entry.opacity = opacity;
+        }
         if (!label.visible) {
           div.style.visibility = 'visible';
           label.visible = true;

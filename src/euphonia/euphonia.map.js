@@ -179,9 +179,10 @@ export async function initMap(stage) {
   const clock = ms => { const d = new Date(ms); return `${two(d.getUTCHours())}:${two(d.getUTCMinutes())}`; };
 
   // The instant the map holds: today's month and day in the book's year,
-  // which runs from 1 November 1668 to 31 October 1669, at this moment's UT.
+  // which runs from 1 November 1668 to 31 October 1669, all of it UT: the
+  // reader's own date beside Greenwich's hour could be a day out.
   const now = new Date();
-  const instant = Date.UTC(now.getMonth() >= 10 ? 1668 : 1669, now.getMonth(), now.getDate(), now.getUTCHours(), now.getUTCMinutes());
+  const instant = Date.UTC(now.getUTCMonth() >= 10 ? 1668 : 1669, now.getUTCMonth(), now.getUTCDate(), now.getUTCHours(), now.getUTCMinutes());
   // The globe in WebGL2 where it can be (euphonia.gl.js), on a canvas of its
   // own between two that hold the mount, behind it and before it; the canvas
   // the page has keeps the pointer and holds the mount's front. The relief's
@@ -190,17 +191,35 @@ export async function initMap(stage) {
   const layer = () => Object.assign(document.createElement('canvas'), { className: 'map-layer' });
   const backCanvas = layer(), globeCanvas = layer(), faceCanvas = layer(), foreCanvas = layer();
   for (const c of [backCanvas, globeCanvas, faceCanvas, foreCanvas]) c.setAttribute('aria-hidden', 'true');
-  let globe = null;
-  try { globe = createGlobe(globeCanvas, world, colors, subsolar(instant).obliquity); } catch (err) { console.warn(`The globe falls back to 2D: ${err.message}`); }
+  let globe = null, relief = null;
+  function raiseGlobe() {
+    try { globe = createGlobe(globeCanvas, world, colors, subsolar(instant).obliquity); } catch (err) { console.warn(`The globe falls back to 2D: ${err.message}`); }
+    if (globe && relief) globe.grid(relief);
+    stackLayers();
+  }
   // The Plenum's lettering lies on the world, over the globe and under the
   // mount's front; what of the Plenum passes before the world, with the earth
   // ends about the limb, goes over the mount too, which lies within the
   // world. In 2D the one canvas holds the globe and mount, and both go over.
-  if (globe) canvas.before(faceCanvas); else canvas.after(faceCanvas);
-  (globe ? canvas : faceCanvas).after(foreCanvas);
+  function stackLayers() {
+    if (globe) {
+      canvas.before(backCanvas, globeCanvas, faceCanvas);
+      canvas.after(foreCanvas);
+    } else {
+      backCanvas.remove(); globeCanvas.remove();
+      canvas.after(faceCanvas, foreCanvas);
+      canvas.style.opacity = ''; // the mount's own fade, where it has a layer to itself
+    }
+  }
+  raiseGlobe();
   if (globe) {
-    faceCanvas.before(backCanvas, globeCanvas);
-    fetch(reliefUrl).then(r => r.arrayBuffer()).then(bytes => { globe.grid(bytes); g.baseKey = ''; redraw(); });
+    fetch(reliefUrl).then(r => r.arrayBuffer()).then(bytes => { relief = bytes; globe?.grid(relief); g.baseKey = ''; redraw(); });
+    // A graphics reset takes the context and everything uploaded to it. The
+    // globe draws in 2D meanwhile, and in WebGL again if the browser gives
+    // the context back, which it does only where the loss was prevented.
+    const redrawAll = () => { g.baseKey = g.mountKey = ''; redraw(); };
+    globeCanvas.addEventListener('webglcontextlost', e => { e.preventDefault(); globe = null; stackLayers(); redrawAll(); });
+    globeCanvas.addEventListener('webglcontextrestored', () => { raiseGlobe(); redrawAll(); });
   }
   // The Wheel behind the globe, alive on its own canvas (euphonia.ambient.js),
   // its planets where they stood at that instant.
@@ -1295,7 +1314,7 @@ export async function initMap(stage) {
   // A link to a region (#europe) opens its chapter; one to a place in it
   // (#place-europe-venice, from the People page), the chapter at that
   // place's fold, open; one to a page of the panel the page marks as having
-  // an address (data-address: #welcome, #contents, #games, #books, a
+  // an address (data-address: #welcome, #contents, #games, a
   // module's #module-venice), that; one to the People page (#people), or to
   // its Notable People (#notable-people), that.
   const addressed = new Set(pages.filter(p => 'address' in p.dataset).map(pageName));

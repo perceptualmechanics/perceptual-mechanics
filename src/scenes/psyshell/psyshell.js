@@ -656,19 +656,18 @@ export function createPsyshell(container, { preview = false } = {}) {
   let levelsDirty = false;
   let nearLit = false, farLit = false;
   let nearWasLit = false, farWasLit = false;
-  function writeLevels() {
-    const halves = [];
-    if (nearLit || nearWasLit) halves.push([nearWeb, nearNodeOf]);
-    if (farLit || farWasLit) halves.push([farWeb, farNodeOf]);
-    for (const [mesh, nodeOf] of halves) {
-      const attr = mesh.geo.getAttribute('aLevel');
-      const arr = attr.array;
-      for (let v = 0; v < nodeOf.length; v++) {
-        const n = nodeOf[v];
-        arr[v] = n < 0 ? 0 : levels[n];
-      }
-      attr.needsUpdate = true;
+  function writeHalf(mesh, nodeOf) {
+    const attr = mesh.geo.getAttribute('aLevel');
+    const arr = attr.array;
+    for (let v = 0; v < nodeOf.length; v++) {
+      const n = nodeOf[v];
+      arr[v] = n < 0 ? 0 : levels[n];
     }
+    attr.needsUpdate = true;
+  }
+  function writeLevels() {
+    if (nearLit || nearWasLit) writeHalf(nearWeb, nearNodeOf);
+    if (farLit || farWasLit) writeHalf(farWeb, farNodeOf);
     nearWasLit = nearLit; farWasLit = farLit;
     nearLit = false; farLit = false;
   }
@@ -769,7 +768,13 @@ export function createPsyshell(container, { preview = false } = {}) {
       },
     });
     container.addEventListener('click', onClick);
-    reducedWatch = onReducedMotionChange(next => { reduced = next; clock.resync(); });
+    reducedWatch = onReducedMotionChange(next => {
+      reduced = next;
+      clock.resync();
+      // Nothing steps the ambient waves while motion is reduced, so the ones
+      // under way go out now, and the web is written once more without them.
+      if (reduced) { ambient.length = 0; levelsDirty = true; }
+    });
   }
 
   function relayout() {

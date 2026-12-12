@@ -531,7 +531,6 @@ export function createBeamline(container, { preview = false } = {}) {
     { from: 'S3', sweep: [[160, 24, 128], [250, 12, 160], [330, 14, 145]] },
     { from: 'S5', sweep: [[195, 12, -105], [120, 12, -150], [30, 12, -150]] },
   ];
-  const STATION_ARC_T = [0.0600, 0.1255, 0.2470, 0.3210, 0.4005, 0.5085, 0.6025, 0.7055, 0.7980, 0.9255];
 
   const CAM_TARGET = new THREE.Vector3(CAM_TARGET_POS.x, CAM_TARGET_POS.y, CAM_TARGET_POS.z);
   const CAM_MIN = 28, CAM_MAX = 620;
@@ -649,17 +648,18 @@ export function createBeamline(container, { preview = false } = {}) {
   const totalLength = curve.getLength();
   const trunkArcs = curve.getLengths();
   const trunk = { curve, length: totalLength };
+  const waypointArc = k => trunkArcs[k * ARC_DIVISIONS_PER_SPAN];
   const spurs = SPURS.map(({ from, sweep }) => {
     const k = WAYPOINTS.findIndex(p => p.name === from);
     const junction = curve.points[k];
-    const heading = curve.getTangentAt(trunkArcs[k * ARC_DIVISIONS_PER_SPAN] / totalLength);
+    const heading = curve.getTangentAt(waypointArc(k) / totalLength);
     heading.y = 0;
     heading.normalize();
     const spurCurve = new THREE.CatmullRomCurve3([
       junction.clone(), junction.clone().addScaledVector(heading, SPUR_LEAD),
       ...sweep.map(([x, y, z]) => new THREE.Vector3(x, y, z)),
     ], false, 'centripetal');
-    return { curve: spurCurve, length: spurCurve.getLength(), junctionArc: trunkArcs[k * ARC_DIVISIONS_PER_SPAN] };
+    return { curve: spurCurve, length: spurCurve.getLength(), junctionArc: waypointArc(k) };
   });
   const lines = [trunk, ...spurs];
 
@@ -673,11 +673,12 @@ export function createBeamline(container, { preview = false } = {}) {
   rails.forEach(r => root.add(r.mesh));
   const liquidMap = rails[2].map;
 
-  // The trunk's ten stations where they always stood; the spurs get them at
-  // the trunk's own spacing.
-  const stationSpacing = totalLength / STATION_ARC_T.length;
+  // The trunk's stations stand on its waypoints, all but the two ends; the
+  // spurs get them at the trunk's own spacing.
+  const trunkStations = WAYPOINTS.slice(1, -1).map((_, i) => ({ line: trunk, t: waypointArc(i + 1) / totalLength }));
+  const stationSpacing = totalLength / trunkStations.length;
   const stationPlaces = [
-    ...STATION_ARC_T.map(t => ({ line: trunk, t })),
+    ...trunkStations,
     ...spurs.flatMap(line => {
       const n = Math.round(line.length / stationSpacing) - 1;
       return Array.from({ length: n }, (_, k) => ({ line, t: (k + 1) / (n + 1) }));

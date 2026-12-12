@@ -249,10 +249,13 @@ export function createApollo(container, { preview = false, initialArg = null, on
     bandDirty = false;
   }
 
+  // An element's lines are in the band, and in the list, while it's in the light.
+  const inLight = key => density[key] > 0.001;
   function setDensity(key, value) {
+    const was = inLight(key);
     density[key] = Math.max(0, Math.min(1, value));
     bandDirty = true;
-    rebuildJumpList();
+    if (inLight(key) !== was) rebuildJumpList();
   }
 
   const FILAMENT_COUNT = preview ? 60 : 260;
@@ -966,7 +969,7 @@ export function createApollo(container, { preview = false, initialArg = null, on
       input.setAttribute('aria-label', `${el.name} in the light — column density`);
       input.addEventListener('input', () => {
         setDensity(el.key, Number(input.value) / 100);
-        cell.dataset.active = String(density[el.key] > 0.001);
+        cell.dataset.active = String(inLight(el.key));
       });
       input.addEventListener('change', () => {
         const pct = Math.round(density[el.key] * 100);
@@ -1002,7 +1005,7 @@ export function createApollo(container, { preview = false, initialArg = null, on
   function activeLines() {
     const out = [];
     for (const el of ELEMENTS) {
-      if (density[el.key] <= 0.001) continue;
+      if (!inLight(el.key)) continue;
       for (const [nm, rel] of visibleLines(el)) out.push({ el: el.key, nm, rel });
     }
     return out;
@@ -1081,7 +1084,8 @@ export function createApollo(container, { preview = false, initialArg = null, on
   function paint() {
     if (gl) {
       if (bandDirty) buildBand();
-      Object.assign(light.band, { x: bandX, y: bandY, w: bandW, h: bandH });
+      const { band } = light;
+      band.x = bandX; band.y = bandY; band.w = bandW; band.h = bandH;
       light.W = W; light.H = H; light.mix = modeMix; light.glow = Math.round(bandH * GLOW_REACH);
       light.vertices = strandVertices(); light.flashes = struckFlashes();
       gl.draw(light);
@@ -1106,6 +1110,7 @@ export function createApollo(container, { preview = false, initialArg = null, on
   const reducedWatch = onReducedMotionChange(next => {
     reduced = next;
     clock.resync();
+    if (preview) setAmbient(!reduced, { setMixture: false });
   });
 
   let lastBandW = 0, lastBandH = 0;
@@ -1166,7 +1171,12 @@ export function createApollo(container, { preview = false, initialArg = null, on
   };
   document.addEventListener('visibilitychange', onVisibilityChange);
 
-  if (preview) setAmbient(true);
+  // The tile plays the Sunlight on its own, so with motion reduced it keeps
+  // the sun's lines and leaves them unstruck.
+  if (preview) {
+    setAmbient(true);
+    if (reduced) setAmbient(false);
+  }
 
   animate();
 

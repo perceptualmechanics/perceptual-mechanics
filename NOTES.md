@@ -3903,3 +3903,64 @@ address on a phone and a desktop, and Sunlight). All seven fail on 7.14.16.
 most 16.8 ms at p95 in both. Firefox, on a 120 Hz screen, holds 8.3 ms; its
 p95 went from 8.5 to 8.4 and 9.1 to 8.5 ms in Orbiter, and from 16.7 to 8.4
 and 8.3 ms in Apollo. Script work stays at or under 2 ms a frame at p95.
+
+### 7.14.18 — Quick Backs, a globe that survives a reset, and less motion
+
+The rest of the 2026-12-12 review, all but the matters of taste.
+
+**Back and Forward pressed faster than the crossfade all count.** Anything
+during its 600 ms was dropped, so two Backs 150 ms apart left the first scene
+open under the gallery's address. The page now follows the address once it is
+free. A click during the fade is still ignored.
+
+**The globe survives losing its graphics context.** A GPU reset left a white
+page until a reload. It draws in 2D meanwhile, and in WebGL again, relief and
+all, when the browser gives the context back.
+
+**Reduced motion reaches four more places.** Sphere's and Orbiter's panels
+slid for half a second. Changing sides, they, Harmonics' and Library's waited
+out a slide that wasn't there: the wait is now read from the stylesheet when
+it's needed, in one function, where three had typed 500 ms. Apollo's tile
+keeps the sun's lines and leaves them unstruck.
+
+**The Orrery's story opens by its address** (`/#orrery/1`), so Harmonics' link
+to it arrives at the story. On a touch screen a tap is no longer spent asking
+to lock a pointer, which an Android browser offers and a phone hasn't got.
+Checked in Chrome's phone emulation, not on an Android phone.
+
+**The builder:** a level of 2.5 froze it, and is built as 2 and questioned. A
+class removed takes its Hit Die rolls out of the save and the link. A score's
+modifier is one function, which the SRD gate holds to the table; the gate held
+a copy of its own.
+
+**The map's day is Greenwich's, as its hour was.** It mixed the reader's date
+with the UT hour, so an evening in Los Angeles ran 24 hours behind. **The
+Reading's tab** comes back to its step with the step's address.
+
+**Butterfly drifts at one speed on any screen:** its turn and its jitter ran
+by the frame, twice as fast at 120 Hz. Its jitter no longer starts again under
+a hand still holding it. **Beamline's stations** stand on the route's own
+waypoints, measured along it; a typed list had them up to 0.25 units off.
+
+**The sheets are dark to the window's edge** in dark mode, where the page
+outside the column stayed light, and a proficient save has the skills' ●, not
+colour alone.
+
+**Gates:** where one gate fails a build, its message is the last; a slower
+gate's could replace it. The map gate says what it checks: that the coasts name
+their Natural Earth sources, not that they hold to them.
+
+**Frame loops** make fewer objects: the Orrery, Outside, Psyshell and Apollo
+reuse theirs, and Sphere writes a label's opacity only when it changes.
+Psyshell stops rewriting its levels once motion is reduced.
+
+**Tests:** new `globe-sources.test.js` and `class-levels.test.js`, and more in
+`scenes.test.js` and `reading.test.js`. Twelve of their cases fail on 7.14.17.
+The module sheets' axe test found its sheet by an exact class attribute, which
+the new save mark changed; it matches the class now.
+
+**The globe and the ten scenes changed, under a moving pointer for 6 s,** at
+1440×900 at 2x and 390×844 at 3x: Chrome holds a 16.7 ms median gap and at
+most 16.8 ms at p95. Firefox, on a 120 Hz screen, holds 8.3 ms, and at most
+16.7 ms at p95 on a Mac busy with other work. Scroll, not changed here, misses
+in Firefox at 1440×900: 33 to 42 ms at p95 while it scrolls, on 7.14.17 too.
