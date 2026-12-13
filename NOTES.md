@@ -4032,3 +4032,15 @@ Both edges now keep the same room. The carved letter at the top stood another
 
 **Tests:** two in `scenes.test.js`, one beside a real scrollbar in a browser of
 its own. Each fails without its fix.
+
+### 7.14.23 — The Slope, reprinted
+
+**The site holds release-2026-12-13.** In *Life on the Border*, nine of the 18
+odds in The Slope move toward the defenders: one in 20 each, but 8th level on
+ordinary ground, which moves two, from 8 to 6. A warded village at 14th is now
+an even fight, and the text says so there and in *The Setting*.
+
+**Nothing on the site reads differently.** The Slope isn't in its data, where
+only the name of the release changes. Those two books' covers and sizes come
+from the new PDFs, and *Life on the Border* is 88 pages, from 87. The borders
+are redrawn with the same geometry.
