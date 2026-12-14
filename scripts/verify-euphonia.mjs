@@ -47,6 +47,7 @@ export function problems(text, rules) {
   const out = [];
   if (/[[\]]/.test(text)) out.push('a bracket');
   if (/[{}]/.test(text)) out.push('a brace');
+  if (text.includes('<!--')) out.push('a workshop note');
   rules.banned.forEach((w, i) => { if (new RegExp(`(?<!\\w)${escape(w)}(?!\\w)`, 'i').test(text)) out.push(`banned word ${i + 1}`); });
   if (/\bfey\b/i.test(text.replace(new RegExp(rules.fey_type, 'g'), ''))) out.push('the creature type used as prose');
   return out;
