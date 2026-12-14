@@ -4060,3 +4060,14 @@ text over a gradient or a pseudo-element on 16, a symbol's on 12.
 **Seen to fail first:** the colophon's button without its name, Apollo's faders
 without theirs, and pale text on a character sheet each failed its own page and
 no other. `a11y-exceptions.json` is empty.
+
+### 7.14.25 — Orcs and goliaths are hearthfolk
+
+**The book's release-2026-12-14.** Orcs and goliaths come from the Hidden, as
+elves and dwarves do, so the character builder gives both a new line about
+where they come from, and the languages name Orc as a family tongue and Giant
+as the goliaths' old one. No rule the builder reads changed.
+
+**Five covers, sizes and page counts are new,** read from the PDFs on Drive:
+*The Setting* is 308 pages, from 310, *The Classes* 214, from 213, and *Life
+on the Border* 87, from 88. The borders are redrawn with the same geometry.

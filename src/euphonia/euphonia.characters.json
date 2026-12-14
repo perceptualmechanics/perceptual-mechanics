@@ -1,9 +1,9 @@
 {
  "provenance": {
   "source": "Euphonia.md",
-  "sha256": "454f4ae88c6328c24f6c329fe36d42636dffdb521a015c820d0a54509c31b7db",
-  "tag": "release-2026-12-13",
-  "commit": "f38c88cd3d6b488ef127453213193a6836e81a98",
+  "sha256": "a0cf63b53975d025043b414ff11626cef688c7415911cfd13ccb5132bf007629",
+  "tag": "release-2026-12-14",
+  "commit": "e4aa351a27ed379a1ed8ba63932dce1277f8e7fc",
   "exporter": "class-kit/site_export.py",
   "exporter_version": 47,
   "rules": {
@@ -373,13 +373,13 @@
     "species": [
      "Goliath"
     ],
-    "line": "Of the giants, which are among the shapes the Hidden took; a goliath's ancestors forgot the same way, though nobody counts a goliath among the hearthfolk"
+    "line": "Hearthfolk of the high mountains, descended from the Hidden who took the shape of giants and forgot"
    },
    {
     "species": [
      "Orc"
     ],
-    "line": "A people made by a god of their own, a god of the high passes whom their neighbors don't share, as the core books have them, with towns of their own in the hard high country between the empires (by default the Caucasus and the Pamirs, beside the peoples who already live there), where they breed horses and sell escort to the caravans, and an orc town's pride is that no caravan it swore to bring through has been lost; an orc in Venice or Delhi is a traveler from one of them. They aren't Hidden creatures"
+    "line": "Hearthfolk of the hard country, descended from the Hidden who took shape where the land is harshest, with a god of their own, Orcal, whom their neighbors don't share. They have towns of their own in the hard high country between the empires (by default the Caucasus and the Pamirs, beside the peoples who already live there), where they breed horses and sell escort to the caravans, a trade some of their grandparents' grandparents learned on the Khans' post roads. An orc town's pride is that no caravan it swore to bring through has been lost; an orc in Venice or Delhi is a traveler from one of them"
    },
    {
     "species": [
