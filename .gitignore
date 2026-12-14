@@ -5,6 +5,8 @@ _stale_build_dirs_safe_to_delete/
 v1/dist 2/
 .DS_Store
 *.log
+# what npm run test:a11y found, rewritten every run
+a11y-results/
 
 # research/source material lives outside the repo now (../perceptualmechanics-source-material/)
 # — ignored here as a safeguard in case anything gets dropped back in by mistake

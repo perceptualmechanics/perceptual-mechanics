@@ -1,6 +1,6 @@
 {
   "name": "perceptual-mechanics",
-  "version": "7.14.23",
+  "version": "7.14.24",
   "type": "module",
   "engines": {
     "node": ">=22.0.0"
@@ -20,7 +20,8 @@
     "verify-euphonia-srd": "node scripts/verify-euphonia-srd.mjs",
     "verify-euphonia-builder": "node scripts/verify-euphonia-builder.mjs",
     "euphonia:effects": "node scripts/euphonia-effects.mjs",
-    "euphonia:refresh": "python3 \"${EUPHONIA_REPO:-$HOME/Code/euphonia}/class-kit/site_export.py\" src/euphonia --sheets public/euphonia/sheets && node scripts/verify-euphonia.mjs && node scripts/euphonia-ribbon.mjs"
+    "euphonia:refresh": "python3 \"${EUPHONIA_REPO:-$HOME/Code/euphonia}/class-kit/site_export.py\" src/euphonia --sheets public/euphonia/sheets && node scripts/verify-euphonia.mjs && node scripts/euphonia-ribbon.mjs",
+    "test:a11y": "playwright test"
   },
   "dependencies": {
     "bardjs": "git+https://github.com/perceptualmechanics/bard.git#9983e9db2904bf5f5943aa578aee6f8cd0248e70",
@@ -28,6 +29,8 @@
     "three": "^0.187.0"
   },
   "devDependencies": {
+    "@axe-core/playwright": "4.14.1",
+    "@playwright/test": "1.66.0",
     "axe-core": "4.14.1",
     "esbuild": "^0.28.2",
     "puppeteer-core": "25.19.0",

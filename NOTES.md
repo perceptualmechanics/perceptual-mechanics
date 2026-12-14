@@ -4044,3 +4044,19 @@ an even fight, and the text says so there and in *The Setting*.
 only the name of the release changes. Those two books' covers and sizes come
 from the new PDFs, and *Life on the Border* is 88 pages, from 87. The borders
 are redrawn with the same geometry.
+
+### 7.14.24 — Every page through axe before it ships
+
+**A page with a WCAG A or AA failure a machine can find no longer deploys.**
+The new `a11y` job runs axe on the built site, all 222 pages: the 208 HTML
+files, 194 of them character sheets, and the 14 scenes. Serious and critical
+findings fail it, and the deploy waits on it.
+
+**It found nothing to fix.** No violations of any severity, at 1280×900, and
+none at 390×844 on the landing, Euphonia or the scenes, as they open or 12 s
+later. On 28 pages axe couldn't decide something, nearly always a contrast:
+text over a gradient or a pseudo-element on 16, a symbol's on 12.
+
+**Seen to fail first:** the colophon's button without its name, Apollo's faders
+without theirs, and pale text on a character sheet each failed its own page and
+no other. `a11y-exceptions.json` is empty.
