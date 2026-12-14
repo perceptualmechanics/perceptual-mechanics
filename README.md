@@ -4,7 +4,7 @@ Ongoing web/video/code project at perceptualmechanics.com
 
 [![Accessibility checks on main](https://img.shields.io/github/check-runs/perceptualmechanics/perceptual-mechanics/main?nameFilter=a11y&label=accessibility%20checks)](https://github.com/perceptualmechanics/perceptual-mechanics/actions/workflows/deploy.yml?query=branch%3Amain)
 
-Every page of the built site is checked with [axe](https://github.com/dequelabs/axe-core) against WCAG 2.0, 2.1 and 2.2, levels A and AA, on every push and pull request, and the site deploys only if they pass. Automated checks find only part of what WCAG asks for. The rest, such as whether the reading order makes sense or a scene can be followed by ear, takes testing by hand and with a screen reader, and a pass here doesn't claim it.
+Every page of the built site is checked with [axe](https://github.com/dequelabs/axe-core) against WCAG 2.0, 2.1 and 2.2, levels A and AA, on every push and pull request, and the site deploys only if they pass. [This pull request](https://github.com/perceptualmechanics/perceptual-mechanics/pull/2) takes the name off one button to show a failure. Automated checks find only part of what WCAG asks for. The rest, such as whether the reading order makes sense or a scene can be followed by ear, takes testing by hand and with a screen reader, and a pass here doesn't claim it.
 
 ### Accessibility checks
 
