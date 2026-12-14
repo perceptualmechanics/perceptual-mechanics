@@ -2,10 +2,10 @@
  "provenance": {
   "source": "Euphonia.md",
   "sha256": "a0cf63b53975d025043b414ff11626cef688c7415911cfd13ccb5132bf007629",
-  "tag": "release-2026-12-14",
-  "commit": "e4aa351a27ed379a1ed8ba63932dce1277f8e7fc",
+  "tag": "release-2026-12-14b",
+  "commit": "bb9a3e13db95933d2486a3727845c22bc2af602d",
   "exporter": "class-kit/site_export.py",
-  "exporter_version": 47,
+  "exporter_version": 48,
   "rules": {
    "banned": [
     "eladrin",
@@ -35,7 +35,7 @@
   "regions": [
    {
     "region": "Europe",
-    "intro": "The cast of the Great Game and the Venice Job comes first. The license war's own factions, the Children of the Emerald Tablet, the Invisible College and the Agitators, are met in Powers and Factions.\n<!-- @nosheet Máhte Ingá; Dorka Lakatos; Zofia Lipska; Don Gaspar de Rojas; Avdotya Fyodorova; Tendai Mhofu; Kilian Rösch -->",
+    "intro": "The cast of the Great Game and the Venice Job comes first. The license war's own factions, the Children of the Emerald Tablet, the Invisible College and the Agitators, are met in Powers and Factions.",
     "people": [
      {
       "name": "Ser Marin Zorzi",
@@ -571,7 +571,7 @@
    },
    {
     "region": "Mutapa and the Indian Ocean",
-    "intro": "The cast of the Great Game and the Monsoon Road comes first.\n<!-- @nosheet Rumbidzai Mapfumo; Fatuma binti Ahmad; Lourenço Pinto; Rasoa -->",
+    "intro": "The cast of the Great Game and the Monsoon Road comes first.",
     "people": [
      {
       "name": "Simbarashe Moyo",
@@ -879,7 +879,7 @@
    },
    {
     "region": "The Ottomans, Persia and the Horn",
-    "intro": "The Isfahan cast comes first (Farrokh, Golnar, Shushan Ghukasian, Khodadad, Khadijeh Khatun and Abbas-qoli): they are one cast and can be run as one adventure.\n<!-- @nosheet Gutu Tola; Hüseyin Dede; Sulayman al-Minufi -->",
+    "intro": "The Isfahan cast comes first (Farrokh, Golnar, Shushan Ghukasian, Khodadad, Khadijeh Khatun and Abbas-qoli): they are one cast and can be run as one adventure.",
     "people": [
      {
       "name": "Farrokh of Isfahan",
@@ -1175,7 +1175,7 @@
    },
    {
     "region": "West and Central Africa",
-    "intro": "<!-- @nosheet Domingos Fernandes -->",
+    "intro": "",
     "people": [
      {
       "name": "Akinwale",
@@ -1447,7 +1447,7 @@
    },
    {
     "region": "India",
-    "intro": "Surat, the Monsoon Road's port, comes first.\n<!-- @nosheet Kesho Das -->",
+    "intro": "Surat, the Monsoon Road's port, comes first.",
     "people": [
      {
       "name": "Manekbai Parekh",
@@ -1721,7 +1721,7 @@
    },
    {
     "region": "East and Southeast Asia",
-    "intro": "Lu Qingxu, Gu Wenyuan, Shen Xuanji and Hu Lanxin come first, in Beijing: they are the cast of the Tomb Road, the tomb-robbing game in Adventures and Hooks.\n<!-- @nosheet Nang Bua; Mori Hikozaemon; Ketut van Bali; Turep; Bulawan -->",
+    "intro": "Lu Qingxu, Gu Wenyuan, Shen Xuanji and Hu Lanxin come first, in Beijing: they are the cast of the Tomb Road, the tomb-robbing game in Adventures and Hooks.",
     "people": [
      {
       "name": "Lu Qingxu",
@@ -2163,7 +2163,7 @@
    },
    {
     "region": "The Americas",
-    "intro": "The High Ground's cast comes first.\n<!-- @nosheet Quasheba; Juana Condori; Kallfüray -->",
+    "intro": "The High Ground's cast comes first.",
     "people": [
      {
       "name": "Kusi Wallpa",
@@ -2799,7 +2799,7 @@
    },
    {
     "region": "The Steppe and the North",
-    "intro": "Aisulu, Kenzhe, Zhamal-apa and Gaukhar come first: they share one Kazakh camp.\n<!-- @nosheet Bayartu -->",
+    "intro": "Aisulu, Kenzhe, Zhamal-apa and Gaukhar come first: they share one Kazakh camp.",
     "people": [
      {
       "name": "Aisulu",

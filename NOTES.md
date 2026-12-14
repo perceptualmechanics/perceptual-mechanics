@@ -4071,3 +4071,16 @@ as the goliaths' old one. No rule the builder reads changed.
 **Five covers, sizes and page counts are new,** read from the PDFs on Drive:
 *The Setting* is 308 pages, from 310, *The Classes* 214, from 213, and *Life
 on the Border* 87, from 88. The borders are redrawn with the same geometry.
+
+### 7.14.26 — Tables that turn the page
+
+**The book's release-2026-12-14b.** Its text is the last release's; its pages
+are set better. A long table now runs on under its header instead of moving
+whole and leaving most of a page blank, and no line of a paragraph stands alone
+at a page break. *The Setting* is 309 pages, from 308, and *The Classes* 215,
+from 214. Five covers and sizes are new, read from the PDFs on Drive.
+
+**Workshop notes are off the page.** Comments meant for the book's builders,
+naming the people who have no character sheet, printed as text in eight places
+on the Euphonia page. The export drops them, and the data gate refuses one:
+it failed on the last release's data before this one's replaced it.
