@@ -1,4 +1,4 @@
-// The Plenum as a Revelator sees it (The Setting, The Plenum): the shape the
+// The Plenum as a Revelator sees it (The Player's Book, The Plenum): the shape the
 // Wheel is a flattening of, drawn behind the globe when a Revelator is in
 // view. It is the surface z1^N + z2^N = 1 in two complex dimensions, made as
 // Hanson made his picture of the extra dimensions ("A construction for

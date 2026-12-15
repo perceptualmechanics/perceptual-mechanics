@@ -1,4 +1,4 @@
-// The Tide of the Hidden, as this map reads Euphonia's rule (The Setting,
+// The Tide of the Hidden, as this map reads Euphonia's rule (The DM's Book,
 // Running Euphonia, Running the Hidden, The Tide, vendored verbatim in
 // euphonia.hidden.json). The rule is Scott's and authored; its inputs, the
 // moon, the sun and each place's own date, are derived. The rule says:

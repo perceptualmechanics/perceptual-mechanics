@@ -1,9 +1,9 @@
 {
  "provenance": {
   "source": "Euphonia.md",
-  "sha256": "a0cf63b53975d025043b414ff11626cef688c7415911cfd13ccb5132bf007629",
-  "tag": "release-2026-12-14b",
-  "commit": "bb9a3e13db95933d2486a3727845c22bc2af602d",
+  "sha256": "1e576b3075ea33438a1ea6d5c78ee568ae441da594459c7b2296838f8bd0e338",
+  "tag": "release-2026-12-15",
+  "commit": "f4638d16f77d898ad6479639172bb01e815c8dbc",
   "exporter": "class-kit/site_export.py",
   "exporter_version": 48,
   "rules": {
@@ -42,8 +42,8 @@
     "line": "The opening chapters and a few classes: the quickest way to see what Euphonia is."
    },
    {
-    "title": "The Setting",
-    "pdf": "Euphonia - The Setting.pdf",
+    "title": "The Player's Book",
+    "pdf": "Euphonia - The Player's Book.pdf",
     "key": "setting",
     "theme": "qing",
     "group": "The core",
@@ -66,6 +66,22 @@
     "line": "The night the Hidden come down off the hill, from both sides of the door, with the classes of the riders and of those who stand against them."
    },
    {
+    "title": "The World",
+    "pdf": "Euphonia - The World.pdf",
+    "key": "world",
+    "theme": "hindustan",
+    "group": "Going deeper",
+    "line": "Every region and power of 1668 in depth: who rules, who prays, who trades, and what a party can do there."
+   },
+   {
+    "title": "The DM's Book",
+    "pdf": "Euphonia - The DM's Book.pdf",
+    "key": "dm",
+    "theme": "ottomans",
+    "group": "Going deeper",
+    "line": "Running Euphonia: the hard parts of history, the Hidden behind the curtain, the seven games and the bestiary."
+   },
+   {
     "title": "The Venice Job",
     "pdf": "Euphonia - The Venice Job.pdf",
     "key": "venice",
@@ -82,12 +98,12 @@
     "line": "One night of the Wild Hunt at the edge of Dambarare, for four 5th-level characters, played in one session (for tables with Life on the Border)."
    },
    {
-    "title": "A Player's Companion",
-    "pdf": "Euphonia - A Player's Companion.pdf",
-    "key": "font",
-    "theme": "hindustan",
-    "group": "More to play with",
-    "line": "The extra options: complete, playable choices kept out of The Classes so a new player meets each class with five subclasses."
+    "title": "The Developer's Bible",
+    "pdf": "Euphonia - The Developer's Bible.pdf",
+    "key": "dev",
+    "theme": "letters",
+    "group": "For developers",
+    "line": "What each book leaves open, what stays fixed, and the license: the brief for anyone building on Euphonia."
    }
   ],
   "modules": [
@@ -134,7 +150,7 @@
     "key": "hunt",
     "title": "The Night the Hunt Came",
     "pdf": "Euphonia - The Night the Hunt Came.pdf",
-    "need": "*The Classes*, *Life on the Border*, the 2024 core rules and the four pregenerated characters (their sheets and a Roll20 game are on the site, perceptualmechanics.com/euphonia). *The Setting* is for going further: the night runs without it.",
+    "need": "*The Classes*, *Life on the Border*, the 2024 core rules and the four pregenerated characters (their sheets and a Roll20 game are on the site, perceptualmechanics.com/euphonia). *The Player's Book*, *The World* and *The DM's Book* are for going further: the night runs without them.",
     "adventure": "The Night the Hunt Came",
     "pregens": [
      {

@@ -739,7 +739,7 @@ export function verifyEuphoniaBuilder({ engine = defaultEngine, srd = read('srd'
     fail(`a Fighter's load: ${JSON.stringify(laden)}, not ${kitWeight} lb. of kit`);
   const weak = run(someone([{ class: 'Fighter', level: 1 }], { base: { ...ABLE, Strength: 3 } }), 'Fighter 1, Strength 3')?.load;
   if (!(laden.over === null && weak?.over === srd.overloaded)) fail(`carrying too much: ${weak?.over} at Strength 3, ${laden?.over} at ${ABLE.Strength}`);
-  // "The real money is paper" (The Setting, Money and Trade): a character
+  // "The real money is paper" (The Player's Book, Money and Trade): a character
   // carries its kits' coin, and the fortune a high level brings is a bill or
   // a letter of credit that weighs nothing; at level 1 all of it is coin.
   const purse = level => run(someone([{ class: 'Fighter', level, subclass: level >= 3 ? 'Champion' : '' }]), `Fighter ${level}'s money`);
@@ -820,7 +820,7 @@ export function verifyEuphoniaBuilder({ engine = defaultEngine, srd = read('srd'
     const cls = book.classes.find(c => c.name === name), on = cls?.spellList.find(x => x.name === sp.name);
     if (cls && on?.level !== sp.level) fail(`${sp.name}: a ${name} spell of level ${sp.level}, but ${name}'s list ${on ? `has it at ${on.level}` : 'lacks it'}`);
   }
-  // The books' own species (A Player's Companion), every option built: the
+  // The books' own species (The Player's Book, Peoples, Species), every option built: the
   // Resistance its row gives ("Resistance to its damage type") or its strand
   // names ("Resistance to Radiant damage"); a lineage's level 1 trait in
   // force (its Speed, Swim Speed or Darkvision, as the row writes it); and
@@ -871,11 +871,12 @@ export function verifyEuphoniaBuilder({ engine = defaultEngine, srd = read('srd'
   const revelator17 = run(someone([{ class: 'Revelator', level: 17, subclass: 'The Tree' }]), 'Revelator 17');
   const seer = revelator17?.spellcasting.find(x => x.class === 'Revelator');
   const needing = revelator17?.equipment.magicItems.filter(m => m.item?.attunement).length ?? 0;
-  // "a Sorcerer of an Origin in This Chapter or in A Player's Companion": each
-  // Sorcerer subclass written in the item's own book or in the Companion.
+  // "a Sorcerer of the Earth, Fire, Frost, Kinetic, Light or Storm Origin": since
+  // the book map (release-2026-12-15) every Euphonia origin is in the item's own
+  // book, so the Gauge names each Sorcerer subclass written there, and no other.
   const gauge = book.items.find(i => i.name === 'Pressure Gauge');
-  const gaugeBooks = [gauge.place.book, "Euphonia: A Player's Companion"], origins = subclasses.data.filter(x => x.class_name === 'Sorcerer' && gaugeBooks.includes(x.book)).map(x => x.name);
-  if (!(origins.some(n => subclasses.data.find(x => x.name === n).book !== gauge.place.book) && gauge.who?.subclasses?.toSorted().join() === origins.toSorted().join())) fail(`the Pressure Gauge: attuned by ${JSON.stringify(gauge.who)}, where the books give ${origins.join(', ')}`);
+  const origins = subclasses.data.filter(x => x.class_name === 'Sorcerer' && x.book === gauge.place.book).map(x => x.name);
+  if (!(origins.length && gauge.who?.subclasses?.toSorted().join() === origins.toSorted().join())) fail(`the Pressure Gauge: attuned by ${JSON.stringify(gauge.who)}, where the books give ${origins.join(', ')}`);
   // The Atlas, the Inked Wheel and the Walker's Spear each say their bonus
   // doesn't stack with the others': the larger of those carried counts.
   const focusBonus = m => (m.item.name === 'Atlas of Roads' ? rated('Atlas of Roads', m.rarity) : +(m.item.text.match(/a \+(\d+) bonus to spell attack rolls and to the saving throw DCs/)?.[1] ?? 0));
@@ -948,7 +949,7 @@ export function verifyEuphoniaBuilder({ engine = defaultEngine, srd = read('srd'
   // The class menus group Euphonia's by where the books place them, in the
   // books' order, and stay one group until every one has a place; once the
   // export marks places, every class and subclass of Euphonia's has one.
-  const sample = ['font', 'chapter', 'appendix', 'border', 'chapter'].map((place, i) => ({ name: `c${i}`, place }));
+  const sample = ['appendix', 'chapter', 'border', 'chapter'].map((place, i) => ({ name: `c${i}`, place }));
   const grouped = placeGroups(sample, 'classes');
   if (grouped.map(([label, l]) => `${label}:${l.length}`).join() !== PLACES.map(([p, label]) => `${label('classes')}:${sample.filter(x => x.place === p).length}`).join()) fail(`the class menu's groups: ${JSON.stringify(grouped.map(([label, l]) => [label, l.length]))}`);
   if (placeGroups([...sample, { name: 'unplaced' }], 'classes').length !== 1) fail('a class without a place breaks the menu into groups it can\'t complete');

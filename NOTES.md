@@ -4084,3 +4084,21 @@ from 214. Five covers and sizes are new, read from the PDFs on Drive.
 naming the people who have no character sheet, printed as text in eight places
 on the Euphonia page. The export drops them, and the data gate refuses one:
 it failed on the last release's data before this one's replaced it.
+
+### 7.14.27 — Eight books on the shelf
+
+**The book's release-2026-12-15, its version 0.1.0.** *The Setting* and *A
+Player's Companion* are gone, and their chapters sit across eight books:
+*The Player's Book* (109 pages), *The Classes* (254, from 215, with the
+Companion's subclasses and the Font), *Life on the Border* (87), *The World*
+(160), *The DM's Book* (37), *The Developer's Bible* (15) and the two
+adventures. The Books tab shows all nine with *A First Look*, each cover, size
+and page count read from the PDFs on Drive; four Drive links are new.
+
+**Limbo is Chaos.** The Tree's 15th-level plane is renamed, the one change in
+what the character builder's rules do (3,271 effects recorded).
+
+**The Pressure Gauge names all six origins.** Its check had wanted some of
+them in the Companion; it now holds the Gauge to every Sorcerer origin in the
+item's own book. The class menus lose their Companion group, and the welcome's
+moment drops whichever book it is quoted from, not only *The Setting*.

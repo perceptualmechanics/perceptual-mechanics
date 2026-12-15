@@ -1,9 +1,9 @@
 {
  "provenance": {
   "source": "Euphonia.md",
-  "sha256": "a0cf63b53975d025043b414ff11626cef688c7415911cfd13ccb5132bf007629",
-  "tag": "release-2026-12-14b",
-  "commit": "bb9a3e13db95933d2486a3727845c22bc2af602d",
+  "sha256": "1e576b3075ea33438a1ea6d5c78ee568ae441da594459c7b2296838f8bd0e338",
+  "tag": "release-2026-12-15",
+  "commit": "f4638d16f77d898ad6479639172bb01e815c8dbc",
   "exporter": "class-kit/site_export.py",
   "exporter_version": 48,
   "rules": {
@@ -37,6 +37,6 @@
    "The year's halves only set when the Hunt rides. The **dark half** runs from 31 October to 1 May north of the equator and from 1 May to 31 October south of it; the tropics follow their hemisphere. Through it the Wild Hunt raids, hardest at the flood; in the light half it seldom rides. The two open nights are the dark half's first night, the **autumn open night**, and its last, the **spring open night**.",
    "Those are the rule terms. The nights go by other names on other borders, and some are kept on other dates. The Gaels call them Samhain and Beltane, and this book's European examples use those names. Persians reckon Paristan, the pari's country, nearest at Nowruz, the new year at the spring equinox. In the Andes the earth wakes hungry in the first days of August and is fed before planting. A border that keeps its own nights uses them in place of the two dates here, and the rules for an open night stay the same. The DM says when these times are, and can rule that the tide runs differently at a place of power."
   ],
-  "where": "The Setting, Running Euphonia, Running the Hidden, The Tide"
+  "where": "The DM's Book, Running Euphonia, Running the Hidden, The Tide"
  }
 }

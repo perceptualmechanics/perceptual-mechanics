@@ -122,7 +122,7 @@ function welcomePage(welcome, games) {
 <p>${inline(sentences(welcome.pitch[0])[0])}</p>
 <figure class="welcome-moment">
 <blockquote><p>${inline(told.join(' '))}</p></blockquote>
-<figcaption>${esc(welcome.moment.where.replace(/^The Setting, /, ''))}</figcaption>
+<figcaption>${esc(welcome.moment.where.replace(/^[^,]+, /, ''))}</figcaption>
 </figure>
 <details class="welcome-more"><summary>More about Euphonia</summary>
 ${[...welcome.opening, ...welcome.world].map(p => `<p>${inline(p)}</p>`).join('\n')}

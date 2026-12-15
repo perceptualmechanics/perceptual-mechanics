@@ -1,9 +1,9 @@
 {
  "provenance": {
   "source": "Euphonia.md",
-  "sha256": "a0cf63b53975d025043b414ff11626cef688c7415911cfd13ccb5132bf007629",
-  "tag": "release-2026-12-14b",
-  "commit": "bb9a3e13db95933d2486a3727845c22bc2af602d",
+  "sha256": "1e576b3075ea33438a1ea6d5c78ee568ae441da594459c7b2296838f8bd0e338",
+  "tag": "release-2026-12-15",
+  "commit": "f4638d16f77d898ad6479639172bb01e815c8dbc",
   "exporter": "class-kit/site_export.py",
   "exporter_version": 48,
   "rules": {
@@ -40,6 +40,6 @@
    "Celestial, Infernal, Abyssal, Primordial and Druidic are what the rules say they are, and Thieves' Cant is as real as the period's cant. Deep Speech is the speech of the Far Realm and of the first gods' monsters in the Plenum; nobody learns it at home, and a Revelator who has heard it knows better than to use it at court. Undercommon is the trade tongue of the deep places, the dark under the hills and the vaults beneath old cities, and of the things that live down there; miners and smugglers pick up its words.",
    "A Counsellor who travels picks up languages the slow way, by ear; a party with no caster of *Comprehend Languages* hires an interpreter, and an interpreter is a person with loyalties."
   ],
-  "where": "The Setting, The World in 1668, Languages"
+  "where": "The Player's Book, The World in 1668, Languages"
  }
 }

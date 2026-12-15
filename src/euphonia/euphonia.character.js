@@ -216,7 +216,7 @@ function packagesOf(text, where) {
   return found;
 }
 
-// One of the books' own species (A Player's Companion's elemental-blood and
+// One of the books' own species (The Player's Book's elemental-blood and
 // divine-blood) in the SRD's shape: each table under the name the trait that
 // sends you to it gives ("Choose a lineage from the Elemental Lineages
 // table"), its rows keyed by its head; and its one choice worked out here:
@@ -364,7 +364,7 @@ export function rulebook(srd, euphonia, setting, added, goods) {
     if (item.attunement?.by) {
       const by = item.attunement.by.replace(/^an? /, ''), family = item.members.length ? by.match(/^(.+?) of the \w+'s \w+$/) : null, chapter = by.match(/^(.+?) of an? \w+ in (This Chapter(?: or in .+)?)$/);
       const cls = classes.find(c => c.name === (family ?? chapter)?.[1] || c.name === by) ?? classes.find(c => by.endsWith(` ${c.name}`));
-      // "in This Chapter or in A Player's Companion": the item's own book, then each book named.
+      // "in This Chapter or in <a book>": the item's own book, then each book named.
       const books = chapter?.[2].split(' or in ').map(b => b === 'This Chapter' ? item.place.book : `Euphonia: ${b}`);
       const listed = by.match(/^(.+?) of the ((?:[\w'-]+, )*[\w'-]+ or [\w'-]+) ([\w'-]+)$/);
       if (family && cls) who = { class: cls.name, member: true };

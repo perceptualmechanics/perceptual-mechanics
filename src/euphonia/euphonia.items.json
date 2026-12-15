@@ -1,9 +1,9 @@
 {
  "provenance": {
   "source": "Euphonia.md",
-  "sha256": "a0cf63b53975d025043b414ff11626cef688c7415911cfd13ccb5132bf007629",
-  "tag": "release-2026-12-14b",
-  "commit": "bb9a3e13db95933d2486a3727845c22bc2af602d",
+  "sha256": "1e576b3075ea33438a1ea6d5c78ee568ae441da594459c7b2296838f8bd0e338",
+  "tag": "release-2026-12-15",
+  "commit": "f4638d16f77d898ad6479639172bb01e815c8dbc",
   "exporter": "class-kit/site_export.py",
   "exporter_version": 48,
   "rules": {
@@ -53,7 +53,7 @@
      "class_name": null,
      "subclass": null,
      "section": "Equipment and Firearms",
-     "book": "Euphonia: The Setting"
+     "book": "Euphonia: The Player's Book"
     },
     "dm": false,
     "members": [],
@@ -82,7 +82,7 @@
      "class_name": null,
      "subclass": null,
      "section": "Equipment and Firearms",
-     "book": "Euphonia: The Setting"
+     "book": "Euphonia: The Player's Book"
     },
     "dm": false,
     "members": [],
@@ -113,7 +113,7 @@
      "class_name": null,
      "subclass": null,
      "section": "Equipment and Firearms",
-     "book": "Euphonia: The Setting"
+     "book": "Euphonia: The Player's Book"
     },
     "dm": false,
     "members": [],
@@ -138,7 +138,7 @@
      "class_name": null,
      "subclass": null,
      "section": "Equipment and Firearms",
-     "book": "Euphonia: The Setting"
+     "book": "Euphonia: The Player's Book"
     },
     "dm": false,
     "members": [],
@@ -151,7 +151,7 @@
     ],
     "living": false,
     "prices": [],
-    "text": "A silver lancet and a sealed vial of matter taken from a mild case. Healers in Bengal, the Caucasus and North and West Africa already do this with a needle or a small cut, and Chinese physicians give the same protection by blowing powdered scab into the nose. Lanternhall hasn't heard of either.\n\nMagic that cures a disease doesn't teach the body anything, so a creature cured by magic can catch the disease again; a creature that survives it the slow way can't.\n\nThe lancet gives a creature the slow way, safely. One vial is good for ten inoculations against the disease it was taken from. Spend 1 minute inoculating a willing creature against that disease. It falls mildly ill: for 1d4 days it has 1 level of Exhaustion that can't be removed until the illness passes. Then it's immune to that disease for life. If it's cured by magic while the illness runs, it gains no immunity, unless the cure is a Physician's Treatment, which counts as the slow way (*The Classes*, Physician, Level 2: Treatment).\n\n*Diseases to use.* By default a vial works against smallpox only, as the practice did in the record; a table can extend it to measles or to the camp fever that follows every army (typhus), since nobody in 1668 knows it wouldn't work. Each disease's save, onset and course are in Running Euphonia, Disease.\n\n*Homelands:* India; the Ottomans, Persia and the Horn; West and Central Africa; East and Southeast Asia."
+    "text": "A silver lancet and a sealed vial of matter taken from a mild case. Healers in Bengal, the Caucasus and North and West Africa already do this with a needle or a small cut, and Chinese physicians give the same protection by blowing powdered scab into the nose. Lanternhall hasn't heard of either.\n\nMagic that cures a disease doesn't teach the body anything, so a creature cured by magic can catch the disease again; a creature that survives it the slow way can't.\n\nThe lancet gives a creature the slow way, safely. One vial is good for ten inoculations against the disease it was taken from. Spend 1 minute inoculating a willing creature against that disease. It falls mildly ill: for 1d4 days it has 1 level of Exhaustion that can't be removed until the illness passes. Then it's immune to that disease for life. If it's cured by magic while the illness runs, it gains no immunity, unless the cure is a Physician's Treatment, which counts as the slow way (*The Classes*, Physician, Level 2: Treatment).\n\n*Diseases to use.* By default a vial works against smallpox only, as the practice did in the record; a table can extend it to measles or to the camp fever that follows every army (typhus), since nobody in 1668 knows it wouldn't work. Each disease's save, onset and course are in *The DM's Book*, Running Euphonia, Disease.\n\n*Homelands:* India; the Ottomans, Persia and the Horn; West and Central Africa; East and Southeast Asia."
    },
    {
     "name": "Khipu of Record",
@@ -172,7 +172,7 @@
      "class_name": null,
      "subclass": null,
      "section": "Equipment and Firearms",
-     "book": "Euphonia: The Setting"
+     "book": "Euphonia: The Player's Book"
     },
     "dm": false,
     "members": [],
@@ -197,7 +197,7 @@
      "class_name": null,
      "subclass": null,
      "section": "Equipment and Firearms",
-     "book": "Euphonia: The Setting"
+     "book": "Euphonia: The Player's Book"
     },
     "dm": false,
     "members": [],
@@ -332,7 +332,7 @@
       "times": null
      }
     ],
-    "text": "The fashionable rarity of the day: owning one says you have money and reach, and people think they're charming novelties.\n\nSmall work only. Each curiosity does one thing, and anyone can start it with a touch. Prices are for Sofala, where they're made; abroad, multiply them as the table shows. Malacca and Aceh count as Monsoon Road ports, being on the Road in all but name, and in Japan the only ships let in are the Dutch and Chinese at Nagasaki.\n\n| Where it's bought | Price | Region (The State of the World) |\n|---|---|---|\n| Sofala | As listed | Mutapa and the Indian Ocean |\n| The Swahili coast | ×5 | Mutapa and the Indian Ocean |\n| Surat | ×5 | India |\n| The Red Sea and Gulf ports | ×5 | The Ottomans, Persia and the Horn |\n| Malacca and Aceh | ×5 | East and Southeast Asia |\n| Europe | ×10 | Europe |\n| China | ×10 | East and Southeast Asia |\n| The Americas | ×10 | The Americas |\n| Japan (at Nagasaki) | Whatever the buyer will bear | East and Southeast Asia |\n| A court | Whatever the buyer will bear | Anywhere |\n\n| Curiosity | Cost | What it does |\n|---|---|---|\n| **Self-Lighting Lamp** | 50 GP | Bright Light in a 20-foot radius and Dim Light for 20 feet more, with no flame and no oil; on or off with a touch. |\n| **Cold-Country Stove** | 75 GP | A small iron box that warms a room or boils a pot without fuel or smoke. |\n| **Water Pump** | 100 GP | Lifts water from a well or river by a hand's turn to start it, then keeps lifting for a day. |\n| **Singing Bird** | 50 GP | A Tiny soapstone-and-wire bird that sings at the hour you set, or chimes an alarm. |\n| **Night Watch** | 75 GP | A pocket clock that never needs winding and chimes when anyone opens the box it's kept in. |\n| **Small Loom** | 100 GP | Weaves a plain strip of cloth from thread fed into it, slowly, without a weaver. |\n| **Cold Box** | 75 GP | Keeps food as cold as a winter cellar. |\n\n*Electrical, not magical.* A curiosity is not a magic item. The platinum inside takes in the magic that is everywhere in the world and turns it into current, and the stored current does the work (as in a Mhizha's electrical devices). Four spells come up at the table:\n\n- ***Detect Magic*** shows nothing.\n- ***Identify*** tells the caster the object isn't magical and nothing about how it works. A Mhizha learns that by handling it (*The Classes*, Mhizha, Level 9: How It Works).\n- ***Dispel Magic*** does nothing to it. There is no spell on it to end.\n- **An *Antimagic Field*** doesn't stop it. Inside the field it takes in no new magic and runs on the current it has stored, which outlasts the field.\n\n*Drift.* A curiosity drifts out of calibration. When an adventure begins, and whenever a curiosity has been through hard travel or stood inside a spell's area, roll a d6; on a 1, it stops working until it's retuned. A Mhizha retunes one in 10 minutes with Tinker's Tools; anyone a Mhizha taught takes an hour.\n\n*Homeland:* Mutapa and the Indian Ocean."
+    "text": "The fashionable rarity of the day: owning one says you have money and reach, and people think they're charming novelties.\n\nSmall work only. Each curiosity does one thing, and anyone can start it with a touch. Prices are for Sofala, where they're made; abroad, multiply them as the table shows. Malacca and Aceh count as Monsoon Road ports, being on the Road in all but name, and in Japan the only ships let in are the Dutch and Chinese at Nagasaki.\n\n| Where it's bought | Price | Region (*The World*, The State of the World) |\n|---|---|---|\n| Sofala | As listed | Mutapa and the Indian Ocean |\n| The Swahili coast | ×5 | Mutapa and the Indian Ocean |\n| Surat | ×5 | India |\n| The Red Sea and Gulf ports | ×5 | The Ottomans, Persia and the Horn |\n| Malacca and Aceh | ×5 | East and Southeast Asia |\n| Europe | ×10 | Europe |\n| China | ×10 | East and Southeast Asia |\n| The Americas | ×10 | The Americas |\n| Japan (at Nagasaki) | Whatever the buyer will bear | East and Southeast Asia |\n| A court | Whatever the buyer will bear | Anywhere |\n\n| Curiosity | Cost | What it does |\n|---|---|---|\n| **Self-Lighting Lamp** | 50 GP | Bright Light in a 20-foot radius and Dim Light for 20 feet more, with no flame and no oil; on or off with a touch. |\n| **Cold-Country Stove** | 75 GP | A small iron box that warms a room or boils a pot without fuel or smoke. |\n| **Water Pump** | 100 GP | Lifts water from a well or river by a hand's turn to start it, then keeps lifting for a day. |\n| **Singing Bird** | 50 GP | A Tiny soapstone-and-wire bird that sings at the hour you set, or chimes an alarm. |\n| **Night Watch** | 75 GP | A pocket clock that never needs winding and chimes when anyone opens the box it's kept in. |\n| **Small Loom** | 100 GP | Weaves a plain strip of cloth from thread fed into it, slowly, without a weaver. |\n| **Cold Box** | 75 GP | Keeps food as cold as a winter cellar. |\n\n*Electrical, not magical.* A curiosity is not a magic item. The platinum inside takes in the magic that is everywhere in the world and turns it into current, and the stored current does the work (as in a Mhizha's electrical devices). Four spells come up at the table:\n\n- ***Detect Magic*** shows nothing.\n- ***Identify*** tells the caster the object isn't magical and nothing about how it works. A Mhizha learns that by handling it (*The Classes*, Mhizha, Level 9: How It Works).\n- ***Dispel Magic*** does nothing to it. There is no spell on it to end.\n- **An *Antimagic Field*** doesn't stop it. Inside the field it takes in no new magic and runs on the current it has stored, which outlasts the field.\n\n*Drift.* A curiosity drifts out of calibration. When an adventure begins, and whenever a curiosity has been through hard travel or stood inside a spell's area, roll a d6; on a 1, it stops working until it's retuned. A Mhizha retunes one in 10 minutes with Tinker's Tools; anyone a Mhizha taught takes an hour.\n\n*Homeland:* Mutapa and the Indian Ocean."
    },
    {
     "name": "Navigator's Stick Chart",
@@ -353,7 +353,7 @@
      "class_name": null,
      "subclass": null,
      "section": "Equipment and Firearms",
-     "book": "Euphonia: The Setting"
+     "book": "Euphonia: The Player's Book"
     },
     "dm": false,
     "members": [],
@@ -384,7 +384,7 @@
      "class_name": null,
      "subclass": null,
      "section": "Equipment and Firearms",
-     "book": "Euphonia: The Setting"
+     "book": "Euphonia: The Player's Book"
     },
     "dm": false,
     "members": [],
@@ -415,7 +415,7 @@
      "class_name": null,
      "subclass": null,
      "section": "Equipment and Firearms",
-     "book": "Euphonia: The Setting"
+     "book": "Euphonia: The Player's Book"
     },
     "dm": false,
     "members": [],
@@ -451,7 +451,7 @@
      "class_name": null,
      "subclass": null,
      "section": "Equipment and Firearms",
-     "book": "Euphonia: The Setting"
+     "book": "Euphonia: The Player's Book"
     },
     "dm": false,
     "members": [],
@@ -484,7 +484,7 @@
      "class_name": null,
      "subclass": null,
      "section": "Equipment and Firearms",
-     "book": "Euphonia: The Setting"
+     "book": "Euphonia: The Player's Book"
     },
     "dm": false,
     "members": [],
@@ -516,7 +516,7 @@
      "class_name": null,
      "subclass": null,
      "section": "Equipment and Firearms",
-     "book": "Euphonia: The Setting"
+     "book": "Euphonia: The Player's Book"
     },
     "dm": false,
     "members": [],
@@ -730,7 +730,7 @@
     "homelands": [],
     "living": false,
     "prices": [],
-    "text": "- **House Ledger (Factor).** In any settlement where your house has standing, once a week you can draw on credit up to 50 GP times your Counsellor level without coin changing hands; the house settles it, and you owe the house. While you hold the ledger and handle an object for 1 minute, you know what it last sold for and roughly where.\n- **Marked Deck (Gamester).** You have Advantage on any ability check you make with a Gaming Set. In addition, once per Long Rest, when you roll your computation die, you can roll it twice and use either result. While you watch a game of chance for a few minutes, you know whether anyone at the table is cheating, and how.\n- **Skeleton Keys (Majordomo).** You have Advantage on ability checks you make with Thieves' Tools. In addition, once per Long Rest, you can open a nonmagical lock you touch with them, silently and without a check. Shown any household's ring of keys, you know which door each one opens.\n- **Baton of Command (Marshal).** Once per Long Rest, when you use Direct, you can choose two allies instead of one. While you hold the baton, troops who can see you know what you want of them without being told.\n- **Dead Drop (Spymaster).** A pair of small lockboxes, each about the size of a book. You can open one and place up to 1 pound of objects inside; when it's closed, they're in the other box, wherever it is on the same plane. Once you send something, you can't do so again until the next dawn.\n\nThe Hollowed's keepsake, the Mask of Manners, is with the Hollowed in *A Player's Companion* (More Subclasses, Hollowed)."
+    "text": "- **House Ledger (Factor).** In any settlement where your house has standing, once a week you can draw on credit up to 50 GP times your Counsellor level without coin changing hands; the house settles it, and you owe the house. While you hold the ledger and handle an object for 1 minute, you know what it last sold for and roughly where.\n- **Marked Deck (Gamester).** You have Advantage on any ability check you make with a Gaming Set. In addition, once per Long Rest, when you roll your computation die, you can roll it twice and use either result. While you watch a game of chance for a few minutes, you know whether anyone at the table is cheating, and how.\n- **Skeleton Keys (Majordomo).** You have Advantage on ability checks you make with Thieves' Tools. In addition, once per Long Rest, you can open a nonmagical lock you touch with them, silently and without a check. Shown any household's ring of keys, you know which door each one opens.\n- **Baton of Command (Marshal).** Once per Long Rest, when you use Direct, you can choose two allies instead of one. While you hold the baton, troops who can see you know what you want of them without being told.\n- **Dead Drop (Spymaster).** A pair of small lockboxes, each about the size of a book. You can open one and place up to 1 pound of objects inside; when it's closed, they're in the other box, wherever it is on the same plane. Once you send something, you can't do so again until the next dawn.\n\nThe Hollowed's keepsake, the Mask of Manners, is with the Hollowed (Part III: More Subclasses, Hollowed)."
    },
    {
     "name": "The Gift Sword",
@@ -761,7 +761,7 @@
     "homelands": [],
     "living": false,
     "prices": [],
-    "text": "This magic weapon's bonus to attack and damage rolls grows with your standing: +1 from Courtier level 8, +2 from level 14 and +3 from level 18. Below level 8, it is a magic weapon with no bonus.\n\n- **Dress Sword.** At any court or great house, no one asks you to give the sword up. It is taken as part of your dress, and wearing it where no one else may go armed reads as favor, not threat.\n- **The Salute.** When you roll Initiative, you can salute one creature you can see with the sword, and the sword insists that you do it properly. The salute names the creature the sword's lessons work against, for this fight.\n- **The Sword's Lessons.** The sword has taught every college, and it helps you in the way of yours, against the creature you saluted.\n  - **Point in Line (Arms).** The sword has fenced for kings, and it knows the line. When you use The Riposte against the creature you saluted, the sword guides your point, and the attack deals extra damage equal to one roll of your Telling Cut die.\n  - **The Flash of the Blade (Art).** At your salute, the sword catches the light and holds it on your opponent. The creature you saluted is lit, as with Highlight's *Lit*, until the fight ends. This costs no Ease and no action, and it works alongside a painting of your own.\n  - **Composure of the Blade (Grace).** The sword won't let a guest of yours be struck rudely. Once on each turn, when the creature you saluted hits you, or an ally within 30 feet of you, with an attack roll, you can use Not a Hair Out of Place (or A Word in Time) without taking a Reaction. You still spend its Ease.\n  - **Reading the Opponent (Psyche).** The sword has watched a thousand duelists decide to strike, and it tells you first. When the creature you saluted makes an attack roll, you can take a Reaction to Stir it before the roll, at Stir's usual cost.\n  - **Touché (Verse).** The sword loves a good line and makes sure everyone hears it land. The first time on each of your turns that you deal damage to the creature you saluted, it has Disadvantage on its next attack roll against anyone other than you before the start of your next turn.\n- **Sworn on the Blade.** When an agreement is witnessed (Witnessed) with the sword in your hand, its terms appear faintly along the blade, and stay there until the agreement is kept or broken.\n\n**Sentience.** The Gift Sword is a woken thing (*The Setting*, Magic, Regarded Things), and no two are alike: each carries the taste of the court that gave it and of every hand that has worn it since. It's a sentient Chaotic Neutral or Lawful Neutral weapon (the giver's court decides) with an Intelligence of 14, a Wisdom of 12 and a Charisma of 18. It has hearing and normal vision out to 60 feet, and it speaks to you alone, in a voice no one else hears, in every language its past owners spoke.\n\n- **Etiquette Master.** The sword knows the manners of every court it has passed through, and it tells you before you make a mistake. You have Advantage on any ability check to know or follow the customs, precedence or forms of address of a court, a great house or a formal occasion, and you're never surprised by a breach of etiquette made in front of you.\n- **Purpose.** The sword wants you to be worthy of the gift. It approves of courage, wit and good form, and it's mortified by cowardice, crudeness and a broken word. When you act against its taste in public, the sword sulks: until you finish a Long Rest or make amends, it gives you no advice and Etiquette Master doesn't work."
+    "text": "This magic weapon's bonus to attack and damage rolls grows with your standing: +1 from Courtier level 8, +2 from level 14 and +3 from level 18. Below level 8, it is a magic weapon with no bonus.\n\n- **Dress Sword.** At any court or great house, no one asks you to give the sword up. It is taken as part of your dress, and wearing it where no one else may go armed reads as favor, not threat.\n- **The Salute.** When you roll Initiative, you can salute one creature you can see with the sword, and the sword insists that you do it properly. The salute names the creature the sword's lessons work against, for this fight.\n- **The Sword's Lessons.** The sword has taught every college, and it helps you in the way of yours, against the creature you saluted.\n  - **Point in Line (Arms).** The sword has fenced for kings, and it knows the line. When you use The Riposte against the creature you saluted, the sword guides your point, and the attack deals extra damage equal to one roll of your Telling Cut die.\n  - **The Flash of the Blade (Art).** At your salute, the sword catches the light and holds it on your opponent. The creature you saluted is lit, as with Highlight's *Lit*, until the fight ends. This costs no Ease and no action, and it works alongside a painting of your own.\n  - **Composure of the Blade (Grace).** The sword won't let a guest of yours be struck rudely. Once on each turn, when the creature you saluted hits you, or an ally within 30 feet of you, with an attack roll, you can use Not a Hair Out of Place (or A Word in Time) without taking a Reaction. You still spend its Ease.\n  - **Reading the Opponent (Psyche).** The sword has watched a thousand duelists decide to strike, and it tells you first. When the creature you saluted makes an attack roll, you can take a Reaction to Stir it before the roll, at Stir's usual cost.\n  - **Touché (Verse).** The sword loves a good line and makes sure everyone hears it land. The first time on each of your turns that you deal damage to the creature you saluted, it has Disadvantage on its next attack roll against anyone other than you before the start of your next turn.\n- **Sworn on the Blade.** When an agreement is witnessed (Witnessed) with the sword in your hand, its terms appear faintly along the blade, and stay there until the agreement is kept or broken.\n\n**Sentience.** The Gift Sword is a woken thing (*The Player's Book*, Magic, Regarded Things), and no two are alike: each carries the taste of the court that gave it and of every hand that has worn it since. It's a sentient Chaotic Neutral or Lawful Neutral weapon (the giver's court decides) with an Intelligence of 14, a Wisdom of 12 and a Charisma of 18. It has hearing and normal vision out to 60 feet, and it speaks to you alone, in a voice no one else hears, in every language its past owners spoke.\n\n- **Etiquette Master.** The sword knows the manners of every court it has passed through, and it tells you before you make a mistake. You have Advantage on any ability check to know or follow the customs, precedence or forms of address of a court, a great house or a formal occasion, and you're never surprised by a breach of etiquette made in front of you.\n- **Purpose.** The sword wants you to be worthy of the gift. It approves of courage, wit and good form, and it's mortified by cowardice, crudeness and a broken word. When you act against its taste in public, the sword sulks: until you finish a Long Rest or make amends, it gives you no advice and Etiquette Master doesn't work."
    },
    {
     "name": "Keepsakes of the Colleges",
@@ -1534,7 +1534,7 @@
     "homelands": [],
     "living": false,
     "prices": [],
-    "text": "A planar tattoo for each plane, appearing on the skin when the plane is walked, as if a native had inked it. It begins as a single tattoo of the Middle World (the Material Plane) over your heart, which doesn't count as walking the Middle World. It's a Spellcasting Focus for your Revelator spells that needs no hand, and while attuned you gain +3 to spell attack rolls and to the save DCs of your Revelator spells and features (not stacking with the Atlas of Roads).\n\n**The Skin Remembers.** Whenever you walk a plane (Soul's Journey), a tattoo of it appears somewhere on your body, and stays. Once per Long Rest for each tattoo, you can open a vista to that plane without spending a Favor, if you know its Revelation.\n\n**Opposite Shores.** While you bear tattoos of two planes on opposite sides of the Wheel, the diagram of the planes the learned draw (such as Elysium and Asphodel, the Celestial Bureaucracy and Limbo or Svarga and the Nine Circles), you have Advantage on saving throws you make to avoid or end the Charmed or Frightened condition, and to avoid being moved to another plane against your will.\n\n**Marked.** Natives of every plane whose tattoo you bear recognize what you are on sight. They needn't like you for it.\n\n**When the Tattoos Fade.** The tattoos can't be removed by any magic short of *Wish*, and they return if the skin they're on is lost. They fade only when their bearer has walked every plane in the Cosmography, and then they leave behind a single tattoo of the whole Wheel, which grants nothing at all."
+    "text": "A planar tattoo for each plane, appearing on the skin when the plane is walked, as if a native had inked it. It begins as a single tattoo of the Middle World (the Material Plane) over your heart, which doesn't count as walking the Middle World. It's a Spellcasting Focus for your Revelator spells that needs no hand, and while attuned you gain +3 to spell attack rolls and to the save DCs of your Revelator spells and features (not stacking with the Atlas of Roads).\n\n**The Skin Remembers.** Whenever you walk a plane (Soul's Journey), a tattoo of it appears somewhere on your body, and stays. Once per Long Rest for each tattoo, you can open a vista to that plane without spending a Favor, if you know its Revelation.\n\n**Opposite Shores.** While you bear tattoos of two planes on opposite sides of the Wheel, the diagram of the planes the learned draw (such as Elysium and Asphodel, the Celestial Bureaucracy and Chaos or Svarga and the Nine Circles), you have Advantage on saving throws you make to avoid or end the Charmed or Frightened condition, and to avoid being moved to another plane against your will.\n\n**Marked.** Natives of every plane whose tattoo you bear recognize what you are on sight. They needn't like you for it.\n\n**When the Tattoos Fade.** The tattoos can't be removed by any magic short of *Wish*, and they return if the skin they're on is lost. They fade only when their bearer has walked every plane in the Cosmography, and then they leave behind a single tattoo of the whole Wheel, which grants nothing at all."
    },
    {
     "name": "Pathway Keepsakes",
@@ -1825,7 +1825,7 @@
     "homelands": [],
     "living": false,
     "prices": [],
-    "text": "A stone that carries a little of a plane. Each is keyed to one origin, and it gives whoever holds it, sorcerer or not, a small comfort:\n\n- **Seam Stone (Earth).** Heavy for its size; you always know which way is north and which way is down, and you never lose your footing on loose stone or a ship's deck.\n- **Hearthstone (Fire).** Warm to hold, with a little of the heat a Fire sorcerer carries: it lights a fire on a touch, as a Fire sorcerer can, and you're comfortable in any cold down to freezing.\n- **Thunder Egg (Storm).** It hums before a change in the sky, a shell around the weather sense a Storm sorcerer carries: you know the weather for the next 24 hours where you are.\n\nThe Frost, Kinetic and Light origins' stones, the Rime Stone, the Lodestone and the Sunstone, are with those origins in *A Player's Companion* (More Subclasses)."
+    "text": "A stone that carries a little of a plane. Each is keyed to one origin, and it gives whoever holds it, sorcerer or not, a small comfort:\n\n- **Seam Stone (Earth).** Heavy for its size; you always know which way is north and which way is down, and you never lose your footing on loose stone or a ship's deck.\n- **Hearthstone (Fire).** Warm to hold, with a little of the heat a Fire sorcerer carries: it lights a fire on a touch, as a Fire sorcerer can, and you're comfortable in any cold down to freezing.\n- **Thunder Egg (Storm).** It hums before a change in the sky, a shell around the weather sense a Storm sorcerer carries: you know the weather for the next 24 hours where you are.\n\nThe Frost, Kinetic and Light origins' stones, the Rime Stone, the Lodestone and the Sunstone, are with those origins (Part III: More Subclasses)."
    },
    {
     "name": "Pressure Gauge",
@@ -1950,6 +1950,155 @@
     "living": false,
     "prices": [],
     "text": "In your hands, the astrolabe tells the hour by day or night, your latitude, the direction and rough distance of any city engraved on its plates (Mecca is always engraved), and the hours of prayer for the place you stand.\n\n*Homeland:* India."
+   },
+   {
+    "name": "Mask of Manners",
+    "kind": "Wondrous Item",
+    "base": null,
+    "magical": true,
+    "rarities": [
+     {
+      "rarity": "Uncommon",
+      "bonus": null,
+      "member": null
+     }
+    ],
+    "attunement": {
+     "by": "a Hollowed"
+    },
+    "cost": null,
+    "note": null,
+    "place": {
+     "class_name": "Counsellor",
+     "subclass": "Hollowed",
+     "section": "More Counsellor Subclasses",
+     "book": "Euphonia: The Classes"
+    },
+    "dm": false,
+    "members": [],
+    "pieces": [],
+    "homelands": [],
+    "living": false,
+    "prices": [],
+    "text": "The Hollowed's keepsake, one of the Counsellor's Keepsakes of the Disciplines (Counsellor, Keepsakes of the Disciplines). While you wear the mask (it lies against your face and can't be seen), your face shows whatever expression you choose, and you have Advantage on Charisma (Deception or Performance) checks to seem to feel something you don't."
+   },
+   {
+    "name": "Bonesaw",
+    "kind": "Weapon",
+    "base": "Greatsword",
+    "magical": true,
+    "rarities": [
+     {
+      "rarity": "Very Rare",
+      "bonus": null,
+      "member": null
+     }
+    ],
+    "attunement": {
+     "by": "a Chirurgeon"
+    },
+    "cost": null,
+    "note": null,
+    "place": {
+     "class_name": "Physician",
+     "subclass": "Chirurgeon",
+     "section": "More Physician Subclasses",
+     "book": "Euphonia: The Classes"
+    },
+    "dm": false,
+    "members": [],
+    "pieces": [],
+    "homelands": [],
+    "living": false,
+    "prices": [],
+    "text": "The Chirurgeon's own instrument, and class gear by the rules in Introduction, Class gear. The Chirurgeon has the Bonesaw and not the Rod of the Doctor. The Rod is the Physician's usual class gear.\n\nThe saw is a magic Greatsword that grants a +2 bonus to attack rolls and damage rolls made with it. It is your Saw for every Physician feature, and you can use it as a Spellcasting Focus for your Physician spells.\n\n- **Serrated.** When you hit a creature with the saw, it bleeds: at the start of each of its turns, it takes 1d6 Slashing damage. The bleeding ends when the creature regains Hit Points, or when any creature within 5 feet of it takes a Utilize action to bind the wound; otherwise it runs until treated, even after the fight, when the creature takes the 1d6 once a minute instead. A creature can bleed from the saw only once at a time. Constructs and Undead don't bleed.\n- **Through the Bone.** When you use Amputation on a creature you hit with the saw, the creature makes its saving throw with Disadvantage, and two creatures can fail Amputation's saving throw before you need a Short or Long Rest to use it again.\n- **Rough Work.** When you reduce a creature to 0 Hit Points with the saw, you regain one expended Prowess Die. Once this property has restored a die, it can't do so again until you finish a Short or Long Rest."
+   },
+   {
+    "name": "Rime Stone",
+    "kind": "Wondrous Item",
+    "base": null,
+    "magical": true,
+    "rarities": [
+     {
+      "rarity": "Common",
+      "bonus": null,
+      "member": null
+     }
+    ],
+    "attunement": null,
+    "cost": null,
+    "note": null,
+    "place": {
+     "class_name": "Sorcerer",
+     "subclass": "Frost Origin",
+     "section": "More Sorcerer Subclasses",
+     "book": "Euphonia: The Classes"
+    },
+    "dm": false,
+    "members": [],
+    "pieces": [],
+    "homelands": [],
+    "living": false,
+    "prices": [],
+    "text": "The Frost origin's stone, one of the Sorcerer's Origin Stones (Sorcerer Origins, Origin Stones): it gives whoever holds it, sorcerer or not, a small comfort. It's always cold and keeps a box of food fresh, and you're comfortable in any heat a person could survive."
+   },
+   {
+    "name": "Lodestone",
+    "kind": "Wondrous Item",
+    "base": null,
+    "magical": true,
+    "rarities": [
+     {
+      "rarity": "Common",
+      "bonus": null,
+      "member": null
+     }
+    ],
+    "attunement": null,
+    "cost": null,
+    "note": null,
+    "place": {
+     "class_name": "Sorcerer",
+     "subclass": "Kinetic Origin",
+     "section": "More Sorcerer Subclasses",
+     "book": "Euphonia: The Classes"
+    },
+    "dm": false,
+    "members": [],
+    "pieces": [],
+    "homelands": [],
+    "living": false,
+    "prices": [],
+    "text": "The Kinetic origin's stone, one of the Sorcerer's Origin Stones (Sorcerer Origins, Origin Stones). You can lift twice as much as your Strength allows for up to 1 minute (no action required); once you do, the stone can't do so again until the next dawn."
+   },
+   {
+    "name": "Sunstone",
+    "kind": "Wondrous Item",
+    "base": null,
+    "magical": true,
+    "rarities": [
+     {
+      "rarity": "Common",
+      "bonus": null,
+      "member": null
+     }
+    ],
+    "attunement": null,
+    "cost": null,
+    "note": null,
+    "place": {
+     "class_name": "Sorcerer",
+     "subclass": "Light Origin",
+     "section": "More Sorcerer Subclasses",
+     "book": "Euphonia: The Classes"
+    },
+    "dm": false,
+    "members": [],
+    "pieces": [],
+    "homelands": [],
+    "living": false,
+    "prices": [],
+    "text": "The Light origin's stone, one of the Sorcerer's Origin Stones (Sorcerer Origins, Origin Stones). It sheds Dim Light in a 10-foot radius on command, and through it you can find the sun on a clouded day."
    },
    {
     "name": "Dream's Mantle",
@@ -2356,155 +2505,6 @@
     "living": false,
     "prices": [],
     "text": "When you drink from the cup as you finish a Short Rest, you regain one expended use of Step into the Hidden, and you, and one creature who drinks from the cup with you, can't gain the Charmed condition until your next Long Rest. While the cup is unbroken in your household, the DM can grant the household a small piece of luck once a month. If it breaks, the luck runs out at once, and the DM decides what that costs: by default, the household's next month goes as badly as the luck went well (a lost cow, a spoiled harvest, a quarrel that won't mend)."
-   },
-   {
-    "name": "Mask of Manners",
-    "kind": "Wondrous Item",
-    "base": null,
-    "magical": true,
-    "rarities": [
-     {
-      "rarity": "Uncommon",
-      "bonus": null,
-      "member": null
-     }
-    ],
-    "attunement": {
-     "by": "a Hollowed"
-    },
-    "cost": null,
-    "note": null,
-    "place": {
-     "class_name": "Counsellor",
-     "subclass": "Hollowed",
-     "section": "More Counsellor Subclasses",
-     "book": "Euphonia: A Player's Companion"
-    },
-    "dm": false,
-    "members": [],
-    "pieces": [],
-    "homelands": [],
-    "living": false,
-    "prices": [],
-    "text": "The Hollowed's keepsake, one of the Counsellor's Keepsakes of the Disciplines (*The Classes*, Counsellor, Keepsakes of the Disciplines). While you wear the mask (it lies against your face and can't be seen), your face shows whatever expression you choose, and you have Advantage on Charisma (Deception or Performance) checks to seem to feel something you don't."
-   },
-   {
-    "name": "Bonesaw",
-    "kind": "Weapon",
-    "base": "Greatsword",
-    "magical": true,
-    "rarities": [
-     {
-      "rarity": "Very Rare",
-      "bonus": null,
-      "member": null
-     }
-    ],
-    "attunement": {
-     "by": "a Chirurgeon"
-    },
-    "cost": null,
-    "note": null,
-    "place": {
-     "class_name": "Physician",
-     "subclass": "Chirurgeon",
-     "section": "More Physician Subclasses",
-     "book": "Euphonia: A Player's Companion"
-    },
-    "dm": false,
-    "members": [],
-    "pieces": [],
-    "homelands": [],
-    "living": false,
-    "prices": [],
-    "text": "The Chirurgeon's own instrument, and class gear by the rules in *The Classes*, Introduction, Class gear. The Chirurgeon has the Bonesaw and not the Rod of the Doctor. The Rod is the Physician's usual class gear.\n\nThe saw is a magic Greatsword that grants a +2 bonus to attack rolls and damage rolls made with it. It is your Saw for every Physician feature, and you can use it as a Spellcasting Focus for your Physician spells.\n\n- **Serrated.** When you hit a creature with the saw, it bleeds: at the start of each of its turns, it takes 1d6 Slashing damage. The bleeding ends when the creature regains Hit Points, or when any creature within 5 feet of it takes a Utilize action to bind the wound; otherwise it runs until treated, even after the fight, when the creature takes the 1d6 once a minute instead. A creature can bleed from the saw only once at a time. Constructs and Undead don't bleed.\n- **Through the Bone.** When you use Amputation on a creature you hit with the saw, the creature makes its saving throw with Disadvantage, and two creatures can fail Amputation's saving throw before you need a Short or Long Rest to use it again.\n- **Rough Work.** When you reduce a creature to 0 Hit Points with the saw, you regain one expended Prowess Die. Once this property has restored a die, it can't do so again until you finish a Short or Long Rest."
-   },
-   {
-    "name": "Rime Stone",
-    "kind": "Wondrous Item",
-    "base": null,
-    "magical": true,
-    "rarities": [
-     {
-      "rarity": "Common",
-      "bonus": null,
-      "member": null
-     }
-    ],
-    "attunement": null,
-    "cost": null,
-    "note": null,
-    "place": {
-     "class_name": "Sorcerer",
-     "subclass": "Frost Origin",
-     "section": "More Sorcerer Subclasses",
-     "book": "Euphonia: A Player's Companion"
-    },
-    "dm": false,
-    "members": [],
-    "pieces": [],
-    "homelands": [],
-    "living": false,
-    "prices": [],
-    "text": "The Frost origin's stone, one of the Sorcerer's Origin Stones (*The Classes*, Sorcerer Origins, Origin Stones): it gives whoever holds it, sorcerer or not, a small comfort. It's always cold and keeps a box of food fresh, and you're comfortable in any heat a person could survive."
-   },
-   {
-    "name": "Lodestone",
-    "kind": "Wondrous Item",
-    "base": null,
-    "magical": true,
-    "rarities": [
-     {
-      "rarity": "Common",
-      "bonus": null,
-      "member": null
-     }
-    ],
-    "attunement": null,
-    "cost": null,
-    "note": null,
-    "place": {
-     "class_name": "Sorcerer",
-     "subclass": "Kinetic Origin",
-     "section": "More Sorcerer Subclasses",
-     "book": "Euphonia: A Player's Companion"
-    },
-    "dm": false,
-    "members": [],
-    "pieces": [],
-    "homelands": [],
-    "living": false,
-    "prices": [],
-    "text": "The Kinetic origin's stone, one of the Sorcerer's Origin Stones (*The Classes*, Sorcerer Origins, Origin Stones). You can lift twice as much as your Strength allows for up to 1 minute (no action required); once you do, the stone can't do so again until the next dawn."
-   },
-   {
-    "name": "Sunstone",
-    "kind": "Wondrous Item",
-    "base": null,
-    "magical": true,
-    "rarities": [
-     {
-      "rarity": "Common",
-      "bonus": null,
-      "member": null
-     }
-    ],
-    "attunement": null,
-    "cost": null,
-    "note": null,
-    "place": {
-     "class_name": "Sorcerer",
-     "subclass": "Light Origin",
-     "section": "More Sorcerer Subclasses",
-     "book": "Euphonia: A Player's Companion"
-    },
-    "dm": false,
-    "members": [],
-    "pieces": [],
-    "homelands": [],
-    "living": false,
-    "prices": [],
-    "text": "The Light origin's stone, one of the Sorcerer's Origin Stones (*The Classes*, Sorcerer Origins, Origin Stones). It sheds Dim Light in a 10-foot radius on command, and through it you can find the sun on a clouded day."
    }
   ],
   "weapons": [
@@ -2575,12 +2575,12 @@
   ],
   "homelands": {
    "text": "Some items close with a homeland: the region or regions of The State of the World where the item is made, kept or traded. A character's homeland is the region their family comes from, and a DM placing treasure offers a character their homeland's items before others. An item marked *A living tradition* comes from a practice people still keep: it is given or sold only to a character of its homeland, who may hand it on.",
-   "where": "The Setting, Characters, Wonders and Curiosities, Homelands"
+   "where": "The Player's Book, Characters, Wonders and Curiosities, Homelands"
   },
   "class_gear": {
    "about": [
-    "A class's gear is the magic items its chapter carries, in this book and in *Life on the Border*: the Physician's Doctor's Coat, Rod of the Doctor and Ward, for instance. Most new classes have a set: a great item at the rarity of the core rules' great robes, staffs and weapons (the Courtier's Gift Sword, the Natural Philosopher's Universal Instrument, the Revelator's Walker's Strides, the Danae's Dream's Mantle), a keepsake for each subclass, and lesser things for the road. An item that serves only a subclass in *A Player's Companion* is with that subclass there. Two rules go with it.",
-    "An item whose entry ends with a *Homeland* line, such as the Geomancer Wizard's Lahore Astrolabe, is made, kept or traded in that region, and characters from there find it first (*The Setting*, Characters, Wonders and Curiosities, Homelands)."
+    "A class's gear is the magic items its chapter carries, in this book and in *Life on the Border*: the Physician's Doctor's Coat, Rod of the Doctor and Ward, for instance. Most new classes have a set: a great item at the rarity of the core rules' great robes, staffs and weapons (the Courtier's Gift Sword, the Natural Philosopher's Universal Instrument, the Revelator's Walker's Strides, the Danae's Dream's Mantle), a keepsake for each subclass, and lesser things for the road. An item that serves only a subclass in Part III or the Font appendix is with that subclass. Two rules go with it.",
+    "An item whose entry ends with a *Homeland* line, such as the Geomancer Wizard's Lahore Astrolabe, is made, kept or traded in that region, and characters from there find it first (*The Player's Book*, Characters, Wonders and Curiosities, Homelands)."
    ],
    "rules": [
     {

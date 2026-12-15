@@ -1,4 +1,4 @@
-// The Wheel, as the book draws it (The Setting, The Plenum; The Classes,
+// The Wheel, as the book draws it (The Player's Book, The Plenum; The Classes,
 // Introduction and the Revelator): Earth at the centre in the spheres of the
 // elements, the seven planetary spheres, the Fixed Stars and the Empyrean;
 // Good up and Evil down, the height, and Law and Chaos to either side, the

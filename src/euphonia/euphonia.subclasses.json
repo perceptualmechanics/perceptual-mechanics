@@ -1,9 +1,9 @@
 {
  "provenance": {
   "source": "Euphonia.md",
-  "sha256": "a0cf63b53975d025043b414ff11626cef688c7415911cfd13ccb5132bf007629",
-  "tag": "release-2026-12-14b",
-  "commit": "bb9a3e13db95933d2486a3727845c22bc2af602d",
+  "sha256": "1e576b3075ea33438a1ea6d5c78ee568ae441da594459c7b2296838f8bd0e338",
+  "tag": "release-2026-12-15",
+  "commit": "f4638d16f77d898ad6479639172bb01e815c8dbc",
   "exporter": "class-kit/site_export.py",
   "exporter_version": 48,
   "rules": {
@@ -326,8 +326,8 @@
   {
    "class_name": "Sorcerer",
    "name": "Frost Origin",
-   "book": "Euphonia: A Player's Companion",
-   "place": "font",
+   "book": "Euphonia: The Classes",
+   "place": "appendix",
    "lead": "",
    "features": [
     {
@@ -400,8 +400,8 @@
   {
    "class_name": "Sorcerer",
    "name": "Kinetic Origin",
-   "book": "Euphonia: A Player's Companion",
-   "place": "font",
+   "book": "Euphonia: The Classes",
+   "place": "appendix",
    "lead": "",
    "features": [
     {
@@ -474,8 +474,8 @@
   {
    "class_name": "Sorcerer",
    "name": "Light Origin",
-   "book": "Euphonia: A Player's Companion",
-   "place": "font",
+   "book": "Euphonia: The Classes",
+   "place": "appendix",
    "lead": "",
    "features": [
     {
@@ -725,7 +725,7 @@
     {
      "level": 14,
      "name": "The Hunt Rides",
-     "text": "While your Deep Ríastrad lasts, you gain the following benefits:\n\n- **The Full Ríastrad.** You can make one extra attack when you take the Attack action. Your size also becomes Large, if you're smaller and there is room; if there isn't room, you become as large as the space allows. Your reach doesn't change from this. If an effect such as *Enlarge/Reduce* increases your size while you're Large, it makes you Huge.\n- **The Hunt.** When you enter the Deep Ríastrad, each creature of your choice within 30 feet of you that can see you makes a Wisdom saving throw (DC 8 plus your Strength modifier and Proficiency Bonus). On a failed save, it has the Frightened condition for 1 minute. A Frightened creature repeats the save at the end of each of its turns, ending the effect on itself on a success.\n\n> **Playing a Bordermarch Barbarian**\n>\n> Tell the table before you go deep, so your friends can stand clear; nobody wants to learn it mid-swing. Settle in the first session who your water bearer is and what they carry. A party with no caster can manage with a bucket, but someone has to carry it and keep it full (*Euphonia: The Setting* has the Water-Bearer's Bucket, in Characters, Wonders and Curiosities).\n>\n> The frenzy makes scenes. Play them: the friend who steps in to cool you, the ally who catches your eye and draws your swing away from someone weaker, the moment you come back to yourself soaked and blinking.\n>\n> Riding with the Hunt, you take people rather than kill them, and the Hunt carries them home (Running the Hunt, What the Hunt Wants). In a party that isn't a Hunt, choose why you travel with it (Running the Hunt, Riders in the Party).\n>\n> **A way in.** The friend who always carried your bucket has stopped coming on the rides."
+     "text": "While your Deep Ríastrad lasts, you gain the following benefits:\n\n- **The Full Ríastrad.** You can make one extra attack when you take the Attack action. Your size also becomes Large, if you're smaller and there is room; if there isn't room, you become as large as the space allows. Your reach doesn't change from this. If an effect such as *Enlarge/Reduce* increases your size while you're Large, it makes you Huge.\n- **The Hunt.** When you enter the Deep Ríastrad, each creature of your choice within 30 feet of you that can see you makes a Wisdom saving throw (DC 8 plus your Strength modifier and Proficiency Bonus). On a failed save, it has the Frightened condition for 1 minute. A Frightened creature repeats the save at the end of each of its turns, ending the effect on itself on a success.\n\n> **Playing a Bordermarch Barbarian**\n>\n> Tell the table before you go deep, so your friends can stand clear; nobody wants to learn it mid-swing. Settle in the first session who your water bearer is and what they carry. A party with no caster can manage with a bucket, but someone has to carry it and keep it full (*Euphonia: The Player's Book* has the Water-Bearer's Bucket, in Characters, Wonders and Curiosities).\n>\n> The frenzy makes scenes. Play them: the friend who steps in to cool you, the ally who catches your eye and draws your swing away from someone weaker, the moment you come back to yourself soaked and blinking.\n>\n> Riding with the Hunt, you take people rather than kill them, and the Hunt carries them home (Running the Hunt, What the Hunt Wants). In a party that isn't a Hunt, choose why you travel with it (Running the Hunt, Riders in the Party).\n>\n> **A way in.** The friend who always carried your bucket has stopped coming on the rides."
     }
    ]
   },
@@ -935,7 +935,7 @@
     {
      "level": 3,
      "name": "Prepare the Ground",
-     "text": "Anyone can iron and salt a room or a small building (*Euphonia: The Setting*, Characters, Wonders and Curiosities, Iron and Salt); a Killer's ward goes further.\n\nYou can spend 10 minutes warding a place against the Hidden: a building, or an area of open ground up to 60 feet on a side. You can do this during a Short or Long Rest. When you ward a place, choose any number of creatures the ward ignores (your allies, usually); the ward treats them as neither Hidden creatures nor intruders. The ward lasts until you finish a Long Rest (a ward made during a Long Rest lasts until you finish the next one) or ward another place. It doesn't bar a Hidden creature from entering; iron and salt a door for that. While the ward lasts:\n\n- **Forewarned.** You know when a creature the ward doesn't ignore enters it, and the knowledge wakes you if you're asleep. When combat starts and you or any of your enemies are in the ward, you and your allies have Advantage on Initiative rolls, and Hidden creatures in the ward that it doesn't ignore have Disadvantage on theirs.\n- **No Glamour.** A Hidden creature in the ward that it doesn't ignore can't have the Invisible condition, and you and your allies see through any illusion or shape-changing effect that disguises such a creature there, seeing its true form alongside the false one. Such a creature can't teleport into or out of the ward, or come into it through a Door, the doorway a Crossing Danae opens in a wall (Danae, Crossing, A Door of Your Own).\n- **Never Thin.** Warded ground is never thin ground, and no feature can make it thin while the ward lasts.\n- **Bread and Salt.** You and your allies have Advantage on saving throws against the Charmed condition while in the ward.\n\n**Nightmare Ward.** As a Magic action, you can throw down a ward around you: for 1 minute, a 10-foot Emanation from you, which moves with you, is warded as above, though Forewarned has no effect, and it ignores you and your allies. It doesn't end a ward you've already made. Once you throw down a ward, you can't do so again until you finish a Short or Long Rest."
+     "text": "Anyone can iron and salt a room or a small building (*Euphonia: The Player's Book*, Characters, Wonders and Curiosities, Iron and Salt); a Killer's ward goes further.\n\nYou can spend 10 minutes warding a place against the Hidden: a building, or an area of open ground up to 60 feet on a side. You can do this during a Short or Long Rest. When you ward a place, choose any number of creatures the ward ignores (your allies, usually); the ward treats them as neither Hidden creatures nor intruders. The ward lasts until you finish a Long Rest (a ward made during a Long Rest lasts until you finish the next one) or ward another place. It doesn't bar a Hidden creature from entering; iron and salt a door for that. While the ward lasts:\n\n- **Forewarned.** You know when a creature the ward doesn't ignore enters it, and the knowledge wakes you if you're asleep. When combat starts and you or any of your enemies are in the ward, you and your allies have Advantage on Initiative rolls, and Hidden creatures in the ward that it doesn't ignore have Disadvantage on theirs.\n- **No Glamour.** A Hidden creature in the ward that it doesn't ignore can't have the Invisible condition, and you and your allies see through any illusion or shape-changing effect that disguises such a creature there, seeing its true form alongside the false one. Such a creature can't teleport into or out of the ward, or come into it through a Door, the doorway a Crossing Danae opens in a wall (Danae, Crossing, A Door of Your Own).\n- **Never Thin.** Warded ground is never thin ground, and no feature can make it thin while the ward lasts.\n- **Bread and Salt.** You and your allies have Advantage on saving throws against the Charmed condition while in the ward.\n\n**Nightmare Ward.** As a Magic action, you can throw down a ward around you: for 1 minute, a 10-foot Emanation from you, which moves with you, is warded as above, though Forewarned has no effect, and it ignores you and your allies. It doesn't end a ward you've already made. Once you throw down a ward, you can't do so again until you finish a Short or Long Rest."
     },
     {
      "level": 3,

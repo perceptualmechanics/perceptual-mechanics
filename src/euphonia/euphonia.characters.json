@@ -1,9 +1,9 @@
 {
  "provenance": {
   "source": "Euphonia.md",
-  "sha256": "a0cf63b53975d025043b414ff11626cef688c7415911cfd13ccb5132bf007629",
-  "tag": "release-2026-12-14b",
-  "commit": "bb9a3e13db95933d2486a3727845c22bc2af602d",
+  "sha256": "1e576b3075ea33438a1ea6d5c78ee568ae441da594459c7b2296838f8bd0e338",
+  "tag": "release-2026-12-15",
+  "commit": "f4638d16f77d898ad6479639172bb01e815c8dbc",
   "exporter": "class-kit/site_export.py",
   "exporter_version": 48,
   "rules": {
@@ -198,7 +198,7 @@
     ],
     "tool": "Smith's Tools",
     "equipment": "Choose A or B: (A) Smith's Tools, Sling, 20 Sling Bullets, Dagger, Hunting Trap, 10 Iron Spikes, Hooded Lantern, Oil, Traveler's Clothes, Pouch of salt (1 CP), 14 GP; or (B) 50 GP",
-    "about": "You grew up where the Hidden come over. The village ironed and salted its doors every night of the dark half; the smith was the most important person in it, and you were her hand. You know the tide by the moon, which fields nobody plows and why the fiddler who came home last spring is a hundred years out of date. You sleep light: you were indoors before the last open night because you heard it coming. You may have grown up on the world's side of the border or, rarely, the Hidden's (*Life on the Border*), and your country's name for the Hidden is in The State of the World. In the courts, you notice when the iron is missing from the doorframe.",
+    "about": "You grew up where the Hidden come over. The village ironed and salted its doors every night of the dark half; the smith was the most important person in it, and you were her hand. You know the tide by the moon, which fields nobody plows and why the fiddler who came home last spring is a hundred years out of date. You sleep light: you were indoors before the last open night because you heard it coming. You may have grown up on the world's side of the border or, rarely, the Hidden's (*Life on the Border*), and your country's name for the Hidden is in *The World*, The State of the World. In the courts, you notice when the iron is missing from the doorframe.",
     "door": "Any border village takes you in and asks you to look at its doors.",
     "debt": "Somebody you knew was taken, and nobody has brought them back."
    },
@@ -216,7 +216,7 @@
     ],
     "tool": "Choose one kind of Musical Instrument",
     "equipment": "Choose A or B: (A) Musical Instrument (same as above), Traveler's Clothes, Bedroll, Tinderbox, Pouch, 34 GP; or (B) 50 GP",
-    "about": "The Hidden took you, and you came home. Maybe you were a child and they left something in your cradle; maybe you followed music into a hill on your way back from market. You remember a feast, a dance that lasted a night and a road that kept turning back, and none of it in order. Home had moved on without you: a week, a year or a hundred, and the people who mourned you are older, or dead, or sure you're not you. You came back with a tune nobody taught you, a knack for hedge-magic and the habit of looking for the way out of every room. Whether you carry a piece of the Hidden is settled by your class (*Life on the Border*, Introduction); a Rogue taken as a child may simply be quick and strange. Your country's word for the taken is in The State of the World.",
+    "about": "The Hidden took you, and you came home. Maybe you were a child and they left something in your cradle; maybe you followed music into a hill on your way back from market. You remember a feast, a dance that lasted a night and a road that kept turning back, and none of it in order. Home had moved on without you: a week, a year or a hundred, and the people who mourned you are older, or dead, or sure you're not you. You came back with a tune nobody taught you, a knack for hedge-magic and the habit of looking for the way out of every room. Whether you carry a piece of the Hidden is settled by your class (*Life on the Border*, Introduction); a Rogue taken as a child may simply be quick and strange. Your country's word for the taken is in *The World*, The State of the World.",
     "door": "The Hidden of one court know you by sight, and will parley with you where they'd raid anyone else.",
     "debt": "Something there still wants you back."
    },
@@ -410,7 +410,7 @@
   "book_species": [
    {
     "name": "Elemental-Blood",
-    "lead": "An elemental-blood descends from a being of one of the four elemental spheres that crossed into the world in human shape and stayed. The blood is inherited, a thing about her body. How that differs from a sorcerer's plane is in *The Setting* (Peoples, Elemental-Bloods, Not a sorcerer).",
+    "lead": "An elemental-blood descends from a being of one of the four elemental spheres that crossed into the world in human shape and stayed. The blood is inherited, a thing about her body. How that differs from a sorcerer's plane is in Peoples, Elemental-Bloods, Not a sorcerer.",
     "creature_type": "Humanoid",
     "size": "Medium (about 4–7 feet tall) or Small (about 3–4 feet tall), chosen when you select this species",
     "speed": "30 feet",
@@ -448,7 +448,7 @@
      },
      {
       "name": "The Sphere's Knack",
-      "text": "You know the *Elementalism* cantrip, and you can use it only on your lineage's element. Intelligence, Wisdom or Charisma is your spellcasting ability for it (choose when you select this species). It isn't a learned spell: you have done it since you could walk, and no school taught it to you. Whether the law counts it as magic is a question every ministry answers differently (*The Setting*, Magic, Scarcity and Distance)."
+      "text": "You know the *Elementalism* cantrip, and you can use it only on your lineage's element. Intelligence, Wisdom or Charisma is your spellcasting ability for it (choose when you select this species). It isn't a learned spell: you have done it since you could walk, and no school taught it to you. Whether the law counts it as magic is a question every ministry answers differently (Magic, Scarcity and Distance)."
      }
     ],
     "strands": [],
@@ -488,11 +488,11 @@
       ]
      }
     ],
-    "where": "A Player's Companion, Species"
+    "where": "The Player's Book, Peoples, Species"
    },
    {
     "name": "Divine-Blood",
-    "lead": "A divine-blood carries a god's divinity in her body, by one of two strands: descent from the god itself, or the touch of its servants. She did nothing to earn it, and owes nothing for it (*The Setting*, Peoples, Divine-Bloods, Unearned). None of these traits is a spell, and none of them asks anything of her: the blood does them on its own.",
+    "lead": "A divine-blood carries a god's divinity in her body, by one of two strands: descent from the god itself, or the touch of its servants. She did nothing to earn it, and owes nothing for it (Peoples, Divine-Bloods, Unearned). None of these traits is a spell, and none of them asks anything of her: the blood does them on its own.",
     "creature_type": "Humanoid",
     "size": "Medium (about 4–7 feet tall) or Small (about 3–4 feet tall), chosen when you select this species",
     "speed": "30 feet",
@@ -512,7 +512,7 @@
       "traits": [
        {
         "name": "The God's Province",
-        "text": "A god forms where a people's faith meets a phenomenon or a system (*The Setting* tells how), and your god's province is in your blood. Choose it from the God's Provinces table; you have Resistance to its damage type. The province is courteous to you in small ways (*The Setting*, Peoples, Divine-Bloods, Playing a Divine-Blood)."
+        "text": "A god forms where a people's faith meets a phenomenon or a system (The Plenum, The Gods, tells how), and your god's province is in your blood. Choose it from the God's Provinces table; you have Resistance to its damage type. The province is courteous to you in small ways (Peoples, Divine-Bloods, Playing a Divine-Blood)."
        },
        {
         "name": "The Blood Refuses",
@@ -550,7 +550,7 @@
      {
       "head": [
        "Province",
-       "Lines that claim it (*The Setting*, Peoples, Divine-Bloods)",
+       "Lines that claim it (Peoples, Divine-Bloods)",
        "Resistance"
       ],
       "rows": [
@@ -587,15 +587,15 @@
       ]
      }
     ],
-    "where": "A Player's Companion, Species"
+    "where": "The Player's Book, Peoples, Species"
    }
   ],
   "species_and_people": {
    "text": "A species takes its traits as written; the setting supplies where it comes from and what 1668 makes of it. Pick the species, then the people: where the family comes from, what that place calls them and what it thinks of them. The trouble comes with the country. The lore behind each is in Peoples.",
-   "where": "The Setting, Characters, Species and People"
+   "where": "The Player's Book, Characters, Species and People"
   },
   "gaming_sets": {
-   "where": "The Setting, Characters, Games of 1668",
+   "where": "The Player's Book, Characters, Games of 1668",
    "text": "A Gaming Set is one kind of game. Wherever a rule gives you a Gaming Set of your choice, any game below is a kind you can choose. A set costs and weighs what the core rules' set in the As column does. The core rules' dice and playing cards are here as they are; their dragonchess is chess, and their three-dragon ante is any game played with a deck of playing cards. A game's other names (Also) are the same kind: a sheet can call a seed board *ayò* or *bao*.",
    "kinds": [
     {

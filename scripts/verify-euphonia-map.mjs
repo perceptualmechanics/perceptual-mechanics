@@ -721,7 +721,7 @@ function plenumShape({ wheelData, found, geo, reach, ball }, fail) {
   if (arrivalWorst >= ARRIVAL) fail(`the Plenum: a road falls ${arrivalWorst.toExponential(1)} short of its realm`);
   // Every road drawn without a long chord: at a branch point the root runs
   // away, and an even step there crossed the bend in one straight line (the
-  // River of Life into Elysium, 0.16; the Tree into Limbo, 0.57).
+  // River of Life into Elysium, 0.16; the Tree into Chaos, 0.57).
   const longestStep = pts => { let m = 0; for (let i = 4; i < pts.length; i += 4) m = Math.max(m, Math.hypot(pts[i] - pts[i - 4], pts[i + 1] - pts[i - 3], pts[i + 2] - pts[i - 2], pts[i + 3] - pts[i - 1])); return m; };
   let stepWorst = 0;
   for (const road of geo.roads) { stepWorst = Math.max(stepWorst, longestStep(road.pts)); if (road.spur) stepWorst = Math.max(stepWorst, longestStep(road.inward)); }

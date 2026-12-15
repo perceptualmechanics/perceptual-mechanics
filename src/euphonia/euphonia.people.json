@@ -1,9 +1,9 @@
 {
  "provenance": {
   "source": "Euphonia.md",
-  "sha256": "a0cf63b53975d025043b414ff11626cef688c7415911cfd13ccb5132bf007629",
-  "tag": "release-2026-12-14b",
-  "commit": "bb9a3e13db95933d2486a3727845c22bc2af602d",
+  "sha256": "1e576b3075ea33438a1ea6d5c78ee568ae441da594459c7b2296838f8bd0e338",
+  "tag": "release-2026-12-15",
+  "commit": "f4638d16f77d898ad6479639172bb01e815c8dbc",
   "exporter": "class-kit/site_export.py",
   "exporter_version": 48,
   "rules": {
@@ -105,7 +105,7 @@
      },
      {
       "name": "Matthias Kessler",
-      "text": "A taster and apothecary's man at the Habsburg court in Vienna, paid to keep his masters alive, and by some of them for the other thing. He works the kitchens under the Hofburg at the dinner hour, and witnesses afterward can't describe his face. A Counsellor of the Hollowed path (*A Player's Companion*), a poisoner who computes and feels nothing, he holds on to the one thing he kept from before and lets nobody learn what it is. Run him as a Great Game's poisoner or as the man who knows who in Vienna is being poisoned; agree at the table how much poisoning and coldness is shown before he appears.",
+      "text": "A taster and apothecary's man at the Habsburg court in Vienna, paid to keep his masters alive, and by some of them for the other thing. He works the kitchens under the Hofburg at the dinner hour, and witnesses afterward can't describe his face. A Counsellor of the Hollowed path (*The Classes*, More Subclasses), a poisoner who computes and feels nothing, he holds on to the one thing he kept from before and lets nobody learn what it is. Run him as a Great Game's poisoner or as the man who knows who in Vienna is being poisoned; agree at the table how much poisoning and coldness is shown before he appears.",
       "at": {
        "name": "Vienna",
        "modern": "Vienna",
@@ -322,7 +322,7 @@
        "country": "Italy"
       },
       "anchor": "place-europe-venice",
-      "text": "The Republic's councils rule and the Ten listen. The Venice Job begins here (Adventures and Hooks, The Venice Job), and in the ghetto a golem walks after dark.",
+      "text": "The Republic's councils rule and the Ten listen. The Venice Job begins here (*The DM's Book*, Adventures and Hooks, The Venice Job), and in the ghetto a golem walks after dark.",
       "people": [
        "Ser Marin Zorzi",
        "Zanetta Bon",
@@ -350,7 +350,7 @@
        "country": "Spain"
       },
       "anchor": "place-europe-toledo",
-      "text": "Spain means to mine the Chocó's platina by way of the gate at Toledo, and the Great Game turns on what the city keeps (Adventures and Hooks, The Great Game).",
+      "text": "Spain means to mine the Chocó's platina by way of the gate at Toledo, and the Great Game turns on what the city keeps (*The DM's Book*, Adventures and Hooks, The Great Game).",
       "people": [
        "Don Gaspar de Rojas"
       ]
@@ -1721,7 +1721,7 @@
    },
    {
     "region": "East and Southeast Asia",
-    "intro": "Lu Qingxu, Gu Wenyuan, Shen Xuanji and Hu Lanxin come first, in Beijing: they are the cast of the Tomb Road, the tomb-robbing game in Adventures and Hooks.",
+    "intro": "Lu Qingxu, Gu Wenyuan, Shen Xuanji and Hu Lanxin come first, in Beijing: they are the cast of the Tomb Road, the tomb-robbing game in *The DM's Book*, Adventures and Hooks.",
     "people": [
      {
       "name": "Lu Qingxu",
@@ -1847,7 +1847,7 @@
      },
      {
       "name": "Tachibana Chiyo",
-      "text": "A shrine priestess in Dewa Province, born with the light in her: a divine-blood touched at birth by a kami's messenger (the messenger-touched; the rules call the strand angel-touched: Peoples, Divine-Bloods). She is sent for when a child is lost at dusk, and keeps a lantern lit by the shrine door every evening of the year, so a lost child has something to walk toward. She has asked the province for a second priestess before a child is lost on a night when she is already out. Until one comes, a party will do, whether the child was hidden by the kami or by something that isn't one.",
+      "text": "A shrine priestess in Dewa Province, born with the light in her: a divine-blood touched at birth by a kami's messenger (the messenger-touched; the rules call the strand angel-touched: *The Player's Book*, Peoples, Divine-Bloods). She is sent for when a child is lost at dusk, and keeps a lantern lit by the shrine door every evening of the year, so a lost child has something to walk toward. She has asked the province for a second priestess before a child is lost on a night when she is already out. Until one comes, a party will do, whether the child was hidden by the kami or by something that isn't one.",
       "at": {
        "name": "the mountain shrine",
        "modern": "Tsuruoka",
@@ -1954,7 +1954,7 @@
        "country": "China"
       },
       "anchor": "place-east-and-southeast-asia-beijing",
-      "text": "The Manchus' capital since 1644. The bannermen hold the walled Inner City, the Han were moved out to the Outer City in 1648, and the Bureau's observatory stands on the east wall with its bronze instruments open to the sky. The Tomb Road begins here (Adventures and Hooks, The Tomb Road).",
+      "text": "The Manchus' capital since 1644. The bannermen hold the walled Inner City, the Han were moved out to the Outer City in 1648, and the Bureau's observatory stands on the east wall with its bronze instruments open to the sky. The Tomb Road begins here (*The DM's Book*, Adventures and Hooks, The Tomb Road).",
       "people": [
        "Lu Qingxu",
        "Gu Wenyuan",
@@ -2178,7 +2178,7 @@
      },
      {
       "name": "Waman Illa",
-      "text": "A storm-priest of the high valleys above the Apurímac, struck by lightning as a boy herder, who keeps a huaca that rose in the Taki Onqoy years and speaks for it to the Sapa Inca's officers, and for them to it. Officers climb to his shelf above the Apurímac crossing with khipus of the Spanish column and leave with rain, and a list of what the huaca wants in return; he offers everyone coca while they decide whether to pay. His fear is that the huaca will come to like the war before it ends. An Inca start in The High Ground (see Adventures and Hooks) can climb to his shelf as readily as to Kusi Wallpa's rock.",
+      "text": "A storm-priest of the high valleys above the Apurímac, struck by lightning as a boy herder, who keeps a huaca that rose in the Taki Onqoy years and speaks for it to the Sapa Inca's officers, and for them to it. Officers climb to his shelf above the Apurímac crossing with khipus of the Spanish column and leave with rain, and a list of what the huaca wants in return; he offers everyone coca while they decide whether to pay. His fear is that the huaca will come to like the war before it ends. An Inca start in The High Ground (see *The DM's Book*, Adventures and Hooks) can climb to his shelf as readily as to Kusi Wallpa's rock.",
       "at": {
        "name": "the Apurímac crossing",
        "modern": "Abancay",
@@ -4275,7 +4275,7 @@
    },
    {
     "name": "Tachibana Chiyo",
-    "line": "A shrine priestess in Dewa Province, born with the light in her: a divine-blood touched at birth by a kami's messenger (the messenger-touched; the rules call the strand angel-touched: Peoples, Divine-Bloods).",
+    "line": "A shrine priestess in Dewa Province, born with the light in her: a divine-blood touched at birth by a kami's messenger (the messenger-touched; the rules call the strand angel-touched: *The Player's Book*, Peoples, Divine-Bloods).",
     "region": "East and Southeast Asia",
     "place": "The mountain shrine",
     "anchor": "place-east-and-southeast-asia-the-mountain-shrine",
@@ -4907,7 +4907,7 @@
     },
     {
      "kind": "paragraph",
-     "text": "**The setting's own people** are the characters the book invents: the four on the book's cover, and Shiri, the Sharper and the Wit, and Gottlieb von Schleich. They stand in the places where a party meets them, in The State of the World, and the list says where. Give each a scene and keep the speeches short. At home a table may play anyone, these included; the reservation in the Contributors and License appendix governs publishing, not play."
+     "text": "**The setting's own people** are the characters the book invents: the four on the book's cover, and Shiri, the Sharper and the Wit, and Gottlieb von Schleich. They stand in the places where a party meets them, in *The World*, The State of the World, and the list says where. Give each a scene and keep the speeches short. At home a table may play anyone, these included; the reservation in the Contributors and License appendix governs publishing, not play."
     },
     {
      "kind": "list",
