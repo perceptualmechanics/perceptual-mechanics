@@ -1,11 +1,11 @@
 {
  "provenance": {
   "source": "Euphonia.md",
-  "sha256": "1e576b3075ea33438a1ea6d5c78ee568ae441da594459c7b2296838f8bd0e338",
-  "tag": "release-2026-12-15",
-  "commit": "f4638d16f77d898ad6479639172bb01e815c8dbc",
+  "sha256": "b802b05fc71bd910701b76774d4c7659159dcab9d1b871873fdb022c24ee36d8",
+  "tag": "release-2026-12-16c",
+  "commit": "07f252bbbd0b557124d00294381afd1c5c2c4d8e",
   "exporter": "class-kit/site_export.py",
-  "exporter_version": 48,
+  "exporter_version": 49,
   "rules": {
    "banned": [
     "eladrin",
@@ -37,7 +37,7 @@
    "name": "Circle of Shapers",
    "book": "Euphonia: The Classes",
    "place": "chapter",
-   "lead": "> **The Circle of Shapers at a Glance**\n>\n> The ground is yours to rearrange. A Shaper changes the battlefield instead of the enemy: a wall where the archers needed a clear shot, a pillar under a friend who wanted the high ground, the earth closing on the brute's ankles where your fighter wants him.\n>\n> Your turn is a spell and a reshaping of the field, and from the middle levels the field keeps moving under your hand: the wall walks forward, the pillar climbs. Out of a fight you build: the bridge, the shelter, the room cut into the cliff.\n\n**Wild Shape is still yours.** You can take a beast's shape as any druid can; the uses are one pool.",
+   "lead": "Other druids take the shapes of beasts; you spend the same Wild Shape to give shapes to the world. The ground is yours to rearrange: a wall where the archers needed a clear shot, the earth closing on the brute's ankles.\n\n*From the record:* the master builders of Nan Madol on Pohnpei, the Inca's masons, Great Zimbabwe and the lodges that vault Europe's cathedrals.\n\n> **The Circle of Shapers at a Glance**\n>\n> **On your turn.** A spell, and a Bonus Action shaping of the field: a wall, a pillar under a friend who wanted the high ground, or grasping ground. Timing is the craft: a rampart that rises before the archers loose is a wall; one that rises after is a heap of earth. From level 6 the field keeps moving under your hand: the wall walks forward, the pillar climbs.\n>\n> **Off the field.** You build: the bridge, the shelter, the room cut into the cliff. Masons' lodges know you for one of their own.\n>\n> **To learn:** Moderate.\n\n**Wild Shape is still yours.** You can take a beast's shape as any druid can; the uses are one pool.",
    "features": [
     {
      "level": 3,
@@ -77,12 +77,12 @@
     {
      "level": 3,
      "name": "The Mason's Hand",
-     "text": "You can shape unworked stone, earth or wood with your bare hands as if it were wet clay: up to a 1-foot cube a minute, and it holds its new shape when you let go. Stones you join this way fit with no mortar and no gap. You also know at a touch whether a wall, a bridge or a mine's ceiling is sound, and where it will fail first. Masons' lodges, quarrymen and dry-stone wallers know you for one of their own after a look at your hands: given an evening among them, you can find a bed and hear who is building what, and who isn't paying. The lodges expect the same of you: their share of what a commission pays, and no work for a master who cheats his masons."
+     "text": "You can shape unworked stone, earth or wood with your bare hands as if it were wet clay: up to a 1-foot cube a minute, and it holds its new shape when you let go. Stones you join this way fit with no mortar and no gap. You also know at a touch whether a wall, a bridge or a mine's ceiling is sound, and where it will fail first.\n\n**Off the field.** Masons' lodges, quarrymen and dry-stone wallers know you for one of their own after a look at your hands: given an evening among them, you can find a bed and hear who is building what, and who isn't paying. The lodges expect the same of you: their share of what a commission pays, and no work for a master who cheats his masons."
     },
     {
      "level": 3,
      "name": "Shape the Land",
-     "text": "As a Bonus Action, you can expend a use of your Wild Shape feature to shape the ground at a point you can see within 60 feet of yourself. Choose one shaping. It lasts for 1 hour or until you dismiss it (no action required). If you make a shaping while you already have as many as you can maintain (one, or two from Living Stone), your oldest shaping ends. Earth, stone and roots answer you, but open water and air don't: a shaping needs ground under it. Worked stone floors and wooden decks answer too, but slowly: a shaping there takes effect at the start of your next turn, and they rejoin when the shaping ends.\n\n- *Rampart.* Up to three 5-foot sections of earth or stone wall rise in unoccupied spaces, each 5 feet wide and 5 feet high; each must touch another section or the point you chose. A section is a solid block: nothing moves through it, it can be climbed, and it can stand on top of another section. A single section stands as high as a Medium creature's shoulders: it gives Three-Quarters Cover to a Medium or smaller creature behind it, or Half Cover to a Large one. Two sections stacked, 10 feet high, block line of sight and give Total Cover to a Large or smaller creature behind them. Each section has AC 15 and Hit Points equal to twice your Druid level. The sections can instead lie flat, end to end, as a span or a stair up to 15 feet long, which bears any weight a stone bridge would.\n- *Pillar.* A 5-foot column rises up to 15 feet under a Medium or smaller creature or an empty space. It stops when the column, or a creature on it, would touch a ceiling, so it never crushes a rider. A willing creature rides it up safely. An unwilling creature makes a Dexterity saving throw against your spell save DC; on a failed save it's lifted, and on a success it steps off into an adjacent space of its choice. A creature on top can climb down the sides, or step off and fall. The column has AC 15 and Hit Points equal to twice your Druid level, as a Rampart section has; if it's destroyed, a creature on top falls.\n- *Grasp.* The ground within 15 feet of the point turns to roots and grinding stone. It's Difficult Terrain for creatures you don't choose. For the first minute, the roots also grasp: when such a creature enters the area for the first time on a turn or starts its turn there, it makes a Strength saving throw against your spell save DC or has the Restrained condition until the start of its next turn. A Huge or larger creature is too big to hold, and so is a Large one until you reach Druid level 6; for it, the Grasp is only Difficult Terrain.\n\nYou can use this feature once without expending a use of Wild Shape. You regain this free use when you finish a Short or Long Rest. From Druid level 10, you can spend it on The Wall Comes Up instead.\n\n**Out of a fight**, the same shapings build: a rampart is a wall for a camp, a pillar is a lookout or a stair, a grasp holds a riverbank from flooding. Shapings you make outside combat can be any shape that fits their size."
+     "text": "As a Bonus Action, you can expend a use of your Wild Shape feature to shape the ground at a point you can see within 60 feet of yourself. Choose one shaping. It lasts for 1 hour or until you dismiss it (no action required). If you make a shaping while you already have as many as you can maintain (one, or two from Living Stone), your oldest shaping ends. Earth, stone and roots answer you, but open water and air don't: a shaping needs ground under it. Worked stone floors and wooden decks answer too, but slowly: a shaping there takes effect at the start of your next turn, and they rejoin when the shaping ends.\n\n- *Rampart.* Up to three 5-foot sections of earth or stone wall rise in unoccupied spaces, each 5 feet wide and 5 feet high; each must touch another section or the point you chose. A section is a solid block: nothing moves through it, it can be climbed, and it can stand on top of another section. A single section stands as high as a Medium creature's shoulders: it gives Three-Quarters Cover to a Medium or smaller creature behind it, or Half Cover to a Large one. Two sections stacked, 10 feet high, block line of sight and give Total Cover to a Large or smaller creature behind them. Each section has AC 15 and Hit Points equal to twice your Druid level. The sections can instead lie flat, end to end, as a span or a stair up to 15 feet long, which bears any weight a stone bridge would.\n- *Pillar.* A 5-foot column rises up to 15 feet under a Medium or smaller creature or an empty space. It stops when the column, or a creature on it, would touch a ceiling, so it never crushes a rider. A willing creature rides it up safely. An unwilling creature makes a Dexterity saving throw against your spell save DC; on a failed save it's lifted, and on a success it steps off into an adjacent space of its choice. A creature on top can climb down the sides, or step off and fall. The column has AC 15 and Hit Points equal to twice your Druid level, as a Rampart section has; if it's destroyed, a creature on top falls.\n- *Grasp.* The ground within 15 feet of the point turns to roots and grinding stone. It's Difficult Terrain for creatures you don't choose. For the first minute, the roots also grasp: when such a creature enters the area for the first time on a turn or starts its turn there, it makes a Strength saving throw against your spell save DC or has the Restrained condition until the start of its next turn. A Huge or larger creature is too big to hold, and so is a Large one until you reach Druid level 6; for it, the Grasp is only Difficult Terrain.\n\nYou can use this feature once without expending a use of Wild Shape. You regain this free use when you finish a Short or Long Rest. From Druid level 10, you can spend it on The Wall Comes Up instead.\n\n**Off the field.** The same shapings build: a rampart is a wall for a camp, a pillar is a lookout or a stair, a grasp holds a riverbank from flooding. Shapings you make outside combat can be any shape that fits their size."
     },
     {
      "level": 6,
@@ -97,7 +97,7 @@
     {
      "level": 14,
      "name": "What Stands",
-     "text": "When you roll Initiative and have fewer than two uses of Wild Shape left, you regain one. In addition, while you maintain a shaping from Shape the Land, you and your Rampart sections have Resistance to Bludgeoning, Piercing and Slashing damage, and the sections have AC 17.\n\n**Permanence.** A structure you raise with Raise the Works that has stood for seven days stays for good: you can't let it go, and it outlasts you. It's as permanent as stone, and it stops growing. It's yours, and the land remembers who asked for it.\n\n> **Playing a Shaper**\n>\n> Timing is the craft. A rampart that rises before the archers loose is a wall; one that rises after is a heap of earth. Watch for the moment before something happens, and say what you raise as you raise it.\n>\n> Blocks or dice stand in for what you raise; move them when the wall walks. When the party runs, lay a wall flat over the gap and raise the next one ahead of the runner. Out of a fight, ask what the party needs built: a camp in the rain, a ford, a cellar nobody knows about.\n>\n> **A way in.** A town wants its wall raised before the army arrives, and the masons want you gone."
+     "text": "When you roll Initiative and have fewer than two uses of Wild Shape left, you regain one. In addition, while you maintain a shaping from Shape the Land, you and your Rampart sections have Resistance to Bludgeoning, Piercing and Slashing damage, and the sections have AC 17.\n\n**Permanence.** A structure you raise with Raise the Works that has stood for seven days stays for good: you can't let it go, and it outlasts you. It's as permanent as stone, and it stops growing. It's yours, and the land remembers who asked for it."
     }
    ]
   },
@@ -106,7 +106,7 @@
    "name": "Earth Origin",
    "book": "Euphonia: The Classes",
    "place": "chapter",
-   "lead": "",
+   "lead": "The plane comes through as weight: an Earth sorcerer's anger makes the floor creak, and where the earth meets fire it runs molten. *From the record:* Etna's eruption of 1669, which the island's Earth sorcerers already feel coming; Huaynaputina, 1600; Pele on Hawaiʻi.",
    "features": [
     {
      "level": 3,
@@ -146,12 +146,12 @@
     {
      "level": 3,
      "name": "The Mark",
-     "text": "You always know which way is down and how deep you are underground. While your Pressure is 3, the ground within 5 feet of you trembles and loose stones rattle. As a Bonus Action, you can crack or seal a seam in unworked stone or earth you touch, up to a 1-foot cube."
+     "text": "You always know which way is down and how deep you are underground. When you're badly frightened, enraged or grieving (you or the DM can call it), the ground within 5 feet of you trembles and loose stones rattle. As a Bonus Action, you can crack or seal a seam in unworked stone or earth you touch, up to a 1-foot cube."
     },
     {
      "level": 3,
      "name": "Bury",
-     "text": "Your Release is heavy. The creature's Speed is reduced by 10 feet for each Pressure you spent, until the start of your next turn. If you spent 3 Pressure, it also has the Prone condition unless it is Huge or larger."
+     "text": "Your Release is heavy. The creature's Speed is reduced by 10 feet until the start of your next turn."
     },
     {
      "level": 3,
@@ -161,17 +161,17 @@
     {
      "level": 6,
      "name": "Under the Mountain",
-     "text": "*Also at this level: Discipline, and a d6 Release die (2d6 from Sorcerer level 8).*\n\nYou have Tremorsense out to 30 feet and Resistance to Fire damage. While you are hardened, you have a Burrow Speed equal to half your Speed through sand, earth and loose stone, leaving no tunnel.\n\n**Ore-Sense.** By touching the ground for 1 minute, you know whether any metal ore lies within 500 feet of you, which metals and roughly where.\n\n**Asked About the Mountain.** Villages under a mountain that breathes, and miners in any pit, bring you the questions they can't answer: whether to open the new gallery, whether to plant the high fields this year. With an hour's hands on the ground, you know whether it will move in the coming month (a quake, a slide, a gallery giving way, a mountain waking) and roughly where. People who know what you are act on your word as they would on nobody else's, which weighs on you when you're wrong."
+     "text": "*Also at this level: a d6 Release die (2d6 from Sorcerer level 8).*\n\nYou have Tremorsense out to 30 feet and Resistance to Fire damage. While you are hardened, you have a Burrow Speed equal to half your Speed through sand, earth and loose stone, leaving no tunnel.\n\n**Off the field: Ore-Sense.** By touching the ground for 1 minute, you know whether any metal ore lies within 500 feet of you, which metals and roughly where.\n\n**Off the field: Asked About the Mountain.** Villages under a mountain that breathes, and miners in any pit, bring you the questions they can't answer. With an hour's hands on the ground, you know whether it will move in the coming month (a quake, a slide, a gallery giving way, a mountain waking) and roughly where. People who know what you are act on your word as they would on nobody else's."
     },
     {
      "level": 14,
-     "name": "Upheaval",
-     "text": "*Also at this level: On Purpose.*\n\nWhen you Release with 3 Pressure, the ground in a 10-foot Emanation from the creature heaves: it becomes Difficult Terrain until the start of your next turn, and each other creature of your choice in that area makes a Strength saving throw against your Sorcerer spell save DC or has the Prone condition. If you chose Fire for this Release (Your Force: where the earth runs molten), the area burns instead of heaving, until the start of your next turn: a creature of your choice that enters it for the first time on a turn or starts its turn there takes Fire damage equal to one roll of your Release die.\n\n**Stone-Reader.** By touching worked stone, you know when it was cut and laid, and whether anything is hidden in it or behind it."
+     "name": "Stone-Reader",
+     "text": "*Also at this level: Burst.*\n\n**Off the field.** By touching worked stone, you know when it was cut and laid, and whether anything is hidden in it or behind it."
     },
     {
      "level": 18,
      "name": "Cataclysm",
-     "text": "This is your Detonation (The Plane Coming Through). Once per Long Rest, when you Overflow on purpose, you can make it a 30-foot Emanation, and each creature that fails its saving throw is also Buried as if you had Released 3 Pressure on it.\n\n**Deep Roads.** Underground, you always know the shortest safe way back to the surface, and no cave, mine or tunnel can lose you."
+     "text": "This is your Detonation (The Plane Coming Through). Once per Long Rest, when you Burst, you can make it a 30-foot Emanation, and each creature that fails its saving throw also has its Speed reduced by 30 feet until the start of your next turn and has the Prone condition unless it is Huge or larger.\n\n**Off the field: Deep Roads.** Underground, you always know the shortest safe way back to the surface, and no cave, mine or tunnel can lose you."
     }
    ]
   },
@@ -180,7 +180,7 @@
    "name": "Fire Origin",
    "book": "Euphonia: The Classes",
    "place": "chapter",
-   "lead": "",
+   "lead": "The house that catches because its owner had a bad day: a Fire sorcerer isn't an arsonist, who needs a reason. *From the record:* the Great Fire of London, 1666, and the French watchmaker hanged for it, who wasn't in the country when it began.",
    "features": [
     {
      "level": 3,
@@ -220,12 +220,12 @@
     {
      "level": 3,
      "name": "The Mark",
-     "text": "Mundane heat doesn't trouble you: hot weather, a hot coal in your hand, the air above a forge. While your Pressure is 3, your mark glows through clothing and smoke curls off your skin. As a Bonus Action, you can light a flammable object you touch that isn't being worn or carried, or snuff out a nonmagical flame no larger than a campfire within 30 feet of yourself."
+     "text": "Mundane heat doesn't trouble you: hot weather, a hot coal in your hand, the air above a forge. When you're badly frightened, enraged or grieving (you or the DM can call it), your mark glows through clothing and smoke curls off your skin. As a Bonus Action, you can light a flammable object you touch that isn't being worn or carried, or snuff out a nonmagical flame no larger than a campfire within 30 feet of yourself."
     },
     {
      "level": 3,
      "name": "Kindle",
-     "text": "Your Release doesn't hit all at once. When you Release, the creature takes no Release damage then. It is Kindled instead:\n\n1. **Set the burn dice.** Put a number of Release dice beside the creature on the table, equal to the Pressure you spent. These are its burn dice.\n2. **Burn.** At the start of each of the creature's turns, you roll its burn dice, and it takes that much Fire damage.\n3. **Burn down.** After each roll, take one burn die away. When the last die is gone, the fire is out.\n\n**One Fire at a Time.** A creature burns with only one Kindle. If you Kindle a creature that is already burning, compare the new burn dice with the dice it has now. If the new Kindle has more, it replaces the old one. If it has the same number or fewer, the creature takes your Release damage at once, as from an ordinary Release, and its fire is unchanged.\n\n**While It Burns.** The creature sheds Bright Light in a 5-foot radius and can't hide. The fire also goes out when the creature, or another creature within 5 feet of it, takes an action to put it out, or when the creature is submerged in water."
+     "text": "Your Release doesn't hit all at once. When you Release, the creature takes no Release damage then. It is Kindled instead:\n\n1. **Set the burn dice.** Put one Release die beside the creature on the table. This is its burn die (an Inferno, at level 18, sets three).\n2. **Burn.** At the start of each of the creature's turns, you roll its burn dice, and it takes that much Fire damage.\n3. **Burn down.** After each roll, take one burn die away. When the last die is gone, the fire is out.\n\n**One Fire at a Time.** A creature burns with only one Kindle. If you Kindle a creature that is already burning, compare the new burn dice with the dice it has now. If the new Kindle has more, it replaces the old one. If it has the same number or fewer, the creature takes your Release damage at once, as from an ordinary Release, and its fire is unchanged.\n\n**While It Burns.** The creature sheds Bright Light in a 5-foot radius and can't hide. The fire also goes out when the creature, or another creature within 5 feet of it, takes an action to put it out, or when the creature is submerged in water."
     },
     {
      "level": 3,
@@ -235,17 +235,17 @@
     {
      "level": 6,
      "name": "Burning Bright",
-     "text": "*Also at this level: Discipline, and a d6 Release die (2d6 from Sorcerer level 8).*\n\nYou have Resistance to Fire damage, and Fire damage from your Sorcerer spells and your Kindle ignores Resistance. While you are wreathed, you have a Fly Speed equal to your Speed.\n\n**Forge-Hand.** You can heat metal or glass you hold to working temperature over 10 minutes, and keep it there as long as you hold it. For work with Smith's Tools, Glassblower's Tools, Jeweler's Tools or Cook's Utensils, you count as a forge, a furnace or an oven."
+     "text": "*Also at this level: a d6 Release die (2d6 from Sorcerer level 8).*\n\nYou have Resistance to Fire damage, and Fire damage from your Sorcerer spells and your Kindle ignores Resistance. While you are wreathed, you have a Fly Speed equal to your Speed.\n\n**Off the field: Forge-Hand.** You can heat metal or glass you hold to working temperature over 10 minutes, and keep it there as long as you hold it. For work with Smith's Tools, Glassblower's Tools, Jeweler's Tools or Cook's Utensils, you count as a forge, a furnace or an oven."
     },
     {
      "level": 14,
      "name": "Wildfire",
-     "text": "*Also at this level: On Purpose.*\n\nWhen a Kindled creature drops to 0 Hit Points, its fire leaps: one creature of your choice within 15 feet of it becomes Kindled with the burn dice it had left.\n\n**Ash-Reader.** By touching the remains of a fire, you know how long ago it burned (to the hour, if within the last week), what fed it, and whether it was set or caught, and by a sorcerer or not."
+     "text": "*Also at this level: Burst.*\n\nWhen a Kindled creature drops to 0 Hit Points, its fire leaps: one creature of your choice within 15 feet of it becomes Kindled with the burn dice it had left.\n\n**Off the field: Ash-Reader.** By touching the remains of a fire, you know how long ago it burned (to the hour, if within the last week), what fed it, and whether it was set or caught, and by a sorcerer or not."
     },
     {
      "level": 18,
      "name": "Inferno",
-     "text": "This is your Detonation (The Plane Coming Through). Once per Long Rest, when you Overflow on purpose, you can make it a 30-foot Emanation, and each creature that fails its saving throw is also Kindled with three burn dice.\n\n**Candlelight.** As a Bonus Action, you can light or snuff every nonmagical flame you can see at once: a chandelier, a street of lanterns, the candles on an altar."
+     "text": "This is your Detonation (The Plane Coming Through). Once per Long Rest, when you Burst, you can make it a 30-foot Emanation, and each creature that fails its saving throw is also Kindled with three burn dice.\n\n**Off the field: Candlelight.** As a Bonus Action, you can light or snuff every nonmagical flame you can see at once: a chandelier, a street of lanterns, the candles on an altar."
     }
    ]
   },
@@ -254,7 +254,7 @@
    "name": "Storm Origin",
    "book": "Euphonia: The Classes",
    "place": "chapter",
-   "lead": "",
+   "lead": "The one the lightning marks, carrying the thunder as well as the fire. *From the record:* the church bells cast *fulgura frango*, \"I break the lightning\"; Shango of Oyo; Illapa and the yatiri of the Andes; the Daoist thunder rites (*leifa*).",
    "features": [
     {
      "level": 3,
@@ -294,12 +294,7 @@
     {
      "level": 3,
      "name": "The Mark",
-     "text": "You can always tell what the weather will do in the next 24 hours where you are. While your Pressure is 3, your hair lifts, sparks snap from your fingers to metal, and the air smells of a struck bell. When you speak, you can make your voice carry up to 300 feet."
-    },
-    {
-     "level": 3,
-     "name": "Forked Strike",
-     "text": "When you Release, the strike jumps. For each Pressure you spent beyond the first, one other creature of your choice within 30 feet of the target (a different creature each time) takes half the Release damage. Roll the Release dice once for all of them."
+     "text": "You can always tell what the weather will do in the next 24 hours where you are. When you're badly frightened, enraged or grieving (you or the DM can call it), your hair lifts, sparks snap from your fingers to metal, and the air smells of a struck bell. When you speak, you can make your voice carry up to 300 feet."
     },
     {
      "level": 3,
@@ -309,17 +304,17 @@
     {
      "level": 6,
      "name": "Thunderclap",
-     "text": "*Also at this level: Discipline, and a d6 Release die (2d6 from Sorcerer level 8).*\n\nYou have Resistance to Lightning and Thunder damage, and when a creature within 10 feet of you hits you with an attack roll, you can take a Reaction to Release on it: spend all your Pressure (at least 1), and it takes a number of Release dice of Thunder damage equal to the Pressure you spent, and you can push it up to 10 feet straight away from you. This counts as your one Release for that turn, the turn it happens on. It doesn't need a spell, and it doesn't set off Forked Strike. While charged, you have a Fly Speed equal to half your Speed, though you fall if you end your turn in the air.\n\n**Wind-Knots.** During a Long Rest, you can tie up to three knots in a cord and give it to someone else. Whoever unties a knot before your next Long Rest gets a fair wind: for 1 hour, a sailing ship or boat they're aboard moves as though the wind were behind it, whatever the weather. Untied after your next Long Rest, a knot does nothing."
+     "text": "*Also at this level: a d6 Release die (2d6 from Sorcerer level 8).*\n\nYou have Resistance to Lightning and Thunder damage, and when a creature within 10 feet of you hits you with an attack roll, you can take a Reaction to Release on it: it takes Thunder damage equal to one roll of your Release die, and you can push it up to 10 feet straight away from you. This counts as your one Release for that turn, the turn it happens on. It doesn't need a spell, and it doesn't fork (Eye of the Storm). While charged, you have a Fly Speed equal to half your Speed, though you fall if you end your turn in the air.\n\n**Off the field: Wind-Knots.** During a Long Rest, you can tie up to three knots in a cord and give it to someone else. Whoever unties a knot before your next Long Rest gets a fair wind: for 1 hour, a sailing ship or boat they're aboard moves as though the wind were behind it, whatever the weather. Untied after your next Long Rest, a knot does nothing."
     },
     {
      "level": 14,
      "name": "Eye of the Storm",
-     "text": "*Also at this level: On Purpose.*\n\nYou have a Fly Speed of 60 feet and can hover, and your Forked Strike jumps once for every Pressure you spend, not only those beyond the first.\n\n**Spark-Sense.** You can feel current. By touching an object, you know whether it holds a charge of lightning or carries current, and whether a Mutapan device is running, failing or about to fail."
+     "text": "*Also at this level: Burst.*\n\nYou have a Fly Speed of 60 feet and can hover. **Forked Strike.** When you Release, the strike also jumps to one other creature of your choice within 30 feet of the target, which takes half the Release damage. Roll the Release die once for both.\n\n**Off the field: Spark-Sense.** You can feel current. By touching an object, you know whether it holds a charge of lightning or carries current, and whether a Mutapan device is running, failing or about to fail."
     },
     {
      "level": 18,
      "name": "Superstorm",
-     "text": "This is your Detonation (The Plane Coming Through). Once per Long Rest, when you Overflow on purpose, you can make it a 30-foot Emanation, and each creature that fails its saving throw also has the Deafened condition until the start of your next turn and is pushed up to 10 feet straight away from you.\n\n**The Weather Waits.** Once per Long Rest, you can ask the weather where you stand to wait: rain, snow or a storm already on its way holds off for an hour while you finish what you're doing."
+     "text": "This is your Detonation (The Plane Coming Through). Once per Long Rest, when you Burst, you can make it a 30-foot Emanation, and each creature that fails its saving throw also has the Deafened condition until the start of your next turn and is pushed up to 10 feet straight away from you.\n\n**Off the field: The Weather Waits.** Once per Long Rest, you can ask the weather where you stand to wait: rain, snow or a storm already on its way holds off for an hour while you finish what you're doing."
     }
    ]
   },
@@ -328,7 +323,7 @@
    "name": "Frost Origin",
    "book": "Euphonia: The Classes",
    "place": "appendix",
-   "lead": "",
+   "lead": "The quietest of the six, which keeps the food and is very good company in August. *From the record:* the Thames frost fairs; the May frost of 1626, for which Würzburg and Bamberg burned hundreds; the snow Istanbul carries down from the mountains to chill its sherbet.",
    "features": [
     {
      "level": 3,
@@ -368,12 +363,12 @@
     {
      "level": 3,
      "name": "The Mark",
-     "text": "Mundane cold doesn't trouble you: you never make a saving throw against cold weather. While your Pressure is 3, frost forms on whatever you touch and your breath shows. As a Bonus Action, you can freeze nonmagical water you can see within 30 feet of yourself, up to a 10-foot Cube, solid enough to walk on; it thaws normally. A creature in the water isn't held by the ice."
+     "text": "Mundane cold doesn't trouble you: you never make a saving throw against cold weather. When you're badly frightened, enraged or grieving (you or the DM can call it), frost forms on whatever you touch and your breath shows. As a Bonus Action, you can freeze nonmagical water you can see within 30 feet of yourself, up to a 10-foot Cube, solid enough to walk on; it thaws normally. A creature in the water isn't held by the ice."
     },
     {
      "level": 3,
      "name": "Freeze",
-     "text": "When you Release, the creature's Speed decreases by 10 feet for each Pressure you spent, and it can't take Reactions, until the start of your next turn. If you spent 3 Pressure, it also makes a Constitution saving throw against your Sorcerer spell save DC. On a failed save, it has the Restrained condition until the start of your next turn."
+     "text": "When you Release, the creature's Speed decreases by 10 feet, and it can't take Reactions, until the start of your next turn."
     },
     {
      "level": 3,
@@ -383,17 +378,17 @@
     {
      "level": 6,
      "name": "Hoarfrost",
-     "text": "*Also at this level: Discipline, and a d6 Release die (2d6 from Sorcerer level 8).*\n\nYou have Resistance to Cold damage, and Cold damage from your Sorcerer spells ignores Resistance. When you Release, the ground in a 10-foot Emanation from the creature also becomes Difficult Terrain until the start of your next turn. While rimed, you can walk across water as if it were solid ground, freezing it under each step (it thaws behind you), and ice and snow are never Difficult Terrain for you.\n\n**Icehouse.** Once per Long Rest, you can spend 10 minutes chilling a closed space no larger than a 10-foot Cube: a cellar, a cask, a ship's hold, a sickroom. For 24 hours it stays as cold as a winter cellar, whatever the weather outside. Food kept there doesn't spoil, and anyone resting there is comfortable in any heat."
+     "text": "*Also at this level: a d6 Release die (2d6 from Sorcerer level 8).*\n\nYou have Resistance to Cold damage, and Cold damage from your Sorcerer spells ignores Resistance. When you Release, the ground in a 10-foot Emanation from the creature also becomes Difficult Terrain until the start of your next turn. While rimed, you can walk across water as if it were solid ground, freezing it under each step (it thaws behind you), and ice and snow are never Difficult Terrain for you.\n\n**Off the field: Icehouse.** Once per Long Rest, you can spend 10 minutes chilling a closed space no larger than a 10-foot Cube: a cellar, a cask, a ship's hold, a sickroom. For 24 hours it stays as cold as a winter cellar, whatever the weather outside. Food kept there doesn't spoil, and anyone resting there is comfortable in any heat."
     },
     {
      "level": 14,
-     "name": "Frozen Solid",
-     "text": "*Also at this level: On Purpose.*\n\nWhen you Release with 3 Pressure, the creature doesn't make the saving throw against Freeze; it has the Restrained condition until the start of your next turn.\n\n**Ice-Reader.** You know at a glance how thick any ice you can see is, and whether it will bear a given weight: a person, a cart, a cannon, an army."
+     "name": "Ice-Reader",
+     "text": "*Also at this level: Burst.*\n\n**Off the field.** You know at a glance how thick any ice you can see is, and whether it will bear a given weight: a person, a cart, a cannon, an army."
     },
     {
      "level": 18,
      "name": "Absolute Zero",
-     "text": "This is your Detonation (The Plane Coming Through). Once per Long Rest, when you Overflow on purpose, you can make it a 30-foot Emanation, and each creature that fails its saving throw also has the Restrained condition until the start of your next turn."
+     "text": "This is your Detonation (The Plane Coming Through). Once per Long Rest, when you Burst, you can make it a 30-foot Emanation, and each creature that fails its saving throw also has the Restrained condition until the start of your next turn."
     }
    ]
   },
@@ -402,7 +397,7 @@
    "name": "Kinetic Origin",
    "book": "Euphonia: The Classes",
    "place": "appendix",
-   "lead": "",
+   "lead": "Force itself, the push with nothing behind it: no fire to blame, only a door that slams in a still room and a table that walks. *From the record:* Joseph Glanvill's drummer of Tedworth, in print this year; on the Swahili coast, the *mganga* called to a house that throws its own pots.",
    "features": [
     {
      "level": 3,
@@ -442,12 +437,12 @@
     {
      "level": 3,
      "name": "The Mark",
-     "text": "While your Pressure is 3, loose objects within 5 feet of you rattle and drift. As a Bonus Action, you can push or pull an unattended object weighing up to 10 pounds that you can see within 30 feet of yourself, up to 10 feet."
+     "text": "When you're badly frightened, enraged or grieving (you or the DM can call it), loose objects within 5 feet of you rattle and drift. As a Bonus Action, you can push or pull an unattended object weighing up to 10 pounds that you can see within 30 feet of yourself, up to 10 feet."
     },
     {
      "level": 3,
      "name": "Impressed Force",
-     "text": "When you Release on a Large or smaller creature, you can push it up to 10 feet straight away from you for each Pressure you spent. If you spent 3 Pressure, it also has the Prone condition.\n\nOr you can take the push yourself: instead of moving the creature, you fly up to 10 feet for each Pressure you spent, in a straight line, without provoking Opportunity Attacks. If you end in the air, you fall. The Release dice still land, but the creature isn't pushed or given the Prone condition."
+     "text": "When you Release on a Large or smaller creature, you can push it up to 10 feet straight away from you.\n\nOr you can take the push yourself: instead of moving the creature, you fly up to 10 feet in a straight line, without provoking Opportunity Attacks. If you end in the air, you fall. The Release die still lands, but the creature isn't pushed."
     },
     {
      "level": 3,
@@ -457,17 +452,17 @@
     {
      "level": 6,
      "name": "Deflection",
-     "text": "*Also at this level: Discipline, and a d6 Release die (2d6 from Sorcerer level 8).*\n\nYou have Resistance to Force damage, and when you or a creature you can see within 30 feet of yourself is hit by an attack roll, you can take a Reaction and spend all your Pressure (at least 2) to reduce the damage: roll your Release die once for each Pressure spent. You can use this Reaction a number of times equal to your Proficiency Bonus, and you regain all expended uses when you finish a Long Rest. While braced, you have a Climb Speed equal to your Speed, you can climb across ceilings with your hands free, and you take no damage from falling.\n\n**Porter.** Your carrying capacity is doubled, and you can steady anything you carry or hold: it doesn't spill, slosh or swing, however you move."
+     "text": "*Also at this level: a d6 Release die (2d6 from Sorcerer level 8).*\n\nYou have Resistance to Force damage, and when you or a creature you can see within 30 feet of yourself is hit by an attack roll, you can take a Reaction and spend 2 or 3 Sorcery Points to reduce the damage: roll your Release die once for each point spent. You can use this Reaction a number of times equal to your Proficiency Bonus, and you regain all expended uses when you finish a Long Rest. While braced, you have a Climb Speed equal to your Speed, you can climb across ceilings with your hands free, and you take no damage from falling.\n\n**Off the field: Porter.** Your carrying capacity is doubled, and you can steady anything you carry or hold: it doesn't spill, slosh or swing, however you move."
     },
     {
      "level": 14,
-     "name": "Pin",
-     "text": "*Also at this level: On Purpose.*\n\nWhen you Release with 3 Pressure, the creature also makes a Strength saving throw against your Sorcerer spell save DC. On a failed save, it has the Restrained condition until the start of your next turn, pinned where it lies.\n\n**Feel the Load.** By touching a floor, beam, bridge, wall or vault, you know whether it will bear a given weight, and where it's weakest."
+     "name": "Feel the Load",
+     "text": "*Also at this level: Burst.*\n\n**Off the field.** By touching a floor, beam, bridge, wall or vault, you know whether it will bear a given weight, and where it's weakest."
     },
     {
      "level": 18,
      "name": "Shockwave",
-     "text": "This is your Detonation (The Plane Coming Through). Once per Long Rest, when you Overflow on purpose, you can make it a 30-foot Emanation, and each creature that fails its saving throw is also pushed up to 10 feet straight away from you and has the Prone condition. You can instead give any of those creatures the Restrained condition until the start of your next turn, as with Pin."
+     "text": "This is your Detonation (The Plane Coming Through). Once per Long Rest, when you Burst, you can make it a 30-foot Emanation, and each creature that fails its saving throw is also pushed up to 10 feet straight away from you and has the Prone condition. You can instead give any of those creatures the Restrained condition until the start of your next turn, pinned where it lies."
     }
    ]
   },
@@ -476,7 +471,7 @@
    "name": "Light Origin",
    "book": "Euphonia: The Classes",
    "place": "appendix",
-   "lead": "",
+   "lead": "The origin most often taken for holiness, though the plane of light has no opinion about God and shines as bright through a heretic as through a nun. *From the record:* the church's question, saint, fraud or witch; the mosque's, *karama* or a jinn's trick; Timkat at Gondar; Mirk Monday, 1652.",
    "features": [
     {
      "level": 3,
@@ -516,12 +511,12 @@
     {
      "level": 3,
      "name": "The Mark",
-     "text": "As a Bonus Action, you can make your mark shed Bright Light in a 20-foot radius and Dim Light for an additional 20 feet, or stop it. While your Pressure is 3, it sheds Dim Light in a 5-foot radius whether you want it to or not."
+     "text": "As a Bonus Action, you can make your mark shed Bright Light in a 20-foot radius and Dim Light for an additional 20 feet, or stop it. When you're badly frightened, enraged or grieving (you or the DM can call it), it sheds Dim Light in a 5-foot radius whether you want it to or not."
     },
     {
      "level": 3,
      "name": "Illuminate",
-     "text": "When you Release, until the start of your next turn the creature sheds Dim Light in a 5-foot radius and can't benefit from the Invisible condition, and the next attack roll against it has Advantage. If you spent 2 or more Pressure, every attack roll against it has Advantage instead. If you spent 3 Pressure, it also makes a Constitution saving throw against your Sorcerer spell save DC. On a failed save, it has the Blinded condition until the start of your next turn."
+     "text": "When you Release, until the start of your next turn the creature sheds Dim Light in a 5-foot radius and can't benefit from the Invisible condition, and the next attack roll against it has Advantage."
     },
     {
      "level": 3,
@@ -531,17 +526,17 @@
     {
      "level": 6,
      "name": "Nothing Hidden",
-     "text": "*Also at this level: Discipline, and a d6 Release die (2d6 from Sorcerer level 8).*\n\nYou have Resistance to Radiant damage. While your Pressure is 1 or more, you can see creatures and objects that have the Invisible condition within 10 feet of yourself. Undead and Fiends have Disadvantage on the saving throw against Illuminate. While blazing, once on each of your turns you can teleport up to 30 feet to an unoccupied space you can see in Bright Light, spending that much movement: you go where the light goes.\n\n**Palimpsest.** By the light of your mark, you can read writing that has been scraped, washed or faded from a page, see a document's watermark and every correction under its ink and tell a new forgery from an old letter."
+     "text": "*Also at this level: a d6 Release die (2d6 from Sorcerer level 8).*\n\nYou have Resistance to Radiant damage, and you can see creatures and objects that have the Invisible condition within 10 feet of yourself. While blazing, once on each of your turns you can teleport up to 30 feet to an unoccupied space you can see in Bright Light, spending that much movement: you go where the light goes.\n\n**Off the field: Palimpsest.** By the light of your mark, you can read writing that has been scraped, washed or faded from a page, see a document's watermark and every correction under its ink and tell a new forgery from an old letter."
     },
     {
      "level": 14,
      "name": "Searing",
-     "text": "*Also at this level: On Purpose.*\n\nIlluminate's Blinded condition needs only 2 Pressure, not 3, and Radiant damage from your Sorcerer spells ignores Resistance.\n\n**The Halo.** When you let your mark shed Bright Light, the devout of any faith who see it take you for something holy until you give them reason not to. While the light lasts, you have Advantage on Charisma (Persuasion) checks to calm, sway or be believed by a crowd."
+     "text": "*Also at this level: Burst.*\n\nRadiant damage from your Sorcerer spells ignores Resistance.\n\n**Off the field: The Halo.** When you let your mark shed Bright Light, the devout of any faith who see it take you for something holy until you give them reason not to. While the light lasts, you have Advantage on Charisma (Persuasion) checks to calm, sway or be believed by a crowd."
     },
     {
      "level": 18,
      "name": "Dawn",
-     "text": "This is your Detonation (The Plane Coming Through). Once per Long Rest, when you Overflow on purpose, you can make it a 30-foot Emanation, and each creature that fails its saving throw is also lit as by an Illuminate of 3 Pressure (until the start of your next turn it sheds Dim Light in a 5-foot radius, can't benefit from the Invisible condition and every attack roll against it has Advantage) and has the Blinded condition until the start of your next turn."
+     "text": "This is your Detonation (The Plane Coming Through). Once per Long Rest, when you Burst, you can make it a 30-foot Emanation, and each creature that fails its saving throw is also lit: until the start of your next turn it sheds Dim Light in a 5-foot radius, can't benefit from the Invisible condition, every attack roll against it has Advantage, and it has the Blinded condition."
     }
    ]
   },
@@ -550,7 +545,7 @@
    "name": "Envoy Patron",
    "book": "Euphonia: The Classes",
    "place": "chapter",
-   "lead": "*Every Heaven Sends Its Messengers*\n\nYou have made a pact with an angel: a being of the tier that gods send when they want something done. In exchange for your service, you can call on that tier yourself. Your angels come in bursts. Each lands, does one errand and returns; it has a busy eternity ahead of it.\n\n> **The Envoy at a Glance**\n>\n> An Envoy calls a messenger of heaven into the fight for one errand at a time: to strike the creature you name, to stand guard over a friend, to tend the wounded or to carry word. Your turn is quick: call, cast and watch it work, since the angel acts on its errand by itself.\n>\n> Between fights you're a diplomat with a courier who remembers you, and you know how heaven's ranks address each other.",
+   "lead": "You have made a pact with an angel, a being of the tier that gods send when they want something done, and in exchange for your service you can call on that tier yourself. Your angels come in bursts: each lands, does one errand and returns, with a busy eternity ahead of it.\n\n*From the record:* the messengers of the Abrahamic scriptures (Hebrew *mal'akh*, Arabic *malak* and Greek *angelos* all mean \"messenger\"), John Dee's and Edward Kelley's angel conversations, and the Kabbalists. \"Angel\" here means the tier of being, not one faith's version of it.\n\n> **The Envoy at a Glance**\n>\n> **On your turn.** With a Bonus Action and a Pact Magic slot, you call an angel for one errand: to strike the creature you name, to stand guard over a friend, to tend the wounded or to carry word. The angel takes its turn right after yours and works its errand by itself. Calling it counts as your spell slot for the turn, so you can't also cast a spell with a slot on that turn. Each fight asks one question: which errand?\n>\n> **Off the field.** You're a go-between with a courier who remembers you: you know how heaven's ranks address each other, and courts want letters carried, protocol kept and promises witnessed.\n>\n> **To learn:** Moderate.",
    "features": [
     {
      "level": 3,
@@ -607,17 +602,17 @@
     {
      "level": 6,
      "name": "Messenger",
-     "text": "You always have *Sending* prepared. Once per Long Rest, you can cast it without a spell slot, and an angel bears the message.\n\n**Letters of Credence.** You were made to carry messages, and courts can tell. You know the protocol of any court or household you enter: precedence, titles, forms of address, which door to use and when to kneel. In addition, anyone who reads a letter you wrote and signed knows whether you believed it when you wrote it."
+     "text": "You always have *Sending* prepared. Once per Long Rest, you can cast it without a spell slot, and an angel bears the message.\n\n**Off the field: Letters of Credence.** You were made to carry messages, and courts can tell. You know the protocol of any court or household you enter: precedence, titles, forms of address, which door to use and when to kneel. In addition, anyone who reads a letter you wrote and signed knows whether you believed it when you wrote it."
     },
     {
      "level": 10,
      "name": "Greater Angels",
-     "text": "Your angels are greater angels: use the Angel table's level 10 row. In addition, when the creature a Strike angel is attacking drops to 0 Hit Points, you can name another (no action required); the angel still departs at the end of its second turn. An angel whose only errand is Guard has Resistance to all damage.\n\n**Stranger at the Door.** The oldest hospitality stories are about angels at the door. Households that keep the old laws of hospitality (most of them, across the Abrahamic world and well beyond) give you food and a bed for a night without asking payment. When you accept a host's food or bed, you can ask the DM whether your host means you harm under their roof, and the DM answers truthfully."
+     "text": "Your angels are greater angels: use the Angel table's level 10 row. In addition, when the creature a Strike angel is attacking drops to 0 Hit Points, you can name another (no action required); the angel still departs at the end of its second turn. An angel whose only errand is Guard has Resistance to all damage.\n\n**Off the field: Stranger at the Door.** The oldest hospitality stories are about angels at the door. Households that keep the old laws of hospitality (most of them, across the Abrahamic world and well beyond) give you food and a bed for a night without asking payment. When you accept a host's food or bed, you can ask the DM whether your host means you harm under their roof, and the DM answers truthfully."
     },
     {
      "level": 14,
      "name": "Archangel",
-     "text": "When you call an angel, expending the slot as usual, you can call an archangel instead (the Angel table's archangel row). It takes both the Strike and Guard errands at once (name a creature for each when you call it), departing only when it drops to 0 Hit Points or after 1 minute. It uses Multiattack as a Strike angel and Intercede as a Guard angel. When its Strike target drops, you name a new one (no action required).\n\nWhen it arrives, each creature of your choice within 30 feet of it must succeed on a Wisdom saving throw against your spell save DC or have the Prone condition and be Frightened of the archangel until the end of that creature's next turn.\n\nOnce you use this feature, you can't use it again until you finish a Long Rest.\n\n**Visitation.** Once every 7 days, you can call your archangel for a visitation, not a fight: it appears for 1 minute, takes no errand and harms no one, and every creature within 1 mile that can see it knows a messenger of the highest rank has come. Crowds kneel, riots stop and a wedding or a funeral is remembered for a hundred years. A visitation costs no spell slot and doesn't use your Archangel.\n\n**Call on the Ladder.** You can call on the ladder the angels climb between the heavens and the world. Once per Long Rest, you can cast *Plane Shift* without a spell slot or Material components, with these changes: it affects only you and willing creatures, and you arrive where you choose within 1 mile of a place you have seen on that plane.\n\n> **Playing an Envoy**\n>\n> Each fight asks one question: which errand? Ask it out loud, and let the table weigh in. The angel is something your enemies have to deal with. The DM plays it, and you give it a name and a way of carrying itself: impatient, formal, kind to children.\n>\n> Your pact makes you a go-between as well. Courts want letters carried, protocol kept and promises witnessed by something nobody dares lie in front of.\n>\n> **A way in.** A Kabbalist in Salonica writes that your name came to him in a dream, with a message he won't put on paper."
+     "text": "When you call an angel, expending the slot as usual, you can call an archangel instead (the Angel table's archangel row). It takes both the Strike and Guard errands at once (name a creature for each when you call it), departing only when it drops to 0 Hit Points or after 1 minute. It uses Multiattack as a Strike angel and Intercede as a Guard angel. When its Strike target drops, you name a new one (no action required).\n\nWhen it arrives, each creature of your choice within 30 feet of it must succeed on a Wisdom saving throw against your spell save DC or have the Prone condition and be Frightened of the archangel until the end of that creature's next turn.\n\nOnce you use this feature, you can't use it again until you finish a Long Rest.\n\n**Off the field: Visitation.** Once every 7 days, you can call your archangel for a visitation, not a fight: it appears for 1 minute, takes no errand and harms no one, and every creature within 1 mile that can see it knows a messenger of the highest rank has come. Crowds kneel, riots stop and a wedding or a funeral is remembered for a hundred years. A visitation costs no spell slot and doesn't use your Archangel.\n\n**Call on the Ladder.** You can call on the ladder the angels climb between the heavens and the world. Once per Long Rest, you can cast *Plane Shift* without a spell slot or Material components, with these changes: it affects only you and willing creatures, and you arrive where you choose within 1 mile of a place you have seen on that plane."
     }
    ]
   },
@@ -626,7 +621,7 @@
    "name": "Geomancer",
    "book": "Euphonia: The Classes",
    "place": "chapter",
-   "lead": "*The Geometry Underneath Everything Is Yours*\n\n> **The Geomancer at a Glance**\n>\n> You draw figures on the world, and the world obeys them. A Geomancer changes which way is down and where a creature can go: the archer on the wall goes sideways off it, the brute coming for you can't step out of a circle, a friend walks up the side of the palazzo.\n>\n> In a fight a spell leaves your hands while your foot draws in the dust. Each figure does one fixed thing, so your turn is quick to say and easy for the table to follow.",
+   "lead": "You draw figures on the world, and the world obeys them: the archer on the wall goes sideways off it, and the brute coming for you can't step out of a circle. You are the Hermetic scholar who does by figure and rule what the Danae (*Life on the Border*) do by instinct.\n\n*From the record:* Hermetic geometry (\"as above, so below\"), Huygens' clock that keeps time by a falling weight, Kepler's nested solids, and the Children of the Emerald Tablet, Europe's licensed Hermetic wizards.\n\n> **The Geomancer at a Glance**\n>\n> **On your turn.** A spell leaves your hands while your foot draws in the dust: a Figure is a Bonus Action. Each Figure does one fixed thing, with fixed distances and no damage roll, so your turn is quick to say and easy for the table to follow. Lend your figures to your friends: a Square turned on its side sends the rogue up a wall and over the roofs for a minute.\n>\n> **Off the field.** The geometry under things shows itself to you: the hidden room in a floor plan, the mason's mark, the error in a surveyor's map.\n>\n> **To learn:** Light.",
    "features": [
     {
      "level": 3,
@@ -671,27 +666,27 @@
     {
      "level": 3,
      "name": "Shop Talk",
-     "text": "You gain proficiency with one of the following tools of your choice: Cartographer's Tools, Mason's Tools or Navigator's Tools. In addition, surveyors, instrument-makers, tilers and astronomers anywhere in the world recognize you as one of theirs: given an hour among them, you can borrow a bench and an instrument, and hear who is measuring what, and for whom. You also know the sixteen figures of sand divination well enough to cast a chart for a paying client. It has no magical effect."
+     "text": "You gain proficiency with one of the following tools of your choice: Cartographer's Tools, Mason's Tools or Navigator's Tools.\n\n**Off the field.** Surveyors, instrument-makers, tilers and astronomers anywhere in the world recognize you as one of theirs: given an hour among them, you can borrow a bench and an instrument, and hear who is measuring what, and for whom. You also know the sixteen figures of sand divination well enough to cast a chart for a paying client. It has no magical effect."
     },
     {
      "level": 3,
      "name": "Figures",
-     "text": "As a Bonus Action, you inscribe a Figure you know on a surface you can see within 60 feet of yourself: a floor, a wall, a ceiling or the ground. You can inscribe Figures a number of times equal to your Intelligence modifier (minimum of once), and you regain all expended uses when you finish a Short or Long Rest.\n\nA Figure is a ruled line of light, visible to anyone who can see its surface, and it is magical. It affects only the creatures you choose when you inscribe it, and it does exactly what its rule says: its distances are fixed and its damage isn't rolled. Most Figures act once and fade; a Circle stays, and you can have only one Circle at a time. When a Figure calls for a saving throw, the DC equals your spell save DC.\n\nYou know the Square. You learn the Circle at Wizard level 6 and the Vesica Piscis at Wizard level 10.\n\n**Square**\n-\n- You inscribe the Square on the surface under one creature you can see that is on that surface, filling its space. When you inscribe it, name one of the Square's edges as down.\n- An unwilling creature makes a Strength saving throw. On a failed save, it falls 10 feet toward that edge. This is forced movement, and it stops early if the creature meets another creature or a solid surface. The creature then has the Prone condition and takes Bludgeoning damage equal to your Intelligence modifier. If it ends this movement with nothing to support it, it then falls normally.\n- A willing creature doesn't fall. Instead, for 1 minute, it can walk on walls and ceilings as if they were floors. If the minute ends while it's on a wall or a ceiling, it falls."
+     "text": "As a Bonus Action, you inscribe a Figure you know on a surface you can see within 60 feet of yourself: a floor, a wall, a ceiling or the ground. You can inscribe Figures a number of times equal to your Intelligence modifier (minimum of once), and you regain all expended uses when you finish a Short or Long Rest.\n\nA Figure is a ruled line of light, visible to anyone who can see its surface, and it is magical. It affects only the creatures you choose when you inscribe it, and it does exactly what its rule says: its distances are fixed and its damage isn't rolled. Most Figures act once and fade; a Circle stays, and you can have only one Circle at a time. When a Figure calls for a saving throw, the DC equals your spell save DC.\n\nYou know the Square. You learn the Circle at Wizard level 6 and the Vesica Piscis at Wizard level 10.\n\n**Square**\n- You inscribe the Square on the surface under one creature you can see that is on that surface, filling its space. When you inscribe it, name one of the Square's edges as down.\n- An unwilling creature makes a Strength saving throw. On a failed save, it falls 10 feet toward that edge. This is forced movement, and it stops early if the creature meets another creature or a solid surface. The creature then has the Prone condition and takes Bludgeoning damage equal to your Intelligence modifier. If it ends this movement with nothing to support it, it then falls normally.\n- A willing creature doesn't fall. Instead, for 1 minute, it can walk on walls and ceilings as if they were floors. If the minute ends while it's on a wall or a ceiling, it falls."
     },
     {
      "level": 6,
      "name": "The Compass Circle",
-     "text": "You learn another Figure:\n\n**Circle**\n-\n- You inscribe the Circle around the space of one creature you can see within 60 feet of yourself. The Circle's space extends 10 feet up from the surface. It lasts for 1 minute, until the creature leaves it or until you inscribe another Circle.\n- When the creature tries to leave the Circle's space by its own movement, it makes a Wisdom saving throw. On a failed save, it is back in the space it left, the movement it spent is lost and it can't try to leave again until its next turn. On a successful save, it leaves, and the Circle fades.\n- If the creature teleports or another effect moves it out of the Circle, the Circle fades.\n- A creature inside your Circle that fails its saving throw against your Square doesn't fall: it has the Prone condition and takes the damage where it stands, and the Circle doesn't fade.\n\n**Squaring the Map.** Given an hour at a vantage point, you can draw an accurate map of everything you can see, its distances true to within a yard in a hundred. By the sun or the stars you can find your latitude, and with a clock you trust, your longitude, which no navy can yet do. In addition, after 10 minutes of pacing a building, you know whether its inside and outside measurements disagree, and roughly where: a hollow wall, a sealed room, a stair that isn't on the plan."
+     "text": "You learn another Figure:\n\n**Circle**\n-\n- You inscribe the Circle around the space of one creature you can see within 60 feet of yourself. The Circle's space extends 10 feet up from the surface. It lasts for 1 minute, until the creature leaves it or until you inscribe another Circle.\n- When the creature tries to leave the Circle's space by its own movement, it makes a Wisdom saving throw. On a failed save, it is back in the space it left, the movement it spent is lost and it can't try to leave again until its next turn. On a successful save, it leaves, and the Circle fades.\n- If the creature teleports or another effect moves it out of the Circle, the Circle fades.\n- A creature inside your Circle that fails its saving throw against your Square doesn't fall: it has the Prone condition and takes the damage where it stands, and the Circle doesn't fade.\n\n**Off the field: Squaring the Map.** Given an hour at a vantage point, you can draw an accurate map of everything you can see, its distances true to within a yard in a hundred. By the sun or the stars you can find your latitude, and with a clock you trust, your longitude, which no navy can yet do. In addition, after 10 minutes of pacing a building, you know whether its inside and outside measurements disagree, and roughly where: a hollow wall, a sealed room, a stair that isn't on the plan."
     },
     {
      "level": 10,
      "name": "The Vesica Piscis",
-     "text": "You learn another Figure:\n\n**Vesica Piscis**\n-\n- Inscribing the Vesica Piscis expends two uses of your Figures.\n- The Figure fills a 15-foot Cube that rests on the inscribed surface. Each creature you choose in it is caught in one of its two hours, your choice for each:\n    - *The slow hour.* The creature makes a Wisdom saving throw. On a failed save, until the start of your next turn, its Speed is halved, it can't take Reactions and on its turn it can take either an action or a Bonus Action, not both.\n    - *The quick hour.* A willing creature can immediately move up to half its Speed without provoking Opportunity Attacks.\n\n**Figure Within Figure.** When you inscribe your Square on a creature inside your Circle, you can expend two more uses of your Figures to draw the one figure inside the other. If you do and the creature fails its saving throw, the Circle holds it harder: as well as the Prone condition and the damage, it has the Incapacitated condition and its Speed is 0 until the start of your next turn.\n\n**Ephemeris.** With a day's work and paper, you can compute the sky for any date and place: eclipses, the moon's phase, sunrise and sunset, the tides at a known port, the auspicious and inauspicious hours by any court's reckoning and the length of a shadow at noon. In a contest of calendars, you're right to the minute."
+     "text": "You learn another Figure:\n\n**Vesica Piscis**\n-\n- Inscribing the Vesica Piscis expends two uses of your Figures.\n- The Figure fills a 15-foot Cube that rests on the inscribed surface. Each creature you choose in it is caught in one of its two hours, your choice for each:\n    - *The slow hour.* The creature makes a Wisdom saving throw. On a failed save, until the start of your next turn, its Speed is halved, it can't take Reactions and on its turn it can take either an action or a Bonus Action, not both.\n    - *The quick hour.* A willing creature can immediately move up to half its Speed without provoking Opportunity Attacks.\n\n**Figure Within Figure.** When you inscribe your Square on a creature inside your Circle, you can expend two more uses of your Figures to draw the one figure inside the other. If you do and the creature fails its saving throw, the Circle holds it harder: as well as the Prone condition and the damage, it has the Incapacitated condition and its Speed is 0 until the start of your next turn.\n\n**Off the field: Ephemeris.** With a day's work and paper, you can compute the sky for any date and place: eclipses, the moon's phase, sunrise and sunset, the tides at a known port, the auspicious and inauspicious hours by any court's reckoning and the length of a shadow at noon. In a contest of calendars, you're right to the minute."
     },
     {
      "level": 14,
      "name": "The Nested Spheres",
-     "text": "At the start of your turn (no action required), you can stand inside the Nested Spheres. When this turn ends, you take another turn immediately. During the second turn, you can't expend a spell slot. Other creatures can take Reactions normally during both turns. An effect that lasts until the start or the end of your turn counts each of the two turns. The Figure fades when the second turn ends.\n\nUsing this feature doesn't expend a use of your Figures. Once you use it, you can't use it again until you finish a Long Rest.\n\n**Wrong Angles.** You can see where the world's geometry has been bent. When you enter a place, or as a Bonus Action, you can ask the DM whether any place within 60 feet of you is thin ground (*Life on the Border*), and whether magic has altered the shape of a place you can see within the last day: a Figure, a Danae's warp, a teleportation circle, a passage opened through a wall. The DM answers truthfully.\n\n> **Playing a Geomancer**\n>\n> A loop of string makes a good square, and a ring a good circle. A figure holds only what it was drawn for, so let the table see its edges.\n>\n> Lend your figures to your friends. A square turned on its side sends the rogue up a wall and over the roofs for a minute, and a chase can turn on that.\n>\n> Between fights the geometry under things shows itself to you: the hidden room in a floor plan, the mason's mark, the error in a surveyor's map.\n>\n> **A way in.** The survey of the new quarter is wrong in a way only a Geomancer could have made it wrong, and the city wants to know which one."
+     "text": "At the start of your turn (no action required), you can stand inside the Nested Spheres. When this turn ends, you take another turn immediately. During the second turn, you can't expend a spell slot. Other creatures can take Reactions normally during both turns. An effect that lasts until the start or the end of your turn counts each of the two turns. The Figure fades when the second turn ends.\n\nUsing this feature doesn't expend a use of your Figures. Once you use it, you can't use it again until you finish a Long Rest.\n\n**Off the field: Wrong Angles.** You can see where the world's geometry has been bent. When you enter a place, or as a Bonus Action, you can ask the DM whether any place within 60 feet of you is thin ground (*Life on the Border*), and whether magic has altered the shape of a place you can see within the last day: a Figure, a Danae's warp (a fold in space and season; *Life on the Border*, Danae), a teleportation circle, a passage opened through a wall. The DM answers truthfully."
     }
    ]
   },

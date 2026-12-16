@@ -1,11 +1,11 @@
 {
  "provenance": {
   "source": "Euphonia.md",
-  "sha256": "1e576b3075ea33438a1ea6d5c78ee568ae441da594459c7b2296838f8bd0e338",
-  "tag": "release-2026-12-15",
-  "commit": "f4638d16f77d898ad6479639172bb01e815c8dbc",
+  "sha256": "b802b05fc71bd910701b76774d4c7659159dcab9d1b871873fdb022c24ee36d8",
+  "tag": "release-2026-12-16c",
+  "commit": "07f252bbbd0b557124d00294381afd1c5c2c4d8e",
   "exporter": "class-kit/site_export.py",
-  "exporter_version": 48,
+  "exporter_version": 49,
   "rules": {
    "banned": [
     "eladrin",
@@ -2721,16 +2721,13 @@
        "Deception",
        "Insight"
       ],
-      "Courtier accomplishment 2": [
-       "History",
-       "Religion"
-      ],
       "Human Skillful": [
        "Stealth"
       ],
       "feat Versatile (Human)": [
        "Intimidation",
-       "Arcana"
+       "Arcana",
+       "Investigation"
       ]
      },
      "tools": {
@@ -2744,9 +2741,6 @@
        "Musical Instrument (Flute)",
        "Musical Instrument (Lute)",
        "Musical Instrument (Dulcimer)"
-      ],
-      "feat Versatile (Human)": [
-       "Calligrapher’s Supplies"
       ],
       "tools Courtier accomplishment 4": [
        "Painter’s Supplies"
@@ -2786,7 +2780,7 @@
      "expertise": {
       "Courtier 2 Expertise": [
        "Performance",
-       "History"
+       "Persuasion"
       ]
      },
      "options": {
@@ -2799,7 +2793,7 @@
         "art": "Society"
        },
        {
-        "name": "The Library",
+        "name": "Correspondence",
         "art": "Letters"
        },
        {
@@ -3222,7 +3216,7 @@
     "class": "Sorcerer",
     "line": "A Catanese fortune-teller under Etna who knows every path on the mountain, whose power is the mountain coming through, and who means to get the villages out before it does.",
     "scene": "At the fair under the Benedictines' wall she is reading a farmer's palm for two grani when the cup of wine on her table shivers. Nobody else notices. She stops talking in the middle of his future, puts both hands flat on the lava flagstones, and says, quite quietly, \"Not this year. Next spring. North of Nicolosi.\" Then she remembers who she is supposed to be, and charges him double.",
-    "play": "Your power builds like the mountain's; you harden into stone where nothing moves you, then let it out and bury your foe.",
+    "play": "You harden into stone where nothing moves you, and every turn you let a little of the mountain out to slow your foe.",
     "class_note": "Has a raw force coming through them that builds until it's let out.",
     "traits": [
      "power",
@@ -3233,14 +3227,14 @@
     "sheet": "/euphonia/sheets/show_earth_origin.html",
     "signature": {
      "name": "Release",
-     "line": "Stone and fire let out on one foe, burying it where it stands.",
+     "line": "Stone and fire let out on one foe, slowing it where it stands.",
      "uses": 1,
      "per": "turn"
     },
     "turn": [
-     "Initiative: the Pressure rises; Bonus Action: Bedrock, the stance that hardens her into the mountain",
+     "Bonus Action: Bedrock, the stance that hardens her into the mountain",
      "Action: Fire Bolt or Sorcerous Burst; or Earth's own spells",
-     "Release: all the Pressure into one creature, and Bury drops its Speed or knocks it Prone",
+     "Release: one Release die on a creature her spell hurt, and Bury slows it",
      "Reaction: Shield"
     ],
     "level3": {
@@ -6290,7 +6284,7 @@
     "class": "Sorcerer",
     "line": "A boatman's widow of Istanbul whose ice never melts, who sells it by the block to the sherbet-sellers and the palace, cheaper than the snow-carriers.",
     "scene": "A cellar by the Spice Bazaar in August, the street outside white with heat. A woman in a quilted coat sits on an overturned basket among sacks of straw, with her hands flat on a cask of water, and her breath fogs. The cask creaks, then cracks, and when she lifts the lid it is a single block of clear ice. Up the steps, a confectioner's boy from the palace is already waiting with a mule and a purse, and behind him, less patient, two men from the snow-carriers' guild.",
-    "play": "Your power builds every turn; you skin yourself in rime, and your release stops a foe where it stands.",
+    "play": "You skin yourself in rime, and every turn your release slows a foe and stops its reactions.",
     "class_note": "Has a raw force coming through them that builds until it's let out.",
     "traits": [
      "power",
@@ -6301,14 +6295,14 @@
     "sheet": "/euphonia/sheets/people_buzcu_ayse.html",
     "signature": {
      "name": "Release",
-     "line": "The cold that builds in her hands, let out at once: whatever it touches stops.",
+     "line": "The cold in her hands, let out on one foe: whatever it touches slows.",
      "uses": 1,
      "per": "turn"
     },
     "turn": [
      "Initiative: Alert; Rime, the stance, as a Bonus Action",
-     "Action: Ray of Frost, holding the Release",
-     "Next turn: Release on whoever is about to run (Freeze)",
+     "Action: Ray of Frost",
+     "Release: on whoever is about to run (Freeze)",
      "Reaction: Shield"
     ],
     "level3": {
@@ -7695,7 +7689,7 @@
     "class": "Sorcerer",
     "line": "A vintner's daughter of Kitzingen on the Main whose egg stall went up in flames, waiting on the prince-bishop's answer.",
     "scene": "Market day by the Main bridge at Kitzingen. A girl of sixteen holds a basket of eggs very still while a burgher's wife counts out her coins one at a time, slowly, as if to make a point. The girl's face doesn't change. The eggs in the basket begin, very faintly, to tick. At the edge of the market a man in a canon's black coat, with a bucket of water at his feet, writes something down.",
-    "play": "Your power builds every turn; you wreathe yourself in fire and let it out on one foe, where it catches and burns.",
+    "play": "You wreathe yourself in fire, and every turn you let a little out on one foe, where it catches and burns.",
     "class_note": "Has a raw force coming through them that builds until it's let out.",
     "traits": [
      "power",
@@ -7711,9 +7705,9 @@
      "per": "turn"
     },
     "turn": [
-     "Initiative: the Pressure rises; Bonus Action: Wreathed, the stance that burns whoever touches her",
+     "Bonus Action: Wreathed, the stance that burns whoever touches her",
      "Action: Fire Bolt, or Scorching Ray",
-     "Release: all the Pressure into one creature, and Kindle sets it burning down turn by turn",
+     "Release: a burn die on a creature her spell hurt, and Kindle sets it burning",
      "Reaction: Shield"
     ],
     "level3": {
@@ -7895,10 +7889,6 @@
        "Insight",
        "Intimidation"
       ],
-      "Courtier accomplishment 2": [
-       "Arcana",
-       "Nature"
-      ],
       "Human Skillful": [
        "Animal Handling"
       ],
@@ -7935,6 +7925,10 @@
       "standard": [
        "Italian",
        "Latin"
+      ],
+      "Courtier accomplishment 2": [
+       "French",
+       "Portuguese"
       ]
      },
      "styles": {
@@ -7959,7 +7953,7 @@
         "art": "Society"
        },
        {
-        "name": "The Library",
+        "name": "Tongues",
         "art": "Letters"
        },
        {
@@ -9333,7 +9327,7 @@
     "class": "Sorcerer",
     "line": "An Armenian porter of the Istanbul quays with a push in him nobody can see.",
     "scene": "The bronze culverin is coming off the cart wrong, and six hamals are under it when the rope parts. It stops. It hangs a yard above them with nothing holding it, and on the quay their kâhya, who hasn't moved, says in Armenian, \"Out, then,\" and when they are out he lets it down onto the cradle as gently as a basket of eggs. The Venetian spy on the next pier writes very fast.",
-    "play": "Your power builds every turn; you brace inside your own push, and your release shoves a foe off the quay.",
+    "play": "You brace inside your own push, and every turn your release shoves a foe straight back.",
     "class_note": "Has a raw force coming through them that builds until it's let out.",
     "traits": [
      "power",
@@ -9349,9 +9343,9 @@
      "per": "turn"
     },
     "turn": [
-     "Initiative: the Pressure rises; Bonus Action: Equal and Opposite, the stance that braces him inside his own push",
+     "Bonus Action: Equal and Opposite, the stance that braces him inside his own push",
      "Action: Magic Missile, or Sorcerous Burst",
-     "Release: all the Pressure into one creature, and Impressed Force shoves it back and down, or throws him clear",
+     "Release: one Release die on a creature his spell hurt, and Impressed Force shoves it back, or throws him clear",
      "Reaction: Shield"
     ],
     "level3": {
@@ -12267,7 +12261,7 @@
     "class": "Sorcerer",
     "line": "A beata of Lima, a chandler's daughter by a Quechua mother, whose light comes from inside her and whom the Holy Office watches.",
     "scene": "The notary of the Holy Office brings her the letter at dusk, as he always does, and stands with his back to her, as he always does, so he can say afterward that he didn't see. She takes off her veil. The gold comes up in her eyes, and the scraped-away lines come up out of the paper underneath the ones a forger wrote over them, and she reads him the name that was there first. It is his superior's.",
-    "play": "Your power builds every turn; what you light can't hide, and your friends see it clearly.",
+    "play": "Every turn you light up a foe: it can't hide, and your friends see it clearly.",
     "class_note": "Has a raw force coming through them that builds until it's let out.",
     "traits": [
      "power",
@@ -12283,9 +12277,9 @@
      "per": "turn"
     },
     "turn": [
-     "Initiative: the Pressure rises; Bonus Action: Blaze, the stance that turns the glare on whoever hits her",
+     "Bonus Action: Blaze, the stance that turns the glare on whoever hits her",
      "Action: Guiding Bolt (Seeking Spell rerolls a miss), or Sorcerous Burst",
-     "Release: all the Pressure into one creature, and Illuminate lights it up for every attack against it",
+     "Release: one Release die on a creature her spell hurt, and Illuminate lights it for the next attack",
      "Reaction: Shield"
     ],
     "level3": {
@@ -14466,6 +14460,9 @@
        "Longbow"
       ]
      },
+     "notes": {
+      "Courtier accomplishment 2": "the household of the Mughal viceroy of the Deccan"
+     },
      "languages": {
       "Common": [
        "Rajasthani"
@@ -14496,7 +14493,7 @@
         "name": "Horse and Bow"
        },
        {
-        "name": "The Hunt",
+        "name": "Patronage",
         "art": "Society"
        },
        {
@@ -17290,6 +17287,9 @@
       ],
       "feat Versatile (Human)": [
        "Cook’s Utensils"
+      ],
+      "tools Courtier accomplishment 2": [
+       "Potter’s Tools"
       ]
      },
      "mastery": {
@@ -17310,9 +17310,6 @@
        "Portuguese",
        "Dutch"
       ]
-     },
-     "notes": {
-      "Courtier accomplishment 2": "the palm-wine tappers of the province, who sell to her first"
      },
      "spells": {
       "Courtier accomplishment 3": [
@@ -17344,8 +17341,7 @@
         "art": "Letters"
        },
        {
-        "name": "Patronage",
-        "art": "Muses"
+        "name": "An Instrument of Your Art"
        },
        {
         "name": "A Secret"
@@ -19296,7 +19292,7 @@
     "class": "Sorcerer",
     "line": "An Omani captain with the storm in his blood, raiding the Portuguese down the Swahili coast.",
     "scene": "Off Mombasa, with Fort Jesus's guns run out and the Portuguese galleon closing, the wind drops dead and every man on the dhow looks aft at the captain. His hair is standing up. The compass on the binnacle is pointing at him. He says, in a voice they hear from the bow, \"Hold on to something,\" and the sky over the galleon goes white.",
-    "play": "Your power builds every turn like weather; you call lightning on the enemy deck and let it all out on the one who matters.",
+    "play": "You call lightning on the enemy deck, and every turn you let a little of the storm out on the one who matters.",
     "class_note": "Has a raw force coming through them that builds until it's let out.",
     "traits": [
      "power",
@@ -19307,14 +19303,14 @@
     "sheet": "/euphonia/sheets/cover_storm_captain.html",
     "signature": {
      "name": "Release",
-     "line": "The storm built up inside him, let out on one foe and forking to more.",
+     "line": "The storm in him let out on one foe, on top of his spell.",
      "uses": 1,
      "per": "turn"
     },
     "turn": [
-     "Initiative: the Pressure rises where the crew can see it; Bonus Action: Stormcharged, the stance that makes him fast and hard to catch",
+     "Bonus Action: Stormcharged, the stance that makes him fast and hard to catch",
      "Action: Shocking Grasp or Sorcerous Burst",
-     "Release: all the Pressure into one creature, and Forked Strike carries part of it to others nearby",
+     "Release: one Release die on a creature his spell hurt, once a turn",
      "Reaction: Shield"
     ],
     "level3": {
@@ -21154,9 +21150,9 @@
     "name": "Sir Jasper Kellaway",
     "region": "Europe",
     "class": "Sorcerer",
-    "line": "An English knight with a license, a gauge on his chest and a clerk who writes down where he sleeps.",
+    "line": "An English knight with a license, a stipend and a clerk who writes down where he sleeps.",
     "scene": "The bravo's blade is an inch from Ned's throat when the lanterns along the fondamenta all lean toward the masked Englishman at once. He says, \"Oh, damn,\" in the tone of a man who has spilled wine on a host's carpet, and the bravo's cloak catches, and keeps catching, and the bravo goes into the canal on his own, which everyone agrees was the sensible thing to do.",
-    "play": "Your power builds every turn; you wreathe yourself in fire and let it out on one foe, where it catches and burns.",
+    "play": "You wreathe yourself in fire, and every turn you let a little out on one foe, where it catches and burns.",
     "class_note": "Has a raw force coming through them that builds until it's let out.",
     "traits": [
      "power",
@@ -21172,9 +21168,9 @@
      "per": "turn"
     },
     "turn": [
-     "Initiative: the Pressure rises; Bonus Action: Wreathed, the stance that burns whoever touches him",
+     "Bonus Action: Wreathed, the stance that burns whoever touches him",
      "Action: Scorching Ray, or Fire Bolt",
-     "Release: all the Pressure into one creature, and Kindle sets it burning down turn by turn",
+     "Release: a burn die on a creature his spell hurt, and Kindle sets it burning",
      "Reaction: Shield"
     ],
     "level3": {
@@ -21770,7 +21766,7 @@
     "class": "Sorcerer",
     "line": "A Polish noble riding to the royal election with frost on his breath in July.",
     "scene": "Three men are waiting for him at the inn: a Frenchman with a pension, a Swede with a license, and a Mutapan factor with a brass lamp that is warm to the touch. Stanisław sits down on the bench by the stove, which frosts over under him, and puts his hands out to the fire, which leans away. \"Gentlemen,\" he says. \"Which of you has come to buy me, and which of you has brought the lamp?\"",
-    "play": "Your power builds every turn; you skin yourself in rime, and your release stops a foe dead in its tracks.",
+    "play": "You skin yourself in rime, and every turn your release slows a foe and stops its reactions.",
     "class_note": "Has a raw force coming through them that builds until it's let out.",
     "traits": [
      "power",
@@ -21786,9 +21782,9 @@
      "per": "turn"
     },
     "turn": [
-     "Initiative: the Pressure rises; Bonus Action: Rime, the stance that skins him in frost",
+     "Bonus Action: Rime, the stance that skins him in frost",
      "Action: Ice Knife, or Ray of Frost",
-     "Release: all the Pressure into one creature, and Freeze slows it and takes its Reaction",
+     "Release: one Release die on a creature his spell hurt, and Freeze slows it and takes its Reaction",
      "Reaction: Shield"
     ],
     "level3": {
@@ -22249,6 +22245,9 @@
       "feat Entertainer": [
        "Musical Instrument (Flute)",
        "Musical Instrument (Horn)"
+      ],
+      "tools Courtier accomplishment 4": [
+       "Woodcarver’s Tools"
       ]
      },
      "originFeats": {
@@ -22309,13 +22308,9 @@
         "name": "A Secret"
        },
        {
-        "name": "Patronage",
-        "art": "Muses"
+        "name": "An Instrument of Your Art"
        }
       ]
-     },
-     "notes": {
-      "Courtier accomplishment 4": "the ariʻi of Opoa, keepers of ʻOro's marae"
      }
     }
    },

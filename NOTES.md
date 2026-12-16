@@ -4102,3 +4102,33 @@ what the character builder's rules do (3,271 effects recorded).
 them in the Companion; it now holds the Gauge to every Sorcerer origin in the
 item's own book. The class menus lose their Companion group, and the welcome's
 moment drops whichever book it is quoted from, not only *The Setting*.
+
+### 7.14.28 — The classes on one template
+
+**The book's release-2026-12-16c, its version 0.1.3.** The eight class
+chapters are trimmed to one template, so *The Classes* is 222 pages, from
+254, and *The World* 191, from 160. *The DM's Book* is 42 pages, from 37,
+*A First Look* 52, from 57, and *The Player's Book* 110, from 109. Six covers
+and sizes are new, read from the PDFs on Drive. The borders are redrawn with
+the same geometry.
+
+**The Courtier keeps its accomplishments.** The template moved them out of
+their feature into a section of their own, which the export dropped. The
+builder would have offered no accomplishment at all. The export (v49) now
+carries the section, and the builder reads all 19 from it. Four of the
+Reading's Courtiers had their accomplishments changed without the picks the
+new ones need. The book now has them, and Tetua carves her own drums.
+
+**The Revelator's paths prepare their spells again.** Their tables gained a
+Revelation column, and both the book's reader and the builder took only a
+table whose last column was spells. The builder had also been dropping the
+tables the export gives it, and getting by on the text. It now keeps them, so
+it reads every table, the Revelation column too. One rule the builder reads
+changed: Everything Is Next Door comes at level 7, not 3 (3,271 effects
+recorded).
+
+**Three more shapes from the template read right:** the Physician's subclass
+feature naming only its own five, a Revelation named before "(Bridge Spells
+table)", and Shop Talk's choice with "Off the field" after it. The builder
+gate no longer checks the Pressure Gauge, which left the book, or the two
+attunement forms only it used.

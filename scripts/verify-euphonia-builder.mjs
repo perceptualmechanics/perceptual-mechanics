@@ -201,11 +201,13 @@ export function verifyEuphoniaBuilder({ engine = defaultEngine, srd = read('srd'
   // your choice"); so is a list a paragraph made in play leads ("When you
   // cast Find Familiar, … the following benefits. **Aerial or Aquatic.** …
   // a Fly Speed or a Swim Speed (your choice)"). One that refuses a choice
-  // ("can't choose to fail", "don't choose sides") asks none.
+  // ("can't choose to fail", "don't choose sides") asks none. A sentence's
+  // run-in labels go before it's read, however many lead it ("**Off the
+  // field.** *Signal Shell.* Out of a fight, …", the class template's).
   const sentencesOf = text => {
     let framed = false;
     return text.replace(/^>.*$/gm, '').replace(/^\|.*\|$/gm, '').replace(/\n(?=- )/g, ' ').split(/\n{2,}/).filter(par => par.trim()).flatMap(par => {
-      const all = par.replace(/\n/g, ' ').split(/(?<=[.!?:])\s+(?=[A-Z*_(>-])/).map(x => x.replace(/^[\s>*_-]+/, '').replace(/^\*{0,3}[^*]{1,60}?\.\*{0,3}\s+/, ''));
+      const all = par.replace(/\n/g, ' ').split(/(?<=[.!?:])\s+(?=[A-Z*_(>-])/).map(x => x.replace(/^[\s>*_-]+/, '').replace(/^\*{0,3}[^*]{1,60}?\.\*{0,3}\s+(?:\*{1,3}[^*]{1,60}?\.\*{1,3}\s+)*/, ''));
       const item = /^\s*(?:\*\*|- |\*[A-Z])/.test(par);
       if (!item) framed = false;
       const open = [];
@@ -442,8 +444,7 @@ export function verifyEuphoniaBuilder({ engine = defaultEngine, srd = read('srd'
   // qualifies and never to one who doesn't: a class (a multiclass character
   // with its levels qualifies), a subclass ("a Geomancer Wizard"), the
   // family member for the character's subclass or pathway ("a Danae of the
-  // Token's Subclass"), and a chapter's subclasses ("a Sorcerer of an Origin
-  // in This Chapter").
+  // Token's Subclass").
   const holds = (classes, item) => (geared(classes)?.equipment.magicItems ?? []).some(m => `${m.item?.name}${m.item?.member ? ` (${m.item.member})` : ''}` === item);
   // The table's items never need more Attunements than the class gear
   // leaves: at level 20 nothing it gives is carried unattuned (Scott, 28
@@ -459,7 +460,6 @@ export function verifyEuphoniaBuilder({ engine = defaultEngine, srd = read('srd'
     ['by a subclass', [{ class: 'Wizard', level: 5, subclass: 'Geomancer' }], 'Mason\'s Square and Compasses', [{ class: 'Wizard', level: 5, subclass: 'Evoker' }]],
     ["by the Token's subclass", [{ class: 'Danae', level: 5, subclass: 'Binding' }], 'Tokens of Method (Binding)', [{ class: 'Danae', level: 5, subclass: 'Crossing' }]],
     ["by the Keepsake's pathway", [{ class: 'Revelator', level: 11, subclass: 'The Bridge' }], 'Pathway Keepsakes (The Bridge)', [{ class: 'Revelator', level: 11, subclass: 'The Tree' }]],
-    ['by an origin in the chapter', [{ class: 'Sorcerer', level: 5, subclass: 'Earth Origin' }], 'Pressure Gauge', [{ class: 'Sorcerer', level: 5, subclass: 'Draconic Sorcery' }]],
   ];
   for (const [form, yes, item, no] of ATTUNED) {
     if (!holds(yes, item)) fail(`Attunement ${form}: ${yes.map(c => `${c.class} ${c.level} (${c.subclass})`).join(' / ')} isn't given ${item}`);
@@ -603,7 +603,9 @@ export function verifyEuphoniaBuilder({ engine = defaultEngine, srd = read('srd'
     const courtier = (lv, sub, options, extra = {}) => run(someone([{ class: 'Courtier', level: lv, subclass: sub }], { skills: { Courtier: ['Arcana', 'History', 'Insight'], 'Human Skillful': ['Athletics'] }, options: { Courtier: options }, ...extra }), `Courtier ${lv}`);
     const accomplishments = got => got?.optionChoices.find(o => o.class === 'Courtier');
     const one = courtier(1, '', [{ name: 'The Library', art: 'Letters' }, { name: 'Every Table', art: 'Society' }]);
-    const arms = courtier(3, 'Arms', [{ name: 'The Library', art: 'Letters' }, { name: 'A Secret' }, { name: 'The Stage' }, { name: 'Horse and Bow' }], { optionArts: { 'Courtier The Code': 'Society' } });
+    // Since the trims (release-2026-12-16) each accomplishment is one art: five
+    // at level 6, with The Code, reach all five.
+    const arms = courtier(6, 'Arms', [{ name: 'Correspondence' }, { name: 'A Secret' }, { name: 'The Stage' }, { name: 'Horse and Bow' }, { name: 'Every Table' }]);
     const thrice = courtier(5, '', [{ name: 'A Secret' }, { name: 'A Secret' }, { name: 'A Secret' }, { name: 'The Stage' }]);
     const every = one?.choices.find(c => c.key === 'Courtier accomplishment 1');
     const casting = one?.spellChoices.find(c => c.key === 'Courtier');
@@ -871,12 +873,6 @@ export function verifyEuphoniaBuilder({ engine = defaultEngine, srd = read('srd'
   const revelator17 = run(someone([{ class: 'Revelator', level: 17, subclass: 'The Tree' }]), 'Revelator 17');
   const seer = revelator17?.spellcasting.find(x => x.class === 'Revelator');
   const needing = revelator17?.equipment.magicItems.filter(m => m.item?.attunement).length ?? 0;
-  // "a Sorcerer of the Earth, Fire, Frost, Kinetic, Light or Storm Origin": since
-  // the book map (release-2026-12-15) every Euphonia origin is in the item's own
-  // book, so the Gauge names each Sorcerer subclass written there, and no other.
-  const gauge = book.items.find(i => i.name === 'Pressure Gauge');
-  const origins = subclasses.data.filter(x => x.class_name === 'Sorcerer' && x.book === gauge.place.book).map(x => x.name);
-  if (!(origins.length && gauge.who?.subclasses?.toSorted().join() === origins.toSorted().join())) fail(`the Pressure Gauge: attuned by ${JSON.stringify(gauge.who)}, where the books give ${origins.join(', ')}`);
   // The Atlas, the Inked Wheel and the Walker's Spear each say their bonus
   // doesn't stack with the others': the larger of those carried counts.
   const focusBonus = m => (m.item.name === 'Atlas of Roads' ? rated('Atlas of Roads', m.rarity) : +(m.item.text.match(/a \+(\d+) bonus to spell attack rolls and to the saving throw DCs/)?.[1] ?? 0));

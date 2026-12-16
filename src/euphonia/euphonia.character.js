@@ -102,12 +102,14 @@ function skillGrant(text, skills, classFrom) {
   return null;
 }
 
-// Options a class takes as its table counts them, written into a feature as
-// ***Name (Art, Art).*** entries under "**From Courtier level 11**" headings:
-// the Courtier's accomplishments. Read for the column that counts them, the
-// name the feature gives one ("You gain two accomplishments from the list
-// below"), and each option's level, the arts it can count as, how often it
-// can be taken ("twice", "more than once") and its text. Where the class
+// Options a class takes as its table counts them, listed in a section of
+// their own that a feature sends the player to (the exporter's option_lists)
+// as ***Name (Art, Art).*** entries under "### From Courtier Level 11"
+// headings: the Courtier's accomplishments. Read for the column that counts
+// them, the name the feature gives one ("You gain two accomplishments of your
+// choice from Courtier Accomplishments"), and each option's level, the arts
+// it can count as, how often it can be taken ("twice", "more than once") and
+// its text. Where the class
 // has its subclasses give up an art, each says which, in its lead or its
 // first feature ("Your college forgoes Letters", or "forgoes no art"); where
 // it never speaks of forgoing, none does. A subclass feature can give an
@@ -115,13 +117,16 @@ function skillGrant(text, skills, classFrom) {
 // it").
 function optionsOf(c) {
   if (c.options?.length) return sectionOptions(c);
-  const f = c.features.find(x => /^\*\*From .+? level \d+\*\*$/m.test(x.text));
-  if (!f) return null;
+  const listed = c.option_lists?.[0];
+  if (!listed) return null;
+  if (c.option_lists.length > 1) throw new Error(`${c.name}: more than one list of options`);
+  const f = c.features.find(x => x.name === listed.feature);
+  if (!f) throw new Error(`${c.name}: ${listed.title} is sent to by ${listed.feature}, which isn't one of its features`);
   const column = f.text.match(/as shown in the ([\w' ]+) column of the/)?.[1];
-  const noun = f.text.match(/You gain \w+ (\w+?)s from the list below/)?.[1];
+  const noun = f.text.match(/You gain \w+ (\w+?)s of your choice from /)?.[1];
   if (!column || !c.table.columns.includes(column) || !noun) throw new Error(`${c.name}: ${f.name} lists options the builder can't count`);
   const list = [];
-  for (const g of f.text.matchAll(/^\*\*From .+? level (\d+)\*\*$([\s\S]*?)(?=^\*\*From |(?![\s\S]))/gm)) {
+  for (const g of listed.text.matchAll(/^### From .+? Level (\d+)$([\s\S]*?)(?=^### |(?![\s\S]))/gm)) {
     for (const o of g[2].matchAll(/^\*\*\*(.+?) \(([^)]+)\)\.\*\*\* (.+)$/gm)) {
       const repeat = new RegExp(`can take this ${noun} twice`).test(o[3]) ? 2 : new RegExp(`can take this ${noun} more than once`).test(o[3]) ? Infinity : 1;
       list.push({ name: o[1], arts: o[2].split(/,\s*/), level: +g[1], repeat, text: o[3] });
@@ -274,9 +279,12 @@ export function rulebook(srd, euphonia, setting, added, goods) {
     // The feature that grants the subclass comes at the level the subclasses'
     // own features begin, and names each of them: read from the class's
     // structure, not the SRD's wording, which the setting's classes needn't
-    // keep (the Courtier gains "a Courtier College of your choice").
+    // keep (the Courtier gains "a Courtier College of your choice"). It names
+    // the class's own; the optional ones in the appendix are named where
+    // they're printed (the Physician's four, since 0.1.1's class template).
     const first = Math.min(...c.subclasses.flatMap(s => s.features.map(f => f.level)));
-    const grants = c.features.filter(f => f.level === first && c.subclasses.every(s => f.text.includes(s.name.replace(/^The /, ''))));
+    const own = c.subclasses.filter(s => s.place !== 'appendix');
+    const grants = c.features.filter(f => f.level === first && own.every(s => f.text.includes(s.name.replace(/^The /, ''))));
     if (grants.length !== 1) throw new Error(`${c.name}: ${grants.length} features grant a subclass`);
     const choice = skillChoice(trait(c, 'Skill Proficiencies'), skills, c.name);
     const slotLevels = c.table.columns.filter(k => /^\d$/.test(k)).map(Number);
@@ -344,10 +352,7 @@ export function rulebook(srd, euphonia, setting, added, goods) {
   // Revelator"), a subclass and its class ("an Envoy Warlock", "a
   // Chirurgeon"), a class's subclass a family's member is for ("a Counsellor
   // of the Keepsake's Subclass", "a Courtier of the Keepsake's College", the
-  // last word the family's own for a subclass), or a class's subclasses in
-  // the item's own chapter ("a Sorcerer of an Origin in This Chapter"), or
-  // a class's subclasses listed by name ("a Sorcerer of the Earth, Fire or
-  // Storm Origin", each name with the last word one subclass). A family's members
+  // last word the family's own for a subclass). A family's members
   // each name a subclass of the class whose chapter carries it; one is the
   // member for that subclass only where its line or its text says so ("works
   // only for a Mhizha of that subclass"). A class still being written
@@ -362,24 +367,10 @@ export function rulebook(srd, euphonia, setting, added, goods) {
     const home = classes.find(c => c.name === item.place.class_name) ?? null;
     let who = null;
     if (item.attunement?.by) {
-      const by = item.attunement.by.replace(/^an? /, ''), family = item.members.length ? by.match(/^(.+?) of the \w+'s \w+$/) : null, chapter = by.match(/^(.+?) of an? \w+ in (This Chapter(?: or in .+)?)$/);
-      const cls = classes.find(c => c.name === (family ?? chapter)?.[1] || c.name === by) ?? classes.find(c => by.endsWith(` ${c.name}`));
-      // "in This Chapter or in <a book>": the item's own book, then each book named.
-      const books = chapter?.[2].split(' or in ').map(b => b === 'This Chapter' ? item.place.book : `Euphonia: ${b}`);
-      const listed = by.match(/^(.+?) of the ((?:[\w'-]+, )*[\w'-]+ or [\w'-]+) ([\w'-]+)$/);
+      const by = item.attunement.by.replace(/^an? /, ''), family = item.members.length ? by.match(/^(.+?) of the \w+'s \w+$/) : null;
+      const cls = classes.find(c => c.name === family?.[1] || c.name === by) ?? classes.find(c => by.endsWith(` ${c.name}`));
       if (family && cls) who = { class: cls.name, member: true };
-      else if (chapter && cls) {
-        const none = books.find(b => !cls.subclasses.some(sc => sc.book === b));
-        if (none) throw new Error(`${item.name}: "Requires Attunement by ${item.attunement.by}" names ${none}, which holds no ${cls.name} subclass`);
-        who = { class: cls.name, subclasses: cls.subclasses.filter(sc => books.includes(sc.book)).map(sc => sc.name) };
-      }
       else if (cls && cls.name === by) who = { class: cls.name };
-      else if (listed) {
-        const of = classes.find(c => c.name === listed[1]);
-        const subs = of ? listed[2].split(/, | or /).map(n => subclassesNamed(of, `${n} ${listed[3]}`)) : [];
-        if (!of || subs.some(x => x.length !== 1)) throw new Error(`${item.name}: "Requires Attunement by ${item.attunement.by}" lists what isn't each one subclass of ${listed[1]}`);
-        who = { class: of.name, subclasses: subs.map(x => x[0].name) };
-      }
       else {
         const [c, sc] = cls ? [cls, subclassesNamed(cls, by.slice(0, -cls.name.length - 1))] : classes.map(c => [c, subclassesNamed(c, by)]).find(([, x]) => x.length) ?? [];
         if (sc?.length !== 1) throw new Error(`${item.name}: "Requires Attunement by ${item.attunement.by}" names no one class or subclass`);
@@ -625,11 +616,11 @@ export function character(book, state) {
   // (The Monster Within's Deeper Draw adds one to Font-Touched).
   const moreTouched = {};
   for (const c of known) {
-    for (const f of c.rules.features) if (f.level <= c.level) features.push({ class: c.class, level: f.level, name: f.name, text: f.text });
+    for (const f of c.rules.features) if (f.level <= c.level) features.push({ class: c.class, level: f.level, name: f.name, text: f.text, spells: f.spells });
     if (c.level >= c.rules.subclassLevel) {
       const sub = c.rules.subclasses.find(s => s.name === c.subclass);
       if (!sub) fail(`subclass:${c.class}`, `Choose a ${c.class} subclass.`);
-      else for (const f of sub.features) if (f.level <= c.level) features.push({ class: c.class, subclass: sub.name, level: f.level, name: f.name, text: f.text });
+      else for (const f of sub.features) if (f.level <= c.level) features.push({ class: c.class, subclass: sub.name, level: f.level, name: f.name, text: f.text, spells: f.spells });
     }
     for (const imp of c.rules.improvements) if (imp.level <= c.level) { improvements.push({ key: `${c.class} ${imp.level}`, class: c.class, ...imp }); reads({ class: c.class, level: imp.level, name: imp.kind }); }
     if (c.level >= c.rules.subclassLevel) reads({ class: c.class, level: c.rules.subclassLevel, name: c.rules.subclassFeature });
@@ -694,15 +685,17 @@ export function character(book, state) {
   // "the following skills" is a skill choice, read with the skills; one named
   // in its own sentence ("one of the following tools of your choice:
   // Cartographer's Tools, Mason's Tools, or Navigator's Tools") is a tool,
-  // read with the tools. Its named paragraphs can follow another (the
+  // read with the tools: its colon says so, and a bold paragraph after it
+  // (the class template's "Off the field.") is no option. Its named
+  // paragraphs can follow another (the
   // Hunter's Prey: "Whenever you finish a Short or Long Rest, you can
   // replace the chosen option").
   const pickChoices = [];
   for (const f of [...features]) {
-    const offers = f.text.match(/\bone of the following (?:[\w ]+ )?of your choice(?:[^.\n]*)[.:]\s*(\S)?/);
-    if (!offers || /one of the following skills/.test(f.text) || offers[1] === '-') continue;
+    const offers = f.text.match(/\bone of the following (?:[\w ]+ )?of your choice(:|[^.\n]*[.:]\s*(\S)?)/);
+    if (!offers || /one of the following skills/.test(f.text) || offers[1] === ':' || offers[2] === '-') continue;
     const offered = [...f.text.matchAll(/^\*\*([^*]+?)\.\*\* (.+)$/gm)].map(m => ({ name: m[1], text: m[2] }));
-    if (offered.length < 2 && offers[1] === '*') throw new Error(`${f.name}: "one of the following" names ${offered.length} option(s)`);
+    if (offered.length < 2 && offers[2] === '*') throw new Error(`${f.name}: "one of the following" names ${offered.length} option(s)`);
     if (offered.length < 2) continue;
     reads(f);
     const key = `${f.class} ${f.level} ${f.name}`, chosen = offered.find(x => x.name === state.picks?.[key]);
@@ -805,10 +798,12 @@ export function character(book, state) {
 
   // The Revelations a class with a Cosmography knows: those its features
   // name ("You start knowing two, …: the Hidden and the Ghostlands", "You
-  // know the Revelation of Elysium"), every one once a feature says so, and
-  // one for each feature that teaches "one Revelation of your choice from
-  // the Cosmography's Near Planes, …", from the groups it names and not one
-  // already known. A choice is the player's, kept apart from the rest.
+  // know the Revelation of Elysium", where a pointer in parentheses after it,
+  // "(River of Life Spells table)", is no part of the name), every one once a
+  // feature says so, and one for each feature that teaches "one Revelation
+  // of your choice from the Cosmography's Near Planes, …", from the groups it
+  // names and not one already known. A choice is the player's, kept apart
+  // from the rest.
   const revelationChoices = [], revelationsKnown = [];
   const plane = name => name.toLowerCase().replace(/^the /, '');
   // A feature may name a group and then gloss it: "the Inner Circuit (the
@@ -828,7 +823,7 @@ export function character(book, state) {
     const granted = new Map();
     for (const f of own) {
       const start = f.text.match(/You start knowing \w+, [^:]+: (.+?)\./);
-      const names = [...(start ? start[1].split(/,\s*|\s+and\s+/) : []), ...[...f.text.matchAll(/You know the Revelation of ([^,.]+)/g)].map(m => m[1])];
+      const names = [...(start ? start[1].split(/,\s*|\s+and\s+/) : []), ...[...f.text.matchAll(/You know the Revelation of ([^,.(]+)/g)].map(m => m[1])];
       for (const n of names) granted.set(find(n, f).name, { ...find(n, f), from: f.name });
       // A choice of Revelation is read where it's offered, below.
       if (names.length || /Revelations are the planes you know|You know every Revelation/.test(f.text)) reads(f);

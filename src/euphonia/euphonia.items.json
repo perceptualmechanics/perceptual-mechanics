@@ -1,11 +1,11 @@
 {
  "provenance": {
   "source": "Euphonia.md",
-  "sha256": "1e576b3075ea33438a1ea6d5c78ee568ae441da594459c7b2296838f8bd0e338",
-  "tag": "release-2026-12-15",
-  "commit": "f4638d16f77d898ad6479639172bb01e815c8dbc",
+  "sha256": "b802b05fc71bd910701b76774d4c7659159dcab9d1b871873fdb022c24ee36d8",
+  "tag": "release-2026-12-16c",
+  "commit": "07f252bbbd0b557124d00294381afd1c5c2c4d8e",
   "exporter": "class-kit/site_export.py",
-  "exporter_version": 48,
+  "exporter_version": 49,
   "rules": {
    "banned": [
     "eladrin",
@@ -1718,7 +1718,7 @@
     "homelands": [],
     "living": false,
     "prices": [],
-    "text": "A traveler's cloak of no particular color, patched in a dozen fabrics from a dozen worlds. While you wear the cloak, you gain the following benefits. The cloak protects you from a plane's environment, never from its nature: it does nothing against the hazards of What the Walk Costs.\n\n**Weatherproof.** You stay dry in rain and snow, and you ignore the effects of Extreme Cold and Extreme Heat.\n\n**Any Air.** You can breathe normally at any altitude and in smoke, dust or stale air, and you ignore the effects of High Altitude.\n\n**Inner Pocket.** The cloak has an extradimensional pocket that holds one object weighing no more than 1 pound, such as a map, a key or a vial. Only you can find the pocket, and you can stow or draw its object as part of any action."
+    "text": "A traveler's cloak of no particular color, patched in a dozen fabrics from a dozen worlds. While you wear the cloak, you gain the following benefits. The cloak protects you from a plane's environment, never from its nature: it does nothing against the hazards of What the Walk Costs (Revelator appendix, Walking the Planes).\n\n**Weatherproof.** You stay dry in rain and snow, and you ignore the effects of Extreme Cold and Extreme Heat.\n\n**Any Air.** You can breathe normally at any altitude and in smoke, dust or stale air, and you ignore the effects of High Altitude.\n\n**Inner Pocket.** The cloak has an extradimensional pocket that holds one object weighing no more than 1 pound, such as a map, a key or a vial. Only you can find the pocket, and you can stow or draw its object as part of any action."
    },
    {
     "name": "Wayfarer's Staff",
@@ -1826,37 +1826,6 @@
     "living": false,
     "prices": [],
     "text": "A stone that carries a little of a plane. Each is keyed to one origin, and it gives whoever holds it, sorcerer or not, a small comfort:\n\n- **Seam Stone (Earth).** Heavy for its size; you always know which way is north and which way is down, and you never lose your footing on loose stone or a ship's deck.\n- **Hearthstone (Fire).** Warm to hold, with a little of the heat a Fire sorcerer carries: it lights a fire on a touch, as a Fire sorcerer can, and you're comfortable in any cold down to freezing.\n- **Thunder Egg (Storm).** It hums before a change in the sky, a shell around the weather sense a Storm sorcerer carries: you know the weather for the next 24 hours where you are.\n\nThe Frost, Kinetic and Light origins' stones, the Rime Stone, the Lodestone and the Sunstone, are with those origins (Part III: More Subclasses)."
-   },
-   {
-    "name": "Pressure Gauge",
-    "kind": "Wondrous Item",
-    "base": null,
-    "magical": true,
-    "rarities": [
-     {
-      "rarity": "Uncommon",
-      "bonus": null,
-      "member": null
-     }
-    ],
-    "attunement": {
-     "by": "a Sorcerer of the Earth, Fire, Frost, Kinetic, Light or Storm Origin"
-    },
-    "cost": null,
-    "note": null,
-    "place": {
-     "class_name": "Sorcerer",
-     "subclass": null,
-     "section": "Sorcerer Magic Items",
-     "book": "Euphonia: The Classes"
-    },
-    "dm": false,
-    "members": [],
-    "pieces": [],
-    "homelands": [],
-    "living": false,
-    "prices": [],
-    "text": "While you wear the gauge, its needle steadies whoever stands near you: allies within 10 feet of you have Advantage on saving throws against your Overflow. Once per Long Rest, when your Pressure would increase, you can choose to keep it where it is."
    },
    {
     "name": "Sealed Letter",
