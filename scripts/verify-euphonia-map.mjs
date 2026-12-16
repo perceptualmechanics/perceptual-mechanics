@@ -639,23 +639,22 @@ export function verifyMapGeometry({ mount = mounting, world = worldData(), fixtu
   // lost and none over another, the mount or the window; on a desktop none
   // moved. Above a phone's open sheet, where the names would meet and can't
   // move up or down, the Wheel is unlettered. In the stage a phone held
-  // upright gives the globe, every realm is named; a road's name may wait for
-  // a taller one. Phones' screens, from the first SE to the largest, less the
+  // upright gives the globe, every realm is named. The Revelator's roads are
+  // the Plenum's, not the Wheel's, so it names none. Phones' screens, from the first SE to the largest, less the
   // bar above the stage (118 px on a phone, measured for 7.6.0).
   const wheelData = wheelFrom();
-  // Each road's course as its pathway's opening gives it: the plane it rises
-  // in, named there.
+  // Each road's course, for the Plenum, as its pathway's opening gives it:
+  // the plane it rises in.
   for (const road of wheelData.roads) if (!road.rises) fail(`the Wheel: ${road.name}'s opening names no plane it rises in, so its course can't be read (it runs through ${road.through.join(', ') || 'nothing'})`);
-  const named = wheelData.realms.filter(r => r.at !== 'centre').length + wheelData.roads.length;
   const aboveSheet = [[375, 290], [390, 350], [440, 400]];
   const PHONE_BAR = 118;
   const stages = [[320, 568], [360, 640], [375, 667], [375, 812], [390, 844], [414, 736], [414, 896], [430, 932]].map(([W, H]) => [W, H - PHONE_BAR]);
-  const realmNames = wheelData.realms.filter(r => r.at !== 'centre').map(r => r.name);
+  const realmNames = wheelData.realms.filter(r => r.at !== 'centre').map(r => r.name), named = realmNames.length;
   for (const [W, H, kind] of [...SIZES, ...aboveSheet.map(f => [...f, 'sheet']), ...stages.map(f => [...f, 'stage'])]) for (const dpr of [1, 2]) {
     const sheet = kind === 'sheet';
     const m = REALM_REACH_REM * REM, f = Math.min(W - 2 * m, H - 2 * m) / (2 * mounting.MERIDIAN.outer);
     const view = { cx: W / 2 * dpr, cy: H / 2 * dpr, k: f * dpr }, rim = { x: (W / 2 - m) / f, y: (H / 2 - m) / f, margin: m / f };
-    const got = [...wheelNames(view, wheelData, rim, REM, dpr, (t, road) => t.length * NAME_EM * (road ? 0.62 : 0.72) * REM * dpr).values()];
+    const got = [...wheelNames(view, wheelData.realms, rim, REM, dpr, t => t.length * NAME_EM * WHEEL_REALM_REM * REM * dpr).values()];
     if (kind === 'stage') { for (const r of realmNames) if (!got.some(n => n.text === r)) fail(`the Wheel in a ${W}x${H} stage: ${r} isn't named`); }
     else if (got.length !== (sheet ? 0 : named)) fail(`the Wheel at ${W}x${H}: ${got.length} of ${named} names placed${sheet ? ', above a phone\'s open sheet' : ''}`);
     got.forEach((n, i) => {

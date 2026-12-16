@@ -7,7 +7,7 @@
 import { geoPath } from 'd3-geo';
 import { projectionFor, faces, capOf, ellipseOf } from './euphonia.globe.js';
 import { MERIDIAN, lit } from './euphonia.mount.js';
-import { AXES, SPHERES, SIXTEENTH } from './euphonia.wheel.js';
+import { AXES, SPHERES } from './euphonia.wheel.js';
 
 const RAD = Math.PI / 180;
 // The golden angle: steps by it never line up, so what it spaces never
@@ -181,21 +181,21 @@ export function drawLines(ctx, view, world, colors, dpr) {
 // rim (1), the window's edge about the globe's centre less a margin, each
 // ring's axes eased from the limb's circle to the rim's ellipse, so the
 // cosmos fills the window about the globe whatever its shape. Nearest the
-// earth are the spheres, then the Revelator's roads in the page's crimson,
-// each on a track of its own, then the realms at their height and bearing,
+// earth are the spheres, then the realms at their height and bearing (the
+// Revelator's roads through them are the Plenum's to draw, not the Wheel's),
 // and past the rim, in the margin, the four words of the height and the
 // bearing. `rim` is in globe radii at zoom
 // 1 (its axes, and the margin beyond it); `view` is the globe as the window
 // frames it at home, since the Wheel stays when the globe moves.
-const WHEEL_SPHERES = [0, 0.6], WHEEL_ROADS = [0.66, 0.84];
+const WHEEL_SPHERES = [0, 0.6];
 export const WHEEL_REALMS = 0.93;
-// How faint: the rings, the roads, and the lettering.
+// How faint: the rings, the Plenum's roads, and the lettering.
 const WHEEL_RING_ALPHA = 0.16;
 export const WHEEL_ROAD_ALPHA = 0.3, WHEEL_TYPE_ALPHA = 0.45;
 // The spheres are named where their rings cross this bearing: up and to the
 // ordered side, clear of the globe's meridian ring and the realms' names.
 const WHEEL_SPHERE_NAMES = 150;
-// Type sizes in rem: the realms, the spheres and roads, the rim's words.
+// Type sizes in rem: the realms, the spheres (and the Plenum's roads), the rim's words.
 export const WHEEL_REALM_REM = 0.72, WHEEL_SMALL_REM = 0.62;
 const WHEEL_RIM_REM = 0.66;
 // Between two #rrggbb colours, a share of the way from the first.
@@ -214,51 +214,25 @@ function inwardOf(deg) {
 export const NAME_LINE = 1.2;
 const NAME_CLEAR = 0.2;
 
-// Where each plane's and road's name goes: the point its bearing gives. On a
+// Where each plane's name goes: the point its bearing gives. On a
 // window narrower than it is tall (a phone's, where the mount fills the
 // width) those points crowd, so a name moves the least distance up or down,
 // within its own place on the Wheel, that clears the mount, the window's edge,
 // the rim's four words and the names already placed, the outermost placed
 // first since they have the least room to move; at the side it may turn to run
 // along the rim. One with no clear place isn't drawn, as the spheres' names
-// aren't. `measure(text, road)` is its width in device pixels.
-export function wheelNames(view, { realms, roads }, rim, rem, dpr, measure) {
-  const { cx, cy, k } = view, { point, roadT } = wheelGeometry(view, rim, roads.length);
-  const place = new Map(realms.map(r => [r.name, r.at]));
-  const name = (of, text, at, [x, y], size, road) => ({ of, text, at, x, y, ...inwardOf(at), w: measure(text, road), h: size * rem * dpr * NAME_LINE });
-  const realmNames = realms.filter(r => r.at !== 'centre').map(r => name(r, r.name, r.at, point(WHEEL_REALMS, r.at), WHEEL_REALM_REM, false));
-  // A road's name stands at its source, where its pathway's opening says it
-  // rises ("The River of Life rises in Elysium", the Mountain "rising from
-  // Asphodel"), in the gap after that realm's name: half the Wheel's sixteenth
-  // on along its arc, or, for a road through the centre, back from the way it
-  // climbs, so two roads rising together part. One rising at the centre, under
-  // the globe (the Tree, from the Middle World), is named at its far end, on
-  // the side toward the rest of the road. One that runs straight in from the
-  // only realm it touches on the ring to the Middle World (a shape the reader
-  // allows, though no pathway takes it now) has no way along the ring, so it
-  // leans away from the nearest other road's name, as two roads rising
-  // together part.
-  const turn = (to, from) => Math.sign(((to - from + 540) % 360) - 180);
-  const courses = roads.map(road => {
-    const ring = road.through.map(n => place.get(n)).filter(at => at !== 'centre'), rises = place.get(road.rises);
-    const source = rises === 'centre' ? ring.at(-1) : rises, other = ring.find(at => at !== source);
-    const along = other === undefined ? null : rises === 'centre' ? turn(ring.at(-2), source) : road.centre ? -turn(other, source) : source === road.from ? 1 : -1;
-    return { source, at: along === null ? null : (source + along * SIXTEENTH / 2 + 360) % 360 };
-  });
-  const apart = (a, b) => Math.abs(((a - b + 540) % 360) - 180);
-  const roadNames = roads.map((road, j) => {
-    let { source, at } = courses[j];
-    if (at === null) {
-      const near = courses.filter(c => c.at !== null).reduce((n, c) => (apart(c.at, source) < apart(n, source) ? c.at : n), source + 180);
-      at = (source - turn(near, source) * SIXTEENTH / 2 + 360) % 360;
-    }
-    return name(road, road.name, at, point(roadT(j), at), WHEEL_SMALL_REM, true);
+// aren't. `measure(text)` is its width in device pixels.
+export function wheelNames(view, realms, rim, rem, dpr, measure) {
+  const { cx, cy, k } = view, { point } = wheelGeometry(view, rim);
+  const realmNames = realms.filter(r => r.at !== 'centre').map(r => {
+    const at = r.at, [x, y] = point(WHEEL_REALMS, at);
+    return { of: r, text: r.name, at, x, y, ...inwardOf(at), w: measure(r.name), h: WHEEL_REALM_REM * rem * dpr * NAME_LINE };
   });
   const clear = WHEEL_SMALL_REM * rem * dpr * NAME_CLEAR, radius = MERIDIAN.outer * k + clear;
   const edge = { l: cx - k * (rim.x + rim.margin) + clear, r: cx + k * (rim.x + rim.margin) - clear, t: cy - k * (rim.y + rim.margin) + clear, b: cy + k * (rim.y + rim.margin) - clear };
   const taken = Object.entries(AXES).map(([word, at]) => {
     const c = Math.round(Math.cos(at * RAD)), s = Math.round(Math.sin(at * RAD)), out = k * rim.margin / 2, [x, y] = point(1, at);
-    const long = measure(word.toUpperCase(), false) / 2, thick = WHEEL_RIM_REM * rem * dpr * NAME_LINE / 2, [hw, hh] = c ? [thick, long] : [long, thick];
+    const long = measure(word.toUpperCase()) / 2, thick = WHEEL_RIM_REM * rem * dpr * NAME_LINE / 2, [hw, hh] = c ? [thick, long] : [long, thick];
     return { l: x + c * out - hw, r: x + c * out + hw, t: y - s * out - hh, b: y - s * out + hh };
   });
   const boxOf = (n, y) => {
@@ -274,7 +248,7 @@ export function wheelNames(view, { realms, roads }, rim, rem, dpr, measure) {
   // a window wider than tall (above a phone's open sheet) there's no such
   // room, and a name moved off its realm would mislead: the Wheel goes
   // unlettered until it has room again.
-  const names = [...realmNames.sort((a, b) => Math.abs(b.y - cy) - Math.abs(a.y - cy)), ...roadNames];
+  const names = realmNames.sort((a, b) => Math.abs(b.y - cy) - Math.abs(a.y - cy));
   const meet = (a, b) => a.l < b.r + clear && b.l < a.r + clear && a.t < b.b + clear && b.t < a.b + clear;
   const fallen = names.map(n => boxOf(n, n.y)), narrow = rim.x < rim.y;
   if (!narrow && fallen.some((a, i) => fallen.slice(i + 1).some(b => meet(a, b)))) return new Map();
@@ -339,27 +313,25 @@ export function wheelNames(view, { realms, roads }, rim, rem, dpr, measure) {
 
 // Where things stand on the Wheel, for its drawing and its ambient life
 // (euphonia.ambient.js) alike: a ring's axes, a point at a ring and bearing,
-// each sphere's ring, each road's track, and the realms' ring.
-export function wheelGeometry(view, rim, roadCount) {
+// each sphere's ring, and the realms' ring.
+export function wheelGeometry(view, rim) {
   const { cx, cy, k } = view;
   const axes = t => [k * (1 + (rim.x - 1) * t), k * (1 + (rim.y - 1) * t)];
   return {
     cx, cy, axes,
     point: (t, deg) => { const [rx, ry] = axes(t); return [cx + rx * Math.cos(deg * RAD), cy - ry * Math.sin(deg * RAD)]; },
     sphereT: i => WHEEL_SPHERES[0] + (WHEEL_SPHERES[1] - WHEEL_SPHERES[0]) * (i + 1) / SPHERES.length,
-    roadT: j => WHEEL_ROADS[0] + (WHEEL_ROADS[1] - WHEEL_ROADS[0]) * j / Math.max(1, roadCount - 1),
     realmT: WHEEL_REALMS,
   };
 }
-export function drawWheel(ctx, view, { realms, roads }, rim, colors, dpr, font, rem, smallCaps = true) {
-  const { cx, cy, axes, point, sphereT, roadT } = wheelGeometry(view, rim, roads.length), k = view.k;
+export function drawWheel(ctx, view, realms, rim, colors, dpr, font, rem, smallCaps = true) {
+  const { cx, cy, axes, point, sphereT } = wheelGeometry(view, rim), k = view.k;
   const type = (size, style = '') => { ctx.font = `${style} ${size * rem * dpr}px ${font}`; };
   // Lettering that runs inward from the rim, each name where wheelNames
   // finds it room.
-  const lettered = wheelNames(view, { realms, roads }, rim, rem, dpr, (text, road) => {
+  const lettered = wheelNames(view, realms, rim, rem, dpr, text => {
     ctx.save();
-    if (road) type(WHEEL_SMALL_REM, 'italic');
-    else { type(WHEEL_REALM_REM); ctx.fontVariantCaps = smallCaps ? 'small-caps' : 'normal'; }
+    type(WHEEL_REALM_REM); ctx.fontVariantCaps = smallCaps ? 'small-caps' : 'normal';
     const { width } = ctx.measureText(text);
     ctx.restore();
     return width;
@@ -433,26 +405,6 @@ export function drawWheel(ctx, view, { realms, roads }, rim, colors, dpr, font, 
     let turn = Math.atan2(-ry * Math.cos(a), -rx * Math.sin(a));
     if (Math.abs(turn) > Math.PI / 2) turn += Math.PI;
     ctx.save(); ctx.translate(x, y); ctx.rotate(turn); ctx.fillText(name, 0, -1.5 * dpr); ctx.restore();
-  });
-
-  // The roads: an arc round the Wheel through their planes, or a line
-  // through the centre for the one that passes the Middle World.
-  const place = new Map(realms.map(r => [r.name, r.at]));
-  roads.forEach((road, j) => {
-    const t = roadT(j);
-    const [rx, ry] = axes(t);
-    const ring = road.through.map(n => place.get(n)).filter(at => at !== 'centre');
-    ctx.globalAlpha = WHEEL_ROAD_ALPHA;
-    ctx.strokeStyle = ctx.fillStyle = colors.signal;
-    ctx.beginPath();
-    if (road.centre) { ring.forEach((at, i) => { ctx[i ? 'lineTo' : 'moveTo'](...point(t, at)); if (!i) ctx.lineTo(cx, cy); }); }
-    else ctx.ellipse(cx, cy, rx, ry, 0, -road.from * RAD, -(road.from + road.span) * RAD, true);
-    ctx.stroke();
-    for (const at of ring) { ctx.beginPath(); ctx.arc(...point(t, at), 1.6 * dpr, 0, 2 * Math.PI); ctx.fill(); }
-    ctx.globalAlpha = WHEEL_TYPE_ALPHA;
-    ctx.fillStyle = colors.paper;
-    type(WHEEL_SMALL_REM, 'italic');
-    letter(road);
   });
 
   // The realms where the Wheel files them, in small capitals where the
