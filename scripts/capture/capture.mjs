@@ -3,7 +3,7 @@
 // it one frame at a time and photographs each, and ffmpeg makes the loop.
 //
 //   npm run build && npx vite preview --port 4173 --strictPort   (in the background)
-//   node scripts/capture/capture.mjs <piece> [--workers N] [--stills 0,10,20 [--framing JSON]] [--caption "…"] [--out DIR] [--encode-only] [--tile DIR]
+//   node scripts/capture/capture.mjs <piece> [--workers N] [--stills 0,10,20 [--framing JSON]] [--caption "…"] [--out DIR] [--work DIR] [--encode-only] [--tile DIR]
 //
 // A piece renders warmup + seconds + seam: the last `seam` seconds are
 // crossfaded over the first, so the loop's last frame runs on into its first.
@@ -24,6 +24,9 @@ const { values: opts, positionals } = parseArgs({
   allowPositionals: true,
   options: {
     out: { type: 'string', default: join(homedir(), 'Documents', 'pm-video') },
+    // The lossless frames and raw sound, gigabytes a piece, kept off iCloud
+    // Drive (which ~/Documents is): its uploads made writes there time out.
+    work: { type: 'string', default: join(homedir(), 'Movies', 'pm-capture') },
     stills: { type: 'string' },
     caption: { type: 'string' },
     // JSON merged over the piece's framing, to try one before writing it down.
@@ -43,7 +46,7 @@ if (opts.framing) piece.framing = { ...piece.framing, ...JSON.parse(opts.framing
 const size = SIZES[piece.size];
 const W = size.width * size.scale, H = size.height * size.scale;
 const dir = join(opts.out, name);
-const work = join(dir, 'work');
+const work = join(opts.work, name);
 mkdirSync(work, { recursive: true });
 
 const ffmpeg = args => new Promise((resolve, reject) => {

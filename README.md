@@ -51,8 +51,9 @@ The site renders its own video frame by frame; nothing is screen-recorded. `?cap
   - `<piece>.mp4`;
   - a contact sheet of the first, middle and last frames;
   - a 10-second seam preview;
-  - `report.json`, with timings, frame-to-frame change and loudness;
-  - `work/`, with the lossless frames and the sound.
+  - `report.json`, with timings, frame-to-frame change and loudness.
+
+  The lossless frames and raw sound, several gigabytes a piece, go to `~/Movies/pm-capture/<piece>/` instead, off iCloud Drive; `--work DIR` moves them.
 
   `outside-ambient` also writes its 60-minute file, the loop joined six times.
 - **Other runs:**
