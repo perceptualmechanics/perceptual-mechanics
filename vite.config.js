@@ -13,6 +13,7 @@ import { verifyAria } from './scripts/verify-aria.mjs';
 import { verifyCssInvariants } from './scripts/verify-css-invariants.mjs';
 import { verifyCounts } from './scripts/verify-counts.mjs';
 import { injectLanding, landingProperties } from './scripts/landing.js';
+import { injectWork, workProperties } from './scripts/work.js';
 import { ESSAYS, essayFile, readEssay } from './scripts/essays.js';
 import { verifyQuizWheel } from './scripts/quiz-wheel.mjs';
 import { euphoniaFiles, verifyEuphonia, verifyEuphoniaPages } from './scripts/verify-euphonia.mjs';
@@ -44,6 +45,21 @@ function landingMarkupPlugin() {
     transformIndexHtml: {
       order: 'pre',
       handler: (html, { filename }) => filename === resolve(HERE, 'index.html') ? injectLanding(html) : html,
+    },
+  };
+}
+
+// The front door (/work/) from scripts/work.js, as the landing's markup is
+// from the registry.
+const WORK_ID = 'virtual:work.css';
+function workMarkupPlugin() {
+  return {
+    name: 'pm-work-markup',
+    resolveId: id => (id === WORK_ID ? `\0${WORK_ID}` : null),
+    load: id => (id === `\0${WORK_ID}` ? workProperties() : null),
+    transformIndexHtml: {
+      order: 'pre',
+      handler: (html, { filename }) => filename === resolve(HERE, 'work/index.html') ? injectWork(html) : html,
     },
   };
 }
@@ -600,7 +616,7 @@ function verifyStyleHash(outDir, root) {
 
 export default defineConfig({
   // The gates that run in workers come first, so they start before the rest.
-  plugins: [verifyEuphoniaMapPlugin(), verifyEuphoniaBuilderPlugin(), landingMarkupPlugin(), euphoniaMarkupPlugin(), euphoniaPlacesPlugin(), euphoniaReadingMapPlugin(), verifyEuphoniaReadingPlugin(), euphoniaWheelPlugin(), euphoniaPlenumPlugin(), euphoniaThemesPlugin(), euphoniaFacesPlugin(), sceneAccentsPlugin(), essaysPlugin(), verifyLinksPlugin(), verifyResonancesPlugin(), verifyScrollMarksPlugin(), verifyLandingPlugin(), verifyAriaPlugin(), verifyCssInvariantsPlugin(), verifyCountsPlugin(), verifyQuizWheelPlugin(), euphoniaSheetsPlugin(), euphoniaReleasePlugin(), verifyEuphoniaPlugin(), verifyEuphoniaSrdPlugin(), verifyEuphoniaTonguesPlugin(), verifyEuphoniaThemesPlugin(), prerenderTextPages()],
+  plugins: [verifyEuphoniaMapPlugin(), verifyEuphoniaBuilderPlugin(), landingMarkupPlugin(), workMarkupPlugin(), euphoniaMarkupPlugin(), euphoniaPlacesPlugin(), euphoniaReadingMapPlugin(), verifyEuphoniaReadingPlugin(), euphoniaWheelPlugin(), euphoniaPlenumPlugin(), euphoniaThemesPlugin(), euphoniaFacesPlugin(), sceneAccentsPlugin(), essaysPlugin(), verifyLinksPlugin(), verifyResonancesPlugin(), verifyScrollMarksPlugin(), verifyLandingPlugin(), verifyAriaPlugin(), verifyCssInvariantsPlugin(), verifyCountsPlugin(), verifyQuizWheelPlugin(), euphoniaSheetsPlugin(), euphoniaReleasePlugin(), verifyEuphoniaPlugin(), verifyEuphoniaSrdPlugin(), verifyEuphoniaTonguesPlugin(), verifyEuphoniaThemesPlugin(), prerenderTextPages()],
   build: {
     assetsInlineLimit: inlineUnderPolicy,
     cssMinify: 'esbuild',
@@ -610,6 +626,7 @@ export default defineConfig({
       input: {
         main:     resolve(HERE, 'index.html'),
         euphonia: resolve(HERE, 'euphonia/index.html'),
+        work:     resolve(HERE, 'work/index.html'),
       },
       output: {
         manualChunks(id) {

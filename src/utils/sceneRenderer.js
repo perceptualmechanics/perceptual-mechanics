@@ -1,6 +1,7 @@
 // The WebGL drawing behind a three.js scene: its own renderer and canvas when
 // the scene is open, a share of one renderer when it is a landing preview.
 import * as THREE from 'three';
+import { CAPTURE, captureFrame } from './capture.js';
 
 // An open scene draws at up to 2x; a landing tile is under 450 CSS pixels,
 // and on desktop every tile draws at once.
@@ -103,7 +104,10 @@ function mountOwn(container, { alpha, clearColor, clearAlpha, onLost }) {
       if (ratio !== renderer.getPixelRatio()) renderer.setPixelRatio(ratio);
       renderer.setSize(w, h);
     },
-    render(scene, camera) { renderer.render(scene, camera); },
+    render(scene, camera) {
+      if (CAPTURE) captureFrame(camera, scene);
+      renderer.render(scene, camera);
+    },
     dispose() {
       canvas.removeEventListener('webglcontextlost', onContextLost);
       renderer.dispose();
