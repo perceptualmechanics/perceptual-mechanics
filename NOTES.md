@@ -4153,3 +4153,22 @@ on, and the landing skips its tiles when it's on. The four Shorts and the hour
 of Outside at 4K came from it. A browser test holds /work/ under the live
 site's security policy; it failed on a broken copy before it was trusted.
 Browser tests: 840 passed. Accessibility: 223 pages clean, /work/ included.
+
+### 7.15.1 — The globe makes room smoothly
+
+**Tapping the globe on a phone no longer stutters as the sheet rises.** The
+globe moves up with the sheet, which re-frames the map every frame of the
+half-second rise. Each re-frame resized the Plenum's three canvases and the
+Wheel's two, drew every realm's light again, and ran d3's point-in-polygon
+test for the land and the lakes. None of that changes unless the size or the
+turn does. Now the canvases are resized only when their size changes, and
+cleared otherwise. The lights are kept by radius and colour, and the polygon
+test is kept until the globe turns. In Chrome at a phone's speed (4x CPU
+throttle, 390x844 at 3x), a rise's script work fell from a median of 8.7 ms
+(worst 43.8 ms) to 3.2 ms (worst 11.3 ms). p95 frame gaps fell from 33.3 to
+16.7 ms. In Firefox, in a real window at 390x844 at 3x, p95 frame gaps fell
+from 33.3 to 16.7 ms and script work from a p95 of 24 ms to 6 ms. At 1440x900
+at 2x, both browsers held a 16.7 ms median before and after. The Plenum test
+that nothing lies before the world caught the first version, which left ink
+on a canvas that was no longer cleared; it fails without the clear. Browser
+tests: 840 passed. Accessibility: 223 pages clean.

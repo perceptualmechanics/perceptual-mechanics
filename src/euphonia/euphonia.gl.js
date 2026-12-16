@@ -667,6 +667,17 @@ export function createGlobe(canvas, world, colors, obliquity) {
       else gl.uniform1i(prog.u('sides'), discSides);
     }
   };
+  // Whether each fill's disc is turned over, kept until the turn changes:
+  // d3's tests depend on nothing else, and a phone's sheet moves and scales
+  // the globe every frame of its rise without turning it (the tests cost
+  // 88 ms of a half-second opening at a phone's speed).
+  const flips = new Map();
+  let flipLon = NaN, flipLat = NaN;
+  const flipped = f => {
+    if (oppositeLonLat[0] !== flipLon || oppositeLonLat[1] !== flipLat) { flips.clear(); flipLon = oppositeLonLat[0]; flipLat = oppositeLonLat[1]; }
+    if (!flips.has(f)) flips.set(f, fliesOver(f, opposite, oppositeLonLat));
+    return flips.get(f);
+  };
   const fill = (f, channel) => {
     gl.clear(gl.STENCIL_BUFFER_BIT);
     gl.colorMask(false, false, false, false);
@@ -674,7 +685,7 @@ export function createGlobe(canvas, world, colors, obliquity) {
     gl.useProgram(programs.fill.p);
     gl.bindVertexArray(f.vao);
     gl.drawArraysInstanced(gl.TRIANGLES, 0, 12, f.count);
-    if (fliesOver(f, opposite, oppositeLonLat)) { gl.useProgram(programs.paint.p); square(); }
+    if (flipped(f)) { gl.useProgram(programs.paint.p); square(); }
     gl.colorMask(...channel);
     gl.stencilFunc(gl.NOTEQUAL, 0, 0xff); gl.stencilOp(gl.KEEP, gl.KEEP, gl.KEEP);
     gl.useProgram(programs.disc.p);

@@ -651,13 +651,19 @@ export async function initMap(stage) {
     // its full size again.
     const framing = `${g.width}x${g.height}|${g.dpr}|${g.typeSet}|${g.cover}|${g.step}`;
     if (`${framing}|${scale}` !== g.plenumKey) {
-      for (const c of [plenumCanvas, faceCanvas, foreCanvas]) { c.width = v.width; c.height = v.height; }
+      // Resized only when the size changes: setting a canvas's size throws
+      // its backing away, and a phone's sheet re-frames it every frame of
+      // its rise. The Plenum clears what it draws again (setFrame).
+      for (const c of [plenumCanvas, faceCanvas, foreCanvas]) if (c.width !== v.width || c.height !== v.height) { c.width = v.width; c.height = v.height; }
       const [ax, ay] = anchor(), f = fit();
       plenum.setFrame({ view: { cx: ax * scale, cy: ay * scale, k: f * scale }, rim: g.rim, dpr: scale, rem: g.rem, font, smallCaps: currentTheme().smallCaps });
       g.plenumKey = `${framing}|${scale}`;
     }
     if (framing !== g.wheelKey && g.step === 1) {
-      g.wheel.width = ambientCanvas.width = g.width; g.wheel.height = ambientCanvas.height = g.height;
+      // Resized only when the size changes, as the Plenum's are; the Wheel is
+      // cleared for its new frame, and the ambient clears its own each draw.
+      if (g.wheel.width !== g.width || g.wheel.height !== g.height) { g.wheel.width = ambientCanvas.width = g.width; g.wheel.height = ambientCanvas.height = g.height; }
+      else g.wheel.getContext('2d').clearRect(0, 0, g.width, g.height);
       const [ax, ay] = anchor(), f = fit(), framed = { cx: ax * g.dpr, cy: ay * g.dpr, k: f * g.dpr };
       drawWheel(g.wheel.getContext('2d'), framed, wheel, g.rim, colors, g.dpr, font, g.rem, currentTheme().smallCaps);
       ambient.setFrame({ view: framed, rim: g.rim, dpr: g.dpr, rem: g.rem, wheel: g.wheel });

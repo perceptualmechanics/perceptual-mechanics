@@ -36,8 +36,15 @@ const PLANET_REM = 0.9, PLANET_ALPHA = 0.5;
 
 // A soft round light in a colour ([r, g, b]), drawn once to reuse every
 // frame. It fades to its own colour at no opacity: "transparent" is black's,
-// and a gradient toward it greys on the way.
+// and a gradient toward it greys on the way. Kept by its radius and colour,
+// the only things it depends on: a frame is set every frame of a phone's
+// sheet rising, and drawing every light again each time cost 68 ms of a
+// half-second opening at a phone's speed. The type, the pixel ratio and the
+// themes' colours keep the kinds few.
+const sprites = new Map();
 export function sprite(radius, [r, g, b]) {
+  const key = `${radius}|${r},${g},${b}`;
+  if (sprites.has(key)) return sprites.get(key);
   const c = document.createElement('canvas');
   c.width = c.height = Math.max(2, Math.ceil(2 * radius));
   const ctx = c.getContext('2d'), grad = ctx.createRadialGradient(radius, radius, 0, radius, radius, radius);
@@ -45,6 +52,7 @@ export function sprite(radius, [r, g, b]) {
   grad.addColorStop(1, `rgba(${r},${g},${b},0)`);
   ctx.fillStyle = grad;
   ctx.fillRect(0, 0, c.width, c.height);
+  sprites.set(key, c);
   return c;
 }
 // A #rrggbb colour as [r, g, b], and the mix of two.

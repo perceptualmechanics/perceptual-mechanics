@@ -158,8 +158,14 @@ export function createPlenum(canvas, face, fore, { wheel, found, colors, top, on
       const height = Math.sin(r.at * RAD), color = height < 0 ? mix(colors['wheel-low'], colors.paper, 1 + height) : mix(colors.paper, colors.sun, height);
       return { color: `rgb(${color.join(',')})`, light: sprite(glow, color) };
     });
-    // The type or the theme may have changed with the frame: fit the face again.
-    fit = null; faceKey = '';
+    // The canvases keep their drawing when the frame's size holds (the map
+    // resizes them only when it changes): cleared here, as a resize did, so
+    // nothing of the old frame stays, drawn or not again (draw() skips a
+    // faded Plenum). The type or the theme may have changed too: fit the
+    // face again.
+    ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.clearRect(0, 0, canvas.width, canvas.height);
+    if (foreInk) { rctx.clearRect(0, 0, fore.width, fore.height); foreInk = false; }
+    fit = null; clearFace();
     draw(clock.elapsed);
   }
   // The globe as it is drawn: centre and radius in device pixels, the
