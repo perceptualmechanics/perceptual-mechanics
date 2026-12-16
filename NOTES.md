@@ -4193,3 +4193,11 @@ take their new species. The World puts Powers and Factions before The State
 of the World, with the Great Game in eight tables by kind of power. The
 classes' "Off the field" labels give way to each ribbon's own name.
 Browser tests: 842 passed. Accessibility: 224 pages clean.
+
+### 7.15.3 — Euphonia 0.1.5
+
+**Euphonia 0.1.5 (release-2026-12-16e).** Papa-Manolis Vlastos, a married
+Orthodox priest of besieged Candia and a Cleric of the Light Domain, joins
+the city's Places beside Fra Bertrand, with his sheet: 152 people in 99
+places, 187 sheets. Only The World's PDF changed on Drive. Browser tests:
+844 passed. Accessibility: 225 pages clean.
