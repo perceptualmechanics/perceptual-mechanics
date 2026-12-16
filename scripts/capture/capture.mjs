@@ -220,28 +220,34 @@ async function masterSound() {
   return { rendered, gainDb: +gain.toFixed(2), limited, mastered: result };
 }
 
+const CAPTION_PX = 19;        // CSS px at the frame's 540 px width
+const CAPTION_WIDTH = 0.84;   // of the width; the rest is margin either side
 async function renderCaption(page, text) {
   await page.send('Emulation.setDeviceMetricsOverride', { width: size.width, height: size.height, deviceScaleFactor: size.scale, mobile: false });
   await page.navigate(`${ORIGIN}/?capture`);
   await page.send('Emulation.setDefaultBackgroundColorOverride', { color: { r: 0, g: 0, b: 0, a: 0 } });
-  // The site's own faces and tracking, from its stylesheet: the line is set
-  // as the site sets its words, Electrolize in capitals, tracked.
-  await page.evaluate(`
+  // The site's own face and tracking, from its stylesheet, in the line's own
+  // casing. One line: a line too long for the frame's width at the set size
+  // is set smaller until it fits.
+  const loaded = await page.evaluate(`
     document.documentElement.style.background = 'transparent';
     document.body.style.background = 'transparent';
     document.body.replaceChildren();
     const line = document.createElement('p');
     line.textContent = ${JSON.stringify(text)};
     Object.assign(line.style, {
-      position: 'fixed', left: '10%', right: '10%', top: '68%', margin: '0',
-      fontFamily: "'Electrolize', sans-serif", fontSize: '19px', lineHeight: '1.5',
-      letterSpacing: 'var(--tracking)', textTransform: 'uppercase', textAlign: 'center',
+      position: 'fixed', left: '50%', top: '68%', transform: 'translateX(-50%)', margin: '0', whiteSpace: 'nowrap',
+      fontFamily: "'Electrolize', sans-serif", fontSize: '${CAPTION_PX}px', letterSpacing: 'var(--tracking)',
       color: 'rgba(255, 255, 255, 0.92)', textShadow: '0 0 10px rgba(0, 0, 0, 0.85), 0 0 2px rgba(0, 0, 0, 0.9)',
     });
     document.body.appendChild(line);
-    document.fonts.ready.then(() => document.fonts.check("19px 'Electrolize'"));
+    document.fonts.load("${CAPTION_PX}px 'Electrolize'").then(() => {
+      const room = innerWidth * ${CAPTION_WIDTH};
+      if (line.offsetWidth > room) line.style.fontSize = (${CAPTION_PX} * room / line.offsetWidth) + 'px';
+      return document.fonts.check("${CAPTION_PX}px 'Electrolize'");
+    });
   `);
-  await page.sleep(300);
+  if (!loaded) throw new Error('the caption\'s face did not load');
   const { data } = await page.send('Page.captureScreenshot', { format: 'png' });
   writeFileSync(join(work, 'caption.png'), Buffer.from(data, 'base64'));
 }
