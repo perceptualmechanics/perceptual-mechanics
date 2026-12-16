@@ -6,8 +6,6 @@
 //   toward the pit, by its height. The ordered side breathes as one, in kept
 //   time; toward the churning side ("storms, revels and raw elements") each
 //   glow flickers and wanders on its own, as far as its bearing leans.
-// - Along each of the Revelator's roads, scarlet motes travel the way it runs,
-//   from the plane its pathway's opening says it rises in.
 // - Each planet stands on its sphere at its longitude for the map's day.
 //
 // It draws only while the map can be seen and motion is allowed: under
@@ -28,9 +26,6 @@ const FLICKER_DEPTH = 0.6, WANDER_REM = 0.5, FLICKER_RATES = [0.7, 1.83];
 // How far a realm's light reaches from its place, in rem: its glow, and as
 // far again as it wanders.
 export const REALM_REACH_REM = GLOW_REM + WANDER_REM;
-// Motes on the roads: one to this many CSS pixels of road, travelling this
-// many CSS pixels a second, this bright in the middle of the road.
-const MOTE_GAP = 70, MOTE_SPEED = 9, MOTE_ALPHA = 0.55, MOTE_RADIUS = 1.4;
 // A planet's light: its radius in rem and how bright.
 const PLANET_REM = 0.9, PLANET_ALPHA = 0.5;
 
@@ -59,64 +54,33 @@ export function sprite(radius, [r, g, b]) {
 const rgb = h => [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16));
 export const mix = (a, b, t) => rgb(a).map((v, i) => Math.round(v + (rgb(b)[i] - v) * t));
 
-export function createAmbient(canvas, { wheel, colors, instant, sky, top }) {
+export function createAmbient(canvas, { realms: wheelRealms, colors, instant, sky, top }) {
   const ctx = canvas.getContext('2d');
   const clock = createFrameClock();
   const planets = planetsAt(instant, sky.sun, sky.moon);
   let frame = null, layout = null, running = 0, seen = true, shown = 1;
 
   // Everything that depends only on the window's size, worked out once each
-  // time it changes: where the realms, roads and planets are, and the lights.
+  // time it changes: where the realms and planets are, and the lights.
   function setFrame(next) {
     frame = next;
     const { view, rim, dpr, rem } = frame;
-    const geo = wheelGeometry(view, rim, wheel.roads.length);
-    const place = new Map(wheel.realms.map(r => [r.name, r.at]));
+    const geo = wheelGeometry(view, rim);
     const glowR = GLOW_REM * rem * dpr;
-    const realms = wheel.realms.filter(r => r.at !== 'centre').map((r, i) => {
+    const realms = wheelRealms.filter(r => r.at !== 'centre').map((r, i) => {
       const height = (1 + Math.sin(r.at * RAD)) / 2, churn = (1 + Math.cos(r.at * RAD)) / 2;
       const color = height < 0.5 ? mix(colors['wheel-low'], colors.paper, height * 2) : mix(colors.paper, colors.sun, height * 2 - 1);
       // Each realm's flicker set apart from its neighbours' by the golden angle.
       return { at: geo.point(geo.realmT, r.at), churn, phase: i * GOLDEN, light: sprite(glowR, color) };
-    });
-    // Each road as a path from where it rises, sampled by length.
-    const roads = wheel.roads.map((road, j) => {
-      const t = geo.roadT(j), ring = road.through.map(n => place.get(n)).filter(a => a !== 'centre');
-      let points;
-      if (road.centre) {
-        const first = place.get(road.rises) === 'centre' ? ring[0] : place.get(road.rises), last = ring.find(a => a !== first) ?? first;
-        points = [geo.point(t, first), [geo.cx, geo.cy], geo.point(t, last)];
-      } else {
-        // From the end nearer where it rises, round the arc to the other.
-        const rise = place.get(road.rises), d = a => Math.abs(((a - rise + 540) % 360) - 180);
-        const forward = d(road.from) <= d(road.from + road.span);
-        const steps = Math.max(2, Math.ceil(road.span / 2));
-        points = Array.from({ length: steps + 1 }, (_, s) => geo.point(t, forward ? road.from + road.span * s / steps : road.from + road.span * (1 - s / steps)));
-      }
-      const lengths = [0];
-      for (let s = 1; s < points.length; s++) lengths.push(lengths[s - 1] + Math.hypot(points[s][0] - points[s - 1][0], points[s][1] - points[s - 1][1]));
-      const length = lengths.at(-1);
-      return { points, lengths, length, motes: Math.max(1, Math.round(length / (MOTE_GAP * dpr))) };
     });
     const planetR = PLANET_REM * rem * dpr;
     const planetLights = Object.entries(planets).map(([p, lon]) => {
       const i = SPHERES.findIndex(name => name.toLowerCase() === p);
       return { at: geo.point(geo.sphereT(i), lon), light: sprite(planetR, rgb(colors.sun)) };
     });
-    layout = { realms, roads, planets: planetLights, wander: WANDER_REM * rem * dpr, dpr };
+    layout = { realms, planets: planetLights, wander: WANDER_REM * rem * dpr };
     draw(clock.elapsed);
   }
-
-  // The point a length along a road, written into `spot`, so the frame loop
-  // allocates nothing.
-  const spot = [0, 0];
-  const along = (road, s) => {
-    let i = 1;
-    while (i < road.lengths.length - 1 && road.lengths[i] < s) i++;
-    const a = road.points[i - 1], b = road.points[i], seg = road.lengths[i] - road.lengths[i - 1] || 1, u = (s - road.lengths[i - 1]) / seg;
-    spot[0] = a[0] + (b[0] - a[0]) * u; spot[1] = a[1] + (b[1] - a[1]) * u;
-    return spot;
-  };
 
   // `still` is whether motion is held: by the reader's settings or the button.
   function draw(t, still = !moving()) {
@@ -138,18 +102,6 @@ export function createAmbient(canvas, { wheel, colors, instant, sky, top }) {
       ctx.drawImage(p.light, p.at[0] - p.light.width / 2, p.at[1] - p.light.height / 2);
     }
     ctx.globalCompositeOperation = 'source-over';
-    if (!still) {
-      ctx.fillStyle = colors['signal-text'];
-      const travelled = t * MOTE_SPEED * layout.dpr;
-      for (const road of layout.roads) {
-        for (let m = 0; m < road.motes; m++) {
-          const s = (travelled + m * road.length / road.motes) % road.length, u = s / road.length;
-          ctx.globalAlpha = MOTE_ALPHA * Math.sin(Math.PI * u) ** 2;
-          const [x, y] = along(road, s);
-          ctx.beginPath(); ctx.arc(x, y, MOTE_RADIUS * layout.dpr, 0, 2 * Math.PI); ctx.fill();
-        }
-      }
-    }
     ctx.globalAlpha = 1;
   }
 

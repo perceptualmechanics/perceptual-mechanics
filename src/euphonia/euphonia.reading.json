@@ -1,9 +1,9 @@
 {
  "provenance": {
   "source": "Euphonia.md",
-  "sha256": "b802b05fc71bd910701b76774d4c7659159dcab9d1b871873fdb022c24ee36d8",
-  "tag": "release-2026-12-16c",
-  "commit": "07f252bbbd0b557124d00294381afd1c5c2c4d8e",
+  "sha256": "251a1accfd4b1086d4e203cbcc89aa25e1772252f645ccc3e22595334050e70f",
+  "tag": "release-2026-12-16d",
+  "commit": "87a70f1db0c869fc6dcad9579fd69b26c69ad6b7",
   "exporter": "class-kit/site_export.py",
   "exporter_version": 49,
   "rules": {
@@ -12889,14 +12889,13 @@
      "per": "long rest"
     },
     "turn": [
-     "Initiative: Alert",
      "Bonus Action: Take, a creature Bloodied or held, into the Hidden; or Hunter's Mark",
      "Action: Attack with the longbow (Slow), Sudden Shot on a hit; he can knock a creature out at range instead of killing it"
     ],
     "level3": {
      "class": "Ranger",
      "subclass": "Mortal Hunter",
-     "species": "Human",
+     "species": "Goliath",
      "background": "Guide"
     },
     "scores": {
@@ -12909,7 +12908,8 @@
     },
     "build": {
      "name": "Kenzhe",
-     "species": "Human",
+     "species": "Goliath",
+     "option": "Stone’s Endurance (Stone Giant)",
      "size": "Medium",
      "background": "Guide",
      "homeland": "The Steppe and the North",
@@ -12938,16 +12938,10 @@
        "Animal Handling",
        "Insight",
        "Perception"
-      ],
-      "Human Skillful": [
-       "Athletics"
       ]
      },
      "styles": {
       "Ranger 2 Fighting Style": "Archery"
-     },
-     "originFeats": {
-      "Human Versatile": "Alert"
      },
      "mastery": {
       "Ranger 1 Weapon Mastery": [
@@ -13519,7 +13513,7 @@
     "level3": {
      "class": "Natural Philosopher",
      "subclass": "Experimentalist",
-     "species": "Human",
+     "species": "Elemental-Blood",
      "background": "Artisan"
     },
     "scores": {
@@ -13532,7 +13526,8 @@
     },
     "build": {
      "name": "Kichibei",
-     "species": "Human",
+     "species": "Elemental-Blood",
+     "option": "Fire",
      "size": "Medium",
      "background": "Artisan",
      "homeland": "East and Southeast Asia",
@@ -13561,14 +13556,6 @@
        "Arcana",
        "Nature",
        "Perception"
-      ],
-      "Human Skillful": [
-       "Sleight of Hand"
-      ],
-      "feat Versatile (Human)": [
-       "History",
-       "Insight",
-       "Stealth"
       ]
      },
      "tools": {
@@ -13592,9 +13579,6 @@
      "notes": {
       "Natural Philosopher 3 Mechanism": "Heat, Pneumatics"
      },
-     "originFeats": {
-      "Human Versatile": "Skilled"
-     },
      "mastery": {
       "Natural Philosopher 1 Ballistics": [
        "Light Crossbow"
@@ -13608,6 +13592,9 @@
        "Portuguese",
        "Classical Chinese"
       ]
+     },
+     "spellAbilities": {
+      "Elemental-Blood The Sphere's Knack": "Intelligence"
      }
     }
    },
@@ -18818,12 +18805,13 @@
     "turn": [
      "Action: Cure Wounds, or Sacred Flame if he must; Preserve Life (Channel Divinity) for the Bloodied around him",
      "Bonus Action: Healing Word, stronger for Disciple of Life",
+     "Reaction: once per Long Rest, Caught Before the Fall for whoever drops",
      "Out of a fight: Gentle Repose for a stranger who must wait to be buried"
     ],
     "level3": {
      "class": "Cleric",
      "subclass": "Life",
-     "species": "Human",
+     "species": "Divine-Blood",
      "background": "Artisan"
     },
     "scores": {
@@ -18836,7 +18824,8 @@
     },
     "build": {
      "name": "Piero Neri",
-     "species": "Human",
+     "species": "Divine-Blood",
+     "option": "The Touch",
      "size": "Medium",
      "background": "Artisan",
      "homeland": "Europe",
@@ -18865,9 +18854,6 @@
        "Insight",
        "Medicine"
       ],
-      "Human Skillful": [
-       "Athletics"
-      ],
       "feat Artisan": [
        "History"
       ]
@@ -18884,9 +18870,6 @@
      "picks": {
       "Cleric 1 Divine Order": "Thaumaturge"
      },
-     "originFeats": {
-      "Human Versatile": "Magic Initiate"
-     },
      "languages": {
       "Common": [
        "Italian"
@@ -18896,17 +18879,11 @@
        "French"
       ]
      },
-     "featLists": {
-      "Versatile (Human)": "Cleric"
-     },
-     "spellAbilities": {
-      "feat Versatile (Human)": "Wisdom"
-     },
      "spells": {
       "Cleric": [
        "Guidance",
        "Spare the Dying",
-       "Light",
+       "Sacred Flame",
        "Thaumaturgy",
        "Healing Word",
        "Sanctuary",
@@ -18914,11 +18891,6 @@
        "Gentle Repose",
        "Calm Emotions",
        "Command"
-      ],
-      "feat Versatile (Human)": [
-       "Sacred Flame",
-       "Mending",
-       "Bless"
       ]
      }
     }
@@ -22146,6 +22118,117 @@
        "Heroism",
        "Sleep",
        "Calm Emotions"
+      ]
+     }
+    }
+   },
+   {
+    "id": "people_tarkhul",
+    "name": "Tarkhul",
+    "region": "The Steppe and the North",
+    "class": "Revelator",
+    "line": "An orc caravan escort from the Wakhan, her company's Revelator of the Tree, who rides the road north from Kashgar.",
+    "scene": "Dawn on the caravan road north of Kashgar, the snow blue and the camels steaming. The one tree for a week in any direction stands by the track, hung with a thousand strips of faded cloth. An orc woman in a lamellar coat rides up to it, ties on a strip of blue, says something to it under her breath, and turns in the saddle to count the caravan. She counts it twice.",
+    "play": "You ride at the front, swap places with your spirit to be where you're needed, and get up when you fall.",
+    "class_note": "Has seen the real shape of the worlds beyond, and opens small gates to it.",
+    "traits": [
+     "steel",
+     "guard",
+     "loyalty",
+     "road"
+    ],
+    "sheet": "/euphonia/sheets/people_tarkhul.html",
+    "signature": {
+     "name": "Favors",
+     "line": "The road's tree answering: a thread of fate, or its spirit called to her side.",
+     "uses": 6,
+     "per": "short rest"
+    },
+    "turn": [
+     "Bonus Action: a vista on the Wells, Urd's Thread on a friend's save, or the Root-Warden to hold a raider (Visiting Spirit)",
+     "Action: Attack with the sabre on Wisdom (Tyr's Hand), or a Planar Strike in its place",
+     "Bonus Action, after: Into the Fray, swapping places with her spirit"
+    ],
+    "level3": {
+     "class": "Revelator",
+     "subclass": "Tree",
+     "species": "Orc",
+     "background": "Guide"
+    },
+    "scores": {
+     "Strength": 12,
+     "Dexterity": 13,
+     "Constitution": 15,
+     "Intelligence": 10,
+     "Wisdom": 17,
+     "Charisma": 8
+    },
+    "build": {
+     "name": "Tarkhul",
+     "species": "Orc",
+     "size": "Medium",
+     "background": "Guide",
+     "homeland": "The Steppe and the North",
+     "method": "standard",
+     "base": {
+      "Strength": 12,
+      "Dexterity": 13,
+      "Constitution": 14,
+      "Intelligence": 10,
+      "Wisdom": 15,
+      "Charisma": 8
+     },
+     "increases": {
+      "Wisdom": 2,
+      "Constitution": 1
+     },
+     "classes": [
+      {
+       "class": "Revelator",
+       "level": 3,
+       "subclass": "The Tree"
+      }
+     ],
+     "skills": {
+      "Revelator": [
+       "Perception",
+       "Medicine"
+      ]
+     },
+     "styles": {
+      "Revelator 3 Tyr's Hand": "Defense"
+     },
+     "mastery": {
+      "Revelator 3 Tyr's Hand": [
+       "Longsword",
+       "Longbow"
+      ]
+     },
+     "languages": {
+      "Common": [
+       "Wakhi"
+      ],
+      "standard": [
+       "Chagatai",
+       "Persian"
+      ]
+     },
+     "spellAbilities": {
+      "feat Guide": "Wisdom"
+     },
+     "spells": {
+      "Revelator": [
+       "Guidance",
+       "Message",
+       "Alarm",
+       "Cure Wounds",
+       "Protection from Evil and Good",
+       "Speak with Animals"
+      ],
+      "feat Guide": [
+       "Druidcraft",
+       "Produce Flame",
+       "Goodberry"
       ]
      }
     }

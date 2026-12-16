@@ -224,7 +224,7 @@ export async function initMap(stage) {
   // The Wheel behind the globe, alive on its own canvas (euphonia.ambient.js),
   // its planets where they stood at that instant.
   const ambient = createAmbient(ambientCanvas, {
-    wheel, colors, instant, sky: { sun: solarParams(instant).longitude, moon: moonAt(instant) }, top: document.querySelector('.euphonia-top'),
+    realms: wheel.realms, colors, instant, sky: { sun: solarParams(instant).longitude, moon: moonAt(instant) }, top: document.querySelector('.euphonia-top'),
   });
   // The Plenum in the Wheel's place when the reader turns to it: the globe
   // steps back as it unfolds and comes forward as it flattens, and the
@@ -665,7 +665,7 @@ export async function initMap(stage) {
       if (g.wheel.width !== g.width || g.wheel.height !== g.height) { g.wheel.width = ambientCanvas.width = g.width; g.wheel.height = ambientCanvas.height = g.height; }
       else g.wheel.getContext('2d').clearRect(0, 0, g.width, g.height);
       const [ax, ay] = anchor(), f = fit(), framed = { cx: ax * g.dpr, cy: ay * g.dpr, k: f * g.dpr };
-      drawWheel(g.wheel.getContext('2d'), framed, wheel, g.rim, colors, g.dpr, font, g.rem, currentTheme().smallCaps);
+      drawWheel(g.wheel.getContext('2d'), framed, wheel.realms, g.rim, colors, g.dpr, font, g.rem, currentTheme().smallCaps);
       ambient.setFrame({ view: framed, rim: g.rim, dpr: g.dpr, rem: g.rem, wheel: g.wheel });
       g.wheelKey = framing;
     }

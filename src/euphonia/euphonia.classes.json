@@ -1,9 +1,9 @@
 {
  "provenance": {
   "source": "Euphonia.md",
-  "sha256": "b802b05fc71bd910701b76774d4c7659159dcab9d1b871873fdb022c24ee36d8",
-  "tag": "release-2026-12-16c",
-  "commit": "07f252bbbd0b557124d00294381afd1c5c2c4d8e",
+  "sha256": "251a1accfd4b1086d4e203cbcc89aa25e1772252f645ccc3e22595334050e70f",
+  "tag": "release-2026-12-16d",
+  "commit": "87a70f1db0c869fc6dcad9579fd69b26c69ad6b7",
   "exporter": "class-kit/site_export.py",
   "exporter_version": 49,
   "rules": {
@@ -353,17 +353,17 @@
       {
        "level": 3,
        "name": "Card Sharp",
-       "text": "**Off the field.** You gain proficiency with one Gaming Set and in the Sleight of Hand skill; if you already have either, choose another tool or skill. When you play a game with a Gaming Set you're proficient with, you can use your Intelligence modifier for any check the game calls for, and you have Advantage on checks to cheat at it and to spot someone else cheating.\n\nAny game in Games of 1668 (*The Player's Book*, Characters, Games of 1668) can be your Gaming Set."
+       "text": "**At the Tables.** You gain proficiency with one Gaming Set and in the Sleight of Hand skill; if you already have either, choose another tool or skill. When you play a game with a Gaming Set you're proficient with, you can use your Intelligence modifier for any check the game calls for, and you have Advantage on checks to cheat at it and to spot someone else cheating.\n\nAny game in Games of 1668 (*The Player's Book*, Characters, Games of 1668) can be your Gaming Set."
       },
       {
        "level": 3,
        "name": "Where the Action Is",
-       "text": "**Off the field.** In any settlement, you can find where the serious play is within an hour: where it's played, who keeps the bank and who's welcome. You can learn any game of chance or skill by watching it for 10 minutes, and in downtime you can cover your own food and lodging from the tables without spending coin."
+       "text": "In any settlement, you can find where the serious play is within an hour: where it's played, who keeps the bank and who's welcome. You can learn any game of chance or skill by watching it for 10 minutes, and in downtime you can cover your own food and lodging from the tables without spending coin."
       },
       {
        "level": 3,
        "name": "Honest Assessment",
-       "text": "**Off the field.** You can use Deduction on a plan, after hearing it laid out or after watching its key people (whoever leads it and whoever carries out its essential parts; the DM tells you who they are, and you must have Observed each of them), to ask how it will go. The DM tells you whether it's likely, even or unlikely to succeed, and the single biggest risk to it. When your assessment, given to a patron, proves right, you gain standing with that patron: you have Advantage on Charisma checks to influence it until an assessment you give it proves wrong."
+       "text": "You can use Deduction on a plan, after hearing it laid out or after watching its key people (whoever leads it and whoever carries out its essential parts; the DM tells you who they are, and you must have Observed each of them), to ask how it will go. The DM tells you whether it's likely, even or unlikely to succeed, and the single biggest risk to it. When your assessment, given to a patron, proves right, you gain standing with that patron: you have Advantage on Charisma checks to influence it until an assessment you give it proves wrong."
       },
       {
        "level": 6,
@@ -378,7 +378,7 @@
       {
        "level": 6,
        "name": "Everyone's a Mark",
-       "text": "**Off the field.** When you spend an evening at play with a creature, you learn how it bets: whether it bluffs, how much it can afford to lose and its tell. For the next week, you have Advantage on Wisdom (Insight) checks against it."
+       "text": "When you spend an evening at play with a creature, you learn how it bets: whether it bluffs, how much it can afford to lose and its tell. For the next week, you have Advantage on Wisdom (Insight) checks against it."
       },
       {
        "level": 10,
@@ -388,7 +388,7 @@
       {
        "level": 10,
        "name": "Your Own Chair",
-       "text": "**Off the field.** Choose one gaming house, salon or court where the high play is. You're a fixture there: you're always admitted, and you can sit down to play on your word. When you ask, its keeper tells you who has been losing, to whom and how much. Anyone powerful who plays there can find you for a quiet word, and you can find them. If you choose a new chair, the old one forgets you after a week."
+       "text": "Choose one gaming house, salon or court where the high play is. You're a fixture there: you're always admitted, and you can sit down to play on your word. When you ask, its keeper tells you who has been losing, to whom and how much. Anyone powerful who plays there can find you for a quiet word, and you can find them. If you choose a new chair, the old one forgets you after a week."
       },
       {
        "level": 14,
@@ -398,7 +398,7 @@
       {
        "level": 14,
        "name": "Debt of Honor",
-       "text": "**Off the field.** When a creature stakes something other than coin against you at play (a favor, a secret, a ship, a title) and loses, it pays, or everyone at that table knows it didn't. By default, reneging costs it its credit at that table and with everyone who heard.\n\n> **A way in.** Someone at your table staked what's inside a tomb, and lost. The marker is yours, and the tomb is still shut."
+       "text": "**Markers.** When a creature stakes something other than coin against you at play (a favor, a secret, a ship, a title) and loses, it pays, or everyone at that table knows it didn't. By default, reneging costs it its credit at that table and with everyone who heard.\n\n> **A way in.** Someone at your table staked what's inside a tomb, and lost. The marker is yours, and the tomb is still shut."
       }
      ]
     },
@@ -420,12 +420,12 @@
       {
        "level": 3,
        "name": "Letters of Credit",
-       "text": "**Off the field.** You are a factor of a house: a bank, a merchant company or a guild, which you and the DM choose together. You gain proficiency in the Persuasion skill and with Calligrapher's Supplies; if you already have either, choose another skill or tool. In any settlement where your house has standing (the DM decides where; most towns and cities), you can deposit coin and valuables with it and draw them out again in any other settlement where it has standing, so your wealth travels as a letter instead of a wagon.\n\nSome houses at work around 1668 are listed under Houses of 1668, at the end of this chapter."
+       "text": "**Your House.** You are a factor of a house: a bank, a merchant company or a guild, which you and the DM choose together. You gain proficiency in the Persuasion skill and with Calligrapher's Supplies; if you already have either, choose another skill or tool. In any settlement where your house has standing (the DM decides where; most towns and cities), you can deposit coin and valuables with it and draw them out again in any other settlement where it has standing, so your wealth travels as a letter instead of a wagon.\n\nSome houses at work around 1668 are listed under Houses of 1668, at the end of this chapter."
       },
       {
        "level": 3,
        "name": "Assay",
-       "text": "**Off the field.** By handling an object for 1 minute, you learn what it's worth on the open market and whether it's counterfeit or debased. When you Observe a creature, you can learn one of the following instead of one of Observe's usual facts: the value of what it's carrying, whose coin it's spending (who pays it, or pays for it) or whether it's in debt and to whom."
+       "text": "By handling an object for 1 minute, you learn what it's worth on the open market and whether it's counterfeit or debased. When you Observe a creature, you can learn one of the following instead of one of Observe's usual facts: the value of what it's carrying, whose coin it's spending (who pays it, or pays for it) or whether it's in debt and to whom."
       },
       {
        "level": 6,
@@ -435,17 +435,17 @@
       {
        "level": 6,
        "name": "Debts",
-       "text": "**Off the field.** When a creature accepts a gift, a loan or a favor from you that is worth at least 10 GP and that it hasn't paid for, it owes you a debt until it repays you in kind. Paying a price, a wage or a fee creates no debt. A creature can owe you only one debt at a time. You have Advantage on Charisma checks to influence a creature that owes you a debt. You can call a creature's debt in once: the creature does one reasonable thing you ask of it that doesn't risk its life, and the debt is settled. By default, reasonable means something the creature could do in a day without losing its living or its standing."
+       "text": "When a creature accepts a gift, a loan or a favor from you that is worth at least 10 GP and that it hasn't paid for, it owes you a debt until it repays you in kind. Paying a price, a wage or a fee creates no debt. A creature can owe you only one debt at a time. You have Advantage on Charisma checks to influence a creature that owes you a debt. You can call a creature's debt in once: the creature does one reasonable thing you ask of it that doesn't risk its life, and the debt is settled. By default, reasonable means something the creature could do in a day without losing its living or its standing."
       },
       {
        "level": 10,
        "name": "Follow the Money",
-       "text": "**Off the field.** You can spend 1 hour with ledgers (or a day of inquiries) and learn one of the following:\n\n- **An organization's money.** With its accounts, or after a day of inquiries among the merchants it deals with: who funds it, its largest debts and debtors, and where its money is going next.\n- **The house's books.** Your house keeps the books. In a settlement where your house has standing, with its ledgers or its correspondents' letters: what one creature or organization you can name has bought, sold, borrowed, lent or been paid there in the last month, and through whom. Money that moves through your house by letter of credit or bank draft can't move unseen, whoever sends it: a bribe, a ransom or a spymaster's coin."
+       "text": "You can spend 1 hour with ledgers (or a day of inquiries) and learn one of the following:\n\n- **An organization's money.** With its accounts, or after a day of inquiries among the merchants it deals with: who funds it, its largest debts and debtors, and where its money is going next.\n- **The house's books.** Your house keeps the books. In a settlement where your house has standing, with its ledgers or its correspondents' letters: what one creature or organization you can name has bought, sold, borrowed, lent or been paid there in the last month, and through whom. Money that moves through your house by letter of credit or bank draft can't move unseen, whoever sends it: a bribe, a ransom or a spymaster's coin."
       },
       {
        "level": 14,
        "name": "The Market",
-       "text": "**Off the field.** Over a week spent in a settlement where your house has standing, you can move its credit against one person or organization there: its loans are called in, its suppliers raise their prices, its hirelings hear they won't be paid. By default it costs them one holding or one hireling's loyalty, and a bigger move can cost them more: lost holdings, deserting hirelings or a rival who suddenly has the money to act. Once you use this feature, you can't use it again until you finish a week of downtime. Every sellsword has heard what happens to a paymaster your house moves against: a creature that fights for pay or plunder makes its first saving throw against your Everyone Has a Price with Disadvantage.\n\n> **A way in.** Your house has sent you to collect a debt from someone who has just become too important to ask."
+       "text": "**Calling In Loans.** Over a week spent in a settlement where your house has standing, you can move its credit against one person or organization there: its loans are called in, its suppliers raise their prices, its hirelings hear they won't be paid. By default it costs them one holding or one hireling's loyalty, and a bigger move can cost them more: lost holdings, deserting hirelings or a rival who suddenly has the money to act. Once you use this feature, you can't use it again until you finish a week of downtime. Every sellsword has heard what happens to a paymaster your house moves against: a creature that fights for pay or plunder makes its first saving throw against your Everyone Has a Price with Disadvantage.\n\n> **A way in.** Your house has sent you to collect a debt from someone who has just become too important to ask."
       }
      ]
     },
@@ -467,7 +467,7 @@
       {
        "level": 3,
        "name": "Underworld",
-       "text": "**Off the field.** You gain proficiency with Thieves' Tools and in one of the following skills of your choice: Deception, Sleight of Hand or Stealth. If you already have proficiency with Thieves' Tools, choose another tool. You also know Thieves' Cant.\n\nIn any settlement that has an underworld (the DM decides; every port and city does, and most towns), you can spend 1 hour asking around to find it. When you do, you find:\n\n- *A Fence.* Someone who buys goods that can't be sold openly (stolen, smuggled or too well known to sell) for half their value, as any merchant buys used goods, and asks nothing. Anything a crown or a great house is openly hunting for is too hot for any fence to touch.\n- *A Market.* Someone who sells what the law there forbids or taxes: poisons, forged papers, untaxed goods, passage on a boat that leaves at night. Prices run half again the usual, and double for anything a crown keeps for itself.\n- *A Hole.* A place to sleep where the watch doesn't come, for a few SP a night. While you and your companions lie low there, anyone searching for you in that settlement has Disadvantage on ability checks to find you.\n- *The Lay of It.* Who runs the underworld there, whom it pays and which officials it has bought.\n\n**Your Family.** You belong to an underworld organization, a family, which you and the DM choose together: a crew, a brotherhood, a gang, a smuggling ring or one from Underworlds of 1668, at the end of this chapter. Keeping a Counsellor is a sizable expense, and every family that can afford one tries to have its own. Where your family operates, you find the underworld in 10 minutes, its Hole costs you nothing, its Market sells to you at the usual price instead of up to double, and its people do you small favors without being asked. The family's enemies are yours, though, and so are its debts.\n\n*Neutral.* Instead of a family, you can be a freelancer: a Counsellor so well known, and so careful, that every family will use you and none will touch you. You have no home ground, but no family counts you as its enemy. You keep that only as long as you stay truly neutral: if you're seen to take a side against a family, every underworld you've worked hears of it within a week, and you have a family's enemies without a family."
+       "text": "**The Cant.** You gain proficiency with Thieves' Tools and in one of the following skills of your choice: Deception, Sleight of Hand or Stealth. If you already have proficiency with Thieves' Tools, choose another tool. You also know Thieves' Cant.\n\nIn any settlement that has an underworld (the DM decides; every port and city does, and most towns), you can spend 1 hour asking around to find it. When you do, you find:\n\n- *A Fence.* Someone who buys goods that can't be sold openly (stolen, smuggled or too well known to sell) for half their value, as any merchant buys used goods, and asks nothing. Anything a crown or a great house is openly hunting for is too hot for any fence to touch.\n- *A Market.* Someone who sells what the law there forbids or taxes: poisons, forged papers, untaxed goods, passage on a boat that leaves at night. Prices run half again the usual, and double for anything a crown keeps for itself.\n- *A Hole.* A place to sleep where the watch doesn't come, for a few SP a night. While you and your companions lie low there, anyone searching for you in that settlement has Disadvantage on ability checks to find you.\n- *The Lay of It.* Who runs the underworld there, whom it pays and which officials it has bought.\n\n**Your Family.** You belong to an underworld organization, a family, which you and the DM choose together: a crew, a brotherhood, a gang, a smuggling ring or one from Underworlds of 1668, at the end of this chapter. Keeping a Counsellor is a sizable expense, and every family that can afford one tries to have its own. Where your family operates, you find the underworld in 10 minutes, its Hole costs you nothing, its Market sells to you at the usual price instead of up to double, and its people do you small favors without being asked. The family's enemies are yours, though, and so are its debts.\n\n*Neutral.* Instead of a family, you can be a freelancer: a Counsellor so well known, and so careful, that every family will use you and none will touch you. You have no home ground, but no family counts you as its enemy. You keep that only as long as you stay truly neutral: if you're seen to take a side against a family, every underworld you've worked hears of it within a week, and you have a family's enemies without a family."
       },
       {
        "level": 6,
@@ -477,22 +477,22 @@
       {
        "level": 6,
        "name": "Crew",
-       "text": "**Off the field.** In a settlement where you have found the underworld, you can hire a crew: a number of hands up to your Proficiency Bonus, at 2 GP a day each. A crew member will steal, carry, watch a door, follow someone, pick a pocket, run a message, start a brawl or lie for you. It won't fight for you unless it's cornered, and it won't walk into danger it can see. When you set your crew a job, the crew makes one ability check for the whole job, with a bonus equal to your Proficiency Bonus plus 2. The check is the crew's: features that change your own checks don't apply to it, and anything that helps or hinders the hands doing the work does. The DM sets the DC and says what success and failure look like. A job a companion could do is offered to the companion first; the crew backs the party up and doesn't stand in for it. A crew member who's caught keeps your name out of it, unless magic gets it out. Your crew stays with you until you leave the settlement or let them go."
+       "text": "In a settlement where you have found the underworld, you can hire a crew: a number of hands up to your Proficiency Bonus, at 2 GP a day each. A crew member will steal, carry, watch a door, follow someone, pick a pocket, run a message, start a brawl or lie for you. It won't fight for you unless it's cornered, and it won't walk into danger it can see. When you set your crew a job, the crew makes one ability check for the whole job, with a bonus equal to your Proficiency Bonus plus 2. The check is the crew's: features that change your own checks don't apply to it, and anything that helps or hinders the hands doing the work does. The DM sets the DC and says what success and failure look like. A job a companion could do is offered to the companion first; the crew backs the party up and doesn't stand in for it. A crew member who's caught keeps your name out of it, unless magic gets it out. Your crew stays with you until you leave the settlement or let them go."
       },
       {
        "level": 6,
        "name": "Play Them Off",
-       "text": "**Off the field.** You know a settlement's gangs, crews and factions, what each wants, and who hates whom. Once a week, with a few days and a little money, you can set two of them against each other (a rumor, a debt sold to the wrong person, a slight in the right ear): for the next week they're busy with each other and leave you alone. By default it costs them a favor or a purse each, and the quarrel outlasts the week."
+       "text": "You know a settlement's gangs, crews and factions, what each wants, and who hates whom. Once a week, with a few days and a little money, you can set two of them against each other (a rumor, a debt sold to the wrong person, a slight in the right ear): for the next week they're busy with each other and leave you alone. By default it costs them a favor or a purse each, and the quarrel outlasts the week."
       },
       {
        "level": 10,
        "name": "The Hum",
-       "text": "**Off the field.** Nothing moves through an underworld without you hearing of it. In a settlement where you have found the underworld, you can spend 1 hour and a few coins asking around, and then learn one of the following, if anyone in the underworld there knows it: who committed a crime in the settlement in the last month (a theft, a killing, a forgery, a smuggling run); where a stolen or smuggled thing went, and through whose hands; who in the settlement is paying for a crime to be done, and what they're paying; or what is coming into the settlement in the next week that isn't on the customs books. If the underworld doesn't know, you learn that, which is an answer of its own: whoever did it wasn't one of them."
+       "text": "Nothing moves through an underworld without you hearing of it. In a settlement where you have found the underworld, you can spend 1 hour and a few coins asking around, and then learn one of the following, if anyone in the underworld there knows it: who committed a crime in the settlement in the last month (a theft, a killing, a forgery, a smuggling run); where a stolen or smuggled thing went, and through whose hands; who in the settlement is paying for a crime to be done, and what they're paying; or what is coming into the settlement in the next week that isn't on the customs books. If the underworld doesn't know, you learn that, which is an answer of its own: whoever did it wasn't one of them."
       },
       {
        "level": 10,
        "name": "Need to Know",
-       "text": "**Off the field.** You arrange the family's affairs so that each member knows only their part. When you brief a creature on a job (it must be willing, and the briefing takes 10 minutes), you decide exactly what it knows about the job, the family and you. If magic reads its mind, compels it to tell the truth or questions it after death, the magic learns only what you told it, and the first time that happens before your next Long Rest, you know it happened, wherever you are. You know only that it happened: not what was asked, and not by whom."
+       "text": "You arrange the family's affairs so that each member knows only their part. When you brief a creature on a job (it must be willing, and the briefing takes 10 minutes), you decide exactly what it knows about the job, the family and you. If magic reads its mind, compels it to tell the truth or questions it after death, the magic learns only what you told it, and the first time that happens before your next Long Rest, you know it happened, wherever you are. You know only that it happened: not what was asked, and not by whom."
       },
       {
        "level": 14,
@@ -502,7 +502,7 @@
       {
        "level": 14,
        "name": "The Sit-Down",
-       "text": "**Off the field.** Your name is known in every underworld, and bosses ask your advice. When you find a settlement's underworld, whoever runs it receives you as an equal, and over a week spent there you can put it to work: it carries out one job you set it (a theft, a smuggling run, a jailbreak, a forgery, a riot, a fire), and you pay what the DM says the job costs. By default the job is done, and nobody can trace it to you unless it fails. Once you use this feature, you can't use it again until you finish a week of downtime.\n\nIn addition, no jail or prison in a settlement where you have found the underworld holds you or your companions for more than 1d4 days, unless magic holds you there.\n\nYou can also call a sit-down: the heads of two or more of a settlement's underworld organizations meet under your guarantee, and while they sit at your table, no one there starts a fight. You have Advantage on any check to make them agree to terms.\n\n> **A way in.** A rival family's majordomo asks for a sit-down, and wants to meet without either boss knowing."
+       "text": "**Among Equals.** Your name is known in every underworld, and bosses ask your advice. When you find a settlement's underworld, whoever runs it receives you as an equal, and over a week spent there you can put it to work: it carries out one job you set it (a theft, a smuggling run, a jailbreak, a forgery, a riot, a fire), and you pay what the DM says the job costs. By default the job is done, and nobody can trace it to you unless it fails. Once you use this feature, you can't use it again until you finish a week of downtime.\n\nIn addition, no jail or prison in a settlement where you have found the underworld holds you or your companions for more than 1d4 days, unless magic holds you there.\n\nYou can also call a sit-down: the heads of two or more of a settlement's underworld organizations meet under your guarantee, and while they sit at your table, no one there starts a fight. You have Advantage on any check to make them agree to terms.\n\n> **A way in.** A rival family's majordomo asks for a sit-down, and wants to meet without either boss knowing."
       }
      ]
     },
@@ -524,7 +524,7 @@
       {
        "level": 3,
        "name": "Staff Officer",
-       "text": "**Off the field.** By watching a camp, a garrison, a fleet in harbor or a column on the march for 10 minutes, you can estimate its numbers to within a tenth, how many days of food, water and powder it carries, whether it has been paid lately and whether it's getting ready to move. In any camp or garrison that isn't Hostile to you, you can find a meal, a bed, fodder for your mounts and the officer who signs things. Some armies in the field around 1668 are listed under Armies of 1668, at the end of this chapter."
+       "text": "By watching a camp, a garrison, a fleet in harbor or a column on the march for 10 minutes, you can estimate its numbers to within a tenth, how many days of food, water and powder it carries, whether it has been paid lately and whether it's getting ready to move. In any camp or garrison that isn't Hostile to you, you can find a meal, a bed, fodder for your mounts and the officer who signs things. Some armies in the field around 1668 are listed under Armies of 1668, at the end of this chapter."
       },
       {
        "level": 6,
@@ -534,12 +534,12 @@
       {
        "level": 6,
        "name": "Lay of the Land",
-       "text": "**Off the field.** You can spend 10 minutes surveying the ground from a place where you can see it. The DM tells you the best approach to any one place within 1 mile, the most defensible ground in that area and where an ambush is most likely to be laid on the way."
+       "text": "You can spend 10 minutes surveying the ground from a place where you can see it. The DM tells you the best approach to any one place within 1 mile, the most defensible ground in that area and where an ambush is most likely to be laid on the way."
       },
       {
        "level": 6,
        "name": "Logistics",
-       "text": "**Off the field.** Before a journey, you can spend 1 hour with maps, stores and anyone who knows the road. For that journey, the party's food and water last half again as long, the DM tells you where along the route more can be had and what it will cost, and you know the day the party will run out. In addition, once during that journey, when the party would be caught short, lost or surprised on the road, you planned for it: the DM tells you so, and the party has Advantage on the first ability check or Initiative roll it causes."
+       "text": "Before a journey, you can spend 1 hour with maps, stores and anyone who knows the road. For that journey, the party's food and water last half again as long, the DM tells you where along the route more can be had and what it will cost, and you know the day the party will run out. In addition, once during that journey, when the party would be caught short, lost or surprised on the road, you planned for it: the DM tells you so, and the party has Advantage on the first ability check or Initiative roll it causes."
       },
       {
        "level": 10,
@@ -549,7 +549,7 @@
       {
        "level": 10,
        "name": "Siegecraft",
-       "text": "**Off the field.** By studying a fortification, a walled town or a fortified camp for 10 minutes from where you can see it, you learn its garrison's approximate strength, how long its stores will hold, its weakest point and how a besieger would most likely take it. If you're inside the walls, you learn the same from the inside, and how long it can hold."
+       "text": "By studying a fortification, a walled town or a fortified camp for 10 minutes from where you can see it, you learn its garrison's approximate strength, how long its stores will hold, its weakest point and how a besieger would most likely take it. If you're inside the walls, you learn the same from the inside, and how long it can hold."
       },
       {
        "level": 14,
@@ -564,7 +564,7 @@
       {
        "level": 14,
        "name": "Terms",
-       "text": "**Off the field.** Commanders on either side talk to you as a fellow officer. When you parley under a flag of truce or negotiate a surrender, a ransom, an exchange of prisoners or passage through someone's land, you have Advantage on the Charisma checks you make, and you can use your Intelligence modifier instead of your Charisma modifier for them. A commander who has met you across a field honors a truce you've agreed to, unless it has a very good reason not to.\n\n> **A way in.** The army that hired you is three days from starving, and the general hasn't been told."
+       "text": "**Under a Flag.** Commanders on either side talk to you as a fellow officer. When you parley under a flag of truce or negotiate a surrender, a ransom, an exchange of prisoners or passage through someone's land, you have Advantage on the Charisma checks you make, and you can use your Intelligence modifier instead of your Charisma modifier for them. A commander who has met you across a field honors a truce you've agreed to, unless it has a very good reason not to.\n\n> **A way in.** The army that hired you is three days from starving, and the general hasn't been told."
       }
      ]
     },
@@ -586,7 +586,7 @@
       {
        "level": 3,
        "name": "Network",
-       "text": "**Off the field.** You have someone, everywhere. When you are in a settlement, you can declare that you already have an asset inside any one place in it, however closed to you: a scullery maid in the palace, a fence in the thieves' den, a clerk in the guild hall, a novice in the temple. You can have one asset in each settlement, and one more who travels with a caravan, a ship or a regiment you are traveling with (declared when you join it). You have a number of **favors** equal to your Intelligence modifier (minimum of 1), and you regain all expended favors when you finish a Long Rest. You can spend a favor to ask an asset one question about the place where it works (who came through last night, which door the guards leave unlocked, what the abbot keeps in the strongbox). The DM answers as the asset would, which is usually, but not always, true; when it lies, the lie is the asset's own, with a reason behind it (it was paid, it was scared, it was turned). The asset won't fight, steal or risk its life for you.\n\n*Burned.* An asset stays yours until it is burned: exposed, gone or turned by someone else. By default, it's burned when you call on it in a way that would expose it: a question only it could answer, acted on in front of the people it works among. The DM tells you when an asset is burned. You can't call on a burned asset again. After you finish a Long Rest, you can declare a new asset in that settlement, in the same place or another."
+       "text": "**An Asset Inside.** You have someone, everywhere. When you are in a settlement, you can declare that you already have an asset inside any one place in it, however closed to you: a scullery maid in the palace, a fence in the thieves' den, a clerk in the guild hall, a novice in the temple. You can have one asset in each settlement, and one more who travels with a caravan, a ship or a regiment you are traveling with (declared when you join it). You have a number of **favors** equal to your Intelligence modifier (minimum of 1), and you regain all expended favors when you finish a Long Rest. You can spend a favor to ask an asset one question about the place where it works (who came through last night, which door the guards leave unlocked, what the abbot keeps in the strongbox). The DM answers as the asset would, which is usually, but not always, true; when it lies, the lie is the asset's own, with a reason behind it (it was paid, it was scared, it was turned). The asset won't fight, steal or risk its life for you.\n\n*Burned.* An asset stays yours until it is burned: exposed, gone or turned by someone else. By default, it's burned when you call on it in a way that would expose it: a question only it could answer, acted on in front of the people it works among. The DM tells you when an asset is burned. You can't call on a burned asset again. After you finish a Long Rest, you can declare a new asset in that settlement, in the same place or another."
       },
       {
        "level": 6,
@@ -606,12 +606,12 @@
       {
        "level": 14,
        "name": "Without Portfolio",
-       "text": "**Off the field.** You answer to no one who can be named. When an official in a settlement where you have declared an asset orders you or an ally detained, searched or arrested, orders your property seized or bars your way, you can spend a favor to make that order go astray: the paperwork is lost, a superior countermands it or someone else is taken in your place. The order can't be given again against you or that ally until the next dawn. This has no effect on anyone acting outside the law, and the settlement's ruler, or anyone who has studied you closely, can push the order through."
+       "text": "You answer to no one who can be named. When an official in a settlement where you have declared an asset orders you or an ally detained, searched or arrested, orders your property seized or bars your way, you can spend a favor to make that order go astray: the paperwork is lost, a superior countermands it or someone else is taken in your place. The order can't be given again against you or that ally until the next dawn. This has no effect on anyone acting outside the law, and the settlement's ruler, or anyone who has studied you closely, can push the order through."
       },
       {
        "level": 14,
        "name": "The Back Stair",
-       "text": "**Off the field.** You can run your Network without leaving your chair. The Back Stair (*The World*, Powers and Factions, The Crowns and the Churches, The Back Stair) keeps shewstones (*Sending Stones*, in the rules) at its stations, rare as they are outside Mutapa, and you have the use of them. When you spend a favor, you can call on an asset in any settlement where you have ever declared one, anywhere in the world: the message goes by shewstone to the Back Stair's nearest station and by courier on, and the answer reaches you within 1 day.\n\n> **The Spymaster's facts, in one place**\n>\n> When you Observe, you choose from these:\n>\n> - *Every Counsellor:* its highest ability score; its weakest saving throw; a Resistance, Immunity or Vulnerability; whether it's Bloodied; whether it's injured, sick with a disease or drunk, or has the Poisoned condition or any Exhaustion; its trade or station; whether it's armed or carrying something concealed.\n> - *Human Behavior (level 3), a creature that can speak:* whom it answers to; what it values most; whether it's hiding something right now; what it's most afraid of losing; its price.\n> - *Profile (level 6):* its most dangerous attack or ability, and whether it has used it; uses left of something it has used; whether it gives the orders; unseen allies or reinforcements nearby; whether it's not what it seems (outside a fight, a minute's study).\n\n> **A way in.** Your best asset in the city has stopped answering, and the last thing it sent you was a name."
+       "text": "**The Stations.** You can run your Network without leaving your chair. The Back Stair (*The World*, Powers and Factions, The Crowns and the Churches, The Back Stair) keeps shewstones (*Sending Stones*, in the rules) at its stations, rare as they are outside Mutapa, and you have the use of them. When you spend a favor, you can call on an asset in any settlement where you have ever declared one, anywhere in the world: the message goes by shewstone to the Back Stair's nearest station and by courier on, and the answer reaches you within 1 day.\n\n> **The Spymaster's facts, in one place**\n>\n> When you Observe, you choose from these:\n>\n> - *Every Counsellor:* its highest ability score; its weakest saving throw; a Resistance, Immunity or Vulnerability; whether it's Bloodied; whether it's injured, sick with a disease or drunk, or has the Poisoned condition or any Exhaustion; its trade or station; whether it's armed or carrying something concealed.\n> - *Human Behavior (level 3), a creature that can speak:* whom it answers to; what it values most; whether it's hiding something right now; what it's most afraid of losing; its price.\n> - *Profile (level 6):* its most dangerous attack or ability, and whether it has used it; uses left of something it has used; whether it gives the orders; unseen allies or reinforcements nearby; whether it's not what it seems (outside a fight, a minute's study).\n\n> **A way in.** Your best asset in the city has stopped answering, and the last thing it sent you was a name."
       }
      ]
     },
@@ -633,12 +633,12 @@
       {
        "level": 3,
        "name": "The Quiet Trade",
-       "text": "**Off the field.** You can pass as an apothecary, a physician's assistant or a household taster without a check, and you know the poison trade wherever you go: in a settlement, a day of inquiries tells you who sells poisons, what they charge and who has been buying."
+       "text": "You can pass as an apothecary, a physician's assistant or a household taster without a check, and you know the poison trade wherever you go: in a settlement, a day of inquiries tells you who sells poisons, what they charge and who has been buying."
       },
       {
        "level": 3,
        "name": "Blank Stare",
-       "text": "**Off the field.** Wisdom (Insight) checks to read you have Disadvantage, and you have Advantage on saving throws against the Frightened condition. In addition, you can use your Intelligence modifier instead of your Charisma modifier for Charisma (Intimidation) checks, and a creature that is your prisoner, or that has the Restrained condition from you or your allies, has Disadvantage on Charisma (Deception) checks against you."
+       "text": "Wisdom (Insight) checks to read you have Disadvantage, and you have Advantage on saving throws against the Frightened condition. In addition, you can use your Intelligence modifier instead of your Charisma modifier for Charisma (Intimidation) checks, and a creature that is your prisoner, or that has the Restrained condition from you or your allies, has Disadvantage on Charisma (Deception) checks against you."
       },
       {
        "level": 6,
@@ -653,7 +653,7 @@
       {
        "level": 6,
        "name": "Cause of Death",
-       "text": "**Off the field.** By examining a body for 10 minutes, you learn how the creature died and roughly when, and, if poison played a part, which poison and how it was given. You also learn whether a physician would have called the death natural."
+       "text": "By examining a body for 10 minutes, you learn how the creature died and roughly when, and, if poison played a part, which poison and how it was given. You also learn whether a physician would have called the death natural."
       },
       {
        "level": 10,
@@ -668,7 +668,7 @@
       {
        "level": 10,
        "name": "Taster",
-       "text": "**Off the field.** By handling food, drink, a letter, a glove, a ring or a similar object for 1 minute, you know whether it's poisoned or trapped (a needle, a powder, a coated seal), and with what."
+       "text": "By handling food, drink, a letter, a glove, a ring or a similar object for 1 minute, you know whether it's poisoned or trapped (a needle, a powder, a coated seal), and with what."
       },
       {
        "level": 14,
@@ -1098,12 +1098,12 @@
     {
      "level": 7,
      "name": "Quick Study",
-     "text": "**Off the field.** If you watch a creature use a skill or a tool for at least 1 minute, or study a book or a teacher for an hour, you gain proficiency in that skill or with that tool until you finish a Long Rest. You can have only one proficiency from this feature at a time. You can't gain Expertise in a skill or tool you're proficient in only through this feature."
+     "text": "If you watch a creature use a skill or a tool for at least 1 minute, or study a book or a teacher for an hour, you gain proficiency in that skill or with that tool until you finish a Long Rest. You can have only one proficiency from this feature at a time. You can't gain Expertise in a skill or tool you're proficient in only through this feature."
     },
     {
      "level": 11,
      "name": "Witnessed",
-     "text": "**Off the field.** When two or more creatures make an agreement in your presence and you say aloud that you witness it, the agreement is witnessed. Each party knows when another breaks it. A creature that breaks a witnessed agreement has Disadvantage on Charisma checks against every party to it, and against you, until it makes amends that the injured party accepts. You can have a number of witnessed agreements at once equal to your Regard."
+     "text": "When two or more creatures make an agreement in your presence and you say aloud that you witness it, the agreement is witnessed. Each party knows when another breaks it. A creature that breaks a witnessed agreement has Disadvantage on Charisma checks against every party to it, and against you, until it makes amends that the injured party accepts. You can have a number of witnessed agreements at once equal to your Regard."
     },
     {
      "level": 15,
@@ -1152,7 +1152,7 @@
       {
        "level": 3,
        "name": "Salle Training",
-       "text": "**Off the field.** You gain proficiency in the Athletics skill (if you already have it, choose another skill instead), and the master of any fencing school will open the salle to you and let you train there.\n\n**Off the field.** **Affairs of Honor.** You have The Code without spending an accomplishment on it (if you already have it, you gain one more accomplishment from the art of Arms instead), and people of rank bring you their quarrels: a duel you arrange is fought by its terms, and the magistrates hear of it last."
+       "text": "**The Salle.** You gain proficiency in the Athletics skill (if you already have it, choose another skill instead), and the master of any fencing school will open the salle to you and let you train there.\n\n**Affairs of Honor.** You have The Code without spending an accomplishment on it (if you already have it, you gain one more accomplishment from the art of Arms instead), and people of rank bring you their quarrels: a duel you arrange is fought by its terms, and the magistrates hear of it last."
       },
       {
        "level": 6,
@@ -1162,7 +1162,7 @@
       {
        "level": 10,
        "name": "Example",
-       "text": "When the one cut from Economy hits the creature you've challenged, one ally who can see you can take a Reaction to make one weapon attack against a creature of its choice. Once you use this feature, you can't use it again until you finish a Short or Long Rest.\n\n**Off the field.** Any fencing school or garrison guard room asks you to drill its people, and a salle where you have taught for a season paints your name on its wall."
+       "text": "When the one cut from Economy hits the creature you've challenged, one ally who can see you can take a Reaction to make one weapon attack against a creature of its choice. Once you use this feature, you can't use it again until you finish a Short or Long Rest.\n\n**Drill Master.** Any fencing school or garrison guard room asks you to drill its people, and a salle where you have taught for a season paints your name on its wall."
       },
       {
        "level": 14,
@@ -1184,17 +1184,17 @@
       {
        "level": 3,
        "name": "What the Eye Can See",
-       "text": "**Off the field.** You gain proficiency with Painter's Supplies and one other type of Artisan's Tools (if you already have either, choose another tool instead)."
+       "text": "You gain proficiency with Painter's Supplies and one other type of Artisan's Tools (if you already have either, choose another tool instead)."
       },
       {
        "level": 3,
        "name": "The Likeness",
-       "text": "**Off the field.** With 1 hour of work and Painter's Supplies, or the other tools What the Eye Can See gave you (a likeness can be a bust or a carved panel), you can make a likeness of a creature you can see. While you carry it, you have Advantage on ability checks to recognize the sitter however it's disguised and on Wisdom (Insight) checks against it; you know if the sitter dies, and roughly how (the likeness darkens or cracks, or its paint runs); and the likeness counts as a likeness for spells such as *Scrying*, but no one can scry the sitter through it unless you allow it. You can carry a number of likenesses equal to your Charisma modifier (minimum of 1).\n\n**Off the field.** **Commissions.** Your work hangs in great houses, and a garden, a ceiling or a portrait you made is a door into any house that owns it: its household will receive you as a guest."
+       "text": "**From Life.** With 1 hour of work and Painter's Supplies, or the other tools What the Eye Can See gave you (a likeness can be a bust or a carved panel), you can make a likeness of a creature you can see. While you carry it, you have Advantage on ability checks to recognize the sitter however it's disguised and on Wisdom (Insight) checks against it; you know if the sitter dies, and roughly how (the likeness darkens or cracks, or its paint runs); and the likeness counts as a likeness for spells such as *Scrying*, but no one can scry the sitter through it unless you allow it. You can carry a number of likenesses equal to your Charisma modifier (minimum of 1).\n\n**Commissions.** Your work hangs in great houses, and a garden, a ceiling or a portrait you made is a door into any house that owns it: its household will receive you as a guest."
       },
       {
        "level": 6,
        "name": "Trompe-l'oeil",
-       "text": "When you take the Attack action, you can replace one of your attacks with a painting: spend 1 Ease and choose one:\n\n- *A Painted Wall.* A wall up to 15 feet long, 10 feet high, and 1 inch thick appears in unoccupied spaces within 60 feet of you until the start of your next turn. It blocks movement and line of sight, and attacks can't pass through it: it gives Total Cover.\n- *A Painted Door.* You paint a door on a wall, floor, or ceiling no more than 5 feet thick within 30 feet of you. Until the end of your next turn, any creature can pass through it as if it were open. A creature inside the wall when the door closes is shunted to the nearer side.\n\n**Off the field.** **Anamorphosis.** When you write, draw or paint something, you can make it legible only to creatures you choose; anyone else sees a smear, a landscape or a different picture of your choice. *Detect Magic* shows it as magical, but only *True Seeing* or your permission reads it."
+       "text": "When you take the Attack action, you can replace one of your attacks with a painting: spend 1 Ease and choose one:\n\n- *A Painted Wall.* A wall up to 15 feet long, 10 feet high, and 1 inch thick appears in unoccupied spaces within 60 feet of you until the start of your next turn. It blocks movement and line of sight, and attacks can't pass through it: it gives Total Cover.\n- *A Painted Door.* You paint a door on a wall, floor, or ceiling no more than 5 feet thick within 30 feet of you. Until the end of your next turn, any creature can pass through it as if it were open. A creature inside the wall when the door closes is shunted to the nearer side.\n\n**Anamorphosis.** When you write, draw or paint something, you can make it legible only to creatures you choose; anyone else sees a smear, a landscape or a different picture of your choice. *Detect Magic* shows it as magical, but only *True Seeing* or your permission reads it."
       },
       {
        "level": 10,
@@ -1204,7 +1204,7 @@
       {
        "level": 14,
        "name": "The Masterpiece",
-       "text": "**Off the field.** You make your masterpiece: a painting, a ceiling, a garden or a building, made over at least a month of downtime. While it stands, the house that holds it can't be perceived through divination magic unless you allow it, and you always know the direction and distance to it. Anyone who has stood before it and been moved by it is Friendly toward you when you first meet, and you don't have Disadvantage on Initiative rolls for being surprised by anyone who has stood before it."
+       "text": "You make your masterpiece: a painting, a ceiling, a garden or a building, made over at least a month of downtime. While it stands, the house that holds it can't be perceived through divination magic unless you allow it, and you always know the direction and distance to it. Anyone who has stood before it and been moved by it is Friendly toward you when you first meet, and you don't have Disadvantage on Initiative rolls for being surprised by anyone who has stood before it."
       }
      ]
     },
@@ -1216,7 +1216,7 @@
       {
        "level": 3,
        "name": "Conversation",
-       "text": "When you spend at least 1 minute in conversation with a creature that can understand you, outside combat, you can spend 1 Ease to change its attitude toward you by one step (from Hostile to Indifferent, or from Indifferent to Friendly) without a check, until your next Long Rest, unless you give it reason otherwise. A creature Hostile for a reason it won't forget (you killed its kin, you burned its house) comes no closer than Indifferent this way. It doesn't realize anything has been done to it. You can't use this feature on the same creature again until you finish a Long Rest.\n\n**The Hostess.** You can use With Ease on a Charisma check made by an ally who can see or hear you, spending your own Ease.\n\n**The Cut Direct.** When your Telling Cut lands and you don't use A Light Touch, you can cut the creature dead in front of its own side, looking through it as though it weren't there. The next attack roll one of your allies makes against it before the start of your next turn has Advantage, while it looks around to see who saw.\n\n**Off the field.** **Evenings.** Hosts everywhere want the evening that goes right, and the ones who can't manage it ask you."
+       "text": "When you spend at least 1 minute in conversation with a creature that can understand you, outside combat, you can spend 1 Ease to change its attitude toward you by one step (from Hostile to Indifferent, or from Indifferent to Friendly) without a check, until your next Long Rest, unless you give it reason otherwise. A creature Hostile for a reason it won't forget (you killed its kin, you burned its house) comes no closer than Indifferent this way. It doesn't realize anything has been done to it. You can't use this feature on the same creature again until you finish a Long Rest.\n\n**The Hostess.** You can use With Ease on a Charisma check made by an ally who can see or hear you, spending your own Ease.\n\n**The Cut Direct.** When your Telling Cut lands and you don't use A Light Touch, you can cut the creature dead in front of its own side, looking through it as though it weren't there. The next attack roll one of your allies makes against it before the start of your next turn has Advantage, while it looks around to see who saw.\n\n**Evenings.** Hosts everywhere want the evening that goes right, and the ones who can't manage it ask you."
       },
       {
        "level": 3,
@@ -1236,7 +1236,7 @@
       {
        "level": 10,
        "name": "Reputation",
-       "text": "In any settlement where you've spent at least a week, people of every rank know who you are, and your Regard counts as 1 higher there, even above 5 (so you Read one more creature, With Ease counts one higher, and so on).\n\n**Off the field.** You're offered lodging in a good house without asking, invitations find you within a day of your arrival, and any host who receives you is honored to have done so."
+       "text": "In any settlement where you've spent at least a week, people of every rank know who you are, and your Regard counts as 1 higher there, even above 5 (so you Read one more creature, With Ease counts one higher, and so on).\n\n**Invitations.** You're offered lodging in a good house without asking, invitations find you within a day of your arrival, and any host who receives you is honored to have done so."
       },
       {
        "level": 14,
@@ -1258,7 +1258,7 @@
       {
        "level": 3,
        "name": "Reading the Patient",
-       "text": "**Off the field.** You gain proficiency in the Insight and Medicine skills (if you already have either, choose another skill instead), and the physicians of any hospital will let you work beside them.\n\n**Off the field.** **Real or Performed.** When a creature shows a passion in front of you (tears at a funeral, rage in a council, a lover's sigh), you know whether it's felt or performed.\n\n**Off the field.** **Cases.** Families, abbesses and commanders send for you when the trouble is in someone's head and the physicians have run out of remedies."
+       "text": "**At the Bedside.** You gain proficiency in the Insight and Medicine skills (if you already have either, choose another skill instead), and the physicians of any hospital will let you work beside them.\n\n**Real or Performed.** When a creature shows a passion in front of you (tears at a funeral, rage in a council, a lover's sigh), you know whether it's felt or performed.\n\n**Cases.** Families, abbesses and commanders send for you when the trouble is in someone's head and the physicians have run out of remedies."
       },
       {
        "level": 6,
@@ -1290,7 +1290,7 @@
       {
        "level": 3,
        "name": "The Boards",
-       "text": "**Off the field.** You have The Stage without spending an accomplishment on it (if you already have it, you gain one more accomplishment from the art of Muses instead), and you can perform anything you've seen performed, even once.\n\n**Off the field.** **The Repertory.** A company or a patron will take you on for a season wherever plays are licensed, and some will hide you where they aren't."
+       "text": "**Once Seen.** You have The Stage without spending an accomplishment on it (if you already have it, you gain one more accomplishment from the art of Muses instead), and you can perform anything you've seen performed, even once.\n\n**The Repertory.** A company or a patron will take you on for a season wherever plays are licensed, and some will hide you where they aren't."
       },
       {
        "level": 6,
@@ -1305,7 +1305,7 @@
       {
        "level": 14,
        "name": "All the World",
-       "text": "You've played every part, and now you can play two at once: you can wear two masks at the same time. Putting on the second mask costs 1 Ease, as the first one did; after that, changing either mask while you wear it costs nothing.\n\n**Off the field.** Your work is known: any company of players anywhere in the world will stage a play of yours, and any court that keeps a stage will receive you as its author."
+       "text": "You've played every part, and now you can play two at once: you can wear two masks at the same time. Putting on the second mask costs 1 Ease, as the first one did; after that, changing either mask while you wear it costs nothing.\n\n**Your Plays.** Your work is known: any company of players anywhere in the world will stage a play of yours, and any court that keeps a stage will receive you as its author."
       }
      ]
     }
@@ -2034,7 +2034,7 @@
     {
      "level": 1,
      "name": "Tinker",
-     "text": "**Off the field.** With Tinker's Tools and 1 minute of work, you can mend a single break or tear in a nonmagical object you touch, as the *Mending* cantrip does, or build a Tiny clockwork trinket that does one simple thing (ticks, chimes at a set hour, walks in a line, plays a few bars of music). A trinket stops working after 8 hours. You can have a number of trinkets equal to your Proficiency Bonus at a time; if you build another, your oldest stops working.\n\n*Arc Lamp.* A trinket can be an Arc Lamp *(Electrical)*. It sheds Bright Light in a 30-foot radius and Dim Light for an additional 30 feet, or Bright Light in a 60-foot Cone and Dim Light for an additional 60 feet. It has no flame, works underwater and can be shuttered or opened as a Bonus Action.\n\n*Retuning.* You can hear when a device has drifted. With Tinker's Tools and 10 minutes of work, you can retune a Mutapan curiosity (a self-lighting lamp, a stove, a pump, any small work that has fallen out of calibration) so it works as new. Anyone a Mhizha has taught can do the same in an hour; no one else can do it at all. The going rate is a gold piece or two, or a favor."
+     "text": "**Trinkets.** With Tinker's Tools and 1 minute of work, you can mend a single break or tear in a nonmagical object you touch, as the *Mending* cantrip does, or build a Tiny clockwork trinket that does one simple thing (ticks, chimes at a set hour, walks in a line, plays a few bars of music). A trinket stops working after 8 hours. You can have a number of trinkets equal to your Proficiency Bonus at a time; if you build another, your oldest stops working.\n\n*Arc Lamp.* A trinket can be an Arc Lamp *(Electrical)*. It sheds Bright Light in a 30-foot radius and Dim Light for an additional 30 feet, or Bright Light in a 60-foot Cone and Dim Light for an additional 60 feet. It has no flame, works underwater and can be shuttered or opened as a Bonus Action.\n\n*Retuning.* You can hear when a device has drifted. With Tinker's Tools and 10 minutes of work, you can retune a Mutapan curiosity (a self-lighting lamp, a stove, a pump, any small work that has fallen out of calibration) so it works as new. Anyone a Mhizha has taught can do the same in an hour; no one else can do it at all. The going rate is a gold piece or two, or a favor."
     },
     {
      "level": 1,
@@ -2074,7 +2074,7 @@
     {
      "level": 9,
      "name": "How It Works",
-     "text": "**Off the field.** You can spend 1 minute handling an object to learn what it does. If it's a magic item, you learn its properties as if you had cast *Identify* on it. If it's a mechanism, a lock or a trap, you learn how it works, and you have Advantage on ability checks to operate, open or disarm it."
+     "text": "You can spend 1 minute handling an object to learn what it does. If it's a magic item, you learn its properties as if you had cast *Identify* on it. If it's a mechanism, a lock or a trap, you learn how it works, and you have Advantage on ability checks to operate, open or disarm it."
     },
     {
      "level": 11,
@@ -2084,7 +2084,7 @@
     {
      "level": 13,
      "name": "Master Artisan",
-     "text": "**Off the field.** Choose two of your tool proficiencies. You have Expertise with them: your Proficiency Bonus is doubled for any ability check you make with either tool. In addition, crafting a magic item takes you two-thirds as long and costs two-thirds as much as normal."
+     "text": "Choose two of your tool proficiencies. You have Expertise with them: your Proficiency Bonus is doubled for any ability check you make with either tool. In addition, crafting a magic item takes you two-thirds as long and costs two-thirds as much as normal."
     },
     {
      "level": 15,
@@ -2164,27 +2164,27 @@
       {
        "level": 3,
        "name": "Tria Prima",
-       "text": "You gain proficiency with Alchemist's Supplies; if you already have it, choose another type of Artisan's Tools. When you build your devices, you can also use Alchemist's Supplies to make a batch of three elixirs (four from level 10), each of a kind you choose as you make it, in any mix: Salt, Sulfur or Mercury. An elixir is magical, and it lasts until you finish your next Long Rest. A creature can drink an elixir, or administer it to a creature within 5 feet of itself, as a Bonus Action.\n\n- *Salt* (the body). The drinker regains Hit Points equal to 2d8 plus your Intelligence modifier.\n- *Sulfur* (the soul). For 1 minute, once on each of the drinker's turns when it hits a creature with an attack roll, that creature takes an extra 1d6 Fire damage.\n- *Mercury* (the spirit). For 1 minute, the drinker's Speed increases by 10 feet, and Opportunity Attacks against it have Disadvantage.\n\n**Off the field.** *Fire Assay.* With Alchemist's Supplies and 10 minutes of work, you learn what a sample of metal, ore or coin is made of and how pure it is: whether gold is good, whether silver has been cut and whether a bar has been weighted with a white metal that isn't silver. The word of an assayer of the House of the Bird, Mutapa's bank, is accepted in any port of the Monsoon Road. The House of the Bird licenses its assayers (a season in one of its assay offices, and a bond of 100 GP); an unlicensed Chemist's assay is just as right, but no bank has to honor it."
+       "text": "You gain proficiency with Alchemist's Supplies; if you already have it, choose another type of Artisan's Tools. When you build your devices, you can also use Alchemist's Supplies to make a batch of three elixirs (four from level 10), each of a kind you choose as you make it, in any mix: Salt, Sulfur or Mercury. An elixir is magical, and it lasts until you finish your next Long Rest. A creature can drink an elixir, or administer it to a creature within 5 feet of itself, as a Bonus Action.\n\n- *Salt* (the body). The drinker regains Hit Points equal to 2d8 plus your Intelligence modifier.\n- *Sulfur* (the soul). For 1 minute, once on each of the drinker's turns when it hits a creature with an attack roll, that creature takes an extra 1d6 Fire damage.\n- *Mercury* (the spirit). For 1 minute, the drinker's Speed increases by 10 feet, and Opportunity Attacks against it have Disadvantage.\n\n**Fire Assay.** With Alchemist's Supplies and 10 minutes of work, you learn what a sample of metal, ore or coin is made of and how pure it is: whether gold is good, whether silver has been cut and whether a bar has been weighted with a white metal that isn't silver. The word of an assayer of the House of the Bird, Mutapa's bank, is accepted in any port of the Monsoon Road. The House of the Bird licenses its assayers (a season in one of its assay offices, and a bond of 100 GP); an unlicensed Chemist's assay is just as right, but no bank has to honor it."
       },
       {
        "level": 3,
        "name": "Nigredo",
-       "text": "You begin the Work by breaking matter down. When you fire the Arc Gun, you can have it deal Acid damage instead of Lightning damage; Lightning Itself applies to the shot whatever its damage type. When Arc Chain would leap from an Acid shot, you can instead have the acid keep working: the target takes Acid damage equal to your Intelligence modifier at the start of its next turn.\n\n*Vitriol.* You can throw a Preparation as Vitriol, a fourth kind. Each creature in a 5-foot-radius Sphere centered on that point makes a Dexterity saving throw. On a failed save, it takes Acid damage equal to your Intelligence modifier and has a −2 penalty to Armor Class until the end of your next turn.\n\n**Off the field.** In addition, with Alchemist's Supplies and 10 minutes of work, you can dissolve a nonmagical object that fits in a 1-foot Cube and isn't being worn or carried (a lock, a hinge, a length of chain) into a black residue."
+       "text": "You begin the Work by breaking matter down. When you fire the Arc Gun, you can have it deal Acid damage instead of Lightning damage; Lightning Itself applies to the shot whatever its damage type. When Arc Chain would leap from an Acid shot, you can instead have the acid keep working: the target takes Acid damage equal to your Intelligence modifier at the start of its next turn.\n\n*Vitriol.* You can throw a Preparation as Vitriol, a fourth kind. Each creature in a 5-foot-radius Sphere centered on that point makes a Dexterity saving throw. On a failed save, it takes Acid damage equal to your Intelligence modifier and has a −2 penalty to Armor Class until the end of your next turn.\n\n**Black Residue.** In addition, with Alchemist's Supplies and 10 minutes of work, you can dissolve a nonmagical object that fits in a 1-foot Cube and isn't being worn or carried (a lock, a hinge, a length of chain) into a black residue."
       },
       {
        "level": 6,
        "name": "Albedo",
-       "text": "You purify what you have broken down. Your Salt elixir also ends the Poisoned condition and one disease on the drinker. You have Resistance to Poison damage, and you can purify food and drink you touch as the *Purify Food and Drink* spell does (no action required).\n\n**Off the field.** *Green Salt.* You know how to make the field dressing Mutapa's farms run on. During downtime, with Alchemist's Supplies, a week of work and materials worth 50 GP, you can dress a farm's fields so that its next harvest is a good one, whatever else the season does short of drought, flood or locusts. The owner pays in a share of the harvest unless you agree on another fee; in a lean year that share is worth a great deal, and a village that's eaten through a famine on your dressing remembers you."
+       "text": "You purify what you have broken down. Your Salt elixir also ends the Poisoned condition and one disease on the drinker. You have Resistance to Poison damage, and you can purify food and drink you touch as the *Purify Food and Drink* spell does (no action required).\n\n**Green Salt.** You know how to make the field dressing Mutapa's farms run on. During downtime, with Alchemist's Supplies, a week of work and materials worth 50 GP, you can dress a farm's fields so that its next harvest is a good one, whatever else the season does short of drought, flood or locusts. The owner pays in a share of the harvest unless you agree on another fee; in a lean year that share is worth a great deal, and a village that's eaten through a famine on your dressing remembers you."
       },
       {
        "level": 10,
        "name": "Citrinitas",
-       "text": "The Work wakes. Your Salt elixir restores 3d8 Hit Points plus your Intelligence modifier. In addition, when you make your elixirs, you can combine any two of them into a single draught (which uses up both), and it grants both effects when it's drunk.\n\n**Off the field.** *A Drop on the Tongue.* You can identify a potion, poison or drug by tasting a drop of it over 1 minute. You learn what it is and what it does, and you suffer none of its effects from the taste."
+       "text": "The Work wakes. Your Salt elixir restores 3d8 Hit Points plus your Intelligence modifier. In addition, when you make your elixirs, you can combine any two of them into a single draught (which uses up both), and it grants both effects when it's drunk.\n\n**A Drop on the Tongue.** You can identify a potion, poison or drug by tasting a drop of it over 1 minute. You learn what it is and what it does, and you suffer none of its effects from the taste."
       },
       {
        "level": 14,
        "name": "Rubedo",
-       "text": "You complete the Work. When you finish a Long Rest, you can also make the Stone, a red tincture that lasts until you finish your next Long Rest. A creature that drinks the Stone (a Bonus Action) is protected for 8 hours: the first time it would drop to 0 Hit Points without dying outright, it drops to 1 Hit Point instead, and the protection ends.\n\n**Off the field.** *The Long Life.* The Stone keeps you: for every ten years that pass, your body ages one."
+       "text": "You complete the Work. When you finish a Long Rest, you can also make the Stone, a red tincture that lasts until you finish your next Long Rest. A creature that drinks the Stone (a Bonus Action) is protected for 8 hours: the first time it would drop to 0 Hit Points without dying outright, it drops to 1 Hit Point instead, and the protection ends.\n\n**The Long Life.** The Stone keeps you: for every ten years that pass, your body ages one."
       }
      ]
     },
@@ -2238,17 +2238,17 @@
       {
        "level": 3,
        "name": "Construct",
-       "text": "You build a companion. It uses the Construct stat block below and is Friendly to you and your allies. It shares your Initiative and takes its turn immediately after yours. It can move and use its Reaction on its own. On its turn, it takes the action you commanded with a Bonus Action on your turn (Dash, Disengage, Help or Utilize); if you gave no command, it makes its Strike if you fired the Arc Gun or took the Attack action on your turn, and otherwise it takes the Dodge action. If you have the Incapacitated condition, it can take any action of its choice.\n\nIf it drops to 0 Hit Points, it stops working, but it isn't destroyed. Healing and repair magic don't start it again: only a Long Rest, or Field Repairs from level 6, does. A stopped construct folds down to a load one person can carry or drag. When you finish a Long Rest, it starts working again if it had stopped, and it regains all its Hit Points. If your construct is destroyed (its works smashed, melted or disintegrated) or lost, you can build a new one with Tinker's Tools over the course of a Long Rest. It's built light, to take the first blows meant for you: at low levels, expect it to stop in the day's first hard fight and wait for morning (from level 6, Field Repairs lets you restart it once).\n\n**Construct**\n\n- *Medium Construct, Neutral.* AC 15. Hit Points 2 plus your Intelligence modifier plus twice your Mhizha level. Speed 40 ft.\n- *Abilities.* Str 14, Dex 12, Con 14, Int 4, Wis 10, Cha 4.\n- *Saving Throws and Checks.* Its ability modifiers plus your Proficiency Bonus.\n- *Immunities.* Poison; the Poisoned condition.\n- *Senses and Languages.* Darkvision 60 ft. It understands the languages you know but can't speak.\n- *In the Doorway.* Enemies can't move through the construct's space, whatever their size. A creature the construct hits with an Opportunity Attack has a Speed of 0 until the end of the current turn.\n- *Strike.* Melee Attack Roll: Bonus equals your spell attack modifier, reach 5 ft. Hit: Force damage equal to 1d8 plus your Intelligence modifier.\n\n**Off the field.** *Hands for Hire.* Out of a fight, your construct can work a simple, repetitive task (hauling, digging, pumping, turning a mill, carrying one end of a litter) for up to 8 hours without supervision or rest, doing the work of two strong laborers."
+       "text": "You build a companion. It uses the Construct stat block below and is Friendly to you and your allies. It shares your Initiative and takes its turn immediately after yours. It can move and use its Reaction on its own. On its turn, it takes the action you commanded with a Bonus Action on your turn (Dash, Disengage, Help or Utilize); if you gave no command, it makes its Strike if you fired the Arc Gun or took the Attack action on your turn, and otherwise it takes the Dodge action. If you have the Incapacitated condition, it can take any action of its choice.\n\nIf it drops to 0 Hit Points, it stops working, but it isn't destroyed. Healing and repair magic don't start it again: only a Long Rest, or Field Repairs from level 6, does. A stopped construct folds down to a load one person can carry or drag. When you finish a Long Rest, it starts working again if it had stopped, and it regains all its Hit Points. If your construct is destroyed (its works smashed, melted or disintegrated) or lost, you can build a new one with Tinker's Tools over the course of a Long Rest. It's built light, to take the first blows meant for you: at low levels, expect it to stop in the day's first hard fight and wait for morning (from level 6, Field Repairs lets you restart it once).\n\n**Construct**\n\n- *Medium Construct, Neutral.* AC 15. Hit Points 2 plus your Intelligence modifier plus twice your Mhizha level. Speed 40 ft.\n- *Abilities.* Str 14, Dex 12, Con 14, Int 4, Wis 10, Cha 4.\n- *Saving Throws and Checks.* Its ability modifiers plus your Proficiency Bonus.\n- *Immunities.* Poison; the Poisoned condition.\n- *Senses and Languages.* Darkvision 60 ft. It understands the languages you know but can't speak.\n- *In the Doorway.* Enemies can't move through the construct's space, whatever their size. A creature the construct hits with an Opportunity Attack has a Speed of 0 until the end of the current turn.\n- *Strike.* Melee Attack Roll: Bonus equals your spell attack modifier, reach 5 ft. Hit: Force damage equal to 1d8 plus your Intelligence modifier.\n\n**Hands for Hire.** Out of a fight, your construct can work a simple, repetitive task (hauling, digging, pumping, turning a mill, carrying one end of a litter) for up to 8 hours without supervision or rest, doing the work of two strong laborers."
       },
       {
        "level": 6,
        "name": "Field Repairs",
-       "text": "When you finish a Short Rest, your construct regains Hit Points equal to half its Hit Point maximum if it's still working.\n\n*Restart.* As a Magic action with Tinker's Tools, you can restart your stopped construct within 5 feet of you, under fire or after the fight; it starts working again with Hit Points equal to your Mhizha level. Once you restart it, you can't do so again until you finish a Long Rest.\n\n*Loaded.* You can throw a Preparation, or use Flare, as if you were standing in your construct's space.\n\n**Off the field.** *Sentry.* Your construct doesn't sleep. While you rest, it can keep watch; if it sees or hears a creature it doesn't know within 60 feet of itself, it wakes you with a chime only you can hear."
+       "text": "When you finish a Short Rest, your construct regains Hit Points equal to half its Hit Point maximum if it's still working.\n\n*Restart.* As a Magic action with Tinker's Tools, you can restart your stopped construct within 5 feet of you, under fire or after the fight; it starts working again with Hit Points equal to your Mhizha level. Once you restart it, you can't do so again until you finish a Long Rest.\n\n*Loaded.* You can throw a Preparation, or use Flare, as if you were standing in your construct's space.\n\n**Sentry.** Your construct doesn't sleep. While you rest, it can keep watch; if it sees or hears a creature it doesn't know within 60 feet of itself, it wakes you with a chime only you can hear."
       },
       {
        "level": 10,
        "name": "Improved Construct",
-       "text": "Your construct's Strike deals 2d8 Force damage plus your Intelligence modifier.\n\n**Off the field.** *Errand.* You can send your construct on an errand to a place or person within 1 mile of you that you describe to it: to carry an object or a sealed message there, wait for an answer if you tell it to and come back. It takes the route you'd take. It can't speak, and anyone who's met a Constructor knows to put the answer in writing."
+       "text": "Your construct's Strike deals 2d8 Force damage plus your Intelligence modifier.\n\n**Errand.** You can send your construct on an errand to a place or person within 1 mile of you that you describe to it: to carry an object or a sealed message there, wait for an answer if you tell it to and come back. It takes the route you'd take. It can't speak, and anyone who's met a Constructor knows to put the answer in writing."
       },
       {
        "level": 14,
@@ -2307,22 +2307,22 @@
       {
        "level": 3,
        "name": "Turret",
-       "text": "As a Bonus Action, you set down a turret in an unoccupied space you can see within 10 feet of yourself. It is a Small object with AC 15, Hit Points equal to twice your Mhizha level, and Immunity to Poison and Psychic damage. It lasts for 1 hour, until it drops to 0 Hit Points or until you set down another. Like the Arc Gun, it is magic and doesn't fire in an Antimagic Field. You can set down a turret twice, and you regain both uses when you finish a Long Rest.\n\nWhile your turret is deployed, it fires whenever you fire the Arc Gun or take the Attack action, once per turn (no action required): make a ranged spell attack against a creature the turret can see within 60 feet of it. The turret doesn't fire while you're more than 120 feet away from it. On a hit, the target takes Force damage equal to 1d6 plus your Intelligence modifier (2d6 from Mhizha level 10).\n\n*Mobile Turret.* As a Bonus Action while you're within 5 feet of your turret, you can pick it up and set it down again in an unoccupied space within 10 feet of yourself. This doesn't use one of your turrets.\n\n**Off the field.** *Rangefinder.* You know the distance to anything you can see, out to a mile, and the height of anything you can see the top and bottom of, to within a few feet. With 10 minutes and Tinker's Tools you can also tell whether ground is level, which way water will run on it and whether a wall, bridge or roof is sound."
+       "text": "As a Bonus Action, you set down a turret in an unoccupied space you can see within 10 feet of yourself. It is a Small object with AC 15, Hit Points equal to twice your Mhizha level, and Immunity to Poison and Psychic damage. It lasts for 1 hour, until it drops to 0 Hit Points or until you set down another. Like the Arc Gun, it is magic and doesn't fire in an Antimagic Field. You can set down a turret twice, and you regain both uses when you finish a Long Rest.\n\nWhile your turret is deployed, it fires whenever you fire the Arc Gun or take the Attack action, once per turn (no action required): make a ranged spell attack against a creature the turret can see within 60 feet of it. The turret doesn't fire while you're more than 120 feet away from it. On a hit, the target takes Force damage equal to 1d6 plus your Intelligence modifier (2d6 from Mhizha level 10).\n\n*Mobile Turret.* As a Bonus Action while you're within 5 feet of your turret, you can pick it up and set it down again in an unoccupied space within 10 feet of yourself. This doesn't use one of your turrets.\n\n**Rangefinder.** You know the distance to anything you can see, out to a mile, and the height of anything you can see the top and bottom of, to within a few feet. With 10 minutes and Tinker's Tools you can also tell whether ground is level, which way water will run on it and whether a wall, bridge or roof is sound."
       },
       {
        "level": 6,
        "name": "Forward Observer",
-       "text": "While you're within 120 feet of your turret, you can see and hear through it as well as through your own eyes and ears (no action required), and you can fire the Arc Gun, throw a Preparation or use Flare as if you were standing in the turret's space.\n\n**Off the field.** *Watch.* When you set down your turret out of a fight, you can set it to watch instead of fire. While it watches, it doesn't attack and lasts for 8 hours instead of 1, but if a creature you didn't designate when you set it down comes within 60 feet of it, it sounds a chime that you hear if you're within 1 mile of it."
+       "text": "While you're within 120 feet of your turret, you can see and hear through it as well as through your own eyes and ears (no action required), and you can fire the Arc Gun, throw a Preparation or use Flare as if you were standing in the turret's space.\n\n**Watch.** When you set down your turret out of a fight, you can set it to watch instead of fire. While it watches, it doesn't attack and lasts for 8 hours instead of 1, but if a creature you didn't designate when you set it down comes within 60 feet of it, it sounds a chime that you hear if you're within 1 mile of it."
       },
       {
        "level": 10,
        "name": "Shells",
-       "text": "When you would fire the Arc Gun, you can fire a shell instead. Each creature in a 10-foot-radius Sphere centered on a point you can see within 120 feet of yourself makes a Dexterity saving throw against your spell save DC. On a failed save, a creature takes Force damage equal to the Arc Gun's dice plus your Intelligence modifier; on a successful save, it takes half as much damage. A shell counts as firing the Arc Gun, so your turret fires too. It makes no attack roll and hits no one, so Overcharge and Arc Chain, which need a hit, don't apply to it. You can fire two shells, and you regain both when you finish a Long Rest.\n\n**Off the field.** *Signal Shell.* Out of a fight, you can fire a shell that does no damage and isn't expended: it bursts as a light and a sound seen and heard for miles, in a color and pattern you choose. Fired in a code you've agreed in advance, it carries a short message."
+       "text": "When you would fire the Arc Gun, you can fire a shell instead. Each creature in a 10-foot-radius Sphere centered on a point you can see within 120 feet of yourself makes a Dexterity saving throw against your spell save DC. On a failed save, a creature takes Force damage equal to the Arc Gun's dice plus your Intelligence modifier; on a successful save, it takes half as much damage. A shell counts as firing the Arc Gun, so your turret fires too. It makes no attack roll and hits no one, so Overcharge and Arc Chain, which need a hit, don't apply to it. You can fire two shells, and you regain both when you finish a Long Rest.\n\n**Signal Shell.** Out of a fight, you can fire a shell that does no damage and isn't expended: it bursts as a light and a sound seen and heard for miles, in a color and pattern you choose. Fired in a code you've agreed in advance, it carries a short message."
       },
       {
        "level": 14,
        "name": "Bulwark",
-       "text": "While within 10 feet of your turret, you and your allies have a +2 bonus to Armor Class against ranged attack rolls.\n\n**Off the field.** *Breaching Survey.* With 1 hour to study a fortification, you learn its weakest point, roughly how long it would hold against an assault or a siege, and what it would take to make it hold longer. You have Advantage on any ability check to plan, build or break a fortification."
+       "text": "While within 10 feet of your turret, you and your allies have a +2 bonus to Armor Class against ranged attack rolls.\n\n**Breaching Survey.** With 1 hour to study a fortification, you learn its weakest point, roughly how long it would hold against an assault or a siege, and what it would take to make it hold longer. You have Advantage on any ability check to plan, build or break a fortification."
       }
      ]
     },
@@ -2391,7 +2391,7 @@
       {
        "level": 10,
        "name": "Improved Models",
-       "text": "*Lioness:* as a Bonus Action, you can release the suit's charge to have the Invisible condition until the start of your next turn. *Lion:* you can't be moved against your will or given the Prone condition while you wear the suit, and your Reaction can protect an ally within 10 feet of you.\n\n**Off the field.** *Sealed Seams.* While you wear the suit, you're comfortable in extreme heat and extreme cold, and you automatically succeed on saving throws against Exhaustion from them."
+       "text": "*Lioness:* as a Bonus Action, you can release the suit's charge to have the Invisible condition until the start of your next turn. *Lion:* you can't be moved against your will or given the Prone condition while you wear the suit, and your Reaction can protect an ally within 10 feet of you.\n\n**Sealed Seams.** While you wear the suit, you're comfortable in extreme heat and extreme cold, and you automatically succeed on saving throws against Exhaustion from them."
       },
       {
        "level": 14,
@@ -2450,7 +2450,7 @@
       {
        "level": 3,
        "name": "The Map",
-       "text": "You gain proficiency with Cartographer's Tools; if you already have it, choose another type of Artisan's Tools. You carry a map that draws itself: it shows any place you have spent 10 minutes in, you can't become lost except by magic and it is your Spellcasting Focus while you hold it.\n\n*Folds.* You can fold the map a number of times equal to your Proficiency Bonus plus 2, and you regain all expended folds when you finish a Long Rest. Fold Space costs one fold; Contour Lines costs two.\n\n*Fold Space.* As a Bonus Action, you expend a fold: a willing creature (it can be you) you can see within 30 feet of yourself teleports up to 15 feet to an unoccupied space you can see.\n\n**Off the field.** *Fair Copy.* With Cartographer's Tools and 10 minutes of work, you can copy any map, chart or plan you've seen, from memory, and you can tell at a glance whether a map is accurate, out of date or a deliberate lie."
+       "text": "You gain proficiency with Cartographer's Tools; if you already have it, choose another type of Artisan's Tools. You carry a map that draws itself: it shows any place you have spent 10 minutes in, you can't become lost except by magic and it is your Spellcasting Focus while you hold it.\n\n*Folds.* You can fold the map a number of times equal to your Proficiency Bonus plus 2, and you regain all expended folds when you finish a Long Rest. Fold Space costs one fold; Contour Lines costs two.\n\n*Fold Space.* As a Bonus Action, you expend a fold: a willing creature (it can be you) you can see within 30 feet of yourself teleports up to 15 feet to an unoccupied space you can see.\n\n**Fair Copy.** With Cartographer's Tools and 10 minutes of work, you can copy any map, chart or plan you've seen, from memory, and you can tell at a glance whether a map is accurate, out of date or a deliberate lie."
       },
       {
        "level": 3,
@@ -2460,12 +2460,12 @@
       {
        "level": 6,
        "name": "Survey",
-       "text": "**Off the field.** You can spend 10 minutes mapping your surroundings. The map shows every secret door, hidden passage and trap within 60 feet of you that isn't hidden by magic, and you learn the general nature of each trap.\n\n*Route.* When you plan a journey between two places on your map, you know how long it will take at each travel pace, the safest route and the fastest (rarely the same), and every danger the map has recorded on the way: a ford that floods, a pass that closes, a valley where cattle die."
+       "text": "**Survey Sketch.** You can spend 10 minutes mapping your surroundings. The map shows every secret door, hidden passage and trap within 60 feet of you that isn't hidden by magic, and you learn the general nature of each trap.\n\n*Route.* When you plan a journey between two places on your map, you know how long it will take at each travel pace, the safest route and the fastest (rarely the same), and every danger the map has recorded on the way: a ford that floods, a pass that closes, a valley where cattle die."
       },
       {
        "level": 10,
        "name": "Wide Fold",
-       "text": "When you use Fold Space, you can teleport two willing creatures instead of one, and each can teleport up to 30 feet.\n\n**Off the field.** *Longitude.* You always know exactly where you are on the face of the world, latitude and longitude both, and the true time where you stand. A ship you navigate can't become lost except by magic."
+       "text": "When you use Fold Space, you can teleport two willing creatures instead of one, and each can teleport up to 30 feet.\n\n**Longitude.** You always know exactly where you are on the face of the world, latitude and longitude both, and the true time where you stand. A ship you navigate can't become lost except by magic."
       },
       {
        "level": 14,
@@ -3020,7 +3020,7 @@
     {
      "level": 3,
      "name": "Mechanism",
-     "text": "You turn the place against the people in it, using a law of nature the place already obeys.\n\n**Setting it off.** As a Utilize action, you set off a feature of the place that you're studying, with one precise act from where you stand: a cut rope, a kicked wedge, an opened sluice, a tipped brazier, an angled lens, or, at a distance, a shot, a thrown stone or a tug on a line already rigged. Choose one of the laws the DM named for the feature, and place a 20-foot Cube with its point of origin within 60 feet of you and within the feature's reach (Reach, below). Each creature of your choice that is in the Cube and within the feature's reach makes a saving throw (DC 8 plus your Intelligence modifier and Proficiency Bonus).\n\nOn a failed save, a creature takes the damage shown in the Mechanism column of the Natural Philosopher Features table and suffers the law's effect. On a successful save, it takes half as much damage only. The feature is then spent. What it leaves behind (rubble, a flooded floor) stays, and it isn't a new feature unless the DM says the place has changed enough to hold one.\n\n**What counts as a feature.** A structure under load, a slope, a body of water held back, a fire or a store of powder, a pocket of gas or smoke, a strong light. It has to be part of the place: nothing you or your allies placed, lit or created there.\n\n**Finding the feature.** When you study the place around you (a Bonus Action, or 1 minute outside combat), the DM names one feature in it you could set off, which laws from the Mechanism table it allows and what it can reach, and you're now studying that feature. Any place has at least one: a chandelier or a beam overhead, a staircase or a slope, a canal or a cistern, a hearth or a powder store, a window in the sun. Where the DM finds nothing better, the ground itself will do: loose stones, a cut bank, a rotten floor, a cart on a rut (Mechanics). A rich place (a foundry, a ship's deck, a mill) has two or three, and studying it again finds the next. (For the DM, Features by Place in *The DM's Book* lists what a study can turn up.)\n\n**Reach.** A feature reaches 30 feet from itself unless the DM names more, and it affects only creatures within that distance of it. A big feature (a dam, a powder store, a millrace, a mine full of firedamp) can reach farther, and the DM says how far when you find it.\n\nYou can use this feature five times, and you regain all expended uses when you finish a Long Rest.\n\n| Law | The feature | Save | Damage | On a failed save |\n|---|---|---|---|---|\n| Mechanics | A load, a slope, a hanging weight | Dexterity | Bludgeoning | Restrained (pinned) until the end of its next turn. The Cube becomes Difficult Terrain (rubble). |\n| Heat | A fire, a furnace, powder, a sealed vessel | Dexterity | Fire | Pushed 10 feet away from the feature, and has Disadvantage on attack rolls until the end of its next turn, scorched and dazzled. Flammable objects in the area catch fire. |\n| Pneumatics | Gas, smoke, foul air | Constitution | Poison | Poisoned until the end of its next turn. The area is Heavily Obscured until the end of your next turn. |\n| Hydrostatics | Water held back: a sluice, a cistern, a dam | Strength | Bludgeoning | Pushed 10 feet away from the feature and Prone. The Cube becomes Difficult Terrain for 1 minute. |\n| Optics | Strong light, and a lens, mirror or glass that's part of the place | Constitution | Radiant | Blinded until the end of its next turn. |\n\n**Off the field.** The same knowledge springs a trap from a safe distance, opens a sluice gate to flood a cellar or brings down a wall where you want it to fall."
+     "text": "You turn the place against the people in it, using a law of nature the place already obeys.\n\n**Setting it off.** As a Utilize action, you set off a feature of the place that you're studying, with one precise act from where you stand: a cut rope, a kicked wedge, an opened sluice, a tipped brazier, an angled lens, or, at a distance, a shot, a thrown stone or a tug on a line already rigged. Choose one of the laws the DM named for the feature, and place a 20-foot Cube with its point of origin within 60 feet of you and within the feature's reach (Reach, below). Each creature of your choice that is in the Cube and within the feature's reach makes a saving throw (DC 8 plus your Intelligence modifier and Proficiency Bonus).\n\nOn a failed save, a creature takes the damage shown in the Mechanism column of the Natural Philosopher Features table and suffers the law's effect. On a successful save, it takes half as much damage only. The feature is then spent. What it leaves behind (rubble, a flooded floor) stays, and it isn't a new feature unless the DM says the place has changed enough to hold one.\n\n**What counts as a feature.** A structure under load, a slope, a body of water held back, a fire or a store of powder, a pocket of gas or smoke, a strong light. It has to be part of the place: nothing you or your allies placed, lit or created there.\n\n**Finding the feature.** When you study the place around you (a Bonus Action, or 1 minute outside combat), the DM names one feature in it you could set off, which laws from the Mechanism table it allows and what it can reach, and you're now studying that feature. Any place has at least one: a chandelier or a beam overhead, a staircase or a slope, a canal or a cistern, a hearth or a powder store, a window in the sun. Where the DM finds nothing better, the ground itself will do: loose stones, a cut bank, a rotten floor, a cart on a rut (Mechanics). A rich place (a foundry, a ship's deck, a mill) has two or three, and studying it again finds the next. (For the DM, Features by Place in *The DM's Book* lists what a study can turn up.)\n\n**Reach.** A feature reaches 30 feet from itself unless the DM names more, and it affects only creatures within that distance of it. A big feature (a dam, a powder store, a millrace, a mine full of firedamp) can reach farther, and the DM says how far when you find it.\n\nYou can use this feature five times, and you regain all expended uses when you finish a Long Rest.\n\n| Law | The feature | Save | Damage | On a failed save |\n|---|---|---|---|---|\n| Mechanics | A load, a slope, a hanging weight | Dexterity | Bludgeoning | Restrained (pinned) until the end of its next turn. The Cube becomes Difficult Terrain (rubble). |\n| Heat | A fire, a furnace, powder, a sealed vessel | Dexterity | Fire | Pushed 10 feet away from the feature, and has Disadvantage on attack rolls until the end of its next turn, scorched and dazzled. Flammable objects in the area catch fire. |\n| Pneumatics | Gas, smoke, foul air | Constitution | Poison | Poisoned until the end of its next turn. The area is Heavily Obscured until the end of your next turn. |\n| Hydrostatics | Water held back: a sluice, a cistern, a dam | Strength | Bludgeoning | Pushed 10 feet away from the feature and Prone. The Cube becomes Difficult Terrain for 1 minute. |\n| Optics | Strong light, and a lens, mirror or glass that's part of the place | Constitution | Radiant | Blinded until the end of its next turn. |\n\n**Sluice and Lever.** The same knowledge springs a trap from a safe distance, opens a sluice gate to flood a cellar or brings down a wall where you want it to fall."
     },
     {
      "level": 3,
@@ -3103,7 +3103,7 @@
       {
        "level": 3,
        "name": "Master Gunner",
-       "text": "**Off the field.** You can judge a gun by looking it over: its caliber, the weight of shot and the charge of powder it takes, its range and whether it has been overloaded, cracked or badly cast and is likely to burst. Given 10 minutes to look at a wall, a gate or an earthwork, you know roughly how long it would stand against the guns you can see or name, and where a battery would have to stand to breach it. Garrisons, armies, merchant ships and foundries everywhere want master gunners: wherever there are guns, you can find paid work as one, at a wage the DM sets (a skilled hireling's 2 GP a day is a fair start, more in a siege), and people who work with guns treat you as one of them."
+       "text": "You can judge a gun by looking it over: its caliber, the weight of shot and the charge of powder it takes, its range and whether it has been overloaded, cracked or badly cast and is likely to burst. Given 10 minutes to look at a wall, a gate or an earthwork, you know roughly how long it would stand against the guns you can see or name, and where a battery would have to stand to breach it. Garrisons, armies, merchant ships and foundries everywhere want master gunners: wherever there are guns, you can find paid work as one, at a wage the DM sets (a skilled hireling's 2 GP a day is a fair start, more in a siege), and people who work with guns treat you as one of them."
       },
       {
        "level": 6,
@@ -3113,7 +3113,7 @@
       {
        "level": 6,
        "name": "Fireworks",
-       "text": "**Off the field.** Given a day, your tools, and black powder and salts worth 25 GP, you can make a fireworks display that lasts about 10 minutes and can be seen for miles on a clear night: rockets, wheels, fountains, colored fire. A display at a feast, a wedding or a ruler's birthday gets you noticed by whoever paid for the feast. You can also make up to six signal rockets as part of the same work; each, fired as a Utilize action, bursts in a color and pattern you chose when you made it, so that anyone who knows your code can read it."
+       "text": "Given a day, your tools, and black powder and salts worth 25 GP, you can make a fireworks display that lasts about 10 minutes and can be seen for miles on a clear night: rockets, wheels, fountains, colored fire. A display at a feast, a wedding or a ruler's birthday gets you noticed by whoever paid for the feast. You can also make up to six signal rockets as part of the same work; each, fired as a Utilize action, bursts in a color and pattern you chose when you made it, so that anyone who knows your code can read it."
       },
       {
        "level": 10,
@@ -3140,12 +3140,12 @@
       {
        "level": 3,
        "name": "Reconstruction",
-       "text": "**Off the field.** You gain Expertise in the Investigation skill, gaining proficiency in it first if you lack it; if you already have Expertise in it, you gain Expertise in another skill you're proficient in. In addition, you can spend 10 minutes studying a place where something happened in the last 24 hours. The DM tells you what happened there in broad strokes: how many creatures took part, what they did, roughly when and which way they left."
+       "text": "You gain Expertise in the Investigation skill, gaining proficiency in it first if you lack it; if you already have Expertise in it, you gain Expertise in another skill you're proficient in. In addition, you can spend 10 minutes studying a place where something happened in the last 24 hours. The DM tells you what happened there in broad strokes: how many creatures took part, what they did, roughly when and which way they left."
       },
       {
        "level": 3,
        "name": "The View",
-       "text": "**Off the field.** Given 10 minutes with a body, you learn how long it has been dead (to within an hour if it died in the last day, and to within a few days after that), what killed it, whether it was moved after death, whether it was alive when it went into the water or the fire and what made the wounds: the kind of blade, shot or blow, and from which side. You learn nothing about who did it, beyond what the wounds alone can say."
+       "text": "Given 10 minutes with a body, you learn how long it has been dead (to within an hour if it died in the last day, and to within a few days after that), what killed it, whether it was moved after death, whether it was alive when it went into the water or the fire and what made the wounds: the kind of blade, shot or blow, and from which side. You learn nothing about who did it, beyond what the wounds alone can say."
       },
       {
        "level": 6,
@@ -3155,7 +3155,7 @@
       {
        "level": 6,
        "name": "Standing",
-       "text": "**Off the field.** When you lay your findings about a death or a crime before anyone with the power to act on them (a county bench, a magistrate, a kadi's court, a village's elders, a ship's captain), they take you seriously: they hear you out, and they don't dismiss what you show them without a reason, though they may still decide against you. If you hold the office of coroner in England, or its like elsewhere, you also have the office's rights: to view any body in your jurisdiction before it is buried, to summon a jury and witnesses and to commit the accused for trial."
+       "text": "When you lay your findings about a death or a crime before anyone with the power to act on them (a county bench, a magistrate, a kadi's court, a village's elders, a ship's captain), they take you seriously: they hear you out, and they don't dismiss what you show them without a reason, though they may still decide against you. If you hold the office of coroner in England, or its like elsewhere, you also have the office's rights: to view any body in your jurisdiction before it is buried, to summon a jury and witnesses and to commit the accused for trial."
       },
       {
        "level": 10,
@@ -3165,7 +3165,7 @@
       {
        "level": 10,
        "name": "Inquest",
-       "text": "**Off the field.** When a creature tells you about an event you have used Reconstruction on, you know whether its account contradicts the evidence, and which part. You learn nothing about why; an honest witness can be wrong, and a liar can tell the truth."
+       "text": "When a creature tells you about an event you have used Reconstruction on, you know whether its account contradicts the evidence, and which part. You learn nothing about why; an honest witness can be wrong, and a liar can tell the truth."
       },
       {
        "level": 14,
@@ -3197,7 +3197,7 @@
       {
        "level": 3,
        "name": "Demonstration",
-       "text": "**Off the field.** Given 1 hour to set up and an audience, you can stage a demonstration: sparks drawn from a rubbed globe, a bell falling silent in a jar emptied of air, frost drawn onto a glass on a summer afternoon, a color that blooms when two clear liquids meet. It's harmless and it isn't magic, and anyone who watches it knows both. For the next 24 hours, you have Advantage on Charisma checks to impress, persuade or raise money from anyone who watched it to the end."
+       "text": "Given 1 hour to set up and an audience, you can stage a demonstration: sparks drawn from a rubbed globe, a bell falling silent in a jar emptied of air, frost drawn onto a glass on a summer afternoon, a color that blooms when two clear liquids meet. It's harmless and it isn't magic, and anyone who watches it knows both. For the next 24 hours, you have Advantage on Charisma checks to impress, persuade or raise money from anyone who watched it to the end."
       },
       {
        "level": 6,
@@ -3207,7 +3207,7 @@
       {
        "level": 6,
        "name": "Touchstone",
-       "text": "**Off the field.** With your Alchemist's Supplies and 10 minutes, you can tell what a metal, an alloy, a salt or an acid is, and how pure it is: whether a coin is clipped or debased, whether gold has been adulterated and with what and whether a powder is what its seller says it is. You can tell platina from silver, which almost no one outside Mutapa can yet do reliably, and you test every coin you're paid with, out of habit."
+       "text": "With your Alchemist's Supplies and 10 minutes, you can tell what a metal, an alloy, a salt or an acid is, and how pure it is: whether a coin is clipped or debased, whether gold has been adulterated and with what and whether a powder is what its seller says it is. You can tell platina from silver, which almost no one outside Mutapa can yet do reliably, and you test every coin you're paid with, out of habit."
       },
       {
        "level": 10,
@@ -3217,7 +3217,7 @@
       {
        "level": 10,
        "name": "Freezing Mixture",
-       "text": "**Off the field.** With your Alchemist's Supplies, a supply of saltpeter and 10 minutes, you can chill water, wine or a room well below a cellar's cool, and given snow or ice to start from, you can freeze water solid. Kept cold this way, food or remains don't spoil for 1 week, as long as you renew the mixture each day."
+       "text": "With your Alchemist's Supplies, a supply of saltpeter and 10 minutes, you can chill water, wine or a room well below a cellar's cool, and given snow or ice to start from, you can freeze water solid. Kept cold this way, food or remains don't spoil for 1 week, as long as you renew the mixture each day."
       },
       {
        "level": 14,
@@ -3244,7 +3244,7 @@
       {
        "level": 3,
        "name": "Bread or Poison",
-       "text": "**Off the field.** You can spend 1 minute examining a plant, a fungus, a fruit, meat or water to learn whether it's safe to eat or drink and, if it isn't, what it would do to whoever did. You also know how to find food and clean water in a land whose plants and animals you have studied for at least a day, and you know which of its people's foods you've never seen are worth asking about. This catches food of the Hidden Realm too: measurement doesn't care what made a thing."
+       "text": "You can spend 1 minute examining a plant, a fungus, a fruit, meat or water to learn whether it's safe to eat or drink and, if it isn't, what it would do to whoever did. You also know how to find food and clean water in a land whose plants and animals you have studied for at least a day, and you know which of its people's foods you've never seen are worth asking about. This catches food of the Hidden Realm too: measurement doesn't care what made a thing."
       },
       {
        "level": 6,
@@ -3254,12 +3254,12 @@
       {
        "level": 6,
        "name": "Cabinet",
-       "text": "**Off the field.** You can preserve the remains of a creature you have studied (a skin, a skeleton, a pressed plant, something in a jar of spirits) with 1 hour of work and your Herbalism Kit or Alchemist's Supplies, and it keeps indefinitely. You can tell a real specimen from a fake one at a glance, and you know roughly what a collector would pay for one; a well-made specimen sells for about 50 GP times the creature's Challenge Rating (minimum 10 GP), and the first specimen of a kind no one has described can be worth many times that (ten times, unless the DM sets another price), and earns you a name in the learned world."
+       "text": "You can preserve the remains of a creature you have studied (a skin, a skeleton, a pressed plant, something in a jar of spirits) with 1 hour of work and your Herbalism Kit or Alchemist's Supplies, and it keeps indefinitely. You can tell a real specimen from a fake one at a glance, and you know roughly what a collector would pay for one; a well-made specimen sells for about 50 GP times the creature's Challenge Rating (minimum 10 GP), and the first specimen of a kind no one has described can be worth many times that (ten times, unless the DM sets another price), and earns you a name in the learned world."
       },
       {
        "level": 10,
        "name": "Field Survey",
-       "text": "**Off the field.** You can spend 1 hour watching and walking an area to learn what lives within 1 mile of you: each kind of creature, roughly how many, where they den and which of them are hunting."
+       "text": "You can spend 1 hour watching and walking an area to learn what lives within 1 mile of you: each kind of creature, roughly how many, where they den and which of them are hunting."
       },
       {
        "level": 14,
@@ -3286,12 +3286,12 @@
       {
        "level": 3,
        "name": "Plotted Course",
-       "text": "**Off the field.** You gain proficiency with Navigator's Tools; if you already have it, choose another tool. You and your companions can't become lost except by magic, you always know which way is north and your group can travel at a fast pace without the usual Disadvantage on Wisdom (Perception or Survival) checks. This works on every plane."
+       "text": "You gain proficiency with Navigator's Tools; if you already have it, choose another tool. You and your companions can't become lost except by magic, you always know which way is north and your group can travel at a fast pace without the usual Disadvantage on Wisdom (Perception or Survival) checks. This works on every plane."
       },
       {
        "level": 3,
        "name": "Taking the Fix",
-       "text": "**Off the field.** With your Navigator's Tools and a clear sky, you can spend 10 minutes to fix your latitude to within a few miles, and the local time to within a minute; on land, with a telescope and a clear night, you can fix your longitude too. Given an hour and a day's travel, you can draw a chart of the way you came that someone else can follow, and you can read anyone's chart, whatever its language or its conventions, and tell how far to trust it."
+       "text": "With your Navigator's Tools and a clear sky, you can spend 10 minutes to fix your latitude to within a few miles, and the local time to within a minute; on land, with a telescope and a clear night, you can fix your longitude too. Given an hour and a day's travel, you can draw a chart of the way you came that someone else can follow, and you can read anyone's chart, whatever its language or its conventions, and tell how far to trust it."
       },
       {
        "level": 6,
@@ -3306,7 +3306,7 @@
       {
        "level": 6,
        "name": "Weather Eye",
-       "text": "**Off the field.** You can predict the weather where you are for the next 24 hours, and when a storm, a fog or a change of wind is coming within that time. Near the sea, you also know the times of the tides, and on a monsoon coast, whether the season is about to turn."
+       "text": "You can predict the weather where you are for the next 24 hours, and when a storm, a fog or a change of wind is coming within that time. Near the sea, you also know the times of the tides, and on a monsoon coast, whether the season is about to turn."
       },
       {
        "level": 10,
@@ -3316,7 +3316,7 @@
       {
        "level": 10,
        "name": "Pilot",
-       "text": "**Off the field.** You can bring a ship safely into any harbor or through any strait you can see, even one you've never entered, given an hour to watch the water first. Ships' masters everywhere need pilots: on any ship bound your way, you can work your passage as navigator or pilot, and the master gives you and up to five companions passage and food for the voyage in return."
+       "text": "You can bring a ship safely into any harbor or through any strait you can see, even one you've never entered, given an hour to watch the water first. Ships' masters everywhere need pilots: on any ship bound your way, you can work your passage as navigator or pilot, and the master gives you and up to five companions passage and food for the voyage in return."
       },
       {
        "level": 14,
@@ -3858,7 +3858,7 @@
       {
        "level": 3,
        "name": "Field Training",
-       "text": "You gain training with Medium armor and Shields, and proficiency with Martial weapons. You can also use any weapon you are proficient with as a Spellcasting Focus for your Physician spells.\n\n**Weapon Mastery.** Your training includes Weapon Mastery. You can use the mastery properties of two kinds of weapons of your choice with which you have proficiency, such as Longbows and Daggers. Whenever you finish a Long Rest, you can change the kinds of weapons you chose.\n\n**Off the field.** **Camp Physic.** When your company makes camp, you can site it: the water drawn upstream, the latrines dug down, the sick kept apart and the food kept dry. In a camp you've sited, members of your company have Advantage on saving throws against natural diseases they would catch there. You also know how armies live: after watching a camp, a garrison or a column on the march for a few minutes, you can ask the DM one of the following questions about it, and the DM answers truthfully. How well fed is it, and how long will its food last? How sick is it, and with what? How close to mutiny is it, and over what?"
+       "text": "You gain training with Medium armor and Shields, and proficiency with Martial weapons. You can also use any weapon you are proficient with as a Spellcasting Focus for your Physician spells.\n\n**Weapon Mastery.** Your training includes Weapon Mastery. You can use the mastery properties of two kinds of weapons of your choice with which you have proficiency, such as Longbows and Daggers. Whenever you finish a Long Rest, you can change the kinds of weapons you chose.\n\n**Camp Physic.** When your company makes camp, you can site it: the water drawn upstream, the latrines dug down, the sick kept apart and the food kept dry. In a camp you've sited, members of your company have Advantage on saving throws against natural diseases they would catch there. You also know how armies live: after watching a camp, a garrison or a column on the march for a few minutes, you can ask the DM one of the following questions about it, and the DM answers truthfully. How well fed is it, and how long will its food last? How sick is it, and with what? How close to mutiny is it, and over what?"
       },
       {
        "level": 3,
@@ -3873,7 +3873,7 @@
       {
        "level": 6,
        "name": "Covering Shot",
-       "text": "When a creature you can see within the normal range of a Ranged weapon, or a weapon that has the Thrown property, that you are wielding is reduced to 0 Hit Points, you can take a Reaction to make an Arrow of Healing at that creature, expending a Prowess Die and ammunition as normal. On your own turn, it counts as your one use of Healing Prowess, so you can't use it if you already have.\n\nWhenever you restore Hit Points to a creature that has 0 Hit Points, you and that creature each gain Temporary Hit Points equal to your Proficiency Bonus plus your Intelligence modifier.\n\n**Off the field.** **Leave to Pass.** After a fight, or during a truce, you can walk onto the field to tend the wounded and carry them off, and soldiers of either side let you pass and let you work as long as your weapons stay slung. You can carry off anyone's wounded, the enemy's too."
+       "text": "When a creature you can see within the normal range of a Ranged weapon, or a weapon that has the Thrown property, that you are wielding is reduced to 0 Hit Points, you can take a Reaction to make an Arrow of Healing at that creature, expending a Prowess Die and ammunition as normal. On your own turn, it counts as your one use of Healing Prowess, so you can't use it if you already have.\n\nWhenever you restore Hit Points to a creature that has 0 Hit Points, you and that creature each gain Temporary Hit Points equal to your Proficiency Bonus plus your Intelligence modifier.\n\n**Leave to Pass.** After a fight, or during a truce, you can walk onto the field to tend the wounded and carry them off, and soldiers of either side let you pass and let you work as long as your weapons stay slung. You can carry off anyone's wounded, the enemy's too."
       },
       {
        "level": 10,
@@ -3900,12 +3900,12 @@
       {
        "level": 3,
        "name": "Vital Stream",
-       "text": "You channel a stream of vitalizing energy through your focus. As a Bonus Action, you can link yourself to willing creatures you can see within 30 feet of yourself. You and the creatures you have linked are your **chain**. Your chain can include up to two creatures other than you; this number increases to three at Physician level 6, four at level 10 and five at level 14.\n\nA creature stays in your chain while it is within 60 feet of you or of another creature in your chain, so a chain can stretch as far as its members do. Its link ends if it dies, or if it is ever more than 60 feet from you and from every other creature in your chain. All your links end if you have the Incapacitated condition for any reason other than dropping to 0 Hit Points, and you can end any link at any time (no action required). Dropping to 0 Hit Points, yours or a linked creature's, doesn't end a link. Links otherwise last until you finish a Long Rest.\n\nWhile you have a chain, you gain the following benefits:\n\n- **Range.** You can use Healing Prowess on any creature in your chain, whether or not you can see it, rather than only a creature you touch. Only Healing Prowess travels the chain this way; a spell you cast doesn't, unless a feature says it does.\n- **Heal or Bolster.** When you use Healing Prowess on a creature in your chain, you can choose to have it gain Temporary Hit Points equal to the number rolled plus your Intelligence modifier instead of regaining Hit Points.\n- **Triage.** When you use Healing Prowess on a creature in your chain, one other creature of your choice in your chain gains Temporary Hit Points equal to your Intelligence modifier.\n- **Stand Back.** When a creature in your chain is reduced to 0 Hit Points, you can take a Reaction to use Healing Prowess on it. Once you use Stand Back, you can't use it again until you finish a Short or Long Rest.\n\n**Off the field.** **The Title.** When you introduce yourself as a doctor at a door, a gate or a checkpoint where someone inside is sick or hurt, you're let in to see the patient, and nobody asks for your papers until the patient has been seen. A certificate in your hand that a person is too ill to travel, to stand trial or to be married this month is believed by any official who doesn't have a doctor of their own to send.\n\n> **The Chain at the Table**\n>\n> Nobody has to track an order or which member holds which link, and the chain needn't trace back to you: two linked friends who stay within 60 feet of each other stay in it however far they go from you. Before the day, link as many as your chain holds with one Bonus Action. At 3rd level that is two, so link whoever will be farthest from you, like the one running the rooftops. In a fight, one question matters: is this creature still in the chain, within 60 feet of you or of anyone else in it? If it is, your Healing Prowess can reach it. Describe the link: a thread of light, a pulse you can see in both throats at once, a warmth that travels."
+       "text": "You channel a stream of vitalizing energy through your focus. As a Bonus Action, you can link yourself to willing creatures you can see within 30 feet of yourself. You and the creatures you have linked are your **chain**. Your chain can include up to two creatures other than you; this number increases to three at Physician level 6, four at level 10 and five at level 14.\n\nA creature stays in your chain while it is within 60 feet of you or of another creature in your chain, so a chain can stretch as far as its members do. Its link ends if it dies, or if it is ever more than 60 feet from you and from every other creature in your chain. All your links end if you have the Incapacitated condition for any reason other than dropping to 0 Hit Points, and you can end any link at any time (no action required). Dropping to 0 Hit Points, yours or a linked creature's, doesn't end a link. Links otherwise last until you finish a Long Rest.\n\nWhile you have a chain, you gain the following benefits:\n\n- **Range.** You can use Healing Prowess on any creature in your chain, whether or not you can see it, rather than only a creature you touch. Only Healing Prowess travels the chain this way; a spell you cast doesn't, unless a feature says it does.\n- **Heal or Bolster.** When you use Healing Prowess on a creature in your chain, you can choose to have it gain Temporary Hit Points equal to the number rolled plus your Intelligence modifier instead of regaining Hit Points.\n- **Triage.** When you use Healing Prowess on a creature in your chain, one other creature of your choice in your chain gains Temporary Hit Points equal to your Intelligence modifier.\n- **Stand Back.** When a creature in your chain is reduced to 0 Hit Points, you can take a Reaction to use Healing Prowess on it. Once you use Stand Back, you can't use it again until you finish a Short or Long Rest.\n\n**The Title.** When you introduce yourself as a doctor at a door, a gate or a checkpoint where someone inside is sick or hurt, you're let in to see the patient, and nobody asks for your papers until the patient has been seen. A certificate in your hand that a person is too ill to travel, to stand trial or to be married this month is believed by any official who doesn't have a doctor of their own to send.\n\n> **The Chain at the Table**\n>\n> Nobody has to track an order or which member holds which link, and the chain needn't trace back to you: two linked friends who stay within 60 feet of each other stay in it however far they go from you. Before the day, link as many as your chain holds with one Bonus Action. At 3rd level that is two, so link whoever will be farthest from you, like the one running the rooftops. In a fight, one question matters: is this creature still in the chain, within 60 feet of you or of anyone else in it? If it is, your Healing Prowess can reach it. Describe the link: a thread of light, a pulse you can see in both throats at once, a warmth that travels."
       },
       {
        "level": 6,
        "name": "Practice",
-       "text": "**Off the field.** In any settlement, you can set up a practice with a day's work and a room. While you practice, you earn a comfortable living, and patients talk. After a day of practice in a place, ask the DM two of the following questions about it, and the DM answers truthfully. Who here is sick, who is pregnant and who is drinking? Who has been beaten, and who is paying for it? Who is hiding a condition, and from whom? Who here is dying, and who would be glad of it? You can ask again after each further week of practice there. A household that has called you to a bedside will let you in again."
+       "text": "In any settlement, you can set up a practice with a day's work and a room. While you practice, you earn a comfortable living, and patients talk. After a day of practice in a place, ask the DM two of the following questions about it, and the DM answers truthfully. Who here is sick, who is pregnant and who is drinking? Who has been beaten, and who is paying for it? Who is hiding a condition, and from whom? Who here is dying, and who would be glad of it? You can ask again after each further week of practice there. A household that has called you to a bedside will let you in again."
       },
       {
        "level": 6,
@@ -3937,7 +3937,7 @@
       {
        "level": 3,
        "name": "Cunning Folk",
-       "text": "**Off the field.** You know the remedies, charms and taboos of any countryside you've lived in for a season. The people there who would never go to a Lanternhall doctor come to you, and they tell you what they'd never tell a priest. Once a week in such a place, someone knocks after dark with a true story, and you choose which kind of visitor it is: someone sick or hurt and hiding it; someone cursed, or who believes it, who names who did it; or someone who tells you what the place is afraid of. The DM plays the visitor. Being known has a price: once a season, someone who came to your door tells the priest, the magistrate or the qadi, and the DM decides what comes of it. You can also look at a charm, a witch bottle, a poppet or a hex sign and tell what it was made to do, whether it worked and whether the hand that made it knew what it was doing."
+       "text": "You know the remedies, charms and taboos of any countryside you've lived in for a season. The people there who would never go to a Lanternhall doctor come to you, and they tell you what they'd never tell a priest. Once a week in such a place, someone knocks after dark with a true story, and you choose which kind of visitor it is: someone sick or hurt and hiding it; someone cursed, or who believes it, who names who did it; or someone who tells you what the place is afraid of. The DM plays the visitor. Being known has a price: once a season, someone who came to your door tells the priest, the magistrate or the qadi, and the DM decides what comes of it. You can also look at a charm, a witch bottle, a poppet or a hex sign and tell what it was made to do, whether it worked and whether the hand that made it knew what it was doing."
       },
       {
        "level": 3,
@@ -3947,7 +3947,7 @@
       {
        "level": 6,
        "name": "Communal Pain",
-       "text": "As a Magic action, you can expend one Prowess Die to raise an aura of shared suffering in a 10-foot Emanation originating from you for 1 minute. While the aura lasts, once on each turn when another willing creature in the aura takes damage, you can take half of that damage (round down) in its place, and it takes the rest (no action required). Damage you take this way can't be reduced in any way. You can end the aura early at any time (no action required).\n\nEvery point of damage you take from Hostile creatures while the aura is active, including damage you take in another creature's place, is stored as **Pain**. You can store Pain up to three times your Physician level; any excess is lost. Stored Pain is lost when the aura ends.\n\nAs a Magic action, you can release your stored Pain in one of two ways:\n\n- **Retribution.** One creature you can see within 30 feet of yourself takes Necrotic damage equal to the Pain released, or half as much on a successful Constitution saving throw against your spell save DC.\n- **Restitution.** You, or one creature you can see within 30 feet of yourself, regain Hit Points equal to the Pain released.\n\nReleasing Pain reduces your stored Pain to 0.\n\n**Off the field.** **Back Doors.** The healers no school or church has licensed know of one another. In any countryside, within a day you can find the local cunning man, wise woman or their equivalent, and they'll hide you for the night and warn you who in the district is looking for people like you."
+       "text": "As a Magic action, you can expend one Prowess Die to raise an aura of shared suffering in a 10-foot Emanation originating from you for 1 minute. While the aura lasts, once on each turn when another willing creature in the aura takes damage, you can take half of that damage (round down) in its place, and it takes the rest (no action required). Damage you take this way can't be reduced in any way. You can end the aura early at any time (no action required).\n\nEvery point of damage you take from Hostile creatures while the aura is active, including damage you take in another creature's place, is stored as **Pain**. You can store Pain up to three times your Physician level; any excess is lost. Stored Pain is lost when the aura ends.\n\nAs a Magic action, you can release your stored Pain in one of two ways:\n\n- **Retribution.** One creature you can see within 30 feet of yourself takes Necrotic damage equal to the Pain released, or half as much on a successful Constitution saving throw against your spell save DC.\n- **Restitution.** You, or one creature you can see within 30 feet of yourself, regain Hit Points equal to the Pain released.\n\nReleasing Pain reduces your stored Pain to 0.\n\n**Back Doors.** The healers no school or church has licensed know of one another. In any countryside, within a day you can find the local cunning man, wise woman or their equivalent, and they'll hide you for the night and warn you who in the district is looking for people like you."
       },
       {
        "level": 10,
@@ -3979,7 +3979,7 @@
       {
        "level": 3,
        "name": "Bill of Health",
-       "text": "**Off the field.** You know the quarantine law and practice of any port, city or border you're in: how long it holds arrivals, what passes it accepts and how its cordon is kept. Health boards, harbor masters and quarantine officers deal with you as a colleague, not as a traveler to be held. You can issue a bill of health for a person or a ship you've examined and found clean, and those officers will honor it. (Officers who catch a forged one remember the name on it.)"
+       "text": "You know the quarantine law and practice of any port, city or border you're in: how long it holds arrivals, what passes it accepts and how its cordon is kept. Health boards, harbor masters and quarantine officers deal with you as a colleague, not as a traveler to be held. You can issue a bill of health for a person or a ship you've examined and found clean, and those officers will honor it. (Officers who catch a forged one remember the name on it.)"
       },
       {
        "level": 3,
@@ -3994,17 +3994,17 @@
       {
        "level": 6,
        "name": "The Slow Way",
-       "text": "**Off the field.** You can tell, by Diagnosis or an hour's examination, which members of a household have had a disease and come through it the slow way, and so can't catch it again, and which were cured by magic and can. You can also nurse the slow way. When you tend a creature through a natural disease over a Long Rest, without ending it with a spell or a feature, it has Advantage on its saving throws against the disease until your next Long Rest; if it recovers, it can't catch that disease again."
+       "text": "You can tell, by Diagnosis or an hour's examination, which members of a household have had a disease and come through it the slow way, and so can't catch it again, and which were cured by magic and can. You can also nurse the slow way. When you tend a creature through a natural disease over a Long Rest, without ending it with a spell or a feature, it has Advantage on its saving throws against the disease until your next Long Rest; if it recovers, it can't catch that disease again."
       },
       {
        "level": 10,
        "name": "Outbreak",
-       "text": "Your afflictions spread. When a creature fails a saving throw against a level 1+ Physician spell you cast that deals Necrotic or Poison damage, or fails its saving throw against your noxious Miasma, it becomes **infected**. The infection is a disease. An infected creature can't regain Hit Points. At the start of each of its turns, it takes Necrotic damage equal to your Intelligence modifier (you can choose for it to take none, to keep it alive). At the end of each of its turns, it makes a Constitution saving throw against your spell save DC. On a success, the infection ends. On a failure, one other creature of your choice within 5 feet of it becomes infected, with no saving throw. An infection ends after 1 minute if it hasn't ended sooner. The number of creatures infected at once can't exceed your Intelligence modifier (minimum of 1); while that many are infected, no other creature becomes infected. Creatures that have Immunity to disease can't be infected, and your allies are never infected by this feature.\n\nIn addition, each creature that regains Hit Points from your Miasma has Resistance to Poison damage and can't be diseased until the end of its next turn.\n\n**Off the field.** **Tracing.** When you examine a creature that has a natural disease, you learn the route the disease took to it: the water, the air, a touch, the cloth, the food or the vermin. You can also ask the DM one of the following questions, and the DM answers truthfully. Whom or what did it catch the disease from (if that source is within a day's travel)? Who else here has it? Who or what carried it here?"
+       "text": "Your afflictions spread. When a creature fails a saving throw against a level 1+ Physician spell you cast that deals Necrotic or Poison damage, or fails its saving throw against your noxious Miasma, it becomes **infected**. The infection is a disease. An infected creature can't regain Hit Points. At the start of each of its turns, it takes Necrotic damage equal to your Intelligence modifier (you can choose for it to take none, to keep it alive). At the end of each of its turns, it makes a Constitution saving throw against your spell save DC. On a success, the infection ends. On a failure, one other creature of your choice within 5 feet of it becomes infected, with no saving throw. An infection ends after 1 minute if it hasn't ended sooner. The number of creatures infected at once can't exceed your Intelligence modifier (minimum of 1); while that many are infected, no other creature becomes infected. Creatures that have Immunity to disease can't be infected, and your allies are never infected by this feature.\n\nIn addition, each creature that regains Hit Points from your Miasma has Resistance to Poison damage and can't be diseased until the end of its next turn.\n\n**Tracing.** When you examine a creature that has a natural disease, you learn the route the disease took to it: the water, the air, a touch, the cloth, the food or the vermin. You can also ask the DM one of the following questions, and the DM answers truthfully. Whom or what did it catch the disease from (if that source is within a day's travel)? Who else here has it? Who or what carried it here?"
       },
       {
        "level": 14,
        "name": "The Cordon",
-       "text": "The radius of your Miasma becomes 20 feet. In addition, unless you have the Incapacitated condition, each Friendly creature within 10 feet of you has Advantage on Constitution saving throws and has Immunity to disease and to the Poisoned condition.\n\n**Off the field.** **Wide Berth.** You can walk into and out of a quarantined city, a cordon or a pest house, and no guard stops you. A health officer anywhere will take your word on whether a house can be opened, a ship unloaded or a body buried."
+       "text": "The radius of your Miasma becomes 20 feet. In addition, unless you have the Incapacitated condition, each Friendly creature within 10 feet of you has Advantage on Constitution saving throws and has Immunity to disease and to the Poisoned condition.\n\n**Wide Berth.** You can walk into and out of a quarantined city, a cordon or a pest house, and no guard stops you. A health officer anywhere will take your word on whether a house can be opened, a ship unloaded or a body buried."
       }
      ]
     },
@@ -4016,7 +4016,7 @@
       {
        "level": 3,
        "name": "The Fine Instrument",
-       "text": "Your instrument is a Scalpel: any surgeon's knife you own and keep about you, and a lost one is replaced by the next you buy (5 GP). It is a Spellcasting Focus for your Physician spells rather than a weapon. You also learn the *Mage Hand* cantrip if you don't already know it. It counts as a Physician cantrip for you and doesn't count against the number of cantrips you know, and the spectral hand takes the shape of your instrument.\n\n**Off the field.** **Public Operation.** In any town with a university, a hospital or a market square, you can give a public demonstration of your art for an afternoon. You earn a modest fee from the crowd, and by evening every physician, barber and apothecary in town knows your name and where you're staying. One of them comes to you with a case nobody else will touch; the DM supplies the case."
+       "text": "Your instrument is a Scalpel: any surgeon's knife you own and keep about you, and a lost one is replaced by the next you buy (5 GP). It is a Spellcasting Focus for your Physician spells rather than a weapon. You also learn the *Mage Hand* cantrip if you don't already know it. It counts as a Physician cantrip for you and doesn't count against the number of cantrips you know, and the spectral hand takes the shape of your instrument.\n\n**Public Operation.** In any town with a university, a hospital or a market square, you can give a public demonstration of your art for an afternoon. You earn a modest fee from the crowd, and by evening every physician, barber and apothecary in town knows your name and where you're staying. One of them comes to you with a case nobody else will touch; the DM supplies the case."
       },
       {
        "level": 3,
@@ -4031,7 +4031,7 @@
       {
        "level": 6,
        "name": "The Sharpest Cut",
-       "text": "As a Bonus Action, you can send your instrument to hover at a point you can see within 60 feet of yourself, where it stays until you send it again, recall it as a Bonus Action or have the Unconscious condition. It returns to you if it is ever more than 60 feet from you, and it can't be targeted by attacks, spells or other effects.\n\nYour incisions now add your Intelligence modifier to their damage. While your instrument hovers, it is still your Spellcasting Focus, your incisions originate from it rather than from you, and you can use Healing Prowess on any creature within 10 feet of it or on a creature you touch.\n\nThe hovering instrument takes the place of your *Mage Hand*'s spectral hand, and it can do anything your *Mage Hand* could do (manipulate an object, open a door or a container, carry up to 10 pounds) using a Bonus Action, without your having to cast the spell. It can use a Healer's Kit, and you can make Dexterity (Sleight of Hand) checks through it, and Intelligence (Medicine) checks to stabilize or examine a creature within 5 feet of it.\n\n**Off the field.** **Quiet Work.** The Field Service keeps a short list of Surgeons for work that has to be done quietly, and you're on it. Once between adventures (by default, once a month of downtime), you can ask any Field Service rider or Lanternhall house (or, far from their routes, the like body where you work: a hospital's endowment, a guild of oculists, a Company surgeons' mess) for one thing the Service gives its own: passage with a caravan it guards, a bed and a stable in any town on its routes or a sealed letter carried to anyone along them. The Service asks the same of you in return, the next time you pass through a town where it needs a Surgeon who isn't seen."
+       "text": "As a Bonus Action, you can send your instrument to hover at a point you can see within 60 feet of yourself, where it stays until you send it again, recall it as a Bonus Action or have the Unconscious condition. It returns to you if it is ever more than 60 feet from you, and it can't be targeted by attacks, spells or other effects.\n\nYour incisions now add your Intelligence modifier to their damage. While your instrument hovers, it is still your Spellcasting Focus, your incisions originate from it rather than from you, and you can use Healing Prowess on any creature within 10 feet of it or on a creature you touch.\n\nThe hovering instrument takes the place of your *Mage Hand*'s spectral hand, and it can do anything your *Mage Hand* could do (manipulate an object, open a door or a container, carry up to 10 pounds) using a Bonus Action, without your having to cast the spell. It can use a Healer's Kit, and you can make Dexterity (Sleight of Hand) checks through it, and Intelligence (Medicine) checks to stabilize or examine a creature within 5 feet of it.\n\n**Quiet Work.** The Field Service keeps a short list of Surgeons for work that has to be done quietly, and you're on it. Once between adventures (by default, once a month of downtime), you can ask any Field Service rider or Lanternhall house (or, far from their routes, the like body where you work: a hospital's endowment, a guild of oculists, a Company surgeons' mess) for one thing the Service gives its own: passage with a caravan it guards, a bed and a stable in any town on its routes or a sealed letter carried to anyone along them. The Service asks the same of you in return, the next time you pass through a town where it needs a Surgeon who isn't seen."
       },
       {
        "level": 10,
@@ -4053,7 +4053,7 @@
       {
        "level": 3,
        "name": "Theater Training",
-       "text": "Your instrument is a Saw. You gain training with Medium armor and Shields, and proficiency with the following Martial weapons: the Battleaxe, Glaive, Greataxe, Greatsword, Halberd, Longsword and Scimitar. The Saw is any weapon of those kinds that you wield, or a Handaxe or Sickle, and you can use it as a Spellcasting Focus for your Physician spells. You can use your Intelligence modifier instead of your Strength modifier for the attack and damage rolls you make with your Saw, and the Heavy property's Strength requirement doesn't apply to you when you wield it. The Saw comes with Weapon Mastery: you can use the mastery properties of two kinds of Slashing weapons of your choice with which you have proficiency, and whenever you finish a Long Rest, you can change the kinds you chose.\n\n**Off the field.** **The Barber's Chair.** You can shave, cut hair, draw a tooth, let blood and set a simple break. In any town, camp or ship, you can set up a chair for an afternoon and earn a modest living, and a soldier, sailor or laborer who has sat in your chair will point you to a cheap berth, a hot dinner or the person you're looking for. By evening you've heard what the men and women in the chair were saying: the DM tells you one thing the place is talking about that it isn't telling strangers."
+       "text": "Your instrument is a Saw. You gain training with Medium armor and Shields, and proficiency with the following Martial weapons: the Battleaxe, Glaive, Greataxe, Greatsword, Halberd, Longsword and Scimitar. The Saw is any weapon of those kinds that you wield, or a Handaxe or Sickle, and you can use it as a Spellcasting Focus for your Physician spells. You can use your Intelligence modifier instead of your Strength modifier for the attack and damage rolls you make with your Saw, and the Heavy property's Strength requirement doesn't apply to you when you wield it. The Saw comes with Weapon Mastery: you can use the mastery properties of two kinds of Slashing weapons of your choice with which you have proficiency, and whenever you finish a Long Rest, you can change the kinds you chose.\n\n**The Barber's Chair.** You can shave, cut hair, draw a tooth, let blood and set a simple break. In any town, camp or ship, you can set up a chair for an afternoon and earn a modest living, and a soldier, sailor or laborer who has sat in your chair will point you to a cheap berth, a hot dinner or the person you're looking for. By evening you've heard what the men and women in the chair were saying: the DM tells you one thing the place is talking about that it isn't telling strangers."
       },
       {
        "level": 3,
@@ -4073,7 +4073,7 @@
       {
        "level": 6,
        "name": "Pegs and Hooks",
-       "text": "**Off the field.** You make what you take. You gain proficiency with your choice of Tinker's Tools or Woodcarver's Tools. During a Long Rest, using those tools, you can fit a prosthetic limb to a creature that has lost one.\n\n- **A prosthetic arm** grips and holds. The creature can hold two objects again, including a Shield and a weapon at once, though it still can't wield a two-handed weapon.\n- **A prosthetic leg** carries weight. The creature's Speed is no longer halved for the lost leg, it no longer needs a cane or crutch and it no longer gains the Prone condition after it takes the Dash action.\n\nYou keep a watch on your patients. While you're within 1 mile of a creature whose limb you've taken on a table or that you've fitted with a prosthetic, you know if it has a disease or the Poisoned condition, and you know when its wound has turned."
+       "text": "**Prosthetics.** You make what you take. You gain proficiency with your choice of Tinker's Tools or Woodcarver's Tools. During a Long Rest, using those tools, you can fit a prosthetic limb to a creature that has lost one.\n\n- **A prosthetic arm** grips and holds. The creature can hold two objects again, including a Shield and a weapon at once, though it still can't wield a two-handed weapon.\n- **A prosthetic leg** carries weight. The creature's Speed is no longer halved for the lost leg, it no longer needs a cane or crutch and it no longer gains the Prone condition after it takes the Dash action.\n\nYou keep a watch on your patients. While you're within 1 mile of a creature whose limb you've taken on a table or that you've fitted with a prosthetic, you know if it has a disease or the Poisoned condition, and you know when its wound has turned."
       },
       {
        "level": 6,
@@ -4100,7 +4100,7 @@
       {
        "level": 3,
        "name": "Reading the Nerves",
-       "text": "When you use Diagnosis on a creature, automatically or with a successful check, you also learn whether any effect on its mind, such as a charm, a fear, a compulsion or a voice, is the creature's own, the work of a spell or similar magical effect, or the influence of another creature; if the source is a creature you can see, you learn which one.\n\nAdd the following to your Treatment table:\n\n| Treatment | DC |\n|---|---|\n| End the Charmed or Frightened condition | 12 |\n| End the Stunned condition | 15 |\n\nIn addition, you gain proficiency in the Insight skill if you don't already have it, and you learn the *Vicious Mockery* cantrip, which counts as a Physician cantrip for you and doesn't count against the number of cantrips you know.\n\n**Off the field.** **Tells.** You can read the body's signals in anyone you talk with for a minute: you know whether they're afraid, in pain, drunk or drugged, have any Exhaustion, or are hiding an injury. The feature tells you the state; it doesn't tell you the reason.\n\n**Nerve Spells.** A **nerve spell** is a Physician spell that deals Psychic damage or can give a creature the Charmed, Frightened, Paralyzed, Stunned or Incapacitated condition. Several Neurologist features work on them.\n\n**Neurologist Spells.** When you reach a Physician level specified in the Neurologist Spells table, you thereafter always have the listed spells prepared. Each counts as a Physician spell for you and is added to your spellbook.\n\n| Physician Level | Spells |\n|---|---|\n| 3 | *Dissonant Whispers*, *Mind Spike* |\n| 5 | *Speak with Dead*, *Tiny Hut* |\n| 7 | *Compulsion*, *Phantasmal Killer* |\n| 9 | *Dominate Person*, *Modify Memory* |",
+       "text": "When you use Diagnosis on a creature, automatically or with a successful check, you also learn whether any effect on its mind, such as a charm, a fear, a compulsion or a voice, is the creature's own, the work of a spell or similar magical effect, or the influence of another creature; if the source is a creature you can see, you learn which one.\n\nAdd the following to your Treatment table:\n\n| Treatment | DC |\n|---|---|\n| End the Charmed or Frightened condition | 12 |\n| End the Stunned condition | 15 |\n\nIn addition, you gain proficiency in the Insight skill if you don't already have it, and you learn the *Vicious Mockery* cantrip, which counts as a Physician cantrip for you and doesn't count against the number of cantrips you know.\n\n**Tells.** You can read the body's signals in anyone you talk with for a minute: you know whether they're afraid, in pain, drunk or drugged, have any Exhaustion, or are hiding an injury. The feature tells you the state; it doesn't tell you the reason.\n\n**Nerve Spells.** A **nerve spell** is a Physician spell that deals Psychic damage or can give a creature the Charmed, Frightened, Paralyzed, Stunned or Incapacitated condition. Several Neurologist features work on them.\n\n**Neurologist Spells.** When you reach a Physician level specified in the Neurologist Spells table, you thereafter always have the listed spells prepared. Each counts as a Physician spell for you and is added to your spellbook.\n\n| Physician Level | Spells |\n|---|---|\n| 3 | *Dissonant Whispers*, *Mind Spike* |\n| 5 | *Speak with Dead*, *Tiny Hut* |\n| 7 | *Compulsion*, *Phantasmal Killer* |\n| 9 | *Dominate Person*, *Modify Memory* |",
        "spells": [
         {
          "level": 3,
@@ -4140,7 +4140,7 @@
       {
        "level": 6,
        "name": "The Quiet Room",
-       "text": "**Off the field.** With an hour of treatment (a dark quiet room, running water, music or talk), you can ease a creature's mind: one fear, panic or mania that isn't magical leaves it for a day, and it sleeps that night. You can also tell, by watching a fit, whether it's a seizure, a possession, a curse or a performance, and you can explain the difference to a cathedral in terms it can't easily dismiss."
+       "text": "With an hour of treatment (a dark quiet room, running water, music or talk), you can ease a creature's mind: one fear, panic or mania that isn't magical leaves it for a day, and it sleeps that night. You can also tell, by watching a fit, whether it's a seizure, a possession, a curse or a performance, and you can explain the difference to a cathedral in terms it can't easily dismiss."
       },
       {
        "level": 6,
@@ -5538,7 +5538,7 @@
       {
        "level": 7,
        "name": "The Paperwork",
-       "text": "**Off the field.** You can read the seals, stamps and forms of any office or court, in any language: whether a document is genuine, who issued it and what it lets its bearer do. After an hour in a government office, customs house or court antechamber, you know whom to see, in what order and what each will want."
+       "text": "You can read the seals, stamps and forms of any office or court, in any language: whether a document is genuine, who issued it and what it lets its bearer do. After an hour in a government office, customs house or court antechamber, you know whom to see, in what order and what each will want."
       },
       {
        "level": 7,
@@ -5548,12 +5548,12 @@
       {
        "level": 11,
        "name": "Keeper of the Crossing",
-       "text": "**Off the field.** You know the toll owed at any bridge, ford, ferry, gate or customs post you come to, and whether you're being cheated. A crossing keeps its own record, in the toll-keeper's tally, the ferryman's knots and the wear on the boards, and you can read it: who has crossed ahead of you in the last week, and how they paid.\n\n**The Next in the Scale.** When the creature you have Weighed drops to 0 Hit Points, you can take a Reaction to Weigh another creature you can see within 30 feet of it, without opening a vista."
+       "text": "**The Toll.** You know the toll owed at any bridge, ford, ferry, gate or customs post you come to, and whether you're being cheated. A crossing keeps its own record, in the toll-keeper's tally, the ferryman's knots and the wear on the boards, and you can read it: who has crossed ahead of you in the last week, and how they paid.\n\n**The Next in the Scale.** When the creature you have Weighed drops to 0 Hit Points, you can take a Reaction to Weigh another creature you can see within 30 feet of it, without opening a vista."
       },
       {
        "level": 15,
        "name": "Acheron",
-       "text": "You know the Revelation of Acheron (Bridge Spells table).\n\n**Witness for the Far Bank.** **Off the field.** Once per Long Rest, when you give an account of something you saw for yourself, every creature that hears and understands you knows that you believe it to be true. No magic or skill makes them doubt that you believe it, though they can still think you mistaken. Any court, council or magistrate, of the living or of the dead, hears your evidence before its other business that day."
+       "text": "You know the Revelation of Acheron (Bridge Spells table).\n\n**Witness for the Far Bank.** **Eyewitness.** Once per Long Rest, when you give an account of something you saw for yourself, every creature that hears and understands you knows that you believe it to be true. No magic or skill makes them doubt that you believe it, though they can still think you mistaken. Any court, council or magistrate, of the living or of the dead, hears your evidence before its other business that day."
       }
      ]
     },
@@ -5612,7 +5612,7 @@
       {
        "level": 7,
        "name": "Water-Taken",
-       "text": "**Off the field.** You can breathe water, and you have a Swim Speed equal to your Speed. You always know which way the nearest open water lies, and whether water you can see is safe to drink; if it's fouled (poison, disease, a corpse upstream), you know which way the fouling came from. The spirits of springs, pools, wells and rivers know you as one of the water's own: they start Friendly toward you, and with your Veilsight they'll tell you who has drunk, bathed or drowned there, and what else they've seen."
+       "text": "You can breathe water, and you have a Swim Speed equal to your Speed. You always know which way the nearest open water lies, and whether water you can see is safe to drink; if it's fouled (poison, disease, a corpse upstream), you know which way the fouling came from. The spirits of springs, pools, wells and rivers know you as one of the water's own: they start Friendly toward you, and with your Veilsight they'll tell you who has drunk, bathed or drowned there, and what else they've seen."
       },
       {
        "level": 7,
@@ -5627,7 +5627,7 @@
       {
        "level": 7,
        "name": "Clean Water",
-       "text": "**Off the field.** Once per Long Rest, you can spend 10 minutes at a well, spring, cistern or stream and open the River of Life into it. For 24 hours the whole well, spring or cistern, or 30 feet of stream below you, is free of poison and disease; water that runs on can be fouled again, and anyone who already drank isn't cured."
+       "text": "Once per Long Rest, you can spend 10 minutes at a well, spring, cistern or stream and open the River of Life into it. For 24 hours the whole well, spring or cistern, or 30 feet of stream below you, is free of poison and disease; water that runs on can be fouled again, and anyone who already drank isn't cured."
       },
       {
        "level": 11,
@@ -5637,7 +5637,7 @@
       {
        "level": 11,
        "name": "What the Water Took",
-       "text": "**Off the field.** Once per Long Rest, you can put your hand in a body of water and name a creature or object lost in it, or in the same river, lake or stretch of coast, within the last year. You learn where it lies, or where it came ashore. If it was a person, you also learn whether they drowned, were taken or walked out on their own feet, and if they were taken, by what."
+       "text": "Once per Long Rest, you can put your hand in a body of water and name a creature or object lost in it, or in the same river, lake or stretch of coast, within the last year. You learn where it lies, or where it came ashore. If it was a person, you also learn whether they drowned, were taken or walked out on their own feet, and if they were taken, by what."
       },
       {
        "level": 11,
@@ -5716,7 +5716,7 @@
       {
        "level": 7,
        "name": "Everything Is Next Door",
-       "text": "**Off the field.** You gain proficiency with one tool of your choice and learn one language of your choice. Whenever you finish a Long Rest, you can exchange the tool, the language or both for others: the Mountain lends; it doesn't give."
+       "text": "You gain proficiency with one tool of your choice and learn one language of your choice. Whenever you finish a Long Rest, you can exchange the tool, the language or both for others: the Mountain lends; it doesn't give."
       },
       {
        "level": 7,
@@ -5726,7 +5726,7 @@
       {
        "level": 7,
        "name": "High Places",
-       "text": "**Off the field.** When you spend 10 minutes at the top of a hill, tower, mast or other high place with a wide view, you see the lay of the land for a day's travel around: the roads and rivers, the settlements and their smoke and anything that's wrong in it (a burned farm, an army's dust, a place where the Veil has worn thin). The DM describes what's there to be seen. You can do this once per Long Rest."
+       "text": "When you spend 10 minutes at the top of a hill, tower, mast or other high place with a wide view, you see the lay of the land for a day's travel around: the roads and rivers, the settlements and their smoke and anything that's wrong in it (a burned farm, an army's dust, a place where the Veil has worn thin). The DM describes what's there to be seen. You can do this once per Long Rest."
       },
       {
        "level": 7,
@@ -5741,7 +5741,7 @@
       {
        "level": 11,
        "name": "Guest-Friendship",
-       "text": "**Off the field.** You always know the customs of hospitality where you are: what to bring, what to refuse, where to sit and what not to say. You never give offense by accident. While you're someone's guest and have eaten under their roof, you have Advantage on Charisma checks to persuade them."
+       "text": "You always know the customs of hospitality where you are: what to bring, what to refuse, where to sit and what not to say. You never give offense by accident. While you're someone's guest and have eaten under their roof, you have Advantage on Charisma checks to persuade them."
       },
       {
        "level": 11,
@@ -5756,7 +5756,7 @@
       {
        "level": 15,
        "name": "Seen from the Summit",
-       "text": "**Off the field.** Once per Long Rest, when you spend an hour studying a person, a place or an institution (a court, a guild, a city's government, a family), the DM tells you three true things about how it works: who holds it up, what it fears and what it wants."
+       "text": "Once per Long Rest, when you spend an hour studying a person, a place or an institution (a court, a guild, a city's government, a family), the DM tells you three true things about how it works: who holds it up, what it fears and what it wants."
       },
       {
        "level": 15,
@@ -5825,7 +5825,7 @@
       {
        "level": 7,
        "name": "The River Below",
-       "text": "**Off the field.** You have Darkvision with a range of 60 feet, or your Darkvision's range increases by 30 feet if you already have it. You can't become lost underground, and you always know the direction to the nearest water that flows beneath the ground."
+       "text": "You have Darkvision with a range of 60 feet, or your Darkvision's range increases by 30 feet if you already have it. You can't become lost underground, and you always know the direction to the nearest water that flows beneath the ground."
       },
       {
        "level": 7,
@@ -5835,7 +5835,7 @@
       {
        "level": 7,
        "name": "Last Rites",
-       "text": "**Off the field.** When you see a corpse, you know how long ago it died, and whether its spirit has gone on, lingers nearby or is being kept from going. You know the funeral customs of any people whose dead you have seen buried, and the dead of those peoples take you seriously: you have Advantage on Charisma checks with spirits of the dead."
+       "text": "When you see a corpse, you know how long ago it died, and whether its spirit has gone on, lingers nearby or is being kept from going. You know the funeral customs of any people whose dead you have seen buried, and the dead of those peoples take you seriously: you have Advantage on Charisma checks with spirits of the dead."
       },
       {
        "level": 7,
@@ -5845,7 +5845,7 @@
       {
        "level": 11,
        "name": "Full Passage",
-       "text": "When you command your spirits, both can use their Aspects. When you use Blood in the Pit, you can expend two Hit Point Dice instead of one.\n\n**What Holds Them.** **Off the field.** When Last Rites shows you that a spirit lingers or is being kept, you can spend 1 hour with its body, its grave or the place it haunts and ask the DM what holds it: a debt, a body left unburied, a rite done wrong, a wrong nobody has named, or someone's binding. The DM answers truthfully, in a sentence. Once that is settled (the debt paid, the body buried, the binding broken), you can see the spirit across with a 10-minute rite: it goes where its people's dead go, and it doesn't linger or rise again. A ghost or other Undead that the DM runs as a creature has to be settled this way before the rite takes it, and the rite can't be done in a fight. A spirit whose people's dead stay near home, as the Shona dead do, isn't held, and needs no rite."
+       "text": "When you command your spirits, both can use their Aspects. When you use Blood in the Pit, you can expend two Hit Point Dice instead of one.\n\n**What Holds Them.** **What Holds It.** When Last Rites shows you that a spirit lingers or is being kept, you can spend 1 hour with its body, its grave or the place it haunts and ask the DM what holds it: a debt, a body left unburied, a rite done wrong, a wrong nobody has named, or someone's binding. The DM answers truthfully, in a sentence. Once that is settled (the debt paid, the body buried, the binding broken), you can see the spirit across with a 10-minute rite: it goes where its people's dead go, and it doesn't linger or rise again. A ghost or other Undead that the DM runs as a creature has to be settled this way before the rite takes it, and the rite can't be done in a fight. A spirit whose people's dead stay near home, as the Shona dead do, isn't held, and needs no rite."
       },
       {
        "level": 15,
@@ -5855,7 +5855,7 @@
       {
        "level": 15,
        "name": "The Ferryman",
-       "text": "The Ferryman's skiff slides out of the mist. As a Bonus Action, you call the Ferryman for 1 minute. At the end of each of your turns while he's present, he can carry up to three willing creatures within 30 feet of you, teleporting each to an unoccupied space you can see within 60 feet of yourself. The Charmed and Frightened conditions end on any creature he carries; it forgets what charmed or frightened it. Once you use this feature, you can't use it again until you finish a Long Rest.\n\n**The Manifest.** **Off the field.** The Ferryman keeps a list of every passenger he has carried. Out of a fight, once per Long Rest, you can call his skiff for a moment and ask whether a person you name has crossed, and when. He answers truthfully and says nothing else; if that person's people don't send their dead over water, he says that instead."
+       "text": "The Ferryman's skiff slides out of the mist. As a Bonus Action, you call the Ferryman for 1 minute. At the end of each of your turns while he's present, he can carry up to three willing creatures within 30 feet of you, teleporting each to an unoccupied space you can see within 60 feet of yourself. The Charmed and Frightened conditions end on any creature he carries; it forgets what charmed or frightened it. Once you use this feature, you can't use it again until you finish a Long Rest.\n\n**The Manifest.** **The Passenger List.** The Ferryman keeps a list of every passenger he has carried. Out of a fight, once per Long Rest, you can call his skiff for a moment and ask whether a person you name has crossed, and when. He answers truthfully and says nothing else; if that person's people don't send their dead over water, he says that instead."
       }
      ]
     },
@@ -5929,7 +5929,7 @@
       {
        "level": 7,
        "name": "The Mead-Bench",
-       "text": "**Off the field.** Soldiers, mercenaries, sailors and any other company that drinks together before a fight make room for you on the bench after an evening in their company, as if you had marched with them. They'll share their rumors, their billets and their grievances with you, and in any town with a garrison or a harbor, someone among them can tell you where the fighting is and who is paying for it."
+       "text": "Soldiers, mercenaries, sailors and any other company that drinks together before a fight make room for you on the bench after an evening in their company, as if you had marched with them. They'll share their rumors, their billets and their grievances with you, and in any town with a garrison or a harbor, someone among them can tell you where the fighting is and who is paying for it."
       },
       {
        "level": 7,
@@ -5944,7 +5944,7 @@
       {
        "level": 11,
        "name": "Climb the Tree",
-       "text": "**Off the field.** Once per Long Rest, you can spend 10 minutes at the foot of a great tree (an ash, a larch, a ceiba, a pipal, a birch notched for the climb) and climb it in spirit while your body sits at its roots. Your dead meet you in the branches and answer one question about the place where the tree stands: who lived there, what happened there or what lies buried there. They answer from what they saw, and they're loud about it."
+       "text": "Once per Long Rest, you can spend 10 minutes at the foot of a great tree (an ash, a larch, a ceiba, a pipal, a birch notched for the climb) and climb it in spirit while your body sits at its roots. Your dead meet you in the branches and answer one question about the place where the tree stands: who lived there, what happened there or what lies buried there. They answer from what they saw, and they're loud about it."
       },
       {
        "level": 15,
@@ -7553,7 +7553,7 @@
     {
      "level": 2,
      "name": "The Half",
-     "text": "You lean toward one half of the Hidden's year. Choose the light half or the dark half. The light half's seasons are spring and summer; the dark half's, autumn and winter. Your Half is yours, not the calendar's: it never changes with the date or the tide.\n\n**Seasons.** You learn your half's two seasons. When you make a warp, you can give it one season you know. A creature that enters a seasoned warp for the first time on a turn, or starts its turn there, is subject to its season, making any saving throw against your spell save DC. A creature is subject to the season of only one of your warps per turn: the first that takes it.\n\n| Half | Season | Effect |\n|---|---|---|\n| Light | **Spring** | *Strength saving throw.* On a failed save, you move the creature up to 15 feet horizontally in a direction of your choice. A willing creature can instead teleport up to 15 feet to an unoccupied space it can see. |\n| Light | **Summer** | The creature takes 1d6 Fire damage. Creatures you choose when you make the warp are immune. The damage increases by 1d6 when you reach Danae levels 5 (2d6), 11 (3d6) and 17 (4d6). |\n| Dark | **Autumn** | *Wisdom saving throw.* On a failed save, choose one: the creature has the Charmed condition, with you as the charmer, until the start of its next turn, or it has Disadvantage on the next saving throw it makes before the end of your next turn. |\n| Dark | **Winter** | *Constitution saving throw,* made only when the creature enters the warp, not when it starts its turn there. On a failed save, the creature's Speed is 0 and it can't take Reactions until the start of its next turn. |\n\n**Off the field.** Your Half shows in small ways. Near a Danae of the light half, a banked fire holds until morning and cut flowers keep; near a Danae of the dark half, milk keeps sweet and the ice on a pond holds an hour longer."
+     "text": "You lean toward one half of the Hidden's year. Choose the light half or the dark half. The light half's seasons are spring and summer; the dark half's, autumn and winter. Your Half is yours, not the calendar's: it never changes with the date or the tide.\n\n**Seasons.** You learn your half's two seasons. When you make a warp, you can give it one season you know. A creature that enters a seasoned warp for the first time on a turn, or starts its turn there, is subject to its season, making any saving throw against your spell save DC. A creature is subject to the season of only one of your warps per turn: the first that takes it.\n\n| Half | Season | Effect |\n|---|---|---|\n| Light | **Spring** | *Strength saving throw.* On a failed save, you move the creature up to 15 feet horizontally in a direction of your choice. A willing creature can instead teleport up to 15 feet to an unoccupied space it can see. |\n| Light | **Summer** | The creature takes 1d6 Fire damage. Creatures you choose when you make the warp are immune. The damage increases by 1d6 when you reach Danae levels 5 (2d6), 11 (3d6) and 17 (4d6). |\n| Dark | **Autumn** | *Wisdom saving throw.* On a failed save, choose one: the creature has the Charmed condition, with you as the charmer, until the start of its next turn, or it has Disadvantage on the next saving throw it makes before the end of your next turn. |\n| Dark | **Winter** | *Constitution saving throw,* made only when the creature enters the warp, not when it starts its turn there. On a failed save, the creature's Speed is 0 and it can't take Reactions until the start of its next turn. |\n\n**Small Signs.** Your Half shows in small ways. Near a Danae of the light half, a banked fire holds until morning and cut flowers keep; near a Danae of the dark half, milk keeps sweet and the ice on a pond holds an hour longer."
     },
     {
      "level": 2,
@@ -7633,7 +7633,7 @@
     {
      "level": 15,
      "name": "Of the Court",
-     "text": "**Off the field.** The Hidden know you now for what you are. A Hidden creature treats you as a guest of standing until you give it cause not to: it offers you hospitality before it offers you harm, and it tells you its terms before it holds you to them. In the Hidden Realm itself, you can't become lost, and you always know the way back to the threshold you came in by."
+     "text": "The Hidden know you now for what you are. A Hidden creature treats you as a guest of standing until you give it cause not to: it offers you hospitality before it offers you harm, and it tells you its terms before it holds you to them. In the Hidden Realm itself, you can't become lost, and you always know the way back to the threshold you came in by."
     },
     {
      "level": 17,
@@ -7728,7 +7728,7 @@
       {
        "level": 6,
        "name": "Handfast",
-       "text": "**Off the field.** Outside combat, you can spend 10 minutes tying a binding between two or more willing creatures who make a promise to each other in your presence: a marriage, a contract, an apprenticeship, a truce, a sworn friendship. This costs no warp and isn't a knot for your other features. While the binding holds, each creature in it knows when another breaks the promise, and knows roughly which direction the others lie in, at any distance on the same plane. The binding holds until every creature in it agrees to untie it, or until you untie it. You can keep a number of bindings equal to your Charisma modifier (minimum of 1); tying another unties your oldest."
+       "text": "Outside combat, you can spend 10 minutes tying a binding between two or more willing creatures who make a promise to each other in your presence: a marriage, a contract, an apprenticeship, a truce, a sworn friendship. This costs no warp and isn't a knot for your other features. While the binding holds, each creature in it knows when another breaks the promise, and knows roughly which direction the others lie in, at any distance on the same plane. The binding holds until every creature in it agrees to untie it, or until you untie it. You can keep a number of bindings equal to your Charisma modifier (minimum of 1); tying another unties your oldest."
       },
       {
        "level": 10,
@@ -7797,7 +7797,7 @@
       {
        "level": 3,
        "name": "Small Mercies",
-       "text": "**Off the field.** Outside combat, when you or a companion goes looking for something ordinary you need (a dropped key, a cheap item a market might stock, a carter going your way, someone who knows the pass), the DM tells you where it turns up, if it can be found anywhere nearby. You can also tell when a game, a lottery, a drawing of lots or a wager is rigged (marked cards, loaded dice, a fixed draw) by watching one round of it; you don't learn how, only that the house is cheating fate. Once you find something you went looking for, you can't do so again until you finish a Long Rest; telling a rigged game has no limit."
+       "text": "Outside combat, when you or a companion goes looking for something ordinary you need (a dropped key, a cheap item a market might stock, a carter going your way, someone who knows the pass), the DM tells you where it turns up, if it can be found anywhere nearby. You can also tell when a game, a lottery, a drawing of lots or a wager is rigged (marked cards, loaded dice, a fixed draw) by watching one round of it; you don't learn how, only that the house is cheating fate. Once you find something you went looking for, you can't do so again until you finish a Long Rest; telling a rigged game has no limit."
       },
       {
        "level": 6,
@@ -7807,7 +7807,7 @@
       {
        "level": 6,
        "name": "Road Luck",
-       "text": "**Off the field.** While you travel overland or by water with companions, the road's small mishaps don't befall your company unless the DM wants one for the story: no thrown shoe, cracked axle, spoiled flour or missed tide. Further, when your company's way is uncertain (a fork, a fog, two inns), you can ask the DM which choice the year favors, and the DM answers \"this one,\" \"that one\" or \"neither.\" Once you ask, you can't ask again until you finish a Long Rest."
+       "text": "While you travel overland or by water with companions, the road's small mishaps don't befall your company unless the DM wants one for the story: no thrown shoe, cracked axle, spoiled flour or missed tide. Further, when your company's way is uncertain (a fork, a fog, two inns), you can ask the DM which choice the year favors, and the DM answers \"this one,\" \"that one\" or \"neither.\" Once you ask, you can't ask again until you finish a Long Rest."
       },
       {
        "level": 10,
@@ -7817,7 +7817,7 @@
       {
        "level": 10,
        "name": "Lucky Charm",
-       "text": "**Off the field.** Gamblers, sailors, soldiers, midwives, brides and anyone else who lives by chance can tell what you are after a few minutes in your company. They want you to blow on their dice, touch their nets and stand at the back of the wedding. You have Advantage on Charisma checks to win over such people, and in any town you can support a Modest lifestyle by being lucky at people, without other work."
+       "text": "Gamblers, sailors, soldiers, midwives, brides and anyone else who lives by chance can tell what you are after a few minutes in your company. They want you to blow on their dice, touch their nets and stand at the back of the wedding. You have Advantage on Charisma checks to win over such people, and in any town you can support a Modest lifestyle by being lucky at people, without other work."
       },
       {
        "level": 14,
@@ -7827,7 +7827,7 @@
       {
        "level": 14,
        "name": "Coincidence",
-       "text": "**Off the field.** Outside combat, you can let the stream bring you a coincidence. Tell the DM what you need. The DM introduces it in the next scene or soon after, in the form the story allows: the person you were looking for is at the next table, a letter arrives a day early, the ship you missed is still in port because its captain lost at cards. The DM decides the form, and a coincidence never conjures what couldn't plausibly be there. Once you use this feature, you can't use it again until you finish a Long Rest."
+       "text": "Outside combat, you can let the stream bring you a coincidence. Tell the DM what you need. The DM introduces it in the next scene or soon after, in the form the story allows: the person you were looking for is at the next table, a letter arrives a day early, the ship you missed is still in port because its captain lost at cards. The DM decides the form, and a coincidence never conjures what couldn't plausibly be there. Once you use this feature, you can't use it again until you finish a Long Rest."
       }
      ]
     },
@@ -7881,7 +7881,7 @@
       {
        "level": 3,
        "name": "Back Ways",
-       "text": "You gain proficiency in the Stealth skill (if you already have it, choose another skill instead). You have a Climb Speed equal to your Speed, and your long jumps carry you 10 feet farther.\n\n**Off the field.** After you spend a day in a settlement, you know its back ways: you can find a route between any two places in it that avoids its main streets, watch posts and toll gates, if such a route exists. After you spend an hour in a building, you know every way into and out of it that a person could use (doors, windows, chimneys, drains, the servants' stair), even the ones its owner has forgotten, and where its walls are thin enough for a Door."
+       "text": "You gain proficiency in the Stealth skill (if you already have it, choose another skill instead). You have a Climb Speed equal to your Speed, and your long jumps carry you 10 feet farther.\n\n**Back Streets.** After you spend a day in a settlement, you know its back ways: you can find a route between any two places in it that avoids its main streets, watch posts and toll gates, if such a route exists. After you spend an hour in a building, you know every way into and out of it that a person could use (doors, windows, chimneys, drains, the servants' stair), even the ones its owner has forgotten, and where its walls are thin enough for a Door."
       },
       {
        "level": 6,
@@ -7970,7 +7970,7 @@
       {
        "level": 6,
        "name": "Wrong Name",
-       "text": "**Off the field.** You know when a creature tells you a false name, for itself or for a person, place or thing you can see."
+       "text": "You know when a creature tells you a false name, for itself or for a person, place or thing you can see."
       },
       {
        "level": 10,
@@ -8039,7 +8039,7 @@
       {
        "level": 3,
        "name": "Quick Weaving",
-       "text": "As a Bonus Action, you can expend a warp to weave one object as Fae Weaving describes, without waiting for a rest and even before you have that feature. It lasts for 1 minute.\n\n**Off the field.** After a minute's look at a building, a wall or a bridge, you know roughly how old it is and where it is weakest."
+       "text": "As a Bonus Action, you can expend a warp to weave one object as Fae Weaving describes, without waiting for a rest and even before you have that feature. It lasts for 1 minute.\n\n**A Builder's Eye.** After a minute's look at a building, a wall or a bridge, you know roughly how old it is and where it is weakest."
       },
       {
        "level": 6,

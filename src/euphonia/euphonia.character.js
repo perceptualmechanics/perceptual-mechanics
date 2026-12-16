@@ -686,7 +686,7 @@ export function character(book, state) {
   // in its own sentence ("one of the following tools of your choice:
   // Cartographer's Tools, Mason's Tools, or Navigator's Tools") is a tool,
   // read with the tools: its colon says so, and a bold paragraph after it
-  // (the class template's "Off the field.") is no option. Its named
+  // (the Geomancer's "Among the Measurers.") is no option. Its named
   // paragraphs can follow another (the
   // Hunter's Prey: "Whenever you finish a Short or Long Rest, you can
   // replace the chosen option").
