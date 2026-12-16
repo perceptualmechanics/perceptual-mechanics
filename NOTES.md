@@ -4172,3 +4172,24 @@ at 2x, both browsers held a 16.7 ms median before and after. The Plenum test
 that nothing lies before the world caught the first version, which left ink
 on a canvas that was no longer cleared; it fails without the clear. Browser
 tests: 840 passed. Accessibility: 223 pages clean.
+
+### 7.15.2 — The Wheel shows the realms; Euphonia 0.1.4
+
+**The Revelator's five roads are the Plenum's alone.** The Wheel drew the
+Mountain, the River of Life, the River of Death, the Tree and the Bridge as
+crimson arcs with their names, and scarlet motes ran along them. Now it draws
+the realms, the spheres and the planets, and the roads appear only when the
+Plenum unfolds, as before. The code that only the Wheel's roads used went with
+them, and the map gate now requires the Wheel to name every realm and nothing
+else. Dragging the globe round with the Wheel behind it, before and after:
+Chrome (GPU) at 1440x900 at 2x held a 16.7 ms median and p95 frame gap, with
+script p95 3.2 ms before and 3.5 ms after; at 390x844 at 3x, 16.7 ms, script
+p95 3.5 and 3.2 ms. Firefox, in a real window at 120 Hz, held an 8.3 ms
+median at both sizes, p95 within 16.7 ms, script p95 6 to 7 ms both ways.
+
+**Euphonia 0.1.4 (release-2026-12-16d).** Tarkhul, an orc Revelator of the
+Tree, joins the Ili valley with her sheet. Kenzhe, Kichibei and Piero Neri
+take their new species. The World puts Powers and Factions before The State
+of the World, with the Great Game in eight tables by kind of power. The
+classes' "Off the field" labels give way to each ribbon's own name.
+Browser tests: 842 passed. Accessibility: 224 pages clean.

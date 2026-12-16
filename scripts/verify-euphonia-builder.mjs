@@ -202,8 +202,8 @@ export function verifyEuphoniaBuilder({ engine = defaultEngine, srd = read('srd'
   // cast Find Familiar, … the following benefits. **Aerial or Aquatic.** …
   // a Fly Speed or a Swim Speed (your choice)"). One that refuses a choice
   // ("can't choose to fail", "don't choose sides") asks none. A sentence's
-  // run-in labels go before it's read, however many lead it ("**Off the
-  // field.** *Signal Shell.* Out of a fight, …", the class template's).
+  // run-in labels go before it's read, however many lead it ("**Signal
+  // Shell.** Out of a fight, …", a ribbon's name).
   const sentencesOf = text => {
     let framed = false;
     return text.replace(/^>.*$/gm, '').replace(/^\|.*\|$/gm, '').replace(/\n(?=- )/g, ' ').split(/\n{2,}/).filter(par => par.trim()).flatMap(par => {

@@ -1,9 +1,9 @@
 {
  "provenance": {
   "source": "Euphonia.md",
-  "sha256": "b802b05fc71bd910701b76774d4c7659159dcab9d1b871873fdb022c24ee36d8",
-  "tag": "release-2026-12-16c",
-  "commit": "07f252bbbd0b557124d00294381afd1c5c2c4d8e",
+  "sha256": "251a1accfd4b1086d4e203cbcc89aa25e1772252f645ccc3e22595334050e70f",
+  "tag": "release-2026-12-16d",
+  "commit": "87a70f1db0c869fc6dcad9579fd69b26c69ad6b7",
   "exporter": "class-kit/site_export.py",
   "exporter_version": 49,
   "rules": {
@@ -94,7 +94,7 @@
      },
      {
       "name": "Zofia Lipska",
-      "text": "A deputy to the Sejm from the Sandomierz gentry, who has ended one session with a single word of protest and knows what that word is worth. The king abdicates in September, and the election that follows is open to every foreign purse: the agents of a French prince, a Neuburg and a Lorrainer have each offered to pay her debts. She lodges at an inn near Warsaw's castle when the Sejm sits, and has taken nobody's money yet. One of the three offers came with a spell on it, and she will hire a party to find out which before she votes: a Great Game in the east, run from an inn room.",
+      "text": "A deputy to the Sejm from the Sandomierz gentry, a dragonborn of a family that keeps its scales under lace and its dragon on its coat of arms, who has ended one session with a single word of protest and knows what that word is worth. The king abdicates in September, and the election that follows is open to every foreign purse: the agents of a French prince, a Neuburg and a Lorrainer have each offered to pay her debts. She lodges at an inn near Warsaw's castle when the Sejm sits, and has taken nobody's money yet. One of the three offers came with a spell on it, and she will hire a party to find out which before she votes: a Great Game in the east, run from an inn room.",
       "at": {
        "name": "Warsaw",
        "modern": "Warsaw",
@@ -237,7 +237,7 @@
      },
      {
       "name": "Piero Neri",
-      "text": "A wool-carder of Santo Spirito and a captain of the Misericordia, who has carried Florence's sick to the hospital under a black hood for nineteen years. He builds and mends the brotherhood's stretchers himself and keeps his hood folded on the stool by his carding bench, so he is at the door before the bell stops. The man to ask who in Florence is sick, poor, dying or newly arrived, and the brother who wants the lute taken home (see Life Here).",
+      "text": "A wool-carder of Santo Spirito and a captain of the Misericordia, who has carried Florence's sick to the hospital for nineteen years under a black hood, which also hides the faint light in his face: he is a divine-blood, touched by an angel at his birth. He builds and mends the brotherhood's stretchers himself and keeps his hood folded on the stool by his carding bench, so he is at the door before the bell stops. The man to ask who in Florence is sick, poor, dying or newly arrived, and the brother who wants the lute taken home (see Life Here).",
       "at": {
        "name": "Florence",
        "modern": "Florence",
@@ -696,7 +696,7 @@
      },
      {
       "name": "Rumbidzai Mapfumo",
-      "text": "A sorter at a shaft head on the Great Dyke, from Manyika in the eastern highlands, who came down with her chiefdom's gangs eleven years ago and has come back every dry season since, for the guild's cloth. At dawn she counts the white-bronze tools out to the diggers and at dusk counts them in, and nobody leaves the shaft head with a grain she hasn't weighed. She can tell good ore from poor by its weight in her palm and leads the diggers' work songs. She wants Manyika's gangs paid in cloth like the families who come of their own will, and has started saying so where the guild's clerks can hear. Anyone after the platinum runners ends up asking her.",
+      "text": "A sorter at a shaft head on the Great Dyke, from Manyika in the eastern highlands, who came down with her chiefdom's gangs eleven years ago and has come back every dry season since, for the guild's cloth. At dawn she counts the white-bronze tools out to the diggers and at dusk counts them in, and nobody leaves the shaft head with a grain she hasn't weighed. An earth elemental-blood, she can tell good ore from poor by its weight in her palm and leads the diggers' work songs. She wants Manyika's gangs paid in cloth like the families who come of their own will, and has started saying so where the guild's clerks can hear. Anyone after the platinum runners ends up asking her.",
       "at": {
        "name": "the Great Dyke",
        "modern": "Kadoma",
@@ -1562,7 +1562,7 @@
      },
      {
       "name": "Kesho Das",
-      "text": "A Kayastha *vakil*, a court agent, with a house in the lanes behind Chandni Chowk and the business of a Rajput chief, two merchant houses and, lately, a European company, each of which wants a *farman* and none of which can get through the fort's gates without him. He knows which clerk drafts the order, which noble reads it to the emperor and which seal-keeper is building a house this month and what it still lacks. A farman through him takes months and a gift at every desk, and he enters each gift in Persian in an account any client may inspect. He wants a client who will tell him the truth about what the paper is for, since twice this year it was for something else and the *muhtasib* has noticed. Permission in the north goes through his house, and nobody in Delhi is more patient.",
+      "text": "A Kayastha *vakil*, a court agent and a tiefling whose horns the fort's clerks stopped noticing years ago, with a house in the lanes behind Chandni Chowk and the business of a Rajput chief, two merchant houses and, lately, a European company, each of which wants a *farman* and none of which can get through the fort's gates without him. He knows which clerk drafts the order, which noble reads it to the emperor and which seal-keeper is building a house this month and what it still lacks. A farman through him takes months and a gift at every desk, and he enters each gift in Persian in an account any client may inspect. He wants a client who will tell him the truth about what the paper is for, since twice this year it was for something else and the *muhtasib* has noticed. Permission in the north goes through his house, and nobody in Delhi is more patient.",
       "at": {
        "name": "Delhi",
        "modern": "Delhi",
@@ -1825,7 +1825,7 @@
      },
      {
       "name": "Kichibei",
-      "text": "A tempura seller at the foot of Nihonbashi in Edo, a century before the city takes to the dish; his batter came from a Nagasaki cook who learned it in a Portuguese kitchen before the ban. Since spring he has been losing customers to a second stall across the bridge, whose fish is never out of season and whose owner nobody has seen in daylight, and he would very much like to know what is frying there. Every rumor on the Tōkaidō reaches his stall sooner or later.",
+      "text": "A tempura seller at the foot of Nihonbashi in Edo, a century before the city takes to the dish, and a fire elemental-blood who has never once burned himself on the oil; his batter came from a Nagasaki cook who learned it in a Portuguese kitchen before the ban. Since spring he has been losing customers to a second stall across the bridge, whose fish is never out of season and whose owner nobody has seen in daylight, and he would very much like to know what is frying there. Every rumor on the Tōkaidō reaches his stall sooner or later.",
       "at": {
        "name": "Edo",
        "modern": "Tokyo",
@@ -2814,7 +2814,7 @@
      },
      {
       "name": "Kenzhe",
-      "text": "Aisulu's brother, a Kazakh rider taken by the pari three winters ago, who came back riding ahead of the Wild Hunt and takes people rather than killing them. In the dark half he waits just past a camp's watch fires, smiling his old smile and calling the watch by their childhood names. He isn't cruel: he takes people the way you'd carry a friend out of a burning yurt, and he wants to bring his sister across because he truly believes she'd be happier there. The camp still sets a bowl for him at feasts, and something empties it.",
+      "text": "Aisulu's brother, a goliath like her and a Kazakh rider taken by the pari three winters ago, who came back riding ahead of the Wild Hunt and takes people rather than killing them. In the dark half he waits just past a camp's watch fires, smiling his old smile and calling the watch by their childhood names. He isn't cruel: he takes people the way you'd carry a friend out of a burning yurt, and he wants to bring his sister across because he truly believes she'd be happier there. The camp still sets a bowl for him at feasts, and something empties it.",
       "at": {
        "name": "the camp",
        "modern": "Taldyqorghan",
@@ -2881,6 +2881,17 @@
      {
       "name": "Sodnom",
       "text": "A *zaisang*, a Dzungar noble official in the khan's tent in the Ili valley, who has watched Sengge's half-brothers count their men and wants Sengge's brother home from Tibet before they move. He needs someone to carry a letter, and an argument, to teachers in Tibet who can't be ordered, and pays in good Dzungar guns. That letter is the vow (see Hooks), and if it comes to a choice he puts the monk's return before the khan's life.",
+      "at": {
+       "name": "the Ili valley",
+       "modern": "Yining",
+       "country": "China"
+      },
+      "place": "Ili valley",
+      "anchor": "place-the-steppe-and-the-north-ili-valley"
+     },
+     {
+      "name": "Tarkhul",
+      "text": "An orc of an escort company out of the Wakhan, in the Pamirs, and its Revelator of the Tree, who rides the caravan road north from Kashgar through the Dzungar country and the Ili valley to the Siberian markets. A winter storm took her off her horse at nineteen. She lay three days under the snow at the foot of the road's one lone tree, the one every caravan hangs with strips of cloth, while its spirits carried her up it, and she came down armed and trained by them. In the press she changes places with her own spirit, and she gets up again when she falls. Her company has never lost a caravan, and she doesn't intend to be the first. Lately someone has been felling the lone trees along the road, and the road's spirits want to know who.",
       "at": {
        "name": "the Ili valley",
        "modern": "Yining",
@@ -3010,7 +3021,8 @@
       "anchor": "place-the-steppe-and-the-north-ili-valley",
       "text": "The Ili runs west between snowy ranges through the Dzungars' best grass. Sengge's camp moves along it with the seasons, a town of felt that can pack and be gone in a morning.",
       "people": [
-       "Sodnom"
+       "Sodnom",
+       "Tarkhul"
       ]
      },
      {
@@ -3157,7 +3169,7 @@
    },
    {
     "name": "Zofia Lipska",
-    "line": "A deputy to the Sejm from the Sandomierz gentry, who has ended one session with a single word of protest and knows what that word is worth.",
+    "line": "A deputy to the Sejm from the Sandomierz gentry, a dragonborn of a family that keeps its scales under lace and its dragon on its coat of arms, who has ended one session with a single word of protest and knows what that word is worth.",
     "region": "Europe",
     "place": "Warsaw",
     "anchor": "place-europe-warsaw",
@@ -3313,7 +3325,7 @@
    },
    {
     "name": "Piero Neri",
-    "line": "A wool-carder of Santo Spirito and a captain of the Misericordia, who has carried Florence's sick to the hospital under a black hood for nineteen years.",
+    "line": "A wool-carder of Santo Spirito and a captain of the Misericordia, who has carried Florence's sick to the hospital for nineteen years under a black hood, which also hides the faint light in his face: he is a divine-blood, touched by an angel at his birth.",
     "region": "Europe",
     "place": "Florence",
     "anchor": "place-europe-florence",
@@ -4106,7 +4118,7 @@
    },
    {
     "name": "Kesho Das",
-    "line": "A Kayastha *vakil*, a court agent, with a house in the lanes behind Chandni Chowk and the business of a Rajput chief, two merchant houses and, lately, a European company, each of which wants a *farman* and none of which can get through the fort's gates without him.",
+    "line": "A Kayastha *vakil*, a court agent and a tiefling whose horns the fort's clerks stopped noticing years ago, with a house in the lanes behind Chandni Chowk and the business of a Rajput chief, two merchant houses and, lately, a European company, each of which wants a *farman* and none of which can get through the fort's gates without him.",
     "region": "India",
     "place": "Delhi",
     "anchor": "place-india-delhi",
@@ -4251,7 +4263,7 @@
    },
    {
     "name": "Kichibei",
-    "line": "A tempura seller at the foot of Nihonbashi in Edo, a century before the city takes to the dish; his batter came from a Nagasaki cook who learned it in a Portuguese kitchen before the ban.",
+    "line": "A tempura seller at the foot of Nihonbashi in Edo, a century before the city takes to the dish, and a fire elemental-blood who has never once burned himself on the oil; his batter came from a Nagasaki cook who learned it in a Portuguese kitchen before the ban.",
     "region": "East and Southeast Asia",
     "place": "Edo",
     "anchor": "place-east-and-southeast-asia-edo",
@@ -4743,7 +4755,7 @@
    },
    {
     "name": "Kenzhe",
-    "line": "Aisulu's brother, a Kazakh rider taken by the pari three winters ago, who came back riding ahead of the Wild Hunt and takes people rather than killing them.",
+    "line": "Aisulu's brother, a goliath like her and a Kazakh rider taken by the pari three winters ago, who came back riding ahead of the Wild Hunt and takes people rather than killing them.",
     "region": "The Steppe and the North",
     "place": "The Kazakh camp",
     "anchor": "place-the-steppe-and-the-north-the-kazakh-camp",
@@ -4816,6 +4828,18 @@
    {
     "name": "Sodnom",
     "line": "A *zaisang*, a Dzungar noble official in the khan's tent in the Ili valley, who has watched Sengge's half-brothers count their men and wants Sengge's brother home from Tibet before they move.",
+    "region": "The Steppe and the North",
+    "place": "Ili valley",
+    "anchor": "place-the-steppe-and-the-north-ili-valley",
+    "at": {
+     "name": "the Ili valley",
+     "modern": "Yining",
+     "country": "China"
+    }
+   },
+   {
+    "name": "Tarkhul",
+    "line": "An orc of an escort company out of the Wakhan, in the Pamirs, and its Revelator of the Tree, who rides the caravan road north from Kashgar through the Dzungar country and the Ili valley to the Siberian markets.",
     "region": "The Steppe and the North",
     "place": "Ili valley",
     "anchor": "place-the-steppe-and-the-north-ili-valley",
