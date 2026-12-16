@@ -1,9 +1,9 @@
 {
  "provenance": {
   "source": "Euphonia.md",
-  "sha256": "251a1accfd4b1086d4e203cbcc89aa25e1772252f645ccc3e22595334050e70f",
-  "tag": "release-2026-12-16d",
-  "commit": "87a70f1db0c869fc6dcad9579fd69b26c69ad6b7",
+  "sha256": "019bb2b048537e732f0772374cb77145bc1ea1f648ab14569fe86b5746bc4e12",
+  "tag": "release-2026-12-16e",
+  "commit": "eafc5fa00458c28beef9ff0b9ada75cd608e20a9",
   "exporter": "class-kit/site_export.py",
   "exporter_version": 49,
   "rules": {
@@ -967,6 +967,12 @@
    "title": "Panay (Druid 6, Circle of the Land)",
    "line": "Druid 6, Circle of the Land",
    "file": "people_panay.html"
+  },
+  {
+   "name": "Papa-Manolis Vlastos",
+   "title": "Papa-Manolis Vlastos (Cleric 7, Light)",
+   "line": "Cleric 7, Light",
+   "file": "people_papa_manolis_vlastos.html"
   },
   {
    "name": "Perundevi",

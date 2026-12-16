@@ -1,9 +1,9 @@
 {
  "provenance": {
   "source": "Euphonia.md",
-  "sha256": "251a1accfd4b1086d4e203cbcc89aa25e1772252f645ccc3e22595334050e70f",
-  "tag": "release-2026-12-16d",
-  "commit": "87a70f1db0c869fc6dcad9579fd69b26c69ad6b7",
+  "sha256": "019bb2b048537e732f0772374cb77145bc1ea1f648ab14569fe86b5746bc4e12",
+  "tag": "release-2026-12-16e",
+  "commit": "eafc5fa00458c28beef9ff0b9ada75cd608e20a9",
   "exporter": "class-kit/site_export.py",
   "exporter_version": 49,
   "rules": {
@@ -18646,6 +18646,127 @@
        "Animal Friendship",
        "Barkskin",
        "Locate Animals or Plants"
+      ]
+     }
+    }
+   },
+   {
+    "id": "people_papa_manolis_vlastos",
+    "name": "Papa-Manolis Vlastos",
+    "region": "Europe",
+    "class": "Cleric",
+    "line": "A married Orthodox priest of besieged Candia whose prayer over the wounded brings the light of Tabor.",
+    "scene": "Night, a Greek church near the harbor at Candia. The floor is straw and the straw is wounded men, Knights of St John and Greek militia side by side. A bearded priest in a black cassock kneels between a Knight and a boy from the walls, saying the same short prayer over both in the same breath, and a light that isn't the lamps' comes up under his hands. By the icon screen his wife is counting the lamp oil, and she tells you, without looking up, what it costs this week.",
+    "play": "You pray over the wounded of both sides in the same breath, and the light comes with it.",
+    "class_note": "Carries a holiness that works, and answers for it to a church or a god.",
+    "traits": [
+     "care",
+     "words",
+     "faith",
+     "mercy"
+    ],
+    "sheet": "/euphonia/sheets/people_papa_manolis_vlastos.html",
+    "signature": {
+     "name": "Preserve Life",
+     "line": "A breath of the divine that gets the fallen back on their feet, whichever side they fought for.",
+     "uses": 2,
+     "per": "long rest",
+     "back": "one on a Short Rest"
+    },
+    "turn": [
+     "Action: Sacred Flame, or Preserve Life (Channel Divinity) for the wounded on the floor",
+     "Bonus Action: Healing Word, stronger for Disciple of Life",
+     "Out of a fight: Prayer of Healing on the church floor, Purify Food and Drink on the siege's water"
+    ],
+    "level3": {
+     "class": "Cleric",
+     "subclass": "Life",
+     "species": "Human",
+     "background": "Acolyte"
+    },
+    "scores": {
+     "Strength": 8,
+     "Dexterity": 10,
+     "Constitution": 14,
+     "Intelligence": 12,
+     "Wisdom": 17,
+     "Charisma": 14
+    },
+    "build": {
+     "name": "Papa-Manolis Vlastos",
+     "species": "Human",
+     "size": "Medium",
+     "background": "Acolyte",
+     "homeland": "Europe",
+     "method": "standard",
+     "base": {
+      "Strength": 8,
+      "Dexterity": 10,
+      "Constitution": 14,
+      "Intelligence": 12,
+      "Wisdom": 15,
+      "Charisma": 13
+     },
+     "increases": {
+      "Wisdom": 2,
+      "Charisma": 1
+     },
+     "classes": [
+      {
+       "class": "Cleric",
+       "level": 3,
+       "subclass": "Life Domain"
+      }
+     ],
+     "skills": {
+      "Cleric": [
+       "Medicine",
+       "Persuasion"
+      ],
+      "Human Skillful": [
+       "History"
+      ],
+      "feat Versatile (Human)": [
+       "Athletics",
+       "Perception",
+       "Performance"
+      ]
+     },
+     "picks": {
+      "Cleric 1 Divine Order": "Thaumaturge"
+     },
+     "originFeats": {
+      "Human Versatile": "Skilled"
+     },
+     "languages": {
+      "Common": [
+       "Greek"
+      ],
+      "standard": [
+       "Italian",
+       "Turkish"
+      ]
+     },
+     "spellAbilities": {
+      "feat Acolyte": "Wisdom"
+     },
+     "spells": {
+      "Cleric": [
+       "Guidance",
+       "Light",
+       "Sacred Flame",
+       "Spare the Dying",
+       "Healing Word",
+       "Sanctuary",
+       "Purify Food and Drink",
+       "Command",
+       "Prayer of Healing",
+       "Calm Emotions"
+      ],
+      "feat Acolyte": [
+       "Resistance",
+       "Mending",
+       "Bless"
       ]
      }
     }

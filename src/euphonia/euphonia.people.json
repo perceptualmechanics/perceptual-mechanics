@@ -1,9 +1,9 @@
 {
  "provenance": {
   "source": "Euphonia.md",
-  "sha256": "251a1accfd4b1086d4e203cbcc89aa25e1772252f645ccc3e22595334050e70f",
-  "tag": "release-2026-12-16d",
-  "commit": "87a70f1db0c869fc6dcad9579fd69b26c69ad6b7",
+  "sha256": "019bb2b048537e732f0772374cb77145bc1ea1f648ab14569fe86b5746bc4e12",
+  "tag": "release-2026-12-16e",
+  "commit": "eafc5fa00458c28beef9ff0b9ada75cd608e20a9",
   "exporter": "class-kit/site_export.py",
   "exporter_version": 49,
   "rules": {
@@ -73,6 +73,17 @@
      {
       "name": "Fra Bertrand de Montclar",
       "text": "A gold-scaled dragonborn knight of the Order of St John, a younger son of the Langue of Provence, holding Candia's breaches in the siege's last full year. After dark he sits with the Venetian sappers in a countermine under the Sant'Andrea bastion, listening for the Ottoman diggers through the rock. In the breach his sword lights like a church window and the men beside him can't be afraid. The Order's wounded must be off the island before the end, and he has no ship to carry them; a crew with a hull, or with its own reason to get something out of Candia before it falls, has his sword.",
+      "at": {
+       "name": "Candia",
+       "modern": "Iraklio",
+       "country": "Greece"
+      },
+      "place": "Candia",
+      "anchor": "place-europe-candia"
+     },
+     {
+      "name": "Papa-Manolis Vlastos",
+      "text": "A married Orthodox priest of Candia in the siege's last full year, who serves a parish of the city's Greeks under a Venice that allows the Greeks no bishop of their own. Before he married he was a hesychast's pupil on Mount Athos, and when he prays the Jesus Prayer over the wounded on the walls, the light of Tabor comes with it. His wife, the *papadia*, keeps the parish's accounts and most of its secrets. Half his flock says the Turks would let them worship freely, and the other half has sons on the walls; he buries both halves. Until Fra Bertrand finds a ship, the Knights' wounded lie in his church, because there they live.",
       "at": {
        "name": "Candia",
        "modern": "Iraklio",
@@ -339,7 +350,8 @@
       "anchor": "place-europe-candia",
       "text": "Venice's city on Crete, under siege since 1648: seven bastions on the landward side, and a harbor the Venetian galleys still keep open, so everything that holds Candia comes in by sea.",
       "people": [
-       "Fra Bertrand de Montclar"
+       "Fra Bertrand de Montclar",
+       "Papa-Manolis Vlastos"
       ]
      },
      {
@@ -3146,6 +3158,18 @@
    {
     "name": "Fra Bertrand de Montclar",
     "line": "A gold-scaled dragonborn knight of the Order of St John, a younger son of the Langue of Provence, holding Candia's breaches in the siege's last full year.",
+    "region": "Europe",
+    "place": "Candia",
+    "anchor": "place-europe-candia",
+    "at": {
+     "name": "Candia",
+     "modern": "Iraklio",
+     "country": "Greece"
+    }
+   },
+   {
+    "name": "Papa-Manolis Vlastos",
+    "line": "A married Orthodox priest of Candia in the siege's last full year, who serves a parish of the city's Greeks under a Venice that allows the Greeks no bishop of their own.",
     "region": "Europe",
     "place": "Candia",
     "anchor": "place-europe-candia",
