@@ -259,13 +259,16 @@ async function renderCaption(page, text) {
 
 // The loop out of the rendered run: its last `seam` frames faded over its
 // first, then the rest, so the loop's last frame leads into the run's next.
+// The run is read three times, once for each part (seamInputs), rather than
+// split once: a split holds every body frame in memory until the tail, read
+// last, is reached, which at 4K is more memory than the Mac has.
+const seamInputs = () => Array.from({ length: 3 }, () => ['-i', join(work, 'frames.mkv')]).flat();
 function seamGraph(out) {
   const T = loopFrames, F = seamFrames;
   return [
-    `[0:v]split=3[a][b][c]`,
-    `[a]trim=start_frame=${T}:end_frame=${T + F},setpts=PTS-STARTPTS[tail]`,
-    `[b]trim=end_frame=${F},setpts=PTS-STARTPTS[head]`,
-    `[c]trim=start_frame=${F}:end_frame=${T},setpts=PTS-STARTPTS[body]`,
+    `[0:v]trim=start_frame=${T}:end_frame=${T + F},setpts=PTS-STARTPTS[tail]`,
+    `[1:v]trim=end_frame=${F},setpts=PTS-STARTPTS[head]`,
+    `[2:v]trim=start_frame=${F}:end_frame=${T},setpts=PTS-STARTPTS[body]`,
     `[tail][head]xfade=transition=fade:duration=${piece.seam}:offset=0[seam]`,
     `[seam][body]concat=n=2:v=1:a=0${out}`,
   ].join(';');
@@ -274,12 +277,12 @@ const BT709 = ['-colorspace', 'bt709', '-color_primaries', 'bt709', '-color_trc'
 
 async function encodeLoop() {
   const caption = piece.caption !== undefined;
-  const graph = seamGraph(`${caption ? '[loop];[loop][1:v]overlay=0:0:format=auto' : ''},scale=out_color_matrix=bt709:out_range=tv,format=yuv420p[v]`);
-  const args = ['-i', join(work, 'frames.mkv')];
+  const graph = seamGraph(`${caption ? '[loop];[loop][3:v]overlay=0:0:format=auto' : ''},scale=out_color_matrix=bt709:out_range=tv,format=yuv420p[v]`);
+  const args = seamInputs();
   if (caption) args.push('-i', join(work, 'caption.png'));
   if (piece.sound) args.push('-f', 'f32le', '-ar', String(SAMPLE_RATE), '-ac', '2', '-i', join(work, 'loop-norm.f32'));
   args.push('-filter_complex', graph, '-map', '[v]');
-  if (piece.sound) args.push('-map', `${caption ? 2 : 1}:a`, '-c:a', 'aac', '-b:a', '320k');
+  if (piece.sound) args.push('-map', `${caption ? 4 : 3}:a`, '-c:a', 'aac', '-b:a', '320k');
   args.push('-c:v', 'libx264', '-preset', 'slow', '-crf', '16', '-profile:v', 'high', '-g', String(fps), '-r', String(fps), ...BT709,
     '-movflags', '+faststart', join(dir, `${name}.mp4`));
   await ffmpeg(args);
@@ -301,7 +304,7 @@ async function encodeTile(out) {
   const x = at(report.subject.x, W), y = at(report.subject.y, H);
   mkdirSync(out, { recursive: true });
   const graph = seamGraph(`,crop=${side}:${side}:${x}:${y},scale=${TILE_PX}:${TILE_PX}:flags=lanczos:out_color_matrix=bt709:out_range=tv,format=yuv420p,split=2[v][p]`);
-  await ffmpeg(['-i', join(work, 'frames.mkv'), '-filter_complex', graph,
+  await ffmpeg([...seamInputs(), '-filter_complex', graph,
     '-map', '[v]', '-an', '-c:v', 'libx264', '-preset', 'slow', '-crf', String(TILE_CRF), '-profile:v', 'high', '-g', String(fps * 2), ...BT709,
     '-movflags', '+faststart', join(out, `${name}.mp4`),
     '-map', '[p]', '-frames:v', '1', '-q:v', '3', join(out, `${name}.jpg`)]);

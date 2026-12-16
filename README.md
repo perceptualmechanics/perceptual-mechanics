@@ -20,3 +20,42 @@ Every page of the built site is checked with [axe](https://github.com/dequelabs/
   ```
 
   An exception axe no longer needs fails the check until it's removed.
+
+## Video capture
+
+The site renders its own video frame by frame; nothing is screen-recorded. `?capture` in the address (`/?capture#outside`) turns on capture mode ([capture.js](src/utils/capture.js)), and [capture.mjs](scripts/capture/capture.mjs) drives it from a headless Chrome on the GPU. Without the flag none of it runs. [capture.test.js](tests/browser/capture.test.js) checks both cases.
+
+- **What the flag does:**
+  - Hides the nav, the title row, the skip link and every scene's chrome.
+  - Puts time on a virtual clock: `performance.now`, `Date.now`, `requestAnimationFrame` and the timers move only when `__pmCapture.step(ms)` is called, one frame at a time.
+  - Draws `Math.random` from one fixed seed.
+  - Sends sound to an `OfflineAudioContext` on the same clock, so the scene's own audio graph renders sample-exact.
+- **Framing:** each three.js scene draws through `mountSceneRenderer`. In capture mode that calls the driver's framing before every draw. `orbitFraming` ([pieces.mjs](scripts/capture/pieces.mjs)):
+  - finds the scene's subject in its scene graph and fits its bounding sphere to the frame;
+  - circles it, so the camera at the end of the loop is the camera at its start.
+
+  The pieces, their sizes, framings and events are all in `pieces.mjs`.
+- **Loops:** none of these scenes repeats on its own. Each piece renders a warmup, then its loop, then a seam, and its last `seam` seconds are crossfaded over its first. So the loop's last frame is followed by the frame the scene drew next. An event inside the seam's span plays again a loop later, so both sides of the fade carry it.
+- **Sound:** an equal-power fade across the seam, or a straight one where the same chime opens both sides. Loudness is one gain to -14 LUFS. Where that would push peaks past -1 dBTP, a limiter holds just the attacks. It runs over the loop three times and keeps the middle pass, so the seam stays continuous.
+- **Re-render:** build, serve, then render one piece (`butterfly`, `beamline`, `psyshell`, `outside`, `outside-ambient`). Pieces can render side by side.
+
+  ```bash
+  npm run build && npx vite preview --port 4173 --strictPort
+  ```
+
+  ```bash
+  node scripts/capture/capture.mjs butterfly
+  ```
+
+  Each render writes `~/Documents/pm-video/<piece>/`:
+  - `<piece>.mp4`;
+  - a contact sheet of the first, middle and last frames;
+  - a 10-second seam preview;
+  - `report.json`, with timings, frame-to-frame change and loudness;
+  - `work/`, with the lossless frames and the sound.
+
+  `outside-ambient` also writes its 60-minute file, the loop joined six times.
+- **Other runs:**
+  - A new caption without re-rendering: `--encode-only --caption "…"`.
+  - Try a framing as stills: `--stills 0,10 --framing '{"margin":0.7}'`.
+  - The front door's square loops: `--tile public/work`, cut from a render's own frames.

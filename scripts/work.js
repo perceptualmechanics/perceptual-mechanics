@@ -58,7 +58,9 @@ export const WORK = [
     visual: { type: true } },
 ];
 
+// LinkedIn stays off for now (Scott, 2026-12-16).
 export const CONTACT = [
+  { label: 'perceptualmechanics@gmail.com', href: 'mailto:perceptualmechanics@gmail.com' },
   { label: 'YouTube', href: 'https://www.youtube.com/channel/UCzALlcscmGHgXJVyN6lMInw' },
   { label: 'Patreon', href: 'https://www.patreon.com/c/perceptualmechanics' },
 ];
