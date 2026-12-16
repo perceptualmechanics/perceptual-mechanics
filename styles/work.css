@@ -1,0 +1,159 @@
+@import './shared.css';
+
+/* The front door, /work/ (scripts/work.js): the gallery's black and its face,
+   set for reading at a phone's width first. */
+:root {
+  color-scheme: dark;
+  --work-text: rgba(255, 255, 255, 0.86);
+  --work-quiet: rgba(255, 255, 255, 0.6);
+  --work-pad: 1.25rem;
+  --work-gap: 1.5rem;
+  /* Three tiles across at most this wide: the loops are 720 px, a 2x
+     screen's own pixels at 360 CSS px (scripts/capture/capture.mjs). A
+     phone's one column is about as wide; a window just short of room for
+     two draws its one column wider, and the loop a little soft. */
+  --work-tile-max: 22.5rem;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: #000;
+  color: var(--work-text);
+  font-family: 'Electrolize', system-ui, sans-serif;
+  font-size: 1rem;
+  line-height: 1.6;
+  -webkit-text-size-adjust: 100%;
+}
+a { color: inherit; }
+a:focus-visible { outline: none; box-shadow: var(--focus-ring-outer); }
+
+.work-masthead,
+#work {
+  width: min(100%, calc(3 * var(--work-tile-max) + 2 * var(--work-gap) + 2 * var(--work-pad)));
+  margin: 0 auto;
+  padding-inline: var(--work-pad);
+}
+.work-masthead { padding-block: 1rem 0; }
+/* The site title's tracking and size, as the gallery's footer sets it. */
+.work-home {
+  --tracking: 0.3em;
+  display: inline-block;
+  padding-block: 0.375rem;
+  font-size: 0.7rem;
+  letter-spacing: var(--tracking);
+  margin-right: calc(-1 * var(--tracking));
+  text-transform: uppercase;
+  text-decoration: none;
+  color: var(--work-quiet);
+}
+.work-home:hover { color: #fff; }
+#work { padding-bottom: 4rem; }
+#work:focus { outline: none; }
+
+.work-intro { margin: 2.5rem 0 3rem; max-width: 38rem; }
+.work-intro h1 {
+  margin: 0;
+  font-size: clamp(1.9rem, 6vw, 2.8rem);
+  font-weight: 400;
+  line-height: 1.15;
+  letter-spacing: 0.02em;
+  color: #fff;
+}
+.work-title {
+  margin: 0.6rem 0 1.5rem;
+  font-size: 0.75rem;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: var(--work-quiet);
+}
+.work-pov { margin: 0; font-size: 1.1rem; }
+
+.work-reel { margin: 0 0 3rem; }
+.work-reel video { display: block; width: 100%; aspect-ratio: 16 / 9; background: #0a0a0a; }
+
+.work-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 17rem), 1fr));
+  gap: 2.5rem var(--work-gap);
+}
+.work-piece { position: relative; }
+.work-visual {
+  container-type: inline-size;
+  aspect-ratio: 1;
+  overflow: hidden;
+  border-radius: 4px;
+  background: #0a0a0a;
+  margin-bottom: 1rem;
+}
+.work-visual img,
+.work-visual video { display: block; width: 100%; height: 100%; object-fit: cover; }
+/* Courier Prime's advance is 0.6em, so a line of --qa-columns characters fills
+   the tile less its padding either side. */
+.work-qa {
+  --qa-pad: 8cqi;
+  margin: 0;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding-inline: var(--qa-pad);
+  font-family: 'Courier Prime', ui-monospace, monospace;
+  font-size: calc((100cqi - 2 * var(--qa-pad)) / var(--qa-columns) / 0.6);
+  line-height: 1.5;
+  color: rgba(214, 236, 214, 0.9);
+  white-space: pre;
+}
+.work-type {
+  margin: 0;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  padding: 0 10cqi;
+  font-size: 9cqi;
+  line-height: 1.2;
+  letter-spacing: 0.02em;
+  color: #fff;
+}
+.work-piece h3 {
+  margin: 0 0 0.35rem;
+  font-size: 1.15rem;
+  font-weight: 400;
+  color: #fff;
+}
+.work-piece h3 a { text-decoration: none; }
+/* The heading's link answers for the whole card. */
+.work-piece h3 a::after {
+  content: '';
+  position: absolute;
+  inset: -0.5rem;
+  border-radius: 6px;
+}
+.work-piece h3 a:focus-visible { box-shadow: none; }
+.work-piece h3 a:focus-visible::after { box-shadow: var(--focus-ring-outer); }
+.work-piece:hover h3 a { text-decoration: underline; text-underline-offset: 0.25em; text-decoration-color: rgba(255, 255, 255, 0.4); }
+.work-line { margin: 0 0 0.5rem; }
+.work-role { margin: 0; font-size: 0.85rem; color: var(--work-quiet); }
+
+.work-contact { margin-top: 4rem; }
+.work-contact h2 {
+  margin: 0 0 0.75rem;
+  font-size: 0.75rem;
+  font-weight: 400;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: var(--work-quiet);
+}
+.work-contact ul { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 0.5rem 1.75rem; }
+/* The padding makes a 24px target of the line (WCAG 2.5.8). */
+.work-contact a {
+  display: inline-block;
+  padding-block: 0.375rem;
+  font-size: 1.05rem;
+  text-decoration: underline;
+  text-decoration-color: rgba(255, 255, 255, 0.3);
+  text-underline-offset: 0.3em;
+}
+.work-contact a:hover { text-decoration-color: #fff; }

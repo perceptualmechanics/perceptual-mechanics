@@ -3,7 +3,7 @@
 // display order, for the nav and the shelves both.
 import { SHELVES, shelved, tileAria } from '../src/scenes/registry.js';
 
-const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;')
+export const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;')
   .replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 
 // `icon` is the whole <svg> element, indentation and all, not path data to be
