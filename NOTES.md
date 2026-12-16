@@ -4132,3 +4132,24 @@ feature naming only its own five, a Revelation named before "(Bridge Spells
 table)", and Shop Talk's choice with "Off the field" after it. The builder
 gate no longer checks the Pressure Gauge, which left the book, or the two
 attunement forms only it used.
+
+### 7.15.0 — Who made this
+
+**The site has a front door, `/work/`.** It has Scott's name, title and
+statement, five pieces in order (Euphonia, the Chaos Butterfly, Beamline, the
+Producer's Kit, and the essay on AI and discernment), and three ways to get in
+touch: email, YouTube and Patreon. Each piece's title and link come from the
+site's own registry and essays, not copies. A "who made this" line above the
+first shelf leads there. The shelves are unchanged.
+
+**The Butterfly and Beamline tiles are live loops,** cut square from the
+Shorts' own frames (4.4 MB together). They play only while on screen and hold
+still under reduced motion. The reel takes its place on the page the day its
+file exists.
+
+**Capture mode renders a scene to video from its own loop,** frame by frame
+on a fixed clock and seed, with no faked motion. Ordinary visits never turn it
+on, and the landing skips its tiles when it's on. The four Shorts and the hour
+of Outside at 4K came from it. A browser test holds /work/ under the live
+site's security policy; it failed on a broken copy before it was trusted.
+Browser tests: 840 passed. Accessibility: 223 pages clean, /work/ included.
