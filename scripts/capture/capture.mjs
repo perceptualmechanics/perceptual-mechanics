@@ -29,6 +29,8 @@ const { values: opts, positionals } = parseArgs({
     // JSON merged over the piece's framing, to try one before writing it down.
     framing: { type: 'string' },
     'encode-only': { type: 'boolean', default: false },
+    // A folder to write the loop to as a square tile for a page, uncaptioned.
+    tile: { type: 'string' },
   },
 });
 const name = positionals[0];
@@ -125,7 +127,10 @@ async function renderFramesAndSound(page) {
   for (let k = 0; k < renderFrames; k++) {
     for (const e of eventsAt(k)) await page.evaluate(e.run);
     await step(page);
-    if (k === 0) firstFrameAt = await page.evaluate('__pmCapture.seconds');
+    if (k === 0) {
+      firstFrameAt = await page.evaluate('__pmCapture.seconds');
+      report.subject = await page.evaluate('__pmCapture.frame.subject()');
+    }
     await writeAll(enc.stdin, await shot(page));
     if (k % (fps * 10) === 0) process.stdout.write(`\r${name}: frame ${k}/${renderFrames}, ${((Date.now() - t0) / (k + 1)).toFixed(0)} ms a frame   `);
   }
@@ -252,26 +257,55 @@ async function renderCaption(page, text) {
   writeFileSync(join(work, 'caption.png'), Buffer.from(data, 'base64'));
 }
 
-async function encodeLoop() {
+// The loop out of the rendered run: its last `seam` frames faded over its
+// first, then the rest, so the loop's last frame leads into the run's next.
+function seamGraph(out) {
   const T = loopFrames, F = seamFrames;
-  const caption = piece.caption !== undefined;
-  const graph = [
+  return [
     `[0:v]split=3[a][b][c]`,
     `[a]trim=start_frame=${T}:end_frame=${T + F},setpts=PTS-STARTPTS[tail]`,
     `[b]trim=end_frame=${F},setpts=PTS-STARTPTS[head]`,
     `[c]trim=start_frame=${F}:end_frame=${T},setpts=PTS-STARTPTS[body]`,
     `[tail][head]xfade=transition=fade:duration=${piece.seam}:offset=0[seam]`,
-    `[seam][body]concat=n=2:v=1:a=0${caption ? '[loop];[loop][1:v]overlay=0:0:format=auto' : ''},scale=out_color_matrix=bt709:out_range=tv,format=yuv420p[v]`,
+    `[seam][body]concat=n=2:v=1:a=0${out}`,
   ].join(';');
+}
+const BT709 = ['-colorspace', 'bt709', '-color_primaries', 'bt709', '-color_trc', 'bt709', '-color_range', 'tv'];
+
+async function encodeLoop() {
+  const caption = piece.caption !== undefined;
+  const graph = seamGraph(`${caption ? '[loop];[loop][1:v]overlay=0:0:format=auto' : ''},scale=out_color_matrix=bt709:out_range=tv,format=yuv420p[v]`);
   const args = ['-i', join(work, 'frames.mkv')];
   if (caption) args.push('-i', join(work, 'caption.png'));
   if (piece.sound) args.push('-f', 'f32le', '-ar', String(SAMPLE_RATE), '-ac', '2', '-i', join(work, 'loop-norm.f32'));
   args.push('-filter_complex', graph, '-map', '[v]');
   if (piece.sound) args.push('-map', `${caption ? 2 : 1}:a`, '-c:a', 'aac', '-b:a', '320k');
-  args.push('-c:v', 'libx264', '-preset', 'slow', '-crf', '16', '-profile:v', 'high', '-g', String(fps), '-r', String(fps),
-    '-colorspace', 'bt709', '-color_primaries', 'bt709', '-color_trc', 'bt709', '-color_range', 'tv',
+  args.push('-c:v', 'libx264', '-preset', 'slow', '-crf', '16', '-profile:v', 'high', '-g', String(fps), '-r', String(fps), ...BT709,
     '-movflags', '+faststart', join(dir, `${name}.mp4`));
   await ffmpeg(args);
+}
+
+// The front door's tiles are at most 360 CSS px, so 720 px is a 2x screen's
+// own pixels; a phone's single column (3x) scales it up 1.5 times. The
+// butterfly's hairlines weigh: at crf 28 its 20 s are 3.5 MB at 720 px
+// against 11.2 MB at 1080 (2026-12-16).
+const TILE_PX = 720;
+const TILE_CRF = 28;
+// The loop as a square tile, cut from the frame across its narrower side and
+// centred on the subject as far as the frame allows, with its first frame as
+// the poster that stands in for it under reduced motion.
+async function encodeTile(out) {
+  if (!report.subject) throw new Error('no subject position in render.json: render the piece again');
+  const side = Math.min(W, H);
+  const at = (f, extent) => Math.round(Math.min(Math.max(f * extent - side / 2, 0), extent - side));
+  const x = at(report.subject.x, W), y = at(report.subject.y, H);
+  mkdirSync(out, { recursive: true });
+  const graph = seamGraph(`,crop=${side}:${side}:${x}:${y},scale=${TILE_PX}:${TILE_PX}:flags=lanczos:out_color_matrix=bt709:out_range=tv,format=yuv420p,split=2[v][p]`);
+  await ffmpeg(['-i', join(work, 'frames.mkv'), '-filter_complex', graph,
+    '-map', '[v]', '-an', '-c:v', 'libx264', '-preset', 'slow', '-crf', String(TILE_CRF), '-profile:v', 'high', '-g', String(fps * 2), ...BT709,
+    '-movflags', '+faststart', join(out, `${name}.mp4`),
+    '-map', '[p]', '-frames:v', '1', '-q:v', '3', join(out, `${name}.jpg`)]);
+  return { crop: { x, y, side }, frames: probeFrames(join(out, `${name}.mp4`)) };
 }
 
 // Frame-to-frame change across the finished loop, wrap-around included: a
@@ -308,8 +342,7 @@ async function sheets() {
   // Ten seconds across the seam: the loop's last five, then its first five.
   const half = Math.min(5, piece.seconds / 2);
   await ffmpeg(['-stream_loop', '1', '-i', file, '-ss', String(piece.seconds - half), '-t', String(half * 2),
-    '-c:v', 'libx264', '-crf', '18', '-preset', 'medium', '-pix_fmt', 'yuv420p',
-    '-colorspace', 'bt709', '-color_primaries', 'bt709', '-color_trc', 'bt709', '-color_range', 'tv',
+    '-c:v', 'libx264', '-crf', '18', '-preset', 'medium', '-pix_fmt', 'yuv420p', ...BT709,
     ...(piece.sound ? ['-c:a', 'aac', '-b:a', '256k'] : []), '-movflags', '+faststart', join(dir, `${name}-seam-preview.mp4`)]);
 }
 
@@ -330,12 +363,14 @@ async function longForm() {
   rmSync(join(work, 'long-video.mp4'));
 }
 
-const page = await launch();
-try {
-  if (opts.stills) {
-    await openScene(page);
-    await renderStills(page, opts.stills.split(',').map(Number));
-  } else {
+async function render() {
+  const page = await launch();
+  try {
+    if (opts.stills) {
+      await openScene(page);
+      await renderStills(page, opts.stills.split(',').map(Number));
+      return;
+    }
     if (!opts['encode-only']) {
       await openScene(page);
       await renderFramesAndSound(page);
@@ -344,17 +379,22 @@ try {
       Object.assign(report, JSON.parse(readFileSync(join(work, 'render.json'), 'utf8')));
     }
     if (piece.caption !== undefined) await renderCaption(page, opts.caption ?? piece.caption);
-    if (piece.sound) {
-      report.sound = await masterSound();
-    }
-    await encodeLoop();
-    report.loop = await motion(join(dir, `${name}.mp4`));
-    if (piece.sound) report.sound.final = loudness(join(dir, `${name}.mp4`));
-    await sheets();
-    if (piece.repeat) await longForm();
-    writeFileSync(join(dir, 'report.json'), JSON.stringify(report, null, 2));
-    console.log(JSON.stringify(report, null, 2));
+  } finally {
+    await page.close();
   }
-} finally {
-  await page.close();
+  if (piece.sound) report.sound = await masterSound();
+  await encodeLoop();
+  report.loop = await motion(join(dir, `${name}.mp4`));
+  if (piece.sound) report.sound.final = loudness(join(dir, `${name}.mp4`));
+  await sheets();
+  if (piece.repeat) await longForm();
+  writeFileSync(join(dir, 'report.json'), JSON.stringify(report, null, 2));
+  console.log(JSON.stringify(report, null, 2));
+}
+
+if (opts.tile) {
+  Object.assign(report, JSON.parse(readFileSync(join(work, 'render.json'), 'utf8')));
+  console.log(JSON.stringify(await encodeTile(opts.tile)));
+} else {
+  await render();
 }

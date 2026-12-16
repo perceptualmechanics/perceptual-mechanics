@@ -21,7 +21,9 @@ import { BUTTERFLY } from '../../src/scenes/butterfly/butterfly.text.js';
 // subject's centre), aims `lift` radii above the centre (below it, raising
 // the subject in frame, when negative), and over every `loop` seconds sways `sway` radians
 // either way and turns `turns` whole turns: so the camera at the loop's end
-// is the camera at its start. Stand-alone: the page has none of this file.
+// is the camera at its start. Its `subject()` says where the subject's centre
+// last fell in the frame, as fractions of the width and height, for a crop
+// of the frame to centre on. Stand-alone: the page has none of this file.
 export function orbitFraming({ subject, margin, azimuth = 0, elevation = null, sway = 0, turns = 0, lift = 0 }, loop) {
   let base = null;
   const sphereOf = o => {
@@ -37,7 +39,9 @@ export function orbitFraming({ subject, margin, azimuth = 0, elevation = null, s
     const r = (d + a.r + b.r) / 2, k = (r - a.r) / d;
     return { x: a.x + (b.x - a.x) * k, y: a.y + (b.y - a.y) * k, z: a.z + (b.z - a.z) * k, r };
   };
-  return (camera, scene, t) => {
+  let seen = null;
+  const frame = (camera, scene, t) => {
+    seen = camera;
     if (!base) {
       scene.updateMatrixWorld(true);
       let s = null;
@@ -58,6 +62,12 @@ export function orbitFraming({ subject, margin, azimuth = 0, elevation = null, s
       base.z + dist * Math.cos(el) * Math.cos(az));
     camera.lookAt(base.x, base.y + lift * base.r, base.z);
   };
+  frame.subject = () => {
+    seen.updateMatrixWorld();
+    const p = seen.position.clone().set(base.x, base.y, base.z).project(seen);
+    return { x: (p.x + 1) / 2, y: (1 - p.y) / 2 };
+  };
+  return frame;
 }
 
 // Presses entry `i` of the scene's own jump list, the keyboard's way to what a
