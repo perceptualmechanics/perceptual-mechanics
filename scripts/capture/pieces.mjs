@@ -9,7 +9,7 @@ export const SIZES = {
 
 import { BUTTERFLY } from '../../src/scenes/butterfly/butterfly.text.js';
 
-// Each Short's one line on screen, as Scott approved them (2026-12-16), casing
+// Each Short's words on screen, as Scott approved them (2026-12-16), casing
 // and all: the butterfly's is its own placard title.
 
 // Runs in the page, installed by the driver as the capture's framing once the
@@ -90,7 +90,8 @@ export const PIECES = {
   },
   psyshell: {
     scene: 'psyshell', size: 'vertical', fps: 30, seconds: 20, seam: 1.5, warmup: 20,
-    caption: 'every sentence on this site, grown into one glass tree.',
+    // Two lines, so its end clears the buttons YouTube stacks on a Short's right.
+    caption: 'every sentence on this site,\ngrown into one glass tree.',
     // The crystal: its stems, nubs and the web inside them.
     framing: { subject: o => o.parent?.type === 'Group', margin: 0.8, sway: 0.25 },
     events: [{ at: 0, run: press(0) }, { at: 10, run: press(5) }],

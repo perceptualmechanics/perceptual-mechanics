@@ -272,8 +272,10 @@ async function renderCaption(page, text) {
   await page.navigate(`${ORIGIN}/?capture`);
   await page.send('Emulation.setDefaultBackgroundColorOverride', { color: { r: 0, g: 0, b: 0, a: 0 } });
   // The site's own face and tracking, from its stylesheet, in the line's own
-  // casing. One line: a line too long for the frame's width at the set size
-  // is set smaller until it fits.
+  // casing, broken where the text breaks. A single line hangs from 68%, as
+  // the approved Shorts were set; lines together are centred there (Chat,
+  // 2026-12-16). A line too long for the frame's width at the set size is
+  // set smaller until it fits.
   const loaded = await page.evaluate(`
     document.documentElement.style.background = 'transparent';
     document.body.style.background = 'transparent';
@@ -281,7 +283,8 @@ async function renderCaption(page, text) {
     const line = document.createElement('p');
     line.textContent = ${JSON.stringify(text)};
     Object.assign(line.style, {
-      position: 'fixed', left: '50%', top: '68%', transform: 'translateX(-50%)', margin: '0', whiteSpace: 'nowrap',
+      position: 'fixed', left: '50%', top: '68%', margin: '0', whiteSpace: 'pre', textAlign: 'center',
+      transform: ${JSON.stringify(text.includes('\n') ? 'translate(-50%, -50%)' : 'translateX(-50%)')},
       fontFamily: "'Electrolize', sans-serif", fontSize: '${CAPTION_PX}px', letterSpacing: 'var(--tracking)',
       color: 'rgba(255, 255, 255, 0.92)', textShadow: '0 0 10px rgba(0, 0, 0, 0.85), 0 0 2px rgba(0, 0, 0, 0.9)',
     });
