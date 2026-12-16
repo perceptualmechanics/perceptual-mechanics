@@ -1,3 +1,6 @@
+// First, so that in capture mode the clock and the seed are in place before
+// anything else reads them.
+import { CAPTURE } from './utils/capture.js';
 import { initColophon }    from './components/colophon/colophon.js';
 import { anyPanelOpen, prefersReducedMotion } from './utils/sceneKit.js';
 import { SCENES, sceneAria } from './scenes/registry.js';
@@ -438,7 +441,8 @@ function initPreviews() {
   for (const [, el] of entries) creator.observe(el);
 }
 
-initPreviews();
+// A capture draws one scene; the landing's tiles would only take its time.
+if (!CAPTURE) initPreviews();
 
 document.addEventListener('visibilitychange', () => {
   fullInstance?.setPaused?.(document.hidden);

@@ -635,6 +635,16 @@ html, body {
 
 #experience-error[hidden] { display: none; }
 
+/* Capture mode (src/utils/capture.js): the scene alone, for video. */
+.pm-capture .skip-link,
+.pm-capture #pm-nav,
+.pm-capture #site-title-row,
+.pm-capture #scene-chrome,
+.pm-capture #experience-loading { display: none; }
+/* The room the nav leaves, and a fade on the real clock, which no frame
+   should catch halfway. */
+.pm-capture #experience-overlay { padding-top: 0; transition: none; }
+
 #experience-error {
   position: absolute;
   inset: 0;

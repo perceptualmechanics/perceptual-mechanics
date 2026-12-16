@@ -1,0 +1,354 @@
+// Renders one piece of scripts/capture/pieces.mjs to video from the site's own
+// render loop: capture mode (src/utils/capture.js) holds the clock, this steps
+// it one frame at a time and photographs each, and ffmpeg makes the loop.
+//
+//   npm run build && npx vite preview --port 4173 --strictPort   (in the background)
+//   node scripts/capture/capture.mjs <piece> [--stills 0,10,20 [--framing JSON]] [--caption "…"] [--out DIR] [--encode-only]
+//
+// A piece renders warmup + seconds + seam: the last `seam` seconds are
+// crossfaded over the first, so the loop's last frame runs on into its first.
+import { spawn, spawnSync, execFileSync } from 'node:child_process';
+import { mkdirSync, writeFileSync, readFileSync, rmSync } from 'node:fs';
+import { homedir } from 'node:os';
+import { join } from 'node:path';
+import { parseArgs } from 'node:util';
+import { launch } from './cdp.mjs';
+import { PIECES, SIZES, orbitFraming } from './pieces.mjs';
+
+const ORIGIN = 'http://localhost:4173';
+const SAMPLE_RATE = 48000;
+const LOUDNESS_TARGET = -14;   // LUFS, YouTube's reference
+const TRUE_PEAK_CEILING = -1;  // dBTP
+
+const { values: opts, positionals } = parseArgs({
+  allowPositionals: true,
+  options: {
+    out: { type: 'string', default: join(homedir(), 'Documents', 'pm-video') },
+    stills: { type: 'string' },
+    caption: { type: 'string' },
+    // JSON merged over the piece's framing, to try one before writing it down.
+    framing: { type: 'string' },
+    'encode-only': { type: 'boolean', default: false },
+  },
+});
+const name = positionals[0];
+const piece = PIECES[name];
+if (!piece) throw new Error(`no piece "${name}"; one of ${Object.keys(PIECES).join(', ')}`);
+if (opts.framing) piece.framing = { ...piece.framing, ...JSON.parse(opts.framing) };
+const size = SIZES[piece.size];
+const W = size.width * size.scale, H = size.height * size.scale;
+const dir = join(opts.out, name);
+const work = join(dir, 'work');
+mkdirSync(work, { recursive: true });
+
+const ffmpeg = args => new Promise((resolve, reject) => {
+  const p = spawn('ffmpeg', ['-hide_banner', '-loglevel', 'error', '-y', ...args], { stdio: ['ignore', 'inherit', 'inherit'] });
+  p.once('exit', code => code === 0 ? resolve() : reject(new Error(`ffmpeg exited ${code}: ${args.join(' ')}`)));
+});
+// ffmpeg's analysis filters report on stderr.
+const ffmpegLog = args => spawnSync('ffmpeg', ['-hide_banner', '-nostats', ...args], { encoding: 'utf8', maxBuffer: 1 << 30 }).stderr;
+const probeFrames = file => Number(execFileSync('ffprobe', ['-v', 'error', '-count_frames', '-select_streams', 'v:0',
+  '-show_entries', 'stream=nb_read_frames', '-of', 'csv=p=0', file], { encoding: 'utf8' }).trim());
+const writeAll = (stream, buf) => new Promise(resolve => { if (stream.write(buf)) resolve(); else stream.once('drain', resolve); });
+
+const fps = piece.fps;
+const loopFrames = Math.round(piece.seconds * fps);
+const seamFrames = Math.round(piece.seam * fps);
+const renderFrames = loopFrames + seamFrames;
+const report = { piece: name, scene: piece.scene, width: W, height: H, fps, seconds: piece.seconds, seam: piece.seam, warmup: piece.warmup };
+
+async function openScene(page) {
+  await page.send('Emulation.setDeviceMetricsOverride', { width: size.width, height: size.height, deviceScaleFactor: size.scale, mobile: false });
+  await page.navigate(`${ORIGIN}/?capture`);
+  const soundSeconds = piece.sound ? piece.warmup + piece.seconds + piece.seam + 1 : 0;
+  await page.evaluate(`
+    ${piece.sound ? `localStorage.setItem('pm-sound-enabled:${piece.scene}', '1');` : ''}
+    __pmCapture.soundSeconds = ${soundSeconds};
+    location.hash = ${JSON.stringify(piece.scene)};
+  `);
+  for (let i = 0; i < 300; i++) {
+    if (await page.evaluate(`!!document.querySelector('#experience-container canvas')`)) break;
+    await page.sleep(100);
+  }
+  await page.evaluate('document.fonts.ready.then(() => true)');
+}
+
+const frameStep = 1000 / fps;
+async function step(page, n = 1) {
+  await page.evaluate(`for (let i = 0; i < ${n}; i++) __pmCapture.step(${frameStep})`);
+}
+
+async function shot(page) {
+  const { data } = await page.send('Page.captureScreenshot', { format: 'png', optimizeForSpeed: true });
+  return Buffer.from(data, 'base64');
+}
+
+// The scene runs `warmup` seconds on its own camera, then the framing takes
+// it, a frame before the first that is kept: a scene that turns something to
+// face the camera (outside's curtains) reads the one it drew with last.
+async function warmup(page) {
+  await step(page, Math.round(piece.warmup * fps) - 1);
+  const config = Object.entries(piece.framing).map(([k, v]) => `${k}: ${typeof v === 'function' ? v : JSON.stringify(v)}`).join(', ');
+  await page.evaluate(`__pmCapture.frame = (${orbitFraming})({ ${config} }, ${piece.seconds})`);
+  await step(page);
+}
+
+// An event in the seam's first seconds happens again a loop later, in the run
+// faded over it, so that both sides of the crossfade carry it.
+function eventsAt(frame) {
+  return (piece.events ?? []).filter(e => Math.round(e.at * fps) === frame
+    || (e.at < piece.seam && Math.round((e.at + piece.seconds) * fps) === frame));
+}
+
+async function renderStills(page, seconds) {
+  await warmup(page);
+  let at = 0;
+  for (const s of seconds) {
+    const target = Math.round(s * fps);
+    for (; at < target; at++) {
+      for (const e of eventsAt(at)) await page.evaluate(e.run);
+      await step(page);
+    }
+    writeFileSync(join(dir, `still-${String(s).padStart(4, '0')}s.png`), await shot(page));
+  }
+}
+
+async function renderFramesAndSound(page) {
+  const started = Date.now();
+  await warmup(page);
+  report.warmupSeconds = (Date.now() - started) / 1000;
+  const enc = spawn('ffmpeg', ['-hide_banner', '-loglevel', 'error', '-y', '-f', 'image2pipe', '-c:v', 'png', '-framerate', String(fps), '-i', '-',
+    '-c:v', 'libx264rgb', '-qp', '0', '-preset', 'ultrafast', join(work, 'frames.mkv')], { stdio: ['pipe', 'inherit', 'inherit'] });
+  const encoded = new Promise((resolve, reject) => enc.once('exit', c => c === 0 ? resolve() : reject(new Error(`frame encoder exited ${c}`))));
+  const t0 = Date.now();
+  let firstFrameAt = null;
+  for (let k = 0; k < renderFrames; k++) {
+    for (const e of eventsAt(k)) await page.evaluate(e.run);
+    await step(page);
+    if (k === 0) firstFrameAt = await page.evaluate('__pmCapture.seconds');
+    await writeAll(enc.stdin, await shot(page));
+    if (k % (fps * 10) === 0) process.stdout.write(`\r${name}: frame ${k}/${renderFrames}, ${((Date.now() - t0) / (k + 1)).toFixed(0)} ms a frame   `);
+  }
+  enc.stdin.end();
+  await encoded;
+  process.stdout.write('\n');
+  report.frameMs = (Date.now() - t0) / renderFrames;
+  report.renderMinutes = (Date.now() - started) / 60000;
+
+  if (piece.sound) {
+    const info = await page.evaluate('__pmCapture.renderSound()');
+    const soundStart = await page.evaluate('__pmCapture.soundStart');
+    // Frame k shows the moment firstFrameAt + k / fps; its sound starts there.
+    const from = Math.round((firstFrameAt - soundStart) * SAMPLE_RATE);
+    const count = Math.round(renderFrames / fps * SAMPLE_RATE);
+    if (from < 0 || from + count > info.length) throw new Error(`sound ${from}+${count} outside the ${info.length} rendered`);
+    const parts = [];
+    const CHUNK = 1 << 20;
+    for (let i = 0; i < count; i += CHUNK) parts.push(Buffer.from(await page.evaluate(`__pmCapture.soundChunk(${from + i}, ${Math.min(CHUNK, count - i)})`), 'base64'));
+    const raw = Buffer.concat(parts);
+    writeFileSync(join(work, 'sound.f32'), raw);
+  }
+  const errors = page.errors.filter(e => !/Failed to load resource/.test(e));
+  if (errors.length) report.pageErrors = errors;
+}
+
+// The loop's sound: the rendered run's last `seam` seconds faded over its first.
+// Across the seam the two runs carry unrelated notes, so the fade keeps their
+// summed power level (equal power); where a piece plays the same event at
+// both ends the two are one signal, and a straight (linear) fade keeps its level.
+function loopSound() {
+  const raw = readFileSync(join(work, 'sound.f32'));
+  const all = new Float32Array(raw.buffer, raw.byteOffset, raw.length / 4);
+  const loopN = Math.round(piece.seconds * SAMPLE_RATE), seamN = Math.round(piece.seam * SAMPLE_RATE);
+  const out = new Float32Array(loopN * 2);
+  out.set(all.subarray(seamN * 2, loopN * 2), seamN * 2);
+  const linear = piece.seamCurve === 'linear';
+  for (let i = 0; i < seamN; i++) {
+    const w = (i + 0.5) / seamN;
+    const gIn = linear ? w : Math.sin(w * Math.PI / 2), gOut = linear ? 1 - w : Math.cos(w * Math.PI / 2);
+    for (let c = 0; c < 2; c++) out[i * 2 + c] = all[(loopN + i) * 2 + c] * gOut + all[i * 2 + c] * gIn;
+  }
+  writeFileSync(join(work, 'loop.f32'), Buffer.from(out.buffer));
+  return out;
+}
+
+function loudness(file) {
+  const log = ffmpegLog(['-i', file, '-af', 'ebur128=peak=true', '-f', 'null', '-']);
+  const summary = log.slice(log.lastIndexOf('Summary:'));
+  return {
+    integrated: Number(/I:\s+(-?[\d.]+) LUFS/.exec(summary)[1]),
+    truePeak: Number(/Peak:\s+(-?[\d.inf]+) dBFS/.exec(summary.slice(summary.indexOf('True peak')))[1]),
+  };
+}
+
+// The loop's sound brought to the loudness target. One gain does it where
+// the peaks allow; where the gain would carry them past the ceiling (sparse
+// chimes stand far above their average), a lookahead limiter holds just
+// those attacks under it, and the gain is trimmed until the limited loop
+// measures on target. The limiter runs over the loop three times end to end
+// and the middle pass is kept, so its state where the loop ends is its state
+// where it begins: the seam stays sample-continuous.
+const LIMIT = 10 ** ((TRUE_PEAK_CEILING - 0.5) / 20); // sample peaks a half dB under the true-peak ceiling
+async function masterSound() {
+  const loop = loopSound();
+  const raw = join(work, 'loop.f32'), wav = join(work, 'loop.wav'), norm = join(work, 'loop-norm.f32');
+  const asWav = (from, to) => ffmpeg(['-f', 'f32le', '-ar', String(SAMPLE_RATE), '-ac', '2', '-i', from, '-c:a', 'pcm_f32le', to]);
+  await asWav(raw, wav);
+  const rendered = loudness(wav);
+  let gain = LOUDNESS_TARGET - rendered.integrated, limited = false, result = null;
+  for (let pass = 0; pass < 4; pass++) {
+    const g = 10 ** (gain / 20);
+    const out = new Float32Array(loop.length);
+    for (let i = 0; i < loop.length; i++) out[i] = loop[i] * g;
+    limited = rendered.truePeak + gain > TRUE_PEAK_CEILING;
+    if (limited) {
+      const triple = join(work, 'triple.f32'), held = join(work, 'triple-limited.f32');
+      writeFileSync(triple, Buffer.concat([0, 1, 2].map(() => Buffer.from(out.buffer))));
+      await ffmpeg(['-f', 'f32le', '-ar', String(SAMPLE_RATE), '-ac', '2', '-i', triple,
+        '-af', `alimiter=limit=${LIMIT}:attack=5:release=300:level=disabled`, '-f', 'f32le', held]);
+      const all = readFileSync(held);
+      const third = out.length * 4;
+      writeFileSync(norm, all.subarray(third, 2 * third));
+      rmSync(triple); rmSync(held);
+    } else writeFileSync(norm, Buffer.from(out.buffer));
+    await asWav(norm, wav);
+    result = loudness(wav);
+    if (Math.abs(result.integrated - LOUDNESS_TARGET) <= 0.2) break;
+    gain += LOUDNESS_TARGET - result.integrated;
+  }
+  if (result.truePeak > TRUE_PEAK_CEILING) throw new Error(`the mastered loop peaks at ${result.truePeak} dBTP`);
+  return { rendered, gainDb: +gain.toFixed(2), limited, mastered: result };
+}
+
+async function renderCaption(page, text) {
+  await page.send('Emulation.setDeviceMetricsOverride', { width: size.width, height: size.height, deviceScaleFactor: size.scale, mobile: false });
+  await page.navigate(`${ORIGIN}/?capture`);
+  await page.send('Emulation.setDefaultBackgroundColorOverride', { color: { r: 0, g: 0, b: 0, a: 0 } });
+  // The site's own faces and tracking, from its stylesheet: the line is set
+  // as the site sets its words, Electrolize in capitals, tracked.
+  await page.evaluate(`
+    document.documentElement.style.background = 'transparent';
+    document.body.style.background = 'transparent';
+    document.body.replaceChildren();
+    const line = document.createElement('p');
+    line.textContent = ${JSON.stringify(text)};
+    Object.assign(line.style, {
+      position: 'fixed', left: '10%', right: '10%', top: '68%', margin: '0',
+      fontFamily: "'Electrolize', sans-serif", fontSize: '19px', lineHeight: '1.5',
+      letterSpacing: 'var(--tracking)', textTransform: 'uppercase', textAlign: 'center',
+      color: 'rgba(255, 255, 255, 0.92)', textShadow: '0 0 10px rgba(0, 0, 0, 0.85), 0 0 2px rgba(0, 0, 0, 0.9)',
+    });
+    document.body.appendChild(line);
+    document.fonts.ready.then(() => document.fonts.check("19px 'Electrolize'"));
+  `);
+  await page.sleep(300);
+  const { data } = await page.send('Page.captureScreenshot', { format: 'png' });
+  writeFileSync(join(work, 'caption.png'), Buffer.from(data, 'base64'));
+}
+
+async function encodeLoop() {
+  const T = loopFrames, F = seamFrames;
+  const caption = piece.caption !== undefined;
+  const graph = [
+    `[0:v]split=3[a][b][c]`,
+    `[a]trim=start_frame=${T}:end_frame=${T + F},setpts=PTS-STARTPTS[tail]`,
+    `[b]trim=end_frame=${F},setpts=PTS-STARTPTS[head]`,
+    `[c]trim=start_frame=${F}:end_frame=${T},setpts=PTS-STARTPTS[body]`,
+    `[tail][head]xfade=transition=fade:duration=${piece.seam}:offset=0[seam]`,
+    `[seam][body]concat=n=2:v=1:a=0${caption ? '[loop];[loop][1:v]overlay=0:0:format=auto' : ''},scale=out_color_matrix=bt709:out_range=tv,format=yuv420p[v]`,
+  ].join(';');
+  const args = ['-i', join(work, 'frames.mkv')];
+  if (caption) args.push('-i', join(work, 'caption.png'));
+  if (piece.sound) args.push('-f', 'f32le', '-ar', String(SAMPLE_RATE), '-ac', '2', '-i', join(work, 'loop-norm.f32'));
+  args.push('-filter_complex', graph, '-map', '[v]');
+  if (piece.sound) args.push('-map', `${caption ? 2 : 1}:a`, '-c:a', 'aac', '-b:a', '320k');
+  args.push('-c:v', 'libx264', '-preset', 'slow', '-crf', '16', '-profile:v', 'high', '-g', String(fps), '-r', String(fps),
+    '-colorspace', 'bt709', '-color_primaries', 'bt709', '-color_trc', 'bt709', '-color_range', 'tv',
+    '-movflags', '+faststart', join(dir, `${name}.mp4`));
+  await ffmpeg(args);
+}
+
+// Frame-to-frame change across the finished loop, wrap-around included: a
+// frame that repeats its predecessor shows as a zero, and the seam (last to
+// first) should change no more than any other step.
+async function motion(file) {
+  const w = 270, h = Math.round(270 * H / W / 2) * 2, px = w * h;
+  const p = spawn('ffmpeg', ['-hide_banner', '-loglevel', 'error', '-i', file, '-vf', `scale=${w}:${h},format=gray`, '-f', 'rawvideo', '-'], { stdio: ['ignore', 'pipe', 'inherit'] });
+  const diff = (a, b) => { let s = 0; for (let i = 0; i < px; i++) s += Math.abs(a[i] - b[i]); return s / px; };
+  const steps = [];
+  let first = null, prev = null, pending = Buffer.alloc(0);
+  for await (const chunk of p.stdout) {
+    pending = Buffer.concat([pending, chunk]);
+    while (pending.length >= px) {
+      const frame = Buffer.from(pending.subarray(0, px));
+      pending = pending.subarray(px);
+      if (prev) steps.push(diff(prev, frame)); else first = frame;
+      prev = frame;
+    }
+  }
+  const seamStep = diff(prev, first);
+  const sorted = [...steps].sort((a, b) => a - b);
+  const median = sorted[sorted.length >> 1];
+  return { frames: steps.length + 1, medianStep: +median.toFixed(4), p99Step: +sorted[Math.floor(sorted.length * 0.99)].toFixed(4),
+    maxStep: +sorted.at(-1).toFixed(4), seamStep: +seamStep.toFixed(4), repeatedFrames: steps.filter(s => s === 0).length };
+}
+
+async function sheets() {
+  const file = join(dir, `${name}.mp4`);
+  const n = probeFrames(file);
+  const tile = piece.size === 'vertical' ? 'scale=360:-2' : 'scale=640:-2';
+  await ffmpeg(['-i', file, '-vf', `select='eq(n\\,0)+eq(n\\,${n >> 1})+eq(n\\,${n - 1})',${tile},tile=3x1:padding=8:color=0x202020`,
+    '-frames:v', '1', '-fps_mode', 'passthrough', join(dir, `${name}-contact.png`)]);
+  // Ten seconds across the seam: the loop's last five, then its first five.
+  const half = Math.min(5, piece.seconds / 2);
+  await ffmpeg(['-stream_loop', '1', '-i', file, '-ss', String(piece.seconds - half), '-t', String(half * 2),
+    '-c:v', 'libx264', '-crf', '18', '-preset', 'medium', '-pix_fmt', 'yuv420p',
+    '-colorspace', 'bt709', '-color_primaries', 'bt709', '-color_trc', 'bt709', '-color_range', 'tv',
+    ...(piece.sound ? ['-c:a', 'aac', '-b:a', '256k'] : []), '-movflags', '+faststart', join(dir, `${name}-seam-preview.mp4`)]);
+}
+
+async function longForm() {
+  const loop = join(dir, `${name}.mp4`);
+  const reps = piece.repeat;
+  // The picture is the loop's own frames, joined without re-encoding; the
+  // sound is joined as samples and encoded once, so no AAC priming lands at a join.
+  writeFileSync(join(work, 'video.txt'), Array.from({ length: reps }, () => `file '${loop}'`).join('\n'));
+  await ffmpeg(['-f', 'concat', '-safe', '0', '-i', join(work, 'video.txt'), '-map', '0:v', '-c', 'copy', join(work, 'long-video.mp4')]);
+  const norm = readFileSync(join(work, 'loop-norm.f32'));
+  writeFileSync(join(work, 'long.f32'), Buffer.concat(Array.from({ length: reps }, () => norm)));
+  const out = join(dir, `${name}-${piece.seconds * reps / 60}min.mp4`);
+  await ffmpeg(['-i', join(work, 'long-video.mp4'), '-f', 'f32le', '-ar', String(SAMPLE_RATE), '-ac', '2', '-i', join(work, 'long.f32'),
+    '-map', '0:v', '-map', '1:a', '-c:v', 'copy', '-c:a', 'aac', '-b:a', '320k', '-movflags', '+faststart', out]);
+  report.longForm = { file: out, frames: probeFrames(out), loudness: loudness(out) };
+  rmSync(join(work, 'long.f32'));
+  rmSync(join(work, 'long-video.mp4'));
+}
+
+const page = await launch();
+try {
+  if (opts.stills) {
+    await openScene(page);
+    await renderStills(page, opts.stills.split(',').map(Number));
+  } else {
+    if (!opts['encode-only']) {
+      await openScene(page);
+      await renderFramesAndSound(page);
+      writeFileSync(join(work, 'render.json'), JSON.stringify(report));
+    } else {
+      Object.assign(report, JSON.parse(readFileSync(join(work, 'render.json'), 'utf8')));
+    }
+    if (piece.caption !== undefined) await renderCaption(page, opts.caption ?? piece.caption);
+    if (piece.sound) {
+      report.sound = await masterSound();
+    }
+    await encodeLoop();
+    report.loop = await motion(join(dir, `${name}.mp4`));
+    if (piece.sound) report.sound.final = loudness(join(dir, `${name}.mp4`));
+    await sheets();
+    if (piece.repeat) await longForm();
+    writeFileSync(join(dir, 'report.json'), JSON.stringify(report, null, 2));
+    console.log(JSON.stringify(report, null, 2));
+  }
+} finally {
+  await page.close();
+}
