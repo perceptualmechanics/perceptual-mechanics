@@ -3,7 +3,7 @@
 // it one frame at a time and photographs each, and ffmpeg makes the loop.
 //
 //   npm run build && npx vite preview --port 4173 --strictPort   (in the background)
-//   node scripts/capture/capture.mjs <piece> [--stills 0,10,20 [--framing JSON]] [--caption "…"] [--out DIR] [--encode-only]
+//   node scripts/capture/capture.mjs <piece> [--workers N] [--stills 0,10,20 [--framing JSON]] [--caption "…"] [--out DIR] [--encode-only] [--tile DIR]
 //
 // A piece renders warmup + seconds + seam: the last `seam` seconds are
 // crossfaded over the first, so the loop's last frame runs on into its first.
@@ -29,10 +29,13 @@ const { values: opts, positionals } = parseArgs({
     // JSON merged over the piece's framing, to try one before writing it down.
     framing: { type: 'string' },
     'encode-only': { type: 'boolean', default: false },
+    // Chromes rendering the run side by side, each its own slice of it.
+    workers: { type: 'string', default: '1' },
     // A folder to write the loop to as a square tile for a page, uncaptioned.
     tile: { type: 'string' },
   },
 });
+opts.workers = Number(opts.workers);
 const name = positionals[0];
 const piece = PIECES[name];
 if (!piece) throw new Error(`no piece "${name}"; one of ${Object.keys(PIECES).join(', ')}`);
@@ -49,8 +52,10 @@ const ffmpeg = args => new Promise((resolve, reject) => {
 });
 // ffmpeg's analysis filters report on stderr.
 const ffmpegLog = args => spawnSync('ffmpeg', ['-hide_banner', '-nostats', ...args], { encoding: 'utf8', maxBuffer: 1 << 30 }).stderr;
-const probeFrames = file => Number(execFileSync('ffprobe', ['-v', 'error', '-count_frames', '-select_streams', 'v:0',
-  '-show_entries', 'stream=nb_read_frames', '-of', 'csv=p=0', file], { encoding: 'utf8' }).trim());
+// Counted from the container, one packet a frame, rather than by decoding
+// every frame: an hour at 4K took longer to count than to join.
+const probeFrames = file => Number(execFileSync('ffprobe', ['-v', 'error', '-count_packets', '-select_streams', 'v:0',
+  '-show_entries', 'stream=nb_read_packets', '-of', 'csv=p=0', file], { encoding: 'utf8' }).trim());
 const writeAll = (stream, buf) => new Promise(resolve => { if (stream.write(buf)) resolve(); else stream.once('drain', resolve); });
 
 const fps = piece.fps;
@@ -115,31 +120,64 @@ async function renderStills(page, seconds) {
   }
 }
 
-async function renderFramesAndSound(page) {
-  const started = Date.now();
+// One Chrome's share of the run: frames [from, to) into `file`. A slice plays
+// the run from its start, drawing the frames before its own without
+// photographing them, so its clock, its seeded draws and the scene's state
+// reach `from` exactly as a single Chrome's would, and the slices join frame
+// for frame. Returns the moment its first frame shows.
+async function renderSlice(page, from, to, file, shown) {
+  await openScene(page);
   await warmup(page);
-  report.warmupSeconds = (Date.now() - started) / 1000;
   const enc = spawn('ffmpeg', ['-hide_banner', '-loglevel', 'error', '-y', '-f', 'image2pipe', '-c:v', 'png', '-framerate', String(fps), '-i', '-',
-    '-c:v', 'libx264rgb', '-qp', '0', '-preset', 'ultrafast', join(work, 'frames.mkv')], { stdio: ['pipe', 'inherit', 'inherit'] });
+    '-c:v', 'libx264rgb', '-qp', '0', '-preset', 'ultrafast', file], { stdio: ['pipe', 'inherit', 'inherit'] });
   const encoded = new Promise((resolve, reject) => enc.once('exit', c => c === 0 ? resolve() : reject(new Error(`frame encoder exited ${c}`))));
-  const t0 = Date.now();
   let firstFrameAt = null;
-  for (let k = 0; k < renderFrames; k++) {
+  for (let k = 0; k < to; k++) {
     for (const e of eventsAt(k)) await page.evaluate(e.run);
     await step(page);
     if (k === 0) {
       firstFrameAt = await page.evaluate('__pmCapture.seconds');
       report.subject = await page.evaluate('__pmCapture.frame.subject()');
     }
-    await writeAll(enc.stdin, await shot(page));
-    if (k % (fps * 10) === 0) process.stdout.write(`\r${name}: frame ${k}/${renderFrames}, ${((Date.now() - t0) / (k + 1)).toFixed(0)} ms a frame   `);
+    if (k >= from) {
+      await writeAll(enc.stdin, await shot(page));
+      shown();
+    }
   }
   enc.stdin.end();
   await encoded;
+  return firstFrameAt;
+}
+
+async function renderFramesAndSound(pages) {
+  const started = Date.now();
+  const n = pages.length;
+  const bounds = Array.from({ length: n + 1 }, (_, i) => Math.round(renderFrames * i / n));
+  const parts = pages.map((_, i) => join(work, n === 1 ? 'frames.mkv' : `frames-${i}.mkv`));
+  let done = 0;
+  const shown = () => {
+    if (++done % (fps * 10) === 0) process.stdout.write(`\r${name}: ${done}/${renderFrames} frames, ${((Date.now() - started) / done).toFixed(0)} ms a frame   `);
+  };
+  const firstFrameAt = (await Promise.all(pages.map((page, i) => renderSlice(page, bounds[i], bounds[i + 1], parts[i], shown))))[0];
   process.stdout.write('\n');
-  report.frameMs = (Date.now() - t0) / renderFrames;
+  if (n > 1) {
+    writeFileSync(join(work, 'frames.txt'), parts.map(f => `file '${f}'`).join('\n'));
+    // Joined, each slice is shifted by its duration rounded to Matroska's
+    // millisecond, and the run drifts from the timestamps one Chrome writes;
+    // x264 reads those, so they are set again to frame k at k / fps.
+    await ffmpeg(['-f', 'concat', '-safe', '0', '-i', join(work, 'frames.txt'), '-c', 'copy',
+      '-bsf:v', `setts=ts=round(N/(${fps}*TB))`, join(work, 'frames.mkv')]);
+    parts.forEach(f => rmSync(f));
+    rmSync(join(work, 'frames.txt'));
+  }
+  const frames = probeFrames(join(work, 'frames.mkv'));
+  if (frames !== renderFrames) throw new Error(`the run has ${frames} frames, not ${renderFrames}`);
+  report.workers = n;
+  report.frameMs = (Date.now() - started) / renderFrames;
   report.renderMinutes = (Date.now() - started) / 60000;
 
+  // The last slice played the whole run, so its offline context heard every note.
+  const page = pages.at(-1);
   if (piece.sound) {
     const info = await page.evaluate('__pmCapture.renderSound()');
     const soundStart = await page.evaluate('__pmCapture.soundStart');
@@ -147,14 +185,13 @@ async function renderFramesAndSound(page) {
     const from = Math.round((firstFrameAt - soundStart) * SAMPLE_RATE);
     const count = Math.round(renderFrames / fps * SAMPLE_RATE);
     if (from < 0 || from + count > info.length) throw new Error(`sound ${from}+${count} outside the ${info.length} rendered`);
-    const parts = [];
+    const chunks = [];
     const CHUNK = 1 << 20;
-    for (let i = 0; i < count; i += CHUNK) parts.push(Buffer.from(await page.evaluate(`__pmCapture.soundChunk(${from + i}, ${Math.min(CHUNK, count - i)})`), 'base64'));
-    const raw = Buffer.concat(parts);
-    writeFileSync(join(work, 'sound.f32'), raw);
+    for (let i = 0; i < count; i += CHUNK) chunks.push(Buffer.from(await page.evaluate(`__pmCapture.soundChunk(${from + i}, ${Math.min(CHUNK, count - i)})`), 'base64'));
+    writeFileSync(join(work, 'sound.f32'), Buffer.concat(chunks));
   }
-  const errors = page.errors.filter(e => !/Failed to load resource/.test(e));
-  if (errors.length) report.pageErrors = errors;
+  const errors = pages.flatMap(p => p.errors).filter(e => !/Failed to load resource/.test(e));
+  if (errors.length) report.pageErrors = [...new Set(errors)];
 }
 
 // The loop's sound: the rendered run's last `seam` seconds faded over its first.
@@ -178,7 +215,7 @@ function loopSound() {
 }
 
 function loudness(file) {
-  const log = ffmpegLog(['-i', file, '-af', 'ebur128=peak=true', '-f', 'null', '-']);
+  const log = ffmpegLog(['-i', file, '-vn', '-af', 'ebur128=peak=true', '-f', 'null', '-']);
   const summary = log.slice(log.lastIndexOf('Summary:'));
   return {
     integrated: Number(/I:\s+(-?[\d.]+) LUFS/.exec(summary)[1]),
@@ -367,23 +404,22 @@ async function longForm() {
 }
 
 async function render() {
-  const page = await launch();
+  const pages = await Promise.all(Array.from({ length: opts.stills ? 1 : opts.workers }, () => launch()));
   try {
     if (opts.stills) {
-      await openScene(page);
-      await renderStills(page, opts.stills.split(',').map(Number));
+      await openScene(pages[0]);
+      await renderStills(pages[0], opts.stills.split(',').map(Number));
       return;
     }
     if (!opts['encode-only']) {
-      await openScene(page);
-      await renderFramesAndSound(page);
+      await renderFramesAndSound(pages);
       writeFileSync(join(work, 'render.json'), JSON.stringify(report));
     } else {
       Object.assign(report, JSON.parse(readFileSync(join(work, 'render.json'), 'utf8')));
     }
-    if (piece.caption !== undefined) await renderCaption(page, opts.caption ?? piece.caption);
+    if (piece.caption !== undefined) await renderCaption(pages[0], opts.caption ?? piece.caption);
   } finally {
-    await page.close();
+    await Promise.all(pages.map(p => p.close()));
   }
   if (piece.sound) report.sound = await masterSound();
   await encodeLoop();

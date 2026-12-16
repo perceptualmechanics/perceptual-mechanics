@@ -59,3 +59,4 @@ The site renders its own video frame by frame; nothing is screen-recorded. `?cap
   - A new caption without re-rendering: `--encode-only --caption "…"`.
   - Try a framing as stills: `--stills 0,10 --framing '{"margin":0.7}'`.
   - The front door's square loops: `--tile public/work`, cut from a render's own frames.
+  - Faster renders: `--workers 4` splits the run across four Chromes. Each one plays the run from the start and photographs only its own slice, so the joined frames are the same as one Chrome's. The butterfly's frames and finished Short were bit-identical, and it rendered in 0.52 min instead of 1.4.
