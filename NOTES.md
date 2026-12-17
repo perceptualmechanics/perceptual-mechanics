@@ -4216,3 +4216,16 @@ book, and a gate holds it. Pages: The Classes 222 to 253, The World 192 to
 159, Life on the Border 87 to 91, The Player's Book 110 to 104, The
 Developer's Bible 15 to 20; every PDF changed on Drive. Browser tests: 844
 passed. Accessibility: 225 pages clean.
+
+### 7.15.5 — Euphonia 0.1.7
+
+**Euphonia 0.1.7 (release-2026-12-17): the line read.** Eleven readers read
+every line of the master, and 202 of their findings were fixed: pointers that
+now name their book, contradictions settled, copy-edits. The Classes in the
+World gives each Counsellor, Mhizha, Natural Philosopher and Physician
+subclass its own heading, its lore and tables under it. The Glossary and the
+Terms boxes agree on the tide. Seven findings that had come back after being
+fixed now fail the book's build if they return. Pages: The Classes 253 to
+255, The Player's Book 104 to 105, The DM's Book 41 to 40, Life on the Border
+91 to 90, The Venice Job 23 to 22, The Night the Hunt Came 26 to 25, A First
+Look 51 to 52; every PDF changed on Drive. Browser tests: 844 passed.

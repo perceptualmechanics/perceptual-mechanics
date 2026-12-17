@@ -1,7 +1,7 @@
 {
-  "commit": "68105d1743edad0773f42defdbe1c0e70177cc74",
-  "sha256": "01317c1f0c8903db6be68ec20f0e56f4b38c96ac80cf0bf0858648c576ba5284",
-  "tag": "release-2026-12-16f",
-  "released": "2026-12-16T19:45:08-05:00",
-  "from": "build-stamps.json at 68105d1743ed"
+  "commit": "2f12f9c2ab00c3dfb37900109d9bdcefd7b3fe51",
+  "sha256": "1eb8195e88fade4c6374fe8846885f4b40238accaa807f418ab052412508bc27",
+  "tag": "release-2026-12-17",
+  "released": "2026-12-17T09:18:01-05:00",
+  "from": "build-stamps.json at 2f12f9c2ab00"
 }

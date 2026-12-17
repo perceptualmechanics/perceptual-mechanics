@@ -1,9 +1,9 @@
 {
  "provenance": {
   "source": "Euphonia.md",
-  "sha256": "01317c1f0c8903db6be68ec20f0e56f4b38c96ac80cf0bf0858648c576ba5284",
-  "tag": "release-2026-12-16f",
-  "commit": "68105d1743edad0773f42defdbe1c0e70177cc74",
+  "sha256": "1eb8195e88fade4c6374fe8846885f4b40238accaa807f418ab052412508bc27",
+  "tag": "release-2026-12-17",
+  "commit": "2f12f9c2ab00c3dfb37900109d9bdcefd7b3fe51",
   "exporter": "class-kit/site_export.py",
   "exporter_version": 49,
   "rules": {
@@ -627,8 +627,8 @@
     "scene": "The Kazakh camp moves to the autumn pasture at first light. In the grass you find one of the little beaked beasts, with a broken leg.",
     "options": [
      {
-      "label": "Stay and splint the wing",
-      "said": "you stayed behind to splint a beaked beast's wing",
+      "label": "Stay and splint the leg",
+      "said": "you stayed behind to splint a beaked beast's leg",
       "cost": "The camp moves without you, and you ride alone to catch it",
       "weights": {
        "wonder": 2,
@@ -648,7 +648,7 @@
    },
    {
     "title": "The river in the Chocó",
-    "scene": "At a mining camp on the upper San Juan, the overseer is driving enslaved men into the flooded river after the white metal Spain throws away.",
+    "scene": "At a mining camp on the upper San Juan, the overseer is driving enslaved men into the flooded river after the white metal Spain used to throw away.",
     "options": [
      {
       "label": "Bring the flood down on the overseer",
