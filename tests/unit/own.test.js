@@ -90,6 +90,13 @@ describe('your own character', () => {
     expect(wrongOf(peoples.map(p => ({ profile, heart, ...p })))).toEqual([]);
   });
 
+  // The pool is the classes the builder builds, not the book's class lines:
+  // the book has a line for a class it only names (the Artificer), and the
+  // Reading never chooses one it can't build (Chat, 2026-12-17).
+  test('chooses from exactly the classes the builder builds', () => {
+    expect(d.own.classes.map(c => c.class).sort()).toEqual(deps.book.classes.map(c => c.name).sort());
+  });
+
   test('every class comes up from the answers, within half to double of an even share', () => {
     const random = seeded(5), won = {}, n = 3000;
     for (let i = 0; i < n; i++) { const a = reading(random), c = ownChoice(d, a, pages(ranked(d, a))[0]).profile.class; won[c] = (won[c] ?? 0) + 1; }
