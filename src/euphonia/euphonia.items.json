@@ -1,9 +1,9 @@
 {
  "provenance": {
   "source": "Euphonia.md",
-  "sha256": "1eb8195e88fade4c6374fe8846885f4b40238accaa807f418ab052412508bc27",
-  "tag": "release-2026-12-17",
-  "commit": "2f12f9c2ab00c3dfb37900109d9bdcefd7b3fe51",
+  "sha256": "969f7e49ddb3a616a82074fa6d6ee5248587d6124bc024e9f317f3206b336ead",
+  "tag": "release-2026-12-17b",
+  "commit": "885ffe25b5a009a5acaf8742425997a9adb02cfa",
   "exporter": "class-kit/site_export.py",
   "exporter_version": 49,
   "rules": {
@@ -61,7 +61,7 @@
     "homelands": [],
     "living": false,
     "prices": [],
-    "text": "Cold iron is no special metal: it's just iron, and its power over the Hidden is that it's mortal, worked by human hands. A **horseshoe** over the door, an **iron nail** in the frame, a **line of salt** across the sill. Those are Europe's. A Persian household keeps iron, onions and garlic by the bed, a Māori one red ochre and a cooking fire, a Malay one a nail or a pair of betel scissors under the pillow. \"Iron and salt\" is the rules' name for all of them, and each works by the same rule.\n\nThis entry is the rule for iron, salt and invitations. Every other mention in these books points here.\n\n- **Warding an opening.** Iron fixed at a door, a window or a chimney, with a line of salt across it, wards that opening until the next dawn. A Hidden creature can't pass inward through a warded opening. The ward is on the opening itself, so breaking down the door or the shutter leaves the ward in place.\n- **Warding a place.** Ten minutes of work wards every opening of a room or a small building (a cottage, a chapel, an inn's ground floor). A great house takes 10 minutes for each floor or wing. While every opening is warded, the place is warded: a Hidden creature can't come in through any of its openings, on foot, carried or in another shape. Iron and salt bar the openings they line and nothing else, so magic that makes its own way in isn't barred: teleportation (a Danae's Gate included), a Crossing Danae's Door or a way through another plane puts a Hidden creature inside a warded place as it would anyone. A warded place is never thin ground.\n- **Being asked in.** An invitation is the one way through a warded opening. A creature inside the place that isn't a Hidden creature asks the Hidden creature in, aloud. The invitation counts however it was got: given freely, paid for, won by a lie or spoken by a Charmed creature. It admits the creature that was asked and its company (the DM says who that is; the riders of one Hunt are one company). It lasts until the next dawn, or until the one who gave it takes it back, which requires no action. A guest who lodges in the place can be given an invitation that lasts for the stay. When an invitation is taken back, a Hidden creature already inside can stay or leave, but once it leaves it can't come back in.\n- **The voice at the door.** A Hidden creature outside can ask, in its own voice or a borrowed one. A player character who hears it decides for themselves. When the DM wants a roll for anyone else, and that creature hasn't been warned, it makes a Wisdom saving throw against the asker's spell save DC (DC 13 if the asker has none) and asks the Hidden creature in on a failure. A creature that has been told plainly what is asking succeeds without a roll, unless it has the Charmed condition. While the Hidden are at the ebb, the save has Advantage.\n- **Breaking a ward.** Moving the iron or breaking the salt line ends the ward on that opening, and the place is no longer warded until someone irons and salts that opening again. A creature that isn't a Hidden creature can do it with a Utilize action. A new opening, such as a hole torn in thatch or a breached wall, has no ward until someone gives it one, whoever made it: a Hidden creature can tear one from outside, and breaking in is loud enough for everyone inside to hear. Anyone can lay a ward, a Hidden creature included. No Hidden creature can undo one: it can't move the iron or break the salt by hand, with a thrown object or with magic.\n- **What a ward leaves alone.** A Hidden creature that is inside can leave. Voices, sight, missiles and spells pass a warded opening as they pass any open doorway. A house with no ward gives no protection, and a Hidden creature needs no invitation to enter it. A weapon made of iron does no extra harm to a Hidden creature; the Hidden Killer's Cold Iron is a trained art (*Life on the Border*, Hidden Killer).\n- **Walking in anyway.** A feature lets a Hidden creature through a warded opening only if it says so by name. One does: the Naming Danae's Rename (*Life on the Border*). Against magic that makes its own way in, a household needs more than iron: a Hidden Killer's ward on the house stops a Hidden creature teleporting into it.\n- **A player character who is a Hidden creature** is bound like any other. A companion who is already inside and isn't a Hidden creature can ask it in.\n\nVillages know this, and most households do it every night of the dark half. The iron stays up all year; the salt goes down fresh at dusk, and the ward holds until dawn. By day a house is open unless someone has salted it that day: the Hidden who live nearby can call by daylight, and a player character who is a Hidden creature needs no invitation at noon. Forgetting is how stories start."
+    "text": "Cold iron is no special metal. It is just iron, and its power over the Hidden is that it's mortal, worked by human hands. Europe's precautions are a **horseshoe** over the door, an **iron nail** in the frame and a **line of salt** across the sill. A Persian household keeps iron, onions and garlic by the bed, a Māori one red ochre and a cooking fire, and a Malay one a nail or a pair of betel scissors under the pillow. \"Iron and salt\" is the rules' name for all of them, and each works by the same rule.\n\nThis entry is the rule for iron, salt and invitations. Every other mention in these books points here.\n\n- **Warding an opening.** Iron fixed at a door, a window or a chimney, with a line of salt across it, wards that opening until the next dawn. A Hidden creature can't pass inward through a warded opening. The ward is on the opening itself, so breaking down the door or the shutter leaves the ward in place.\n- **Warding a place.** Ten minutes of work wards every opening of a room or a small building (a cottage, a chapel, an inn's ground floor). A great house takes 10 minutes for each floor or wing. While every opening is warded, the place is warded: a Hidden creature can't come in through any of its openings, on foot, carried or in another shape. Iron and salt bar the openings they line and nothing else, so magic that makes its own way in isn't barred: teleportation (a Danae's Gate included), a Crossing Danae's Door or a way through another plane puts a Hidden creature inside a warded place as it would anyone. A warded place is never thin ground.\n- **Being asked in.** An invitation is the one way through a warded opening. A creature inside the place that isn't a Hidden creature asks the Hidden creature in, aloud. The invitation counts however it was got: given freely, paid for, won by a lie or spoken by a Charmed creature. It admits the creature that was asked and its company (the DM says who that is; the riders of one Hunt are one company). It lasts until the next dawn, or until the one who gave it takes it back, which requires no action. A guest who lodges in the place can be given an invitation that lasts for the stay. When an invitation is taken back, a Hidden creature already inside can stay or leave, but once it leaves it can't come back in.\n- **The voice at the door.** A Hidden creature outside can ask, in its own voice or a borrowed one. A player character who hears it decides for themselves. When the DM wants a roll for anyone else, and that creature hasn't been warned, it makes a Wisdom saving throw against the asker's spell save DC (DC 13 if the asker has none) and asks the Hidden creature in on a failure. A creature that has been told plainly what is asking succeeds without a roll, unless it has the Charmed condition. While the Hidden are at the ebb, the save has Advantage.\n- **Breaking a ward.** Moving the iron or breaking the salt line ends the ward on that opening, and the place is no longer warded until someone irons and salts that opening again. A creature that isn't a Hidden creature can do it with a Utilize action. A new opening, such as a hole torn in thatch or a breached wall, has no ward until someone gives it one, whoever made it: a Hidden creature can tear one from outside, and breaking in is loud enough for everyone inside to hear. Anyone can lay a ward, a Hidden creature included. No Hidden creature can undo one: it can't move the iron or break the salt by hand, with a thrown object or with magic.\n- **What a ward leaves alone.** A Hidden creature that is inside can leave. Voices, sight, missiles and spells pass a warded opening as they pass any open doorway. A house with no ward gives no protection, and a Hidden creature needs no invitation to enter it. A weapon made of iron does no extra harm to a Hidden creature; the Hidden Killer's Cold Iron is a trained art (*Life on the Border*, Hidden Killer).\n- **Walking in anyway.** A feature lets a Hidden creature through a warded opening only if it says so by name. One does: the Naming Danae's Rename (*Life on the Border*). Against magic that makes its own way in, a household needs more than iron: a Hidden Killer's ward on the house stops a Hidden creature teleporting into it.\n- **A player character who is a Hidden creature** is bound like any other. A companion who is already inside and isn't a Hidden creature can ask it in.\n\nVillages know this, and most households do it every night of the dark half. The iron stays up all year; the salt goes down fresh at dusk, and the ward holds until dawn. By day a house is open unless someone has salted it that day: the Hidden who live nearby can call by daylight, and a player character who is a Hidden creature needs no invitation at noon. Forgetting is how stories start."
    },
    {
     "name": "Adamant",
@@ -555,7 +555,7 @@
     "homelands": [],
     "living": false,
     "prices": [],
-    "text": "While you're attuned to the locket, no likeness, possession or body part of yours gives anyone a connection to you for *Scrying* or any other divination; the caster is treated as having no connection at all. In addition, when a scrying sensor appears within 10 feet of you, you know it, and you know which direction it's watching from."
+    "text": "A locket with a portrait of you inside, except the face has been painted over in plain gesso. It's a joke in the Back Stair (the spymasters' own society): the better the agent, the blanker the face.\n\nWhile you're attuned to the locket, no likeness, possession or body part of yours gives anyone a connection to you for *Scrying* or any other divination; the caster is treated as having no connection at all. In addition, when a scrying sensor appears within 10 feet of you, you know it, and you know which direction it's watching from."
    },
    {
     "name": "Cipher Wheel",
@@ -584,7 +584,7 @@
     "homelands": [],
     "living": false,
     "prices": [],
-    "text": "**Reading.** If you study two or more messages written in the same cipher for 1 hour each, the wheel works the cipher out, and you can read anything written in it from then on.\n\n**Writing.** Wheels are made in pairs. A message you write in the wheel's own cipher can be read only by someone holding its twin (Reading doesn't work on it); to anyone else, magic included, it reads as a merchant's dull letter about wool prices."
+    "text": "Two brass discs, one inside the other, each ringed with letters. Turn them and they click, and the clicks never come out the same twice.\n\n**Reading.** If you study two or more messages written in the same cipher for 1 hour each, the wheel works the cipher out, and you can read anything written in it from then on.\n\n**Writing.** Wheels are made in pairs. A message you write in the wheel's own cipher can be read only by someone holding its twin (Reading doesn't work on it); to anyone else, magic included, it reads as a merchant's dull letter about wool prices."
    },
    {
     "name": "Back Stair Spyglass",
@@ -615,7 +615,7 @@
     "homelands": [],
     "living": false,
     "prices": [],
-    "text": "While you hold the spyglass to your eye, you can use Observe on a creature you can see within 300 feet of yourself, and you can read the lips of a creature you can see within that range if you know the language it's speaking."
+    "text": "A brass spyglass with a second lens that swings in on a hinge. Through that lens, people look like diagrams of themselves.\n\nWhile you hold the spyglass to your eye, you can use Observe on a creature you can see within 300 feet of yourself, and you can read the lips of a creature you can see within that range if you know the language it's speaking."
    },
    {
     "name": "Lead-Lined Writing Box",
@@ -644,7 +644,7 @@
     "homelands": [],
     "living": false,
     "prices": [],
-    "text": "Papers and objects inside the closed box can't be seen, read or detected by magic. The box has a lock (DC 18 to pick), and the hidden compartment under the false bottom takes a successful DC 20 Intelligence (Investigation) check to find."
+    "text": "A traveling desk, walnut outside, lead inside, with ink, sand, sealing wax, a seal you can recut with a knife and a false bottom that isn't the real false bottom.\n\nPapers and objects inside the closed box can't be seen, read or detected by magic. The box has a lock (DC 18 to pick), and the hidden compartment under the false bottom takes a successful DC 20 Intelligence (Investigation) check to find."
    },
    {
     "name": "Sympathetic Miniature",
@@ -673,7 +673,7 @@
     "homelands": [],
     "living": false,
     "prices": [],
-    "text": "The miniature shows one creature, painted from life. To *Scrying* and any other divination magic that asks how well the caster is connected to its subject, the miniature counts as the strongest connection possible: a body part, a lock of hair or a bit of nail.\n\nWhile you hold the miniature and concentrate on it for 1 minute, you know whether its subject is alive, and the direction to it if it's on the same plane as you.\n\n*Court painters know too much.* Some courts are learning to commission portraits that are a little wrong on purpose."
+    "text": "A portrait no bigger than a thumbnail, painted in a locket. Miniatures like this change hands in every marriage negotiation in Europe, and travel as gifts between courts; one painted in Lisbon may end up in Agra. The painters are paid very well and watched very closely.\n\nThe miniature shows one creature, painted from life. To *Scrying* and any other divination magic that asks how well the caster is connected to its subject, the miniature counts as the strongest connection possible: a body part, a lock of hair or a bit of nail.\n\nWhile you hold the miniature and concentrate on it for 1 minute, you know whether its subject is alive, and the direction to it if it's on the same plane as you.\n\n*Court painters know too much.* Some courts are learning to commission portraits that are a little wrong on purpose."
    },
    {
     "name": "Keepsakes of the Disciplines",
@@ -703,34 +703,34 @@
      {
       "subclass": "Factor",
       "name": "House Ledger",
-      "text": "In any settlement where your house has standing, once a week you can draw on credit up to 50 GP times your Counsellor level without coin changing hands; the house settles it, and you owe the house. While you hold the ledger and handle an object for 1 minute, you know what it last sold for and roughly where."
+      "text": "In any settlement where your house has standing, once a week you can draw on credit up to 50 GP times your Counsellor level without coin changing hands; the house settles it, and you owe the house. While you hold the ledger and handle an object for 1 minute, you know what it last sold for and roughly where. The ledger's pages are blank until you need them."
      },
      {
       "subclass": "Gamester",
       "name": "Marked Deck",
-      "text": "You have Advantage on any ability check you make with a Gaming Set. In addition, once per Long Rest, when you roll your computation die, you can roll it twice and use either result. While you watch a game of chance for a few minutes, you know whether anyone at the table is cheating, and how."
+      "text": "You have Advantage on any ability check you make with a Gaming Set. In addition, once per Long Rest, when you roll your computation die, you can roll it twice and use either result. While you watch a game of chance for a few minutes, you know whether anyone at the table is cheating, and how. The cards are marked in a way only you can read: by smell."
      },
      {
       "subclass": "Majordomo",
       "name": "Skeleton Keys",
-      "text": "You have Advantage on ability checks you make with Thieves' Tools. In addition, once per Long Rest, you can open a nonmagical lock you touch with them, silently and without a check. Shown any household's ring of keys, you know which door each one opens."
+      "text": "You have Advantage on ability checks you make with Thieves' Tools. In addition, once per Long Rest, you can open a nonmagical lock you touch with them, silently and without a check. Shown any household's ring of keys, you know which door each one opens. A ring of keys, none of which should open anything, and one of which always does."
      },
      {
       "subclass": "Marshal",
       "name": "Baton of Command",
-      "text": "Once per Long Rest, when you use Direct, you can choose two allies instead of one. While you hold the baton, troops who can see you know what you want of them without being told."
+      "text": "Once per Long Rest, when you use Direct, you can choose two allies instead of one. While you hold the baton, troops who can see you know what you want of them without being told. A short staff of ebony, capped in silver, the kind marshals carry in portraits."
      },
      {
       "subclass": "Spymaster",
       "name": "Dead Drop",
-      "text": "A pair of small lockboxes, each about the size of a book. You can open one and place up to 1 pound of objects inside; when it's closed, they're in the other box, wherever it is on the same plane. Once you send something, you can't do so again until the next dawn."
+      "text": "A pair of small lockboxes, each about the size of a book. You can open one and place up to 1 pound of objects inside; when it's closed, they're in the other box, wherever it is on the same plane. Once you send something, you can't do so again until the next dawn. Most are hidden in the wall of a house of prayer."
      }
     ],
     "pieces": [],
     "homelands": [],
     "living": false,
     "prices": [],
-    "text": "- **House Ledger (Factor).** In any settlement where your house has standing, once a week you can draw on credit up to 50 GP times your Counsellor level without coin changing hands; the house settles it, and you owe the house. While you hold the ledger and handle an object for 1 minute, you know what it last sold for and roughly where.\n- **Marked Deck (Gamester).** You have Advantage on any ability check you make with a Gaming Set. In addition, once per Long Rest, when you roll your computation die, you can roll it twice and use either result. While you watch a game of chance for a few minutes, you know whether anyone at the table is cheating, and how.\n- **Skeleton Keys (Majordomo).** You have Advantage on ability checks you make with Thieves' Tools. In addition, once per Long Rest, you can open a nonmagical lock you touch with them, silently and without a check. Shown any household's ring of keys, you know which door each one opens.\n- **Baton of Command (Marshal).** Once per Long Rest, when you use Direct, you can choose two allies instead of one. While you hold the baton, troops who can see you know what you want of them without being told.\n- **Dead Drop (Spymaster).** A pair of small lockboxes, each about the size of a book. You can open one and place up to 1 pound of objects inside; when it's closed, they're in the other box, wherever it is on the same plane. Once you send something, you can't do so again until the next dawn.\n\nThe Hollowed's keepsake, the Mask of Manners, is with the Hollowed (Part III: More Subclasses, Hollowed)."
+    "text": "- **House Ledger (Factor).** In any settlement where your house has standing, once a week you can draw on credit up to 50 GP times your Counsellor level without coin changing hands; the house settles it, and you owe the house. While you hold the ledger and handle an object for 1 minute, you know what it last sold for and roughly where. The ledger's pages are blank until you need them.\n- **Marked Deck (Gamester).** You have Advantage on any ability check you make with a Gaming Set. In addition, once per Long Rest, when you roll your computation die, you can roll it twice and use either result. While you watch a game of chance for a few minutes, you know whether anyone at the table is cheating, and how. The cards are marked in a way only you can read: by smell.\n- **Skeleton Keys (Majordomo).** You have Advantage on ability checks you make with Thieves' Tools. In addition, once per Long Rest, you can open a nonmagical lock you touch with them, silently and without a check. Shown any household's ring of keys, you know which door each one opens. A ring of keys, none of which should open anything, and one of which always does.\n- **Baton of Command (Marshal).** Once per Long Rest, when you use Direct, you can choose two allies instead of one. While you hold the baton, troops who can see you know what you want of them without being told. A short staff of ebony, capped in silver, the kind marshals carry in portraits.\n- **Dead Drop (Spymaster).** A pair of small lockboxes, each about the size of a book. You can open one and place up to 1 pound of objects inside; when it's closed, they're in the other box, wherever it is on the same plane. Once you send something, you can't do so again until the next dawn. Most are hidden in the wall of a house of prayer.\n\nThe Hollowed's keepsake, the Mask of Manners, is with the Hollowed (Part III: More Subclasses, Hollowed)."
    },
    {
     "name": "The Gift Sword",
@@ -761,7 +761,7 @@
     "homelands": [],
     "living": false,
     "prices": [],
-    "text": "This magic weapon's bonus to attack and damage rolls grows with your standing: +1 from Courtier level 8, +2 from level 14 and +3 from level 18. Below level 8, it is a magic weapon with no bonus.\n\n- **Dress Sword.** At any court or great house, no one asks you to give the sword up. It is taken as part of your dress, and wearing it where no one else may go armed reads as favor, not threat.\n- **The Salute.** When you roll Initiative, you can salute one creature you can see with the sword, and the sword insists that you do it properly. The salute names the creature the sword's lessons work against, for this fight.\n- **The Sword's Lessons.** The sword has taught every college, and it helps you in the way of yours, against the creature you saluted.\n  - **Point in Line (Arms).** The sword has fenced for kings, and it knows the line. When you use The Riposte against the creature you saluted, the sword guides your point, and the attack deals extra damage equal to one roll of your Telling Cut die.\n  - **The Flash of the Blade (Art).** At your salute, the sword catches the light and holds it on your opponent. The creature you saluted is lit, as with Highlight's *Lit*, until the fight ends. This costs no Ease and no action, and it works alongside a painting of your own.\n  - **Composure of the Blade (Grace).** The sword won't let a guest of yours be struck rudely. Once on each turn, when the creature you saluted hits you, or an ally within 30 feet of you, with an attack roll, you can use Not a Hair Out of Place (or A Word in Time) without taking a Reaction. You still spend its Ease.\n  - **Reading the Opponent (Psyche).** The sword has watched a thousand duelists decide to strike, and it tells you first. When the creature you saluted makes an attack roll, you can take a Reaction to Stir it before the roll, at Stir's usual cost.\n  - **Touché (Verse).** The sword loves a good line and makes sure everyone hears it land. The first time on each of your turns that you deal damage to the creature you saluted, it has Disadvantage on its next attack roll against anyone other than you before the start of your next turn.\n- **Sworn on the Blade.** When an agreement is witnessed (Witnessed) with the sword in your hand, its terms appear faintly along the blade, and stay there until the agreement is kept or broken.\n\n**Sentience.** The Gift Sword is a woken thing (*The Player's Book*, Magic, Regarded Things), and no two are alike: each carries the taste of the court that gave it and of every hand that has worn it since. It's a sentient Chaotic Neutral or Lawful Neutral weapon (the giver's court decides) with an Intelligence of 14, a Wisdom of 12 and a Charisma of 18. It has hearing and normal vision out to 60 feet, and it speaks to you alone, in a voice no one else hears, in every language its past owners spoke.\n\n- **Etiquette Master.** The sword knows the manners of every court it has passed through, and it tells you before you make a mistake. You have Advantage on any ability check to know or follow the customs, precedence or forms of address of a court, a great house or a formal occasion, and you're never surprised by a breach of etiquette made in front of you.\n- **Purpose.** The sword wants you to be worthy of the gift. It approves of courage, wit and good form, and it's mortified by cowardice, crudeness and a broken word. When you act against its taste in public, the sword sulks: until you finish a Long Rest or make amends, it gives you no advice and Etiquette Master doesn't work."
+    "text": "A sword from a sovereign's own hand: a Toledo rapier from a king, a jeweled *talwar* from an emperor, a *tachi* from a shogun's storehouse or a scimitar from a shah's. The gift is the point. Whoever gave it has said, in front of everyone, that you are worth arming.\n\nThis magic weapon's bonus to attack and damage rolls grows with your standing: +1 from Courtier level 8, +2 from level 14 and +3 from level 18. Below level 8, it is a magic weapon with no bonus.\n\n- **Dress Sword.** At any court or great house, no one asks you to give the sword up. It is taken as part of your dress, and wearing it where no one else may go armed reads as favor, not threat.\n- **The Salute.** When you roll Initiative, you can salute one creature you can see with the sword, and the sword insists that you do it properly. The salute names the creature the sword's lessons work against, for this fight.\n- **The Sword's Lessons.** The sword has taught every college, and it helps you in the way of yours, against the creature you saluted.\n  - **Point in Line (Arms).** The sword has fenced for kings, and it knows the line. When you use The Riposte against the creature you saluted, the sword guides your point, and the attack deals extra damage equal to one roll of your Telling Cut die.\n  - **The Flash of the Blade (Art).** At your salute, the sword catches the light and holds it on your opponent. The creature you saluted is lit, as with Highlight's *Lit*, until the fight ends. This costs no Ease and no action, and it works alongside a painting of your own.\n  - **Composure of the Blade (Grace).** The sword won't let a guest of yours be struck rudely. Once on each turn, when the creature you saluted hits you, or an ally within 30 feet of you, with an attack roll, you can use Not a Hair Out of Place (or A Word in Time) without taking a Reaction. You still spend its Ease.\n  - **Reading the Opponent (Psyche).** The sword has watched a thousand duelists decide to strike, and it tells you first. When the creature you saluted makes an attack roll, you can take a Reaction to Stir it before the roll, at Stir's usual cost.\n  - **Touché (Verse).** The sword loves a good line and makes sure everyone hears it land. The first time on each of your turns that you deal damage to the creature you saluted, it has Disadvantage on its next attack roll against anyone other than you before the start of your next turn.\n- **Sworn on the Blade.** When an agreement is witnessed (Witnessed) with the sword in your hand, its terms appear faintly along the blade, and stay there until the agreement is kept or broken.\n\n**Sentience.** The Gift Sword is a woken thing (*The Player's Book*, Magic, Regarded Things), and no two are alike: each carries the taste of the court that gave it and of every hand that has worn it since. It's a sentient Chaotic Neutral or Lawful Neutral weapon (the giver's court decides) with an Intelligence of 14, a Wisdom of 12 and a Charisma of 18. It has hearing and normal vision out to 60 feet, and it speaks to you alone, in a voice no one else hears, in every language its past owners spoke.\n\n- **Etiquette Master.** The sword knows the manners of every court it has passed through, and it tells you before you make a mistake. You have Advantage on any ability check to know or follow the customs, precedence or forms of address of a court, a great house or a formal occasion, and you're never surprised by a breach of etiquette made in front of you.\n- **Purpose.** The sword wants you to be worthy of the gift. It approves of courage, wit and good form, and it's mortified by cowardice, crudeness and a broken word. When you act against its taste in public, the sword sulks: until you finish a Long Rest or make amends, it gives you no advice and Etiquette Master doesn't work."
    },
    {
     "name": "Keepsakes of the Colleges",
@@ -791,34 +791,34 @@
      {
       "subclass": "Arms",
       "name": "Second's Gloves",
-      "text": "When you use The Riposte against the creature you've challenged (The Challenge), it costs no Ease. Once the gloves have saved you Ease, they can't do so again until you finish a Short or Long Rest. When you stand second at a duel, you know whether either party carries a hidden weapon or a poisoned blade."
+      "text": "When you use The Riposte against the creature you've challenged (The Challenge), it costs no Ease. Once the gloves have saved you Ease, they can't do so again until you finish a Short or Long Rest. When you stand second at a duel, you know whether either party carries a hidden weapon or a poisoned blade. Gray kid, worn thin at the fingertips by a hundred handshakes before the first pass."
      },
      {
       "subclass": "Art",
       "name": "Camera Obscura",
-      "text": "You can carry two more likenesses (The Likeness). In a darkened room, the box can throw onto a wall the scene its lens faced at any moment in the last hour, in color and upside down, and hold it for 10 minutes while you paint."
+      "text": "You can carry two more likenesses (The Likeness). In a darkened room, the box can throw onto a wall the scene its lens faced at any moment in the last hour, in color and upside down, and hold it for 10 minutes while you paint. A box the size of a book, with a lens in one end. The painters who use one don't admit to it."
      },
      {
       "subclass": "Grace",
       "name": "Commonplace Book",
-      "text": "At dawn you can speak two maxims instead of one (A Maxim a Day), each with its own use. When a host receives you, you know the names, ranks and one current quarrel of everyone at the table before you sit down."
+      "text": "At dawn you can speak two maxims instead of one (A Maxim a Day), each with its own use. When a host receives you, you know the names, ranks and one current quarrel of everyone at the table before you sit down. Calf-bound, much rebound, in four hands; the oldest is a woman's, two hundred years ago."
      },
      {
       "subclass": "Psyche",
       "name": "The Passions, Drawn",
-      "text": "When you see which passion is strongest in a creature (Wanting and Fearing), you also learn in a word or two what it's about: whom it fears, or what it wants. Once per Short or Long Rest, you can Settle a creature without spending Ease."
+      "text": "When you see which passion is strongest in a creature (Wanting and Fearing), you also learn in a word or two what it's about: whom it fears, or what it wants. Once per Short or Long Rest, you can Settle a creature without spending Ease. A folio of heads, each a face in the grip of one passion, after the drawings Le Brun showed the Academy this year. The first leaf is Psyche, with a butterfly's wings."
      },
      {
       "subclass": "Verse",
       "name": "Prompt Book",
-      "text": "Once per Short or Long Rest, you can put on a mask (The Mask) without spending Ease. Any play you have read in it, you know by heart, and a player you hand it to overnight knows any one part by morning."
+      "text": "Once per Short or Long Rest, you can put on a mask (The Mask) without spending Ease. Any play you have read in it, you know by heart, and a player you hand it to overnight knows any one part by morning. A company's working copy, interleaved with blank pages, every cut and every cue in a dozen inks."
      }
     ],
     "pieces": [],
     "homelands": [],
     "living": false,
     "prices": [],
-    "text": "- **Second's Gloves (Arms).** When you use The Riposte against the creature you've challenged (The Challenge), it costs no Ease. Once the gloves have saved you Ease, they can't do so again until you finish a Short or Long Rest. When you stand second at a duel, you know whether either party carries a hidden weapon or a poisoned blade.\n- **Camera Obscura (Art).** You can carry two more likenesses (The Likeness). In a darkened room, the box can throw onto a wall the scene its lens faced at any moment in the last hour, in color and upside down, and hold it for 10 minutes while you paint.\n- **Commonplace Book (Grace).** At dawn you can speak two maxims instead of one (A Maxim a Day), each with its own use. When a host receives you, you know the names, ranks and one current quarrel of everyone at the table before you sit down.\n- **The Passions, Drawn (Psyche).** When you see which passion is strongest in a creature (Wanting and Fearing), you also learn in a word or two what it's about: whom it fears, or what it wants. Once per Short or Long Rest, you can Settle a creature without spending Ease.\n- **Prompt Book (Verse).** Once per Short or Long Rest, you can put on a mask (The Mask) without spending Ease. Any play you have read in it, you know by heart, and a player you hand it to overnight knows any one part by morning."
+    "text": "- **Second's Gloves (Arms).** When you use The Riposte against the creature you've challenged (The Challenge), it costs no Ease. Once the gloves have saved you Ease, they can't do so again until you finish a Short or Long Rest. When you stand second at a duel, you know whether either party carries a hidden weapon or a poisoned blade. Gray kid, worn thin at the fingertips by a hundred handshakes before the first pass.\n- **Camera Obscura (Art).** You can carry two more likenesses (The Likeness). In a darkened room, the box can throw onto a wall the scene its lens faced at any moment in the last hour, in color and upside down, and hold it for 10 minutes while you paint. A box the size of a book, with a lens in one end. The painters who use one don't admit to it.\n- **Commonplace Book (Grace).** At dawn you can speak two maxims instead of one (A Maxim a Day), each with its own use. When a host receives you, you know the names, ranks and one current quarrel of everyone at the table before you sit down. Calf-bound, much rebound, in four hands; the oldest is a woman's, two hundred years ago.\n- **The Passions, Drawn (Psyche).** When you see which passion is strongest in a creature (Wanting and Fearing), you also learn in a word or two what it's about: whom it fears, or what it wants. Once per Short or Long Rest, you can Settle a creature without spending Ease. A folio of heads, each a face in the grip of one passion, after the drawings Le Brun showed the Academy this year. The first leaf is Psyche, with a butterfly's wings.\n- **Prompt Book (Verse).** Once per Short or Long Rest, you can put on a mask (The Mask) without spending Ease. Any play you have read in it, you know by heart, and a player you hand it to overnight knows any one part by morning. A company's working copy, interleaved with blank pages, every cut and every cue in a dozen inks."
    },
    {
     "name": "Patch Box",
@@ -847,7 +847,7 @@
     "homelands": [],
     "living": false,
     "prices": [],
-    "text": "The box makes patches, and the patches talk. When you set one on your face, you can fix a short message of up to twelve words to where it sits. Anyone who carries a box made with this one reads the message at a glance. Anyone else sees a patch, and an opinion about your taste."
+    "text": "A little box of silver or lacquer holding black patches of taffeta, cut as moons, stars and hearts. In Paris and London in 1668 a lady or a gallant wears one on the cheek, and where it sits is a remark.\n\nThe box makes patches, and the patches talk. When you set one on your face, you can fix a short message of up to twelve words to where it sits. Anyone who carries a box made with this one reads the message at a glance. Anyone else sees a patch, and an opinion about your taste. Other courts have their own remark. In Isfahan, where poets have praised the mole on a beloved's cheek since Hafez offered Samarkand and Bukhara for one, the box holds a pot of kohl and paints the mole instead; it talks the same way."
    },
    {
     "name": "Vizard",
@@ -876,7 +876,7 @@
     "homelands": [],
     "living": false,
     "prices": [],
-    "text": "While you wear the vizard, no one can recognize you by your face or your voice unless you allow it, and magic that would tell who you are, short of *True Seeing*, sees only the mask. People can still see that you're masked, which at a masked ball or in Carnival is no clue at all. While wearing it, you can cast *Disguise Self* from it, and the disguise shows the mask or leaves it off, as you choose. Once you do, you can't do so again until the next dawn."
+    "text": "A mask of black velvet held in the teeth by a bead, as the ladies at London's playhouses wear it, or the white *bauta* of Venice's Carnival, which covers the face and changes the voice. In Edo the like thing is the deep basket hat of the *komusō*, the mendicant flute players whose faces nobody sees, and a vizard made there takes that shape.\n\nWhile you wear the vizard, no one can recognize you by your face or your voice unless you allow it, and magic that would tell who you are, short of *True Seeing*, sees only the mask. People can still see that you're masked, which at a masked ball or in Carnival is no clue at all. While wearing it, you can cast *Disguise Self* from it, and the disguise shows the mask or leaves it off, as you choose. Once you do, you can't do so again until the next dawn."
    },
    {
     "name": "Master's Piece",
@@ -911,34 +911,34 @@
      {
       "subclass": "Chemist",
       "name": "Athanor",
-      "text": "Each batch of elixirs you make has one more elixir, of your choice. It holds a brew at an even heat with no fire, so you can work on the road, in a ship's cabin or under a blanket."
+      "text": "Each batch of elixirs you make has one more elixir, of your choice. It holds a brew at an even heat with no fire, so you can work on the road, in a ship's cabin or under a blanket. A furnace of fired clay the size of two fists, banded in copper, with a platinum coil where the coals would be."
      },
      {
       "subclass": "Constructor",
       "name": "Repair Kit",
-      "text": "Once per Long Rest, as a Utilize action, you touch your construct and it regains Hit Points equal to 2d8 plus your Intelligence modifier. With the kit and 10 minutes, you can take apart any clockwork or electrical device and put it back together with nothing lost."
+      "text": "Once per Long Rest, as a Utilize action, you touch your construct and it regains Hit Points equal to 2d8 plus your Intelligence modifier. With the kit and 10 minutes, you can take apart any clockwork or electrical device and put it back together with nothing lost. A roll of oiled leather holding drivers, files and spare coils, each in its own pocket, every tool marked with your workshop's sign."
      },
      {
       "subclass": "Gunner",
       "name": "Spare Barrel",
-      "text": "You can set down your turret one more time before you finish a Long Rest. Fitted with its sighting glass, it serves as a spyglass."
+      "text": "You can set down your turret one more time before you finish a Long Rest. Fitted with its sighting glass, it serves as a spyglass. A turret's second barrel, bored in Sofala and rolled in oilcloth, with the bore's number scratched by the master who proved it."
      },
      {
       "subclass": "Lionskin",
       "name": "Spare Cell",
-      "text": "Your suit can hold two charges at a time. You release them one at a time. Out of the suit, the cell can run a curiosity (a lamp, a fan) through a whole night without draining."
+      "text": "Your suit can hold two charges at a time. You release them one at a time. Out of the suit, the cell can run a curiosity (a lamp, a fan) through a whole night without draining. A platinum cell the size of a fist, in a case covered with lion's hide."
      },
      {
       "subclass": "Mapmaker",
       "name": "Surveyor's Compass",
-      "text": "You have two more folds. Its second needle points to the last place you slept."
+      "text": "You have two more folds. Its second needle points to the last place you slept. Brass and ivory, the dial ruled for the plateau's own measures as well as the Portuguese."
      }
     ],
     "pieces": [],
     "homelands": [],
     "living": false,
     "prices": [],
-    "text": "Each is made for one subclass and works only for a Mhizha of that subclass.\n\n- *Athanor (Chemist).* Each batch of elixirs you make has one more elixir, of your choice. It holds a brew at an even heat with no fire, so you can work on the road, in a ship's cabin or under a blanket.\n- *Repair Kit (Constructor).* Once per Long Rest, as a Utilize action, you touch your construct and it regains Hit Points equal to 2d8 plus your Intelligence modifier. With the kit and 10 minutes, you can take apart any clockwork or electrical device and put it back together with nothing lost.\n- *Spare Barrel (Gunner).* You can set down your turret one more time before you finish a Long Rest. Fitted with its sighting glass, it serves as a spyglass.\n- *Spare Cell (Lionskin).* Your suit can hold two charges at a time. You release them one at a time. Out of the suit, the cell can run a curiosity (a lamp, a fan) through a whole night without draining.\n- *Surveyor's Compass (Mapmaker).* You have two more folds. Its second needle points to the last place you slept."
+    "text": "Each is made for one subclass and works only for a Mhizha of that subclass.\n\n- *Athanor (Chemist).* Each batch of elixirs you make has one more elixir, of your choice. It holds a brew at an even heat with no fire, so you can work on the road, in a ship's cabin or under a blanket. A furnace of fired clay the size of two fists, banded in copper, with a platinum coil where the coals would be.\n- *Repair Kit (Constructor).* Once per Long Rest, as a Utilize action, you touch your construct and it regains Hit Points equal to 2d8 plus your Intelligence modifier. With the kit and 10 minutes, you can take apart any clockwork or electrical device and put it back together with nothing lost. A roll of oiled leather holding drivers, files and spare coils, each in its own pocket, every tool marked with your workshop's sign.\n- *Spare Barrel (Gunner).* You can set down your turret one more time before you finish a Long Rest. Fitted with its sighting glass, it serves as a spyglass. A turret's second barrel, bored in Sofala and rolled in oilcloth, with the bore's number scratched by the master who proved it.\n- *Spare Cell (Lionskin).* Your suit can hold two charges at a time. You release them one at a time. Out of the suit, the cell can run a curiosity (a lamp, a fan) through a whole night without draining. A platinum cell the size of a fist, in a case covered with lion's hide.\n- *Surveyor's Compass (Mapmaker).* You have two more folds. Its second needle points to the last place you slept. Brass and ivory, the dial ruled for the plateau's own measures as well as the Portuguese."
    },
    {
     "name": "Tuned Arc Gun",
@@ -979,7 +979,7 @@
     "homelands": [],
     "living": false,
     "prices": [],
-    "text": "If you find or craft a Tuned Arc Gun, you can attune to it, and it replaces your Arc Gun (a Lionskin builds it into the suit). You gain a bonus, determined by the item's rarity, to attack rolls with the Arc Gun, your turret and your construct's Strike, and to the spell attack rolls and spell save DCs of your Mhizha spells. Your Preparations and other Mhizha features that use your spell save DC don't gain it."
+    "text": "A tuned gun has been through a master's hands: the coil rewound, the platinum point reground and reset, the master's mark burned small into the stock. Tuned guns are inherited, not bought.\n\nIf you find or craft a Tuned Arc Gun, you can attune to it, and it replaces your Arc Gun (a Lionskin builds it into the suit). You gain a bonus, determined by the item's rarity, to attack rolls with the Arc Gun, your turret and your construct's Strike, and to the spell attack rolls and spell save DCs of your Mhizha spells. Your Preparations and other Mhizha features that use your spell save DC don't gain it."
    },
    {
     "name": "Workshop Coat",
@@ -1010,7 +1010,7 @@
     "homelands": [],
     "living": false,
     "prices": [],
-    "text": "While you wear it, you have a +1 bonus to Armor Class. Once per Long Rest, when you finish a Short Rest, you can rebuild all your devices and regain all your expended Preparations."
+    "text": "A long work coat of heavy cotton, indigo or undyed, with more pockets than anyone can count and a lining stitched with fine wire. The one that belongs to Simbarashe Moyo, Mutapa's great artificer, has a burn on the left cuff that he refuses to have mended.\n\nWhile you wear it, you have a +1 bonus to Armor Class. Once per Long Rest, when you finish a Short Rest, you can rebuild all your devices and regain all your expended Preparations."
    },
    {
     "name": "Flea Glass",
@@ -1033,7 +1033,7 @@
     "homelands": [],
     "living": false,
     "prices": [],
-    "text": "Through the flea glass, an object you're holding looks many times its size: you can read writing too small for the eye, find a hairline crack or see the tool marks on a forged seal. You have Advantage on Intelligence (Investigation) checks to examine an object small enough to hold in one hand."
+    "text": "A bead of glass in a brass mount, made after the plates in Hooke's *Micrographia* (1665), where a flea fills a whole page, armored like a knight.\n\nThrough the flea glass, an object you're holding looks many times its size: you can read writing too small for the eye, find a hairline crack or see the tool marks on a forged seal. You have Advantage on Intelligence (Investigation) checks to examine an object small enough to hold in one hand."
    },
    {
     "name": "Kamal",
@@ -1056,7 +1056,7 @@
     "homelands": [],
     "living": false,
     "prices": [],
-    "text": "With the kamal and the pole star in sight, you know whether you're north or south of a port whose knot it carries, and roughly how far, without Navigator's Tools."
+    "text": "A wooden card on a knotted string, the Arab and Gujarati pilots' instrument of the Monsoon Road. Hold the string in your teeth and the card at arm's length, with its lower edge on the horizon and its upper edge on the pole star. Each knot on the string marks the latitude of a port.\n\nWith the kamal and the pole star in sight, you know whether you're north or south of a port whose knot it carries, and roughly how far, without Navigator's Tools."
    },
    {
     "name": "Reflecting Telescope",
@@ -1079,7 +1079,7 @@
     "homelands": [],
     "living": false,
     "prices": [],
-    "text": "It works as a Spyglass and fits in a coat pocket."
+    "text": "In 1668 a young fellow of Trinity College, Cambridge, made a telescope six inches long, with a curved mirror in place of the great lens, that sees as well as one six feet long. There are hardly any yet. This one is a copy, and the man who made the first will want to know who made it.\n\nIt works as a Spyglass and fits in a coat pocket."
    },
    {
     "name": "The Transactions",
@@ -1102,7 +1102,7 @@
     "homelands": [],
     "living": false,
     "prices": [],
-    "text": "Each month, wherever letters can reach you, the DM tells you one piece of news from the learned world: a discovery, a quarrel, a death, an expedition or a rumor of what someone is working on. Some of it is wrong."
+    "text": "The *Philosophical Transactions*, printed in London since 1665, and the *Journal des sçavans*, printed in Paris since the same year, are the learned world's news, copied by hand into letters as far as Istanbul and Goa. News travels the other way too: what the Astronomical Bureau in Beijing has settled, and what the pilots of Surat have charted.\n\nEach month, wherever letters can reach you, the DM tells you one piece of news from the learned world: a discovery, a quarrel, a death, an expedition or a rumor of what someone is working on. Some of it is wrong."
    },
    {
     "name": "Weatherglass",
@@ -1125,7 +1125,7 @@
     "homelands": [],
     "living": false,
     "prices": [],
-    "text": "If you spend 1 minute reading the weatherglass, you know whether a storm is coming within the next 12 hours. It also tells you how high you've climbed, as Pascal's brother-in-law showed on the Puy de Dôme in 1648: you know your height above the sea to within a hundred feet."
+    "text": "A glass tube of quicksilver standing in a dish, after Torricelli, in a wooden case with a carrying strap. It's fragile, and poisonous when it breaks.\n\nIf you spend 1 minute reading the weatherglass, you know whether a storm is coming within the next 12 hours. It also tells you how high you've climbed, as Pascal's brother-in-law showed on the Puy de Dôme in 1648: you know your height above the sea to within a hundred feet."
    },
    {
     "name": "The Universal Instrument",
@@ -1156,7 +1156,7 @@
     "homelands": [],
     "living": false,
     "prices": [],
-    "text": "You gain these benefits while you carry the instrument:\n\n- You have Advantage on saving throws against spells and other magical effects.\n- The save DC of your Mechanism, and of every feature that uses your Mechanism's save DC, increases by 3.\n- You can study a creature, an object or a feature (Natural Philosophy) within 120 feet of yourself, and Measure is good to within a hundredth.\n- **Burning Glass.** In Bright Light, from the sun or from any strong light (a lens doesn't care where its light comes from), you can treat the instrument's glass as a lens that's part of the place: you can study it and set it off with Mechanism (Optics). Once you set it off, you can't do so again until you finish a Long Rest.\n- **One More Question.** When you use First Causes, you can ask a second question about the same thing without expending another use. Once you do, you can't do so again until you finish a Short or Long Rest."
+    "text": "A flat brass case that opens into a quadrant, an astrolabe, a level, a balance, a pendulum clock, a microscope and a burning glass, and folds back small enough for a coat pocket. The Royal Society and the Jesuits in Beijing each have a drawing of one, and each claims the idea. Who made this one is anyone's guess: the maker's mark is a single eye.\n\nYou gain these benefits while you carry the instrument:\n\n- You have Advantage on saving throws against spells and other magical effects. You've measured magic, and it's smaller than it looks.\n- The save DC of your Mechanism, and of every feature that uses your Mechanism's save DC, increases by 3.\n- You can study a creature, an object or a feature (Natural Philosophy) within 120 feet of yourself, and Measure is good to within a hundredth.\n- **Burning Glass.** In Bright Light, from the sun or from any strong light (a lens doesn't care where its light comes from), you can treat the instrument's glass as a lens that's part of the place: you can study it and set it off with Mechanism (Optics). Once you set it off, you can't do so again until you finish a Long Rest.\n- **One More Question.** When you use First Causes, you can ask a second question about the same thing without expending another use. Once you do, you can't do so again until you finish a Short or Long Rest."
    },
    {
     "name": "The Proven Piece",
@@ -1197,7 +1197,7 @@
     "homelands": [],
     "living": false,
     "prices": [],
-    "text": "You gain a bonus to attack and damage rolls made with this magic weapon, and to the save DC of your Mechanism and every feature that uses it, determined by the weapon's rarity. The bonus to that DC doesn't stack with the Universal Instrument's: use the higher. It never bursts, misfires or fouls, and any gunner who sees the proof mark treats you as a colleague."
+    "text": "A foundry proves each barrel with a double charge, and the ones that survive get the proof mark. This one was proved by someone who wrote down the result, adjusted the piece and proved it again, until there was nothing left to adjust.\n\nYou gain a bonus to attack and damage rolls made with this magic weapon, and to the save DC of your Mechanism and every feature that uses it, determined by the weapon's rarity. The bonus to that DC doesn't stack with the Universal Instrument's: use the higher. It never bursts, misfires or fouls, and any gunner who sees the proof mark treats you as a colleague."
    },
    {
     "name": "Instruments of the Subclasses",
@@ -1227,34 +1227,34 @@
      {
       "subclass": "Ballistician",
       "name": "Ballistician's Quadrant",
-      "text": "You can use Disabling Shot one more time before you finish a Long Rest. Set in a gun's muzzle, the quadrant tells you the elevation for any range you name, and where a shot at that elevation will fall."
+      "text": "You can use Disabling Shot one more time before you finish a Long Rest. Set in a gun's muzzle, the quadrant tells you the elevation for any range you name, and where a shot at that elevation will fall. It's Tartaglia's pattern, in brass, with the plumb line replaced by a hair from someone's head."
      },
      {
       "subclass": "Crowner",
       "name": "Crowner's Seal",
-      "text": "You can use Reconstruction on a place where something happened in the last 3 days, not only the last 24 hours. A body you press the seal to doesn't decay, and can't be moved without your knowing, until you lift the seal or 10 days pass."
+      "text": "You can use Reconstruction on a place where something happened in the last 3 days, not only the last 24 hours. A body you press the seal to doesn't decay, and can't be moved without your knowing, until you lift the seal or 10 days pass. It's a brass seal with the Crown's arms, or a magistrate's or a qadi's, worn flat on one side."
      },
      {
       "subclass": "Experimentalist",
       "name": "Cimento Glassware",
-      "text": "When Volatile would make one of your experiments go off badly, you can reroll the d6, and you must use the new roll. A Demonstration you stage with the glassware takes 10 minutes to set up, not 1 hour."
+      "text": "When Volatile would make one of your experiments go off badly, you can reroll the d6, and you must use the new roll. A Demonstration you stage with the glassware takes 10 minutes to set up, not 1 hour. It's a case of the Accademia del Cimento's blown glass: thermometers sealed with spirit, a hygrometer and globes so thin that nobody in Florence can make them now."
      },
      {
       "subclass": "Naturalist",
       "name": "Specimen Case",
-      "text": "You can have two remedies at a time (Specimen), and a remedy kept in the case doesn't spoil when you finish a Long Rest. Nothing put in the case decays while it's closed."
+      "text": "You can have two remedies at a time (Specimen), and a remedy kept in the case doesn't spoil when you finish a Long Rest. Nothing put in the case decays while it's closed. It's pear wood, lined with cork, with forty drawers labeled in three languages and a fourth that is your own shorthand."
      },
      {
       "subclass": "Navigator",
       "name": "Pilot's Rutter",
-      "text": "You can use Course Correction and Reading the Currents one more time between Long Rests. Every coast you have sailed is written in the rutter in your hand, with its marks, soundings and dangers, and whoever reads it can pilot that coast as if they had sailed it themselves."
+      "text": "You can use Course Correction and Reading the Currents one more time between Long Rests. Every coast you have sailed is written in the rutter in your hand, with its marks, soundings and dangers, and whoever reads it can pilot that coast as if they had sailed it themselves. It's a pilot's book of sailing directions as Portugal's pilots keep them, or an Arab *mu'allim*'s verses after Ibn Majid, or one of Fujian's needle-route books."
      }
     ],
     "pieces": [],
     "homelands": [],
     "living": false,
     "prices": [],
-    "text": "- **Ballistician's Quadrant (Ballistician).** You can use Disabling Shot one more time before you finish a Long Rest. Set in a gun's muzzle, the quadrant tells you the elevation for any range you name, and where a shot at that elevation will fall.\n- **Crowner's Seal (Crowner).** You can use Reconstruction on a place where something happened in the last 3 days, not only the last 24 hours. A body you press the seal to doesn't decay, and can't be moved without your knowing, until you lift the seal or 10 days pass.\n- **Cimento Glassware (Experimentalist).** When Volatile would make one of your experiments go off badly, you can reroll the d6, and you must use the new roll. A Demonstration you stage with the glassware takes 10 minutes to set up, not 1 hour.\n- **Specimen Case (Naturalist).** You can have two remedies at a time (Specimen), and a remedy kept in the case doesn't spoil when you finish a Long Rest. Nothing put in the case decays while it's closed.\n- **Pilot's Rutter (Navigator).** You can use Course Correction and Reading the Currents one more time between Long Rests. Every coast you have sailed is written in the rutter in your hand, with its marks, soundings and dangers, and whoever reads it can pilot that coast as if they had sailed it themselves."
+    "text": "Each of these is the instrument its owner would save from a fire.\n\n- **Ballistician's Quadrant (Ballistician).** You can use Disabling Shot one more time before you finish a Long Rest. Set in a gun's muzzle, the quadrant tells you the elevation for any range you name, and where a shot at that elevation will fall. It's Tartaglia's pattern, in brass, with the plumb line replaced by a hair from someone's head.\n- **Crowner's Seal (Crowner).** You can use Reconstruction on a place where something happened in the last 3 days, not only the last 24 hours. A body you press the seal to doesn't decay, and can't be moved without your knowing, until you lift the seal or 10 days pass. It's a brass seal with the Crown's arms, or a magistrate's or a qadi's, worn flat on one side.\n- **Cimento Glassware (Experimentalist).** When Volatile would make one of your experiments go off badly, you can reroll the d6, and you must use the new roll. A Demonstration you stage with the glassware takes 10 minutes to set up, not 1 hour. It's a case of the Accademia del Cimento's blown glass: thermometers sealed with spirit, a hygrometer and globes so thin that nobody in Florence can make them now.\n- **Specimen Case (Naturalist).** You can have two remedies at a time (Specimen), and a remedy kept in the case doesn't spoil when you finish a Long Rest. Nothing put in the case decays while it's closed. It's pear wood, lined with cork, with forty drawers labeled in three languages and a fourth that is your own shorthand.\n- **Pilot's Rutter (Navigator).** You can use Course Correction and Reading the Currents one more time between Long Rests. Every coast you have sailed is written in the rutter in your hand, with its marks, soundings and dangers, and whoever reads it can pilot that coast as if they had sailed it themselves. It's a pilot's book of sailing directions as Portugal's pilots keep them, or an Arab *mu'allim*'s verses after Ibn Majid, or one of Fujian's needle-route books."
    },
    {
     "name": "Magic Lantern",
@@ -1283,7 +1283,7 @@
     "homelands": [],
     "living": false,
     "prices": [],
-    "text": "As a Utilize action, you can make the lantern throw onto a wall or a sheet within 30 feet a moving picture of something you saw in the last 24 hours, as you saw it, for up to 1 minute. It shows only what could be seen; it shows nothing of what anyone thought. A jury, a patron or a learned society that watches it has Advantage on its checks to understand what happened, and you have Advantage on your Charisma checks to persuade it. Once you use the lantern, you can't do so again until the next dawn."
+    "text": "Christiaan Huygens drew the first one in 1659: a lamp, a lens and a picture painted on glass, thrown large on the wall of a dark room. Most are just that. This one paints its own glass.\n\nAs a Utilize action, you can make the lantern throw onto a wall or a sheet within 30 feet a moving picture of something you saw in the last 24 hours, as you saw it, for up to 1 minute. It shows only what could be seen; it shows nothing of what anyone thought. A jury, a patron or a learned society that watches it has Advantage on its checks to understand what happened, and you have Advantage on your Charisma checks to persuade it. Once you use the lantern, you can't do so again until the next dawn."
    },
    {
     "name": "Anagram Case",
@@ -1312,7 +1312,7 @@
     "homelands": [],
     "living": false,
     "prices": [],
-    "text": "A paper you seal in the case can't be read, altered or replaced, by any means, magic included, until you open it or die. When it's opened, the date and hour you sealed it show in the wax, and no one who sees the seal doubts them."
+    "text": "A brass tube with a wax seal at each end. The learned of 1668 stake their claim to a discovery before they can prove it by publishing it scrambled into an anagram, so that when the proof comes, no rival can say they found it first. The case settles the argument better.\n\nA paper you seal in the case can't be read, altered or replaced, by any means, magic included, until you open it or die. When it's opened, the date and hour you sealed it show in the wax, and no one who sees the seal doubts them."
    },
    {
     "name": "Doctor's Coat",
@@ -1343,7 +1343,7 @@
     "homelands": [],
     "living": false,
     "prices": [],
-    "text": "A long coat of close-woven cloth, cut for work, with deep pockets. Blood, filth and rain don't cling to it, and it takes the cut and color its wearer's discipline would choose: a physician's long gown for a Doctor, a buff coat for a Combat Medic, a long black wrap for a Plague Doctor, an unbleached, hand-stitched coat for a Hedge Witch, an oddly soothing plum-gray for a Neurologist, an apron for a Surgeon or a Chirurgeon, a weathered field coat for a Vitalist, and for an Immortalist, a color that won't settle, shifting with whichever energy last came out of them.\n\nYou gain these benefits while wearing the coat:\n\n- If you aren't wearing armor, your base Armor Class is 15 plus your Dexterity modifier.\n- You have Advantage on saving throws against spells and other magical effects, and you have Immunity to disease and to the Poisoned condition.\n- Your spell save DC and spell attack bonus each increase by 2.\n- **Attending.** Once on each of your turns, when you restore Hit Points to a creature with a Physician feature or spell, you can use your Diagnosis feature on a creature you can see within 30 feet of yourself as part of the same action, Bonus Action or Reaction."
+    "text": "A long coat of close-woven cloth, cut for work, with deep pockets. Blood, filth and rain don't cling to it, and it takes the cut and color its wearer's discipline would choose: a physician's long gown for a Doctor, a buff coat for a Combat Medic, a long black wrap for a Plague Doctor, an unbleached, hand-stitched coat for a Hedge Witch, an oddly soothing plum-gray for a Neurologist, an apron for a Surgeon or a Chirurgeon and a weathered field coat for a Vitalist. An Immortalist's coat is a color that won't settle, shifting with whichever energy last came out of its wearer.\n\nYou gain these benefits while wearing the coat:\n\n- If you aren't wearing armor, your base Armor Class is 15 plus your Dexterity modifier.\n- You have Advantage on saving throws against spells and other magical effects, and you have Immunity to disease and to the Poisoned condition.\n- Your spell save DC and spell attack bonus each increase by 2.\n- **Attending.** Once on each of your turns, when you restore Hit Points to a creature with a Physician feature or spell, you can use your Diagnosis feature on a creature you can see within 30 feet of yourself as part of the same action, Bonus Action or Reaction."
    },
    {
     "name": "Rod of the Doctor",
@@ -1374,7 +1374,7 @@
     "homelands": [],
     "living": false,
     "prices": [],
-    "text": "A plain rod of dark wood with a single serpent coiled around it. It can be wielded as a magic Mace that grants a +2 bonus to attack rolls and damage rolls made with it. While you hold it, you gain a +2 bonus to spell attack rolls, you can use it as a Spellcasting Focus for your Physician spells and it serves as a Healer's Kit that never runs out of uses.\n\n**Absorb Life.** While holding the rod, you can take a Reaction when another creature that isn't Hostile to you casts a spell that targets only you. The spell has no effect on you, and the rod gains a number of charges equal to the spell's level. If this brings the rod's charges above 50, the serpent wakes: the rod splits, every creature within 30 feet of you regains Hit Points equal to 4 times the number of charges above 50, and the rod is destroyed.\n\n**Spells.** The rod has 50 charges. While holding it, you can expend charges to cast one of the following spells from it, using your spell save DC and spellcasting ability: *Cure Wounds* (1 charge per spell level, up to 5), *Anaesthesia* (2 charges), *Lesser Restoration* (2 charges), *Mass Healing Word* (3 charges), *Revivify* (3 charges), *Death Ward* (4 charges), *Greater Restoration* (5 charges), *Mass Cure Wounds* (5 charges), *Raise Dead* (5 charges), *Defibrillation* (6 charges, cast as a level 6 spell), *Heal* (6 charges), or *Regenerate* (7 charges). Material components with a cost must still be provided.\n\nThe rod's charges won't do harm. When you cast *Defibrillation* from it, you can choose only the Start effect for each creature.\n\nYou can also cast the following from the rod without expending charges: *Detect Magic*, *Detect Poison and Disease*, *Guidance*, *Light*, *Mage Hand*, *Prestidigitation*, *Purify Food and Drink* and *Spare the Dying*.\n\n**Steady the Hand.** When you use your Healing Prowess feature, you can expend 1 charge instead of a Prowess Die. You can do this no more than once on each of your turns.\n\n**Regaining Charges.** The rod regains 4d6 + 2 expended charges daily at dawn. If you expend the last charge, roll 1d20. On a 20, the rod regains 1d12 + 1 charges.\n\n**Last Breath.** You can take a Magic action to snap the rod in two. The rod is destroyed and releases everything in it in a 30-foot Emanation originating from you. Each creature of your choice in the Emanation regains Hit Points equal to 6 times the number of charges the rod had, and each such creature that died within the last minute returns to life with those Hit Points instead. You then drop to 0 Hit Points and are Stable, and you can't regain Hit Points until you finish a Long Rest."
+    "text": "A plain rod of dark wood with a single serpent coiled around it. It can be wielded as a magic Mace that grants a +2 bonus to attack rolls and damage rolls made with it. While you hold it, you gain a +2 bonus to spell attack rolls, you can use it as a Spellcasting Focus for your Physician spells and it serves as a Healer's Kit that never runs out of uses.\n\n**Absorb Life.** While holding the rod, you can take a Reaction when another creature that isn't Hostile to you casts a spell that targets only you. The spell has no effect on you, and the rod gains a number of charges equal to the spell's level. If this brings the rod's charges above 50, the serpent wakes: the rod splits, every creature within 30 feet of you regains Hit Points equal to 4 times the number of charges above 50, and the rod is destroyed.\n\n**Spells.** The rod has 50 charges. While holding it, you can expend charges to cast one of the following spells from it, using your spell save DC and spellcasting ability: *Cure Wounds* (1 charge per spell level, up to 5), *Anaesthesia* (2 charges), *Lesser Restoration* (2 charges), *Mass Healing Word* (3 charges), *Revivify* (3 charges), *Death Ward* (4 charges), *Greater Restoration* (5 charges), *Mass Cure Wounds* (5 charges), *Raise Dead* (5 charges), *Defibrillation* (6 charges, cast as a level 6 spell), *Heal* (6 charges) or *Regenerate* (7 charges). Material components with a cost must still be provided.\n\nThe rod's charges won't do harm. When you cast *Defibrillation* from it, you can choose only the Start effect for each creature.\n\nYou can also cast the following from the rod without expending charges: *Detect Magic*, *Detect Poison and Disease*, *Guidance*, *Light*, *Mage Hand*, *Prestidigitation*, *Purify Food and Drink* and *Spare the Dying*.\n\n**Steady the Hand.** When you use your Healing Prowess feature, you can expend 1 charge instead of a Prowess Die. You can do this no more than once on each of your turns.\n\n**Regaining Charges.** The rod regains 4d6 + 2 expended charges daily at dawn. If you expend the last charge, roll 1d20. On a 20, the rod regains 1d12 + 1 charges.\n\n**Last Breath.** You can take a Magic action to snap the rod in two. The rod is destroyed and releases everything in it in a 30-foot Emanation originating from you. Each creature of your choice in the Emanation regains Hit Points equal to 6 times the number of charges the rod had, and each such creature that died within the last minute returns to life with those Hit Points instead. You then drop to 0 Hit Points and are Stable, and you can't regain Hit Points until you finish a Long Rest."
    },
    {
     "name": "The Ward",
@@ -1435,34 +1435,34 @@
      {
       "subclass": "Combat Medic",
       "name": "White-Fletched Quiver",
-      "text": "Once per Long Rest, when you make an Arrow of Healing, you can roll the Prowess Die twice and use either result. The quiver's arrows are fletched white, and soldiers of any army who see it know what you are before they know whose side you're on."
+      "text": "Once per Long Rest, when you make an Arrow of Healing, you can roll the Prowess Die twice and use either result. The quiver's arrows are fletched white, and soldiers of any army who see it know what you are before they know whose side you're on. It's buff leather, much mended, with names scratched inside the lid: the people its first owner carried off the field."
      },
      {
       "subclass": "Doctor",
       "name": "Pulsilogium",
-      "text": "You can use Stand Back one more time before you finish a Short or Long Rest. Hung by a patient's bed, the little pendulum keeps time with the patient's pulse, and while you're within a mile of it, you know if that pulse quickens, weakens or stops."
+      "text": "You can use Stand Back one more time before you finish a Short or Long Rest. Hung by a patient's bed, the little pendulum keeps time with the patient's pulse, and while you're within a mile of it, you know if that pulse quickens, weakens or stops. It's Santorio of Padua's pulse-clock, a lead bob on a silk cord measured against a scale. Lanternhall's copies are brass; a *hakim*'s is a knotted silk cord and a good ear."
      },
      {
       "subclass": "Hedge Witch",
       "name": "Witch Bottle",
-      "text": "Once per Long Rest, when a creature succeeds on its saving throw against your Ill Wish, you can make it fail instead. Buried under a threshold, the bottle wakes you if anyone crosses it meaning harm to the household, while you sleep within a mile of it."
+      "text": "Once per Long Rest, when a creature succeeds on its saving throw against your Ill Wish, you can make it fail instead. Buried under a threshold, the bottle wakes you if anyone crosses it meaning harm to the household, while you sleep within a mile of it. It's a stoneware jug with a bearded face, from the kilns at Frechen, filled with pins, hair and worse, as the English bury them. The countryside you learned in may use a gourd, a horn or a pot, and it works the same."
      },
      {
       "subclass": "Plague Doctor",
       "name": "Herbal Beak",
-      "text": "While you wear it, you have Advantage on saving throws against disease and against any effect you breathe in, such as a poison gas or *Stinking Cloud*, and you can name any herb, drug or poison by its smell."
+      "text": "While you wear it, you have Advantage on saving throws against disease and against any effect you breathe in, such as a poison gas or *Stinking Cloud*, and you can name any herb, drug or poison by its smell. It's the long beak, packed with camphor, rue and cloves. A plague-keeper who never wore the mask carries the same herbs in a cloth tied over the nose and mouth, and it works the same."
      },
      {
       "subclass": "Surgeon",
       "name": "Needle Case",
-      "text": "When you use Cut and Close, the creature you heal can be within 15 feet of you or of the target, rather than 10. With the case and an hour's work, you can couch a cataract, draw a splinter of iron from an eye or close a wound so finely that it leaves no scar."
+      "text": "When you use Cut and Close, the creature you heal can be within 15 feet of you or of the target, rather than 10. With the case and an hour's work, you can couch a cataract, draw a splinter of iron from an eye or close a wound so finely that it leaves no scar. It's a flat case of fine needles, lancets and a silver probe, the kit of the itinerant oculists who couch cataracts in market squares as the *Sushruta Samhita* taught."
      }
     ],
     "pieces": [],
     "homelands": [],
     "living": false,
     "prices": [],
-    "text": "- **White-Fletched Quiver (Combat Medic).** Once per Long Rest, when you make an Arrow of Healing, you can roll the Prowess Die twice and use either result. The quiver's arrows are fletched white, and soldiers of any army who see it know what you are before they know whose side you're on.\n- **Pulsilogium (Doctor).** You can use Stand Back one more time before you finish a Short or Long Rest. Hung by a patient's bed, the little pendulum keeps time with the patient's pulse, and while you're within a mile of it, you know if that pulse quickens, weakens or stops.\n- **Witch Bottle (Hedge Witch).** Once per Long Rest, when a creature succeeds on its saving throw against your Ill Wish, you can make it fail instead. Buried under a threshold, the bottle wakes you if anyone crosses it meaning harm to the household, while you sleep within a mile of it.\n- **Herbal Beak (Plague Doctor).** While you wear it, you have Advantage on saving throws against disease and against any effect you breathe in, such as a poison gas or *Stinking Cloud*, and you can name any herb, drug or poison by its smell.\n- **Needle Case (Surgeon).** When you use Cut and Close, the creature you heal can be within 15 feet of you or of the target, rather than 10. With the case and an hour's work, you can couch a cataract, draw a splinter of iron from an eye or close a wound so finely that it leaves no scar."
+    "text": "A Physician's first teacher usually leaves them something, and it's usually the thing the teacher reached for first.\n\n- **White-Fletched Quiver (Combat Medic).** Once per Long Rest, when you make an Arrow of Healing, you can roll the Prowess Die twice and use either result. The quiver's arrows are fletched white, and soldiers of any army who see it know what you are before they know whose side you're on. It's buff leather, much mended, with names scratched inside the lid: the people its first owner carried off the field.\n- **Pulsilogium (Doctor).** You can use Stand Back one more time before you finish a Short or Long Rest. Hung by a patient's bed, the little pendulum keeps time with the patient's pulse, and while you're within a mile of it, you know if that pulse quickens, weakens or stops. It's Santorio of Padua's pulse-clock, a lead bob on a silk cord measured against a scale. Lanternhall's copies are brass; a *hakim*'s is a knotted silk cord and a good ear.\n- **Witch Bottle (Hedge Witch).** Once per Long Rest, when a creature succeeds on its saving throw against your Ill Wish, you can make it fail instead. Buried under a threshold, the bottle wakes you if anyone crosses it meaning harm to the household, while you sleep within a mile of it. It's a stoneware jug with a bearded face, from the kilns at Frechen, filled with pins, hair and worse, as the English bury them. The countryside you learned in may use a gourd, a horn or a pot, and it works the same.\n- **Herbal Beak (Plague Doctor).** While you wear it, you have Advantage on saving throws against disease and against any effect you breathe in, such as a poison gas or *Stinking Cloud*, and you can name any herb, drug or poison by its smell. It's the long beak, packed with camphor, rue and cloves. A plague-keeper who never wore the mask carries the same herbs in a cloth tied over the nose and mouth, and it works the same.\n- **Needle Case (Surgeon).** When you use Cut and Close, the creature you heal can be within 15 feet of you or of the target, rather than 10. With the case and an hour's work, you can couch a cataract, draw a splinter of iron from an eye or close a wound so finely that it leaves no scar. It's a flat case of fine needles, lancets and a silver probe, the kit of the itinerant oculists who couch cataracts in market squares as the *Sushruta Samhita* taught."
    },
    {
     "name": "Atlas of Roads",
@@ -1658,7 +1658,7 @@
     "homelands": [],
     "living": false,
     "prices": [],
-    "text": "You gain a +3 bonus to attack and damage rolls made with this magic weapon. It's a Spellcasting Focus for your Revelator spells, and while you hold it, you gain a +3 bonus to spell attack rolls and to the saving throw DCs of your Revelator spells and features. This bonus doesn't stack with the Atlas of Roads or the Inked Wheel.\n\n**The Road's Shape.** The spear's shape gives it one property, by your pathway. Each pathway's line names a few of the shapes it has taken; yours can be another, from your own tradition.\n\n- **The Bridge: Sworn on the Shaft.** When a creature swears an oath or makes an agreement with its hand on the spear, you know at once if it knowingly breaks it, wherever it is on the same plane as you.\n- **The River of Life: Brine from the Tip.** Once per Long Rest, you can stir open water with the spear's point for 1 minute. The brine that drips from it makes land: a level island of earth or stone up to 20 feet across rises to the surface there and stays until the next dawn.\n- **The Mountain: Every Weapon.** As a Bonus Action, you can make the spear any Simple or Martial melee weapon, keeping its bonus, until you change it again, and you can use that weapon's mastery property while it holds the shape, even if you don't have the Weapon Mastery feature.\n- **The River of Death: The Ferry Pole.** Once per Long Rest, you can cast *Speak with Dead* without expending a spell slot, touching the body with the spear's foot.\n- **The Tree: The Horse-Staff.** Once per Long Rest, you can ride the spear as a shaman rides a horse-staff: for 10 minutes, while you hold it, you have a Fly Speed of 60 feet and can hover."
+    "text": "A walking spear, worn smooth where the hand rests. It has been carried down every road on the Wheel, and it never looks the same twice: when you attune to it, it takes the shape your pathway has in a tradition you know, and it keeps that shape until someone else attunes to it.\n\nYou gain a +3 bonus to attack and damage rolls made with this magic weapon. It's a Spellcasting Focus for your Revelator spells, and while you hold it, you gain a +3 bonus to spell attack rolls and to the saving throw DCs of your Revelator spells and features. This bonus doesn't stack with the Atlas of Roads or the Inked Wheel.\n\n**The Road's Shape.** The spear's shape gives it one property, by your pathway. Each pathway's line names a few of the shapes it has taken; yours can be another, from your own tradition.\n\n- **The Bridge: Sworn on the Shaft.** The polearm of Guan Yu, the god of loyalty and sworn oaths, whose image presides when sworn brothers take their vows; a spear marked with the arrow-shaped rune that bears the name of Tyr, the Norse god of law and oaths. When a creature swears an oath or makes an agreement with its hand on the spear, you know at once if it knowingly breaks it, wherever it is on the same plane as you.\n- **The River of Life: Brine from the Tip.** The Ame-no-nuboko, the jeweled spear Izanagi and Izanami stirred the sea with, whose dripping brine became the first island; the Areadbhair, the spear the sons of Tuireann fetched from Persia for Lugh's fine, kept with its head in a cauldron of water. Once per Long Rest, you can stir open water with the spear's point for 1 minute. The brine that drips from it makes land: a level island of earth or stone up to 20 feet across rises to the surface there and stays until the next dawn.\n- **The Mountain: Every Weapon.** The Vel, the spear the goddess Parvati gave her son Murugan; the spear of Athena, who sprang from her father's head armed. As a Bonus Action, you can make the spear any Simple or Martial melee weapon, keeping its bonus, until you change it again, and you can use that weapon's mastery property while it holds the shape, even if you don't have the Weapon Mastery feature.\n- **The River of Death: The Ferry Pole.** The forked *was*-scepter that Egypt's gods hold in the paintings of the tombs, where it looks after the dead; Charon's pole, which pushes the ferry across. Once per Long Rest, you can cast *Speak with Dead* without expending a spell slot, touching the body with the spear's foot.\n- **The Tree: The Horse-Staff.** The horse-headed staffs of the Buryat shamans, the *morin khorbo* that carry the shaman to the other world; Gungnir, the spear of Odin, who hung nine nights on the tree. Once per Long Rest, you can ride the spear as a shaman rides a horse-staff: for 10 minutes, while you hold it, you have a Fly Speed of 60 feet and can hover."
    },
    {
     "name": "Walker's Strides",
@@ -1780,7 +1780,7 @@
     ],
     "living": false,
     "prices": [],
-    "text": "While you hold it, you can cast *Elementalism* with it, and when you touch worked stone you know roughly how long ago it was set and whether magic shaped it; an Earth sorcerer's Stone-Reader reads the rest, when it was cut and what is hidden in it. A Circle of Shapers Druid can use it as a Druidic Focus.\n\n*Homeland:* Oceania."
+    "text": "A finger-length column of black basalt, six-sided the way Pohnpei's stone grows, and warm in the hand of anyone the stone knows. It is a piece that split in the quarrying and was never set in the city. A keeper of Nan Madol gives one to a student at the end of the first year of listening. None is ever taken from the walls, and anyone who knows Pohnpei would refuse one that claimed to come from them.\n\nWhile you hold it, you can cast *Elementalism* with it, and when you touch worked stone you know roughly how long ago it was set and whether magic shaped it; an Earth sorcerer's Stone-Reader reads the rest, when it was cut and what is hidden in it. A Circle of Shapers Druid can use it as a Druidic Focus.\n\n*Homeland:* Oceania."
    },
    {
     "name": "Origin Stones",
@@ -1856,7 +1856,7 @@
     "homelands": [],
     "living": false,
     "prices": [],
-    "text": "Once per Long Rest, you can break the seal (it reseals at dawn) to call an angel as Call an Angel does, at Rank 2 (the table's level 3–4 row), without expending a spell slot. It counts as your angel for that fight, under Call an Angel's one-angel limit. In addition, a letter you write and seal with the same wax reaches its addressee by the next dawn, wherever on the plane they are, if they're willing to receive it."
+    "text": "A letter folded in the old way, sealed with wax that never cracks. What's written inside is addressed to someone very high up, and nobody who has opened it has been able to read it.\n\nOnce per Long Rest, you can break the seal (it reseals at dawn) to call an angel as Call an Angel does, at Rank 2 (the table's level 3–4 row), without expending a spell slot. It counts as your angel for that fight, under Call an Angel's one-angel limit. In addition, a letter you write and seal with the same wax reaches its addressee by the next dawn, wherever on the plane they are, if they're willing to receive it."
    },
    {
     "name": "Mason's Square and Compasses",
@@ -1887,7 +1887,7 @@
     "homelands": [],
     "living": false,
     "prices": [],
-    "text": "While you hold them, you have one more use of your Figures, and you can measure any distance you can see to the inch. In addition, you can spend 10 minutes with them to lay out a building, a camp or a stretch of road, no more than 100 feet on a side, so that its lines are true: for 24 hours, the place can't be thin ground, and no creature can teleport into or out of it except to or from a space in one of its doorways. Once you do this, you can't do so again until the next dawn."
+    "text": "Brass, worn bright at the joint. Master masons own a pair, at the cathedral lodge in Strasbourg and on the mosques of Isfahan. Few know they do anything but measure.\n\nWhile you hold them, you have one more use of your Figures, and you can measure any distance you can see to the inch. In addition, you can spend 10 minutes with them to lay out a building, a camp or a stretch of road, no more than 100 feet on a side, so that its lines are true: for 24 hours, the place can't be thin ground, and no creature can teleport into or out of it except to or from a space in one of its doorways. Once you do this, you can't do so again until the next dawn."
    },
    {
     "name": "Lahore Astrolabe",
@@ -1918,7 +1918,7 @@
     ],
     "living": false,
     "prices": [],
-    "text": "In your hands, the astrolabe tells the hour by day or night, your latitude, the direction and rough distance of any city engraved on its plates (Mecca is always engraved), and the hours of prayer for the place you stand.\n\n*Homeland:* India."
+    "text": "Brass, its plates engraved for a dozen latitudes and a hundred cities, signed on the back by a family that has made them for four generations.\n\nIn your hands, the astrolabe tells the hour by day or night, your latitude, the direction and rough distance of any city engraved on its plates (Mecca is always engraved), and the hours of prayer for the place you stand. Any competent astronomer can do all this with an ordinary one, and a Geomancer does it with a plumb line and a map (The Plumb Line; Squaring the Map). This one does it in the dark, at sea, in a storm and without arithmetic, for anyone.\n\n*Homeland:* India."
    },
    {
     "name": "Mask of Manners",
@@ -1949,7 +1949,7 @@
     "homelands": [],
     "living": false,
     "prices": [],
-    "text": "The Hollowed's keepsake, one of the Counsellor's Keepsakes of the Disciplines (Counsellor, Keepsakes of the Disciplines). While you wear the mask (it lies against your face and can't be seen), your face shows whatever expression you choose, and you have Advantage on Charisma (Deception or Performance) checks to seem to feel something you don't."
+    "text": "The Hollowed's keepsake, one of the Counsellor's Keepsakes of the Disciplines (Counsellor, Keepsakes of the Disciplines). While you wear the mask (it lies against your face and can't be seen), your face shows whatever expression you choose, and you have Advantage on Charisma (Deception or Performance) checks to seem to feel something you don't. The Hollowed don't need it for that. They wear it so the people who love them don't see what's behind the face."
    },
    {
     "name": "Bonesaw",
@@ -1980,7 +1980,7 @@
     "homelands": [],
     "living": false,
     "prices": [],
-    "text": "The Chirurgeon's own instrument, and class gear by the rules in Introduction, Class gear. The Chirurgeon has the Bonesaw and not the Rod of the Doctor. The Rod is the Physician's usual class gear.\n\nThe saw is a magic Greatsword that grants a +2 bonus to attack rolls and damage rolls made with it. It is your Saw for every Physician feature, and you can use it as a Spellcasting Focus for your Physician spells.\n\n- **Serrated.** When you hit a creature with the saw, it bleeds: at the start of each of its turns, it takes 1d6 Slashing damage. The bleeding ends when the creature regains Hit Points, or when any creature within 5 feet of it takes a Utilize action to bind the wound; otherwise it runs until treated, even after the fight, when the creature takes the 1d6 once a minute instead. A creature can bleed from the saw only once at a time. Constructs and Undead don't bleed.\n- **Through the Bone.** When you use Amputation on a creature you hit with the saw, the creature makes its saving throw with Disadvantage, and two creatures can fail Amputation's saving throw before you need a Short or Long Rest to use it again.\n- **Rough Work.** When you reduce a creature to 0 Hit Points with the saw, you regain one expended Prowess Die. Once this property has restored a die, it can't do so again until you finish a Short or Long Rest."
+    "text": "For the Chirurgeon who has stopped pretending the saw is a last resort.\n\nThe Chirurgeon's own instrument, and its class gear (Introduction, Class gear). The Rod of the Doctor is the Physician's usual class gear; a Chirurgeon has the Bonesaw instead.\n\nThe saw is a magic Greatsword that grants a +2 bonus to attack rolls and damage rolls made with it. It is your Saw for every Physician feature, and you can use it as a Spellcasting Focus for your Physician spells.\n\n- **Serrated.** When you hit a creature with the saw, it bleeds: at the start of each of its turns, it takes 1d6 Slashing damage. The bleeding ends when the creature regains Hit Points, or when any creature within 5 feet of it takes a Utilize action to bind the wound; otherwise it runs until treated, even after the fight, when the creature takes the 1d6 once a minute instead. A creature can bleed from the saw only once at a time. Constructs and Undead don't bleed.\n- **Through the Bone.** When you use Amputation on a creature you hit with the saw, the creature makes its saving throw with Disadvantage, and two creatures can fail Amputation's saving throw before you need a Short or Long Rest to use it again.\n- **Rough Work.** When you reduce a creature to 0 Hit Points with the saw, you regain one expended Prowess Die. Once this property has restored a die, it can't do so again until you finish a Short or Long Rest."
    },
    {
     "name": "Rime Stone",
@@ -2227,7 +2227,7 @@
     "homelands": [],
     "living": false,
     "prices": [],
-    "text": "While you wear the torc, your allies always know where you stand with the Deep Ríastrad: it glows red while it lasts, and white when you're cooled. When you're cooled from the Deep Ríastrad, you regain Hit Points equal to your Barbarian level."
+    "text": "A twisted gold torc that's warm on cold mornings and hot to the touch when the ríastrad is near. In the old stories the hero-light stood up from the champion's head like a mast of blood; this is the polite version.\n\nWhile you wear the torc, your allies always know where you stand with the Deep Ríastrad: the torc glows red while the Deep Ríastrad lasts and white when you're cooled. When you're cooled from the Deep Ríastrad, you regain Hit Points equal to your Barbarian level. A village that holds a rider of the Hunt keeps its torc in the church or the headman's house, and gives it back as part of the bargain for the village's own taken."
    },
    {
     "name": "Green Mantle",
@@ -2258,7 +2258,7 @@
     "homelands": [],
     "living": false,
     "prices": [],
-    "text": "While you hold a creature by Hold a Friend and it's wrapped in the mantle, it has Advantage on saving throws against the Charmed and Frightened conditions. When you hold a creature through The Night Turns wrapped in the mantle, the night is won at midnight rather than at dawn (if you took hold after midnight, it's won at dawn as usual)."
+    "text": "*She wrapped him in her mantle green.* A plain green wool cloak, darned many times, that once covered a man the Hunt had taken, at the end of a long night.\n\nWhile you hold a creature by Hold a Friend and it's wrapped in the mantle, it has Advantage on saving throws against the Charmed and Frightened conditions. When you hold a creature through The Night Turns wrapped in the mantle, the night is won at midnight rather than at dawn (if you took hold after midnight, it's won at dawn as usual)."
    },
    {
     "name": "Fiddle of the Hill",
@@ -2289,7 +2289,7 @@
     "homelands": [],
     "living": false,
     "prices": [],
-    "text": "While you play the fiddle, the first thing you remember with Remembering after each Long Rest doesn't go on your tally, and you owe no Due for it, and creatures that hear it play for 1 minute or more have Disadvantage on saving throws against being Charmed by you. In addition, you can set the fiddle playing on its own for up to 1 hour: anyone who chooses to dance to it doesn't tire, and doesn't notice the time."
+    "text": "A fiddler in Shetland went under the hill to play for one night's dancing and came home to find a hundred years gone, and Mutapa's plateau tells of an mbira player at Dambarare who went in to play and hasn't come out. This is the fiddle, or one like it. Its strings are hair, and nobody asks whose.\n\nWhile you play the fiddle, the first thing you remember with Remembering after each Long Rest doesn't go on your tally, and you owe no Due for it, and creatures that hear it play for 1 minute or more have Disadvantage on saving throws against being Charmed by you. In addition, you can set the fiddle playing on its own for up to 1 hour: anyone who chooses to dance to it doesn't tire, and doesn't notice the time. Use with care. The fiddle doesn't."
    },
    {
     "name": "Adder Stone",
@@ -2320,7 +2320,7 @@
     "homelands": [],
     "living": false,
     "prices": [],
-    "text": "While you hold the stone to your eye (raising it takes a Bonus Action, and it keeps that hand busy), you see Hidden creatures within 60 feet of you in their true forms, through any illusion, glamour or shape-change, and you can see Hidden creatures within that range that have the Invisible condition. A Cleric of the Hidden Domain who looks through it at one of the Hidden naming a price also sees the catch in the bargain: the DM tells you, in a sentence, how it could be kept to the letter and still go against you, or that it has no catch."
+    "text": "A stone with a hole worn clean through it by water. Look through the hole and you see the Hidden, the good people of the Irish stories, as they are.\n\nWhile you hold the stone to your eye (raising it takes a Bonus Action, and it keeps that hand busy), you see Hidden creatures within 60 feet of you in their true forms, through any illusion, glamour or shape-change, and you can see Hidden creatures within that range that have the Invisible condition. A Cleric of the Hidden Domain who looks through it at one of the Hidden naming a price also sees the catch in the bargain: the DM tells you, in a sentence, how it could be kept to the letter and still go against you, or that it has no catch."
    },
    {
     "name": "Go-Between's Bottle",
@@ -2351,7 +2351,7 @@
     "homelands": [],
     "living": false,
     "prices": [],
-    "text": "You can spend 1 minute looking into the bottle to ask the Hidden a question about one creature or place you can see: the bottle shows you the answer as *Augury* would, or tells you whether the creature has been taken, swapped or struck sick by the Hidden, and by whom. Once used, the bottle can't be used again until the next dawn. If the bottle is ever smashed, everything it has shown you is forgotten."
+    "text": "A small blue glass bottle, stoppered with wax, of the kind Irish fairy doctors keep; in the Philippine islands the healer drops heated alum (*tawas*) into a basin of water and reads the shape it takes. The go-between looks into it to see what the Hidden want, and what's wrong with the child.\n\nYou can spend 1 minute looking into the bottle to ask the Hidden a question about one creature or place you can see: the bottle shows you the answer as *Augury* would, or tells you whether the creature has been taken, swapped or struck sick by the Hidden, and by whom. Once used, the bottle can't be used again until the next dawn. If the bottle is ever smashed, everything it has shown you is forgotten."
    },
    {
     "name": "Iron Bell",
@@ -2382,7 +2382,7 @@
     "homelands": [],
     "living": false,
     "prices": [],
-    "text": "As a Magic action, you can ring the bell. Until the end of your next turn, each Hidden creature of your choice within 60 feet of you that can hear it loses the Invisible condition, can't gain it, and can't teleport. You can ring it this way a number of times equal to your Proficiency Bonus, and you regain all uses when you finish a Long Rest. When you ring it this way at a door, it also tells you whether a Hidden creature has crossed that threshold since the last dawn."
+    "text": "A small iron handbell, the kind a sexton rings at a funeral or a monk at a temple gate. The Hidden hate the bells of every faith that rings them; this one hates them back.\n\nAs a Magic action, you can ring the bell. Until the end of your next turn, each Hidden creature of your choice within 60 feet of you that can hear it loses the Invisible condition, can't gain it and can't teleport. You can ring it this way a number of times equal to your Proficiency Bonus, and you regain all uses when you finish a Long Rest. When you ring it this way at a door, it also tells you whether a Hidden creature has crossed that threshold since the last dawn."
    },
    {
     "name": "Thunderstone",
@@ -2411,7 +2411,7 @@
     "homelands": [],
     "living": false,
     "prices": [],
-    "text": "Worn as an amulet, the arrowhead brings its wearer home: if the wearer is Taken, it has Advantage on the saving throws it repeats to find its way back. Dipped in water, it makes that water a cure: a creature that drinks it loses the Poisoned condition, and a creature the Hidden's magic made sick is cured of it. Once the arrowhead makes a cure, it can't do so again until the next dawn. A Mortal Hunter who carries one as a token also has Advantage on checks to track the creature it last shot with Sudden Shot."
+    "text": "A flint arrowhead or a stone blade turned up by a plow. In Britain it's an elf-arrow, the Hidden's own, and farmers keep them set in silver against the next one; across much of Europe it's a thunderstone, fallen with the lightning; on the Malay peninsula one turned up in the paddy is a *batu lintar*, a thunderbolt, and kept as carefully.\n\nWorn as an amulet, the arrowhead brings its wearer home: if the wearer is Taken, it has Advantage on the saving throws it repeats to find its way back. Dipped in water, it makes that water a cure: a creature that drinks it loses the Poisoned condition, and a creature the Hidden's magic made sick is cured of it. Once the arrowhead makes a cure, it can't do so again until the next dawn. A Mortal Hunter who carries one as a token also has Advantage on checks to track the creature it last shot with Sudden Shot."
    },
    {
     "name": "Bridle of Bells",
@@ -2442,7 +2442,7 @@
     "homelands": [],
     "living": false,
     "prices": [],
-    "text": "As a Magic action, you can shake the bridle to call a horse of the Hunt: it acts as the steed of *Phantom Steed* for 8 hours, except that it can run over water and through standing crops as if they were open ground, and it leaves no tracks. Once you call one, you can't do so again until the next dawn. Riders of the Hunt know the bells and leave you alone while you ride wearing them."
+    "text": "A bridle of plaited grass and silver bells. Shake it in the dark and something comes to be bridled.\n\nAs a Magic action, you can shake the bridle to call a horse of the Hunt: it acts as the steed of *Phantom Steed* for 8 hours, except that it can run over water and through standing crops as if they were open ground, and it leaves no tracks. Once you call one, you can't do so again until the next dawn. Riders of the Hunt know the bells and leave you alone while you ride wearing them."
    },
    {
     "name": "Cup from the Feast",
@@ -2473,7 +2473,7 @@
     "homelands": [],
     "living": false,
     "prices": [],
-    "text": "When you drink from the cup as you finish a Short Rest, you regain one expended use of Step into the Hidden, and you, and one creature who drinks from the cup with you, can't gain the Charmed condition until your next Long Rest. While the cup is unbroken in your household, the DM can grant the household a small piece of luck once a month. If it breaks, the luck runs out at once, and the DM decides what that costs: by default, the household's next month goes as badly as the luck went well (a lost cow, a spoiled harvest, a quarrel that won't mend)."
+    "text": "A painted glass cup, green and gold, snatched from a fairy feast by someone who ran. The household that keeps it prospers; if it breaks, the house falls.\n\nWhen you drink from the cup as you finish a Short Rest, you regain one expended use of Step into the Hidden, and you, and one creature who drinks from the cup with you, can't gain the Charmed condition until your next Long Rest. While the cup is unbroken in your household, the DM can grant the household a small piece of luck once a month. If it breaks, the luck runs out at once, and the DM decides what that costs: by default, the household's next month goes as badly as the luck went well (a lost cow, a spoiled harvest, a quarrel that won't mend)."
    }
   ],
   "weapons": [
@@ -2493,7 +2493,7 @@
      "Dagger",
      "Rapier"
     ],
-    "change": "a pocket pistol in the hilt, concealable as the hilt; one shot (see below)",
+    "change": "A pocket pistol in the hilt, concealable as the hilt; one shot (see below)",
     "cost": 150
    },
    {
@@ -2511,7 +2511,7 @@
     "counts_as": [
      "Shortsword"
     ],
-    "change": "strapped to the hand, which can hold nothing else: nothing can make you drop it while you're conscious, and strapping it on or off takes a Utilize action",
+    "change": "Strapped to the hand, which can hold nothing else: nothing can make you drop it while you're conscious, and strapping it on or off takes a Utilize action",
     "cost": 10
    },
    {
@@ -2520,7 +2520,7 @@
     "counts_as": [
      "Hand Crossbow"
     ],
-    "change": "a screw-barrel flintlock; fires Firearm Bullets; loud (audible for 300 feet); concealable in a pocket or a muff",
+    "change": "A screw-barrel flintlock; fires Firearm Bullets; loud (audible for 300 feet); concealable in a pocket or a muff",
     "cost": 75
    },
    {
@@ -2529,7 +2529,7 @@
     "counts_as": [
      "Hand Crossbow"
     ],
-    "change": "a short one, cut down for the coat; Bludgeoning; quiet (heard no farther than 30 feet); fires lead balls or pebbles (use Sling Bullets); can knock a creature out (see below)",
+    "change": "A short one, cut down for the coat; Bludgeoning; quiet (heard no farther than 30 feet); fires lead balls or pebbles (use Sling Bullets); can knock a creature out (see below)",
     "cost": 75
    },
    {
@@ -2538,7 +2538,7 @@
     "counts_as": [
      "Rapier"
     ],
-    "change": "concealable as a walking stick",
+    "change": "Concealable as a walking stick",
     "cost": 50
    }
   ],

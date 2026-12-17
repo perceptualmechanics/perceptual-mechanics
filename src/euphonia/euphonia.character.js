@@ -2244,7 +2244,7 @@ export function character(book, state) {
     const k = kindChoices.find(c => c.key === (f.key ?? `${f.class} ${f.level} ${f.name}`));
     if (!k) return f.text;
     const kept = f.text.split('\n').filter(l => !k.offered.some(o => l.trimStart().startsWith(`- *${o} `) || l.startsWith(`> **${o}.`) || l.startsWith(`| ${o} |`))).join('\n');
-    return k.chosen ? kept.replace(/(^|[.!]\s+)When you finish a Long Rest, choose one of your \w+: (\w)/, (m, lead, c) => lead + c.toUpperCase()) : kept;
+    return k.chosen ? kept.replace(/(^|[.!]\*?\s+)When you finish a Long Rest, choose one of your \w+: (\w)/, (m, lead, c) => lead + c.toUpperCase()) : kept;
   };
   const holds = condition => !condition || (/^Heavy armor$/.test(condition) ? worn?.category !== 'Heavy' : /^armor or wielding a Shield$/.test(condition) ? !worn && !shield : false);
   // A clause for one option of a lasting choice ("*Lioness:* you have a

@@ -4229,3 +4229,19 @@ fixed now fail the book's build if they return. Pages: The Classes 253 to
 255, The Player's Book 104 to 105, The DM's Book 41 to 40, Life on the Border
 91 to 90, The Venice Job 23 to 22, The Night the Hunt Came 26 to 25, A First
 Look 51 to 52; every PDF changed on Drive. Browser tests: 844 passed.
+
+### 7.15.6 — Euphonia 0.1.8
+
+**Euphonia 0.1.8 (release-2026-12-17b): the voice pass.** Every book's
+bracketed placeholder flavor is now finished prose, in the books' own voice,
+and the site, which withheld anything bracketed, now shows it. Italics
+come only from what the master marks: the builder had set every opening
+paragraph but the last in italics by position, which italicized ordinary
+introductions once the vignettes became prose. The Welcome's tagline is italic
+on the front door too. Two readers followed the new wording: the map's
+Dutch-held ports in India, and the Physician's Conduit, whose chosen energy
+lost its five resistances on the sheet when an italic line came to stand
+before it (the builder gate caught it). Pages: The Classes 255 to 283, The
+Player's Book 105 to 109, The World 159 to 163, Life on the Border 90 to 93,
+The DM's Book 40 to 41, A First Look 52 to 56; every PDF changed on Drive.
+Browser tests: 844 passed.

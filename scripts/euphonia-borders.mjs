@@ -48,7 +48,7 @@ export const CORRECTIONS = [
     region: 'West and Central Africa', because: ['Cape Coast Castle'] },
   // Kochi, Cannanore and Nagapattinam: the gazetteer has only the first, so
   // the book's sentence is taken as it reads, every port south of Goa.
-  { row: 'Portuguese Colonies', within: { country: 'India', southOf: { name: 'Panaji', country: 'India' } }, to: 'Dutch Republic', region: 'India', because: ['The Dutch have the Portuguese ports in the south'] },
+  { row: 'Portuguese Colonies', within: { country: 'India', southOf: { name: 'Panaji', country: 'India' } }, to: 'Dutch Republic', region: 'India', because: ['The Dutch hold the old Portuguese ports in the south'] },
   // Dunkirk, England's one part in France, which the gazetteer doesn't have.
   { row: 'Kingdom of England', within: { country: 'France' }, to: 'Kingdom of France',
     source: { title: 'Dunkirk: sold by Charles II to France, 1662', url: 'https://en.wikipedia.org/wiki/Dunkirk' } },

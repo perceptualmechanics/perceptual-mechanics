@@ -1,9 +1,9 @@
 {
  "provenance": {
   "source": "Euphonia.md",
-  "sha256": "1eb8195e88fade4c6374fe8846885f4b40238accaa807f418ab052412508bc27",
-  "tag": "release-2026-12-17",
-  "commit": "2f12f9c2ab00c3dfb37900109d9bdcefd7b3fe51",
+  "sha256": "969f7e49ddb3a616a82074fa6d6ee5248587d6124bc024e9f317f3206b336ead",
+  "tag": "release-2026-12-17b",
+  "commit": "885ffe25b5a009a5acaf8742425997a9adb02cfa",
   "exporter": "class-kit/site_export.py",
   "exporter_version": 49,
   "rules": {
@@ -37,7 +37,7 @@
    "kind": "Espionage",
    "where": "The courts of Europe, and Mutapa's service in them",
    "read_with": "Powers and Factions; in *The World*, The State of the World, Europe, and Mutapa and the Indian Ocean",
-   "summary": "**The pitch.** In 1668 every ministry of magic in Europe has learned two things: it is behind Mutapa, and Spain has Mutapa's metal in the Chocó (see *The Player's Book*, The World in 1668). The Great Game is the espionage that follows, played with licenses, portraits and shewstones by the spymasters who are this setting's secret heroes, and the party is one of their crews.",
+   "summary": "**The pitch.** In 1668 every ministry of magic in Europe has learned two things: it is behind Mutapa, and Spain has Mutapa's metal in the Chocó (see *The Player's Book*, The World in 1668). The Great Game is the espionage that follows. It is played with licenses, portraits and shewstones by the spymasters who are this setting's secret heroes, and the party is one of their crews.",
    "ready": "",
    "hooks": [
     "A court painter has finished a miniature of the young King of Spain for the Emperor's court, and Louis's ambassador wants a look at it before it reaches Vienna.",
@@ -58,7 +58,7 @@
    "kind": "Heist, and a delve",
    "where": "Venice, then Toledo",
    "read_with": "Europe",
-   "summary": "**The pitch.** The Republic of Venice is about to sell the most wanted document in Europe, and a crew can be paid to take it before the sale. Venice is losing Candia in the twenty-first year of the siege and will sell anything it has, and a desperate state with the best scryers and cipher clerks in Europe makes mistakes. The city is the whole dungeon: canals, rooftops, palaces and archives, a population that informs on itself and a fair where everyone is masked, which helps a burglar and hurts a scryer. The default date is the Sensa, the Ascension fair of May 1668, when the Doge weds the sea and the masks come out; for Carnival, run it in the winter of 1669. Its roof-runner is Zanetta Bon, a Danae of the Crossing, who folds space to cross a canal at a step (*The World*, The State of the World, Europe, Places, Venice).",
+   "summary": "**The pitch.** The Republic of Venice is about to sell the most wanted document in Europe, and a crew can be paid to take it before the sale. Venice is losing Candia in the twenty-first year of the siege and will sell anything it has, and a desperate state with the best scryers and cipher clerks in Europe makes mistakes. The city is the whole dungeon: canals, rooftops, palaces and archives, a population that informs on itself and a fair where everyone is masked, which helps a burglar and hurts a scryer. The default date is the Sensa, the Ascension fair of May 1668, when the Doge weds the sea and the masks come out; for Carnival, run it in the winter of 1669. The city's roof-runner is Zanetta Bon, a Danae of the Crossing, who folds space to cross a canal at a step (*The World*, The State of the World, Europe, Places, Venice).",
    "ready": "**Ready to run.** *Euphonia: The Venice Job* is the heist's opening night as a one-shot, with five level 3 characters ready to play.",
    "hooks": [
     "The Ten are selling their scryers' report by sealed bid on the last night of the Sensa fair; the French bidder has debts and bravos; the Spanish one hires a crew.",
@@ -77,7 +77,7 @@
    "kind": "Court intrigue",
    "where": "The courts of Europe, and Edirne, Isfahan and Delhi",
    "read_with": "Powers and Factions; Europe; *The Classes*, Courtier",
-   "summary": "**The pitch.** In the Great Game a crew works for a spymaster from the back stair; in the Season the characters walk in by the front door. They are the favorites, envoys, wits and duelists of the courts, and the prize is the room. Spring 1668: the ministries of magic have run the numbers on Mutapa's platinum, found themselves behind and will reward anyone who helps them catch up. All the courts license magic, so a license is a favor, and a favor is leverage. The minister who can enter a name in the register can strike it out again. The season moves from capital to capital, and the party moves with it. Underneath are the 2024 rules a table already knows, and one line on the sheet.",
+   "summary": "**The pitch.** In the Great Game a crew works for a spymaster from the back stair; in the Season the characters walk in by the front door. They are the favorites, envoys, wits and duelists of the courts, and the prize is the room. It is spring 1668. The ministries of magic have run the numbers on Mutapa's platinum and found themselves behind, and they will reward anyone who helps them catch up. All the courts license magic, so a license is a favor, and a favor is leverage. The minister who can enter a name in the register can strike it out again. The season moves from capital to capital, and the party moves with it. Underneath are the 2024 rules a table already knows, and one line on the sheet.",
    "ready": "",
    "hooks": [
     "Geneviève de Lanthenay has entered a character's license, and the clerk who wrote it in was arrested the next morning for taking bribes. The ministry means to check each license he entered.",
@@ -106,6 +106,7 @@
    "regions": [
     "Europe",
     "Mutapa and the Indian Ocean",
+    "The Ottomans, Persia and the Horn",
     "West and Central Africa",
     "East and Southeast Asia",
     "The Americas"
@@ -116,7 +117,7 @@
    "kind": "Dungeon crawl",
    "where": "China under the new Qing",
    "read_with": "East and Southeast Asia",
-   "summary": "A campaign of delves through China's royal dead. A party starts in a minor Ming prince's sealed tomb, in a valley the Qing ignore, and years later ends in the First Emperor's, with its rivers of mercury and its crossbows set for intruders. Between lie the tombs the DM builds: the Han and Tang dead with their tomb-quelling beasts, the alchemists' graves full of cinnabar.",
+   "summary": "The Tomb Road is a campaign of delves through China's royal dead. A party starts in a minor Ming prince's sealed tomb, in a valley the Qing ignore, and years later ends in the First Emperor's, with its rivers of mercury and its crossbows set for intruders. Between lie the tombs you build: the Han and Tang dead with their tomb-quelling beasts, the alchemists' graves full of cinnabar.",
    "ready": "",
    "hooks": [
     "A county magistrate has found a sealed door in a quarry and wants it opened, inventoried and closed again before his superior hears of it.",
@@ -133,7 +134,7 @@
    "kind": "War",
    "where": "The Andes and the Chocó",
    "read_with": "The Americas",
-   "summary": "**The pitch.** The conquest never finished. A century after the huacas, the Andes' holy beings, rose, the Sapa Inca rules from Cusco again, Spain holds the coast and the silver mountain, and the line between them runs across the roof of the world. This is the war the rest of the world is about to join: whoever breaks the Andean siege, or robs Spain while it's pinned, decides who gets the metals that are turning the balance of magic. A three-sided war: the Inca, the Spanish and the people profiting off both. At stake: silver, mercury, guano, cinchona, the platina in the Chocó's rivers and the huacas that rose. It's the book's grittiest setting: Andeans defending their home, or amoral soldiers of fortune in the *Wages of Fear* vein. The Inca aren't simply the good side: their state was itself an empire built on conquest, and the Cañari and Chachapoya fought beside Spain against it.",
+   "summary": "**The pitch.** The conquest never finished. A century after the huacas, the Andes' holy beings, rose, the Sapa Inca rules from Cusco again, Spain holds the coast and the silver mountain, and the line between them runs across the roof of the world. This is the war the rest of the world is about to join: whoever breaks the Andean siege, or robs Spain while it's pinned, decides who gets the metals that are turning the balance of magic. The war has three sides: the Inca, the Spanish and the people profiting off both. At stake are silver, mercury, guano, cinchona, the platina in the Chocó's rivers and the huacas that rose. It's the grittiest of the seven games: the party is Andeans defending their home, or amoral soldiers of fortune in the *Wages of Fear* vein. The Inca aren't simply the good side. Their state was itself an empire built on conquest, and the Cañari and Chachapoya fought beside Spain against it.",
    "ready": "",
    "hooks": [
     "The keepers of Pariacaca say the mountain will close the pass to Spain for a season, if someone brings back what the extirpators carried off to Lima.",

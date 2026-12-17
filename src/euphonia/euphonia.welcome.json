@@ -1,9 +1,9 @@
 {
  "provenance": {
   "source": "Euphonia.md",
-  "sha256": "1eb8195e88fade4c6374fe8846885f4b40238accaa807f418ab052412508bc27",
-  "tag": "release-2026-12-17",
-  "commit": "2f12f9c2ab00c3dfb37900109d9bdcefd7b3fe51",
+  "sha256": "969f7e49ddb3a616a82074fa6d6ee5248587d6124bc024e9f317f3206b336ead",
+  "tag": "release-2026-12-17b",
+  "commit": "885ffe25b5a009a5acaf8742425997a9adb02cfa",
   "exporter": "class-kit/site_export.py",
   "exporter_version": 49,
   "rules": {
@@ -33,7 +33,7 @@
  "withheld": [],
  "data": {
   "opening": [
-   "Euphonia is a fantasy roleplaying setting for the 2024 fifth-edition rules: our own world in the year 1668, where magic is real, history keeps its shape, and the African empire of Mutapa never fell.",
+   "*Euphonia is a fantasy roleplaying setting for the 2024 fifth-edition rules: our own world in the year 1668, where magic is real, history keeps its shape, and the African empire of Mutapa never fell.*",
    "In the year 1668, the world has never been more open. The Ottomans, the crowned heads of Europe, Qing China and the rising empire of Mutapa vie with each other for dominance and victory in the great game of politics. A bloody war of resources in South America is about to explode across the continent, as the nations of North America keep a wary eye on the European colonies along their Atlantic shore.",
    "The winds of change are blowing full force. The old hierarchies of magic and faith have been challenged by natural philosophers and thinkers who don't bother with spells. The Wild Hunt of all peoples beats at the frontiers, raiding and stealing people for unknown purposes. Buried underneath the new neighborhoods of booming cities are old tombs, catacombs filled with threats and the promise of the lost treasures of a thousand ancient empires. Wealth beyond imagining could be yours, as could the ruin of nations."
   ],
@@ -46,7 +46,7 @@
   ],
   "building": "**Building on Euphonia.** What the books only sketch is open for anyone to build on. The brief for developers, and what each chapter leaves open, is *The Developer's Bible*. These books are scaffolding: they set the frame and mark where the real thing will be built, and the prose is written to be replaced, best of all by writers who know a region from the inside.",
   "moment": {
-   "text": "**The lamp in the kitchen.** In Vienna a lamp that lights itself is a countess's toy, until she tires of it and it goes downstairs: Regina Mayrhofer, cook to a countess on the Herrengasse, works late under one now and swears by it. It dims a little every month, and the polite foreign tinker who comes to set it right asks a great many friendly questions about the house. What the ministries have just worked out about that lamp is the Mark of 1668, and what the tinker does with his questions is the Mutapan Agent background, in Characters.",
+   "text": "**The lamp in the kitchen.** In Vienna a lamp that lights itself is a countess's toy, until she tires of it and it goes downstairs: Regina Mayrhofer, cook to a countess on the Herrengasse, works late under one now and swears by it. It dims a little every month, and the polite foreign tinker who comes to set it right asks a great many friendly questions about the house. What the ministries have just worked out about that lamp is the Mark of 1668 (The World in 1668, The Mark). What the tinker does with his questions is the Mutapan Agent background, in Characters.",
    "where": "The Player's Book, Life in 1668, The Day"
   },
   "where": "The Player's Book, Welcome to Euphonia"

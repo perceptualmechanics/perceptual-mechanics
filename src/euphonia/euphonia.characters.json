@@ -1,9 +1,9 @@
 {
  "provenance": {
   "source": "Euphonia.md",
-  "sha256": "1eb8195e88fade4c6374fe8846885f4b40238accaa807f418ab052412508bc27",
-  "tag": "release-2026-12-17",
-  "commit": "2f12f9c2ab00c3dfb37900109d9bdcefd7b3fe51",
+  "sha256": "969f7e49ddb3a616a82074fa6d6ee5248587d6124bc024e9f317f3206b336ead",
+  "tag": "release-2026-12-17b",
+  "commit": "885ffe25b5a009a5acaf8742425997a9adb02cfa",
   "exporter": "class-kit/site_export.py",
   "exporter_version": 49,
   "rules": {
@@ -66,7 +66,7 @@
     ],
     "tool": "Navigator's Tools",
     "equipment": "Choose A or B: (A) Navigator's Tools, Traveler's Clothes, Ink, Ink Pen, 10 sheets of Parchment, Lamp, Pouch, 10 GP; or (B) 50 GP",
-    "about": "You kept a company's books at a factory, as a trading post is called, and learned that a company is a state that happens to float: it makes treaties, builds forts and keeps an army. You've dealt with kings, sultans and pirates and dropped each when the books said so, and you know what a Mutapan lamp fetches in three currencies. The house may as easily have been a Gujarati one in Surat or a Swahili one in Mombasa as the VOC; a factory's books read the same in any script. Counsellors (the Factor), Rogues and Wizards on company contracts come from here.",
+    "about": "You kept a company's books at a factory, as a trading post is called, and learned that a company is a state that happens to float: it makes treaties, builds forts and keeps an army. You've dealt with kings, sultans and pirates and dropped each when the books said so, and you know what a Mutapan lamp fetches in three currencies. The house may as easily have been a Gujarati one in Surat or a Swahili one in Mombasa as the VOC, because a factory's books read the same in any script. Counsellors (the Factor above all), Rogues and Wizards on company contracts come from here.",
     "door": "Any company's factory or counting house in a port opens its books to you and finds you a bed.",
     "debt": "Your old employers want you back, and a rival company's factor keeps a file on you."
    },
@@ -102,7 +102,7 @@
     ],
     "tool": "Herbalism Kit",
     "equipment": "Choose A or B: (A) Herbalism Kit, Healer's Kit, Quarterstaff, Book (charms and receipts), Traveler's Clothes, 10 Candles, Pouch, 12 GP; or (B) 50 GP",
-    "about": "From the back room of a family business you healed, found lost things and charmed warts and cattle, because somebody had to. England calls your kind cunning folk; New Spain says curandero, and Kongo nganga. Many of your kind read, and you do; in England the law has let unlicensed herb-knowers treat external complaints since 1542. Your magic is Lanternhall's, without its protection: when a healer tells a court her skill came from the fairies, the court writes down the Devil. Your clients live at the edge, so you know the border too (the Hidden Domain, in *Life on the Border*). Druids, Clerics and Physicians who skipped the hospital come from here; the Physician's Hedge Witch is the model.",
+    "about": "From the back room of a family business you healed, found lost things and charmed warts and cattle, because somebody had to. England calls your kind cunning folk, New Spain says *curandero* and Kongo says *nganga*. Many of your kind read, and you do. In England the law has let unlicensed herb-knowers treat external complaints since 1542. Your magic is Lanternhall's, without its protection: when a healer tells a court her skill came from the fairies, the court writes down the Devil. Your clients live at the edge, so you know the border too (the Hidden Domain, in *Life on the Border*). Druids, Clerics and Physicians who skipped the hospital come from here, and the Physician's Hedge Witch is the model.",
     "door": "Your network knows who's safe and who's informing in any district, and hides its own.",
     "debt": "You practiced for years without a license, and someone can prove it."
    },
@@ -126,7 +126,7 @@
     },
     "tool": "Calligrapher's Supplies",
     "equipment": "Choose A or B: (A) Calligrapher's Supplies, Book (your school's), 8 sheets of Parchment, Robe, Lamp, Oil, Quarterstaff, 12 GP; or (B) 50 GP",
-    "about": "Choose the institution. The Society of Jesus runs hundreds of colleges on one printed curriculum, the *Ratio Studiorum* of 1599. A seminary made you a priest's assistant who can argue a point. A madrasa in Bukhara, Cairo or Timbuktu taught you the science of letters alongside the law. A university or an academy made you a natural philosopher's apprentice, and the Children of the Emerald Tablet who taught you now count you an enemy. Whichever it was, you read three languages and dispute in one, and the Republic of Letters wants your correspondence. Wizards, Clerics, Natural Philosophers, Counsellors and Physicians are schooled this way.",
+    "about": "Choose the institution. The Society of Jesus runs hundreds of colleges on one printed curriculum, the *Ratio Studiorum* of 1599. A seminary made you a priest's assistant who can argue a point. A madrasa in Bukhara, Cairo or Timbuktu taught you the science of letters alongside the law. A university or an academy made you a natural philosopher's apprentice, and the Children of the Emerald Tablet who taught you now count you an enemy. Whichever it was, you read three languages and dispute in one, and the Republic of Letters wants your correspondence. Wizards, Clerics, Natural Philosophers, Counsellors and Physicians come from the schools.",
     "door": "Your letters get answered across a war, and any college of your order gives you a room and a library.",
     "debt": "Your school's masters (the Society of Jesus, a bishop, a madrasa's teachers or a university's chair) want your loyalty, and expect to read your letters before you send them."
    },
@@ -144,7 +144,7 @@
     ],
     "tool": "Tinker's Tools",
     "equipment": "Choose A or B: (A) Tinker's Tools; or (B) 50 GP",
-    "about": "You work abroad for Mutapa, under the cover it gives its people: a Mhizha taught you to retune curiosities (Mutapan Curiosities, below). Mutapan lamps in Viennese drawing rooms drift, so a quiet technician with Tinker's Tools enters any great house in Europe and is thanked for it. What you carry home is what you saw. Mutapa's spymaster is brilliant and badly resourced, and her service runs on people like you. You may be a Shona clerk of the House of the Bird (Mutapa's bank), a Khoekhoe go-between from Hoerikwaggo, Mutapa's town under Table Mountain, a diamond buyer at Golconda who asks very quietly after the blue stones (Golconda's rarest diamonds), or a foreigner recruited at Sofala; loyal, bought or both. Mhizha, Counsellors and Rogues come this way.",
+    "about": "You work abroad for Mutapa, under the cover it gives its people. A Mhizha taught you to retune curiosities (Mutapan Curiosities, below), and Mutapan lamps in Viennese drawing rooms drift, so a quiet technician with Tinker's Tools enters any great house in Europe and is thanked for it. What you carry home is what you saw. Mutapa's spymaster is brilliant and badly resourced, and her service runs on people like you. You may be a Shona clerk of the House of the Bird, Mutapa's bank; a Khoekhoe go-between from Hoerikwaggo, Mutapa's town under Table Mountain; a diamond buyer at Golconda who asks very quietly after the blue stones, its rarest diamonds; or a foreigner recruited at Sofala. You may be loyal, bought or both. Mhizha, Counsellors and Rogues come this way.",
     "door": "Any house that owns a curiosity lets you in to retune it, and thanks you.",
     "debt": "Mutapa's spymaster expects a report."
    },
@@ -180,7 +180,7 @@
     ],
     "tool": "Carpenter's Tools",
     "equipment": "Choose A or B: (A) Spear, Shortsword, Carpenter's Tools, Leather Armor, Shovel, Healer's Kit, Traveler's Clothes, Bedroll, 11 GP; or (B) 50 GP",
-    "about": "You were in the Empire's war of 1618 to 1648, when every crown in Europe fought over German ground and the war fed on the villages it crossed. You fought at Breitenfeld or Lützen, or were a child the army took along, and the peace sent you home to find no home. Your trade is the one the war taught: drill by numbers, dig in, build the palisade, keep the men fed. If you're young for it, you learned it in Portugal's war, on Candia's walls or on the Andean front, on either side of it. Fighters above all, Battle Masters (*Player's Handbook*) in particular; Barbarians who found the rage in a breach; Clerics who buried too many; the Natural Philosopher who learned ballistics from a gunner.",
+    "about": "You were in the Empire's war of 1618 to 1648, when every crown in Europe fought over German ground and the war fed on the villages it crossed. You fought at Breitenfeld or Lützen, or you were a child the army took along, and the peace sent you home to find no home. Your trade is the one the war taught: drill by numbers, dig in, build the palisade, keep the men fed. If you're young for it, you learned the same trade in Portugal's war, on Candia's walls or on the Andean front, on either side of it. Fighters come from here above all, Battle Masters (*Player's Handbook*) in particular, and so do Barbarians who found the rage in a breach, Clerics who buried too many and the Natural Philosopher who learned ballistics from a gunner.",
     "door": "Any mercenary colonel's camp feeds you, and most will hire you.",
     "debt": "The Agitators think you owe the villages the war ate, and they've come to collect."
    },
@@ -198,7 +198,7 @@
     ],
     "tool": "Smith's Tools",
     "equipment": "Choose A or B: (A) Smith's Tools, Sling, 20 Sling Bullets, Dagger, Hunting Trap, 10 Iron Spikes, Hooded Lantern, Oil, Traveler's Clothes, Pouch of salt (1 CP), 14 GP; or (B) 50 GP",
-    "about": "You grew up where the Hidden come over. The village ironed and salted its doors every night of the dark half; the smith was the most important person in it, and you were her hand. You know the tide by the moon, which fields nobody plows and why the fiddler who came home last spring is a hundred years out of date. You sleep light: you were indoors before the last open night because you heard it coming. You may have grown up on the world's side of the border or, rarely, the Hidden's (*Life on the Border*), and your country's name for the Hidden is in *The World*, The State of the World. In the courts, you notice when the iron is missing from the doorframe.",
+    "about": "You grew up where the Hidden come over. The village ironed and salted its doors every night of the dark half, the smith was the most important person in it and you were her hand. You know the tide by the moon, which fields nobody plows and why the fiddler who came home last spring is a hundred years out of date. You sleep light: you were indoors before the last open night because you heard it coming. You may have grown up on the world's side of the border or, rarely, on the Hidden's (*Life on the Border*), and your country's name for the Hidden is in *The World*, The State of the World. In the courts, you are the one who notices that the iron is missing from the doorframe. Rangers come from these villages, the Hidden Killer above all, and so do the Faebreaker Barbarian and the Cleric of the Hidden Domain (all in *Life on the Border*).",
     "door": "Any border village takes you in and asks you to look at its doors.",
     "debt": "Somebody you knew was taken, and nobody has brought them back."
    },
@@ -216,7 +216,7 @@
     ],
     "tool": "Choose one kind of Musical Instrument",
     "equipment": "Choose A or B: (A) Musical Instrument (same as above), Traveler's Clothes, Bedroll, Tinderbox, Pouch, 34 GP; or (B) 50 GP",
-    "about": "The Hidden took you, and you came home. Maybe you were a child and they left something in your cradle; maybe you followed music into a hill on your way back from market. You remember a feast, a dance that lasted a night and a road that kept turning back, and none of it in order. Home had moved on without you: a week, a year or a hundred, and the people who mourned you are older, or dead, or sure you're not you. You came back with a tune nobody taught you, a knack for hedge-magic and the habit of looking for the way out of every room. Whether you carry a piece of the Hidden is settled by your class (*Life on the Border*, Introduction); a Rogue taken as a child may simply be quick and strange. Your country's word for the taken is in *The World*, The State of the World.",
+    "about": "The Hidden took you, and you came home. Maybe you were a child and they left something in your cradle. Maybe you followed music into a hill on your way back from market. You remember a feast, a dance that lasted a night and a road that kept turning back, and none of it in order. Home had moved on without you: a week, a year or a hundred, and the people who mourned you are older, or dead, or sure you're not you. You came back with a tune nobody taught you, a knack for hedge-magic and the habit of looking for the way out of every room. Whether you carry a piece of the Hidden is settled by your class (*Life on the Border*, Introduction); a Rogue taken as a child may simply be quick and strange. Your country's word for the taken is in *The World*, The State of the World. Danae, Hidden Bards and Warlocks of the Dreamlord (the Hidden Realm itself, as a patron) come back this way (all in *Life on the Border*), and so does the Rogue with quick hands and no account of the years.",
     "door": "The Hidden of one court know you by sight, and will parley with you where they'd raid anyone else.",
     "debt": "Something there still wants you back."
    },
@@ -324,7 +324,7 @@
     ],
     "tool": "Navigator's Tools",
     "equipment": "Choose A or B: (A) Navigator's Tools, Spear, Traveler's Clothes, Bedroll, Tent, Rope, Tinderbox, Pouch, 4 days of Rations, 15 GP; or (B) 50 GP",
-    "about": "You know a stretch of the world well enough to take other people through it: the passes of the Hindu Kush, the portages between the Great Lakes and the rivers that run to the sea, the wells of a desert caravan road, the reefs from Pate to Sofala, or the star paths between Polowat and Pohnpei, held in the head with no instrument at all. The maps travelers carry home are mostly what you told them, with your name left off. You know which ground the people who live there leave alone, because the Hidden walk on it, and the hedge-magic every guide picks up: a word for the weather, a ward around the camp. Rangers and Druids come from here, and so do Revelators who walk roads nobody else can see and the Natural Philosopher who learned the stars from a navigator.",
+    "about": "You know a stretch of the world well enough to take other people through it: the passes of the Hindu Kush, the portages between the Great Lakes and the rivers that run to the sea, the wells of a desert caravan road, the reefs from Pate to Sofala, or the star paths between Polowat and Pohnpei, held in the head with no instrument at all. The maps travelers carry home are mostly what you told them, with your name left off. You know which ground the people who live there leave alone, because the Hidden walk on it, and you have the hedge-magic every guide picks up: a word for the weather, a ward around the camp. Rangers and Druids come from here, and so do Revelators who walk roads nobody else can see and the Natural Philosopher who learned the stars from a navigator.",
     "door": "Any village, camp or harbor on the routes you know takes your word on the way ahead, and feeds you for news of it.",
     "debt": "Someone you once led didn't come back, and their family holds you to it."
    },
@@ -591,7 +591,7 @@
    }
   ],
   "species_and_people": {
-   "text": "A species takes its traits as written; the setting supplies where it comes from and what 1668 makes of it. Pick the species, then the people: where the family comes from, what that place calls them and what it thinks of them. The trouble comes with the country. The lore behind each is in Peoples.",
+   "text": "A species takes its traits as written. What the setting supplies is where the species comes from and what 1668 makes of it. Pick the species first and then the people: where the family comes from, what that place calls them and what it thinks of them. The trouble a character carries comes with the country. The lore behind each species is in Peoples.",
    "where": "The Player's Book, Characters, Species and People"
   },
   "gaming_sets": {

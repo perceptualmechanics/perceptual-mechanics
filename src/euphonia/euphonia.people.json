@@ -1,9 +1,9 @@
 {
  "provenance": {
   "source": "Euphonia.md",
-  "sha256": "1eb8195e88fade4c6374fe8846885f4b40238accaa807f418ab052412508bc27",
-  "tag": "release-2026-12-17",
-  "commit": "2f12f9c2ab00c3dfb37900109d9bdcefd7b3fe51",
+  "sha256": "969f7e49ddb3a616a82074fa6d6ee5248587d6124bc024e9f317f3206b336ead",
+  "tag": "release-2026-12-17b",
+  "commit": "885ffe25b5a009a5acaf8742425997a9adb02cfa",
   "exporter": "class-kit/site_export.py",
   "exporter_version": 49,
   "rules": {
@@ -61,7 +61,7 @@
      },
      {
       "name": "Simon Horowitz",
-      "text": "The ghetto's Kabbalist, reading a book the angel Raziel gave him, a page at a time. The Venice Job's way into the ghetto, its reader of the scryers' hand and the one who knows the golem's word.",
+      "text": "The ghetto's Kabbalist, reading a book the angel Raziel gave him, a page at a time. He is The Venice Job's way into the ghetto, its reader of the scryers' hand and the one who knows the golem's word.",
       "at": {
        "name": "Venice",
        "modern": "Venice",
@@ -105,7 +105,7 @@
      },
      {
       "name": "Zofia Lipska",
-      "text": "A deputy to the Sejm from the Sandomierz gentry, a dragonborn of a family that keeps its scales under lace and its dragon on its coat of arms, who has ended one session with a single word of protest and knows what that word is worth. The king will abdicate in September, and the election that follows is open to every foreign purse: the agents of a French prince, a Neuburg and a Lorrainer have each offered to pay her debts. She lodges at an inn near Warsaw's castle when the Sejm sits, and has taken nobody's money yet. One of the three offers came with a spell on it, and she will hire a party to find out which before she votes: a Great Game in the east, run from an inn room.",
+      "text": "A deputy to the Sejm from the Sandomierz gentry, a dragonborn of a family that keeps its scales under lace and its dragon on its coat of arms, who has ended one session with a single word of protest and knows what that word is worth. The king will abdicate in September, and the election that follows is open to every foreign purse: the agents of a French prince, a Neuburg and a Lorrainer have each offered to pay her debts. She lodges at an inn near Warsaw's castle when the Sejm sits, and has taken nobody's money yet. One of the three offers came with a spell on it, and she will hire a party to find out which before she votes. That is a Great Game in the east, run from an inn room.",
       "at": {
        "name": "Warsaw",
        "modern": "Warsaw",
@@ -138,7 +138,7 @@
      },
      {
       "name": "Kilian Rösch",
-      "text": "The prince-bishop's licensing examiner, about sixty, who at nineteen copied confessions in the Drudenhaus, the witch prison, and watched the torture that produced them. He has spent his life making sure it can't happen again: no rack in his court, no names taken under pain, only the register, a sworn witness and *Detect Magic*, cast fresh at every hearing. He is honest, patient and kind to the accused, and he is wrong. His spell finds the cradle charm a frightened grandmother bought, the amulet a midwife wears and any healer's cure that works, and finds nothing on the neighbor who named them out of spite; the court reads the glow as guilt, and he signs. He keeps a ledger of everyone he has cleared and reads it on bad nights. He believes he is the examiner who never sent an innocent to the fire. His signature can clear a party's caster and his court can burn one: the most reasonable danger in Franconia.",
+      "text": "The prince-bishop's licensing examiner, about sixty, who at nineteen copied confessions in the Drudenhaus, the witch prison, and watched the torture that produced them. He has spent his life making sure it can't happen again: no rack in his court, no names taken under pain, only the register, a sworn witness and *Detect Magic*, cast fresh at every hearing. He is honest, patient and kind to the accused, and he is wrong. His spell finds the cradle charm a frightened grandmother bought, the amulet a midwife wears and any healer's cure that works, and finds nothing on the neighbor who named them out of spite; the court reads the glow as guilt, and he signs. He keeps a ledger of everyone he has cleared and reads it on bad nights. He believes he is the examiner who never sent an innocent to the fire. His signature can clear a party's caster and his court can burn one, which makes him the most reasonable danger in Franconia.",
       "at": {
        "name": "Bamberg",
        "modern": "Coburg",
@@ -215,7 +215,7 @@
      },
      {
       "name": "Sister Ondine",
-      "text": "The senior night sister on Lanternhall's Long Ward, who can't cast a spell and is the one person in the Hall every Physician obeys. She has threatened Perennius with a blanket, and wants to see him sleep in a bed, once, with his eyes shut. She knows which patients will die by the way they ask for water. The ward's conscience and its comedy, and the one who sends an exhausted student to bed.",
+      "text": "The senior night sister on Lanternhall's Long Ward, who can't cast a spell and is the one person in the Hall every Physician obeys. She has threatened Perennius with a blanket, and wants to see him sleep in a bed, once, with his eyes shut. She knows which patients will die by the way they ask for water. She is the ward's conscience and its comedy, and the one who sends an exhausted student to bed.",
       "at": {
        "name": "Lanternhall",
        "modern": "Basel",
@@ -248,7 +248,7 @@
      },
      {
       "name": "Piero Neri",
-      "text": "A wool-carder of Santo Spirito and a captain of the Misericordia, who has carried Florence's sick to the hospital for nineteen years under a black hood, which also hides the faint light in his face: he is a divine-blood, touched by an angel at his birth. He builds and mends the brotherhood's stretchers himself and keeps his hood folded on the stool by his carding bench, so he is at the door before the bell stops. The man to ask who in Florence is sick, poor, dying or newly arrived, and the brother who wants the lute taken home (see Life Here).",
+      "text": "A wool-carder of Santo Spirito and a captain of the Misericordia, who has carried Florence's sick to the hospital for nineteen years under a black hood, which also hides the faint light in his face: he is a divine-blood, touched by an angel at his birth. He builds and mends the brotherhood's stretchers himself and keeps his hood folded on the stool by his carding bench, so he is at the door before the bell stops. He is the man to ask who in Florence is sick, poor, dying or newly arrived, and the brother who wants the lute taken home (see Life Here).",
       "at": {
        "name": "Florence",
        "modern": "Florence",
@@ -292,7 +292,7 @@
      },
      {
       "name": "Dorka Lakatos",
-      "text": "A Romani nail-smith in the quarter outside the walls of Hermannstadt, in Transylvania, whose family forge works under the town's letter of protection. She makes the nails the Saxon villages drive into their gateposts for the dark half, and the same villages name her people when a child goes missing. She keeps a count of which villages bought no iron this year, and needs someone a magistrate will listen to, to carry it before the autumn open night (31 October, when the dark half begins). Any Border game east of Vienna buys its iron at her forge.",
+      "text": "A Romani nail-smith in the quarter outside the walls of Hermannstadt, whose family forge works under the town's letter of protection. She makes the nails the Saxon villages drive into their gateposts for the dark half, and the same villages name her people when a child goes missing. She keeps a count of which villages bought no iron this year, and needs someone a magistrate will listen to, to carry it before the autumn open night (31 October, when the dark half begins). Any Border game east of Vienna buys its iron at her forge.",
       "at": {
        "name": "Hermannstadt",
        "modern": "Sibiu",
@@ -348,7 +348,7 @@
        "country": "Greece"
       },
       "anchor": "place-europe-candia",
-      "text": "Venice's city on Crete, under siege since 1648: seven bastions on the landward side, and a harbor the Venetian galleys still keep open, so everything that holds Candia comes in by sea.",
+      "text": "Candia is Venice's city on Crete, under siege since 1648. It has seven bastions on the landward side and a harbor the Venetian galleys still keep open, so everything that holds Candia comes in by sea.",
       "people": [
        "Fra Bertrand de Montclar",
        "Papa-Manolis Vlastos"
@@ -388,7 +388,7 @@
        "country": "Austria"
       },
       "anchor": "place-europe-vienna",
-      "text": "The elected Habsburg emperor's city, still walled against the Turk, with the Hofburg pressed against its own bastions.",
+      "text": "Vienna is the elected Habsburg emperor's city, still walled against the Ottomans, with the Hofburg pressed against its own bastions.",
       "people": [
        "Matthias Kessler"
       ]
@@ -414,7 +414,7 @@
        "country": "Germany"
       },
       "anchor": "place-europe-bamberg",
-      "text": "The prince-bishop's city on the Regnitz, where the great burnings of 1626 to 1632 killed hundreds and the trials have never quite stopped.",
+      "text": "Bamberg is the prince-bishop's city on the Regnitz, where the great burnings of 1626 to 1632 killed hundreds and the trials have never quite stopped.",
       "people": [
        "Kilian Rösch"
       ]
@@ -495,7 +495,7 @@
        "country": "Netherlands"
       },
       "anchor": "place-europe-leiden",
-      "text": "Holland's cloth town, on the Rhine. Life Here is set in it, and opens its hooks with the ice fair.",
+      "text": "Leiden is Holland's cloth town, on the Rhine. Life Here is set in it, and its hooks open with the ice fair.",
       "people": [
        "Neeltje Claesdochter"
       ]
@@ -521,7 +521,7 @@
        "country": "United Kingdom"
       },
       "anchor": "place-europe-the-welsh-border",
-      "text": "Border country: the Hidden wait at the parish edge, a Hidden Killer keeps each parish, and the Wild Hunt rides as Herne the Hunter on the English side and as Gwyn ap Nudd's hunt on the Welsh, with the Cŵn Annwn, the hounds of the otherworld, running ahead.",
+      "text": "This is border country. The Hidden wait at the parish edge, a Hidden Killer keeps each parish, and the Wild Hunt rides as Herne the Hunter on the English side and as Gwyn ap Nudd's hunt on the Welsh, with the Cŵn Annwn, the hounds of the otherworld, running ahead.",
       "people": [
        "Étaín of the Ford",
        "Morfudd Prys"
@@ -535,7 +535,7 @@
        "country": "Ireland"
       },
       "anchor": "place-europe-connacht",
-      "text": "The west of Ireland, in a country being remapped by the Down Survey, where farmers leave the ringforts, the houses of the *aos sí*, unplowed.",
+      "text": "Connacht is the west of Ireland, in a country being remapped by the Down Survey, where farmers leave the ringforts, the houses of the *aos sí*, unplowed.",
       "people": [
        "Tadhg Ó Laoi"
       ]
@@ -548,7 +548,7 @@
        "country": "Romania"
       },
       "anchor": "place-europe-hermannstadt",
-      "text": "A walled Saxon town of Transylvania, each tower of its walls kept and manned by one of the town's guilds.",
+      "text": "Hermannstadt is a walled Saxon town of Transylvania, with each tower of its walls kept and manned by one of the town's guilds.",
       "people": [
        "Dorka Lakatos"
       ]
@@ -561,7 +561,7 @@
        "country": "Sweden"
       },
       "anchor": "place-europe-jokkmokk",
-      "text": "A church and a market ground on the Arctic Circle in Lule Lappmark, set there by the Swedish crown early in the century; the market meets in winter, when the sledges can travel.",
+      "text": "Jokkmokk is a church and a market ground on the Arctic Circle in Lule Lappmark, set there by the Swedish crown early in the century. The market meets in winter, when the sledges can travel.",
       "people": [
        "Máhte Ingá"
       ]
@@ -574,7 +574,7 @@
        "country": "Russia"
       },
       "anchor": "place-europe-moscow",
-      "text": "The tsar's city, with the German Suburb outside its walls for foreigners, and a church splitting over how to cross oneself.",
+      "text": "Moscow is the tsar's city, with the German Suburb outside its walls for foreigners and a church splitting over how to cross oneself.",
       "people": [
        "Avdotya Fyodorova"
       ]
@@ -664,7 +664,7 @@
      },
      {
       "name": "Amai Rutendo Chigumba",
-      "text": "Keeper of the king's granary at Sofala, who decides who eats from it and has never once asked anyone's business. At dusk she stands at the granary door with a ladle and a pot of sadza; half the guild's journeymen ate from her pot in their first month in the city, and they still bring her the first of their wages. She wants the new granary's walls up before the rains and the sickness, and puts anyone who offers to help on the end of a hod. The best-loved person in Sofala.",
+      "text": "Keeper of the king's granary at Sofala, who decides who eats from it and has never once asked anyone's business. At dusk she stands at the granary door with a ladle and a pot of sadza; half the guild's journeymen ate from her pot in their first month in the city, and they still bring her the first of their wages. She wants the new granary's walls up before the rains and the sickness, and puts anyone who offers to help on the end of a hod. She is the best-loved person in Sofala.",
       "at": {
        "name": "Sofala",
        "modern": "Beira",
@@ -802,7 +802,7 @@
        "country": "South Africa"
       },
       "anchor": "place-mutapa-and-the-indian-ocean-hoerikwaggo",
-      "text": "Mutapa's town under Table Mountain, named for it: Hoerikwaggo is the mountain's Khoekhoe name (\"mountain in the sea\"). The flat mountain shows from far out at sea, and when its cloth of cloud spills over the edge, the harbor knows a southeaster is coming. The Cape is a different country, of winter rain and Khoekhoe grazing, which Mutapa took in 1650 by sea and by treaty.",
+      "text": "Hoerikwaggo is Mutapa's town under Table Mountain, and it takes the mountain's Khoekhoe name (\"mountain in the sea\"). The flat mountain shows from far out at sea, and when its cloth of cloud spills over the edge, the harbor knows a southeaster is coming. The Cape is a different country, of winter rain and Khoekhoe grazing, which Mutapa took in 1650 by sea and by treaty.",
       "people": [
        "Tsitsi",
        "Fadzai Shoko"
@@ -842,7 +842,7 @@
        "country": "Kenya"
       },
       "anchor": "place-mutapa-and-the-indian-ocean-mombasa",
-      "text": "An island town between two creeks, reached from the mainland by canoe; Fort Jesus, which the Portuguese built in the 1590s, stands over the harbor mouth.",
+      "text": "Mombasa is an island town between two creeks, reached from the mainland by canoe. Fort Jesus, which the Portuguese built in the 1590s, stands over the harbor mouth.",
       "people": [
        "Fatuma binti Ahmad",
        "Lourenço Pinto"
@@ -856,7 +856,7 @@
        "country": "Oman"
       },
       "anchor": "place-mutapa-and-the-indian-ocean-muscat",
-      "text": "A harbor walled in by bare dark mountains, with the two Portuguese-built forts, Jalali and Mirani, on the rocks at its mouth, flying the imam's flag since 1650.",
+      "text": "Muscat is a harbor walled in by bare dark mountains. The two Portuguese-built forts, Jalali and Mirani, stand on the rocks at its mouth and have flown the imam's flag since 1650.",
       "people": [
        "Rashid bin Khamis al-Ghafiri"
       ]
@@ -869,7 +869,7 @@
        "country": "Kenya"
       },
       "anchor": "place-mutapa-and-the-indian-ocean-faza",
-      "text": "A Bajuni town on Pate Island in the Lamu islands, among mangrove creeks only a local pilot can thread at low water.",
+      "text": "Faza is a Bajuni town on Pate Island in the Lamu islands, among mangrove creeks only a local pilot can thread at low water.",
       "people": [
        "Mwalimu Bakari Shee"
       ]
@@ -895,7 +895,7 @@
     "people": [
      {
       "name": "Farrokh of Isfahan",
-      "text": "An elf of the pari's own people who had forgotten it (see The Hidden Here), and who went to a pari wedding at Nowruz as the groom, ate at the feast and came back three years later in the wedding robe, green silk gone sea-gray at the hems, with the bride's painted glass cup in his hand; he has hidden it and won't say where. After the evening prayer he sits in the corner of a coffeehouse off the Maidan, letting a water pipe bubble that he doesn't inhale. He can't stay away from the way back in. He can tell by looking who else has been to the wedding and come back, so the families of the taken seek him out, as does any party on *The pari wedding* (see the closing Hooks).",
+      "text": "An elf of the pari's own people, who had forgotten it (see The Hidden Here). He went to a pari wedding at Nowruz as the groom, ate at the feast and came back three years later in the wedding robe, green silk gone sea-gray at the hems, with the bride's painted glass cup in his hand. He has hidden the cup and won't say where. After the evening prayer he sits in the corner of a coffeehouse off the Maidan, letting a water pipe bubble that he doesn't inhale, because he can't stay away from the way back in. He can tell by looking who else has been to the wedding and come back, so the families of the taken seek him out, as does any party on *The pari wedding* (see the closing Hooks).",
       "at": {
        "name": "Isfahan",
        "modern": "Isfahan",
@@ -906,7 +906,7 @@
      },
      {
       "name": "Golnar",
-      "text": "A pari of the bride's family at the wedding Farrokh ran from, holding a shape in Isfahan to get the painted glass cup back, and remembering every minute of what she is. She sits by a fountain on the Maidan at dusk, in a green nobody else seems to notice; when she sits at your table, every water flask you carry is suddenly full of rosewater. She wants the cup back unbroken and Farrokh returned to the feast of his own free will, which she thinks kinder than the other way, and she knows where Shushan Ghukasian's son is and won't say. Most nights she listens to Abbas-qoli from the fountain outside his coffeehouse, because she thinks the end of Rostam and Sohrab, a father who knows his son too late, will send Farrokh back of his own will. If she is the villain, she is a polite and patient one, bound by every promise she makes.",
+      "text": "A pari of the bride's family at the wedding Farrokh ran from. She is holding a shape in Isfahan to get the painted glass cup back, and she remembers every minute of what she is. She sits by a fountain on the Maidan at dusk, in a green nobody else seems to notice, and when she sits at your table, every water flask you carry is suddenly full of rosewater. She wants the cup back unbroken and Farrokh returned to the feast of his own free will, which she thinks kinder than the other way. She knows where Shushan Ghukasian's son is and won't say. Most nights she listens to Abbas-qoli from the fountain outside his coffeehouse, because she thinks the end of Rostam and Sohrab, a father who knows his son too late, will send Farrokh back of his own will. If she is the villain, she is a polite and patient one, bound by every promise she makes.",
       "at": {
        "name": "Isfahan",
        "modern": "Isfahan",
@@ -917,7 +917,7 @@
      },
      {
       "name": "Shushan Ghukasian",
-      "text": "The head of a New Julfa silk house, which came to her from her mother, with partners in Surat, Venice and Amsterdam, who hires crews for the Bandar Abbas and Surat run and pays in credit any Armenian house will honor. In her counting room off the Vank cathedral square she reads a bill of exchange, a manifest and your faces, in that order. Her younger son went to a pari wedding at Nowruz with a flute and hasn't come back; she has paid a priest, a dervish and an astrologer, and decided it's time for people who carry swords. She hires the party for *The pari wedding* (see the closing Hooks), and has Monsoon Road work for it afterward.",
+      "text": "The head of a New Julfa silk house, which came to her from her mother, with partners in Surat, Venice and Amsterdam. She hires crews for the Bandar Abbas and Surat run and pays in credit any Armenian house will honor. In her counting room off the Vank cathedral square she reads a bill of exchange, a manifest and your faces, in that order. Her younger son went to a pari wedding at Nowruz with a flute and hasn't come back. She has paid a priest, a dervish and an astrologer, and has decided it's time for people who carry swords. She hires the party for *The pari wedding* (see the closing Hooks), and has Monsoon Road work for it afterward.",
       "at": {
        "name": "New Julfa",
        "modern": "Isfahan",
@@ -928,7 +928,7 @@
      },
      {
       "name": "Khodadad the Dyer",
-      "text": "The Zoroastrian dyer who was set on the throne before the second coronation to take the bad stars off the shah (see Magic Here); it worked, and as far as anyone can tell he still has them. He's knee-deep in a dye vat in Isfahan's Zoroastrian quarter, arms blue to the elbow, hoping you're a customer; when he hears who sent you, he sits down in the dye. He wants to be forgotten or, failing that, for his family to be left out of whatever comes next, and for the court to pay what it promised him for the afternoon: his quarter's poll tax remitted for a year, which he has asked for in writing three times. The heart of *The substitute* (see the closing Hooks): one court faction wants him safe and quiet, another wants him back on the throne for an afternoon.",
+      "text": "The Zoroastrian dyer who was set on the throne before the second coronation to take the bad stars off the shah (see Magic Here). It worked, and as far as anyone can tell he still has them. He's knee-deep in a dye vat in Isfahan's Zoroastrian quarter, arms blue to the elbow, hoping you're a customer; when he hears who sent you, he sits down in the dye. He wants to be forgotten or, failing that, for his family to be left out of whatever comes next. He also wants the court to pay what it promised him for the afternoon: his quarter's poll tax remitted for a year, which he has asked for in writing three times. He is the heart of *The substitute* (see the closing Hooks): one court faction wants him safe and quiet, and another wants him back on the throne for an afternoon.",
       "at": {
        "name": "Isfahan",
        "modern": "Isfahan",
@@ -939,7 +939,7 @@
      },
      {
       "name": "Khadijeh Khatun",
-      "text": "Stewardess of the shah's mother's household, called the Key, who decides which letters, petitions and rumors go in to the shah's mother and the eunuchs who decide what reaches the shah. She receives in a garden pavilion of the royal harem, through a screen, with sherbet already poured for the number of visitors she was told to expect. She has someone in every great house in Isfahan, usually a cook, and would like someone in the chancery too, and her own name kept out of every European's travel book. A Great Game at Isfahan goes through her screen, as her business or as her enemy's.",
+      "text": "Stewardess of the shah's mother's household, called the Key. She decides which letters, petitions and rumors go in to the shah's mother and the eunuchs, who in turn decide what reaches the shah. She receives in a garden pavilion of the royal harem, through a screen, with sherbet already poured for the number of visitors she was told to expect. She has someone in every great house in Isfahan, usually a cook, and would like someone in the chancery too. She would also like her own name kept out of every European's travel book. A Great Game at Isfahan goes through her screen, as her business or as her enemy's.",
       "at": {
        "name": "Isfahan",
        "modern": "Isfahan",
@@ -950,7 +950,7 @@
      },
      {
       "name": "Abbas-qoli the Teller",
-      "text": "A naqqal of Isfahan, who tells the *Shahnameh* in a coffeehouse off the Maidan with a stick for a sword and can make a room of grown men cry over Sohrab. After the evening prayer, most nights, he is on his stool, two tables from Farrokh of Isfahan, collecting coppers in a cloth cap and refusing to say what happens tomorrow. His daughter Parvaneh tells it better than he does, to the women of the quarter on the roofs on summer nights, and what he wants is one hall where they can both tell it. He hears everything a coffeehouse says, and an evening on the bench by his stool is the best Isfahan has to offer.",
+      "text": "A naqqal of Isfahan, who tells the *Shahnameh* in a coffeehouse off the Maidan with a stick for a sword and can make a room of grown men cry over Sohrab. Most nights after the evening prayer he is on his stool, two tables from Farrokh of Isfahan, collecting coppers in a cloth cap and refusing to say what happens tomorrow. His daughter Parvaneh tells it better than he does, to the women of the quarter on the roofs on summer nights, and what he wants is one hall where they can both tell it. He hears everything a coffeehouse says, and an evening on the bench by his stool is the best Isfahan has to offer.",
       "at": {
        "name": "Isfahan",
        "modern": "Isfahan",
@@ -961,7 +961,7 @@
      },
      {
       "name": "Mustafa Remzi Efendi",
-      "text": "He picks the hour at which the sultan acts. The chief astrologer, the *müneccimbaşı*, is the empire's minister of magic; the new chief is Ahmed Dede, and Remzi, the senior astrologer under him, does the measuring, on a terrace of the Topkapı an hour before dawn, astrolabe at arm's length, while the court waits in the cold for his finger to lift. The Kadızadeli preachers want him gone and the Köprülü viziers need him; he wants to be left alone long enough to finish tables the Frankish astronomers will have to copy. A Mutapan device lies in parts on his table.",
+      "text": "The senior astrologer under the *müneccimbaşı*, the chief astrologer, who is the empire's minister of magic and picks the hour at which the sultan acts. The new chief is Ahmed Dede, and Remzi does his measuring: on a terrace of the Topkapı an hour before dawn, astrolabe at arm's length, while the court waits in the cold for his finger to lift. The Kadızadeli preachers want him gone and the Köprülü viziers need him. He wants to be left alone long enough to finish tables the Frankish astronomers will have to copy. A Mutapan device lies in parts on his table.",
       "at": {
        "name": "Istanbul",
        "modern": "Istanbul",
@@ -972,7 +972,7 @@
      },
      {
       "name": "Hafız Ömer",
-      "text": "A young Kadızadeli preacher in Istanbul, honest, learned and certain that the lodges, the coffee and the talisman-makers are innovations the Prophet never knew. His prayers are answered, and so are the dervishes', which he doesn't discuss; he would close the lodges and carry a dervish's shopping home on the way. Shut the lodges by law, he says, or his followers will shut them with torches.",
+      "text": "A young Kadızadeli preacher in Istanbul, honest, learned and certain that the lodges, the coffee and the talisman-makers are innovations the Prophet never knew. His prayers are answered, and so are the dervishes', which he doesn't discuss. He would close the lodges, and he would carry a dervish's shopping home on the way. Shut the lodges by law, he says, or his followers will shut them with torches.",
       "at": {
        "name": "Istanbul",
        "modern": "Istanbul",
@@ -983,7 +983,7 @@
      },
      {
       "name": "Saliha Hatun",
-      "text": "A widow of Üsküdar who gave her husband's fortune to a waqf that dresses poor brides and keeps her street's fountain cold in summer. She receives after the afternoon prayer behind a screen, with the waqf's deed on a cushion beside her and a small dagger (*hançer*) in her sash from her years as a senior servant (*kalfa*) of the Old Palace, which she has twice drawn on men who came for the brides' chest. Her nephew, the trustee, has started to borrow from it (*The trousseau*, under Life Here's Hooks). She pays to have it stopped quietly.",
+      "text": "A widow of Üsküdar who gave her husband's fortune to a waqf that dresses poor brides and keeps her street's fountain cold in summer. She receives after the afternoon prayer behind a screen, with the waqf's deed on a cushion beside her and a small dagger (*hançer*) in her sash. The dagger is from her years as a senior servant (*kalfa*) of the Old Palace, and she has twice drawn it on men who came for the brides' chest. Her nephew, the trustee, has started to borrow from the waqf (*The trousseau*, under Life Here's Hooks), and she pays to have it stopped quietly.",
       "at": {
        "name": "Üsküdar",
        "modern": "Istanbul",
@@ -1005,7 +1005,7 @@
      },
      {
       "name": "Ferhad Usta",
-      "text": "An elf of Istanbul, second master of the confectionery in the Topkapı's kitchens, whose grandmother, the family says, was a pari. His violet sherbet is cooled with Uludağ snow, and three viziers' cooks have failed to copy his *zülbiye* helva. He wants the next Feast of the Sacrifice's helva to be the best the sultan has ever tasted, and has started to dream of a sweeter table than this world sets, which frightens him. Through the kitchens he can get a word to the palace.",
+      "text": "An elf of Istanbul, second master of the confectionery in the Topkapı's kitchens, whose grandmother, the family says, was a pari. His violet sherbet is cooled with Uludağ snow, and three viziers' cooks have failed to copy his *zülbiye* helva. He wants the helva at the next Feast of the Sacrifice to be the best the sultan has ever tasted. He has also started to dream of a sweeter table than this world sets, and that frightens him. Through the kitchens he can get a word to the palace.",
       "at": {
        "name": "Istanbul",
        "modern": "Istanbul",
@@ -1016,7 +1016,7 @@
      },
      {
       "name": "Yusuf Rais",
-      "text": "A captain of the *taifa*, Algiers' corsair captains' guild, born Tom Penhale of Falmouth. He sits in the taifa's counting house by the mole, pricing every name on a ransom list in three currencies without looking up. He takes ships, ransoms what he takes and buys Muslim captives back out of Malta and Livorno, and wants both sets of books balanced, the guild's and his own, with nobody reading the second. Any ransom job (*The ransom*, in the closing Hooks) has his price on it somewhere. His go-between with the consuls is Ibrahim al-Andalusi, grandson of Moriscos shipped out of Valencia in 1609, who keeps his grandmother's house key on a nail and takes a fee from both sides, telling each so.",
+      "text": "A captain of the *taifa*, Algiers' corsair captains' guild, born Tom Penhale of Falmouth. He sits in the taifa's counting house by the mole, pricing every name on a ransom list in three currencies without looking up. He takes ships, ransoms what he takes and buys Muslim captives back out of Malta and Livorno. He wants both sets of books balanced, the guild's and his own, with nobody reading the second. Any ransom job (*The ransom*, in the closing Hooks) has his price on it somewhere. His go-between with the consuls is Ibrahim al-Andalusi, grandson of Moriscos shipped out of Valencia in 1609, who keeps his grandmother's house key on a nail and takes a fee from both sides, telling each so.",
       "at": {
        "name": "Algiers",
        "modern": "Algiers",
@@ -1027,7 +1027,7 @@
      },
      {
       "name": "Wäldä Mika'el",
-      "text": "A *däbtära* of Gondar, an unordained church scholar, cantor and poet who writes God's secret names on healing scrolls for Christian, Muslim and Beta Israel clients alike; he turns up in any courtyard where a child is sick. He wants to go to Enfraz and argue with Zera Yacob, the old scholar there who tests every religion by reason. When a *buda* charge is made, he is the friend to have.",
+      "text": "A *däbtära* of Gondar: an unordained church scholar, cantor and poet who writes God's secret names on healing scrolls for Christian, Muslim and Beta Israel clients alike. He turns up in any courtyard where a child is sick. He wants to go to Enfraz and argue with Zera Yacob, the old scholar there who tests every religion by reason. When a *buda* charge is made, he is the friend to have.",
       "at": {
        "name": "Gondar",
        "modern": "Gondar",
@@ -1038,7 +1038,7 @@
      },
      {
       "name": "Wälättä Śellase",
-      "text": "A widow of Gondar whose tej is the best in the city, and whose mahbär of St Mary meets on the twenty-first of each month, with priests, masons and a däbtära arguing on one bench, and one more glass of tej on the step than there are guests, for the children Eve hid. She knows what every household in her quarter is short of, and which of her neighbors the council's decree is about to move. Ask her before you try to help anyone in Gondar.",
+      "text": "A widow of Gondar whose tej is the best in the city. Her mahbär of St Mary meets on the twenty-first of each month, with priests, masons and a däbtära arguing on one bench, and with one more glass of tej on the step than there are guests, for the children Eve hid. She knows what every household in her quarter is short of, and which of her neighbors the council's decree is about to move. Ask her before you try to help anyone in Gondar.",
       "at": {
        "name": "Gondar",
        "modern": "Gondar",
@@ -1060,7 +1060,7 @@
      },
      {
       "name": "Nafisa al-Qalyubiyya",
-      "text": "A physician of al-Mansuri, the Cairo hospital that has taught at the bedside for nearly four hundred years, who runs its plague service. She noticed in 1651 that a patient cured by magic catches the same fever again, and wants her notes copied for every hospital that will read them. Physicians who come to read them usually end up working her plague ward.",
+      "text": "A physician of al-Mansuri, the Cairo hospital that has taught at the bedside for nearly four hundred years, who runs its plague service. She noticed in 1651 that a patient cured by magic catches the same fever again, and she wants her notes copied for every hospital that will read them. Physicians who come to read them usually end up working her plague ward.",
       "at": {
        "name": "Cairo",
        "modern": "Cairo",
@@ -1071,7 +1071,7 @@
      },
      {
       "name": "Sulayman al-Minufi",
-      "text": "Quartermaster to the *amir al-hajj*, the bey who commands the Egyptian pilgrim caravan, who has walked to Mecca eleven times and counts in camels, waterskins and the gifts owed to every Bedouin shaykh whose wells the caravan drinks from. This year the caravan leaves Cairo after the end of Ramadan, behind the *mahmal*, the sultan's empty litter, carrying the new cloth for the Kaaba, and he is hiring guards, guides, a physician and anyone who can find water. Every year he sets out to bring back every pilgrim who walked out of Cairo behind him, and he has never once managed it. A party walks the road with him as pilgrims, guards or both.",
+      "text": "Quartermaster to the *amir al-hajj*, the bey who commands the Egyptian pilgrim caravan. He has walked to Mecca eleven times, and he counts in camels, waterskins and the gifts owed to every Bedouin shaykh whose wells the caravan drinks from. This year the caravan leaves Cairo after the end of Ramadan, behind the *mahmal*, the sultan's empty litter, carrying the new cloth for the Kaaba, and he is hiring guards, guides, a physician and anyone who can find water. Every year he sets out to bring back every pilgrim who walked out of Cairo behind him, and he has never once managed it. A party walks the road with him as pilgrims, guards or both.",
       "at": {
        "name": "Cairo",
        "modern": "Cairo",
@@ -1082,7 +1082,7 @@
      },
      {
       "name": "Nane Gulbahar",
-      "text": "A Tabriz midwife who keeps the forty days after a birth against the Āl, and has never lost a mother to her. She sits through the night across a new mother's doorway, an iron sickle on her knees; when something thin with a clay nose looks around the gate, she says its name without getting up. Her knees are old, and she is looking for an apprentice who isn't afraid of the dark. Whatever Tabriz calls her, she is a Hidden Killer.",
+      "text": "A Tabriz midwife who keeps the forty days after a birth against the Āl, and has never lost a mother to her. She sits through the night across a new mother's doorway with an iron sickle on her knees, and when something thin with a clay nose looks around the gate, she says its name without getting up. Her knees are old, and she is looking for an apprentice who isn't afraid of the dark. Whatever Tabriz calls her, she is a Hidden Killer.",
       "at": {
        "name": "Tabriz",
        "modern": "Tabriz",
@@ -1101,7 +1101,7 @@
        "country": "Iran"
       },
       "anchor": "place-the-ottomans-persia-and-the-horn-isfahan",
-      "text": "The shah's city on the Zayandeh River, crossed by arcaded bridges, with the Maidan at its heart, where the shah watches polo from the Ali Qapu's balcony. Life Here follows its day and its year.\n\n**The pari wedding.** It is one feast, still going: the wedding Farrokh ran from, where every guest taken since sits at the same table, and time at the table doesn't run as it does outside. Its door is in a garden that isn't on any map of the city. The door stands open from sunset to sunrise on the night of Nowruz; on any other night only a pari can open it, and in Isfahan that means Golnar. A guest who has eaten at the feast leaves only when the bride's family lets them go, and Golnar will let one go for the painted glass cup, unbroken.",
+      "text": "Isfahan is the shah's city on the Zayandeh River, which arcaded bridges cross. At its heart is the Maidan, where the shah watches polo from the balcony of the Ali Qapu. Life Here follows the city's day and its year.\n\n**The pari wedding.** It is one feast, and it is still going. This is the wedding Farrokh ran from, where every guest taken since sits at the same table, and time at the table doesn't run as it does outside. Its door is in a garden that isn't on any map of the city. The door stands open from sunset to sunrise on the night of Nowruz; on any other night only a pari can open it, and in Isfahan that means Golnar. A guest who has eaten at the feast leaves only when the bride's family lets them go, and Golnar will let one go for the painted glass cup, unbroken.",
       "people": [
        "Farrokh of Isfahan",
        "Golnar",
@@ -1119,7 +1119,7 @@
        "country": "Turkey"
       },
       "anchor": "place-the-ottomans-persia-and-the-horn-istanbul",
-      "text": "The Porte's city on both shores of the Bosphorus, where boatmen row passengers between Europe and Asia all day and the Topkapı's kitchens feed thousands.",
+      "text": "Istanbul is the Porte's city, built on both shores of the Bosphorus. Boatmen row passengers between Europe and Asia all day, and the Topkapı's kitchens feed thousands.",
       "people": [
        "Mustafa Remzi Efendi",
        "Hafız Ömer",
@@ -1136,7 +1136,7 @@
        "country": "Algeria"
       },
       "anchor": "place-the-ottomans-persia-and-the-horn-algiers",
-      "text": "A white city climbing a hill above its harbor mole, where the captives wait for ransom in the bagnios, the slave prisons, among the merchants' houses.",
+      "text": "Algiers is a white city climbing a hill above its harbor mole. Its captives wait for ransom in the bagnios, the slave prisons, which stand among the merchants' houses.",
       "people": [
        "Yusuf Rais"
       ]
@@ -1149,7 +1149,7 @@
        "country": "Ethiopia"
       },
       "anchor": "place-the-ottomans-persia-and-the-horn-gondar",
-      "text": "Yohannes I is adding a chancellery and a library to the stone castle his father Fasilides built, and masons, founders and Armenian go-betweens crowd its gates. Gondar's food, its Meskel and its mahbär are in Life Here.",
+      "text": "Gondar is the emperor's new capital in the highlands. Yohannes I is adding a chancellery and a library to the stone castle his father Fasilides built, and masons, founders and Armenian go-betweens crowd its gates. Gondar's food, its Meskel and its mahbär are in Life Here.",
       "people": [
        "Wäldä Mika'el",
        "Wälättä Śellase",
@@ -1164,7 +1164,7 @@
        "country": "Egypt"
       },
       "anchor": "place-the-ottomans-persia-and-the-horn-cairo",
-      "text": "Egypt's beys rule over its governor, and al-Mansuri's wards have taken the city's sick since 1284.",
+      "text": "Cairo is the capital of the province that pays the Porte's bills, and the place where the Egyptian pilgrim caravan gathers. Its beys rule over its governor, and the wards of al-Mansuri have taken the city's sick since 1284.",
       "people": [
        "Nafisa al-Qalyubiyya",
        "Sulayman al-Minufi"
@@ -1178,7 +1178,7 @@
        "country": "Iran"
       },
       "anchor": "place-the-ottomans-persia-and-the-horn-tabriz",
-      "text": "Tabriz watches the Ottomans, and its great covered bazaar sells to both sides of the border.",
+      "text": "Tabriz is Persia's city on the Ottoman frontier. It watches the border, and its great covered bazaar sells to both sides of it.",
       "people": [
        "Nane Gulbahar"
       ]
@@ -1191,7 +1191,7 @@
     "people": [
      {
       "name": "Akinwale",
-      "text": "A front-rank horseman of Oyo's cavalry who is ridden by his orisha in battle and remembers none of it. In the dry season he is in the horse lines outside Oyo Ile, rubbing down a Nupe warhorse that cost more than his house; he looks at your horse's eyes before he looks at yours. All he asks is that horse alive through one more rainy season, and to hear from someone who saw it what he was laughing at in the ford.",
+      "text": "A front-rank horseman of Oyo's cavalry who is ridden by his orisha in battle and remembers none of it. In the dry season he is in the horse lines outside Oyo Ile, rubbing down a Nupe warhorse that cost more than his house, and he looks at your horse's eyes before he looks at yours. He asks for two things: that horse alive through one more rainy season, and to hear from someone who saw it what he was laughing at in the ford.",
       "at": {
        "name": "Oyo Ile",
        "modern": "Ilorin",
@@ -1202,7 +1202,7 @@
      },
      {
       "name": "Olaniyi",
-      "text": "Master of the Alaafin's horse, sworn into the Ogboni, who knows to the animal how many mounts Oyo has, how many it can buy from Nupe and how many the forest will kill; before the dry-season campaign he lives in the royal stables at Oyo Ile, a tally-stick in each hand. He asks the Alaafin's babaláwo, old Fabunmi, to cast Ifá before he buys a single horse. He is the patron for *The horse* (see the closing Hooks), and would forgive almost anything in the one who can keep a horse alive past the tsetse line.",
+      "text": "Master of the Alaafin's horse, sworn into the Ogboni, who knows to the animal how many mounts Oyo has, how many it can buy from Nupe and how many the forest will kill. Before the dry-season campaign he lives in the royal stables at Oyo Ile, a tally-stick in each hand, and he asks the Alaafin's babaláwo, old Fabunmi, to cast Ifá before he buys a single horse. He is the patron for *The horse* (see the closing Hooks), and would forgive almost anything in the one who can keep a horse alive past the tsetse line.",
       "at": {
        "name": "Oyo Ile",
        "modern": "Ilorin",
@@ -1213,7 +1213,7 @@
      },
      {
       "name": "Ayoka",
-      "text": "A chanter of *oríkì*, the praise poetry of Oyo's families, who knows every lineage's glories and the parts it leaves out. She greets a stranger with a line of praise for their grandfather, made up on the spot, and trades what she knows for a story she hasn't heard. Somewhere is a family nobody in Oyo has heard of, and she means to be the first to chant its *oríkì*.",
+      "text": "A chanter of *oríkì*, the praise poetry of Oyo's families, who knows every lineage's glories and the parts it leaves out. She greets a stranger with a line of praise for their grandfather, made up on the spot, and trades what she knows for a story she hasn't heard. Somewhere there is a family nobody in Oyo has heard of, and she means to be the first to chant its *oríkì*.",
       "at": {
        "name": "Oyo Ile",
        "modern": "Ilorin",
@@ -1224,7 +1224,7 @@
      },
      {
       "name": "Iya Adunni",
-      "text": "The mother of the palace market at Oyo Ile, who settles every quarrel in it before sundown from a stool where the cloth row crosses the pepper row. The palace doesn't overturn her verdicts. Her fortune began with an egbere's little mat, taken at fourteen while it wept, and the egbere still weeps outside her compound wall at night. She wants a Mutapan singing bird for the night market, one of the kind that sings when a hand goes into the wrong basket, and will trade a great deal of what she knows for it.",
+      "text": "The mother of the palace market at Oyo Ile, who settles every quarrel in it before sundown from a stool where the cloth row crosses the pepper row. The palace doesn't overturn her verdicts. Her fortune began with an egbere's little mat, which she took at fourteen while the egbere wept, and it still weeps outside her compound wall at night. She wants a Mutapan singing bird for the night market, one of the kind that sings when a hand goes into the wrong basket, and will trade a great deal of what she knows for it.",
       "at": {
        "name": "Oyo Ile",
        "modern": "Ilorin",
@@ -1235,7 +1235,7 @@
      },
      {
       "name": "Dom Garcia Nsaku",
-      "text": "A Soyo shield-bearer who carries Count Paulo da Silva's letters to people who would rather not receive them, and comes back. He hears Mass from the Capuchins and stops at the nganga's door on the way home to ask after the count's oath-bundle, and sees no contradiction. Before he is asked to fight for the answer, he needs to know whether Soyo means to reunite Kongo, rule it or keep it broken. If Count Paulo sends to Sofala, Garcia carries the letter.",
+      "text": "A Soyo shield-bearer who carries Count Paulo da Silva's letters to people who would rather not receive them, and comes back. He hears Mass from the Capuchins, stops at the nganga's door on the way home to ask after the count's oath-bundle and sees no contradiction. He needs to know whether Soyo means to reunite Kongo, rule it or keep it broken, and he needs to know before he is asked to fight for the answer. If Count Paulo sends to Sofala, Garcia carries the letter.",
       "at": {
        "name": "Mbanza Soyo",
        "modern": "Soyo",
@@ -1246,7 +1246,7 @@
      },
      {
       "name": "Ndona Nsimba",
-      "text": "A nganga of Soyo who heals, divines, guards against the ndoki and makes the oath minkisi that seal the count's treaties, at her compound on the edge of the sacred wood of Nfinda Ngula. She and the Capuchin heal the same fevers in the same streets under an arrangement neither admits to, and she wants him to stop burning her work and start asking what it's for. She teaches only those she trusts; lords who break an oath sworn on one of her bundles have been known to sicken.",
+      "text": "A nganga of Soyo, who keeps her compound on the edge of the sacred wood of Nfinda Ngula. She heals, divines, guards against the ndoki and makes the oath minkisi that seal the count's treaties. She and the Capuchin heal the same fevers in the same streets under an arrangement neither admits to, and she wants him to stop burning her work and start asking what it's for. She teaches only those she trusts. Lords who break an oath sworn on one of her bundles have been known to sicken.",
       "at": {
        "name": "Nfinda Ngula",
        "modern": "Soyo",
@@ -1257,7 +1257,7 @@
      },
      {
       "name": "Dona Leonor Mvemba",
-      "text": "A Kongo noblewoman widowed at Mbwila, who swore over her husband's body to bring the king's crown and scepter home from Lisbon, and the oath took: she has not slept under a roof of her own since, and won't until the regalia are in São Salvador. She receives visitors in a borrowed house in Mbanza Soyo, in her late husband's best cloak, as if the kingdom were still whole. She hires the party for *The crown in Lisbon* (see the closing Hooks) and is honest that what her house does with the crown afterward is her house's business.",
+      "text": "A Kongo noblewoman widowed at Mbwila, who swore over her husband's body to bring the king's crown and scepter home from Lisbon. The oath took: she has not slept under a roof of her own since, and won't until the regalia are in São Salvador. She receives visitors in a borrowed house in Mbanza Soyo, in her late husband's best cloak, as if the kingdom were still whole. She hires the party for *The crown in Lisbon* (see the closing Hooks) and is honest that what her house does with the crown afterward is her house's business.",
       "at": {
        "name": "Mbanza Soyo",
        "modern": "Soyo",
@@ -1268,7 +1268,7 @@
      },
      {
       "name": "Ndona Mvita",
-      "text": "A palm-wine seller of Mbanza Soyo, whose bench under the plaza's great tree is the one place in the province where the Capuchin, the nganga, the Dutch factor and the count's shield-bearers drink together; she repeats nothing she hears. The tree stands over a spring whose simbi keeps the terms her father made, which is why nobody starts a fight at her bench twice. Her son is a mestre who teaches the faith in the villages, and she wants him ordained a priest, which the bishop in Luanda won't do for a Kongolese. A peacemaker, and the person who knows who is quarreling with whom.",
+      "text": "A palm-wine seller of Mbanza Soyo. Her bench under the plaza's great tree is the one place in the province where the Capuchin, the nganga, the Dutch factor and the count's shield-bearers drink together, and she repeats nothing she hears. The tree stands over a spring whose simbi keeps the terms her father made, which is why nobody starts a fight at her bench twice. Her son is a mestre who teaches the faith in the villages, and she wants him ordained a priest, which the bishop in Luanda won't do for a Kongolese. She is a peacemaker, and the person who knows who is quarreling with whom.",
       "at": {
        "name": "Mbanza Soyo",
        "modern": "Soyo",
@@ -1279,7 +1279,7 @@
      },
      {
       "name": "Domingos Fernandes",
-      "text": "A *pombeiro*, one of the African agents Luanda's merchants send inland with cloth, wine and beads to buy captives at the markets past the Kwanza. He was born enslaved in a Luanda merchant's house and bought himself free with his first caravans. He walks out after the rains with porters of his own and comes back a year later, if he comes back, and knows every chief, toll and ford between the coast and Kasanje. He is courteous and careful and keeps no illusions about his work: he says the trade would run without him, which is true and no answer. He is raising his daughter as a lady of the town, among people who will never ask how the house was paid for. For a price he will take a party anywhere inland, and he knows every caravan on the roads. This is the trade's face, and it isn't a governor's.",
+      "text": "A *pombeiro*, one of the African agents Luanda's merchants send inland with cloth, wine and beads to buy captives at the markets past the Kwanza. He was born enslaved in a Luanda merchant's house and bought himself free with his first caravans. He walks out after the rains with porters of his own and comes back a year later, if he comes back, and he knows every chief, toll and ford between the coast and Kasanje. He is courteous and careful and keeps no illusions about his work: he says the trade would run without him, which is true and no answer. He is raising his daughter as a lady of the town, among people who will never ask how the house was paid for. For a price he will take a party anywhere inland, and he knows every caravan on the roads. This is the trade's face, and it isn't a governor's.",
       "at": {
        "name": "Luanda",
        "modern": "Luanda",
@@ -1301,7 +1301,7 @@
      },
      {
       "name": "Osaretin",
-      "text": "A master of the oba's guild of brass-casters in Benin City, who casts the court's history in metal and can read a room's ranks from where people stand. He has heard that Europe's ministers of magic are reading about Benin's palace in Dapper's new book, and wants to see it and find out what the Dutch got wrong. A party that brings him a copy from Amsterdam has a friend at the oba's court.",
+      "text": "A master of the oba's guild of brass-casters in Benin City, who casts the court's history in metal and can read a room's ranks from where people stand. He has heard that Europe's ministers of magic are reading about Benin's palace in Dapper's new book, and he wants to see it and find out what the Dutch got wrong. A party that brings him a copy from Amsterdam has a friend at the oba's court.",
       "at": {
        "name": "Benin City",
        "modern": "Benin City",
@@ -1323,7 +1323,7 @@
      },
      {
       "name": "Alfa Mahmud Gurdu",
-      "text": "Keeper of a Timbuktu family library near the Sankore mosque, and a master of the science of letters, who corrects a student's grammar without opening his eyes. His grandfather walled up a room when the Moroccans carried the scholars away, the family is still unwalling it shelf by shelf, and he is looking for a copyist with a steady hand and a good memory. He pays in knowledge, which he considers the more generous currency.",
+      "text": "Keeper of a Timbuktu family library near the Sankore mosque, and a master of the science of letters, who corrects a student's grammar without opening his eyes. His grandfather walled up a room when the Moroccans carried the scholars away, and the family is still unwalling it shelf by shelf. He is looking for a copyist with a steady hand and a good memory. He pays in knowledge, which he considers the more generous currency.",
       "at": {
        "name": "Timbuktu",
        "modern": "Timbuktu",
@@ -1334,7 +1334,7 @@
      },
      {
       "name": "Sossi",
-      "text": "A market woman of Allada who has sold everything she can sell and walked to the beach at Offra to buy her brother back before the company ship sails. She sits by a company lodge counting cowries on a mat, in her best cloth, never once looking at the ship; lately she counts for a second ransom too, a girl of twelve in the lodge yard, Afi, whom nobody is coming for. Afi was taken in a raid inland and walked to the coast in a line of strangers. Afi wants her name written rightly in the factor's book, with her mother's and her village's, so that anyone who ever comes can find her, and she has started asking Sossi to teach her to count cowries. *The roads at Offra* (see the closing Hooks) starts on Sossi's mat, and Sossi will owe a party for the rest of her life and pay it.",
+      "text": "A market woman of Allada who has sold everything she can sell and walked to the beach at Offra to buy her brother back before the company ship sails. She sits by a company lodge counting cowries on a mat, in her best cloth, never once looking at the ship. Lately she counts for a second ransom too: a girl of twelve in the lodge yard, Afi, whom nobody is coming for. Afi was taken in a raid inland and walked to the coast in a line of strangers. She wants her name written rightly in the factor's book, with her mother's and her village's, so that anyone who ever comes can find her, and she has started asking Sossi to teach her to count cowries. *The roads at Offra* (see the closing Hooks) starts on Sossi's mat, and Sossi will owe a party for the rest of her life and pay it.",
       "at": {
        "name": "Offra",
        "modern": "Cotonou",
@@ -1385,7 +1385,7 @@
        "country": "Angola"
       },
       "anchor": "place-west-and-central-africa-luanda",
-      "text": "Portugal's town on its bay, run by a junta since 1667: the fort on the hill, the island offshore where the *nzimbu* shells are gathered, and the pens by the beach. The trade the whole coast turns on starts its walk here.",
+      "text": "Luanda is Portugal's town on its bay, run by a junta since 1667. It has a fort on the hill, an island offshore where the *nzimbu* shells are gathered and pens by the beach. The trade the whole coast turns on starts its walk here.",
       "people": [
        "Domingos Fernandes"
       ]
@@ -1411,7 +1411,7 @@
        "country": "Nigeria"
       },
       "anchor": "place-west-and-central-africa-benin-city",
-      "text": "Wide, straight streets, a wall and moat around the city, and the oba's palace, as large as a town, behind them.",
+      "text": "Benin City has wide, straight streets inside a wall and a moat, and behind them the oba's palace, which is as large as a town.",
       "people": [
        "Osaretin"
       ]
@@ -1437,7 +1437,7 @@
        "country": "Mali"
       },
       "anchor": "place-west-and-central-africa-timbuktu",
-      "text": "Mud-brick mosques, Sankore and Djinguereber, and a market where desert salt is traded for southern gold.",
+      "text": "Timbuktu is a city of mud-brick mosques, Sankore and Djinguereber among them, with a market where desert salt is traded for southern gold.",
       "people": [
        "Alfa Mahmud Gurdu"
       ]
@@ -1450,7 +1450,7 @@
        "country": "Benin"
       },
       "anchor": "place-west-and-central-africa-offra",
-      "text": "A beach, a lagoon behind it and the company lodges, a day's walk from Allada's capital; the people Allada sells wait here until the ships take them.",
+      "text": "Offra is a beach, a lagoon behind it and the company lodges, a day's walk from Allada's capital. The people Allada sells wait here until the ships take them.",
       "people": [
        "Sossi"
       ]
@@ -1463,7 +1463,7 @@
     "people": [
      {
       "name": "Manekbai Parekh",
-      "text": "A Jain shroff's widow who runs her late husband's banking house in Surat and writes hundis that Mocha and Malacca honor alike, doing sums aloud in Gujarati faster than the English president's writer can on paper. She'll stake a party's voyage at a rate that depends on how much she likes them, and she likes very few; she wants the English Company to repay what it has borrowed from her house, in silver at Surat and not in promises from London, before her husband's brothers learn how much it was. She keeps a Jain householder's vows, which forbid harm by intent but not the defense of a house, and in the famine year she met a robber on her own stair with her husband's iron-shod stick, broke his arm, and paid for the splint.",
+      "text": "A Jain shroff's widow who runs her late husband's banking house in Surat and writes hundis that Mocha and Malacca honor alike, doing sums aloud in Gujarati faster than the English president's writer can on paper. She'll stake a party's voyage at a rate that depends on how much she likes them, and she likes very few. She wants the English Company to repay what it has borrowed from her house, in silver at Surat and not in promises from London, before her husband's brothers learn how much it was. She keeps a Jain householder's vows, which forbid harm by intent but not the defense of a house, and in the famine year she met a robber on her own stair with her husband's iron-shod stick, broke his arm and paid for the splint.",
       "at": {
        "name": "Surat",
        "modern": "Surat",
@@ -1485,7 +1485,7 @@
      },
      {
       "name": "Kesavan Vaidyan",
-      "text": "A Malabar surgeon whose family craft is the nose rebuilt from the patient's own skin, and whose knife floats while his hands stay folded in his lap. Patients from both sides of the nose-cutting wars between Mysore and Madurai pass each other on his road without speaking; he charges the poor in rice and the poligars in gold, and gives both the same attention. Somewhere is a nose he rebuilt twenty years ago, and before he dies he hopes to see it and know that it held. Physicians walk his road to learn the craft.",
+      "text": "A Malabar surgeon whose family craft is the nose rebuilt from the patient's own skin, and whose knife floats while his hands stay folded in his lap. Patients from both sides of the nose-cutting wars between Mysore and Madurai pass each other on his road without speaking. He charges the poor in rice and the poligars in gold, and gives both the same attention. Somewhere is a nose he rebuilt twenty years ago, and before he dies he hopes to see it and know that it held. Physicians walk his road to learn the craft.",
       "at": {
        "name": "Malabar",
        "modern": "Kozhikode",
@@ -1518,7 +1518,7 @@
      },
      {
       "name": "Kunwar Ratan Singh",
-      "text": "A younger prince of a minor Hada Rajput house, serving in the Mughal army of the Deccan at Aurangabad, who fences like water and has never lost his temper in public. Rakhmabai Deshmukh has beaten him at chess twice across a truce table and he would like a third game; what he wants most is land of his own rather than his elder brother's. He is gracious to his enemies, which some of them find worse.",
+      "text": "A younger prince of a minor Hada Rajput house, serving in the Mughal army of the Deccan at Aurangabad, who fences like water and has never lost his temper in public. Rakhmabai Deshmukh has beaten him at chess twice across a truce table, and he would like a third game. What he wants most is land of his own, not his elder brother's. He is gracious to his enemies, which some of them find worse.",
       "at": {
        "name": "Aurangabad",
        "modern": "Aurangabad",
@@ -1530,7 +1530,7 @@
      },
      {
       "name": "Ammakka",
-      "text": "A dwarf diamond appraiser of Golconda, of a family that says it came from the treasure-keeping yakshas, who is testing whether a diamond can do for magic what platinum does for Mutapa. ✦ Since word came that a blue stone carries Mutapan current, her question has narrowed to whether a clear stone can be made into one; she tests by experiment, where the sultan's examiners read by Wisdom, and neither side thinks much of the other's method. Her trials so far are inconclusive and twice explosive, the notebook lives in a pot of rice and she has worked out that the vessel she needs can only be made of platinum. She wants a clean answer with nobody watching: not the sultan's examiners, not the Companies' buyers and not Sofala's. *The untested stone* (see the closing Hooks) begins at her pot of rice.",
+      "text": "A dwarf diamond appraiser of Golconda, of a family that says it came from the treasure-keeping yakshas, who is testing whether a diamond can do for magic what platinum does for Mutapa. ✦ Since word came that a blue stone carries Mutapan current, her question has narrowed to whether a clear stone can be made into one. She tests by experiment, where the sultan's examiners read by Wisdom, and neither side thinks much of the other's method. Her trials so far are inconclusive and twice explosive, her notebook lives in a pot of rice and she has worked out that the vessel she needs can only be made of platinum. She wants a clean answer with nobody watching: not the sultan's examiners, not the Companies' buyers and not Sofala's. *The untested stone* (see the closing Hooks) begins at her pot of rice.",
       "at": {
        "name": "Kollur",
        "modern": "Amaravati",
@@ -1541,7 +1541,7 @@
      },
      {
       "name": "Ponni",
-      "text": "A potter-priest's daughter of seventeen near Madurai, who helps make Ayyanar's terracotta horses and has started riding out behind them at the boundary on dark-half nights, with a sickle and a clay lamp. She has better hands for clay than either brother, and wants her father to let her make one horse that is hers alone. Quietly furious about almost everything, and a Hidden Killer just starting out.",
+      "text": "A potter-priest's daughter of seventeen near Madurai, who helps make Ayyanar's terracotta horses and has started riding out behind them at the boundary on dark-half nights, with a sickle and a clay lamp. She has better hands for clay than either brother, and wants her father to let her make one horse that is hers alone. She is quietly furious about almost everything, and a Hidden Killer just starting out.",
       "at": {
        "name": "the Ayyanar shrine",
        "modern": "Madurai",
@@ -1552,7 +1552,7 @@
      },
      {
       "name": "Perundevi",
-      "text": "Keeper of the chatram her mother endowed on the Alagar road outside Madurai, who has cooked for every Chithirai festival since she was nine; in the year after her husband died she walked to Kashi and back between one festival and the next, and she still asks every pilgrim the strangest thing they saw on the road. The village that owes the chatram its rice hasn't paid since Mysore's war, and she means to feed the festival anyway (*Rice for the road*, under Life Here's Hooks).",
+      "text": "Keeper of the chatram her mother endowed on the Alagar road outside Madurai, who has cooked for every Chithirai festival since she was nine. In the year after her husband died she walked to Kashi and back between one festival and the next, and she still asks every pilgrim the strangest thing they saw on the road. The village that owes the chatram its rice hasn't paid since Mysore's war, and she means to feed the festival anyway (*Rice for the road*, under Life Here's Hooks).",
       "at": {
        "name": "Madurai",
        "modern": "Madurai",
@@ -1563,7 +1563,7 @@
      },
      {
       "name": "Saadat Ali",
-      "text": "A singer of the imperial court at Delhi, out of work since the emperor stopped hearing music. He sings every night in a walled garden outside the Ajmeri Gate for a patron behind a screen who pays in gold of a reign nobody can name, and comes home at dawn thinner each week. He wants to be asked back. The singer in *The garden* (see the closing Hooks).",
+      "text": "A singer of the imperial court at Delhi, out of work since the emperor stopped hearing music. He sings every night in a walled garden outside the Ajmeri Gate for a patron behind a screen who pays in gold of a reign nobody can name, and comes home at dawn thinner each week. He wants to be asked back. He is the singer in *The garden* (see the closing Hooks).",
       "at": {
        "name": "Delhi",
        "modern": "Delhi",
@@ -1574,7 +1574,7 @@
      },
      {
       "name": "Kesho Das",
-      "text": "A Kayastha *vakil*, a court agent and a tiefling whose horns the fort's clerks stopped noticing years ago, with a house in the lanes behind Chandni Chowk and the business of a Rajput chief, two merchant houses and, lately, a European company, each of which wants a *farman* and none of which can get through the fort's gates without him. He knows which clerk drafts the order, which noble reads it to the emperor and which seal-keeper is building a house this month and what it still lacks. A farman through him takes months and a gift at every desk, and he enters each gift in Persian in an account any client may inspect. He wants a client who will tell him the truth about what the paper is for, since twice this year it was for something else and the *muhtasib* has noticed. Permission in the north goes through his house, and nobody in Delhi is more patient.",
+      "text": "A Kayastha *vakil* (a court agent) and a tiefling whose horns the fort's clerks stopped noticing years ago. He keeps a house in the lanes behind Chandni Chowk and the business of a Rajput chief, two merchant houses and, lately, a European company. Each of them wants a *farman*, and none can get through the fort's gates without him. He knows which clerk drafts the order, which noble reads it to the emperor and which seal-keeper is building a house this month and what it still lacks. A farman through him takes months and a gift at every desk, and he enters each gift in Persian in an account any client may inspect. He wants a client who will tell him the truth about what the paper is for, since twice this year it was for something else and the *muhtasib* has noticed. Permission in the north goes through his house, and nobody in Delhi is more patient.",
       "at": {
        "name": "Delhi",
        "modern": "Delhi",
@@ -1615,7 +1615,7 @@
        "country": "India"
       },
       "anchor": "place-india-surat",
-      "text": "The Tapti's mouth, the Mughal castle, the customs house where every bale is opened, and the companies' walled factories along the river.",
+      "text": "Surat stands at the Tapti's mouth: the Mughal castle, the customs house where every bale is opened and the companies' walled factories along the river.",
       "people": [
        "Manekbai Parekh",
        "Abdul Wahid"
@@ -1629,7 +1629,7 @@
        "country": "India"
       },
       "anchor": "place-india-calicut",
-      "text": "An open beach with no harbor, where every sack of pepper goes out to the ships in boats.",
+      "text": "Calicut is an open beach with no harbor, where every sack of pepper goes out to the ships in boats.",
       "people": [
        "Kesavan Vaidyan",
        "Kunhi Ayesha"
@@ -1643,7 +1643,7 @@
        "country": "India"
       },
       "anchor": "place-india-the-western-ghats",
-      "text": "Hill forts on the ridges above the Deccan plain, reached by stairs cut in the rock, each with its cisterns and granaries.",
+      "text": "Hill forts stand on the ridges above the Deccan plain, each reached by stairs cut in the rock and each with its own cisterns and granaries.",
       "people": [
        "Rakhmabai Deshmukh"
       ]
@@ -1724,7 +1724,7 @@
        "country": "Bangladesh"
       },
       "anchor": "place-india-dhaka",
-      "text": "The governor's city on the Buriganga, crowded with boats, muslin weavers and the Mughal river fleet that took Chittagong.",
+      "text": "Dhaka is the governor's city on the Buriganga, crowded with boats, muslin weavers and the Mughal river fleet that took Chittagong.",
       "people": [
        "Mai Raji"
       ]
@@ -1759,7 +1759,7 @@
      },
      {
       "name": "Shen Xuanji",
-      "text": "A fallen court alchemist, seventy-four and looking forty-five, who compounds mineral elixirs for rich men in Beijing. He sees visitors by introduction only, after dark, in the back room of a medicine shop near the Drum Tower that smells of mercury. His illusions are first-rate and his elixirs are mercury; he has decided Lu Qingxu's teacher found something real, and he wants to be young, actually. On the Tomb Road he is always one tomb ahead.",
+      "text": "A fallen court alchemist, seventy-four and looking forty-five, who compounds mineral elixirs for rich men in Beijing. He sees visitors by introduction only, after dark, in the back room of a medicine shop near the Drum Tower that smells of mercury. His illusions are first-rate and his elixirs are mercury. He has decided Lu Qingxu's teacher found something real, and he wants to be young in fact, not only to look it. On the Tomb Road he is always one tomb ahead.",
       "at": {
        "name": "Beijing",
        "modern": "Beijing",
@@ -1837,7 +1837,7 @@
      },
      {
       "name": "Kichibei",
-      "text": "A tempura seller at the foot of Nihonbashi in Edo, a century before the city takes to the dish, and a fire elemental-blood who has never once burned himself on the oil; his batter came from a Nagasaki cook who learned it in a Portuguese kitchen before the ban. Since spring he has been losing customers to a second stall across the bridge, whose fish is never out of season and whose owner nobody has seen in daylight, and he would very much like to know what is frying there. Every rumor on the Tōkaidō reaches his stall sooner or later.",
+      "text": "A tempura seller at the foot of Nihonbashi in Edo, a century before the city takes to the dish, and a fire elemental-blood who has never once burned himself on the oil. His batter came from a Nagasaki cook who learned it in a Portuguese kitchen before the ban. Since spring he has been losing customers to a second stall across the bridge, whose fish is never out of season and whose owner nobody has seen in daylight, and he would very much like to know what is frying there. Every rumor on the Tōkaidō reaches his stall sooner or later.",
       "at": {
        "name": "Edo",
        "modern": "Tokyo",
@@ -1925,7 +1925,7 @@
      },
      {
       "name": "Daeng Calla",
-      "text": "A Makassarese halfling smuggler with a share in a padewakang, who moves Mutapan curiosities without a ministry stamp and carries letters out through the lines at Somba Opu, smiling at a Dutch boarding officer and telling him the long crate is rattan. Her Mutapan lamps drift out of true every month, and she wants someone with Mutapan training aboard. No one is sold off her deck, to the Company or to anyone else, and she has put a buyer over the side for asking. The last sortie (see Hooks) needs her boat; her grandmother says the family came from the *orang bunian*, and she says that explains the hiding and nothing else.",
+      "text": "A Makassarese halfling smuggler with a share in a padewakang, who moves Mutapan curiosities without a ministry stamp and carries letters out through the lines at Somba Opu, smiling at a Dutch boarding officer and telling him the long crate is rattan. Her Mutapan lamps drift out of true every month, and she wants someone with Mutapan training aboard. No one is sold off her deck, to the Company or to anyone else, and she has put a buyer over the side for asking. Her grandmother says the family came from the *orang bunian*, and she says that explains the hiding and nothing else. The last sortie (see Hooks) needs her boat.",
       "at": {
        "name": "Makassar",
        "modern": "Makassar",
@@ -1947,7 +1947,7 @@
      },
      {
       "name": "Bulawan",
-      "text": "A Visayan *babaylan* from Samar, healer and medium for her village, baptized Ana, who came north to Cavite with the men the *polo* took to cut timber and build the galleon, and stayed to keep them alive. By day she cooks for the yard; at night she treats the sawyers' wounds and fevers, speaks to the spirits for them and buries the ones she can't save in the old way when the friar isn't looking. The friars want her name on a list; the master shipwright wants her kept, because his men stopped dying so fast after she came. She wants her village's men home before the next keel is laid, and the yard's books say they owe the Crown another season. She will patch up any party in Manila, and she knows which ship was built in a hurry.",
+      "text": "A Visayan *babaylan* from Samar, healer and medium for her village, baptized Ana, who came north to Cavite with the men the *polo* took to cut timber and build the galleon, and stayed to keep them alive. By day she cooks for the yard; at night she treats the sawyers' wounds and fevers, speaks to the spirits for them and buries the ones she can't save in the old way when the friar isn't looking. The friars want her name on a list. The master shipwright wants her kept, because his men stopped dying so fast after she came. She wants her village's men home before the next keel is laid, and the yard's books say they owe the Crown another season. She will patch up any party in Manila, and she knows which ship was built in a hurry.",
       "at": {
        "name": "Manila",
        "modern": "Manila",
@@ -1966,7 +1966,7 @@
        "country": "China"
       },
       "anchor": "place-east-and-southeast-asia-beijing",
-      "text": "The Manchus' capital since 1644. The bannermen hold the walled Inner City, the Han were moved out to the Outer City in 1648, and the Bureau's observatory stands on the east wall with its bronze instruments open to the sky. The Tomb Road begins here (*The DM's Book*, Adventures and Hooks, The Tomb Road).",
+      "text": "Beijing has been the Manchus' capital since 1644. The bannermen hold the walled Inner City, the Han were moved out to the Outer City in 1648, and the Bureau's observatory stands on the east wall with its bronze instruments open to the sky. The Tomb Road begins here (*The DM's Book*, Adventures and Hooks, The Tomb Road).",
       "people": [
        "Lu Qingxu",
        "Gu Wenyuan",
@@ -2023,7 +2023,7 @@
        "country": "South Korea"
       },
       "anchor": "place-east-and-southeast-asia-seoul",
-      "text": "A walled city in a ring of mountains. The great bell at Jongno rings the gates shut at nightfall and open at dawn, and anyone caught in the streets between is answering to the watch.",
+      "text": "Seoul is a walled city in a ring of mountains. The great bell at Jongno rings the gates shut at nightfall and open at dawn, and anyone caught in the streets between answers to the watch.",
       "people": [
        "Ok Rye-hwa"
       ]
@@ -2101,7 +2101,7 @@
        "country": "Thailand"
       },
       "anchor": "place-east-and-southeast-asia-ayutthaya",
-      "text": "An island city where three rivers meet. The Portuguese, Dutch and Japanese quarters stand outside the walls, and half the city lives on the water, in raft houses and boats.",
+      "text": "Ayutthaya is an island city where three rivers meet. The Portuguese, Dutch and Japanese quarters stand outside the walls, and half the city lives on the water, in raft houses and boats.",
       "people": [
        "Nang Bua"
       ]
@@ -2114,7 +2114,7 @@
        "country": "Cambodia"
       },
       "anchor": "place-east-and-southeast-asia-angkor",
-      "text": "Five towers behind a moat close to a mile on a side. Monks keep the galleries, and pilgrims cross the causeway at dusk to start their vigil.",
+      "text": "Five towers stand behind a moat close to a mile on a side. Monks keep the galleries, and pilgrims cross the causeway at dusk to start their vigil.",
       "people": [
        "Chea Sok"
       ]
@@ -2127,7 +2127,7 @@
        "country": "Indonesia"
       },
       "anchor": "place-east-and-southeast-asia-batavia",
-      "text": "The VOC's walled town on Java's north coast, laid out on canals like a Dutch city, where about half the people are enslaved, brought from Bali, Sulawesi, the Coromandel coast and Bengal.",
+      "text": "Batavia is the VOC's walled town on Java's north coast, laid out on canals like a Dutch city, where about half the people are enslaved, brought from Bali, Sulawesi, the Coromandel coast and Bengal.",
       "people": [
        "Ketut van Bali"
       ]
@@ -2166,7 +2166,7 @@
        "country": "Philippines"
       },
       "anchor": "place-east-and-southeast-asia-manila",
-      "text": "Spain's walled city on the bay, with the Chinese Parián outside its gates and, across the water at Cavite, the yards where the galleons are built from timber cut by men taken from their villages to do it.",
+      "text": "Manila is Spain's walled city on the bay, with the Chinese Parián outside its gates and, across the water at Cavite, the yards where the galleons are built from timber cut by men taken from their villages to do it.",
       "people": [
        "Bulawan"
       ]
@@ -2179,7 +2179,7 @@
     "people": [
      {
       "name": "Kusi Wallpa",
-      "text": "The Sapa Inca's senior staff officer on the Apurímac front, who reads Spanish columns by their dust and empties the storehouses on their road before they arrive. He is usually on a cold rock above a column's road, a khipu across his knees and a runner waiting. He hires outsiders for what a khipu can't do (reading a Spanish captain, buying a mule-driver, finding who in Potosí sells powder to both sides) and pays in cloth, safe roads and his word. An Inca start in The High Ground begins with his hire. The Spanish column has to be turned back before the harvest, with as few of his own counted out of the khipu as he can manage.",
+      "text": "The Sapa Inca's senior staff officer on the Apurímac front, who reads Spanish columns by their dust and empties the storehouses on their road before they arrive. He is usually on a cold rock above a column's road, a khipu across his knees and a runner waiting. He hires outsiders for what a khipu can't do (reading a Spanish captain, buying a mule-driver, finding who in Potosí sells powder to both sides) and pays in cloth, safe roads and his word. The Spanish column has to be turned back before the harvest, with as few of his own counted out of the khipu as he can manage. An Inca start in The High Ground begins with his hire.",
       "at": {
        "name": "the Apurímac front",
        "modern": "Abancay",
@@ -2190,7 +2190,7 @@
      },
      {
       "name": "Waman Illa",
-      "text": "A storm-priest of the high valleys above the Apurímac, struck by lightning as a boy herder, who keeps a huaca that rose in the Taki Onqoy years and speaks for it to the Sapa Inca's officers, and for them to it. Officers climb to his shelf above the Apurímac crossing with khipus of the Spanish column and leave with rain, and a list of what the huaca wants in return; he offers everyone coca while they decide whether to pay. His fear is that the huaca will come to like the war before it ends. An Inca start in The High Ground (see *The DM's Book*, Adventures and Hooks) can climb to his shelf as readily as to Kusi Wallpa's rock.",
+      "text": "A storm-priest of the high valleys above the Apurímac, struck by lightning as a boy herder, who keeps a huaca that rose in the Taki Onqoy years and speaks for it to the Sapa Inca's officers, and for them to it. Officers climb to his shelf above the Apurímac crossing with khipus of the Spanish column and leave with rain, and a list of what the huaca wants in return. He offers everyone coca while they decide whether to pay. His fear is that the huaca will come to like the war before it ends. An Inca start in The High Ground (see *The DM's Book*, Adventures and Hooks) can climb to his shelf as readily as to Kusi Wallpa's rock.",
       "at": {
        "name": "the Apurímac crossing",
        "modern": "Abancay",
@@ -2212,7 +2212,7 @@
      },
      {
       "name": "Willka Mamani",
-      "text": "A Kallawaya healer of Charazani who walks the war's roads with close to a thousand plants in his head, treating Inca runners and Spanish muleteers alike. He goes between the lines with a mule and a woven bag of medicines, stopping wherever someone is sick. Both armies let him through because both need him, and he sells each exactly as much news of the other; he wants the road kept open to healers whoever wins, and has asked both commanders to swear it. A party that walks with him crosses the line as safely as anyone can, and learns a few plants on the way.",
+      "text": "A Kallawaya healer of Charazani who walks the war's roads with close to a thousand plants in his head, treating Inca runners and Spanish muleteers alike. He goes between the lines with a mule and a woven bag of medicines, stopping wherever someone is sick. Both armies let him through because both need him, and he sells each exactly as much news of the other. He wants the road kept open to healers whoever wins, and has asked both commanders to swear it. A party that walks with him crosses the line as safely as anyone can, and learns a few plants on the way.",
       "at": {
        "name": "Charazani",
        "modern": "Puerto Acosta",
@@ -2267,7 +2267,7 @@
      },
      {
       "name": "Čhaŋté Wašté Wiŋ",
-      "text": "A Dakota druid of the lake country around Mille Lacs who hunts bison on foot with her people and takes the bison's shape, a fact about her rather than a secret. She lets the young men tell her story wrong, and wants a good harvest, a quiet winter and no black-robed visitors; she has seen one Frenchman, at a distance, carrying a kettle, and has not felt the lack.",
+      "text": "A Dakota druid of the lake country around Mille Lacs who hunts bison on foot with her people and takes the bison's shape, a fact about her rather than a secret. She lets the young men tell her story wrong, and wants a good harvest, a quiet winter and no black-robed visitors. She has seen one Frenchman, at a distance, carrying a kettle, and has not felt the lack.",
       "at": {
        "name": "Mille Lacs",
        "modern": "Brainerd",
@@ -2300,7 +2300,7 @@
      },
      {
       "name": "Aj K'in Kuch",
-      "text": "An Itza priest who reads the k'atun count for the Aj Kan Ek' at Nojpetén, and has seen, past the edge of the world, why it is not yet time; he tells a friar politely and precisely that he has come twenty-nine years too early. He prays the surveyor never arrives, and is teaching the count to a second reader in case he does. The survey (see Hooks) begins with his reading.",
+      "text": "An Itza priest who reads the k'atun count for the Aj Kan Ek' at Nojpetén, and has seen, past the edge of the world, why it is not yet time. He tells a friar politely and precisely that he has come twenty-nine years too early. He prays the surveyor never arrives, and is teaching the count to a second reader in case he does. The survey (see Hooks) begins with his reading.",
       "at": {
        "name": "Nojpetén",
        "modern": "Flores",
@@ -2436,7 +2436,7 @@
        "country": "United States of America"
       },
       "anchor": "place-the-americas-onondaga",
-      "text": "The Firekeepers' town: bark longhouses on a hill inside a palisade, with the corn, bean and squash fields running down the slope below. How to ask the council for anything is in Who Holds Power.",
+      "text": "Onondaga is the Firekeepers' town: bark longhouses on a hill inside a palisade, with the corn, bean and squash fields running down the slope below. How to ask the council for anything is in Who Holds Power.",
       "people": [
        "The Turtle Clan Mother"
       ]
@@ -2462,7 +2462,7 @@
        "country": "United States of America"
       },
       "anchor": "place-the-americas-mille-lacs",
-      "text": "Dakota country, west of the Great Lakes. Wild rice grows thick in the shallows, and the villages harvest it from canoes at the end of summer. The Ojibwe, who trade with the French at Sault Ste. Marie and Chequamegon, are moving west along Lake Superior's south shore, and the Cree hunt the country north toward Hudson Bay.",
+      "text": "This is Dakota country, west of the Great Lakes. Wild rice grows thick in the shallows, and the villages harvest it from canoes at the end of summer. The Ojibwe, who trade with the French at Sault Ste. Marie and Chequamegon, are moving west along Lake Superior's south shore, and the Cree hunt the country north toward Hudson Bay.",
       "people": [
        "Čhaŋté Wašté Wiŋ"
       ]
@@ -2475,7 +2475,7 @@
        "country": "Mexico"
       },
       "anchor": "place-the-americas-mexico-city",
-      "text": "New Spain's viceroy rules here with the Church, in a city still half on its lake, which the great drain has been failing to empty for sixty years, where canoes still bring the produce in by canal and everyone drinks chocolate at all hours. Most of the city is Nahua: its two Indian quarters, San Juan Tenochtitlan and Santiago Tlatelolco, keep their own governors and councils, and the viceroy rules through them.",
+      "text": "New Spain's viceroy rules here with the Church, in a city still half on its lake. The great drain has been failing to empty that lake for sixty years, canoes still bring the produce in by canal and everyone drinks chocolate at all hours. Most of the city is Nahua: its two Indian quarters, San Juan Tenochtitlan and Santiago Tlatelolco, keep their own governors and councils, and the viceroy rules through them.",
       "people": [
        "Doña Isabel Cuauhtzin"
       ]
@@ -2488,7 +2488,7 @@
        "country": "Jamaica"
       },
       "anchor": "place-the-americas-port-royal",
-      "text": "Jamaica's harbor town, built on a sand spit, where a governor's commission turns a pirate into a privateer and the taverns outnumber the churches.",
+      "text": "Port Royal is Jamaica's harbor town, built on a sand spit, where a governor's commission turns a pirate into a privateer and the taverns outnumber the churches.",
       "people": [
        "Quasheba"
       ]
@@ -2540,7 +2540,7 @@
        "country": "Brazil"
       },
       "anchor": "place-the-americas-porto-calvo",
-      "text": "Pernambuco's sugar country, below the hills of Palmares: cane to the riverbank, and the mill chimneys smoking through the grinding season.",
+      "text": "This is Pernambuco's sugar country, below the hills of Palmares: cane to the riverbank, and the mill chimneys smoking through the grinding season.",
       "people": [
        "Brás Furtado"
       ]
@@ -2579,7 +2579,7 @@
     "people": [
      {
       "name": "Sehpin",
-      "text": "A yam-grower's child the basalt answered at fifteen, now one of the few left who can raise a course at Nan Madol, and the keeper of the chiefly dead behind the walls. At dusk they are waist-deep in the shallows with a palm on a fallen column, or at the feast house the day the prize yams come in. A Nahnmwarki asks for their work and so do the samworo, and neither has it by right; Sehpin wants to stop being asked to choose. When traders off the Monsoon Road ask how the stones were raised, Sehpin tells them the truth, that you ask, and they write it down as if it were a lie (see Hooks).",
+      "text": "A yam-grower's child the basalt answered at fifteen, now one of the few left who can raise a course at Nan Madol, and the keeper of the chiefly dead behind the walls. At dusk they are waist-deep in the shallows with a palm on a fallen column, or at the feast house the day the prize yams come in. A Nahnmwarki asks for their work and so do the samworo, and neither has it by right. Sehpin wants to stop being asked to choose. When traders off the Monsoon Road ask how the stones were raised, Sehpin tells them the truth, that you ask, and they write it down as if it were a lie (see Hooks).",
       "at": {
        "name": "Nan Madol",
        "modern": "Palikir",
@@ -2590,7 +2590,7 @@
      },
      {
       "name": "Kilimoar",
-      "text": "A *samworo*, a priest of Pohnpei, who made Sehpin listen to the basalt for a year before letting them touch it. He keeps to the old teachers' stones at Salapwuk, or goes to Nan Madol at night to lay offerings on a *pei* the chiefs have forgotten. The rites must be kept by someone after him, and not sold; he would rather Sehpin kept them than built sea walls for a chief. When a Monsoon Road trader asked to buy the method, he laughed so long the trader left.",
+      "text": "A *samworo*, a priest of Pohnpei, who made Sehpin listen to the basalt for a year before letting them touch it. He keeps to the old teachers' stones at Salapwuk, or goes to Nan Madol at night to lay offerings on a *pei* the chiefs have forgotten. The rites must be kept by someone after him, and not sold, and he would rather Sehpin kept them than built sea walls for a chief. When a Monsoon Road trader asked to buy the method, he laughed so long the trader left.",
       "at": {
        "name": "Salapwuk",
        "modern": "Palikir",
@@ -2634,7 +2634,7 @@
      },
      {
       "name": "Asiga",
-      "text": "A Chamorro *makåhna* in Hagåtña, a healer and speaker to the ancestors, who will watch San Vitores's mission come ashore in June, studying the black-robed men the way she'd study a new plant. Chief Kepuha has welcomed the Jesuits and she respects Kepuha; she hasn't decided whether to be the priests' best friend or their worst problem, and is in no hurry to decide. Whichever she chooses will shape the mission (see Trouble Brewing).",
+      "text": "A Chamorro *makåhna* in Hagåtña, a healer and speaker to the ancestors, who will watch San Vitores's mission come ashore in June, studying the black-robed men the way she'd study a new plant. Chief Kepuha has welcomed the Jesuits, and she respects Kepuha. She hasn't decided whether to be the priests' best friend or their worst problem, and is in no hurry to decide. Whichever she chooses will shape the mission (see Trouble Brewing).",
       "at": {
        "name": "Hagåtña",
        "modern": "Agana",
@@ -2645,7 +2645,7 @@
      },
      {
       "name": "Fusipala",
-      "text": "A woman of a chiefly house at Lapaha on Tongatapu who keeps the order of the *ʻinasi*, the first-fruits presentation to the Tuʻi Tonga: whose yams, mats and kava go where, and what it means when a chief sends less. The Tuʻi Tonga is sacred and doesn't count things, so she counts them for him, with a knotted cord in her lap, and this year some chief is sending short on purpose; her cord will show which. When a canoe goes missing she hires strangers, because a stranger can ask what a chief can't.",
+      "text": "A woman of a chiefly house at Lapaha on Tongatapu who keeps the order of the *ʻinasi*, the first-fruits presentation to the Tuʻi Tonga: whose yams, mats and kava go where, and what it means when a chief sends less. The Tuʻi Tonga is sacred and doesn't count things, so she counts them for him, with a knotted cord in her lap. This year some chief is sending short on purpose, and her cord will show which. When a canoe goes missing she hires strangers, because a stranger can ask what a chief can't.",
       "at": {
        "name": "Lapaha",
        "modern": "Nukualofa",
@@ -2678,7 +2678,7 @@
      },
      {
       "name": "Kalehua",
-      "text": "A chief's daughter of Kona on Hawaiʻi Island, who has won the Makahiki surfing three years running and composes the chants that tease whoever she beats; when she rages near the water, the sea comes up with her. She is still waiting for someone worth beating. She is the chief's daughter in *The stranger in the surf* (see Life Here's Hooks).",
+      "text": "A chief's daughter of Kona on Hawaiʻi Island, who has won the Makahiki surfing three years running and composes the chants that tease whoever she beats. When she rages near the water, the sea comes up with her. She is still waiting for someone worth beating. She is the chief's daughter in *The stranger in the surf* (see Life Here's Hooks).",
       "at": {
        "name": "Kona",
        "modern": "Kailua-Kona",
@@ -2689,7 +2689,7 @@
      },
      {
       "name": "Kaiawa",
-      "text": "A *tohunga* of a Waikato hapū who heals with the waters that run toward Hawaiki and keeps the pā's fires lit when patupaiarehe flutes sound on the ridge. She goes into the mist with her taiaha after any woman the flutes have drawn past the palisade, and tells anyone who'll listen that a pause is not a peace. One way or another the flutes are coming off her ridge for good; she is ready to go up and ask the patupaiarehe their price, which is where the flute (see Hooks) begins.",
+      "text": "A *tohunga* of a Waikato hapū who heals with the waters that run toward Hawaiki and keeps the pā's fires lit when patupaiarehe flutes sound on the ridge. She goes into the mist with her taiaha after any woman the flutes have drawn past the palisade, and tells anyone who'll listen that a pause is not a peace. One way or another the flutes are coming off her ridge for good. She is ready to go up and ask the patupaiarehe their price, which is where the flute (see Hooks) begins.",
       "at": {
        "name": "the Waikato",
        "modern": "Hamilton",
@@ -2719,7 +2719,7 @@
        "country": "Federated States of Micronesia"
       },
       "anchor": "place-oceania-nan-madol",
-      "text": "Off Pohnpei's east coast, nearly a hundred islets of basalt columns stacked like logs, raised by magic, with channels between that a canoe passes only at high tide. The tombs hold the chiefly dead. What working its stone takes is in Magic Here.",
+      "text": "Off Pohnpei's east coast stand nearly a hundred islets of basalt columns stacked like logs, raised by magic, with channels between that a canoe passes only at high tide. The tombs hold the chiefly dead. What working its stone takes is in Magic Here.",
       "people": [
        "Sehpin",
        "Kilimoar"
@@ -2733,7 +2733,7 @@
        "country": "Federated States of Micronesia"
       },
       "anchor": "place-oceania-pohnpei",
-      "text": "A high island of green ridges, mangrove and reef, and one of the rainiest places in the world, under Nahnmwarki chiefs; a visitor needs a chief's leave to land.",
+      "text": "Pohnpei is a high island of green ridges, mangrove and reef, and one of the rainiest places in the world. It is under Nahnmwarki chiefs, and a visitor needs a chief's leave to land.",
       "people": [
        "Lihpahnu",
        "Tinashe Gumbo",
@@ -2787,7 +2787,7 @@
        "country": "United States of America"
       },
       "anchor": "place-oceania-kona",
-      "text": "Hawaiʻi Island's dry leeward coast, with fishponds walled off from the sea and the place of refuge at Hōnaunau down the shore. Black lava runs down to the water between the villages, and canoes come in through gaps in the reef.",
+      "text": "Kona is Hawaiʻi Island's dry leeward coast, with fishponds walled off from the sea and the place of refuge at Hōnaunau down the shore. Black lava runs down to the water between the villages, and canoes come in through gaps in the reef.",
       "people": [
        "Hoʻolulu",
        "Kalehua"
@@ -2815,7 +2815,7 @@
     "people": [
      {
       "name": "Aisulu",
-      "text": "A Kazakh *batyr* of giant blood, a goliath who rides watch for her camp against Dzungar raiders and the Wild Hunt alike. At dusk she is on a ridge of the autumn pasture, standing in her stirrups a head taller than any rider on the line, a golden eagle on her arm. On the steppe the camp's own riders ride out against the Hunt and she rides first; she hasn't told the camp that the Hunt's best rider has her brother's laugh. The night the pari took him the Hunt rode with them, and she caught one of its pale horses by the bridle and kept it, and on the open nights the mare carries her in among the riders, looking for his face. She wants her brother Kenzhe home and himself again, and knows the second is harder.",
+      "text": "A Kazakh *batyr* of giant blood, a goliath who rides watch for her camp against Dzungar raiders and the Wild Hunt alike. At dusk she is on a ridge of the autumn pasture, standing in her stirrups a head taller than any rider on the line, a golden eagle on her arm. On the steppe the camp's own riders ride out against the Hunt, and she rides first. She hasn't told the camp that the Hunt's best rider has her brother's laugh. The night the pari took him the Hunt rode with them, and she caught one of its pale horses by the bridle and kept it, and on the open nights the mare carries her in among the riders, looking for his face. She wants her brother Kenzhe home and himself again, and knows the second is harder.",
       "at": {
        "name": "the autumn pasture",
        "modern": "Taldyqorghan",
@@ -2848,7 +2848,7 @@
      },
      {
       "name": "Gaukhar",
-      "text": "A Kazakh *aqyn*, a singer of improvised verse, from Aisulu's camp, whom nobody on the autumn pasture has beaten in an aitys in six years. She sings the bride out of her mother's yurt at every wedding in the valley, and she knows every family's quarrels because she has put them in verse. Her one unbeaten rival rides in to a feast every dark half from no camp anyone knows: a pari who has chosen her, and with whom she has drawn six times; each time both paid the forfeit the other named. She is the camp's singer in *The singer at the feast*, and he is its stranger (see Life Here's Hooks).",
+      "text": "A Kazakh *aqyn*, a singer of improvised verse, from Aisulu's camp, whom nobody on the autumn pasture has beaten in an aitys in six years. She sings the bride out of her mother's yurt at every wedding in the valley, and she knows every family's quarrels because she has put them in verse. Her one unbeaten rival rides in to a feast every dark half from no camp anyone knows: a pari who has chosen her, and with whom she has drawn six times. Each time both paid the forfeit the other named. She is the camp's singer in *The singer at the feast*, and he is its stranger (see Life Here's Hooks).",
       "at": {
        "name": "the autumn pasture",
        "modern": "Taldyqorghan",
@@ -2859,7 +2859,7 @@
      },
      {
       "name": "Nurbibi",
-      "text": "A steppe gnome, the first to study the griffins' kin as animals rather than legends, nine days into a watch in a felt blind on a ridge of red sandstone; she has watched one brood its eggs on warm quartz and written \"a mother\" in a careful hand, with the date. She also has a hatchling that fell from a nest, in a covered basket, and is learning what it eats by trial and error. Buyers in Bukhara, Moscow and London court her notebooks, and she wants the little monsters described properly before a cabinet gives them a Latin name and the wrong diet. She is the naturalist in *The specimen* (see Hooks).",
+      "text": "A steppe gnome, the first to study the griffins' kin as animals rather than legends, nine days into a watch in a felt blind on a ridge of red sandstone. She has watched one brood its eggs on warm quartz and written \"a mother\" in a careful hand, with the date. She also keeps a hatchling that fell from a nest, in a covered basket, and is learning what it eats by trial and error. Buyers in Bukhara, Moscow and London court her notebooks, and she wants the little monsters described properly before a cabinet gives them a Latin name and the wrong diet. She is the naturalist in *The specimen* (see Hooks).",
       "at": {
        "name": "the red sandstone ridge",
        "modern": "Dalandzadgad",
@@ -2947,7 +2947,7 @@
      },
      {
       "name": "Iliqa",
-      "text": "An Evenki shaman of the upper Lena, chosen by a dead shaman's spirit through an illness that lasted three winters, who walks the Tree's three worlds for her clan. On tribute day she is at the gate of the Kirensk fort, asking to see the hostage house, where a boy of her clan is held; the fort wants fur, and she gives exactly as many sables as the forest can spare, which is never enough. In summer she is with her clan's reindeer in the hills, far from any fort, and three camps send for her when a child won't wake from a fever. The hostage (see Hooks) starts at that fort gate.",
+      "text": "An Evenki shaman of the upper Lena, chosen by a dead shaman's spirit through an illness that lasted three winters, who walks the Tree's three worlds for her clan. On tribute day she is at the gate of the Kirensk fort, asking to see the hostage house, where a boy of her clan is held. The fort wants fur, and she gives exactly as many sables as the forest can spare, which is never enough. In summer she is with her clan's reindeer in the hills, far from any fort, and three camps send for her when a child won't wake from a fever. The hostage (see Hooks) starts at that fort gate.",
       "at": {
        "name": "the upper Lena",
        "modern": "Kirensk",
@@ -2988,7 +2988,7 @@
        "country": "Kazakhstan"
       },
       "anchor": "place-the-steppe-and-the-north-the-kazakh-camp",
-      "text": "White felt yurts on the autumn pasture under the Alatau, the horse lines downwind and the watch fires on the ridge from dusk. The night watch (see Hooks) is this camp's.",
+      "text": "White felt yurts stand on the autumn pasture under the Alatau, with the horse lines downwind and the watch fires on the ridge from dusk. The night watch (see Hooks) is this camp's.",
       "people": [
        "Aisulu",
        "Kenzhe",
@@ -3004,7 +3004,7 @@
        "country": "Mongolia"
       },
       "anchor": "place-the-steppe-and-the-north-the-gobi",
-      "text": "Gravel plain and red cliffs that glow at sunset, with herders' camps days apart and every well known by name; the beaked little beasts nest among their ancestors' bones.",
+      "text": "The Gobi is gravel plain and red cliffs that glow at sunset, with herders' camps days apart and every well known by name. The beaked little beasts nest among their ancestors' bones.",
       "people": [
        "Nurbibi"
       ]
@@ -3017,7 +3017,7 @@
        "country": "Uzbekistan"
       },
       "anchor": "place-the-steppe-and-the-north-bukhara",
-      "text": "A flat brown city of domes and madrasas under the Kalon minaret, with a pool of water at the heart of every quarter.",
+      "text": "Bukhara is a flat brown city of domes and madrasas under the Kalon minaret, with a pool of water at the heart of every quarter.",
       "people": [
        "Bibi Oysha",
        "Lala Sukhdev"
@@ -3045,7 +3045,7 @@
        "country": "Mongolia"
       },
       "anchor": "place-the-steppe-and-the-north-erdene-zuu",
-      "text": "The first great monastery of the Khalkha, built in 1585 from the stones of ruined Karakorum.",
+      "text": "Erdene Zuu is the first great monastery of the Khalkha, built in 1585 from the stones of ruined Karakorum.",
       "people": [
        "Gelong Tsereng"
       ]
@@ -3084,7 +3084,7 @@
        "country": "Russia"
       },
       "anchor": "place-the-steppe-and-the-north-the-upper-lena",
-      "text": "Larch taiga to every horizon, and a river frozen half the year, when it becomes the road for sledges.",
+      "text": "Larch taiga runs to every horizon, and the river is frozen half the year, when it becomes the road for sledges.",
       "people": [
        "Iliqa"
       ]
@@ -3097,7 +3097,7 @@
        "country": "Russia"
       },
       "anchor": "place-the-steppe-and-the-north-yakutsk",
-      "text": "A wooden fort on the Lena among the Sakha's hay meadows, where the winter is the coldest anywhere Russia rules.",
+      "text": "Yakutsk is a wooden fort on the Lena among the Sakha's hay meadows, where the winter is the coldest anywhere Russia rules.",
       "people": [
        "Sardaana"
       ]
@@ -3110,7 +3110,7 @@
        "country": "Russia"
       },
       "anchor": "place-the-steppe-and-the-north-albazin",
-      "text": "A wooden fort on a bluff over the Amur, where a Daur town stood until Khabarov's Cossacks took it in 1651. Between 1654 and 1656 the Qing moved most of the Amur's Daur south to the Nen river, out of the Cossacks' reach. The villages that stayed pay Chernigovsky's outlaws in sable and grain, and the Qing officers at Ningguta still write them down as the emperor's.",
+      "text": "Albazin is a wooden fort on a bluff over the Amur, where a Daur town stood until Khabarov's Cossacks took it in 1651. Between 1654 and 1656 the Qing moved most of the Amur's Daur south to the Nen river, out of the Cossacks' reach. The villages that stayed pay Chernigovsky's outlaws in sable and grain, and the Qing officers at Ningguta still write them down as the emperor's.",
       "people": [
        "Bayartu"
       ]
@@ -3397,7 +3397,7 @@
    },
    {
     "name": "Dorka Lakatos",
-    "line": "A Romani nail-smith in the quarter outside the walls of Hermannstadt, in Transylvania, whose family forge works under the town's letter of protection.",
+    "line": "A Romani nail-smith in the quarter outside the walls of Hermannstadt, whose family forge works under the town's letter of protection.",
     "region": "Europe",
     "place": "Hermannstadt",
     "anchor": "place-europe-hermannstadt",
@@ -3637,7 +3637,7 @@
    },
    {
     "name": "Farrokh of Isfahan",
-    "line": "An elf of the pari's own people who had forgotten it (see The Hidden Here), and who went to a pari wedding at Nowruz as the groom, ate at the feast and came back three years later in the wedding robe, green silk gone sea-gray at the hems, with the bride's painted glass cup in his hand; he has hidden it and won't say where.",
+    "line": "An elf of the pari's own people, who had forgotten it (see The Hidden Here).",
     "region": "The Ottomans, Persia and the Horn",
     "place": "Isfahan",
     "anchor": "place-the-ottomans-persia-and-the-horn-isfahan",
@@ -3649,7 +3649,7 @@
    },
    {
     "name": "Golnar",
-    "line": "A pari of the bride's family at the wedding Farrokh ran from, holding a shape in Isfahan to get the painted glass cup back, and remembering every minute of what she is.",
+    "line": "A pari of the bride's family at the wedding Farrokh ran from.",
     "region": "The Ottomans, Persia and the Horn",
     "place": "Isfahan",
     "anchor": "place-the-ottomans-persia-and-the-horn-isfahan",
@@ -3661,7 +3661,7 @@
    },
    {
     "name": "Shushan Ghukasian",
-    "line": "The head of a New Julfa silk house, which came to her from her mother, with partners in Surat, Venice and Amsterdam, who hires crews for the Bandar Abbas and Surat run and pays in credit any Armenian house will honor.",
+    "line": "The head of a New Julfa silk house, which came to her from her mother, with partners in Surat, Venice and Amsterdam.",
     "region": "The Ottomans, Persia and the Horn",
     "place": "Isfahan",
     "anchor": "place-the-ottomans-persia-and-the-horn-isfahan",
@@ -3673,7 +3673,7 @@
    },
    {
     "name": "Khodadad the Dyer",
-    "line": "The Zoroastrian dyer who was set on the throne before the second coronation to take the bad stars off the shah (see Magic Here); it worked, and as far as anyone can tell he still has them.",
+    "line": "The Zoroastrian dyer who was set on the throne before the second coronation to take the bad stars off the shah (see Magic Here).",
     "region": "The Ottomans, Persia and the Horn",
     "place": "Isfahan",
     "anchor": "place-the-ottomans-persia-and-the-horn-isfahan",
@@ -3685,7 +3685,7 @@
    },
    {
     "name": "Khadijeh Khatun",
-    "line": "Stewardess of the shah's mother's household, called the Key, who decides which letters, petitions and rumors go in to the shah's mother and the eunuchs who decide what reaches the shah.",
+    "line": "Stewardess of the shah's mother's household, called the Key.",
     "region": "The Ottomans, Persia and the Horn",
     "place": "Isfahan",
     "anchor": "place-the-ottomans-persia-and-the-horn-isfahan",
@@ -3709,7 +3709,7 @@
    },
    {
     "name": "Mustafa Remzi Efendi",
-    "line": "He picks the hour at which the sultan acts.",
+    "line": "The senior astrologer under the *müneccimbaşı*, the chief astrologer, who is the empire's minister of magic and picks the hour at which the sultan acts.",
     "region": "The Ottomans, Persia and the Horn",
     "place": "Istanbul",
     "anchor": "place-the-ottomans-persia-and-the-horn-istanbul",
@@ -3781,7 +3781,7 @@
    },
    {
     "name": "Wäldä Mika'el",
-    "line": "A *däbtära* of Gondar, an unordained church scholar, cantor and poet who writes God's secret names on healing scrolls for Christian, Muslim and Beta Israel clients alike; he turns up in any courtyard where a child is sick.",
+    "line": "A *däbtära* of Gondar: an unordained church scholar, cantor and poet who writes God's secret names on healing scrolls for Christian, Muslim and Beta Israel clients alike.",
     "region": "The Ottomans, Persia and the Horn",
     "place": "Gondar",
     "anchor": "place-the-ottomans-persia-and-the-horn-gondar",
@@ -3793,7 +3793,7 @@
    },
    {
     "name": "Wälättä Śellase",
-    "line": "A widow of Gondar whose tej is the best in the city, and whose mahbär of St Mary meets on the twenty-first of each month, with priests, masons and a däbtära arguing on one bench, and one more glass of tej on the step than there are guests, for the children Eve hid.",
+    "line": "A widow of Gondar whose tej is the best in the city.",
     "region": "The Ottomans, Persia and the Horn",
     "place": "Gondar",
     "anchor": "place-the-ottomans-persia-and-the-horn-gondar",
@@ -3829,7 +3829,7 @@
    },
    {
     "name": "Sulayman al-Minufi",
-    "line": "Quartermaster to the *amir al-hajj*, the bey who commands the Egyptian pilgrim caravan, who has walked to Mecca eleven times and counts in camels, waterskins and the gifts owed to every Bedouin shaykh whose wells the caravan drinks from.",
+    "line": "Quartermaster to the *amir al-hajj*, the bey who commands the Egyptian pilgrim caravan.",
     "region": "The Ottomans, Persia and the Horn",
     "place": "Cairo",
     "anchor": "place-the-ottomans-persia-and-the-horn-cairo",
@@ -3865,7 +3865,7 @@
    },
    {
     "name": "Olaniyi",
-    "line": "Master of the Alaafin's horse, sworn into the Ogboni, who knows to the animal how many mounts Oyo has, how many it can buy from Nupe and how many the forest will kill; before the dry-season campaign he lives in the royal stables at Oyo Ile, a tally-stick in each hand.",
+    "line": "Master of the Alaafin's horse, sworn into the Ogboni, who knows to the animal how many mounts Oyo has, how many it can buy from Nupe and how many the forest will kill.",
     "region": "West and Central Africa",
     "place": "Oyo Ile",
     "anchor": "place-west-and-central-africa-oyo-ile",
@@ -3913,7 +3913,7 @@
    },
    {
     "name": "Ndona Nsimba",
-    "line": "A nganga of Soyo who heals, divines, guards against the ndoki and makes the oath minkisi that seal the count's treaties, at her compound on the edge of the sacred wood of Nfinda Ngula.",
+    "line": "A nganga of Soyo, who keeps her compound on the edge of the sacred wood of Nfinda Ngula.",
     "region": "West and Central Africa",
     "place": "Soyo",
     "anchor": "place-west-and-central-africa-soyo",
@@ -3925,7 +3925,7 @@
    },
    {
     "name": "Dona Leonor Mvemba",
-    "line": "A Kongo noblewoman widowed at Mbwila, who swore over her husband's body to bring the king's crown and scepter home from Lisbon, and the oath took: she has not slept under a roof of her own since, and won't until the regalia are in São Salvador.",
+    "line": "A Kongo noblewoman widowed at Mbwila, who swore over her husband's body to bring the king's crown and scepter home from Lisbon.",
     "region": "West and Central Africa",
     "place": "Soyo",
     "anchor": "place-west-and-central-africa-soyo",
@@ -3937,7 +3937,7 @@
    },
    {
     "name": "Ndona Mvita",
-    "line": "A palm-wine seller of Mbanza Soyo, whose bench under the plaza's great tree is the one place in the province where the Capuchin, the nganga, the Dutch factor and the count's shield-bearers drink together; she repeats nothing she hears.",
+    "line": "A palm-wine seller of Mbanza Soyo.",
     "region": "West and Central Africa",
     "place": "Soyo",
     "anchor": "place-west-and-central-africa-soyo",
@@ -4094,7 +4094,7 @@
    },
    {
     "name": "Ammakka",
-    "line": "A dwarf diamond appraiser of Golconda, of a family that says it came from the treasure-keeping yakshas, who is testing whether a diamond can do for magic what platinum does for Mutapa. ✦ Since word came that a blue stone carries Mutapan current, her question has narrowed to whether a clear stone can be made into one; she tests by experiment, where the sultan's examiners read by Wisdom, and neither side thinks much of the other's method.",
+    "line": "A dwarf diamond appraiser of Golconda, of a family that says it came from the treasure-keeping yakshas, who is testing whether a diamond can do for magic what platinum does for Mutapa. ✦ Since word came that a blue stone carries Mutapan current, her question has narrowed to whether a clear stone can be made into one.",
     "region": "India",
     "place": "Kollur",
     "anchor": "place-india-kollur",
@@ -4118,7 +4118,7 @@
    },
    {
     "name": "Perundevi",
-    "line": "Keeper of the chatram her mother endowed on the Alagar road outside Madurai, who has cooked for every Chithirai festival since she was nine; in the year after her husband died she walked to Kashi and back between one festival and the next, and she still asks every pilgrim the strangest thing they saw on the road.",
+    "line": "Keeper of the chatram her mother endowed on the Alagar road outside Madurai, who has cooked for every Chithirai festival since she was nine.",
     "region": "India",
     "place": "Madurai",
     "anchor": "place-india-madurai",
@@ -4142,7 +4142,7 @@
    },
    {
     "name": "Kesho Das",
-    "line": "A Kayastha *vakil*, a court agent and a tiefling whose horns the fort's clerks stopped noticing years ago, with a house in the lanes behind Chandni Chowk and the business of a Rajput chief, two merchant houses and, lately, a European company, each of which wants a *farman* and none of which can get through the fort's gates without him.",
+    "line": "A Kayastha *vakil* (a court agent) and a tiefling whose horns the fort's clerks stopped noticing years ago.",
     "region": "India",
     "place": "Delhi",
     "anchor": "place-india-delhi",
@@ -4287,7 +4287,7 @@
    },
    {
     "name": "Kichibei",
-    "line": "A tempura seller at the foot of Nihonbashi in Edo, a century before the city takes to the dish, and a fire elemental-blood who has never once burned himself on the oil; his batter came from a Nagasaki cook who learned it in a Portuguese kitchen before the ban.",
+    "line": "A tempura seller at the foot of Nihonbashi in Edo, a century before the city takes to the dish, and a fire elemental-blood who has never once burned himself on the oil.",
     "region": "East and Southeast Asia",
     "place": "Edo",
     "anchor": "place-east-and-southeast-asia-edo",
@@ -4551,7 +4551,7 @@
    },
    {
     "name": "Aj K'in Kuch",
-    "line": "An Itza priest who reads the k'atun count for the Aj Kan Ek' at Nojpetén, and has seen, past the edge of the world, why it is not yet time; he tells a friar politely and precisely that he has come twenty-nine years too early.",
+    "line": "An Itza priest who reads the k'atun count for the Aj Kan Ek' at Nojpetén, and has seen, past the edge of the world, why it is not yet time.",
     "region": "The Americas",
     "place": "Nojpetén",
     "anchor": "place-the-americas-nojpeten",
@@ -4731,7 +4731,7 @@
    },
    {
     "name": "Kalehua",
-    "line": "A chief's daughter of Kona on Hawaiʻi Island, who has won the Makahiki surfing three years running and composes the chants that tease whoever she beats; when she rages near the water, the sea comes up with her.",
+    "line": "A chief's daughter of Kona on Hawaiʻi Island, who has won the Makahiki surfing three years running and composes the chants that tease whoever she beats.",
     "region": "Oceania",
     "place": "Kona",
     "anchor": "place-oceania-kona",
@@ -4815,7 +4815,7 @@
    },
    {
     "name": "Nurbibi",
-    "line": "A steppe gnome, the first to study the griffins' kin as animals rather than legends, nine days into a watch in a felt blind on a ridge of red sandstone; she has watched one brood its eggs on warm quartz and written \"a mother\" in a careful hand, with the date.",
+    "line": "A steppe gnome, the first to study the griffins' kin as animals rather than legends, nine days into a watch in a felt blind on a ridge of red sandstone.",
     "region": "The Steppe and the North",
     "place": "The Gobi",
     "anchor": "place-the-steppe-and-the-north-the-gobi",
@@ -4951,11 +4951,15 @@
    "blocks": [
     {
      "kind": "paragraph",
-     "text": "**Real people act as history records.** Mariana of Austria, Colbert, the Kangxi Emperor, Aurangzeb, Mukombwe: they're where the record puts them, doing what it says they did, and the party can be in the room. Three rules keep that honest. Give no real person invented words: describe what they decide, and let the record's own documents speak when you need a voice. An act history doesn't record (the Archbishop of Toledo leading an escort through Spain's gate) is the setting's call; know when you've made one. And keep the record's shape: the party can delay a confessor's fall, but who was king stays as the record has it unless your table chooses otherwise. A few hooks put a succession in the party's hands (guarding Sengge's tent, say); taking one up is that choice, and from then on your table's history runs its own way. A real person makes a splendid patron, judge or obstacle, and a poor villain."
+     "text": "A party meets two kinds of notable people: the ones the record supplies and the ones these books invent. Each kind has its own rules."
     },
     {
      "kind": "paragraph",
-     "text": "**The setting's own people** are the characters the book invents: the four on the covers, and Shiri, the Sharper and the Wit, and Gottlieb von Schleich. They stand in the places where a party meets them, in *The World*, The State of the World, and the list says where. Give each a scene and keep the speeches short. At home a table may play anyone, these included; the reservation in the Contributors and License appendix (*The Developer's Bible*) governs publishing, not play."
+     "text": "**Real people act as history records.** Mariana of Austria, Colbert, the Kangxi Emperor, Aurangzeb, Mukombwe: they're where the record puts them, doing what it says they did, and the party can be in the room. Three rules keep that honest. First, give no real person invented words: describe what they decide, and let the record's own documents speak when you need a voice. Second, know when you've made the setting's call. An act history doesn't record, such as the Archbishop of Toledo leading an escort through Spain's gate, is one. Third, keep the record's shape: the party can delay a confessor's fall, but who was king stays as the record has it unless your table chooses otherwise. A few hooks put a succession in the party's hands (guarding Sengge's tent, say); taking one up is that choice, and from then on your table's history runs its own way. A real person makes a splendid patron, judge or obstacle, and a poor villain."
+    },
+    {
+     "kind": "paragraph",
+     "text": "**The setting's own people** are the characters the books invent: the four on the covers, and Shiri, the Sharper and the Wit, and Gottlieb von Schleich. They stand in the places where a party meets them, in *The World*, The State of the World, and the list below says where. Give each a scene and keep the speeches short. At home a table may play anyone, these included; the reservation in the Contributors and License appendix (*The Developer's Bible*) governs publishing, not play."
     },
     {
      "kind": "list",
