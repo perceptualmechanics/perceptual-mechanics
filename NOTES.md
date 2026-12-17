@@ -4245,3 +4245,16 @@ before it (the builder gate caught it). Pages: The Classes 255 to 283, The
 Player's Book 105 to 109, The World 159 to 163, Life on the Border 90 to 93,
 The DM's Book 40 to 41, A First Look 52 to 56; every PDF changed on Drive.
 Browser tests: 844 passed.
+
+### 7.15.7 — Euphonia 0.1.9
+
+**Euphonia 0.1.9 (release-2026-12-17c): Part IV and the proofread.** The
+Classes in the World is now Part IV of The Classes, ahead of the appendices,
+and no longer repeats the class chapters: 70 echoes of their sentences were cut
+or rewritten. A proofread of all eight books made about 280 fixes, among them
+four facts (Shango the third Alaafin, Bussy-Rabutin's sixteen-year exile, the
+1520 smallpox, China's foundling halls) and cross-book contradictions; rule
+sentences were brought into line with their features, with no mechanic
+changed. The World no longer gives away the house stones. The site needed no
+code change. Pages: The Classes 283 to 282, A First Look 56 to 55; every PDF
+changed on Drive. Browser tests: 844 passed.

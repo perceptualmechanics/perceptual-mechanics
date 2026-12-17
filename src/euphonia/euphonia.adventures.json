@@ -1,9 +1,9 @@
 {
  "provenance": {
   "source": "Euphonia.md",
-  "sha256": "969f7e49ddb3a616a82074fa6d6ee5248587d6124bc024e9f317f3206b336ead",
-  "tag": "release-2026-12-17b",
-  "commit": "885ffe25b5a009a5acaf8742425997a9adb02cfa",
+  "sha256": "8d2e3099dbb0b1f7bd78d7979b9ef389922e8aa24ea0745bfaee32a7c591e15d",
+  "tag": "release-2026-12-17c",
+  "commit": "5ca5b7a3ded804f78342b98a7e6be50638bb6e39",
   "exporter": "class-kit/site_export.py",
   "exporter_version": 49,
   "rules": {
@@ -94,7 +94,7 @@
    "kind": "Frontier",
    "where": "Any village at the edge of the Hidden",
    "read_with": "Running Euphonia; *Euphonia: Life on the Border*",
-   "summary": "The frontier game belongs to no region: every society has villages on its outskirts and the Hidden past them. The Border can be a Highland glen, a Japanese mountain village, a Swedish chapelry in the year the Blåkulla trials begin, or the almost suburban edge of one of Mutapa's fast-growing cities, where modern artifice meets the water spirits of the pools. Pick the border your table knows.",
+   "summary": "The frontier game belongs to no region: every society has villages on its outskirts and the Hidden past them. The Border can be a Highland glen, a Japanese mountain village, a Swedish chapelry in the year the Blåkulla trials begin or the almost suburban edge of one of Mutapa's fast-growing cities, where modern artifice meets the water spirits of the pools. Pick the border your table knows.",
    "ready": "**Ready to run.** *Euphonia: The Night the Hunt Came* is a one-shot for the resisters: one dark-half night at the new edge of Dambarare, a Mutapan market town, with four level 5 characters ready to play.",
    "hooks": [
     "A child says she was carried to a feast inside a hill, and the examiner who comes to hear it is looking for witches.",
@@ -134,7 +134,7 @@
    "kind": "War",
    "where": "The Andes and the Chocó",
    "read_with": "The Americas",
-   "summary": "**The pitch.** The conquest never finished. A century after the huacas, the Andes' holy beings, rose, the Sapa Inca rules from Cusco again, Spain holds the coast and the silver mountain, and the line between them runs across the roof of the world. This is the war the rest of the world is about to join: whoever breaks the Andean siege, or robs Spain while it's pinned, decides who gets the metals that are turning the balance of magic. The war has three sides: the Inca, the Spanish and the people profiting off both. At stake are silver, mercury, guano, cinchona, the platina in the Chocó's rivers and the huacas that rose. It's the grittiest of the seven games: the party is Andeans defending their home, or amoral soldiers of fortune in the *Wages of Fear* vein. The Inca aren't simply the good side. Their state was itself an empire built on conquest, and the Cañari and Chachapoya fought beside Spain against it.",
+   "summary": "**The pitch.** The conquest never finished. A century after the huacas, the Andes' holy beings, rose, the Sapa Inca rules from Cusco again, Spain holds the coast and the silver mountain; the line between them runs across the roof of the world. This is the war the rest of the world is about to join: whoever breaks the Andean siege, or robs Spain while it's pinned, decides who gets the metals that are turning the balance of magic. The war has three sides: the Inca, the Spanish and the people profiting off both. At stake are silver, mercury, guano, cinchona, the platina in the Chocó's rivers and the huacas that rose. It's the grittiest of the seven games: the party is Andeans defending their home, or amoral soldiers of fortune in the *Wages of Fear* vein. The Inca aren't simply the good side. Their state was itself an empire built on conquest, and the Cañari and Chachapoya fought beside Spain against it.",
    "ready": "",
    "hooks": [
     "The keepers of Pariacaca say the mountain will close the pass to Spain for a season, if someone brings back what the extirpators carried off to Lima.",

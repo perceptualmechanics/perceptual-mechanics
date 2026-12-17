@@ -1,9 +1,9 @@
 {
  "provenance": {
   "source": "Euphonia.md",
-  "sha256": "969f7e49ddb3a616a82074fa6d6ee5248587d6124bc024e9f317f3206b336ead",
-  "tag": "release-2026-12-17b",
-  "commit": "885ffe25b5a009a5acaf8742425997a9adb02cfa",
+  "sha256": "8d2e3099dbb0b1f7bd78d7979b9ef389922e8aa24ea0745bfaee32a7c591e15d",
+  "tag": "release-2026-12-17c",
+  "commit": "5ca5b7a3ded804f78342b98a7e6be50638bb6e39",
   "exporter": "class-kit/site_export.py",
   "exporter_version": 49,
   "rules": {
@@ -33,7 +33,7 @@
  "withheld": [],
  "data": {
   "opening": [
-   "*Euphonia is a fantasy roleplaying setting for the 2024 fifth-edition rules: our own world in the year 1668, where magic is real, history keeps its shape, and the African empire of Mutapa never fell.*",
+   "*Euphonia is a fantasy roleplaying setting for the 2024 fifth-edition rules: our own world in the year 1668, where magic is real, history keeps its shape and the African empire of Mutapa never fell.*",
    "In the year 1668, the world has never been more open. The Ottomans, the crowned heads of Europe, Qing China and the rising empire of Mutapa vie with each other for dominance and victory in the great game of politics. A bloody war of resources in South America is about to explode across the continent, as the nations of North America keep a wary eye on the European colonies along their Atlantic shore.",
    "The winds of change are blowing full force. The old hierarchies of magic and faith have been challenged by natural philosophers and thinkers who don't bother with spells. The Wild Hunt of all peoples beats at the frontiers, raiding and stealing people for unknown purposes. Buried underneath the new neighborhoods of booming cities are old tombs, catacombs filled with threats and the promise of the lost treasures of a thousand ancient empires. Wealth beyond imagining could be yours, as could the ruin of nations."
   ],
