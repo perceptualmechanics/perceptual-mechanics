@@ -1,9 +1,9 @@
 {
  "provenance": {
   "source": "Euphonia.md",
-  "sha256": "969f7e49ddb3a616a82074fa6d6ee5248587d6124bc024e9f317f3206b336ead",
-  "tag": "release-2026-12-17b",
-  "commit": "885ffe25b5a009a5acaf8742425997a9adb02cfa",
+  "sha256": "8d2e3099dbb0b1f7bd78d7979b9ef389922e8aa24ea0745bfaee32a7c591e15d",
+  "tag": "release-2026-12-17c",
+  "commit": "5ca5b7a3ded804f78342b98a7e6be50638bb6e39",
   "exporter": "class-kit/site_export.py",
   "exporter_version": 49,
   "rules": {
@@ -50,7 +50,7 @@
      },
      {
       "name": "Zanetta Bon",
-      "text": "A halfling carnival masker of the Giudecca who forged health passes, went into the Hidden and came home able to fold space. In Carnival she sits masked in a bauta at the Ridotto's bassetta table, losing small sums to a sergeant of the Ten's men. Her own file is in the Ten's archive, and she means to get it out and read what they think she is. The Venice Job starts with her and gets out through her, and on the rooftops she is the Crossing Danae; what she owes the Hidden for the doors, she keeps to herself.",
+      "text": "A halfling carnival masker of the Giudecca who forged health passes, went into the Hidden and came home able to fold space. In Carnival she sits masked in a bauta at the Ridotto's bassetta table, losing small sums to a sergeant of the Ten's men. Her own file is in the Ten's hands, and she means to get it out and read what they think she is. The Venice Job starts with her and gets out through her, and on the rooftops she is the Crossing Danae; what she owes the Hidden for the doors, she keeps to herself.",
       "at": {
        "name": "Venice",
        "modern": "Venice",
@@ -752,7 +752,7 @@
      },
      {
       "name": "Mwalimu Bakari Shee",
-      "text": "A Bajuni pilot of Faza and a water elemental-blood like his grandmother; at fourteen he went over the side in a squall and came up three days later a mile out, breathing easily, with a promise to someone in the deep that he still keeps. When a captain needs a pilot for deep water, he is sitting on an upturned hull on the beach at Faza or the Lamu waterfront. He knows which waters take a toll, leaves a gift over certain soundings without explaining, and wants to be released from the promise, which he has never dared ask. His pact is a Dreamlord's, with something in the deep.",
+      "text": "A Bajuni pilot of Faza and a water elemental-blood like his grandmother; at fourteen he went over the side in a squall and came up three days later a mile out, breathing easily, with a promise to someone in the deep that he still keeps. When a captain needs a pilot for deep water, he is sitting on an upturned hull on the beach at Faza or the Lamu waterfront. He knows which waters take a toll, leaves a gift over certain soundings without explaining and wants to be released from the promise, which he has never dared ask. His pact is a Dreamlord's, with something in the deep.",
       "at": {
        "name": "Faza",
        "modern": "Lamu",
@@ -802,7 +802,7 @@
        "country": "South Africa"
       },
       "anchor": "place-mutapa-and-the-indian-ocean-hoerikwaggo",
-      "text": "Hoerikwaggo is Mutapa's town under Table Mountain, and it takes the mountain's Khoekhoe name (\"mountain in the sea\"). The flat mountain shows from far out at sea, and when its cloth of cloud spills over the edge, the harbor knows a southeaster is coming. The Cape is a different country, of winter rain and Khoekhoe grazing, which Mutapa took in 1650 by sea and by treaty.",
+      "text": "Hoerikwaggo is Mutapa's town under Table Mountain, and it takes the mountain's Khoekhoe name (\"mountain in the sea\"). The flat mountain shows from far out at sea, and when its cloth of cloud spills over the edge, the harbor knows a southeaster is coming.",
       "people": [
        "Tsitsi",
        "Fadzai Shoko"
@@ -1164,7 +1164,7 @@
        "country": "Egypt"
       },
       "anchor": "place-the-ottomans-persia-and-the-horn-cairo",
-      "text": "Cairo is the capital of the province that pays the Porte's bills, and the place where the Egyptian pilgrim caravan gathers. Its beys rule over its governor, and the wards of al-Mansuri have taken the city's sick since 1284.",
+      "text": "Cairo is the capital of the province that pays the Porte's bills, and the place where the Egyptian pilgrim caravan gathers. The wards of al-Mansuri have taken the city's sick since 1284.",
       "people": [
        "Nafisa al-Qalyubiyya",
        "Sulayman al-Minufi"
@@ -1385,7 +1385,7 @@
        "country": "Angola"
       },
       "anchor": "place-west-and-central-africa-luanda",
-      "text": "Luanda is Portugal's town on its bay, run by a junta since 1667. It has a fort on the hill, an island offshore where the *nzimbu* shells are gathered and pens by the beach. The trade the whole coast turns on starts its walk here.",
+      "text": "Luanda is Portugal's town on its bay. It has a fort on the hill, an island offshore where the *nzimbu* shells are gathered and pens by the beach. The trade the whole coast turns on starts its walk here.",
       "people": [
        "Domingos Fernandes"
       ]
@@ -2179,7 +2179,7 @@
     "people": [
      {
       "name": "Kusi Wallpa",
-      "text": "The Sapa Inca's senior staff officer on the Apurímac front, who reads Spanish columns by their dust and empties the storehouses on their road before they arrive. He is usually on a cold rock above a column's road, a khipu across his knees and a runner waiting. He hires outsiders for what a khipu can't do (reading a Spanish captain, buying a mule-driver, finding who in Potosí sells powder to both sides) and pays in cloth, safe roads and his word. The Spanish column has to be turned back before the harvest, with as few of his own counted out of the khipu as he can manage. An Inca start in The High Ground begins with his hire.",
+      "text": "The Sapa Inca's senior staff officer on the Apurímac front, who reads Spanish columns by their dust and empties the storehouses on their road before they arrive. He is usually on a cold rock above a column's road, a khipu across his knees and a runner waiting. He hires outsiders for what a khipu can't do (reading a Spanish captain, buying a mule-driver, finding who in Potosí sells powder to both sides) and pays in cloth, safe roads and his word. The Spanish column has to be turned back before the harvest, with as few of his own counted out of the khipu as he can manage. An Inca start in The High Ground can begin with his hire.",
       "at": {
        "name": "the Apurímac front",
        "modern": "Abancay",
@@ -2501,7 +2501,7 @@
        "country": "Guatemala"
       },
       "anchor": "place-the-americas-nojpeten",
-      "text": "Temples and thatched houses cover the Itza capital's island to the waterline, and only a canoe reaches it. It has kept Spain out since Cortés passed in 1525, and a Spanish road is being surveyed toward the lake.",
+      "text": "Temples and thatched houses cover the Itza capital's island to the waterline, and only a canoe reaches it. A Spanish road is being surveyed toward the lake.",
       "people": [
        "Aj K'in Kuch"
       ]
@@ -4959,7 +4959,7 @@
     },
     {
      "kind": "paragraph",
-     "text": "**The setting's own people** are the characters the books invent: the four on the covers, and Shiri, the Sharper and the Wit, and Gottlieb von Schleich. They stand in the places where a party meets them, in *The World*, The State of the World, and the list below says where. Give each a scene and keep the speeches short. At home a table may play anyone, these included; the reservation in the Contributors and License appendix (*The Developer's Bible*) governs publishing, not play."
+     "text": "**The setting's own people** are the characters the books invent: the four on the covers, Shiri, Gottlieb von Schleich and the pair called the Sharper and the Wit. They stand in the places where a party meets them, in *The World*, The State of the World, and the list below says where. Give each a scene and keep the speeches short. At home a table may play anyone, these included; the reservation in the Contributors and License appendix (*The Developer's Bible*) governs publishing, not play."
     },
     {
      "kind": "list",

@@ -1,9 +1,9 @@
 {
  "provenance": {
   "source": "Euphonia.md",
-  "sha256": "969f7e49ddb3a616a82074fa6d6ee5248587d6124bc024e9f317f3206b336ead",
-  "tag": "release-2026-12-17b",
-  "commit": "885ffe25b5a009a5acaf8742425997a9adb02cfa",
+  "sha256": "8d2e3099dbb0b1f7bd78d7979b9ef389922e8aa24ea0745bfaee32a7c591e15d",
+  "tag": "release-2026-12-17c",
+  "commit": "5ca5b7a3ded804f78342b98a7e6be50638bb6e39",
   "exporter": "class-kit/site_export.py",
   "exporter_version": 49,
   "rules": {
@@ -324,7 +324,7 @@
     ],
     "tool": "Navigator's Tools",
     "equipment": "Choose A or B: (A) Navigator's Tools, Spear, Traveler's Clothes, Bedroll, Tent, Rope, Tinderbox, Pouch, 4 days of Rations, 15 GP; or (B) 50 GP",
-    "about": "You know a stretch of the world well enough to take other people through it: the passes of the Hindu Kush, the portages between the Great Lakes and the rivers that run to the sea, the wells of a desert caravan road, the reefs from Pate to Sofala, or the star paths between Polowat and Pohnpei, held in the head with no instrument at all. The maps travelers carry home are mostly what you told them, with your name left off. You know which ground the people who live there leave alone, because the Hidden walk on it, and you have the hedge-magic every guide picks up: a word for the weather, a ward around the camp. Rangers and Druids come from here, and so do Revelators who walk roads nobody else can see and the Natural Philosopher who learned the stars from a navigator.",
+    "about": "You know a stretch of the world well enough to take other people through it: the passes of the Hindu Kush, the portages between the Great Lakes and the rivers that run to the sea, the wells of a desert caravan road, the reefs from Pate to Sofala or the star paths between Polowat and Pohnpei, held in the head with no instrument at all. The maps travelers carry home are mostly what you told them, with your name left off. You know which ground the people who live there leave alone, because the Hidden walk on it, and you have the hedge-magic every guide picks up: a word for the weather, a ward around the camp. Rangers and Druids come from here, and so do Revelators who walk roads nobody else can see and the Natural Philosopher who learned the stars from a navigator.",
     "door": "Any village, camp or harbor on the routes you know takes your word on the way ahead, and feeds you for news of it.",
     "debt": "Someone you once led didn't come back, and their family holds you to it."
    },
