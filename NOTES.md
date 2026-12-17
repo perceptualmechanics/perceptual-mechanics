@@ -4258,3 +4258,15 @@ sentences were brought into line with their features, with no mechanic
 changed. The World no longer gives away the house stones. The site needed no
 code change. Pages: The Classes 283 to 282, A First Look 56 to 55; every PDF
 changed on Drive. Browser tests: 844 passed.
+
+### 7.15.8 — The Plenum's surface again
+
+**The Plenum draws its surface again.** Since a Firefox speed-up on 30
+November (1124e312), each line's points went into the runs the wide lines
+are filled from, while the mesh still stroked the canvas's own path, which was
+empty: the Plenum showed its realms, roads and rings, but no surface. Each
+depth band now strokes its runs. A browser test counts the points in the
+mesh's strokes: 0 before, more than 0 after. Dragging the globe it holds 60
+fps, script per frame unchanged (the points were computed all along): Chrome
+16.7 ms median gap at 1440x900@2 and 390x844@3, 2.0 and 1.3 ms of script;
+Firefox (120 Hz) 8.3 ms median, p95 16.7 and 8.4 ms.
