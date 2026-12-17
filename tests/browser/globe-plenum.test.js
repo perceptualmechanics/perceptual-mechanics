@@ -100,3 +100,35 @@ test('a visitor with no Revelator is offered the Plenum, and it opens', { timeou
     expect(errors).toEqual([]);
   } finally { await close(); }
 });
+
+// The surface is drawn: its mesh, in the mount's rim colour, is stroked on
+// the Plenum's canvas behind the globe with points in its path. Read from
+// the strokes the page makes (2026-12-17: from 30 November the mesh's
+// points went into the runs the wide lines are filled from, and its strokes
+// were of empty paths).
+const countStrokes = () => {
+  const P = CanvasRenderingContext2D.prototype, points = new WeakMap(), strokes = window.plenumStrokes = [];
+  const wrap = (name, f) => { const own = P[name]; P[name] = function (...a) { f(this); return own.apply(this, a); }; };
+  wrap('beginPath', c => points.set(c, 0));
+  for (const name of ['moveTo', 'lineTo']) wrap(name, c => points.set(c, (points.get(c) ?? 0) + 1));
+  wrap('stroke', c => { if (c.canvas.classList.contains('map-plenum')) strokes.push({ style: c.strokeStyle, points: points.get(c) ?? 0 }); });
+};
+test('the surface is drawn behind the globe', { timeout: 60_000 }, async () => {
+  const { page, errors, close } = await open('/euphonia/?theme=letters', DESKTOP, {
+    storage: { 'pm-euphonia-seer': JSON.stringify({ from: 'reading', revelator: true }) },
+    before: countStrokes,
+  });
+  try {
+    await page.click('#tab-map');
+    await page.waitForFunction(() => document.querySelector('canvas.map-plenum')?.style.opacity === '1');
+    await page.evaluate(() => new Promise(r => requestAnimationFrame(() => requestAnimationFrame(r))));
+    const meshPoints = await page.evaluate(() => {
+      // The rim colour as the canvas writes it back.
+      const c = document.createElement('canvas').getContext('2d');
+      c.strokeStyle = getComputedStyle(document.querySelector('.map-stage')).getPropertyValue('--map-rim').trim();
+      return window.plenumStrokes.filter(s => s.style === c.strokeStyle).reduce((n, s) => n + s.points, 0);
+    });
+    expect(meshPoints).toBeGreaterThan(0);
+    expect(errors).toEqual([]);
+  } finally { await close(); }
+});
