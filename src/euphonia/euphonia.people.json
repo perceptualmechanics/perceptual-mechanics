@@ -1,9 +1,9 @@
 {
  "provenance": {
   "source": "Euphonia.md",
-  "sha256": "019bb2b048537e732f0772374cb77145bc1ea1f648ab14569fe86b5746bc4e12",
-  "tag": "release-2026-12-16e",
-  "commit": "eafc5fa00458c28beef9ff0b9ada75cd608e20a9",
+  "sha256": "01317c1f0c8903db6be68ec20f0e56f4b38c96ac80cf0bf0858648c576ba5284",
+  "tag": "release-2026-12-16f",
+  "commit": "68105d1743edad0773f42defdbe1c0e70177cc74",
   "exporter": "class-kit/site_export.py",
   "exporter_version": 49,
   "rules": {
@@ -39,7 +39,7 @@
     "people": [
      {
       "name": "Ser Marin Zorzi",
-      "text": "One of Venice's three State Inquisitors, a tiefling of an old patrician house who has worn a plain white mask in court since his horns came in. You meet him only in the Ten's windowless courtroom, or by posting a denunciation in a lion's mouth: he reads them himself at night and can tell spite from fear by the handwriting. What he wants is the face of the halfling whose file he has read more often than his breviary. Whether he is The Venice Job's villain or its most dangerous patron depends on who brings it to him; the brass figure at his elbow turns its head when you lie (The Venice Job: Where It Goes, Zanetta's File).",
+      "text": "One of Venice's three State Inquisitors, a tiefling of an old patrician house who has worn a plain white mask in court since his horns came in. You meet him only in the Ten's windowless courtroom, or by posting a denunciation in a lion's mouth: he reads them himself at night and can tell spite from fear by the handwriting. What he wants is the face of the halfling whose file he has read more often than his breviary. Whether he is The Venice Job's villain or its most dangerous patron depends on who brings it to him; the brass figure at his elbow turns its head when you lie (*The Venice Job*, The Venice Job: Where It Goes, Zanetta's File).",
       "at": {
        "name": "Venice",
        "modern": "Venice",

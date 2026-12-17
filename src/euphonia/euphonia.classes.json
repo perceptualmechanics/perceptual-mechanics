@@ -1,9 +1,9 @@
 {
  "provenance": {
   "source": "Euphonia.md",
-  "sha256": "019bb2b048537e732f0772374cb77145bc1ea1f648ab14569fe86b5746bc4e12",
-  "tag": "release-2026-12-16e",
-  "commit": "eafc5fa00458c28beef9ff0b9ada75cd608e20a9",
+  "sha256": "01317c1f0c8903db6be68ec20f0e56f4b38c96ac80cf0bf0858648c576ba5284",
+  "tag": "release-2026-12-16f",
+  "commit": "68105d1743edad0773f42defdbe1c0e70177cc74",
   "exporter": "class-kit/site_export.py",
   "exporter_version": 49,
   "rules": {
@@ -2094,7 +2094,7 @@
     {
      "level": 17,
      "name": "The Sealed Art",
-     "text": "You can set glamour in platinum (*The Player's Book*, Characters, Wonders and Curiosities, Glamour).\n\n- **A measure** is one handful of glamour, the raw stuff of the Hidden. It is gathered on thin ground or in the Hidden Realm itself, and an unset measure is gone by the next dawn. Anyone can gather one there, you included, with 10 minutes' work and a Wisdom (Survival) check; the full rule is in *The Player's Book*, at the reference above. The guild that shows you the art hands you two measures already set, their properties chosen or rolled by the DM, so the art works in a campaign far from thin ground.\n- **Setting a measure in platinum** takes you 1 hour, Tinker's Tools and platinum worth 50 GP. A measure set in platinum keeps indefinitely. No more of the measures you have set work at once than your Proficiency Bonus (the guild's two don't count); when you set another, choose one of yours to go quiet until you set it again.\n- **A set measure** is a Common magic item that needs no Attunement. As a Magic action, its holder releases its property once, and it recharges at dawn.\n- **Each measure has one property,** which the DM chooses or rolls when it is gathered:\n\n| d8 | Property | Released |\n|---|---|---|\n| 1 | **Thorn** | A creature you touch makes a DC 13 Strength saving throw or has the Restrained condition, held by briars, until the end of its next turn. |\n| 2 | **Mist** | A 10-foot-radius Sphere of fog for 1 minute. Its area is Heavily Obscured for every creature but you. |\n| 3 | **Light** | Bright moonlight in a 20-foot radius for 1 minute. A creature or object in the light can't benefit from the Invisible condition, and an object under a Seeming there is seen for what it is. |\n| 4 | **Step** | You teleport up to 20 feet to an unoccupied space you can see. |\n| 5 | **Seeming** | An object you touch looks like another object of its size for 1 hour. A creature that handles it sees through it with a DC 13 Intelligence (Investigation) check. |\n| 6 | **Song** | Each creature of your choice within 15 feet makes a DC 13 Wisdom saving throw or has the Charmed condition, with you as the charmer, until the end of its next turn. |\n| 7 | **Frost** | Water within 15 feet freezes solid enough to walk on for 10 minutes. |\n| 8 | **Return** | It remembers where it came from: for 1 hour it points the way to the nearest door into the Hidden Realm. |\n\nThe Sealed Art brings three more things:\n\n- **Living Devices.** When you build devices, you can set one platinum measure into one of them. While the device is worn or held, its holder can release the measure's property as a Bonus Action instead of a Magic action. It recharges at dawn, as any platinum measure does.\n- **The Arc Remembers.** You can set one platinum measure into your Arc Gun. When you overcharge a shot, you can release the measure's property on the target as part of the hit, using your spell save DC in place of DC 13. It recharges at dawn, as any platinum measure does. A property that fills an area or reaches the creatures around you (Mist, Light, Song, Frost) is centered on the target, and Thorn affects the target as if you had touched it. A property that moves you or works on an object (Step, Seeming, Return) works as it normally does and doesn't affect the target.\n- **The Sealed Room.** Once per Long Rest, as a Magic action, you can open a door into the Hidden Realm on any surface. It stays open for 1 minute and leads to a pocket that only you and creatures you choose can find again: a sealed room, 30 feet on a side, that keeps whatever you leave in it. It is the same room each time. It has air, and a creature can stay inside when the door closes. Only a willing creature can go in. A creature inside can leave at any time and arrives where the door last opened. If you die, the room can't be found again, and what you left in it stays there; a creature still inside steps out where the door last opened."
+     "text": "You can set glamour in platinum (*The Player's Book*, Characters, Glamour).\n\n- **A measure** is one handful of glamour, the raw stuff of the Hidden. It is gathered on thin ground or in the Hidden Realm itself, and an unset measure is gone by the next dawn. Anyone can gather one there, you included, with 10 minutes' work and a Wisdom (Survival) check; the full rule is in *The Player's Book*, at the reference above. The guild that shows you the art hands you two measures already set, their properties chosen or rolled by the DM, so the art works in a campaign far from thin ground.\n- **Setting a measure in platinum** takes you 1 hour, Tinker's Tools and platinum worth 50 GP. A measure set in platinum keeps indefinitely. No more of the measures you have set work at once than your Proficiency Bonus (the guild's two don't count); when you set another, choose one of yours to go quiet until you set it again.\n- **A set measure** is a Common magic item that needs no Attunement. As a Magic action, its holder releases its property once, and it recharges at dawn.\n- **Each measure has one property,** which the DM chooses or rolls when it is gathered:\n\n| d8 | Property | Released |\n|---|---|---|\n| 1 | **Thorn** | A creature you touch makes a DC 13 Strength saving throw or has the Restrained condition, held by briars, until the end of its next turn. |\n| 2 | **Mist** | A 10-foot-radius Sphere of fog for 1 minute. Its area is Heavily Obscured for every creature but you. |\n| 3 | **Light** | Bright moonlight in a 20-foot radius for 1 minute. A creature or object in the light can't benefit from the Invisible condition, and an object under a Seeming there is seen for what it is. |\n| 4 | **Step** | You teleport up to 20 feet to an unoccupied space you can see. |\n| 5 | **Seeming** | An object you touch looks like another object of its size for 1 hour. A creature that handles it sees through it with a DC 13 Intelligence (Investigation) check. |\n| 6 | **Song** | Each creature of your choice within 15 feet makes a DC 13 Wisdom saving throw or has the Charmed condition, with you as the charmer, until the end of its next turn. |\n| 7 | **Frost** | Water within 15 feet freezes solid enough to walk on for 10 minutes. |\n| 8 | **Return** | It remembers where it came from: for 1 hour it points the way to the nearest door into the Hidden Realm. |\n\nThe Sealed Art brings three more things:\n\n- **Living Devices.** When you build devices, you can set one platinum measure into one of them. While the device is worn or held, its holder can release the measure's property as a Bonus Action instead of a Magic action. It recharges at dawn, as any platinum measure does.\n- **The Arc Remembers.** You can set one platinum measure into your Arc Gun. When you overcharge a shot, you can release the measure's property on the target as part of the hit, using your spell save DC in place of DC 13. It recharges at dawn, as any platinum measure does. A property that fills an area or reaches the creatures around you (Mist, Light, Song, Frost) is centered on the target, and Thorn affects the target as if you had touched it. A property that moves you or works on an object (Step, Seeming, Return) works as it normally does and doesn't affect the target.\n- **The Sealed Room.** Once per Long Rest, as a Magic action, you can open a door into the Hidden Realm on any surface. It stays open for 1 minute and leads to a pocket that only you and creatures you choose can find again: a sealed room, 30 feet on a side, that keeps whatever you leave in it. It is the same room each time. It has air, and a creature can stay inside when the door closes. Only a willing creature can go in. A creature inside can leave at any time and arrives where the door last opened. If you die, the room can't be found again, and what you left in it stays there; a creature still inside steps out where the door last opened."
     },
     {
      "level": 18,
@@ -4021,7 +4021,7 @@
       {
        "level": 3,
        "name": "The Incision",
-       "text": "You know the *Incision* cantrip (in the Spells appendix): a ranged spell attack out to 60 feet that deals 1d10 Force damage, rising with your Physician level, with the Scalpel as its component. It counts as a Physician cantrip for you and doesn't count against the number of cantrips you know. Each casting of it is an **incision**."
+       "text": "You know the *Incision* cantrip (in New Physician Spells): a ranged spell attack out to 60 feet that deals 1d10 Force damage, rising with your Physician level, with the Scalpel as its component. It counts as a Physician cantrip for you and doesn't count against the number of cantrips you know. Each casting of it is an **incision**."
       },
       {
        "level": 3,
@@ -4785,49 +4785,6 @@
    ],
    "new_spells": [
     {
-     "name": "Incision",
-     "level": 0,
-     "school": "Evocation",
-     "classes": [
-      "Physician"
-     ],
-     "casting": "Action",
-     "damage": [
-      "Force"
-     ],
-     "range": "60 feet",
-     "reach": null,
-     "area": null,
-     "higher": null,
-     "attack": "ranged",
-     "save": null,
-     "dice": {
-      "dice": "1d10",
-      "type": "Force"
-     },
-     "upgrade": {
-      "kind": "dice",
-      "class": "Physician",
-      "steps": [
-       [
-        5,
-        "2d10"
-       ],
-       [
-        11,
-        "3d10"
-       ],
-       [
-        17,
-        "4d10"
-       ]
-      ]
-     },
-     "components": "S, M (a Scalpel)",
-     "duration": "Instantaneous",
-     "text": "Your instrument cuts from across the room. Make a ranged spell attack against a creature you can see within range. On a hit, the target takes 1d10 Force damage.\n\n**Cantrip Upgrade.** The damage increases to 2d10 when you reach Physician level 5, 3d10 at Physician level 11 and 4d10 at Physician level 17. It counts Physician levels, not character levels, as the Revelator's *Planar Strike* counts Revelator levels."
-    },
-    {
      "name": "Ambulance",
      "level": 2,
      "school": "Transmutation",
@@ -4870,6 +4827,32 @@
      "text": "You touch a willing creature and put it under.\n\nThe creature has the Unconscious condition for the duration. While the spell lasts, it can't be woken by damage or by any other means, except by your touch (no action required) or by *Dispel Magic* or comparable magic. You have Advantage on Intelligence (Medicine) checks made to treat it while it is under, and it is unaware of its surroundings and remembers nothing of what is done to it."
     },
     {
+     "name": "Cold Storage",
+     "level": 3,
+     "school": "Transmutation",
+     "classes": [
+      "Physician"
+     ],
+     "casting": "Action",
+     "damage": [
+      "Cold"
+     ],
+     "range": "Touch",
+     "reach": null,
+     "area": null,
+     "higher": "The damage increases by 1d8 for each spell slot level above 3.",
+     "attack": null,
+     "save": "Constitution",
+     "dice": {
+      "dice": "5d8",
+      "type": "Cold"
+     },
+     "upgrade": null,
+     "components": "V, S, M (a pinch of frost)",
+     "duration": "24 hours",
+     "text": "You take a body down to the cold that stops it, whether or not it agreed to go.\n\nChoose a creature within your reach.\n\n- **Willing, or Incapacitated and not Hostile to you.** The creature has the Unconscious condition and enters stasis. For the duration, it doesn't need air, food or water; it can't be woken; it doesn't age; and its condition doesn't change. Every disease, poison, curse and other ongoing effect on it is suspended, and time spent in stasis doesn't count against their durations. If the creature has 0 Hit Points, it is Stable and makes no Death Saving Throws while the spell lasts. The stasis ends if you touch the creature and end it (no action required), or if the creature takes damage.\n- **Any other creature.** The creature must make a Constitution saving throw, taking 5d8 Cold damage on a failed save, or half as much damage on a successful one. A creature reduced to 0 Hit Points by this damage doesn't die or make Death Saving Throws; it enters stasis as above until the spell ends.\n\n**Using a Higher-Level Spell Slot.** The damage increases by 1d8 for each spell slot level above 3."
+    },
+    {
      "name": "Convulsion",
      "level": 2,
      "school": "Transmutation",
@@ -4896,30 +4879,30 @@
      "text": "You send a current through a creature's nerves and turn its own muscles against it.\n\nChoose a creature you can see within range. It must make a Constitution saving throw, taking 3d8 Lightning damage on a failed save, or half as much damage on a successful one. On a failed save, the creature also drops one object it is holding, and it can't take Reactions until the end of its next turn.\n\nA Construct or an Ooze automatically succeeds on this saving throw.\n\n**Using a Higher-Level Spell Slot.** The damage increases by 1d8 for each spell slot level above 2."
     },
     {
-     "name": "Cold Storage",
-     "level": 3,
+     "name": "Defibrillation",
+     "level": 5,
      "school": "Transmutation",
      "classes": [
       "Physician"
      ],
      "casting": "Action",
      "damage": [
-      "Cold"
+      "Lightning"
      ],
-     "range": "Touch",
+     "range": "60 feet",
      "reach": null,
      "area": null,
-     "higher": "The damage increases by 1d8 for each spell slot level above 3.",
+     "higher": "Both the damage and the healing increase by 1d8 for each spell slot level above 5.",
      "attack": null,
      "save": "Constitution",
      "dice": {
       "dice": "5d8",
-      "type": "Cold"
+      "type": "Lightning"
      },
      "upgrade": null,
-     "components": "V, S, M (a pinch of frost)",
-     "duration": "24 hours",
-     "text": "You take a body down to the cold that stops it, whether or not it agreed to go.\n\nChoose a creature within your reach.\n\n- **Willing, or Incapacitated and not Hostile to you.** The creature has the Unconscious condition and enters stasis. For the duration, it doesn't need air, food or water; it can't be woken; it doesn't age; and its condition doesn't change. Every disease, poison, curse and other ongoing effect on it is suspended, and time spent in stasis doesn't count against their durations. If the creature has 0 Hit Points, it is Stable and makes no Death Saving Throws while the spell lasts. The stasis ends if you touch the creature and end it (no action required), or if the creature takes damage.\n- **Any other creature.** The creature must make a Constitution saving throw, taking 5d8 Cold damage on a failed save, or half as much damage on a successful one. A creature reduced to 0 Hit Points by this damage doesn't die or make Death Saving Throws; it enters stasis as above until the spell ends.\n\n**Using a Higher-Level Spell Slot.** The damage increases by 1d8 for each spell slot level above 3."
+     "components": "V, S, M (two rods of copper, and diamonds worth 300+ GP, which the spell consumes if it returns a creature to life)",
+     "duration": "Instantaneous",
+     "text": "You send a single charge through several creatures at once, choosing what it does to each of them.\n\nChoose up to five creatures you can see within range, no two of which are more than 30 feet apart. For each of them, choose one of the following effects:\n\n- **Stop.** The creature must make a Constitution saving throw, taking 5d8 Lightning damage on a failed save, or half as much damage on a successful one.\n- **Start.** If the creature has 0 Hit Points, or has died within the last minute and its body is not missing any vital parts, it regains 3d8 Hit Points. A creature that had died returns to life; no more than one creature can return to life from a single casting.\n\n**Using a Higher-Level Spell Slot.** Both the damage and the healing increase by 1d8 for each spell slot level above 5."
     },
     {
      "name": "Fugue",
@@ -4948,30 +4931,47 @@
      "text": "You make a body feel everything that has already been done to it, all at once, and then leave it there. A few Physicians have used it on a prisoner who wouldn't talk, and most of them don't do it twice.\n\nChoose a creature you can see within range. It must make a Wisdom saving throw. On a failed save, it takes 3d6 Psychic damage, or 4d6 if it is Bloodied, and it is **vacant** for the duration. On a successful save, it takes half as much damage and is not vacant.\n\nA vacant creature is elsewhere. While it is vacant:\n\n- It can't see or hear anything more than 10 feet away from it.\n- It can't take Bonus Actions or Reactions, and on its turn it can move or take an action, but not both.\n- It has Disadvantage on saving throws against the Charmed and Frightened conditions.\n\nAt the end of each of its turns, a vacant creature can repeat the saving throw, ending the effect on itself on a success.\n\nA creature that can't feel pain (a Construct, an Ooze or an Undead) is unaffected by this spell; there is no record in it to read.\n\n**Using a Higher-Level Spell Slot.** The damage increases by 1d6 for each spell slot level above 3."
     },
     {
-     "name": "Defibrillation",
-     "level": 5,
-     "school": "Transmutation",
+     "name": "Incision",
+     "level": 0,
+     "school": "Evocation",
      "classes": [
       "Physician"
      ],
      "casting": "Action",
      "damage": [
-      "Lightning"
+      "Force"
      ],
      "range": "60 feet",
      "reach": null,
      "area": null,
-     "higher": "Both the damage and the healing increase by 1d8 for each spell slot level above 5.",
-     "attack": null,
-     "save": "Constitution",
+     "higher": null,
+     "attack": "ranged",
+     "save": null,
      "dice": {
-      "dice": "5d8",
-      "type": "Lightning"
+      "dice": "1d10",
+      "type": "Force"
      },
-     "upgrade": null,
-     "components": "V, S, M (two rods of copper, and diamonds worth 300+ GP, which the spell consumes if it returns a creature to life)",
+     "upgrade": {
+      "kind": "dice",
+      "class": "Physician",
+      "steps": [
+       [
+        5,
+        "2d10"
+       ],
+       [
+        11,
+        "3d10"
+       ],
+       [
+        17,
+        "4d10"
+       ]
+      ]
+     },
+     "components": "S, M (a Scalpel)",
      "duration": "Instantaneous",
-     "text": "You send a single charge through several creatures at once, choosing what it does to each of them.\n\nChoose up to five creatures you can see within range, no two of which are more than 30 feet apart. For each of them, choose one of the following effects:\n\n- **Stop.** The creature must make a Constitution saving throw, taking 5d8 Lightning damage on a failed save, or half as much damage on a successful one.\n- **Start.** If the creature has 0 Hit Points, or has died within the last minute and its body is not missing any vital parts, it regains 3d8 Hit Points. A creature that had died returns to life; no more than one creature can return to life from a single casting.\n\n**Using a Higher-Level Spell Slot.** Both the damage and the healing increase by 1d8 for each spell slot level above 5."
+     "text": "Your instrument cuts from across the room. Make a ranged spell attack against a creature you can see within range. On a hit, the target takes 1d10 Force damage.\n\n**Cantrip Upgrade.** The damage increases to 2d10 when you reach Physician level 5, 3d10 at Physician level 11 and 4d10 at Physician level 17. It counts Physician levels, not character levels, as the Revelator's *Planar Strike* counts Revelator levels."
     },
     {
      "name": "Second Breath",
@@ -5413,7 +5413,7 @@
     {
      "level": 5,
      "name": "The Near Planes",
-     "text": "You learn one Revelation of your choice from the Near Planes (Revelator appendix, The Cosmography): Positive Energy (life unalloyed), Negative Energy (the plane that empties it), the Deep Ethereal or the Elemental Planes."
+     "text": "You learn one Revelation of your choice from the Near Planes (Revelator Cosmography, The Cosmography): Positive Energy (life unalloyed), Negative Energy (the plane that empties it), the Deep Ethereal or the Elemental Planes."
     },
     {
      "level": 6,
@@ -5433,7 +5433,7 @@
     {
      "level": 9,
      "name": "Soul's Journey",
-     "text": "A Revelation you know is **walked** once you have been to that plane in the body, spent at least a Long Rest there and come back. How you got there doesn't matter (by portal, by another's spell, by being taken or by waking up there): the plane cares only that you stayed. A plane you walked before you knew its Revelation is walked the moment you learn it. What a plane does to those who stay, and the seven Hard Roads that mark a walker for life, are in Walking the Planes, in the Revelator appendix.\n\nA walked plane knows you: each plane you have walked adds one Favor to your pool, up to a number of extra Favors equal to your Proficiency Bonus.\n\n**The First Voyage.** When you gain this feature, one Revelation you know, of your choice, counts as walked: the place your first voyage took you, back when you walked the Wheel in spirit.\n\n**Walking the Middle World.** Being born in the world doesn't count. Its Revelation is the world seen whole from the axis at its center, walked like any plane: climb to the axis in the body (above a sacred mountain, or to the crossroads where every road meets), spend a Long Rest there and come down. The DM decides where the way up begins and what the climb asks; by default, the nearest sacred mountain or great crossroads, a few days away, and one hard journey with one real danger.\n\n**Near Roads.** Before *Etherealness* (level 14) and *Plane Shift* (level 17), the planes a party walks most easily are the near ones: the Hidden, through the Bordermarches (*Life on the Border*); the Middle World, by the climb above; and the Ghostlands, where the DM opens a way at a graveyard, a battlefield or the scene of a bad death. Farther planes take a portal, a ritual or another's spell, wherever the DM places them."
+     "text": "A Revelation you know is **walked** once you have been to that plane in the body, spent at least a Long Rest there and come back. How you got there doesn't matter (by portal, by another's spell, by being taken or by waking up there): the plane cares only that you stayed. A plane you walked before you knew its Revelation is walked the moment you learn it. What a plane does to those who stay, and the seven Hard Roads that mark a walker for life, are in Walking the Planes, in the Revelator Cosmography.\n\nA walked plane knows you: each plane you have walked adds one Favor to your pool, up to a number of extra Favors equal to your Proficiency Bonus.\n\n**The First Voyage.** When you gain this feature, one Revelation you know, of your choice, counts as walked: the place your first voyage took you, back when you walked the Wheel in spirit.\n\n**Walking the Middle World.** Being born in the world doesn't count. Its Revelation is the world seen whole from the axis at its center, walked like any plane: climb to the axis in the body (above a sacred mountain, or to the crossroads where every road meets), spend a Long Rest there and come down. The DM decides where the way up begins and what the climb asks; by default, the nearest sacred mountain or great crossroads, a few days away, and one hard journey with one real danger.\n\n**Near Roads.** Before *Etherealness* (level 14) and *Plane Shift* (level 17), the planes a party walks most easily are the near ones: the Hidden, through the Bordermarches (*Life on the Border*); the Middle World, by the climb above; and the Ghostlands, where the DM opens a way at a graveyard, a battlefield or the scene of a bad death. Farther planes take a portal, a ritual or another's spell, wherever the DM places them."
     },
     {
      "level": 10,
@@ -5443,7 +5443,7 @@
     {
      "level": 13,
      "name": "The Circuit",
-     "text": "You learn one Revelation of your choice from the Near Planes, the Inner Circuit, the Borderlands or the Dominions (The Planes by Tier, in the Revelator appendix). It can be the Inner Circuit plane of another pathway; another pathway's Far Circuit plane is beyond you until The Circuit Made Whole. Until then, The Circuit is the only way to learn the Borderlands (Arcadia and the House of Song beside the Seven Heavens, Gehenna beside the Nine Circles, Pandemonium beside the Abyss: the roads pass through them, and no pathway stops there) and the Dominions (one quiet corner of each great realm: the Sphere of the Moon, Cocytus and the Seven Gates)."
+     "text": "You learn one Revelation of your choice from the Near Planes, the Inner Circuit, the Borderlands or the Dominions (The Planes by Tier, in the Revelator Cosmography). It can be the Inner Circuit plane of another pathway; another pathway's Far Circuit plane is beyond you until The Circuit Made Whole. Until then, The Circuit is the only way to learn the Borderlands (Arcadia and the House of Song beside the Seven Heavens, Gehenna beside the Nine Circles, Pandemonium beside the Abyss: the roads pass through them, and no pathway stops there) and the Dominions (one quiet corner of each great realm: the Sphere of the Moon, Cocytus and the Seven Gates)."
     },
     {
      "level": 14,
@@ -6231,7 +6231,7 @@
     "text": "You must have a Wisdom score of 13 or higher. Gain the following traits from the Core Revelator Traits table: Hit Point Die, proficiency in one skill of your choice from the Revelator's skill list, and training with Light and Medium armor and Shields. Gain the Revelator's level 1 features, which are listed in the Revelator Features table. For multiclass spell slots, add half your Revelator levels (round up). If you have levels in another class and fewer than five Revelator levels, you can call a spirit with Visiting Spirit only once, and you can't do so again until you finish a Long Rest."
    },
    "cosmography": {
-    "lead": "**The Wheel.** The planes go by their names on the Wheel, the diagram in every *Cosmographia* and the map the learned share. *The Player's Book* (The Plenum, The Wheel) has the diagram and the Plenum it flattens. A direction after a plane's name, as in Asphodel (Evil), is its place on the diagram, not a judgment on the plane or its dead. *Plane Shift*, *Gate* and the *Monster Manual* use the core books' names; the appendix The Planes, by Their Core Names, gives the table, with a line on what each place is.\n\nThis is the complete list of Revelations. Each gives a Spirit Aspect (what a spirit of that plane can do, and the power it uses when you command it), an Influence and the damage your *Planar Strike* deals while a vista to that plane is open. Class and pathway features name the Revelations they grant; The Near Planes (level 5) and The Circuit (level 13) choose from here. The Cosmography Summary, after the pathways, compares them all; The Planes by Tier, above, gives the order you learn them in.\n\n**Where they are.** Each Revelation is a place you can walk (Soul's Journey) or reach with *Plane Shift*. The Outer Planes are where the Wheel puts them. The Hidden lies wherever the barrier is thin, most of all in the Bordermarches (*Life on the Border*); the Ghostlands lie just under the Middle World, nearest at graveyards, battlefields and the scene of a bad death, though not every people's dead pass through them. The planes the Wheel misplaces are the five earth ends, in pathway order; the Middle World follows them as the one plane it draws right:\n\n- **The Bridgehead.**\n- **The Maelstrom.**\n- **The Foot of the Mountain.**\n- **The Source Mists.**\n- **The Wells.**\n- **The Middle World.**",
+    "lead": "**The Wheel.** The planes go by their names on the Wheel, the diagram in every *Cosmographia* and the map the learned share. *The Player's Book* (The Plenum, The Wheel) has the diagram and the Plenum it flattens. A direction after a plane's name, as in Asphodel (Evil), is its place on the diagram, not a judgment on the plane or its dead. *Plane Shift*, *Gate* and the *Monster Manual* use the core books' names; the appendix The Planes, by Their Core Names, gives the table, with a line on what each place is.\n\nThis is the complete list of Revelations. Each gives a Spirit Aspect (what a spirit of that plane can do, and the power it uses when you command it), an Influence and the damage your *Planar Strike* deals while a vista to that plane is open. Class and pathway features name the Revelations they grant; The Near Planes (level 5) and The Circuit (level 13) choose from here. The Cosmography Summary, above, compares them all; The Planes by Tier, above, gives the order you learn them in.\n\n**Where they are.** Each Revelation is a place you can walk (Soul's Journey) or reach with *Plane Shift*. The Outer Planes are where the Wheel puts them. The Hidden lies wherever the barrier is thin, most of all in the Bordermarches (*Life on the Border*); the Ghostlands lie just under the Middle World, nearest at graveyards, battlefields and the scene of a bad death, though not every people's dead pass through them. The planes the Wheel misplaces are the five earth ends, in pathway order; the Middle World follows them as the one plane it draws right:\n\n- **The Bridgehead.**\n- **The Maelstrom.**\n- **The Foot of the Mountain.**\n- **The Source Mists.**\n- **The Wells.**\n- **The Middle World.**",
     "summary": {
      "columns": [
       "Plane",
@@ -7906,7 +7906,7 @@
       {
        "level": 14,
        "name": "Outside",
-       "text": "When an attack roll hits you or you fail a saving throw, you can take a Reaction and unravel one of your warps to step outside reality: the attack or effect does nothing to you. Until the start of your next turn, you can't be seen, targeted or affected by anything, and you can't affect anything, though you keep Concentration. At the start of your next turn, you step back in, in the space you left or in an unoccupied space you can see within 30 feet of it. Once you use this feature, you can't use it again until you finish a Long Rest."
+       "text": "When an attack roll hits you or you fail a saving throw, you can take a Reaction and unravel one of your warps to step outside reality: the attack or effect does nothing to you. Until the start of your next turn, you can't be seen, targeted or affected by anything, and you can't affect anything, though you keep Concentration. At the start of your next turn, you step back in, in the space you left or in an unoccupied space you can see within 30 feet of it. Once you use this feature, you can't use it again until you finish a Long Rest.\n\n> For the DM: from level 3 a locked room is open to a Crossing Danae who can see a surface on its near side, and from Keyhole one whose far side she can't see; a wall more than 5 feet thick, a Hidden Killer's ward or someone waiting inside is what keeps her out."
       }
      ]
     },

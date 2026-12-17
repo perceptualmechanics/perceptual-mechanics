@@ -4201,3 +4201,18 @@ Orthodox priest of besieged Candia and a Cleric of the Light Domain, joins
 the city's Places beside Fra Bertrand, with his sheet: 152 people in 99
 places, 187 sheets. Only The World's PDF changed on Drive. Browser tests:
 844 passed. Accessibility: 225 pages clean.
+
+### 7.15.4 — Euphonia 0.1.6
+
+**Euphonia 0.1.6 (release-2026-12-16f): the structural map.** Each class's
+lore now lives with its class. The Classes gains an appendix, The Classes in
+the World (pp. 204–233): each class as the world sees it, with its scenes and
+roll tables, moved out of The World, The DM's Book and the class chapters, and
+each class chapter closes with a line pointing there. The Physician's new
+spells print in New Physician Spells, in alphabetical order. The Developer's
+Bible opens with Building on Euphonia and carries The Reading in Full. Iron
+and Salt and Glamour are sections of Characters of their own. A pointer into another book's chapter now names the
+book, and a gate holds it. Pages: The Classes 222 to 253, The World 192 to
+159, Life on the Border 87 to 91, The Player's Book 110 to 104, The
+Developer's Bible 15 to 20; every PDF changed on Drive. Browser tests: 844
+passed. Accessibility: 225 pages clean.

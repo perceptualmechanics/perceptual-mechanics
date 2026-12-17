@@ -1,9 +1,9 @@
 {
  "provenance": {
   "source": "Euphonia.md",
-  "sha256": "019bb2b048537e732f0772374cb77145bc1ea1f648ab14569fe86b5746bc4e12",
-  "tag": "release-2026-12-16e",
-  "commit": "eafc5fa00458c28beef9ff0b9ada75cd608e20a9",
+  "sha256": "01317c1f0c8903db6be68ec20f0e56f4b38c96ac80cf0bf0858648c576ba5284",
+  "tag": "release-2026-12-16f",
+  "commit": "68105d1743edad0773f42defdbe1c0e70177cc74",
   "exporter": "class-kit/site_export.py",
   "exporter_version": 49,
   "rules": {
@@ -52,7 +52,7 @@
     "place": {
      "class_name": null,
      "subclass": null,
-     "section": "Equipment and Firearms",
+     "section": "Iron and Salt",
      "book": "Euphonia: The Player's Book"
     },
     "dm": false,
@@ -1718,7 +1718,7 @@
     "homelands": [],
     "living": false,
     "prices": [],
-    "text": "A traveler's cloak of no particular color, patched in a dozen fabrics from a dozen worlds. While you wear the cloak, you gain the following benefits. The cloak protects you from a plane's environment, never from its nature: it does nothing against the hazards of What the Walk Costs (Revelator appendix, Walking the Planes).\n\n**Weatherproof.** You stay dry in rain and snow, and you ignore the effects of Extreme Cold and Extreme Heat.\n\n**Any Air.** You can breathe normally at any altitude and in smoke, dust or stale air, and you ignore the effects of High Altitude.\n\n**Inner Pocket.** The cloak has an extradimensional pocket that holds one object weighing no more than 1 pound, such as a map, a key or a vial. Only you can find the pocket, and you can stow or draw its object as part of any action."
+    "text": "A traveler's cloak of no particular color, patched in a dozen fabrics from a dozen worlds. While you wear the cloak, you gain the following benefits. The cloak protects you from a plane's environment, never from its nature: it does nothing against the hazards of What the Walk Costs (Revelator Cosmography, Walking the Planes).\n\n**Weatherproof.** You stay dry in rain and snow, and you ignore the effects of Extreme Cold and Extreme Heat.\n\n**Any Air.** You can breathe normally at any altitude and in smoke, dust or stale air, and you ignore the effects of High Altitude.\n\n**Inner Pocket.** The cloak has an extradimensional pocket that holds one object weighing no more than 1 pound, such as a map, a key or a vial. Only you can find the pocket, and you can stow or draw its object as part of any action."
    },
    {
     "name": "Wayfarer's Staff",
