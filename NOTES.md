@@ -4270,3 +4270,14 @@ mesh's strokes: 0 before, more than 0 after. Dragging the globe it holds 60
 fps, script per frame unchanged (the points were computed all along): Chrome
 16.7 ms median gap at 1440x900@2 and 390x844@3, 2.0 and 1.3 ms of script;
 Firefox (120 Hz) 8.3 ms median, p95 16.7 and 8.4 ms.
+
+### 7.15.9 — Euphonia 0.1.10
+
+**Euphonia 0.1.10 (release-2026-12-17d): the Artificer and Mutapa's
+artifice.** Artifice is older than Mutapa: artificers everywhere are the
+Artificer class of *Eberron: Forge of the Artificer*, played as written, and
+the Mhizha is Mutapa's branch of that craft, fast becoming its own. The
+Player's Book says so in Magic and adds the Artificer to the core classes; The
+Classes' two Mhizha openings and its What's Different table follow. The site
+needed no code change. Pages: The Player's Book 109 to 110; two PDFs changed
+on Drive. Browser tests: 845 passed.
