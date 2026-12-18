@@ -4343,3 +4343,14 @@ against the post, the patron and the king's ear. A close read of the whole
 entry fixed six things, among them masters who may be women and Nuremberg named
 once. The glossary follows. Pages: The World 165 to 168, the Player's Book 1.
 Browser tests: 853 passed.
+
+### 7.15.14 — Euphonia 0.1.16
+
+**Euphonia 0.1.16 (release-2026-12-18c): Minium against Gilt.** The order's
+real quarrel: Minium holds the precedence and casts every nativity, Gilt holds
+the kings' ears, and the other five houses pick sides. The casting is
+rebalanced, so most castings are good matches and the misses are the ones
+everyone remembers. The House of Verdigris has its own joke, Vulcan's
+marriage. Powers and Factions drops from 13 sentences opening "Every" to 11,
+under its limit of 12, so the gate's report-only count falls from 166 to 153.
+Pages: The World 168 to 167. Browser tests: 853 passed.
