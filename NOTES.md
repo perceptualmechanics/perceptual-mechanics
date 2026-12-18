@@ -4296,3 +4296,22 @@ from the table's lines, so a class the book only names is never chosen: a unit
 test holds the pool to the builder's list. Pages: The World 163 to 166 (one
 paragraph early in Powers and Factions reflows the chapter's boxes); two PDFs
 changed on Drive. Browser tests: 845 passed.
+
+### 7.15.11 — Euphonia 0.1.13
+
+**Euphonia 0.1.13 (release-2026-12-17g): four people with two classes.** The
+World's State of the World gains Judith Ashby (London, Crowner and
+Spymaster), Sor Isabel de Torrellas (Candia, Paladin and Surgeon), Lieven
+Haeck (Sofala, an Experimentalist becoming a Mhizha) and Dilaram Begum
+(Delhi, Courtier and Danae), each with a sheet and a Reading build: the
+Reading's roster goes from 184 to 188 people, and the people from 161 to 165.
+The Mhizha's guild has its own name, Dare Remhizha, and Europe's joke one, the
+Children of the Lightning; every book now names the Mhizha Guild at its first
+mention. The Player's Book gives the Artificer its place where it discusses
+magic. 0.1.12 (release-2026-12-17f) carried the books but never reached the
+site: the Reading's gate built every roster person in the builder's own engine
+and stopped on four steps the new builds hadn't chosen (a Skilled tool, a level
+1 spell for A Secret, Reconstruction's skill, Apparatus's replacement tool).
+0.1.13 fixes those four and changes no page. Pages changed since 0.1.11: The
+World 66 (166 to 167 pages), the Player's Book 21, the Venice Job 6, and 7 more
+across five books. Browser tests: 853 passed.

@@ -1,9 +1,9 @@
 {
  "provenance": {
   "source": "Euphonia.md",
-  "sha256": "2dee7f473d79ad90165290c0f6e2e23aac20689c9d37b9a00065065f6dd9d40d",
-  "tag": "release-2026-12-17e",
-  "commit": "3783448e71616be08a2adf336ca67a105f9c26c8",
+  "sha256": "04252a3a08b28a58b58a77732e648dc41407d8716cb2e400ccd01570f2dba6ab",
+  "tag": "release-2026-12-17g",
+  "commit": "76acd33595545db52fa72f01e230130f6d037061",
   "exporter": "class-kit/site_export.py",
   "exporter_version": 49,
   "rules": {
@@ -639,6 +639,12 @@
    "file": "people_diego_ruiz_de_lezcano.html"
   },
   {
+   "name": "Dilaram Begum",
+   "title": "Dilaram Begum (Courtier 10, Grace / Danae 10, Binding)",
+   "line": "Courtier 10, Grace / Danae 10, Binding",
+   "file": "people_dilaram_begum.html"
+  },
+  {
    "name": "Domingas da Costa",
    "title": "Domingas da Costa (Cleric 5, Life)",
    "line": "Cleric 5, Life",
@@ -753,6 +759,12 @@
    "file": "people_isabeau_de_merville.html"
   },
   {
+   "name": "Sor Isabel de Torrellas",
+   "title": "Sor Isabel de Torrellas (Paladin 7, Oath of Devotion / Physician 3, Surgeon)",
+   "line": "Paladin 7, Oath of Devotion / Physician 3, Surgeon",
+   "file": "people_isabel_de_torrellas.html"
+  },
+  {
    "name": "Iya Adunni",
    "title": "Iya Adunni (Counsellor 9, Spymaster)",
    "line": "Counsellor 9, Spymaster",
@@ -769,6 +781,12 @@
    "title": "Jost Imhof (Physician 6, Combat Medic)",
    "line": "Physician 6, Combat Medic",
    "file": "people_jost_imhof.html"
+  },
+  {
+   "name": "Judith Ashby",
+   "title": "Judith Ashby (Natural Philosopher 6, Crowner / Counsellor 3, Spymaster)",
+   "line": "Natural Philosopher 6, Crowner / Counsellor 3, Spymaster",
+   "file": "people_judith_ashby.html"
   },
   {
    "name": "Kalehua",
@@ -865,6 +883,12 @@
    "title": "Dona Leonor Mvemba (Paladin 8, Oath of Devotion)",
    "line": "Paladin 8, Oath of Devotion",
    "file": "people_leonor_mvemba.html"
+  },
+  {
+   "name": "Lieven Haeck",
+   "title": "Lieven Haeck (Natural Philosopher 6, Experimentalist / Mhizha 2)",
+   "line": "Natural Philosopher 6, Experimentalist / Mhizha 2",
+   "file": "people_lieven_haeck.html"
   },
   {
    "name": "Lihpahnu",

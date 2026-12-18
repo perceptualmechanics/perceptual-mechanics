@@ -1,9 +1,9 @@
 {
  "provenance": {
   "source": "Euphonia.md",
-  "sha256": "2dee7f473d79ad90165290c0f6e2e23aac20689c9d37b9a00065065f6dd9d40d",
-  "tag": "release-2026-12-17e",
-  "commit": "3783448e71616be08a2adf336ca67a105f9c26c8",
+  "sha256": "04252a3a08b28a58b58a77732e648dc41407d8716cb2e400ccd01570f2dba6ab",
+  "tag": "release-2026-12-17g",
+  "commit": "76acd33595545db52fa72f01e230130f6d037061",
   "exporter": "class-kit/site_export.py",
   "exporter_version": 49,
   "rules": {
@@ -7090,6 +7090,166 @@
     }
    },
    {
+    "id": "people_dilaram_begum",
+    "name": "Dilaram Begum",
+    "region": "India",
+    "class": "Courtier",
+    "line": "A pari-born hostess of Shahjahanabad, whose walled garden seats the Rajput rajas beside the emperor's amirs.",
+    "scene": "A walled garden at Shahjahanabad, an evening in the rains. A Rathore raja and the amir whose brother killed his cousin at Dharmat sit on the same carpet, and neither has noticed yet who seated them there. The hostess pours their sherbet herself. When the raja's hand goes to his katar, she touches his sleeve in passing. Later he finds a gray thread tied at his wrist, and no wish at all to draw.",
+    "play": "You move a room without its noticing; when a hand goes to a weapon, your Ease and your words get there first.",
+    "class_note": "The accomplished person every court holds up, who makes it all look easy.",
+    "traits": [
+     "words",
+     "cunning",
+     "loyalty",
+     "hidden"
+    ],
+    "sheet": "/euphonia/sheets/people_dilaram_begum.html",
+    "signature": {
+     "name": "Ease",
+     "line": "Grace that looks effortless, spent where the evening needs it.",
+     "uses": 5,
+     "per": "short rest"
+    },
+    "turn": [
+     "Initiative: First Through the Door (Ease), between the guest and the trouble",
+     "Action: Conversation (Ease) out of a fight; in one, the talwar, with her Telling Cut on a hit",
+     "Reaction: Not a Hair Out of Place, or Composure on an ally's failed save"
+    ],
+    "level3": {
+     "class": "Courtier",
+     "subclass": "Grace",
+     "species": "Elf",
+     "background": "Noble"
+    },
+    "scores": {
+     "Strength": 8,
+     "Dexterity": 14,
+     "Constitution": 13,
+     "Intelligence": 11,
+     "Wisdom": 12,
+     "Charisma": 17
+    },
+    "build": {
+     "name": "Dilaram Begum",
+     "species": "Elf",
+     "option": "High Elf",
+     "background": "Noble",
+     "homeland": "India",
+     "method": "standard",
+     "base": {
+      "Strength": 8,
+      "Dexterity": 14,
+      "Constitution": 13,
+      "Intelligence": 10,
+      "Wisdom": 12,
+      "Charisma": 15
+     },
+     "increases": {
+      "Charisma": 2,
+      "Intelligence": 1
+     },
+     "classes": [
+      {
+       "class": "Courtier",
+       "level": 3,
+       "subclass": "Grace"
+      }
+     ],
+     "skills": {
+      "Elf Keen Senses": [
+       "Perception"
+      ],
+      "Courtier": [
+       "Sleight of Hand",
+       "Performance",
+       "Arcana"
+      ],
+      "Courtier accomplishment 0": [
+       "Deception",
+       "Insight"
+      ],
+      "feat Noble": [
+       "Religion",
+       "Medicine"
+      ]
+     },
+     "tools": {
+      "Noble tools": [
+       "Gaming Set (Chaupar)"
+      ],
+      "Courtier": [
+       "Calligrapher’s Supplies"
+      ],
+      "feat Noble": [
+       "Musical Instrument (Lute)"
+      ],
+      "tools Courtier accomplishment 2": [
+       "Cook’s Utensils"
+      ]
+     },
+     "mastery": {
+      "Courtier 2 Weapon Mastery": [
+       "Scimitar",
+       "Dagger"
+      ]
+     },
+     "languages": {
+      "Common": [
+       "Persian"
+      ],
+      "standard": [
+       "Hindustani",
+       "Arabic"
+      ],
+      "Courtier accomplishment 1": [
+       "Turki",
+       "Marathi"
+      ]
+     },
+     "spellAbilities": {
+      "Elf Elven Lineage": "Charisma"
+     },
+     "expertise": {
+      "Courtier 2 Expertise": [
+       "Persuasion",
+       "Insight"
+      ]
+     },
+     "options": {
+      "Courtier": [
+       {
+        "name": "Every Table",
+        "art": "Society"
+       },
+       {
+        "name": "Tongues",
+        "art": "Letters"
+       },
+       {
+        "name": "An Instrument of Your Art"
+       },
+       {
+        "name": "A Secret"
+       }
+      ]
+     },
+     "spells": {
+      "Courtier accomplishment 3": [
+       "Sleep"
+      ],
+      "Courtier": [
+       "Guidance",
+       "Minor Illusion",
+       "Bless",
+       "Healing Word",
+       "Heroism",
+       "Sanctuary"
+      ]
+     }
+    }
+   },
+   {
     "id": "cover_soyo_fighter",
     "name": "Dom Garcia Nsaku",
     "region": "West and Central Africa",
@@ -12387,6 +12547,126 @@
     }
    },
    {
+    "id": "people_judith_ashby",
+    "name": "Judith Ashby",
+    "region": "Europe",
+    "class": "Natural Philosopher",
+    "line": "A Fellow of the Royal Society who opens the dead for the Westminster coroner, and reads the living for Lord Arlington.",
+    "scene": "The dead-house behind a Westminster coroner's court, a wet November morning. A woman in black with her sleeves pinned up turns a drowned man's hand over and reads the calluses aloud for the clerk: a waterman, left-handed, owed money. She covers him and goes upstairs to the coffee house, where a gentleman she has never met asks after the weather, and she tells him, at length, in figures.",
+    "play": "You read the body and the room before anyone else, and in a fight you find the flaw that makes your foe easier to hit.",
+    "class_note": "Uses the laws the world already obeys, with no magic at all.",
+    "traits": [
+     "lore",
+     "truth",
+     "cunning",
+     "justice"
+    ],
+    "sheet": "/euphonia/sheets/people_judith_ashby.html",
+    "signature": {
+     "name": "Find the Flaw",
+     "line": "The join in anything, found: its guard drops for as long as she studies it.",
+     "uses": null,
+     "per": "at will"
+    },
+    "turn": [
+     "Bonus Action: Study the creature, and Find the Flaw",
+     "Action: the pistol, Aimed by the study, with Calculated Shot; or Mechanism on a studied feature",
+     "Reaction: Out of the Line, halving a hit on her",
+     "After: The View on the dead, and Reconstruction on the room"
+    ],
+    "level3": {
+     "class": "Natural Philosopher",
+     "subclass": "Crowner",
+     "species": "Human",
+     "background": "Retainer"
+    },
+    "scores": {
+     "Strength": 8,
+     "Dexterity": 13,
+     "Constitution": 12,
+     "Intelligence": 17,
+     "Wisdom": 15,
+     "Charisma": 10
+    },
+    "build": {
+     "name": "Judith Ashby",
+     "species": "Human",
+     "size": "Medium",
+     "background": "Retainer",
+     "homeland": "Europe",
+     "method": "standard",
+     "base": {
+      "Strength": 8,
+      "Dexterity": 13,
+      "Constitution": 12,
+      "Intelligence": 15,
+      "Wisdom": 14,
+      "Charisma": 10
+     },
+     "increases": {
+      "Intelligence": 2,
+      "Wisdom": 1
+     },
+     "classes": [
+      {
+       "class": "Natural Philosopher",
+       "level": 3,
+       "subclass": "Crowner"
+      }
+     ],
+     "skills": {
+      "Natural Philosopher": [
+       "Insight",
+       "Medicine",
+       "Nature"
+      ],
+      "Human Skillful": [
+       "Persuasion"
+      ],
+      "feat Retainer": [
+       "Deception",
+       "Stealth",
+       "Sleight of Hand"
+      ]
+     },
+     "notes": {
+      "Natural Philosopher 3 Mechanism": "Mechanics, Pneumatics"
+     },
+     "originFeats": {
+      "Human Versatile": "Alert"
+     },
+     "tools": {
+      "Natural Philosopher": [
+       "Alchemist’s Supplies",
+       "Tinker’s Tools"
+      ],
+      "tool expertise Natural Philosopher 2 Instruments": [
+       "Alchemist’s Supplies",
+       "Tinker’s Tools"
+      ]
+     },
+     "expertise": {
+      "Natural Philosopher 3 Reconstruction": [
+       "Investigation"
+      ]
+     },
+     "mastery": {
+      "Natural Philosopher 1 Ballistics": [
+       "Pistol"
+      ]
+     },
+     "languages": {
+      "Common": [
+       "English"
+      ],
+      "standard": [
+       "Latin",
+       "French"
+      ]
+     }
+    }
+   },
+   {
     "id": "show_oceanus",
     "name": "Kaiawa",
     "region": "Oceania",
@@ -14850,6 +15130,126 @@
       "Counsellor 2 Mental Index": [
        "Insight",
        "Investigation"
+      ]
+     }
+    }
+   },
+   {
+    "id": "people_lieven_haeck",
+    "name": "Lieven Haeck",
+    "region": "Mutapa and the Indian Ocean",
+    "class": "Natural Philosopher",
+    "line": "A Leiden lens-grinder's son who stored lightning in a jar, then sailed for Sofala to learn what Mutapa already knew.",
+    "scene": "A Mhizha workshop on the Sofala waterfront, late, the apprentices gone. A tall Dutchman sits at the end of the bench with a glass jar wrapped in foil, a brass rod through its cork, and a Mutapan coil beside it. He touches one to the other, and writes for a long time. Then he sweeps the floor, because no one told him he could stop.",
+    "play": "You carry two experiments a day and choose their energy as you throw; sometimes they bite back.",
+    "class_note": "Uses the laws the world already obeys, with no magic at all.",
+    "traits": [
+     "craft",
+     "lore",
+     "truth",
+     "road"
+    ],
+    "sheet": "/euphonia/sheets/people_lieven_haeck.html",
+    "signature": {
+     "name": "Experiments",
+     "line": "Two charged jars a day, each released in the energy he chooses as he mixes it.",
+     "uses": 2,
+     "per": "long rest"
+    },
+    "turn": [
+     "Bonus Action: Study the creature, and Aim",
+     "Action: the pistol, with Calculated Shot on a studied creature; or release an Experiment",
+     "Or: Mechanism on a feature he studied"
+    ],
+    "level3": {
+     "class": "Natural Philosopher",
+     "subclass": "Experimentalist",
+     "species": "Human",
+     "background": "Artisan"
+    },
+    "scores": {
+     "Strength": 8,
+     "Dexterity": 15,
+     "Constitution": 13,
+     "Intelligence": 17,
+     "Wisdom": 12,
+     "Charisma": 10
+    },
+    "build": {
+     "name": "Lieven Haeck",
+     "species": "Human",
+     "size": "Medium",
+     "background": "Artisan",
+     "homeland": "Mutapa and the Indian Ocean",
+     "method": "standard",
+     "base": {
+      "Strength": 8,
+      "Dexterity": 14,
+      "Constitution": 13,
+      "Intelligence": 15,
+      "Wisdom": 12,
+      "Charisma": 10
+     },
+     "increases": {
+      "Intelligence": 2,
+      "Dexterity": 1
+     },
+     "classes": [
+      {
+       "class": "Natural Philosopher",
+       "level": 3,
+       "subclass": "Experimentalist"
+      }
+     ],
+     "skills": {
+      "Natural Philosopher": [
+       "Arcana",
+       "Nature",
+       "Perception"
+      ],
+      "Human Skillful": [
+       "Insight"
+      ],
+      "feat Artisan": [
+       "History",
+       "Medicine",
+       "Sleight of Hand"
+      ]
+     },
+     "notes": {
+      "Natural Philosopher 3 Mechanism": "Heat, Optics"
+     },
+     "originFeats": {
+      "Human Versatile": "Alert"
+     },
+     "tools": {
+      "Artisan tools": [
+       "Glassblower’s Tools"
+      ],
+      "Natural Philosopher": [
+       "Tinker’s Tools",
+       "Navigator’s Tools"
+      ],
+      "tools Natural Philosopher 3 Apparatus 2 instead of Glassblower’s Tools": [
+       "Cartographer’s Tools"
+      ],
+      "tool expertise Natural Philosopher 2 Instruments": [
+       "Glassblower’s Tools",
+       "Alchemist’s Supplies"
+      ]
+     },
+     "mastery": {
+      "Natural Philosopher 1 Ballistics": [
+       "Pistol"
+      ]
+     },
+     "languages": {
+      "Common": [
+       "Dutch"
+      ],
+      "standard": [
+       "Latin",
+       "Portuguese"
       ]
      }
     }
@@ -21724,6 +22124,126 @@
      },
      "cantripTargets": {
       "Warlock invocation 1": "Eldritch Blast"
+     }
+    }
+   },
+   {
+    "id": "people_isabel_de_torrellas",
+    "name": "Sor Isabel de Torrellas",
+    "region": "Europe",
+    "class": "Paladin",
+    "line": "A sister of the Order of St John who cuts musket balls out of the wounded by day and stands the breach at Candia by night.",
+    "scene": "Papa-Manolis's church in Candia, an hour before dawn, the floor covered in pallets. A woman in a black habit with a white cross kneels over a Venetian sapper with a knife no longer than her finger. She finds the musket ball, lifts it out, and the wound closes behind it in a thread of light. She wipes the knife, sets it in her belt beside a longsword, and goes up to the walls.",
+    "play": "You stand at the front and everyone near you stands steadier, and you put the fallen back on their feet.",
+    "class_note": "Keeps an oath so hard it becomes a power.",
+    "traits": [
+     "mercy",
+     "faith",
+     "guard",
+     "care"
+    ],
+    "sheet": "/euphonia/sheets/people_isabel_de_torrellas.html",
+    "signature": {
+     "name": "Lay on Hands",
+     "line": "A healing touch from a pool she spends as she needs.",
+     "uses": 15,
+     "per": "long rest"
+    },
+    "turn": [
+     "Action: Attack with the longsword (Sap), her shield up; Sacred Weapon (Channel Divinity) lights the blade",
+     "Bonus Action: Lay on Hands for whoever is falling beside her, or Divine Smite after a hit",
+     "Out of a fight: a Healer's Kit and Battle Medic on the wounded"
+    ],
+    "level3": {
+     "class": "Paladin",
+     "subclass": "Devotion",
+     "species": "Human",
+     "background": "Acolyte"
+    },
+    "scores": {
+     "Strength": 15,
+     "Dexterity": 8,
+     "Constitution": 13,
+     "Intelligence": 13,
+     "Wisdom": 10,
+     "Charisma": 16
+    },
+    "build": {
+     "name": "Sor Isabel de Torrellas",
+     "species": "Human",
+     "size": "Medium",
+     "background": "Acolyte",
+     "homeland": "Europe",
+     "method": "standard",
+     "base": {
+      "Strength": 15,
+      "Dexterity": 8,
+      "Constitution": 13,
+      "Intelligence": 12,
+      "Wisdom": 10,
+      "Charisma": 14
+     },
+     "increases": {
+      "Charisma": 2,
+      "Intelligence": 1
+     },
+     "classes": [
+      {
+       "class": "Paladin",
+       "level": 3,
+       "subclass": "Oath of Devotion"
+      }
+     ],
+     "skills": {
+      "Paladin": [
+       "Athletics",
+       "Persuasion"
+      ],
+      "Human Skillful": [
+       "Perception"
+      ],
+      "feat Versatile (Human)": [
+       "Medicine",
+       "History",
+       "Intimidation"
+      ]
+     },
+     "styles": {
+      "Paladin 2 Fighting Style": "Defense"
+     },
+     "originFeats": {
+      "Human Versatile": "Skilled"
+     },
+     "mastery": {
+      "Paladin 1 Weapon Mastery": [
+       "Longsword",
+       "Javelin"
+      ]
+     },
+     "languages": {
+      "Common": [
+       "Castilian"
+      ],
+      "standard": [
+       "Latin",
+       "Italian"
+      ]
+     },
+     "spellAbilities": {
+      "feat Acolyte": "Charisma"
+     },
+     "spells": {
+      "Paladin": [
+       "Bless",
+       "Command",
+       "Cure Wounds",
+       "Heroism"
+      ],
+      "feat Acolyte": [
+       "Guidance",
+       "Light",
+       "Healing Word"
+      ]
      }
     }
    },

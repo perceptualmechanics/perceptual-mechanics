@@ -1,9 +1,9 @@
 {
  "provenance": {
   "source": "Euphonia.md",
-  "sha256": "2dee7f473d79ad90165290c0f6e2e23aac20689c9d37b9a00065065f6dd9d40d",
-  "tag": "release-2026-12-17e",
-  "commit": "3783448e71616be08a2adf336ca67a105f9c26c8",
+  "sha256": "04252a3a08b28a58b58a77732e648dc41407d8716cb2e400ccd01570f2dba6ab",
+  "tag": "release-2026-12-17g",
+  "commit": "76acd33595545db52fa72f01e230130f6d037061",
   "exporter": "class-kit/site_export.py",
   "exporter_version": 49,
   "rules": {
@@ -84,6 +84,17 @@
      {
       "name": "Papa-Manolis Vlastos",
       "text": "A married Orthodox priest of Candia in the siege's last full year, who serves a parish of the city's Greeks under a Venice that allows the Greeks no bishop of their own. Before he married he was a hesychast's pupil on Mount Athos, and when he prays the Jesus Prayer over the wounded on the walls, the light of Tabor comes with it. His wife, the *papadia*, keeps the parish's accounts and most of its secrets. Half his flock says the Turks would let them worship freely, and the other half has sons on the walls; he buries both halves. Until Fra Bertrand finds a ship, the Knights' wounded lie in his church, because there they live.",
+      "at": {
+       "name": "Candia",
+       "modern": "Iraklio",
+       "country": "Greece"
+      },
+      "place": "Candia",
+      "anchor": "place-europe-candia"
+     },
+     {
+      "name": "Sor Isabel de Torrellas",
+      "text": "A Paladin (Devotion) and a Physician (Surgeon), a sister of the Order of St John from its convent at Sijena in Aragon. She came to Candia with the Order's galleys because the Holy Infirmary at Valletta could spare no surgeon, and she wouldn't be spared. The Order nursed the sick before it ever fought, and she keeps both halves of its oath: by day she cuts musket balls out of the wounded in Papa-Manolis's church with a hand the light steadies, and by night she stands the breach beside Fra Bertrand. She has stopped asking which of her patients she healed by grace and which by the knife. She wants every brother and every Greek in that church off the island before Candia falls, and she keeps a list of whom to carry first that she shows no one.",
       "at": {
        "name": "Candia",
        "modern": "Iraklio",
@@ -194,6 +205,17 @@
      {
       "name": "Tendai Mhofu",
       "text": "A Mutapan artificer of the Mhofu clan, whose totem is the eland, trained outside the guild and working on Bankside in Southwark, between a glasshouse and the bear garden. He retunes the lamps and stoves of London's great houses and coffeehouses, and has taken an English apprentice, Hester Pyke, a waterman's daughter who already hears a lamp drift before he does. The courts all want to know what he is teaching her, the guild wants to know first and Mutapa's spymaster has him on her list (Powers and Factions, Mutapa's Institutions, Hooks). All he asks is time to finish teaching Hester before someone decides for him whether he is a traitor or a hostage. Anything Mutapan in England crosses his bench sooner or later, and a crew may be sent to his workshop to protect it, rob it or close it.",
+      "at": {
+       "name": "London",
+       "modern": "London",
+       "country": "United Kingdom"
+      },
+      "place": "London",
+      "anchor": "place-europe-london"
+     },
+     {
+      "name": "Judith Ashby",
+      "text": "A Natural Philosopher (Crowner) and a Counsellor (Spymaster), and the one Fellow of the Royal Society who has never cast a spell or needed to. By day she opens the dead for the Westminster coroner and writes up the cause for the Society's weekly meetings. By night she reads the living for Lord Arlington's office, which pays better and asks fewer questions about method. She can tell from a cuff how a man earns his money and from a dead man's hands how he lost it. Since the Society's secretary spent the summer of 1667 in the Tower over his foreign letters, she has carried Arlington's questions in her own correspondence, written up as observations of the weather. She wants the Society kept out of the Children's license war, and her two employers kept from learning about each other. A crew with a body nobody can explain ends up at her door, and so does a crew she has been asked to watch.",
       "at": {
        "name": "London",
        "modern": "London",
@@ -351,7 +373,8 @@
       "text": "Candia is Venice's city on Crete, under siege since 1648. It has seven bastions on the landward side and a harbor the Venetian galleys still keep open, so everything that holds Candia comes in by sea.",
       "people": [
        "Fra Bertrand de Montclar",
-       "Papa-Manolis Vlastos"
+       "Papa-Manolis Vlastos",
+       "Sor Isabel de Torrellas"
       ]
      },
      {
@@ -457,7 +480,8 @@
       "people": [
        "Kit Harrow",
        "Ned Ashcombe",
-       "Tendai Mhofu"
+       "Tendai Mhofu",
+       "Judith Ashby"
       ]
      },
      {
@@ -674,6 +698,17 @@
       "anchor": "place-mutapa-and-the-indian-ocean-sofala"
      },
      {
+      "name": "Lieven Haeck",
+      "text": "A Natural Philosopher (Experimentalist) who is becoming a Mhizha: a Leiden lens-grinder's son who stored lightning in a glass jar before anyone in Europe had published how, then sailed for Sofala to find out what Mutapa already knew. He spent his first year sweeping a workshop floor beside apprentices half his age, as every Mhizha does, and his second learning that his jars hold a charge and a Mutapan coil holds a calibration, which aren't the same thing. The guild lets him work at the bottom of the bench because his notebooks are better than its own, and won't put him on the rolls because one day he'll go home. He wants to be the first European to set a calibration with his own hands, and he is close. Every Dutch factor who calls at Sofala wants his notebooks, and the guild means to read them before they sail.",
+      "at": {
+       "name": "Sofala",
+       "modern": "Beira",
+       "country": "Mozambique"
+      },
+      "place": "Sofala",
+      "anchor": "place-mutapa-and-the-indian-ocean-sofala"
+     },
+     {
       "name": "Tsitsi",
       "text": "The go-between at Hoerikwaggo, a Khoekhoe woman of twenty-five raised in the harbor town. When a ship comes in she is on the harbor steps, translating for everyone at once, every word exact except, now and then, one. The town calls her Tsitsi, Shona for mercy; her own name she keeps to herself, and what she wants is her people's grazing, cattle and terms kept, whatever flag is in the bay. None of the parties who think they own her does; she has bought shipwrecked Dutch sailors back from her own people and a Khoekhoe herder out of a Dutch ship's hold, and charged neither side. The San who come down from the mountains to trade ostrich-shell beads and honey deal through her and no one else. In our history the go-between at the Cape was Krotoa, who lost her husband in 1668 and her place the year after.",
       "at": {
@@ -791,7 +826,8 @@
        "Tonderai Shumba",
        "Nyarai Soko",
        "Tapiwa Marufu",
-       "Amai Rutendo Chigumba"
+       "Amai Rutendo Chigumba",
+       "Lieven Haeck"
       ]
      },
      {
@@ -1584,6 +1620,17 @@
       "anchor": "place-india-delhi"
      },
      {
+      "name": "Dilaram Begum",
+      "text": "A Courtier (Grace) and a Danae (Binding), pari-born, of a Persian family of the hearthfolk that came to the Mughal court from Isfahan in Shah Jahan's day. At Nowruz in her grandmother's Isfahan she followed the music to a pari wedding, held the thread when the bride's sleeve was knotted to the groom's, and came home a year later, to her an evening, with a spool of it that no blade will cut. Now she keeps the evenings in a walled garden of Shahjahanabad, where Rajput rajas sit beside the emperor's amirs. When a guest's hand goes to his katar, she touches his sleeve in passing, and later he finds a gray thread tied at his wrist and no wish at all to draw. The court calls her a hostess. The guests who kept a promise at her table that they meant to break call her other things, quietly. She wants the peace she has tied to hold through the emperor's new austerity, and any crew that needs two enemies at one table needs her first.",
+      "at": {
+       "name": "Delhi",
+       "modern": "Delhi",
+       "country": "India"
+      },
+      "place": "Delhi",
+      "anchor": "place-india-delhi"
+     },
+     {
       "name": "Amritnath",
       "text": "A Sandhyānātha yogi who has stopped aging and no longer needs food, water or air, and takes all three out of courtesy. At dawn he sits at his *dhuni* on the pilgrim road above the Ganges plain, and lets the raja's men who come to ask how to live forever wait until noon. He gives the old inoculation against smallpox to anyone who sits still, and is after the last *siddhi*, the deathless body, which sets him across the road from any Immortalist who wants it first.",
       "at": {
@@ -1700,7 +1747,8 @@
       "text": "Aurangzeb holds court in the Red Fort of Shahjahanabad, the walled city his father built on the Yamuna, with the great mosque above the Chandni Chowk bazaar.",
       "people": [
        "Saadat Ali",
-       "Kesho Das"
+       "Kesho Das",
+       "Dilaram Begum"
       ]
      },
      {
@@ -3180,6 +3228,18 @@
     }
    },
    {
+    "name": "Sor Isabel de Torrellas",
+    "line": "A Paladin (Devotion) and a Physician (Surgeon), a sister of the Order of St John from its convent at Sijena in Aragon.",
+    "region": "Europe",
+    "place": "Candia",
+    "anchor": "place-europe-candia",
+    "at": {
+     "name": "Candia",
+     "modern": "Iraklio",
+     "country": "Greece"
+    }
+   },
+   {
     "name": "Don Gaspar de Rojas",
     "line": "A canon of Toledo's cathedral and keeper of the chapter's archive, who holds the list of keys to the vaults under the city and has never been told what lies at the bottom of the deepest one.",
     "region": "Europe",
@@ -3290,6 +3350,18 @@
    {
     "name": "Tendai Mhofu",
     "line": "A Mutapan artificer of the Mhofu clan, whose totem is the eland, trained outside the guild and working on Bankside in Southwark, between a glasshouse and the bear garden.",
+    "region": "Europe",
+    "place": "London",
+    "anchor": "place-europe-london",
+    "at": {
+     "name": "London",
+     "modern": "London",
+     "country": "United Kingdom"
+    }
+   },
+   {
+    "name": "Judith Ashby",
+    "line": "A Natural Philosopher (Crowner) and a Counsellor (Spymaster), and the one Fellow of the Royal Society who has never cast a spell or needed to.",
     "region": "Europe",
     "place": "London",
     "anchor": "place-europe-london",
@@ -3518,6 +3590,18 @@
    {
     "name": "Amai Rutendo Chigumba",
     "line": "Keeper of the king's granary at Sofala, who decides who eats from it and has never once asked anyone's business.",
+    "region": "Mutapa and the Indian Ocean",
+    "place": "Sofala",
+    "anchor": "place-mutapa-and-the-indian-ocean-sofala",
+    "at": {
+     "name": "Sofala",
+     "modern": "Beira",
+     "country": "Mozambique"
+    }
+   },
+   {
+    "name": "Lieven Haeck",
+    "line": "A Natural Philosopher (Experimentalist) who is becoming a Mhizha: a Leiden lens-grinder's son who stored lightning in a glass jar before anyone in Europe had published how, then sailed for Sofala to find out what Mutapa already knew.",
     "region": "Mutapa and the Indian Ocean",
     "place": "Sofala",
     "anchor": "place-mutapa-and-the-indian-ocean-sofala",
@@ -4143,6 +4227,18 @@
    {
     "name": "Kesho Das",
     "line": "A Kayastha *vakil* (a court agent) and a tiefling whose horns the fort's clerks stopped noticing years ago.",
+    "region": "India",
+    "place": "Delhi",
+    "anchor": "place-india-delhi",
+    "at": {
+     "name": "Delhi",
+     "modern": "Delhi",
+     "country": "India"
+    }
+   },
+   {
+    "name": "Dilaram Begum",
+    "line": "A Courtier (Grace) and a Danae (Binding), pari-born, of a Persian family of the hearthfolk that came to the Mughal court from Isfahan in Shah Jahan's day.",
     "region": "India",
     "place": "Delhi",
     "anchor": "place-india-delhi",
