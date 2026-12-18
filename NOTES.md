@@ -4365,3 +4365,13 @@ now compares the fonts as well. On this release the old tool listed nothing
 and the new one lists The World p. 20. Across the previous four releases its
 list matches the old one line for line. Pages: The World p. 20. Browser tests:
 853 passed.
+
+### 7.15.16 — Euphonia 0.1.18
+
+**Euphonia 0.1.18 (release-2026-12-18e): the Dare Remhizha's five branches.**
+The Mhizha Guild is arranged by discipline: five branches for the Mhizha's five
+subclasses, and each branch master sits in the Dare beside Nyarai Soko. Each
+branch's patron comes from its subclass's opening in The Classes: the king's
+gates, the garrisons, the borders and longitude, the deep mines, and for the
+Chemists the Green Salt the granary depends on. Pages: The World 167 to 166.
+Browser tests: 853 passed.
