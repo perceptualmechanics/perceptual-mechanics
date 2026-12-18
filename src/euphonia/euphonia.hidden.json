@@ -1,9 +1,9 @@
 {
  "provenance": {
   "source": "Euphonia.md",
-  "sha256": "80dce8e515505cb0593604a26cea2565204b0f3c265f72a53db1d5dd7a5e20e1",
-  "tag": "release-2026-12-18f",
-  "commit": "1193196b0e49aef984d041d87067bf348e699e2f",
+  "sha256": "b60514b27a366b96d31a71ae33278e4c68eca991efbb5e8ee7407761d908fc7f",
+  "tag": "release-2026-12-18g",
+  "commit": "fff803f0c565e2ecf32b481361a27b3f9787d3d4",
   "exporter": "class-kit/site_export.py",
   "exporter_version": 49,
   "rules": {

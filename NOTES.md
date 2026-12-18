@@ -4386,3 +4386,14 @@ the master who will prepare a student for their fated work, who may belong to
 another house. The Children also now want Mutapa's calibration, before a
 philosopher publishes it or a rival court buys it. Pages: The World 166 to
 168. Browser tests: 853 passed.
+
+### 7.15.18 — Euphonia 0.1.20
+
+**Euphonia 0.1.20 (release-2026-12-18g): Lanternhall and the Children.**
+Lanternhall's graduates are chemical physicians in Paracelsus's line, and
+Paris lifting its antimony ban in 1666 counts as the Hall's first victory over
+the faculties. A new paragraph sets Lanternhall beside the Children: who
+licenses a Physician, their shared Hermetic roots, the house for healing the
+Children never drew, and Regulus, the eighth house nobody wants. The Children
+gain a hook, The casting. Pages: The World 168 to 169. Browser tests: 853
+passed.
