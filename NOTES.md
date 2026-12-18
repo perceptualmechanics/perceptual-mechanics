@@ -4375,3 +4375,14 @@ branch's patron comes from its subclass's opening in The Classes: the king's
 gates, the garrisons, the borders and longitude, the deep mines, and for the
 Chemists the Green Salt the granary depends on. Pages: The World 167 to 166.
 Browser tests: 853 passed.
+
+### 7.15.17 — Euphonia 0.1.19
+
+**Euphonia 0.1.19 (release-2026-12-18f): schools are correspondences, not
+membership.** A house's planet has a school, but its members can be anything:
+a Pewter examiner may be an enchanter, and Crocus keeps diviners to read the
+field. The table's last column is now The planet's school. The casting finds
+the master who will prepare a student for their fated work, who may belong to
+another house. The Children also now want Mutapa's calibration, before a
+philosopher publishes it or a rival court buys it. Pages: The World 166 to
+168. Browser tests: 853 passed.
