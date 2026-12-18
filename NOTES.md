@@ -4354,3 +4354,14 @@ everyone remembers. The House of Verdigris has its own joke, Vulcan's
 marriage. Powers and Factions drops from 13 sentences opening "Every" to 11,
 under its limit of 12, so the gate's report-only count falls from 166 to 153.
 Pages: The World 168 to 167. Browser tests: 853 passed.
+
+### 7.15.15 — Euphonia 0.1.17
+
+**Euphonia 0.1.17 (release-2026-12-18d): the houses' names in bold.** The seven
+houses' table in The World bolds each house's name, as the book's other tables
+bold the name in their first column. No word changed, and that exposed a gap:
+the book's changed-pages list compared words only, so it missed the page. It
+now compares the fonts as well. On this release the old tool listed nothing
+and the new one lists The World p. 20. Across the previous four releases its
+list matches the old one line for line. Pages: The World p. 20. Browser tests:
+853 passed.
