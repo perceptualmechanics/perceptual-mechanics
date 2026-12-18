@@ -4281,3 +4281,18 @@ Player's Book says so in Magic and adds the Artificer to the core classes; The
 Classes' two Mhizha openings and its What's Different table follow. The site
 needed no code change. Pages: The Player's Book 109 to 110; two PDFs changed
 on Drive. Browser tests: 845 passed.
+
+### 7.15.10 — Euphonia 0.1.11
+
+**Euphonia 0.1.11 (release-2026-12-17e): the House of Verdigris.** The
+Children of the Emerald Tablet have artificers: the House of Verdigris,
+seated in Nuremberg, named for the green on worked brass, and played as the
+Artificer. The World gives the house its paragraph and a place among the
+Children's people; the Player's Book's Artificer says most in Europe belong to
+it, and the glossary says how to say it. The Player's Book's class lines now
+name the Artificer too, and the Danae is a bullet in its list like the others.
+The Reading's own character chooses from the classes the builder builds, not
+from the table's lines, so a class the book only names is never chosen: a unit
+test holds the pool to the builder's list. Pages: The World 163 to 166 (one
+paragraph early in Powers and Factions reflows the chapter's boxes); two PDFs
+changed on Drive. Browser tests: 845 passed.
