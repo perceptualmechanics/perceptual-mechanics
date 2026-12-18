@@ -4332,3 +4332,14 @@ not the founder's heirs, puts the bench before the book. The book's release now
 runs this site's Reading gate on its export before the tag (all 188 built).
 Pages: The World 167 to 165 (the boxes pack tighter; 426 words more), the DM's
 Book 9, the Player's Book 1. Browser tests: 853 passed.
+
+### 7.15.13 — Euphonia 0.1.15
+
+**Euphonia 0.1.15 (release-2026-12-18b): the Children, close-read.** The seven
+houses are now a table in The World: house, planet and metal, what it keeps,
+and its school. The House of Verdigris is Venus's house of the artificers and
+the enchanters both. A new paragraph, The two roads, sets the climb to *Wish*
+against the post, the patron and the king's ear. A close read of the whole
+entry fixed six things, among them masters who may be women and Nuremberg named
+once. The glossary follows. Pages: The World 165 to 168, the Player's Book 1.
+Browser tests: 853 passed.
