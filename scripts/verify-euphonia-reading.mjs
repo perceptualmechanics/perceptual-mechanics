@@ -2,7 +2,7 @@
 // file's shape, the book's rule for who is chosen, and a sheet the engine can
 // build for every person. Saving is held either way.
 import { existsSync, readFileSync } from 'node:fs';
-import { pathToFileURL } from 'node:url';
+import { fileURLToPath, pathToFileURL } from 'node:url';
 import * as engine from '../src/euphonia/euphonia.character.js';
 import { checkReading, steps, ranked, pages, why, fnv1a, answerKey, usesOf, freshPlay, act, tonight, asked } from '../src/euphonia/euphonia.reading.js';
 import { SYMBOLS } from '../src/euphonia/euphonia.reading.symbols.js';
@@ -11,11 +11,18 @@ import { landing } from '../src/euphonia/euphonia.door.js';
 import { injectEuphonia } from './euphonia-page.js';
 
 const json = url => JSON.parse(readFileSync(url, 'utf8'));
-const src = n => json(new URL(`../src/euphonia/euphonia.${n}.json`, import.meta.url));
-const EXPORT = new URL('../src/euphonia/euphonia.reading.json', import.meta.url);
+const SITE = new URL('../src/euphonia/', import.meta.url);
+const file = (dir, n) => new URL(`euphonia.${n}.json`, dir);
 const fakeStore = (start = {}) => { const m = new Map(Object.entries(start)); return { getItem: k => m.get(k) ?? null, setItem: (k, v) => m.set(k, v), removeItem: k => m.delete(k), m }; };
 
-export function verifyEuphoniaReading({ exported = existsSync(EXPORT) ? json(EXPORT) : null } = {}) {
+// `data` is a folder of the book's export. The book's release passes one it
+// hasn't shipped (--data DIR), so a build the builder refuses stops before the
+// tag, not at the site's build after it (2026-12-17: 0.1.12). The SRD is the
+// site's own, read from here either way.
+export function verifyEuphoniaReading({ data = SITE, exported = existsSync(file(data, 'reading')) ? json(file(data, 'reading')) : null } = {}) {
+  const src = n => json(file(n === 'srd' ? SITE : data, n)), candidate = data !== SITE;
+  // A candidate with no Reading in it would check nothing and pass.
+  if (candidate && !exported) return { ok: false, failures: 1, log: [`euphonia reading: ${fileURLToPath(data)} holds no euphonia.reading.json`] };
   const problems = [], fail = m => problems.push(m);
   // FNV-1a's published values, so the lot is the book's.
   if (fnv1a('') !== 0x811c9dc5 || fnv1a('a') !== 0xe40c292c || fnv1a('foobar') !== 0xbf9cf968) fail('the lot isn\'t FNV-1a');
@@ -36,14 +43,18 @@ export function verifyEuphoniaReading({ exported = existsSync(EXPORT) ? json(EXP
   }
   let people = 0;
   if (exported) {
-    const page = injectEuphonia(readFileSync(new URL('../euphonia/index.html', import.meta.url), 'utf8'));
-    const ways = [...(page.match(/<nav class="r-doors"[\s\S]*?<\/nav>/)?.[0] ?? '').matchAll(/<li><a href="#([\w-]+)">/g)].map(m => m[1]);
-    if (ways.join() !== 'games,contents,builder') fail(`the front door's ways in are ${ways.join() || 'missing'}`);
-    if (!page.includes('data-page="games"') || !page.includes('data-go="#reading"')) fail('the Reading or the adventures can\'t be reached from the panel');
-    // People open each person's level 3 build by its id.
-    const linked = [...new Set([...page.matchAll(/\?person=([\w-]+)#builder/g)].map(m => m[1]))];
-    if (!linked.length) fail('no person on the People page opens a level 3 build');
-    for (const pid of linked) if (!exported.data.roster.some(p => p.id === pid && p.build)) fail(`the People page opens "${pid}", which has no build in the Reading`);
+    // The page is built from the site's own export, so its links are held only
+    // there: a candidate's roster meets the page it will build, not this one.
+    if (!candidate) {
+      const page = injectEuphonia(readFileSync(new URL('../euphonia/index.html', import.meta.url), 'utf8'));
+      const ways = [...(page.match(/<nav class="r-doors"[\s\S]*?<\/nav>/)?.[0] ?? '').matchAll(/<li><a href="#([\w-]+)">/g)].map(m => m[1]);
+      if (ways.join() !== 'games,contents,builder') fail(`the front door's ways in are ${ways.join() || 'missing'}`);
+      if (!page.includes('data-page="games"') || !page.includes('data-go="#reading"')) fail('the Reading or the adventures can\'t be reached from the panel');
+      // People open each person's level 3 build by its id.
+      const linked = [...new Set([...page.matchAll(/\?person=([\w-]+)#builder/g)].map(m => m[1]))];
+      if (!linked.length) fail('no person on the People page opens a level 3 build');
+      for (const pid of linked) if (!exported.data.roster.some(p => p.id === pid && p.build)) fail(`the People page opens "${pid}", which has no build in the Reading`);
+    }
     const d = exported.data, rules = { regions: src('regions').data.map(r => r.name), drawn: Object.keys(SYMBOLS) };
     for (const m of checkReading(d, rules)) fail(`euphonia.reading.json: ${m}`);
     for (const id2 of Object.keys(SYMBOLS)) if (!d.symbols.some(r => r.options.some(o => o.id === id2))) fail(`the symbol "${id2}" is drawn but no round uses it`);
@@ -84,4 +95,7 @@ export function verifyEuphoniaReading({ exported = existsSync(EXPORT) ? json(EXP
   }
   return { ok: !problems.length, failures: problems.length, log: problems.length ? [`\neuphonia reading: ${problems.length} problem(s):`, ...problems.slice(0, 20).map(x => `  ${x}`)] : [`ok: the Reading ${exported ? `chooses by the book's rule and has a sheet for all ${people} people from their full builds` : 'has no export yet, so its tab stays hidden'}; saving keeps builds and play apart`] };
 }
-if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) { const r = verifyEuphoniaReading(); r.log.forEach(l => console.log(l)); process.exit(r.ok ? 0 : 1); }
+if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
+  const at = process.argv.indexOf('--data'), data = at > 0 ? pathToFileURL(`${process.argv[at + 1]}/`) : SITE;
+  const r = verifyEuphoniaReading({ data }); r.log.forEach(l => console.log(l)); process.exit(r.ok ? 0 : 1);
+}
