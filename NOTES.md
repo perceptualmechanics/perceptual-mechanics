@@ -4411,3 +4411,20 @@ and ordinal levels (31 in the books, 13 on sheets). The new level heads broke
 two readers, both fixed: the Roll20 check found no rider sheets, and seven
 coverage items changed fingerprint with no rule moved. Pages: every book
 changed; The Classes 282 to 283. Browser tests: 853 passed.
+
+### 7.15.20 — Euphonia 0.2.1
+
+**Euphonia 0.2.1 (release-2026-12-18i): the full edit of every book.** Chat's
+basket 3 rewrote prose, order and consistency in four passes, about 1,150
+lines, without changing what any rule does. Powers and Factions follows the
+Great Game tables, every faction has both Who hires and The work, and the
+book is about 750 words shorter. Pages: 669 of 814 changed; The World 169 to
+166, The Classes 283 to 281, The Player's Book 110 to 111. **The builder
+follows the book on class gear.** The exporter used to hold back Orna's
+Sister because its text carried a bracketed placeholder. Without the
+brackets it reached the builder, which gave this Artifact to every Danae at
+17–20, because all class gear arrived in the table's last row. The book's
+rule is one rarity step early, and that row tops out at Very Rare, so no row
+gives an Artifact. The clause is gone, and Orna's Sister is the DM's to
+give. Its attack now reads the book's "its damage is Force damage" instead
+of the staff's Bludgeoning. Browser tests: 853 passed.

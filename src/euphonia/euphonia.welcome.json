@@ -1,9 +1,9 @@
 {
  "provenance": {
   "source": "Euphonia.md",
-  "sha256": "444ddd2d0d0619623026a7ae8e7dd4a42286f7d9e02977b45f58997ee0bb8404",
-  "tag": "release-2026-12-18h",
-  "commit": "e992318c14640780dadf9cb9754ddd305427c859",
+  "sha256": "145ee2409e2cf269f8791f274db11d55717198c3e3e3932e0fc5079ec91f617c",
+  "tag": "release-2026-12-18i",
+  "commit": "3e145241e7a18287a135f1f8d10467299f7e5903",
   "exporter": "class-kit/site_export.py",
   "exporter_version": 49,
   "rules": {
@@ -44,9 +44,9 @@
    "You are an exceptional person in a dynamic and changing world. A counsellor in the royal courts of Europe. An artificer plying their trade on the Monsoon Road on the Indian Ocean. A practitioner of healing magics in the halls of Constantinople. A weary Andean priest repelling a mercenary and Spanish raid on your home. A New England experimenter trying not to blow up his home (again). A hunter fighting sea monsters in the South Pacific. A disgraced alchemist breaking into a tomb in Beijing.",
    "Your talents, be they martial, magical or mental, set you apart and make you coveted by any number of powers and factions. Most adventurers end up bossing kings around. What if you work for those kings? What if you're opposed to them? Will you work for the common good? Will you try and walk the halls of power? Are you in it for the money? Or are there darker forces at work through you? Whatever your motivation, you are a power in a world at the crossroads of everything. What will you do with your power?"
   ],
-  "building": "**Building on Euphonia.** What the books only sketch is open for anyone to build on. The brief for developers, and what each chapter leaves open, is *The Developer's Bible*. These books are scaffolding: they set the frame and mark where the real thing will be built, and the prose is written to be replaced, best of all by writers who know a region from the inside.",
+  "building": "**Building on Euphonia.** What the books only sketch is open for anyone to build on. *The Developer's Bible* holds the brief for developers and what each chapter leaves open. These books are scaffolding: they set the frame and mark where the real thing will be built, and the prose is written to be replaced, best of all by writers who know a region from the inside.",
   "moment": {
-   "text": "**The lamp in the kitchen.** In Vienna a lamp that lights itself is a countess's toy, until she tires of it and it goes downstairs: Regina Mayrhofer, cook to a countess on the Herrengasse, works late under one now and swears by it. It dims a little every month, and the polite foreign tinker who comes to set it right asks a great many friendly questions about the house. What the ministries have just worked out about that lamp is the Mark of 1668 (The World in 1668, The Mark: 1668). What the tinker does with his questions is the Mutapan Agent background, in Characters.",
+   "text": "**The lamp in the kitchen.** In Vienna a lamp that lights itself is a countess's toy until she tires of it, and then it goes downstairs. Regina Mayrhofer, cook to a countess on the Herrengasse, works late under one now and swears by it. It dims a little every month, and the polite foreign tinker who comes to set it right asks a great many friendly questions about the house. What the ministries have just worked out about that lamp is the Mark of 1668 (The World in 1668, The Mark: 1668). What the tinker does with his questions is the Mutapan Agent background, in Characters.",
    "where": "The Player's Book, Life in 1668, The Day"
   },
   "where": "The Player's Book, Welcome to Euphonia"

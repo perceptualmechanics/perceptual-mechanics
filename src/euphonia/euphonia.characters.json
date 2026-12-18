@@ -1,9 +1,9 @@
 {
  "provenance": {
   "source": "Euphonia.md",
-  "sha256": "444ddd2d0d0619623026a7ae8e7dd4a42286f7d9e02977b45f58997ee0bb8404",
-  "tag": "release-2026-12-18h",
-  "commit": "e992318c14640780dadf9cb9754ddd305427c859",
+  "sha256": "145ee2409e2cf269f8791f274db11d55717198c3e3e3932e0fc5079ec91f617c",
+  "tag": "release-2026-12-18i",
+  "commit": "3e145241e7a18287a135f1f8d10467299f7e5903",
   "exporter": "class-kit/site_export.py",
   "exporter_version": 49,
   "rules": {
@@ -102,7 +102,7 @@
     ],
     "tool": "Herbalism Kit",
     "equipment": "Choose A or B: (A) Herbalism Kit, Healer's Kit, Quarterstaff, Book (charms and receipts), Traveler's Clothes, 10 Candles, Pouch, 12 GP; or (B) 50 GP",
-    "about": "From the back room of a family business you healed, found lost things and charmed warts and cattle, because somebody had to. England calls your kind cunning folk, New Spain says *curandero* and Kongo says *nganga*. Many of your kind read, and you do. In England the law has let unlicensed herb-knowers treat external complaints since 1542. Your magic is Lanternhall's, without its protection: when a healer tells a court her skill came from the fairies, the court writes down the Devil. Your clients live at the edge, so you know the border too (the Hidden Domain, in *Life on the Border*). Druids, Clerics and Physicians who skipped the hospital come from here, and the Physician's Hedge Witch is the model.",
+    "about": "From the back room of a family business you healed, found lost things and charmed warts and cattle, because somebody had to. England calls your kind cunning folk, New Spain says *curandero* and Kongo says *nganga*. Many of your kind read, and you do. Your magic is Lanternhall's, without its protection. In England the law has let unlicensed herb-knowers treat external complaints since 1542, but when a healer tells a court her skill came from the fairies, the court writes down the Devil. Your clients live at the edge, so you know the border too (the Hidden Domain, in *Life on the Border*). Druids, Clerics and Physicians who skipped the hospital come from here, and the Physician's Hedge Witch is the model.",
     "door": "Your network knows who's safe and who's informing in any district, and hides its own.",
     "debt": "You practiced for years without a license, and someone can prove it."
    },
@@ -144,7 +144,7 @@
     ],
     "tool": "Tinker's Tools",
     "equipment": "Choose A or B: (A) Tinker's Tools; or (B) 50 GP",
-    "about": "You work abroad for Mutapa, under the cover it gives its people. A Mhizha taught you to retune curiosities (Mutapan Curiosities, below), and Mutapan lamps in Viennese drawing rooms drift, so a quiet technician with Tinker's Tools enters any great house in Europe and is thanked for it. What you carry home is what you saw. Mutapa's spymaster is brilliant and badly resourced, and her service runs on people like you. You may be a Shona clerk of the House of the Bird, Mutapa's bank; a Khoekhoe go-between from Hoerikwaggo, Mutapa's town under Table Mountain; a diamond buyer at Golconda who asks very quietly after the blue stones, its rarest diamonds; or a foreigner recruited at Sofala. You may be loyal, bought or both. Mhizha, Counsellors and Rogues come this way.",
+    "about": "You work abroad for Mutapa, under the cover it gives its people. A Mhizha taught you to retune curiosities (Mutapan Curiosities, below). Mutapan lamps in Viennese drawing rooms drift, so a quiet technician with Tinker's Tools enters any great house in Europe and is thanked for it. What you carry home is what you saw. Mutapa's spymaster is brilliant and badly resourced, and her service runs on people like you. You may be a Shona clerk of the House of the Bird, Mutapa's bank; a Khoekhoe go-between from Hoerikwaggo, Mutapa's town under Table Mountain; a diamond buyer at Golconda who asks very quietly after the blue stones, its rarest diamonds; or a foreigner recruited at Sofala. You may be loyal, bought or both. Mhizha, Counsellors and Rogues come this way.",
     "door": "Any house that owns a curiosity lets you in to retune it, and thanks you.",
     "debt": "Mutapa's spymaster expects a report."
    },
@@ -216,7 +216,7 @@
     ],
     "tool": "Choose one kind of Musical Instrument",
     "equipment": "Choose A or B: (A) Musical Instrument (same as above), Traveler's Clothes, Bedroll, Tinderbox, Pouch, 34 GP; or (B) 50 GP",
-    "about": "The Hidden took you, and you came home. Maybe you were a child and they left something in your cradle. Maybe you followed music into a hill on your way back from market. You remember a feast, a dance that lasted a night and a road that kept turning back, and none of it in order. Home had moved on without you: a week, a year or a hundred, and the people who mourned you are older, or dead, or sure you're not you. You came back with a tune nobody taught you, a knack for hedge-magic and the habit of looking for the way out of every room. Whether you carry a piece of the Hidden is settled by your class (*Life on the Border*, Introduction); a Rogue taken as a child may simply be quick and strange. Your country's word for the taken is in *The World*, The State of the World. Danae, Hidden Bards and Warlocks of the Dreamlord (the Hidden Realm itself, as a patron) come back this way (all in *Life on the Border*), and so does the Rogue with quick hands and no account of the years.",
+    "about": "The Hidden took you, and you came home. Maybe you were a child and they left something in your cradle. Maybe you followed music into a hill on your way back from market. You remember a feast, a dance that lasted a night and a road that kept turning back, and none of it in order. Home had moved on without you: a week, a year or a hundred, and the people who mourned you are older, or dead, or sure you're not you. You came back with a tune nobody taught you, a knack for hedge-magic and the habit of looking for the way out of every room. Whether you carry a piece of the Hidden is settled by your class (*Life on the Border*, Introduction). Your country's word for the taken is in *The World*, The State of the World. Danae, Hidden Bards and Warlocks of the Dreamlord, whose patron is the Hidden Realm itself, come back this way (all in *Life on the Border*). So does the Rogue taken as a child, with quick hands, no account of the years and perhaps nothing more of the Hidden than that: some are simply quick and strange.",
     "door": "The Hidden of one court know you by sight, and will parley with you where they'd raid anyone else.",
     "debt": "Something there still wants you back."
    },
@@ -234,7 +234,7 @@
     ],
     "tool": "Choose one kind of Gaming Set",
     "equipment": "Choose A or B: (A) Gaming Set (same as above), Fine Clothes, Perfume, Mirror, Dagger, Chest, Lock, 7 GP; or (B) 50 GP",
-    "about": "You were born into a house that holds rank: a Castilian grandee's or a Rajput chief's title and land, one of the titled houses of Benin City or a noble house of Kongo, a chiefly line on Tongatapu whose gifts reach Samoa and Fiji, or a Haudenosaunee lineage that holds one of the League's titles, whose clan mother chooses who carries it. Rank in 1668 is a set of duties as much as a privilege: you were raised to host, to judge, to give the gift that binds and to remember what every other house owes yours. Courtiers, Paladins, Fighters and Counsellors come from these houses, and so do the Clerics a family gives to its church, mosque or temple.",
+    "about": "You were born into a house that holds rank: a Castilian grandee's or a Rajput chief's title and land, one of the titled houses of Benin City or a noble house of Kongo, or a chiefly line on Tongatapu whose gifts reach Samoa and Fiji. It may be a Haudenosaunee lineage that holds one of the League's titles; the lineage's clan mother chooses who carries it. Rank in 1668 is a set of duties as much as a privilege: you were raised to host, to judge, to give the gift that binds and to remember what every other house owes yours. Courtiers, Paladins, Fighters and Counsellors come from these houses, and so do the Clerics a family gives to its church, mosque or temple.",
     "door": "Any house of your rank receives you as a guest, and its head will hear what you came to say.",
     "debt": "Your family expects you to win back what it has lost, and a rival house is waiting for you to fail."
    },
@@ -288,7 +288,7 @@
     ],
     "tool": "Choose one kind of Musical Instrument",
     "equipment": "Choose A or B: (A) Musical Instrument (same as above), Costume, Mirror, Traveler's Clothes, Bedroll, Tinderbox, Pouch, 24 GP; or (B) 50 GP",
-    "about": "You perform for a living: songs at weddings, stories in a coffeehouse, tumbling in a square, the mbira at an all-night bira where the ancestors are called, hula for a chief on Hawaiʻi, a Kazakh akyn's sung contest at the autumn pasture. In Venice the mountebanks of the Piazza San Marco sell cures between their acts, and gave Europe the word *charlatan*. Women perform everywhere, and since 1660 they have acted on London's stage as well as on those of Paris and Venice. Music is also the oldest road to the Hidden: the best players get asked to play for them, and some come back. Bards, Courtiers of the College of Verse, Warlocks whose patron heard them play, Danae who learned to cross roofs in front of a crowd and Barbarians who dance before they fight come from here.",
+    "about": "You perform for a living: songs at weddings, stories in a coffeehouse, tumbling in a square, the mbira at an all-night bira where the ancestors are called, hula for a chief on Hawaiʻi, a Kazakh akyn's sung contest at the autumn pasture. In Venice the mountebanks of the Piazza San Marco sell cures between their acts, and gave Europe the word *charlatan*. Women perform everywhere, and since 1660 they have acted on London's stage as well as on those of Paris and Venice. Music is also the oldest road to the Hidden: the best players get asked to play for them, and some come back. From here come Bards, Courtiers of the College of Verse, Warlocks whose patron heard them play, Danae who learned to cross roofs in front of a crowd and Barbarians who dance before they fight.",
     "door": "Any fair, festival or great hall makes room for you, and the other performers there share their news and their supper.",
     "debt": "The troupe, the patron or the teacher who made you wants a share of everything you earn."
    },
@@ -306,7 +306,7 @@
     ],
     "tool": "Calligrapher's Supplies",
     "equipment": "Choose A or B: (A) Calligrapher's Supplies, Fine Clothes (your house's livery), Lock, Dagger, 10 sheets of Paper, Lamp, Pouch, 10 GP; or (B) 50 GP",
-    "about": "You served a house (a court, a temple, a city's council, a merchant family or a lord's household) as its secretary, its steward or the guard at its gate. The powers of 1668 run on people like you: the Ottoman chancery's scribes, a Chinese magistrate's clerks, the secretaries of Venice's Council of Ten, the khipukamayuq who keep the Inca state's accounts in knotted cords, the palace servants who carry the Alaafin's word through Oyo. You know where a house keeps its papers and who reads its post before it does. A license is a paper too, and you know which drawer it's in. Counsellors come from here more than from anywhere (the Spymaster, the Majordomo and the Marshal), and so do Wizards who began as copyists and Revelators who served a court of justice.",
+    "about": "You served a house (a court, a temple, a city's council, a merchant family or a lord's household) as its secretary, its steward or the guard at its gate. The powers of 1668 run on people like you: the Ottoman chancery's scribes, a Chinese magistrate's clerks, the secretaries of Venice's Council of Ten, the khipukamayuq who keep the Inca state's accounts in knotted cords, the palace servants who carry the Alaafin's word through Oyo. You know where a house keeps its papers and who reads its post before it does. A license is a paper too, and you know which drawer it's in. More Counsellors come from here than from anywhere else (the Spymaster, the Majordomo and the Marshal above all), and so do Wizards who began as copyists and Revelators who served a court of justice.",
     "door": "Any great household lets you in by the servants' door, and its people tell you who is rising and who is falling.",
     "debt": "The house you served expects your silence, and someone else will pay well to break it."
    },
@@ -342,7 +342,7 @@
     ],
     "tool": "Carpenter's Tools",
     "equipment": "Choose A or B: (A) Carpenter's Tools, Sickle, Shovel, Iron Pot, Traveler's Clothes, Blanket, Rope, Pouch, 33 GP; or (B) 50 GP",
-    "about": "Most people in 1668 farm, herd or fish, and you are one of them. You may have grown yams on Pohnpei, rice on Formosa's east coast, millet on Mutapa's plateau, maize and beans in the fields of a Haudenosaunee town, which belong to its women, or wheat on the Dnieper for a lord who never saw it. Your day starts before light, which is why nothing in a camp gets past you, and you know which field the village leaves for the Hidden and what to set on the step on the open nights. A bad harvest is a war, a tax or a curse, and you've lived through all three. Druids and Clerics of the harvest come from here, and so do Barbarians and Fighters who left the farm for a war and the Counsellor who runs a household's granary as if it were a kingdom.",
+    "about": "Most people in 1668 farm, herd or fish, and you are one of them. You may have grown yams on Pohnpei, rice on Formosa's east coast, millet on Mutapa's plateau, maize and beans in a Haudenosaunee town (where the fields belong to the women) or wheat on the Dnieper for a lord who never saw it. Your day starts before light, which is why nothing in a camp gets past you, and you know which field the village leaves for the Hidden and what to set on the step on the open nights. A bad harvest is a war, a tax or a curse, and you've lived through all three. Druids and Clerics of the harvest come from here, and so do the Counsellor who runs a household's granary as if it were a kingdom and the Barbarians and Fighters who left the farm for a war.",
     "door": "Any farming village takes you in for a day's work, and tells you what the landlord and the Hidden have been doing.",
     "debt": "Your family's land is owed to someone (a landlord, a lord, a temple or a moneylender), and the rent is due."
    }
@@ -596,7 +596,7 @@
   },
   "gaming_sets": {
    "where": "The Player's Book, Characters, Games of 1668",
-   "text": "A Gaming Set is one kind of game. Wherever a rule gives you a Gaming Set of your choice, any game below is a kind you can choose. A set costs and weighs what the core rules' set in the As column does. The core rules' dice and playing cards are here as they are; their dragonchess is chess, and their three-dragon ante is any game played with a deck of playing cards. A game's other names (Also) are the same kind: a sheet can call a seed board *ayò* or *bao*.",
+   "text": "A Gaming Set is one kind of game. Wherever a rule gives you a Gaming Set of your choice, any game below is a kind you can choose. A set costs and weighs the same as the core rules' set named in its As column. The core rules' dice and playing cards are here as they are; their dragonchess is chess, and their three-dragon ante is any game played with a deck of playing cards. A game's other names (Also) are the same kind: a sheet can call a seed board *ayò* or *bao*.",
    "kinds": [
     {
      "name": "Dice",

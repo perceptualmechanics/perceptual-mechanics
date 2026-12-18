@@ -527,6 +527,9 @@ const ITEM_SAVES = /you have a \+(\d+) bonus to saving throws/;
 const ITEM_WIELDED = /It can be wielded as a magic (\w+)/;
 const ITEM_WEAPON = /(?:grants|You have|You gain) a \+(\d+) bonus to attack (?:rolls )?and damage rolls made with (?:it|this magic weapon)/;
 const ITEM_WEAPON_RATED = /bonus to attack and damage rolls made with this magic weapon, determined by its rarity/;
+// A magic weapon whose damage is its own type ("…made with this magic weapon,
+// and its damage is Force damage": Orna's Sister).
+const ITEM_WEAPON_TYPE = /made with this magic weapon, and its damage is (\w+) damage/;
 const ITEM_CASTING = /(?:a \+(\d+) bonus|a bonus(?:, determined by the item[’']s rarity,)?) to (?:spell attack rolls and to the saving throw DCs|the attack rolls and saving throw DCs|attack rolls with [^.]+?, and to the spell attack rolls and spell save DCs) of your (\w+) spells/;
 const ITEM_CASTING_ANY = /a \+(\d+) bonus to spell attack rolls\b(?! and)/;
 const ITEM_CASTING_BOTH = /Your spell save DC and spell attack (?:bonus|modifier) each increase by (\d+)/;
@@ -1698,10 +1701,11 @@ export function character(book, state) {
   // that subclass, a family's only for a subclass it has a member for. Each
   // comes a rarity ahead of the table, as The Classes rules (a Very Rare
   // Bonesaw at 11–16, where the table first gives Rare; the Legendary coat at
-  // 17–20), in the rarest it comes in by then, and all of it in the table's
-  // last row; a Shield only for one with Shield training, and none a
-  // subclass goes without.
-  const gearArrives = r => higher && (higher === book.higherLevelEquipment.at(-1) || RARITIES.indexOf(r) <= RARITIES.indexOf(higher.magic.at(-1)?.rarity) + book.classGear.ahead);
+  // 17–20), in the rarest it comes in by then; a Shield only for one with
+  // Shield training, and none a subclass goes without. No row gives an
+  // Artifact a step early, so a class's Artifact (the Danae's Orna's Sister)
+  // is the DM's to give.
+  const gearArrives = r => higher && RARITIES.indexOf(r) <= RARITIES.indexOf(higher.magic.at(-1)?.rarity) + book.classGear.ahead;
   const ownGear = i => i.place.class_name && has(i.place.class_name);
   const classGear = () => book.items.filter(i => i.magical && !i.story && ownGear(i) && usable(i) && !taken.has(i.name)
     && (!i.place.subclass || i.place.subclass === subclassOf(i.place.class_name)) && (!i.members.length || memberFor(i))
@@ -1779,7 +1783,8 @@ export function character(book, state) {
     const w = base && (book.weapons ?? []).find(x => x.name === base);
     if (!w) return [];
     const n = +(said(i, ITEM_WEAPON)?.[1] ?? (ITEM_WEAPON_RATED.test(i.text) ? i.rated : 0));
-    return [{ name: i.name, w, n }];
+    const type = said(i, ITEM_WEAPON_TYPE)?.[1];
+    return [{ name: i.name, w, n, type: book.damageTypes.includes(type) ? type : null }];
   });
   // Spell attacks and DCs, by class ("of your Revelator spells") or every
   // class's ("a +2 bonus to spell attack rolls").
@@ -2110,7 +2115,8 @@ export function character(book, state) {
     const options = fists && w === UNARMED ? [fists.m[3]] : [[base], hasProperty(w, 'Finesse') ? rules.finesse : [], ...swaps.filter(x => covers(x.phrase, w, x.f)).map(x => [x.ability])].flat();
     const ability = options.reduce((best, a) => (mod[a] > mod[best] ? a : best));
     const proficient = w === UNARMED || proficientWeapons.some(p => p.name === w.name);
-    const [, die, type] = w === UNARMED ? [null, null, fists ? fists.m[1] : rules.unarmed.type] : w.damage.match(/^(\S+) (\w+)$/);
+    const [, die, own] = w === UNARMED ? [null, null, fists ? fists.m[1] : rules.unarmed.type] : w.damage.match(/^(\S+) (\w+)$/);
+    const type = magic?.type ?? own;
     const bigger = ownDice.filter(x => covers(x.phrase, w, x.f)).map(x => x.die).find(d => average(d) > average(die ?? 0));
     const roll = bigger ?? die, flat = w === UNARMED && !bigger ? (fists ? +fists.m[2] : rules.unarmed.base) + mod[ability] : null;
     const versatile = w.properties.find(p => p.startsWith('Versatile'))?.match(/\((\d+d\d+)\)/)?.[1];

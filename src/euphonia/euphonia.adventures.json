@@ -1,9 +1,9 @@
 {
  "provenance": {
   "source": "Euphonia.md",
-  "sha256": "444ddd2d0d0619623026a7ae8e7dd4a42286f7d9e02977b45f58997ee0bb8404",
-  "tag": "release-2026-12-18h",
-  "commit": "e992318c14640780dadf9cb9754ddd305427c859",
+  "sha256": "145ee2409e2cf269f8791f274db11d55717198c3e3e3932e0fc5079ec91f617c",
+  "tag": "release-2026-12-18i",
+  "commit": "3e145241e7a18287a135f1f8d10467299f7e5903",
   "exporter": "class-kit/site_export.py",
   "exporter_version": 49,
   "rules": {
@@ -77,7 +77,7 @@
    "kind": "Court intrigue",
    "where": "The courts of Europe, and Edirne, Isfahan and Delhi",
    "read_with": "Powers and Factions; Europe; *The Classes*, Courtier",
-   "summary": "**The pitch.** In the Great Game a crew works for a spymaster from the back stair; in the Season the characters walk in by the front door. They are the favorites, envoys, wits and duelists of the courts, and the prize is the room. It is spring 1668. The ministries of magic have run the numbers on Mutapa's platinum and found themselves behind, and they will reward anyone who helps them catch up. All the courts license magic, so a license is a favor, and a favor is leverage. The minister who can enter a name in the register can strike it out again. The season moves from capital to capital, and the party moves with it. Underneath are the 2024 rules a table already knows, and one line on the sheet.",
+   "summary": "**The pitch.** In the Great Game a crew works for a spymaster from the back stair; in the Season the characters walk in by the front door. They are the favorites, envoys, wits and duelists of the courts, and the prize is the room. It is 1668. The ministries of magic have run the numbers on Mutapa's platinum and found themselves behind, and they will reward anyone who helps them catch up. All the courts license magic, so a license is a favor, and a favor is leverage. The minister who can enter a name in the register can strike it out again. The season moves from capital to capital, and the party moves with it. Underneath are the 2024 rules a table already knows, and one line on the sheet.",
    "ready": "",
    "hooks": [
     "Geneviève de Lanthenay has entered a character's license, and the clerk who wrote it in was arrested the next morning for taking bribes. The ministry means to check each license he entered.",
@@ -134,7 +134,7 @@
    "kind": "War",
    "where": "The Andes and the Chocó",
    "read_with": "The Americas",
-   "summary": "**The pitch.** The conquest never finished. A century after the huacas, the Andes' holy beings, rose, the Sapa Inca rules from Cusco again, Spain holds the coast and the silver mountain; the line between them runs across the roof of the world. This is the war the rest of the world is about to join: whoever breaks the Andean siege, or robs Spain while it's pinned, decides who gets the metals that are turning the balance of magic. The war has three sides: the Inca, the Spanish and the people profiting off both. At stake are silver, mercury, guano, cinchona, the platina in the Chocó's rivers and the huacas that rose. It's the grittiest of the seven games: the party is Andeans defending their home, or amoral soldiers of fortune in the *Wages of Fear* vein. The Inca aren't simply the good side. Their state was itself an empire built on conquest, and the Cañari and Chachapoya fought beside Spain against it.",
+   "summary": "**The pitch.** The conquest never finished. A century ago the huacas, the Andes' holy beings, rose. Now the Sapa Inca rules from Cusco again, Spain holds the coast and the silver mountain, and the line between them runs across the roof of the world. This is the war the rest of the world is about to join: whoever breaks the Andean siege, or robs Spain while it's pinned, decides who gets the metals that are turning the balance of magic. The war has three sides: the Inca, the Spanish and the people profiting off both. At stake are silver, mercury, guano, cinchona, the platina in the Chocó's rivers and the huacas that rose. It's the grittiest of the seven games: the party is Andeans defending their home, or amoral soldiers of fortune in the *Wages of Fear* vein. The Inca aren't simply the good side. Their state was itself an empire built on conquest, and the Cañari and Chachapoya fought beside Spain against it.",
    "ready": "",
    "hooks": [
     "The keepers of Pariacaca say the mountain will close the pass to Spain for a season, if someone brings back what the extirpators carried off to Lima.",
@@ -154,7 +154,7 @@
    "kind": "Voyage",
    "where": "The Indian Ocean, from the Cape to Macau and out into the Pacific",
    "read_with": "Mutapa and the Indian Ocean; Powers and Factions, Mutapa's Institutions",
-   "summary": "**The pitch.** The players are traders: a ship, a cargo and a living to make on the monsoon winds. The game is the voyage, the ports, the deals and what a cargo is worth two harbors on. The Indian Ocean in 1668 is the world's busiest sea, and no one owns it. The Portuguese hold forts and are losing them, Oman's fleets are taking them, the Dutch hold the spice islands and search every hold in the straits, the Gujarati houses finance half the trade by *hundi*, and Mutapa holds the gold port at Sofala and the harbor at the Cape. A ship out of Sofala can carry what every port wants and no one else can make: Mutapan curiosities under the guild's stamp, legal in every harbor that honors the Bird's paper. The campaign's question arrives the first time someone offers the party more for the same cargo without the stamp.",
+   "summary": "**The pitch.** The players are traders: a ship, a cargo and a living to make on the monsoon winds. The game is the voyage, the ports, the deals and what a cargo is worth two harbors on. The Indian Ocean in 1668 is the world's busiest sea, and no one owns it. The Portuguese hold forts and are losing them to Oman's fleets. The Dutch hold the spice islands and search every hold in the straits. The Gujarati houses finance half the trade by *hundi*, and Mutapa holds the gold port at Sofala and the harbor at the Cape. A ship out of Sofala can carry what every port wants and no one else can make: Mutapan curiosities under the guild's stamp, legal in every harbor that honors the Bird's paper. The campaign's question arrives the first time someone offers the party more for the same cargo without the stamp.",
    "ready": "",
    "hooks": [
     "A Surat shroff will honor the party's letter on the Bird only if they carry a sealed *hundi* to Mocha and bring back the answer before the coast closes.",
