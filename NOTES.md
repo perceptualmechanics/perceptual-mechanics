@@ -4397,3 +4397,17 @@ licenses a Physician, their shared Hermetic roots, the house for healing the
 Children never drew, and Regulus, the eighth house nobody wants. The Children
 gain a hook, The casting. Pages: The World 168 to 169. Browser tests: 853
 passed.
+
+### 7.15.19 — Euphonia 0.2.0
+
+**Euphonia 0.2.0 (release-2026-12-18h): the pre-0.2 tidy.** Ten readers went
+through every book; 77 of their 97 findings went in: repeats cut, pointers
+fixed, glossaries in order, platinum's Mutapa name (*ndarama chena*), and
+levels written as the 2024 rules write them, "Level 3" for "3rd". The class
+sheets follow: all 745 spell-list labels on 343 sheets read "Level 1." and a
+sheet check refuses an ordinal label. Three guards came with it, each seen
+failing on 0.1.20: glossary order (4 flags), a lowercase "Mhizha guild" (3)
+and ordinal levels (31 in the books, 13 on sheets). The new level heads broke
+two readers, both fixed: the Roll20 check found no rider sheets, and seven
+coverage items changed fingerprint with no rule moved. Pages: every book
+changed; The Classes 282 to 283. Browser tests: 853 passed.

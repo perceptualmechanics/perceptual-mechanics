@@ -1,9 +1,9 @@
 {
  "provenance": {
   "source": "Euphonia.md",
-  "sha256": "b60514b27a366b96d31a71ae33278e4c68eca991efbb5e8ee7407761d908fc7f",
-  "tag": "release-2026-12-18g",
-  "commit": "fff803f0c565e2ecf32b481361a27b3f9787d3d4",
+  "sha256": "444ddd2d0d0619623026a7ae8e7dd4a42286f7d9e02977b45f58997ee0bb8404",
+  "tag": "release-2026-12-18h",
+  "commit": "e992318c14640780dadf9cb9754ddd305427c859",
   "exporter": "class-kit/site_export.py",
   "exporter_version": 49,
   "rules": {
@@ -226,7 +226,7 @@
      },
      {
       "name": "Vitus Perennius",
-      "text": "Lanternhall's elf, Attending Physician and Chair of Vital Studies. Vitus Perennius is the Latin name he took when the Font opened in him, two centuries ago, as Basel's scholars took Latin names; the name he was born to is in Basel's register, and he doesn't answer to it. He is on rounds on the Long Ward at the sixth bell, or in his office above the Library of Cases at any hour; he doesn't leave the Hall. His fight is to get his graduates licensed in the countries they go home to; any Physician party has his backing, and every licensing office in Europe has his letters.",
+      "text": "Lanternhall's elf, Attending Physician and Chair of Vital Studies. Vitus Perennius is the Latin name he took when the Font opened in him, two centuries ago, as Basel's scholars took Latin names; the name he gave when he came to Basel is in its register, and he doesn't answer to it. He is on rounds on the Long Ward at the sixth bell, or in his office above the Library of Cases at any hour; he doesn't leave the Hall. His fight is to get his graduates licensed in the countries they go home to; any Physician party has his backing, and every licensing office in Europe has his letters.",
       "at": {
        "name": "Lanternhall",
        "modern": "Basel",
@@ -710,7 +710,7 @@
      },
      {
       "name": "Tsitsi",
-      "text": "The go-between at Hoerikwaggo, a Khoekhoe woman of twenty-five raised in the harbor town. When a ship comes in she is on the harbor steps, translating for everyone at once, every word exact except, now and then, one. The town calls her Tsitsi, Shona for mercy; her own name she keeps to herself, and what she wants is her people's grazing, cattle and terms kept, whatever flag is in the bay. None of the parties who think they own her does; she has bought shipwrecked Dutch sailors back from her own people and a Khoekhoe herder out of a Dutch ship's hold, and charged neither side. The San who come down from the mountains to trade ostrich-shell beads and honey deal through her and no one else. In our history the go-between at the Cape was Krotoa, who lost her husband in 1668 and her place the year after.",
+      "text": "The go-between at Hoerikwaggo, a Khoekhoe woman of twenty-five raised in the harbor town. When a ship comes in she is on the harbor steps, translating for everyone at once, every word exact except, now and then, one. The town calls her Tsitsi, Shona for mercy; her own name she keeps to herself, and what she wants is her people's grazing, cattle and terms kept, whatever flag is in the bay. None of the parties who think they own her really does; she has bought shipwrecked Dutch sailors back from her own people and a Khoekhoe herder out of a Dutch ship's hold, and charged neither side. The San who come down from the mountains to trade ostrich-shell beads and honey deal through her and no one else. In our history the go-between at the Cape was Krotoa, who lost her husband in 1668 and her place the year after.",
       "at": {
        "name": "Hoerikwaggo",
        "modern": "Cape Town",
@@ -743,7 +743,7 @@
      },
      {
       "name": "Rumbidzai Mapfumo",
-      "text": "A sorter at a shaft head on the Great Dyke, from Manyika in the eastern highlands, who came down with her chiefdom's gangs eleven years ago and has come back every dry season since, for the guild's cloth. At dawn she counts the white-bronze tools out to the diggers and at dusk counts them in, and nobody leaves the shaft head with a grain she hasn't weighed. An earth elemental-blood, she can tell good ore from poor by its weight in her palm and leads the diggers' work songs. She wants Manyika's gangs paid in cloth like the families who come of their own will, and has started saying so where the guild's clerks can hear. Anyone after the platinum runners ends up asking her.",
+      "text": "A sorter at a shaft head on the Great Dyke, from Manyika in the eastern highlands, who came down with her chiefdom's gangs eleven years ago and has come back every dry season since, kept on as a sorter at the guild's wage in cloth. At dawn she counts the white-bronze tools out to the diggers and at dusk counts them in, and nobody leaves the shaft head with a grain she hasn't weighed. An earth elemental-blood (an earth elemental's descendant), she can tell good ore from poor by its weight in her palm and leads the diggers' work songs. She wants Manyika's gangs paid in cloth like the families who come of their own will, and has started saying so where the guild's clerks can hear. Anyone after the platinum runners ends up asking her.",
       "at": {
        "name": "the Great Dyke",
        "modern": "Kadoma",
@@ -776,7 +776,7 @@
      },
      {
       "name": "Rashid bin Khamis al-Ghafiri",
-      "text": "A Muscat dhow captain with the storm in his blood, an air elemental-blood (an air elemental's descendant) on his mother's side, who learned to tie winds into cord from his mother's father on the Batinah coast. Muscat's Ibadi scholars call it the blowing on knots the Qur'an warns against (Sura al-Falaq), which is why he sells on the Swahili quays. When the northeast monsoon brings the dhows in, he works every quay from Pate to Kilwa, selling fair winds by the knot to captains who swear they don't need them. A knot is a length of cord he has tied a wind into; untied aboard, it gives the ship a fair wind, at full sail whatever the weather, until he next sleeps. He asks 100 GP a knot and sells a ship one knot a voyage, never two: two winds in one sail fight. He wants to keep carrying dates and Gulf horses instead of guns for as long as the imam, Sultan bin Saif, lets him, and the imam's officers have started asking about his hold. A crew may hire him for a run that can't wait for the wind, or find he has sold the same wind to the ship it is racing.",
+      "text": "A Muscat dhow captain with the storm in his blood, an air elemental-blood on his mother's side, who learned to tie winds into cord from his mother's father on the Batinah coast. Muscat's Ibadi scholars call it the blowing on knots the Qur'an warns against (Sura al-Falaq), which is why he sells on the Swahili quays. When the northeast monsoon brings the dhows in, he works every quay from Pate to Kilwa, selling fair winds by the knot to captains who swear they don't need them. A knot is a length of cord he has tied a wind into; untied aboard, it gives the ship a fair wind, at full sail whatever the weather, until he next sleeps. He asks 100 GP a knot and sells a ship one knot a voyage, never two: two winds in one sail fight. He wants to keep carrying dates and Gulf horses instead of guns for as long as the imam, Sultan bin Saif, lets him, and the imam's officers have started asking about his hold. A crew may hire him for a run that can't wait for the wind, or find he has sold the same wind to the ship it is racing.",
       "at": {
        "name": "Muscat",
        "modern": "Muscat",
@@ -1973,7 +1973,7 @@
      },
      {
       "name": "Daeng Calla",
-      "text": "A Makassarese halfling smuggler with a share in a padewakang, who moves Mutapan curiosities without a ministry stamp and carries letters out through the lines at Somba Opu, smiling at a Dutch boarding officer and telling him the long crate is rattan. Her Mutapan lamps drift out of true every month, and she wants someone with Mutapan training aboard. No one is sold off her deck, to the Company or to anyone else, and she has put a buyer over the side for asking. Her grandmother says the family came from the *orang bunian*, and she says that explains the hiding and nothing else. The last sortie (see Hooks) needs her boat.",
+      "text": "A Makassarese halfling smuggler with a share in a padewakang, who moves Mutapan curiosities without the guild's stamp and carries letters out through the lines at Somba Opu, smiling at a Dutch boarding officer and telling him the long crate is rattan. Her Mutapan lamps drift out of true every month, and she wants someone with Mutapan training aboard. No one is sold off her deck, to the Company or to anyone else, and she has put a buyer over the side for asking. Her grandmother says the family came from the *orang bunian*, and she says that explains the hiding and nothing else. The last sortie (see Hooks) needs her boat.",
       "at": {
        "name": "Makassar",
        "modern": "Makassar",
@@ -2227,7 +2227,7 @@
     "people": [
      {
       "name": "Kusi Wallpa",
-      "text": "The Sapa Inca's senior staff officer on the Apurímac front, who reads Spanish columns by their dust and empties the storehouses on their road before they arrive. He is usually on a cold rock above a column's road, a khipu across his knees and a runner waiting. He hires outsiders for what a khipu can't do (reading a Spanish captain, buying a mule-driver, finding who in Potosí sells powder to both sides) and pays in cloth, safe roads and his word. The Spanish column has to be turned back before the harvest, with as few of his own counted out of the khipu as he can manage. An Inca start in The High Ground can begin with his hire.",
+      "text": "The Sapa Inca's senior staff officer on the Apurímac front, who reads Spanish columns by their dust and empties the storehouses on their road before they arrive. He is usually on a cold rock above a column's road, a khipu across his knees and a runner waiting. He hires outsiders for what a khipu can't do (reading a Spanish captain, buying a mule-driver, finding who in Potosí sells powder to both sides) and pays in cloth, safe roads and his word. The Spanish column has to be turned back before the harvest, with as few of his own counted out of the khipu as he can manage. An Inca start in The High Ground (see *The DM's Book*, Adventures and Hooks) can begin with his hire.",
       "at": {
        "name": "the Apurímac front",
        "modern": "Abancay",
@@ -2238,7 +2238,7 @@
      },
      {
       "name": "Waman Illa",
-      "text": "A storm-priest of the high valleys above the Apurímac, struck by lightning as a boy herder, who keeps a huaca that rose in the Taki Onqoy years and speaks for it to the Sapa Inca's officers, and for them to it. Officers climb to his shelf above the Apurímac crossing with khipus of the Spanish column and leave with rain, and a list of what the huaca wants in return. He offers everyone coca while they decide whether to pay. His fear is that the huaca will come to like the war before it ends. An Inca start in The High Ground (see *The DM's Book*, Adventures and Hooks) can climb to his shelf as readily as to Kusi Wallpa's rock.",
+      "text": "A storm-priest of the high valleys above the Apurímac, struck by lightning as a boy herder, who keeps a huaca that rose in the Taki Onqoy years and speaks for it to the Sapa Inca's officers, and for them to it. Officers climb to his shelf above the Apurímac crossing with khipus of the Spanish column and leave with rain, and a list of what the huaca wants in return. He offers everyone coca while they decide whether to pay. His fear is that the huaca will come to like the war before it ends. An Inca start in The High Ground can climb to his shelf as readily as to Kusi Wallpa's rock.",
       "at": {
        "name": "the Apurímac crossing",
        "modern": "Abancay",
@@ -2315,7 +2315,7 @@
      },
      {
       "name": "Čhaŋté Wašté Wiŋ",
-      "text": "A Dakota druid of the lake country around Mille Lacs who hunts bison on foot with her people and takes the bison's shape, a fact about her rather than a secret. She lets the young men tell her story wrong, and wants a good harvest, a quiet winter and no black-robed visitors. She has seen one Frenchman, at a distance, carrying a kettle, and has not felt the lack.",
+      "text": "A Dakota Druid of the lake country around Mille Lacs who hunts bison on foot with her people and takes the bison's shape, a fact about her rather than a secret. She lets the young men tell her story wrong, and wants a good harvest, a quiet winter and no black-robed visitors. She has seen one Frenchman, at a distance, carrying a kettle, and has not felt the lack.",
       "at": {
        "name": "Mille Lacs",
        "modern": "Brainerd",
@@ -3649,7 +3649,7 @@
    },
    {
     "name": "Rumbidzai Mapfumo",
-    "line": "A sorter at a shaft head on the Great Dyke, from Manyika in the eastern highlands, who came down with her chiefdom's gangs eleven years ago and has come back every dry season since, for the guild's cloth.",
+    "line": "A sorter at a shaft head on the Great Dyke, from Manyika in the eastern highlands, who came down with her chiefdom's gangs eleven years ago and has come back every dry season since, kept on as a sorter at the guild's wage in cloth.",
     "region": "Mutapa and the Indian Ocean",
     "place": "The Great Dyke",
     "anchor": "place-mutapa-and-the-indian-ocean-the-great-dyke",
@@ -3685,7 +3685,7 @@
    },
    {
     "name": "Rashid bin Khamis al-Ghafiri",
-    "line": "A Muscat dhow captain with the storm in his blood, an air elemental-blood (an air elemental's descendant) on his mother's side, who learned to tie winds into cord from his mother's father on the Batinah coast.",
+    "line": "A Muscat dhow captain with the storm in his blood, an air elemental-blood on his mother's side, who learned to tie winds into cord from his mother's father on the Batinah coast.",
     "region": "Mutapa and the Indian Ocean",
     "place": "Muscat",
     "anchor": "place-mutapa-and-the-indian-ocean-muscat",
@@ -4479,7 +4479,7 @@
    },
    {
     "name": "Daeng Calla",
-    "line": "A Makassarese halfling smuggler with a share in a padewakang, who moves Mutapan curiosities without a ministry stamp and carries letters out through the lines at Somba Opu, smiling at a Dutch boarding officer and telling him the long crate is rattan.",
+    "line": "A Makassarese halfling smuggler with a share in a padewakang, who moves Mutapan curiosities without the guild's stamp and carries letters out through the lines at Somba Opu, smiling at a Dutch boarding officer and telling him the long crate is rattan.",
     "region": "East and Southeast Asia",
     "place": "Makassar",
     "anchor": "place-east-and-southeast-asia-makassar",
@@ -4611,7 +4611,7 @@
    },
    {
     "name": "Čhaŋté Wašté Wiŋ",
-    "line": "A Dakota druid of the lake country around Mille Lacs who hunts bison on foot with her people and takes the bison's shape, a fact about her rather than a secret.",
+    "line": "A Dakota Druid of the lake country around Mille Lacs who hunts bison on foot with her people and takes the bison's shape, a fact about her rather than a secret.",
     "region": "The Americas",
     "place": "Mille Lacs",
     "anchor": "place-the-americas-mille-lacs",
