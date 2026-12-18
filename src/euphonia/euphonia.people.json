@@ -1,9 +1,9 @@
 {
  "provenance": {
   "source": "Euphonia.md",
-  "sha256": "04252a3a08b28a58b58a77732e648dc41407d8716cb2e400ccd01570f2dba6ab",
-  "tag": "release-2026-12-17g",
-  "commit": "76acd33595545db52fa72f01e230130f6d037061",
+  "sha256": "e2b03710d60173c6766b195465d5f6a2717ce428499c0fdb69dd1e4990aad685",
+  "tag": "release-2026-12-18",
+  "commit": "b9ae621889814a38b69a5d2eba74107122576ed6",
   "exporter": "class-kit/site_export.py",
   "exporter_version": 49,
   "rules": {
@@ -215,7 +215,7 @@
      },
      {
       "name": "Judith Ashby",
-      "text": "A Natural Philosopher (Crowner) and a Counsellor (Spymaster), and the one Fellow of the Royal Society who has never cast a spell or needed to. By day she opens the dead for the Westminster coroner and writes up the cause for the Society's weekly meetings. By night she reads the living for Lord Arlington's office, which pays better and asks fewer questions about method. She can tell from a cuff how a man earns his money and from a dead man's hands how he lost it. Since the Society's secretary spent the summer of 1667 in the Tower over his foreign letters, she has carried Arlington's questions in her own correspondence, written up as observations of the weather. She wants the Society kept out of the Children's license war, and her two employers kept from learning about each other. A crew with a body nobody can explain ends up at her door, and so does a crew she has been asked to watch.",
+      "text": "A Natural Philosopher (Crowner) and a Counsellor (Spymaster), and a Fellow of the Royal Society who, like most of them, has never cast a spell or needed to. By day she opens the dead for the Westminster coroner and writes up the cause for the Society's weekly meetings. By night she reads the living for Lord Arlington's office, which pays better and asks fewer questions about method. She can tell from a cuff how a man earns his money and from a dead man's hands how he lost it. Since the Society's secretary spent the summer of 1667 in the Tower over his foreign letters, she has carried Arlington's questions in her own correspondence, written up as observations of the weather. She wants the Society kept out of the Children's license war, and her two employers kept from learning about each other. A crew with a body nobody can explain ends up at her door, and so does a crew she has been asked to watch.",
       "at": {
        "name": "London",
        "modern": "London",
@@ -3361,7 +3361,7 @@
    },
    {
     "name": "Judith Ashby",
-    "line": "A Natural Philosopher (Crowner) and a Counsellor (Spymaster), and the one Fellow of the Royal Society who has never cast a spell or needed to.",
+    "line": "A Natural Philosopher (Crowner) and a Counsellor (Spymaster), and a Fellow of the Royal Society who, like most of them, has never cast a spell or needed to.",
     "region": "Europe",
     "place": "London",
     "anchor": "place-europe-london",

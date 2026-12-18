@@ -4315,3 +4315,20 @@ and stopped on four steps the new builds hadn't chosen (a Skilled tool, a level
 0.1.13 fixes those four and changes no page. Pages changed since 0.1.11: The
 World 66 (166 to 167 pages), the Player's Book 21, the Venice Job 6, and 7 more
 across five books. Browser tests: 853 passed.
+
+### 7.15.12 — Euphonia 0.1.14
+
+**Euphonia 0.1.14 (release-2026-12-18): the seven houses and The casting.**
+The Children of the Emerald Tablet are seven houses for the seven planets and
+their metals, from Minium (Saturn's lead: the archives and the dead) to
+Moon-silver; a Child joins the house whose work they do, and the Wizard's
+schools answer to the planets, Conjuration to none. The casting binds every
+student to a master by their nativities, and is the order's real politics. The
+DM's Book's Behind the Emerald Tablet gains Apollo: two late fusions under the
+correspondences, and they work anyway. A read of all 49 passages changed since
+0.1.9 fixed three: Judith Ashby is a Fellow who, like most of them, never
+casts; most artificers, not all, belong to the House of Verdigris; the house,
+not the founder's heirs, puts the bench before the book. The book's release now
+runs this site's Reading gate on its export before the tag (all 188 built).
+Pages: The World 167 to 165 (the boxes pack tighter; 426 words more), the DM's
+Book 9, the Player's Book 1. Browser tests: 853 passed.
