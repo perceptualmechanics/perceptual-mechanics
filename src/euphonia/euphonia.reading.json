@@ -1,9 +1,9 @@
 {
  "provenance": {
   "source": "Euphonia.md",
-  "sha256": "2406682e28835a7c991ffad40b194d50f834bb98e08634f8f4f060f27934c117",
-  "tag": "release-2026-12-18j",
-  "commit": "2921f0d651781cad44b946b1d99d42c121abc27e",
+  "sha256": "5d9bcab324188f0531df19842a184a03ff8b884a0698fa72bc658adccd15bf63",
+  "tag": "release-2026-12-19",
+  "commit": "5aa3984a630ae9053a3d80200a6644dab23b0fa3",
   "exporter": "class-kit/site_export.py",
   "exporter_version": 49,
   "rules": {
@@ -3080,7 +3080,7 @@
     ],
     "level3": {
      "class": "Courtier",
-     "subclass": "Art",
+     "subclass": "Sight",
      "species": "Human",
      "background": "Artisan"
     },
@@ -3115,7 +3115,7 @@
       {
        "class": "Courtier",
        "level": 3,
-       "subclass": "Art"
+       "subclass": "Sight"
       }
      ],
      "skills": {
@@ -5906,7 +5906,7 @@
     ],
     "level3": {
      "class": "Courtier",
-     "subclass": "Art",
+     "subclass": "Sight",
      "species": "Halfling",
      "background": "Artisan"
     },
@@ -5940,7 +5940,7 @@
       {
        "class": "Courtier",
        "level": 3,
-       "subclass": "Art"
+       "subclass": "Sight"
       }
      ],
      "skills": {
@@ -8001,7 +8001,7 @@
     ],
     "level3": {
      "class": "Courtier",
-     "subclass": "Arms",
+     "subclass": "Honor",
      "species": "Human",
      "background": "Noble"
     },
@@ -8036,7 +8036,7 @@
       {
        "class": "Courtier",
        "level": 3,
-       "subclass": "Arms"
+       "subclass": "Honor"
       }
      ],
      "skills": {
@@ -8163,7 +8163,7 @@
     ],
     "level3": {
      "class": "Courtier",
-     "subclass": "Art",
+     "subclass": "Sight",
      "species": "Human",
      "background": "Noble"
     },
@@ -8198,7 +8198,7 @@
       {
        "class": "Courtier",
        "level": 3,
-       "subclass": "Art"
+       "subclass": "Sight"
       }
      ],
      "skills": {
@@ -8958,7 +8958,7 @@
     ],
     "level3": {
      "class": "Courtier",
-     "subclass": "Art",
+     "subclass": "Sight",
      "species": "Elf (high elf lineage)",
      "background": "Artisan"
     },
@@ -8993,7 +8993,7 @@
       {
        "class": "Courtier",
        "level": 3,
-       "subclass": "Art"
+       "subclass": "Sight"
       }
      ],
      "skills": {
@@ -14654,7 +14654,7 @@
     ],
     "level3": {
      "class": "Courtier",
-     "subclass": "Arms",
+     "subclass": "Honor",
      "species": "Human",
      "background": "Noble"
     },
@@ -14689,7 +14689,7 @@
       {
        "class": "Courtier",
        "level": 3,
-       "subclass": "Arms"
+       "subclass": "Honor"
       }
      ],
      "skills": {
@@ -16576,7 +16576,7 @@
     ],
     "level3": {
      "class": "Courtier",
-     "subclass": "Arms",
+     "subclass": "Honor",
      "species": "Goliath",
      "background": "Noble"
     },
@@ -16611,7 +16611,7 @@
       {
        "class": "Courtier",
        "level": 3,
-       "subclass": "Arms"
+       "subclass": "Honor"
       }
      ],
      "skills": {
@@ -18788,7 +18788,7 @@
     ],
     "level3": {
      "class": "Courtier",
-     "subclass": "Art",
+     "subclass": "Sight",
      "species": "Human",
      "background": "Noble"
     },
@@ -18823,7 +18823,7 @@
       {
        "class": "Courtier",
        "level": 3,
-       "subclass": "Art"
+       "subclass": "Sight"
       }
      ],
      "skills": {
@@ -26194,7 +26194,7 @@
     ],
     "level3": {
      "class": "Courtier",
-     "subclass": "Art",
+     "subclass": "Sight",
      "species": "Human",
      "background": "Artisan"
     },
@@ -26229,7 +26229,7 @@
       {
        "class": "Courtier",
        "level": 3,
-       "subclass": "Art"
+       "subclass": "Sight"
       }
      ],
      "skills": {

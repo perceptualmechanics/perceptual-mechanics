@@ -1,9 +1,9 @@
 {
  "provenance": {
   "source": "Euphonia.md",
-  "sha256": "2406682e28835a7c991ffad40b194d50f834bb98e08634f8f4f060f27934c117",
-  "tag": "release-2026-12-18j",
-  "commit": "2921f0d651781cad44b946b1d99d42c121abc27e",
+  "sha256": "5d9bcab324188f0531df19842a184a03ff8b884a0698fa72bc658adccd15bf63",
+  "tag": "release-2026-12-19",
+  "commit": "5aa3984a630ae9053a3d80200a6644dab23b0fa3",
   "exporter": "class-kit/site_export.py",
   "exporter_version": 49,
   "rules": {
@@ -1073,7 +1073,7 @@
     {
      "level": 3,
      "name": "Courtier College",
-     "text": "You gain a Courtier College of your choice: the study that finishes you. The College of Arms, the College of Art, the College of Grace, the College of Psyche and the College of Verse are detailed in Courtier Subclasses, which opens with a table to help you choose. You gain each of your college's features at the Courtier levels shown."
+     "text": "You gain a Courtier College of your choice: the study that finishes you. The College of Honor, the College of Grace, the College of Psyche, the College of Sight and the College of Verse are detailed in Courtier Subclasses, which opens with a table to help you choose. You gain each of your college's features at the Courtier levels shown."
     },
     {
      "level": 3,
@@ -1130,84 +1130,10 @@
     {
      "title": "Courtier Accomplishments",
      "feature": "Accomplishments and Regard",
-     "text": "The accomplishments are listed by the level you need to take them. Each counts as the one art in parentheses after its name.\n\n| Art | From Courtier level 1 | From Courtier level 11 |\n|---|---|---|\n| Arms | Fencing Style, Horse and Bow, The Code, The Hunt, The Second Weapon | A Master's Salle |\n| Letters | Correspondence, Tongues | The Republic of Letters |\n| Muses | An Instrument of Your Art, The Stage | A Crown's Commission |\n| Society | Every Table, Patronage, The Gaming House | The Ear of the King |\n| Mysteries | A Secret, The Library | A Great Work |\n\n### From Courtier Level 1\n\n***A Secret (Mysteries).*** Choose one spell from the Courtier spell list, of a level for which you have spell slots. You always have it prepared. It counts as a Courtier spell for you and doesn't count against your number of prepared spells, and once per Long Rest you can cast it without expending a spell slot. You can take this accomplishment twice, choosing a different spell each time.\n\n***An Instrument of Your Art (Muses).*** You gain proficiency with one musical instrument, one type of Artisan's Tools or the Disguise Kit, and you have Advantage on ability checks you make with it. A work you make with it, given as a gift, earns you an audience with the person who receives it. You can take this accomplishment more than once, choosing a different tool each time.\n\n***Correspondence (Letters).*** You gain proficiency with Calligrapher's Supplies and the Forgery Kit. A letter you write in your own hand is opened and read by its recipient before any other mail, whoever they are, and you can tell when a letter you receive has been opened and resealed on the way, whether by a postmaster or a *cabinet noir*.\n\n***Every Table (Society).*** You gain proficiency in two of these skills: Deception, Insight, Intimidation or Persuasion.\n\n***Fencing Style (Arms).*** You gain a Fighting Style feat of your choice. You can take this accomplishment twice, choosing a different feat each time.\n\n***Horse and Bow (Arms).*** You gain proficiency with Longbows and in the Animal Handling skill, and you have Advantage on checks and saving throws to stay mounted. Effortless Arms doesn't reach a bow: you shoot on Dexterity.\n\n***Patronage (Society).*** You have a patron at one court or great house of your choice (a king's chamber, a cardinal's household, a factor of Mutapa's House of the Bird) who will receive you, lend you modest sums and speak for you to that court's authorities. If you lose the patron, you can find another at a different court after a month there. What the courts of 1668 are doing this year is a game of its own, The Season (*The DM's Book*, Adventures and Hooks).\n\n***The Code (Arms).*** You know the customs of the duel in any land you've lived in: who can challenge whom, over what, with which weapons and what the law will overlook. You can serve as a second, and a challenge you carry or accept is honored by both sides. Before a fight that begins with words, you can tell whether the other side means to keep the forms.\n\n***The Gaming House (Society).*** You gain proficiency with two Gaming Sets, and you always know when a game you're watching is crooked.\n\n***The Hunt (Arms).*** You gain proficiency in the Survival skill, and you keep a trained hawk or a brace of hounds that hunts for you but never fights. You're welcome at any hunt a court holds, and whoever rides beside you there speaks more freely than they would indoors.\n\n***The Library (Mysteries).*** You gain proficiency in two of these skills: Arcana, History, Nature or Religion.\n\n***The Second Weapon (Arms).*** You gain proficiency with one Martial weapon of your choice, and you can use the mastery property of one kind of weapon you're proficient with, in addition to the kinds Weapon Mastery gives you.\n\n***The Stage (Muses).*** You gain proficiency in the Performance skill and with the Disguise Kit. When you perform for at least 1 minute, you can choose one creature in the audience: if it isn't Hostile, its attitude toward you improves by one step until your next Long Rest, unless you give it reason otherwise.\n\n***Tongues (Letters).*** You learn two languages of your choice, and you can read any script used to write a language you know, however archaic. You can take this accomplishment more than once.\n\n### From Courtier Level 11\n\nYour seventh accomplishment comes at level 11. From then on, any accomplishment you gain or swap in can be one of these.\n\n***A Crown's Commission (Muses).*** You hold an appointment as artist to one sovereign of your choice. While you serve, you have lodging at that court, a pension of 50 GP a month and a place in its ceremonies, and your work hangs where everyone who matters will see it. Once per month you can ask the sovereign's household a favor that costs it nothing but attention: an introduction, a pass through a closed gate, a seat at a dinner.\n\n***A Great Work (Mysteries).*** Choose one level 6 spell from any class's spell list, of any school: the great work is the one time a courtier reaches past their own kind of magic. You always have it prepared, it counts as a Courtier spell for you and you can cast it once without expending a spell slot; you regain that use when you finish a Long Rest. It stays one spell as it grows: when you reach Courtier levels 13, 15 and 17, you can replace it with one a level higher (level 7, then 8, then 9), and your level 9 Great Work can be *Wish* (with all of that spell's usual risks).\n\n***A Master's Salle (Arms).*** You keep a fencing school in a city of your choice, and its pupils, from the younger children of great houses to princes, owe you a student's loyalty. In that city, or at any court where one of them now serves, you can call on a pupil once a month for a sword at your side, a message carried or a word in the right ear. The DM says which pupils are at a given court; there's usually at least one. A challenge issued in your school's name is always answered, and always by the person challenged.\n\n***The Ear of the King (Society).*** Once per month, you can have a private audience of a few minutes with any ruler who has received you before, without going through their ministers. What you say reaches them exactly as you say it. What they do about it is theirs.\n\n***The Republic of Letters (Letters).*** You keep a correspondence with scholars in the great cities of the world, from the Royal Society to the madrasas of Isfahan. Any library, archive, academy or college admits you as a colleague. Once a week, a letter to your correspondents brings back an answer to one question of learning (history, law, languages, natural philosophy or theology) as accurate as the learned world can make it, in the time the post takes."
+     "text": "The accomplishments are listed by the level you need to take them. Each counts as the one art in parentheses after its name.\n\n| Art | From Courtier level 1 | From Courtier level 11 |\n|---|---|---|\n| Arms | Fencing Style, Horse and Bow, The Code, The Hunt, The Second Weapon | A Master's Salle |\n| Letters | Correspondence, Tongues | The Republic of Letters |\n| Muses | An Instrument of Your Art, The Stage | A Crown's Commission |\n| Society | Every Table, Patronage, The Gaming House | The Ear of the King |\n| Mysteries | A Secret, The Library | A Great Work |\n\n### From Courtier Level 1\n\n***A Secret (Mysteries).*** Choose one level 1 or level 2 spell from any class's spell list, of a level for which you have spell slots and of one of the Courtier's four schools: Enchantment, Illusion, Divination or Abjuration. It's a secret because no Courtier was taught it. You always have it prepared. It counts as a Courtier spell for you and doesn't count against your number of prepared spells, and once per Long Rest you can cast it without expending a spell slot. You can take this accomplishment twice, choosing a different spell each time.\n\n***An Instrument of Your Art (Muses).*** You gain proficiency with one musical instrument, one type of Artisan's Tools or the Disguise Kit, and you have Advantage on ability checks you make with it. A work you make with it, given as a gift, earns you an audience with the person who receives it. You can take this accomplishment more than once, choosing a different tool each time.\n\n***Correspondence (Letters).*** You gain proficiency with Calligrapher's Supplies and the Forgery Kit. A letter you write in your own hand is opened and read by its recipient before any other mail, whoever they are, and you can tell when a letter you receive has been opened and resealed on the way, whether by a postmaster or a *cabinet noir*.\n\n***Every Table (Society).*** You gain proficiency in two of these skills: Deception, Insight, Intimidation or Persuasion.\n\n***Fencing Style (Arms).*** You gain a Fighting Style feat of your choice. You can take this accomplishment twice, choosing a different feat each time.\n\n***Horse and Bow (Arms).*** You gain proficiency with Longbows and in the Animal Handling skill, and you have Advantage on checks and saving throws to stay mounted. Effortless Arms doesn't reach a bow: you shoot on Dexterity.\n\n***Patronage (Society).*** You have a patron at one court or great house of your choice (a king's chamber, a cardinal's household, a factor of Mutapa's House of the Bird) who will receive you, lend you modest sums and speak for you to that court's authorities. If you lose the patron, you can find another at a different court after a month there. What the courts of 1668 are doing this year is a game of its own, The Season (*The DM's Book*, Adventures and Hooks).\n\n***The Code (Arms).*** You know the customs of the duel in any land you've lived in: who can challenge whom, over what, with which weapons and what the law will overlook. You can serve as a second, and a challenge you carry or accept is honored by both sides. Before a fight that begins with words, you can tell whether the other side means to keep the forms.\n\n***The Gaming House (Society).*** You gain proficiency with two Gaming Sets, and you always know when a game you're watching is crooked.\n\n***The Hunt (Arms).*** You gain proficiency in the Survival skill, and you keep a trained hawk or a brace of hounds that hunts for you but never fights. You're welcome at any hunt a court holds, and whoever rides beside you there speaks more freely than they would indoors.\n\n***The Library (Mysteries).*** You gain proficiency in two of these skills: Arcana, History, Nature or Religion.\n\n***The Second Weapon (Arms).*** You gain proficiency with one Martial weapon of your choice, and you can use the mastery property of one kind of weapon you're proficient with, in addition to the kinds Weapon Mastery gives you.\n\n***The Stage (Muses).*** You gain proficiency in the Performance skill and with the Disguise Kit. When you perform for at least 1 minute, you can choose one creature in the audience: if it isn't Hostile, its attitude toward you improves by one step until your next Long Rest, unless you give it reason otherwise.\n\n***Tongues (Letters).*** You learn two languages of your choice, and you can read any script used to write a language you know, however archaic. You can take this accomplishment more than once.\n\n### From Courtier Level 11\n\nYour seventh accomplishment comes at level 11. From then on, any accomplishment you gain or swap in can be one of these.\n\n***A Crown's Commission (Muses).*** You hold an appointment as artist to one sovereign of your choice. While you serve, you have lodging at that court, a pension of 50 GP a month and a place in its ceremonies, and your work hangs where everyone who matters will see it. Once per month you can ask the sovereign's household a favor that costs it nothing but attention: an introduction, a pass through a closed gate, a seat at a dinner.\n\n***A Great Work (Mysteries).*** Choose one level 6 spell from any class's spell list, of any school: the great work is the one time a courtier reaches past their own kind of magic. You always have it prepared, it counts as a Courtier spell for you and you can cast it once without expending a spell slot; you regain that use when you finish a Long Rest. It stays one spell as it grows: when you reach Courtier levels 13, 15 and 17, you can replace it with one a level higher (level 7, then 8, then 9), and your level 9 Great Work can be *Wish* (with all of that spell's usual risks).\n\n***A Master's Salle (Arms).*** You keep a fencing school in a city of your choice, and its pupils, from the younger children of great houses to princes, owe you a student's loyalty. In that city, or at any court where one of them now serves, you can call on a pupil once a month for a sword at your side, a message carried or a word in the right ear. The DM says which pupils are at a given court; there's usually at least one. A challenge issued in your school's name is always answered, and always by the person challenged.\n\n***The Ear of the King (Society).*** Once per month, you can have a private audience of a few minutes with any ruler who has received you before, without going through their ministers. What you say reaches them exactly as you say it. What they do about it is theirs.\n\n***The Republic of Letters (Letters).*** You keep a correspondence with scholars in the great cities of the world, from the Royal Society to the madrasas of Isfahan. Any library, archive, academy or college admits you as a colleague. Once a week, a letter to your correspondents brings back an answer to one question of learning (history, law, languages, natural philosophy or theology) as accurate as the learned world can make it, in the time the post takes."
     }
    ],
    "subclasses": [
-    {
-     "name": "Arms",
-     "place": "chapter",
-     "lead": "*The Duel and the Code.* A Courtier of Arms has made the duel an accomplishment: the swordplay, and the code that says who may fight whom, over what and in front of which witnesses. The fencing schools of Madrid, Bologna and Edo each teach a different art and agree on the code, and in Madrid the first lesson is a circle drawn on the floor of the salle. You challenge one creature and duel it under a code that binds both sides, and from level 6 every turn asks for two cuts or one, placed exactly.",
-     "features": [
-      {
-       "level": 3,
-       "name": "The Challenge",
-       "text": "As a Bonus Action, you can challenge one creature you can see within 30 feet of you. The Challenge lasts for 1 minute, and it ends early if you attack a different creature on your turn, or if you challenge someone else. The code binds both sides: while the Challenge lasts, you can use The Riposte against the challenged creature whenever it makes an attack roll against a creature other than you, as well as when it misses you. Once you reach Courtier level 5, you also have Advantage on the first attack roll you make against the creature you've challenged on each of your turns."
-      },
-      {
-       "level": 3,
-       "name": "The Circle",
-       "text": "The *destreza* circle: every step a chord, and a blade at its center.\n\nYour Challenge draws the circle for you. While your Challenge lasts, the creature you've challenged provokes an Opportunity Attack from you when it enters your reach, and you don't provoke Opportunity Attacks from it."
-      },
-      {
-       "level": 3,
-       "name": "Salle Training",
-       "text": "**The Salle.** You gain proficiency in the Athletics skill (if you already have it, choose another skill instead), and the master of any fencing school will open the salle to you and let you train there.\n\n**Affairs of Honor.** You have The Code without spending an accomplishment on it (if you already have it, you gain one more accomplishment from the art of Arms instead), and people of rank bring you their quarrels: a duel you arrange is fought by its terms, and the magistrates hear of it last."
-      },
-      {
-       "level": 6,
-       "name": "Economy",
-       "text": "When you take the Attack action and could make more than one attack, you can make one attack instead. On a hit, it deals extra damage equal to a second roll of the weapon's damage dice plus your Charisma modifier, and your next use of The Riposte before the start of your next turn costs no Ease. Every turn asks the duelist's question: two cuts, or one cut and wait."
-      },
-      {
-       "level": 10,
-       "name": "Example",
-       "text": "When the one cut from Economy hits the creature you've challenged, one ally who can see you can take a Reaction to make one weapon attack against a creature of its choice. Once you use this feature, you can't use it again until you finish a Short or Long Rest.\n\n**Drill Master.** Any fencing school or garrison guard room asks you to drill its people, and a salle where you have taught for a season paints your name on its wall."
-      },
-      {
-       "level": 14,
-       "name": "One Cut",
-       "text": "When you hit a creature with an attack, you can make the hit a Critical Hit, and the creature has Disadvantage on attack rolls and saving throws until the end of its next turn. Once you use this feature, you can't use it again until you finish a Long Rest."
-      }
-     ]
-    },
-    {
-     "name": "Art",
-     "place": "chapter",
-     "lead": "*The Visual Arts.* A Courtier of Art decides what a visitor sees, and in what order. The college has painting with light at its heart and sculpture, architecture and gardens around it: Hoogstraten's perspective boxes in The Hague; the Kanō painters' gold screens and sliding doors in the shogun's castles at Edo and Kyoto; the four-part gardens of Isfahan and Agra; and the plaques the brass-casters' guild makes for the oba's palace at Benin. In a fight you paint the field with light and shadow, lighting one creature for your friends and hiding another, and from level 6 your paintings become walls and doors.",
-     "features": [
-      {
-       "level": 3,
-       "name": "Highlight",
-       "text": "As a Bonus Action, you can spend 1 Ease to paint the field with light and shadow for 1 minute. Choose one creature to light and one to shadow, each a creature you can see within 60 feet of you. On each of your later turns while the painting lasts, you can take a Bonus Action to move the light, the shadow or both to other creatures you can see within 60 feet of you.\n\n- *Lit.* The lit creature can't benefit from the Invisible condition or from being hidden, and it sheds Dim Light in a 5-foot radius. The first attack roll made against it each round adds a roll of your Telling Cut die to the attack roll.\n- *Shadowed.* The first attack roll made against the shadowed creature each round has Disadvantage, and it can take the Hide action as a Bonus Action even if it's only in Dim Light."
-      },
-      {
-       "level": 3,
-       "name": "What the Eye Can See",
-       "text": "You gain proficiency with Painter's Supplies and one other type of Artisan's Tools (if you already have either, choose another tool instead)."
-      },
-      {
-       "level": 3,
-       "name": "The Likeness",
-       "text": "**From Life.** With 1 hour of work, you can make a likeness of a creature you can see, using Painter's Supplies or the other tools What the Eye Can See gave you (so a likeness can be a bust or a carved panel). While you carry it, you have Advantage on ability checks to recognize the sitter however it's disguised and on Wisdom (Insight) checks against it; you know if the sitter dies, and roughly how (the likeness darkens or cracks, or its paint runs); and spells such as *Scrying* treat it as a likeness of the sitter, but no one can scry the sitter through it unless you allow it. You can carry a number of likenesses equal to your Charisma modifier (minimum of 1).\n\n**Commissions.** Your work hangs in great houses, and a garden, a ceiling or a portrait you made is a door into any house that owns it: its household will receive you as a guest."
-      },
-      {
-       "level": 6,
-       "name": "Trompe-l'oeil",
-       "text": "A painted door so true you walk into the wall. Or through it. In China they tell how Wu Daozi painted a cave on the emperor's wall, walked into it and took the painting with him.\n\nWhen you take the Attack action, you can spend 1 Ease to replace one of your attacks with a painting. Choose one:\n\n- *A Painted Wall.* A wall up to 15 feet long, 10 feet high and 1 inch thick appears in unoccupied spaces within 60 feet of you until the start of your next turn. It blocks movement and line of sight, and attacks can't pass through it: it gives Total Cover.\n- *A Painted Door.* You paint a door on a wall, floor or ceiling no more than 5 feet thick within 30 feet of you. Until the end of your next turn, any creature can pass through it as if it were open. A creature inside the wall when the door closes is shunted to the nearer side.\n\n**Anamorphosis.** When you write, draw or paint something, you can make it legible only to creatures you choose; anyone else sees a smear, a landscape or a different picture of your choice. *Detect Magic* shows it as magical, but only *True Seeing* or your permission reads it."
-      },
-      {
-       "level": 10,
-       "name": "Perspective",
-       "text": "As a Bonus Action, you can spend 1 Ease to choose a point you can see within 60 feet of you. Until the start of your next turn, the space within 30 feet of that point is drawn to it: each creature of your choice has its Speed increased by 10 feet while it moves toward the point, and every other creature in that space treats it as Difficult Terrain when it moves away from the point."
-      },
-      {
-       "level": 14,
-       "name": "The Masterpiece",
-       "text": "You make your masterpiece: a painting, a ceiling, a garden or a building, made over at least a month of downtime. While it stands, the house that holds it can't be perceived through divination magic unless you allow it, and you always know the direction and distance to it. Anyone who has stood before it and been moved by it is Friendly toward you when you first meet, and you don't have Disadvantage on Initiative rolls for being surprised by anyone who has stood before it."
-      }
-     ]
-    },
     {
      "name": "Grace",
      "place": "chapter",
@@ -1246,14 +1172,93 @@
      ]
     },
     {
+     "name": "Honor",
+     "place": "chapter",
+     "lead": "*The Duel and the Code.* A Courtier of Honor has made the duel an accomplishment: the swordplay, and the code that says who may fight whom, over what and in front of which witnesses. The fencing schools of Madrid, Bologna and Edo each teach a different art and agree on the code, and in Madrid the first lesson is a circle drawn on the floor of the salle. You challenge one creature and duel it under a code that binds both sides, and from level 6 every turn asks for two cuts or one, placed exactly.",
+     "features": [
+      {
+       "level": 3,
+       "name": "The Challenge",
+       "text": "As a Bonus Action, you can challenge one creature you can see within 30 feet of you. The Challenge lasts for 1 minute, and it ends early if you attack a different creature on your turn, or if you challenge someone else. The code binds both sides: while the Challenge lasts, you can use The Riposte against the challenged creature whenever it makes an attack roll against a creature other than you, as well as when it misses you. Once you reach Courtier level 5, you also have Advantage on the first attack roll you make against the creature you've challenged on each of your turns."
+      },
+      {
+       "level": 3,
+       "name": "The Circle",
+       "text": "The *destreza* circle: every step a chord, and a blade at its center.\n\nYour Challenge draws the circle for you. While your Challenge lasts, the creature you've challenged provokes an Opportunity Attack from you when it enters your reach, and you don't provoke Opportunity Attacks from it."
+      },
+      {
+       "level": 3,
+       "name": "Salle Training",
+       "text": "**The Salle.** You gain proficiency in the Athletics skill (if you already have it, choose another skill instead), and the master of any fencing school will open the salle to you and let you train there.\n\n**Affairs of Honor.** You have The Code without spending an accomplishment on it (if you already have it, you gain one more accomplishment from the art of Arms instead), and people of rank bring you their quarrels: a duel you arrange is fought by its terms, and the magistrates hear of it last."
+      },
+      {
+       "level": 6,
+       "name": "Economy",
+       "text": "When you take the Attack action and could make more than one attack, you can make one attack instead. On a hit, it deals extra damage equal to a second roll of the weapon's damage dice plus your Charisma modifier, and your next use of The Riposte before the start of your next turn costs no Ease. Every turn asks the duelist's question: two cuts, or one cut and wait."
+      },
+      {
+       "level": 10,
+       "name": "Example",
+       "text": "When the one cut from Economy hits the creature you've challenged, one ally who can see you can take a Reaction to make one weapon attack against a creature of its choice. Once you use this feature, you can't use it again until you finish a Short or Long Rest.\n\n**Drill Master.** Any fencing school or garrison guard room asks you to drill its people, and a salle where you have taught for a season paints your name on its wall."
+      },
+      {
+       "level": 14,
+       "name": "One Cut",
+       "text": "When you hit a creature with an attack, you can make the hit a Critical Hit, and the creature has Disadvantage on attack rolls and saving throws until the end of its next turn. Once you use this feature, you can't use it again until you finish a Long Rest."
+      }
+     ]
+    },
+    {
      "name": "Psyche",
      "place": "chapter",
-     "lead": "*The Passions.* A Courtier of Psyche studies the passions, and this is the year for it: Le Brun gives his lecture on the expression of the passions in 1668, Descartes's *Passions of the Soul* came out in 1649, and the Ottoman hospitals have long treated the troubled mind with music, water and quiet. You know a felt passion from a performed one at a glance. With one Bonus Action you stir an enemy's passion so it falters, or settle a friend's so it holds.",
+     "lead": "*The Passions.* A Courtier of Psyche studies the passions, and this is the year for it: Le Brun gives his lecture on the expression of the passions in 1668, Descartes's *Passions of the Soul* came out in 1649, and the Ottoman hospitals have long treated the troubled mind with music, water and quiet. Psyche is the college of the Mysteries, the art of magic taken up as a study of its own. Where Grace wields the Courtier's social magic on a whole room, Psyche works it on one mind at a time. You know a felt passion from a performed one at a glance. With one Bonus Action you stir an enemy's passion so it falters, or settle a friend's so it holds, and your spells carry the same work with them.",
      "features": [
       {
        "level": 3,
        "name": "Wanting and Fearing",
-       "text": "When you see a creature's face, you know which passion is strongest in it: fear, desire, grief, rage or joy. As a Bonus Action, you can work on one creature you can see within 60 feet of you:\n\n- *Stir.* A Hostile creature's passion rises: it has Disadvantage on the next attack roll or saving throw it makes before the start of your next turn. Stirring costs 1 Ease, or nothing if the creature has made an attack roll against you since the end of your last turn.\n- *Settle.* For 1 Ease, a creature's passion subsides: it has Advantage on the next saving throw it makes before the start of your next turn, and if it has the Charmed or Frightened condition, that condition ends."
+       "text": "When you see a creature's face, you know which passion is strongest in it: fear, desire, grief, rage or joy. As a Bonus Action, you can work on one creature you can see within 60 feet of you:\n\n- *Stir.* A Hostile creature's passion rises: it has Disadvantage on the next attack roll or saving throw it makes before the start of your next turn. Stirring costs 1 Ease, or nothing if the creature has made an attack roll against you since the end of your last turn.\n- *Settle.* For 1 Ease, a creature's passion subsides: it has Advantage on the next saving throw it makes before the start of your next turn, and if it has the Charmed or Frightened condition, that condition ends.\n\n**By Spell Slot.** When you take the Bonus Action to Stir or Settle, you can expend a spell slot instead of spending Ease. If you do, you can work on a number of creatures up to the slot's level, each one you can see within 60 feet of you, Stirring or Settling each as you choose.\n\n**In a Spell.** When you cast a Courtier spell of level 1 or higher that targets one or more creatures, you can Stir or Settle one of those creatures as part of the casting, without spending Ease or taking a Bonus Action. You can do this only once per turn."
+      },
+      {
+       "level": 3,
+       "name": "Psyche Spells",
+       "text": "The passions have spells of their own, and Psyche teaches them. When you reach a Courtier level specified in the Psyche Spells table, you thereafter always have the listed spells prepared. They count as Courtier spells for you, and they don't count against the number of spells you can prepare.\n\n| Courtier Level | Spells |\n|---|---|\n| 3 | *Bane*, *Charm Person* |\n| 5 | *Calm Emotions*, *Enthrall* |\n| 9 | *Beacon of Hope*, *Fear* |\n| 13 | *Confusion*, *Phantasmal Killer* |\n| 17 | *Dominate Person*, *Modify Memory* |",
+       "spells": [
+        {
+         "level": 3,
+         "spells": [
+          "Bane",
+          "Charm Person"
+         ]
+        },
+        {
+         "level": 5,
+         "spells": [
+          "Calm Emotions",
+          "Enthrall"
+         ]
+        },
+        {
+         "level": 9,
+         "spells": [
+          "Beacon of Hope",
+          "Fear"
+         ]
+        },
+        {
+         "level": 13,
+         "spells": [
+          "Confusion",
+          "Phantasmal Killer"
+         ]
+        },
+        {
+         "level": 17,
+         "spells": [
+          "Dominate Person",
+          "Modify Memory"
+         ]
+        }
+       ]
       },
       {
        "level": 3,
@@ -1274,6 +1279,43 @@
        "level": 14,
        "name": "Mastery of the Passions",
        "text": "You can work on a whole crowd's passions at once. Outside combat, you can spend 10 minutes among a crowd, a household or a gathering of up to a few hundred people and choose one passion to Stir or Settle in all of them: a riot cools, a feud's two families can sit at one table for the evening, a frightened town takes heart or a festive one turns ugly. The crowd doesn't know it was you. The effect lasts until the next dawn, and you can't use it this way again until you finish a Long Rest. In a fight, when you Stir a creature, you can spend 1 Ease to Stir each other Hostile creature of your choice within 10 feet of it as well."
+      }
+     ]
+    },
+    {
+     "name": "Sight",
+     "place": "chapter",
+     "lead": "*The Visual Arts.* A Courtier of Sight decides what a visitor sees, and in what order. The college has painting with light at its heart and sculpture, architecture and gardens around it: Hoogstraten's perspective boxes in The Hague; the Kanō painters' gold screens and sliding doors in the shogun's castles at Edo and Kyoto; the four-part gardens of Isfahan and Agra; and the plaques the brass-casters' guild makes for the oba's palace at Benin. In a fight you paint the field with light and shadow, lighting one creature for your friends and hiding another, and from level 6 your paintings become walls and doors.",
+     "features": [
+      {
+       "level": 3,
+       "name": "Highlight",
+       "text": "As a Bonus Action, you can spend 1 Ease to paint the field with light and shadow for 1 minute. Choose one creature to light and one to shadow, each a creature you can see within 60 feet of you. On each of your later turns while the painting lasts, you can take a Bonus Action to move the light, the shadow or both to other creatures you can see within 60 feet of you.\n\n- *Lit.* The lit creature can't benefit from the Invisible condition or from being hidden, and it sheds Dim Light in a 5-foot radius. The first attack roll made against it each round adds a roll of your Telling Cut die to the attack roll.\n- *Shadowed.* The first attack roll made against the shadowed creature each round has Disadvantage, and it can take the Hide action as a Bonus Action even if it's only in Dim Light."
+      },
+      {
+       "level": 3,
+       "name": "What the Eye Can See",
+       "text": "You gain proficiency with Painter's Supplies and one other type of Artisan's Tools (if you already have either, choose another tool instead)."
+      },
+      {
+       "level": 3,
+       "name": "The Likeness",
+       "text": "**From Life.** With 1 hour of work, you can make a likeness of a creature you can see, using Painter's Supplies or the other tools What the Eye Can See gave you (so a likeness can be a bust or a carved panel). While you carry it, you have Advantage on ability checks to recognize the sitter however it's disguised and on Wisdom (Insight) checks against it; you know if the sitter dies, and roughly how (the likeness darkens or cracks, or its paint runs); and spells such as *Scrying* treat it as a likeness of the sitter, but no one can scry the sitter through it unless you allow it. You can carry a number of likenesses equal to your Charisma modifier (minimum of 1).\n\n**Commissions.** Your work hangs in great houses, and a garden, a ceiling or a portrait you made is a door into any house that owns it: its household will receive you as a guest."
+      },
+      {
+       "level": 6,
+       "name": "Trompe-l'oeil",
+       "text": "A painted door so true you walk into the wall. Or through it. In China they tell how Wu Daozi painted a cave on the emperor's wall, walked into it and took the painting with him.\n\nWhen you take the Attack action, you can spend 1 Ease to replace one of your attacks with a painting. Choose one:\n\n- *A Painted Wall.* A wall up to 15 feet long, 10 feet high and 1 inch thick appears in unoccupied spaces within 60 feet of you until the start of your next turn. It blocks movement and line of sight, and attacks can't pass through it: it gives Total Cover.\n- *A Painted Door.* You paint a door on a wall, floor or ceiling no more than 5 feet thick within 30 feet of you. Until the end of your next turn, any creature can pass through it as if it were open. A creature inside the wall when the door closes is shunted to the nearer side.\n\n**Anamorphosis.** When you write, draw or paint something, you can make it legible only to creatures you choose; anyone else sees a smear, a landscape or a different picture of your choice. *Detect Magic* shows it as magical, but only *True Seeing* or your permission reads it."
+      },
+      {
+       "level": 10,
+       "name": "Perspective",
+       "text": "As a Bonus Action, you can spend 1 Ease to choose a point you can see within 60 feet of you. Until the start of your next turn, the space within 30 feet of that point is drawn to it: each creature of your choice has its Speed increased by 10 feet while it moves toward the point, and every other creature in that space treats it as Difficult Terrain when it moves away from the point."
+      },
+      {
+       "level": 14,
+       "name": "The Masterpiece",
+       "text": "You make your masterpiece: a painting, a ceiling, a garden or a building, made over at least a month of downtime. While it stands, the house that holds it can't be perceived through divination magic unless you allow it, and you always know the direction and distance to it. Anyone who has stood before it and been moved by it is Friendly toward you when you first meet, and you don't have Disadvantage on Initiative rolls for being surprised by anyone who has stood before it."
       }
      ]
     },

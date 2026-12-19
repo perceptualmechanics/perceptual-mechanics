@@ -1,9 +1,9 @@
 {
  "provenance": {
   "source": "Euphonia.md",
-  "sha256": "2406682e28835a7c991ffad40b194d50f834bb98e08634f8f4f060f27934c117",
-  "tag": "release-2026-12-18j",
-  "commit": "2921f0d651781cad44b946b1d99d42c121abc27e",
+  "sha256": "5d9bcab324188f0531df19842a184a03ff8b884a0698fa72bc658adccd15bf63",
+  "tag": "release-2026-12-19",
+  "commit": "5aa3984a630ae9053a3d80200a6644dab23b0fa3",
   "exporter": "class-kit/site_export.py",
   "exporter_version": 49,
   "rules": {
@@ -754,7 +754,7 @@
     "homelands": [],
     "living": false,
     "prices": [],
-    "text": "A sword from a sovereign's own hand: a Toledo rapier from a king, a jeweled *talwar* from an emperor, a *tachi* from a shogun's storehouse or a scimitar from a shah's. The gift is the point. Whoever gave it has said, in front of everyone, that you are worth arming.\n\nThis magic weapon's bonus to attack and damage rolls grows with your standing: +1 from Courtier level 8, +2 from level 14 and +3 from level 18. Below level 8, it is a magic weapon with no bonus.\n\n- **Dress Sword.** At any court or great house, no one asks you to give the sword up. It is taken as part of your dress, and wearing it where no one else may go armed reads as favor, not threat.\n- **The Salute.** When you roll Initiative, you can salute one creature you can see with the sword, and the sword insists that you do it properly. The salute names the creature the sword's lessons work against, for this fight.\n- **The Sword's Lessons.** The sword has taught every college, and it helps you in the way of yours, against the creature you saluted.\n  - **Point in Line (Arms).** It has fenced for kings, and it knows the line. When you use The Riposte against the creature you saluted, the sword guides your point, and the attack deals extra damage equal to one roll of your Telling Cut die.\n  - **The Flash of the Blade (Art).** At your salute, the sword catches the light and holds it on your opponent. The creature you saluted is lit, as with Highlight's *Lit*, until the fight ends. This costs no Ease and no action, and it works alongside a painting of your own.\n  - **Composure of the Blade (Grace).** The sword won't let a guest of yours be struck rudely. Once on each turn, when the creature you saluted hits you, or an ally within 30 feet of you, with an attack roll, you can use Not a Hair Out of Place (or A Word in Time) without taking a Reaction. You still spend its Ease.\n  - **Reading the Opponent (Psyche).** It has watched a thousand duelists decide to strike, and it tells you first. When the creature you saluted makes an attack roll, you can take a Reaction to Stir it before the roll, at Stir's usual cost.\n  - **Touché (Verse).** The sword loves a good line and makes sure everyone hears it land. The first time on each of your turns that you deal damage to the creature you saluted, it has Disadvantage on its next attack roll against anyone other than you before the start of your next turn.\n- **Sworn on the Blade.** When an agreement is witnessed (Witnessed) with the sword in your hand, its terms appear faintly along the blade, and stay there until the agreement is kept or broken.\n\n**Sentience.** The Gift Sword is a woken thing (*The Player's Book*, Magic, Regarded Things), and no two are alike: each carries the taste of the court that gave it and of every hand that has worn it since. It's a sentient Chaotic Neutral or Lawful Neutral weapon (the giver's court decides) with an Intelligence of 14, a Wisdom of 12 and a Charisma of 18. It has hearing and normal vision out to 60 feet, and it speaks to you alone, in a voice no one else hears, in every language its past owners spoke.\n\n- **Etiquette Master.** The sword knows the manners of every court it has passed through, and it tells you before you make a mistake. You have Advantage on any ability check to know or follow the customs, precedence or forms of address of a court, a great house or a formal occasion, and you're never surprised by a breach of etiquette made in front of you.\n- **Purpose.** The sword wants you to be worthy of the gift. It approves of courage, wit and good form, and it's mortified by cowardice, crudeness and a broken word. When you act against its taste in public, the sword sulks: until you finish a Long Rest or make amends, it gives you no advice and Etiquette Master doesn't work."
+    "text": "A sword from a sovereign's own hand: a Toledo rapier from a king, a jeweled *talwar* from an emperor, a *tachi* from a shogun's storehouse or a scimitar from a shah's. The gift is the point. Whoever gave it has said, in front of everyone, that you are worth arming.\n\nThis magic weapon's bonus to attack and damage rolls grows with your standing: +1 from Courtier level 8, +2 from level 14 and +3 from level 18. Below level 8, it is a magic weapon with no bonus.\n\n- **Dress Sword.** At any court or great house, no one asks you to give the sword up. It is taken as part of your dress, and wearing it where no one else may go armed reads as favor, not threat.\n- **The Salute.** When you roll Initiative, you can salute one creature you can see with the sword, and the sword insists that you do it properly. The salute names the creature the sword's lessons work against, for this fight.\n- **The Sword's Lessons.** The sword has taught every college, and it helps you in the way of yours, against the creature you saluted.\n  - **Composure of the Blade (Grace).** The sword won't let a guest of yours be struck rudely. Once on each turn, when the creature you saluted hits you, or an ally within 30 feet of you, with an attack roll, you can use Not a Hair Out of Place (or A Word in Time) without taking a Reaction. You still spend its Ease.\n  - **Point in Line (Honor).** It has fenced for kings, and it knows the line. When you use The Riposte against the creature you saluted, the sword guides your point, and the attack deals extra damage equal to one roll of your Telling Cut die.\n  - **Reading the Opponent (Psyche).** It has watched a thousand duelists decide to strike, and it tells you first. When the creature you saluted makes an attack roll, you can take a Reaction to Stir it before the roll, at Stir's usual cost.\n  - **The Flash of the Blade (Sight).** At your salute, the sword catches the light and holds it on your opponent. The creature you saluted is lit, as with Highlight's *Lit*, until the fight ends. This costs no Ease and no action, and it works alongside a painting of your own.\n  - **Touché (Verse).** The sword loves a good line and makes sure everyone hears it land. The first time on each of your turns that you deal damage to the creature you saluted, it has Disadvantage on its next attack roll against anyone other than you before the start of your next turn.\n- **Sworn on the Blade.** When an agreement is witnessed (Witnessed) with the sword in your hand, its terms appear faintly along the blade, and stay there until the agreement is kept or broken.\n\n**Sentience.** The Gift Sword is a woken thing (*The Player's Book*, Magic, Regarded Things), and no two are alike: each carries the taste of the court that gave it and of every hand that has worn it since. It's a sentient Chaotic Neutral or Lawful Neutral weapon (the giver's court decides) with an Intelligence of 14, a Wisdom of 12 and a Charisma of 18. It has hearing and normal vision out to 60 feet, and it speaks to you alone, in a voice no one else hears, in every language its past owners spoke.\n\n- **Etiquette Master.** The sword knows the manners of every court it has passed through, and it tells you before you make a mistake. You have Advantage on any ability check to know or follow the customs, precedence or forms of address of a court, a great house or a formal occasion, and you're never surprised by a breach of etiquette made in front of you.\n- **Purpose.** The sword wants you to be worthy of the gift. It approves of courage, wit and good form, and it's mortified by cowardice, crudeness and a broken word. When you act against its taste in public, the sword sulks: until you finish a Long Rest or make amends, it gives you no advice and Etiquette Master doesn't work."
    },
    {
     "name": "Keepsakes of the Colleges",
@@ -782,24 +782,24 @@
     "dm": false,
     "members": [
      {
-      "subclass": "Arms",
-      "name": "Second's Gloves",
-      "text": "When you use The Riposte against the creature you've challenged (The Challenge), it costs no Ease. Once the gloves have saved you Ease, they can't do so again until you finish a Short or Long Rest. When you stand second at a duel, you know whether either party carries a hidden weapon or a poisoned blade. Gray kid, worn thin at the fingertips by a hundred handshakes before the first pass."
-     },
-     {
-      "subclass": "Art",
-      "name": "Camera Obscura",
-      "text": "You can carry two more likenesses (The Likeness). In a darkened room, the box can throw onto a wall the scene its lens faced at any moment in the last hour, in color and upside down, and hold it for 10 minutes while you paint. A box the size of a book, with a lens in one end. The painters who use one don't admit to it."
-     },
-     {
       "subclass": "Grace",
       "name": "Commonplace Book",
       "text": "At dawn you can speak two maxims instead of one (A Maxim a Day), each with its own use. When a host receives you, you know the names, ranks and one current quarrel of everyone at the table before you sit down. Calf-bound, much rebound, in four hands; the oldest is a woman's, two hundred years ago."
      },
      {
+      "subclass": "Honor",
+      "name": "Second's Gloves",
+      "text": "When you use The Riposte against the creature you've challenged (The Challenge), it costs no Ease. Once the gloves have saved you Ease, they can't do so again until you finish a Short or Long Rest. When you stand second at a duel, you know whether either party carries a hidden weapon or a poisoned blade. Gray kid, worn thin at the fingertips by a hundred handshakes before the first pass."
+     },
+     {
       "subclass": "Psyche",
       "name": "The Passions, Drawn",
       "text": "When you see which passion is strongest in a creature (Wanting and Fearing), you also learn in a word or two what it's about: whom it fears, or what it wants. Once per Short or Long Rest, you can Settle a creature without spending Ease. A folio of heads, each a face in the grip of one passion, after the drawings Le Brun showed the Academy this year. The first leaf is Psyche, with a butterfly's wings."
+     },
+     {
+      "subclass": "Sight",
+      "name": "Camera Obscura",
+      "text": "You can carry two more likenesses (The Likeness). In a darkened room, the box can throw onto a wall the scene its lens faced at any moment in the last hour, in color and upside down, and hold it for 10 minutes while you paint. A box the size of a book, with a lens in one end. The painters who use one don't admit to it."
      },
      {
       "subclass": "Verse",
@@ -811,7 +811,7 @@
     "homelands": [],
     "living": false,
     "prices": [],
-    "text": "- **Second's Gloves (Arms).** When you use The Riposte against the creature you've challenged (The Challenge), it costs no Ease. Once the gloves have saved you Ease, they can't do so again until you finish a Short or Long Rest. When you stand second at a duel, you know whether either party carries a hidden weapon or a poisoned blade. Gray kid, worn thin at the fingertips by a hundred handshakes before the first pass.\n- **Camera Obscura (Art).** You can carry two more likenesses (The Likeness). In a darkened room, the box can throw onto a wall the scene its lens faced at any moment in the last hour, in color and upside down, and hold it for 10 minutes while you paint. A box the size of a book, with a lens in one end. The painters who use one don't admit to it.\n- **Commonplace Book (Grace).** At dawn you can speak two maxims instead of one (A Maxim a Day), each with its own use. When a host receives you, you know the names, ranks and one current quarrel of everyone at the table before you sit down. Calf-bound, much rebound, in four hands; the oldest is a woman's, two hundred years ago.\n- **The Passions, Drawn (Psyche).** When you see which passion is strongest in a creature (Wanting and Fearing), you also learn in a word or two what it's about: whom it fears, or what it wants. Once per Short or Long Rest, you can Settle a creature without spending Ease. A folio of heads, each a face in the grip of one passion, after the drawings Le Brun showed the Academy this year. The first leaf is Psyche, with a butterfly's wings.\n- **Prompt Book (Verse).** Once per Short or Long Rest, you can put on a mask (The Mask) without spending Ease. Any play you have read in it, you know by heart, and a player you hand it to overnight knows any one part by morning. A company's working copy, interleaved with blank pages, every cut and every cue in a dozen inks."
+    "text": "- **Commonplace Book (Grace).** At dawn you can speak two maxims instead of one (A Maxim a Day), each with its own use. When a host receives you, you know the names, ranks and one current quarrel of everyone at the table before you sit down. Calf-bound, much rebound, in four hands; the oldest is a woman's, two hundred years ago.\n- **Second's Gloves (Honor).** When you use The Riposte against the creature you've challenged (The Challenge), it costs no Ease. Once the gloves have saved you Ease, they can't do so again until you finish a Short or Long Rest. When you stand second at a duel, you know whether either party carries a hidden weapon or a poisoned blade. Gray kid, worn thin at the fingertips by a hundred handshakes before the first pass.\n- **The Passions, Drawn (Psyche).** When you see which passion is strongest in a creature (Wanting and Fearing), you also learn in a word or two what it's about: whom it fears, or what it wants. Once per Short or Long Rest, you can Settle a creature without spending Ease. A folio of heads, each a face in the grip of one passion, after the drawings Le Brun showed the Academy this year. The first leaf is Psyche, with a butterfly's wings.\n- **Camera Obscura (Sight).** You can carry two more likenesses (The Likeness). In a darkened room, the box can throw onto a wall the scene its lens faced at any moment in the last hour, in color and upside down, and hold it for 10 minutes while you paint. A box the size of a book, with a lens in one end. The painters who use one don't admit to it.\n- **Prompt Book (Verse).** Once per Short or Long Rest, you can put on a mask (The Mask) without spending Ease. Any play you have read in it, you know by heart, and a player you hand it to overnight knows any one part by morning. A company's working copy, interleaved with blank pages, every cut and every cue in a dozen inks."
    },
    {
     "name": "Patch Box",
@@ -1799,6 +1799,11 @@
     "dm": false,
     "members": [
      {
+      "subclass": "Allure",
+      "name": "Charm Stone",
+      "text": "Warm in the hand whenever someone in the room is thinking about you, and cool again when they've stopped."
+     },
+     {
       "subclass": "Earth",
       "name": "Seam Stone",
       "text": "Heavy for its size; you always know which way is north and which way is down, and you never lose your footing on loose stone or a ship's deck."
@@ -1807,6 +1812,11 @@
       "subclass": "Fire",
       "name": "Hearthstone",
       "text": "Warm to hold, with a little of a Fire sorcerer's heat: it lights a fire at a touch, and you're comfortable in any cold down to freezing."
+     },
+     {
+      "subclass": "Light",
+      "name": "Sunstone",
+      "text": "It sheds Dim Light in a 10-foot radius on command, and through it you can find the sun on a clouded day."
      },
      {
       "subclass": "Storm",
@@ -1818,7 +1828,7 @@
     "homelands": [],
     "living": false,
     "prices": [],
-    "text": "A stone that carries a little of a plane. Each is keyed to one origin, and it gives whoever holds it, sorcerer or not, a small comfort:\n\n- **Seam Stone (Earth).** Heavy for its size; you always know which way is north and which way is down, and you never lose your footing on loose stone or a ship's deck.\n- **Hearthstone (Fire).** Warm to hold, with a little of a Fire sorcerer's heat: it lights a fire at a touch, and you're comfortable in any cold down to freezing.\n- **Thunder Egg (Storm).** It hums before a change in the sky: a shell around a Storm sorcerer's weather sense. You know the weather for the next 24 hours where you are.\n\nThe Rime Stone, the Lodestone and the Sunstone, for the Frost, Kinetic and Light origins, are with those origins (Part III: More Subclasses)."
+    "text": "A stone that carries a little of a plane. Each is keyed to one origin, and it gives whoever holds it, sorcerer or not, a small comfort:\n\n- **Charm Stone (Allure).** Warm in the hand whenever someone in the room is thinking about you, and cool again when they've stopped.\n- **Seam Stone (Earth).** Heavy for its size; you always know which way is north and which way is down, and you never lose your footing on loose stone or a ship's deck.\n- **Hearthstone (Fire).** Warm to hold, with a little of a Fire sorcerer's heat: it lights a fire at a touch, and you're comfortable in any cold down to freezing.\n- **Sunstone (Light).** It sheds Dim Light in a 10-foot radius on command, and through it you can find the sun on a clouded day.\n- **Thunder Egg (Storm).** It hums before a change in the sky: a shell around a Storm sorcerer's weather sense. You know the weather for the next 24 hours where you are.\n\nThe Rime Stone and the Lodestone, for the Frost and Kinetic origins, are with those origins (Part III: More Subclasses)."
    },
    {
     "name": "Sealed Letter",
@@ -2032,35 +2042,6 @@
     "living": false,
     "prices": [],
     "text": "The Kinetic origin's stone, one of the Sorcerer's Origin Stones (Sorcerer Origins, Origin Stones). You can lift twice as much as your Strength allows for up to 1 minute (no action required); once you do, the stone can't do so again until the next dawn."
-   },
-   {
-    "name": "Sunstone",
-    "kind": "Wondrous Item",
-    "base": null,
-    "magical": true,
-    "rarities": [
-     {
-      "rarity": "Common",
-      "bonus": null,
-      "member": null
-     }
-    ],
-    "attunement": null,
-    "cost": null,
-    "note": null,
-    "place": {
-     "class_name": "Sorcerer",
-     "subclass": "Light Origin",
-     "section": "More Sorcerer Subclasses",
-     "book": "Euphonia: The Classes"
-    },
-    "dm": false,
-    "members": [],
-    "pieces": [],
-    "homelands": [],
-    "living": false,
-    "prices": [],
-    "text": "The Light origin's stone, one of the Sorcerer's Origin Stones (Sorcerer Origins, Origin Stones). It sheds Dim Light in a 10-foot radius on command, and through it you can find the sun on a clouded day."
    },
    {
     "name": "Dream's Mantle",

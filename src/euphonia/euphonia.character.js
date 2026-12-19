@@ -1455,10 +1455,10 @@ export function character(book, state) {
     if (ability) Object.assign(entry, { ability, dc: book.attacks.spell_save_dc_base + mod[ability] + bonus, attack: mod[ability] + bonus });
     return entry;
   });
-  // A feature's own spell: one of the player's choice from the list it names,
-  // of a level the class has slots for (the Courtier's A Secret), or of the
-  // level it names from any class's list, a level higher at each class level
-  // it names (its Great Work).
+  // A feature's own spell: one of the player's choice from any class's list,
+  // of the levels and schools it names that the class has slots for (the
+  // Courtier's A Secret), or of the level it names, a level higher at each
+  // class level it names (its Great Work).
   for (const f of features) {
     const key = f.key ?? `${f.class} ${f.level} ${f.name}`, label = f.label ?? `${f.name} (${f.class})`;
     // An arcanum: one spell of the level named, from the class's list, and
@@ -1479,9 +1479,18 @@ export function character(book, state) {
     // from…") or kept prepared ("Choose one spell from… You always have it
     // prepared"), as the feature says.
     const kept = /You always have it prepared/.test(f.text) ? 'always prepared' : 'known';
-    const own = f.text.match(/(?:You learn|Choose) one spell (?:of your choice )?from the (.+?) spell list, of a level for which you have spell slots/);
-    if (own) reads(f);
-    if (own) pickSpells(key, label, book.classNamed(own[1]).spellList.filter(sp => sp.level > 0), 0, 1, spellcasting.find(s => s.class === f.class)?.highest ?? 0, { verb: kept });
+    // One from any class's list, held to the levels and schools it names and to
+    // the slots you have ("Choose one level 1 or level 2 spell from any class's
+    // spell list, of a level for which you have spell slots and of one of the
+    // Courtier's four schools: Enchantment, Illusion, Divination or
+    // Abjuration", the Courtier's A Secret).
+    const secret = f.text.match(/Choose one level (\d) or level (\d) spell from any class's spell list, of a level for which you have spell slots and of one of the \w+'s \w+ schools: ([^.]+)\./);
+    if (secret) {
+      reads(f);
+      const schools = secret[3].split(/,\s*(?:or\s+)?|\s+or\s+/), levels = [+secret[1], +secret[2]];
+      const highest = Math.min(Math.max(...levels), spellcasting.find(s => s.class === f.class)?.highest ?? 0);
+      pickSpells(key, label, allSpells.filter(sp => levels.includes(sp.level) && schools.includes(sp.school)), 0, 1, highest, { verb: kept });
+    }
     // Spells a feature has the player choose and keeps always prepared:
     // "Choose two spells from the Cleric spell list, each of a level for which
     // the Physician Features table gives you spell slots" (and "an additional

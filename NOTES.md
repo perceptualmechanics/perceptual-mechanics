@@ -4449,3 +4449,12 @@ after the click, the old test fails as CI did and the new one passes.
 ### 7.15.22 — The builder's level is a menu
 
 **The level is a dropdown.** Each class row in the character builder now picks its level from a menu of 1–20, set like the subclass menu beside it. It used to be a number box. A screen reader names it "Level" (a combobox), and the same rule as before flags a multiclass total over 20. Tests: 61 unit and 853 browser tests passed; the subclass test now chooses its levels from the menu.
+
+### 7.15.23 — Euphonia 0.2.3
+
+**Euphonia 0.2.3 (release-2026-12-19): the Allure origin and the colleges' new names.**
+- **The Allure origin** is in the builder, with its spells (*Geas* at 9th) and The Center of the Room's Resistance to Psychic. The Light origin moves into the Sorcerer chapter.
+- **The Courtier's colleges:** Arms and Art are now Honor and Sight. Their effects are the same, line for line. The art is still called Arms. Psyche adds its spells: *Phantasmal Killer* is on its sheet at 13th.
+- **A Secret reads its new rule.** It takes one level 1 or 2 spell from any class's list, of the Courtier's four schools, at a level the Courtier has slots for. The old reading of "the Courtier spell list" is gone. The builder gate checks the new one, and it fails when the school limit is taken out (119 spells offered).
+- **The Reading's twelve Courtiers** choose Honor and Sight, so all 188 people keep a full build.
+- **Pages changed:** 142 of 817. The Classes grows from 282 to 285 pages and The World shrinks from 166 to 165. Tests: 61 unit and 853 browser passed.

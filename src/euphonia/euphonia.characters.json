@@ -1,9 +1,9 @@
 {
  "provenance": {
   "source": "Euphonia.md",
-  "sha256": "2406682e28835a7c991ffad40b194d50f834bb98e08634f8f4f060f27934c117",
-  "tag": "release-2026-12-18j",
-  "commit": "2921f0d651781cad44b946b1d99d42c121abc27e",
+  "sha256": "5d9bcab324188f0531df19842a184a03ff8b884a0698fa72bc658adccd15bf63",
+  "tag": "release-2026-12-19",
+  "commit": "5aa3984a630ae9053a3d80200a6644dab23b0fa3",
   "exporter": "class-kit/site_export.py",
   "exporter_version": 49,
   "rules": {
@@ -252,7 +252,7 @@
     ],
     "tool": "Choose one kind of Artisan's Tools",
     "equipment": "Choose A or B: (A) Artisan's Tools (same as above), Traveler's Clothes, 2 Pouches, 37 GP; or (B) 50 GP",
-    "about": "You learned a craft at someone's bench. In London or Florence that meant seven years' apprenticeship and a guild's leave to open a shop; in Benin City, a place in one of the king's guilds, such as the brass casters'; in Gujarat, a family's looms; in Edo, a master's house and, one day, its name; in Sofala, a Mhizha's workshop. You can tell whose hand made a thing by looking at the joins. A craft is a license of its own kind: a guild or a master decides who may set up shop, and work that carries magic answers to the licensing courts as well. Natural Philosophers who build their own instruments, Artificers, Mhizha, Physicians who learned surgery as a craft and Courtiers of the College of Art come from here, and so does the Hidden Killer who forges her own iron.",
+    "about": "You learned a craft at someone's bench. In London or Florence that meant seven years' apprenticeship and a guild's leave to open a shop; in Benin City, a place in one of the king's guilds, such as the brass casters'; in Gujarat, a family's looms; in Edo, a master's house and, one day, its name; in Sofala, a Mhizha's workshop. You can tell whose hand made a thing by looking at the joins. A craft is a license of its own kind: a guild or a master decides who may set up shop, and work that carries magic answers to the licensing courts as well. Natural Philosophers who build their own instruments, Artificers, Mhizha, Physicians who learned surgery as a craft and Courtiers of the College of Sight come from here, and so does the Hidden Killer who forges her own iron.",
     "door": "Any workshop of your craft gives you a bench and a meal, and its people talk shop with you.",
     "debt": "Your old master's house says you still owe it years or a share, and a former partner wants your secrets."
    },

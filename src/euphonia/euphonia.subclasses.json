@@ -1,9 +1,9 @@
 {
  "provenance": {
   "source": "Euphonia.md",
-  "sha256": "2406682e28835a7c991ffad40b194d50f834bb98e08634f8f4f060f27934c117",
-  "tag": "release-2026-12-18j",
-  "commit": "2921f0d651781cad44b946b1d99d42c121abc27e",
+  "sha256": "5d9bcab324188f0531df19842a184a03ff8b884a0698fa72bc658adccd15bf63",
+  "tag": "release-2026-12-19",
+  "commit": "5aa3984a630ae9053a3d80200a6644dab23b0fa3",
   "exporter": "class-kit/site_export.py",
   "exporter_version": 49,
   "rules": {
@@ -103,10 +103,84 @@
   },
   {
    "class_name": "Sorcerer",
+   "name": "Allure Origin",
+   "book": "Euphonia: The Classes",
+   "place": "chapter",
+   "lead": "The Hidden Realm is made of glamour, and glamour has two faces: the shape it wears and the pull it has. An Allure sorcerer carries the pull. Rooms turn toward them, strangers tell them things, and people who meant to leave stay for one more song. The force comes through as wanting, and its damage is Psychic: a Release is a moment someone can't look away from. In a fight an enemy caught in their Release is easier to charm or frighten, and while they hold the room an attacker hesitates to strike them. Off the field they fill a room, and every host in a city wants them at the table. In time it overflows, and then it's the uproar in the ballroom everyone talks about for a year.\n\nAn Allure sorcerer isn't a Hidden creature: what came through is the realm's pull, not a piece of it, and the iron over a door means nothing to them. The Hidden can tell the difference, and they are curious.\n\n**The pull and the sorcerer.** Allure doesn't care whether its sorcerer is wise, and your Wisdom score is a cue to how the pull has gone. A sorcerer with high Wisdom tends to become a teacher, a confessor or someone pilgrims walk a long way to sit near. One with low Wisdom tends to be run by it: every room is an audience and every quiet is a threat. The features are the same either way, and the table sees which way yours went.\n\n*From the record:* the Persian *parizad*, \"fairy-born,\" said of a face too fine to be wholly human; the *leannán sí*, the fairy lover of Irish folklore; Christina of Sweden, who gave up a throne in 1654 for a court of her own in Rome.",
+   "features": [
+    {
+     "level": 3,
+     "name": "Allure Spells",
+     "text": "When you reach a Sorcerer level specified in the Allure Spells table, you thereafter always have the listed spells prepared.\n\n| Sorcerer Level | Spells |\n|---|---|\n| 3 | *Dissonant Whispers*, *Enthrall* |\n| 5 | *Fear*, *Tongues* |\n| 7 | *Charm Monster*, *Compulsion* |\n| 9 | *Dominate Person*, *Geas* |",
+     "spells": [
+      {
+       "level": 3,
+       "spells": [
+        "Dissonant Whispers",
+        "Enthrall"
+       ]
+      },
+      {
+       "level": 5,
+       "spells": [
+        "Fear",
+        "Tongues"
+       ]
+      },
+      {
+       "level": 7,
+       "spells": [
+        "Charm Monster",
+        "Compulsion"
+       ]
+      },
+      {
+       "level": 9,
+       "spells": [
+        "Dominate Person",
+        "Geas"
+       ]
+      }
+     ]
+    },
+    {
+     "level": 3,
+     "name": "The Mark",
+     "text": "Eyes that hold candlelight a beat too long, and a face strangers remember better than they remember their own family's. When you're badly frightened, enraged or grieving (you or the DM can call it), everyone within 30 feet of you feels it too and knows where it's coming from. As a Bonus Action, you can draw every eye in a room to you or let them slide off you: for 1 minute, creatures in the room that aren't Hostile either notice you before anyone else or don't notice you at all unless you speak to them or touch them."
+    },
+    {
+     "level": 3,
+     "name": "Rapt",
+     "text": "They can't look away. Your Release is a pull. The creature has Disadvantage on the next Wisdom saving throw it makes before the end of your next turn."
+    },
+    {
+     "level": 3,
+     "name": "Adored",
+     "text": "This is your stance (The Plane Coming Through): you hold the room. While adored, the first time on each turn that a creature you can see targets you with an attack roll, it makes a Wisdom saving throw against your Sorcerer spell save DC. On a failed save, it has Disadvantage on the roll: it can't quite bring itself to."
+    },
+    {
+     "level": 6,
+     "name": "The Center of the Room",
+     "text": "*Also at this level: a d6 Release die (2d6 from Sorcerer level 8).*\n\nYou have Resistance to Psychic damage, and Advantage on saving throws to avoid or end the Charmed condition. While adored, the crowd parts for you: you can move through the space of any other creature, and it isn't Difficult Terrain for you.\n\n**The Guest.** Hosts want you. In any city, word that you're in town brings an invitation within the day to a dinner, a salon or a reception, and a gathering you attend fills."
+    },
+    {
+     "level": 14,
+     "name": "Spectacle",
+     "text": "*Also at this level: Burst.*\n\nWhen it overflows, it's bedlam, and you're the one everybody remembers. Psychic damage from your Sorcerer spells and your Release ignores Resistance.\n\n**Devotees.** When you stay a week in a town, a handful of people there take to following you. They carry messages, keep a lookout and tell you what's said about you, but they won't fight for you. They drift away a week after you leave."
+    },
+    {
+     "level": 18,
+     "name": "Fascination",
+     "text": "The moment nobody can look away from while it happens, and everybody talks about for a year. This is your Detonation (The Plane Coming Through). Once per Long Rest, when you Burst, you can make it a 30-foot Emanation, and each creature that fails its saving throw also has the Incapacitated condition until the start of your next turn: it stops to watch.\n\n**Legend.** Your name travels ahead of you. In any city you come to, people who have never met you have heard of you, and most of what they've heard isn't true."
+    }
+   ]
+  },
+  {
+   "class_name": "Sorcerer",
    "name": "Earth Origin",
    "book": "Euphonia: The Classes",
    "place": "chapter",
-   "lead": "The plane of earth comes through as weight. An Earth sorcerer's anger makes the floor creak, loose stone answers their hand, and where the earth meets fire it runs molten, which is why their force can burn as well as crush. In a fight they slow whatever they hurt and stand where they choose to stand. Off the field they find ore, read old stone and say when the mountain will move, and every mining company and every town under a smoking peak wants one. It is the steadiest of the six origins, and the place to start.\n\n*From the record:* Etna's eruption of 1669, which the island's Earth sorcerers already feel coming; Huaynaputina, 1600; Pele on Hawaiʻi.",
+   "lead": "The plane of earth comes through as weight. An Earth sorcerer's anger makes the floor creak, loose stone answers their hand, and where the earth meets fire it runs molten, which is why their force can burn as well as crush. In a fight they slow whatever they hurt and stand where they choose to stand. Off the field they find ore, read old stone and say when the mountain will move, and every mining company and every town under a smoking peak wants one. It is the steadiest of the seven origins, and the place to start.\n\n*From the record:* Etna's eruption of 1669, which the island's Earth sorcerers already feel coming; Huaynaputina, 1600; Pele on Hawaiʻi.",
    "features": [
     {
      "level": 3,
@@ -251,6 +325,80 @@
   },
   {
    "class_name": "Sorcerer",
+   "name": "Light Origin",
+   "book": "Euphonia: The Classes",
+   "place": "chapter",
+   "lead": "Light is the origin most often taken for holiness, though the plane of light has no opinion about God and shines as bright through a heretic as through a nun. In a fight a Light sorcerer lights an enemy up for the next blow, dazzles whoever comes close and, in time, steps from one bright place to another. Off the field they read what was scraped from a page and hold a crowd of the devout. That brings them before every faith's oldest question about people who glow.\n\n*From the record:* the church's question, saint, fraud or witch; the mosque's, *karama* or a jinn's trick; Timkat at Gondar; Mirk Monday, 1652.",
+   "features": [
+    {
+     "level": 3,
+     "name": "Light Spells",
+     "text": "When you reach a Sorcerer level specified in the Light Spells table, you thereafter always have the listed spells prepared.\n\n| Sorcerer Level | Spells |\n|---|---|\n| 3 | *Faerie Fire*, *Guiding Bolt* |\n| 5 | *Daylight*, *Hypnotic Pattern* |\n| 7 | *Greater Invisibility*, *Guardian of Faith* |\n| 9 | *Dispel Evil and Good*, *Hallow* |",
+     "spells": [
+      {
+       "level": 3,
+       "spells": [
+        "Faerie Fire",
+        "Guiding Bolt"
+       ]
+      },
+      {
+       "level": 5,
+       "spells": [
+        "Daylight",
+        "Hypnotic Pattern"
+       ]
+      },
+      {
+       "level": 7,
+       "spells": [
+        "Greater Invisibility",
+        "Guardian of Faith"
+       ]
+      },
+      {
+       "level": 9,
+       "spells": [
+        "Dispel Evil and Good",
+        "Hallow"
+       ]
+      }
+     ]
+    },
+    {
+     "level": 3,
+     "name": "The Mark",
+     "text": "A ring of pale gold in the eyes, and a shadow that is always a little too faint. As a Bonus Action, you can make your mark shed Bright Light in a 20-foot radius and Dim Light for an additional 20 feet, or stop it. When you're badly frightened, enraged or grieving (you or the DM can call it), it sheds Dim Light in a 5-foot radius whether you want it to or not."
+    },
+    {
+     "level": 3,
+     "name": "Illuminate",
+     "text": "Lit from every side at once, a thing has nowhere to keep itself. When you Release, until the start of your next turn the creature sheds Dim Light in a 5-foot radius and can't benefit from the Invisible condition, and the next attack roll against it has Advantage."
+    },
+    {
+     "level": 3,
+     "name": "Blaze",
+     "text": "This is your stance (The Plane Coming Through): your mark blazes. While blazing, you shed Bright Light in a 20-foot radius and Dim Light for an additional 20 feet, and when a creature within 5 feet of you hits you with an attack roll, the glare takes it full in the face: it has Disadvantage on its other attack rolls this turn."
+    },
+    {
+     "level": 6,
+     "name": "Nothing Hidden",
+     "text": "*Also at this level: a d6 Release die (2d6 from Sorcerer level 8).*\n\nYou have Resistance to Radiant damage, and you can see creatures and objects that have the Invisible condition within 10 feet of yourself. While blazing, once on each of your turns you can teleport up to 30 feet to an unoccupied space you can see in Bright Light, spending that much movement: you go where the light goes.\n\n**Palimpsest.** By the light of your mark, you can read writing that has been scraped, washed or faded from a page, see a document's watermark and every correction under its ink and tell a new forgery from an old letter."
+    },
+    {
+     "level": 14,
+     "name": "Searing",
+     "text": "*Also at this level: Burst.*\n\nRadiant damage from your Sorcerer spells ignores Resistance.\n\n**The Halo.** When you let your mark shed Bright Light, the devout of any faith who see it take you for something holy until you give them reason not to. While the light lasts, you have Advantage on Charisma (Persuasion) checks to calm, sway or be believed by a crowd. Word of it reaches the nearest bishop, mufti, rabbi or temple priest within the week, and each will want a word."
+    },
+    {
+     "level": 18,
+     "name": "Dawn",
+     "text": "Noon, briefly, wherever you are. This is your Detonation (The Plane Coming Through). Once per Long Rest, when you Burst, you can make it a 30-foot Emanation, and each creature that fails its saving throw is also lit: until the start of your next turn it sheds Dim Light in a 5-foot radius, can't benefit from the Invisible condition, every attack roll against it has Advantage, and it has the Blinded condition."
+    }
+   ]
+  },
+  {
+   "class_name": "Sorcerer",
    "name": "Storm Origin",
    "book": "Euphonia: The Classes",
    "place": "chapter",
@@ -323,7 +471,7 @@
    "name": "Frost Origin",
    "book": "Euphonia: The Classes",
    "place": "appendix",
-   "lead": "Frost is the quietest of the six origins. The plane of cold comes through as stillness: the blood slows, then the joints, and a creature caught in a Frost sorcerer's Release loses its pace and its chance to answer back. Off the field a Frost sorcerer freezes a river to walk on, keeps a cellar cold through August and knows whether the ice will bear an army, and they are very good company in a hot summer.\n\n*From the record:* the Thames frost fairs; the May frost of 1626, for which Würzburg and Bamberg burned hundreds; the snow Istanbul carries down from the mountains to chill its sherbet.",
+   "lead": "Frost is the quietest of the seven origins. The plane of cold comes through as stillness: the blood slows, then the joints, and a creature caught in a Frost sorcerer's Release loses its pace and its chance to answer back. Off the field a Frost sorcerer freezes a river to walk on, keeps a cellar cold through August and knows whether the ice will bear an army, and they are very good company in a hot summer.\n\n*From the record:* the Thames frost fairs; the May frost of 1626, for which Würzburg and Bamberg burned hundreds; the snow Istanbul carries down from the mountains to chill its sherbet.",
    "features": [
     {
      "level": 3,
@@ -463,80 +611,6 @@
      "level": 18,
      "name": "Shockwave",
      "text": "The room is briefly a great deal larger, and then everyone in it is on the floor. This is your Detonation (The Plane Coming Through). Once per Long Rest, when you Burst, you can make it a 30-foot Emanation, and each creature that fails its saving throw is also pushed up to 10 feet straight away from you and has the Prone condition. Instead of pushing a creature, you can pin it where it lies: it also has the Restrained condition until the start of your next turn."
-    }
-   ]
-  },
-  {
-   "class_name": "Sorcerer",
-   "name": "Light Origin",
-   "book": "Euphonia: The Classes",
-   "place": "appendix",
-   "lead": "Light is the origin most often taken for holiness, though the plane of light has no opinion about God and shines as bright through a heretic as through a nun. In a fight a Light sorcerer lights an enemy up for the next blow, dazzles whoever comes close and, in time, steps from one bright place to another. Off the field they read what was scraped from a page and hold a crowd of the devout. That brings them before every faith's oldest question about people who glow.\n\n*From the record:* the church's question, saint, fraud or witch; the mosque's, *karama* or a jinn's trick; Timkat at Gondar; Mirk Monday, 1652.",
-   "features": [
-    {
-     "level": 3,
-     "name": "Light Spells",
-     "text": "When you reach a Sorcerer level specified in the Light Spells table, you thereafter always have the listed spells prepared.\n\n| Sorcerer Level | Spells |\n|---|---|\n| 3 | *Faerie Fire*, *Guiding Bolt* |\n| 5 | *Daylight*, *Hypnotic Pattern* |\n| 7 | *Greater Invisibility*, *Guardian of Faith* |\n| 9 | *Dispel Evil and Good*, *Hallow* |",
-     "spells": [
-      {
-       "level": 3,
-       "spells": [
-        "Faerie Fire",
-        "Guiding Bolt"
-       ]
-      },
-      {
-       "level": 5,
-       "spells": [
-        "Daylight",
-        "Hypnotic Pattern"
-       ]
-      },
-      {
-       "level": 7,
-       "spells": [
-        "Greater Invisibility",
-        "Guardian of Faith"
-       ]
-      },
-      {
-       "level": 9,
-       "spells": [
-        "Dispel Evil and Good",
-        "Hallow"
-       ]
-      }
-     ]
-    },
-    {
-     "level": 3,
-     "name": "The Mark",
-     "text": "A ring of pale gold in the eyes, and a shadow that is always a little too faint. As a Bonus Action, you can make your mark shed Bright Light in a 20-foot radius and Dim Light for an additional 20 feet, or stop it. When you're badly frightened, enraged or grieving (you or the DM can call it), it sheds Dim Light in a 5-foot radius whether you want it to or not."
-    },
-    {
-     "level": 3,
-     "name": "Illuminate",
-     "text": "Lit from every side at once, a thing has nowhere to keep itself. When you Release, until the start of your next turn the creature sheds Dim Light in a 5-foot radius and can't benefit from the Invisible condition, and the next attack roll against it has Advantage."
-    },
-    {
-     "level": 3,
-     "name": "Blaze",
-     "text": "This is your stance (The Plane Coming Through): your mark blazes. While blazing, you shed Bright Light in a 20-foot radius and Dim Light for an additional 20 feet, and when a creature within 5 feet of you hits you with an attack roll, the glare takes it full in the face: it has Disadvantage on its other attack rolls this turn."
-    },
-    {
-     "level": 6,
-     "name": "Nothing Hidden",
-     "text": "*Also at this level: a d6 Release die (2d6 from Sorcerer level 8).*\n\nYou have Resistance to Radiant damage, and you can see creatures and objects that have the Invisible condition within 10 feet of yourself. While blazing, once on each of your turns you can teleport up to 30 feet to an unoccupied space you can see in Bright Light, spending that much movement: you go where the light goes.\n\n**Palimpsest.** By the light of your mark, you can read writing that has been scraped, washed or faded from a page, see a document's watermark and every correction under its ink and tell a new forgery from an old letter."
-    },
-    {
-     "level": 14,
-     "name": "Searing",
-     "text": "*Also at this level: Burst.*\n\nRadiant damage from your Sorcerer spells ignores Resistance.\n\n**The Halo.** When you let your mark shed Bright Light, the devout of any faith who see it take you for something holy until you give them reason not to. While the light lasts, you have Advantage on Charisma (Persuasion) checks to calm, sway or be believed by a crowd. Word of it reaches the nearest bishop, mufti, rabbi or temple priest within the week, and each will want a word."
-    },
-    {
-     "level": 18,
-     "name": "Dawn",
-     "text": "Noon, briefly, wherever you are. This is your Detonation (The Plane Coming Through). Once per Long Rest, when you Burst, you can make it a 30-foot Emanation, and each creature that fails its saving throw is also lit: until the start of your next turn it sheds Dim Light in a 5-foot radius, can't benefit from the Invisible condition, every attack roll against it has Advantage, and it has the Blinded condition."
     }
    ]
   },

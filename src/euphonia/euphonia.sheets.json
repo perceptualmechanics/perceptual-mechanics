@@ -1,9 +1,9 @@
 {
  "provenance": {
   "source": "Euphonia.md",
-  "sha256": "2406682e28835a7c991ffad40b194d50f834bb98e08634f8f4f060f27934c117",
-  "tag": "release-2026-12-18j",
-  "commit": "2921f0d651781cad44b946b1d99d42c121abc27e",
+  "sha256": "5d9bcab324188f0531df19842a184a03ff8b884a0698fa72bc658adccd15bf63",
+  "tag": "release-2026-12-19",
+  "commit": "5aa3984a630ae9053a3d80200a6644dab23b0fa3",
   "exporter": "class-kit/site_export.py",
   "exporter_version": 49,
   "rules": {
@@ -232,14 +232,14 @@
   },
   {
    "name": "Mirza Qasem Beg",
-   "title": "Mirza Qasem Beg (Courtier 11, Arms)",
-   "line": "Courtier 11, Arms",
+   "title": "Mirza Qasem Beg (Courtier 11, Honor)",
+   "line": "Courtier 11, Honor",
    "file": "show_arms.html"
   },
   {
    "name": "Doña Isabel Cuauhtzin",
-   "title": "Doña Isabel Cuauhtzin (Courtier 8, Art)",
-   "line": "Courtier 8, Art",
+   "title": "Doña Isabel Cuauhtzin (Courtier 8, Sight)",
+   "line": "Courtier 8, Sight",
    "file": "show_art.html"
   },
   {
@@ -460,8 +460,8 @@
   },
   {
    "name": "Aeltje Verschoor",
-   "title": "Aeltje Verschoor (Courtier 7, Art)",
-   "line": "Courtier 7, Art",
+   "title": "Aeltje Verschoor (Courtier 7, Sight)",
+   "line": "Courtier 7, Sight",
    "file": "people_aeltje_verschoor.html"
   },
   {
@@ -580,8 +580,8 @@
   },
   {
    "name": "Brites Fagundes",
-   "title": "Brites Fagundes (Courtier 4, Art)",
-   "line": "Courtier 4, Art",
+   "title": "Brites Fagundes (Courtier 4, Sight)",
+   "line": "Courtier 4, Sight",
    "file": "people_brites_fagundes.html"
   },
   {
@@ -592,8 +592,8 @@
   },
   {
    "name": "Doña Catalina de Ibarra",
-   "title": "Doña Catalina de Ibarra (Courtier 12, Arms)",
-   "line": "Courtier 12, Arms",
+   "title": "Doña Catalina de Ibarra (Courtier 12, Honor)",
+   "line": "Courtier 12, Honor",
    "file": "people_catalina_de_ibarra.html"
   },
   {
@@ -622,8 +622,8 @@
   },
   {
    "name": "Đào Thị Lựu",
-   "title": "Đào Thị Lựu (Courtier 5, Art)",
-   "line": "Courtier 5, Art",
+   "title": "Đào Thị Lựu (Courtier 5, Sight)",
+   "line": "Courtier 5, Sight",
    "file": "people_dao_thi_luu.html"
   },
   {
@@ -670,8 +670,8 @@
   },
   {
    "name": "Ferhad Usta",
-   "title": "Ferhad Usta (Courtier 6, Art)",
-   "line": "Courtier 6, Art",
+   "title": "Ferhad Usta (Courtier 6, Sight)",
+   "line": "Courtier 6, Sight",
    "file": "people_ferhad_usta.html"
   },
   {
@@ -856,8 +856,8 @@
   },
   {
    "name": "Kunwar Ratan Singh",
-   "title": "Kunwar Ratan Singh (Courtier 10, Arms)",
-   "line": "Courtier 10, Arms",
+   "title": "Kunwar Ratan Singh (Courtier 10, Honor)",
+   "line": "Courtier 10, Honor",
    "file": "people_kunwar_ratan_singh.html"
   },
   {
@@ -982,8 +982,8 @@
   },
   {
    "name": "Osaretin",
-   "title": "Osaretin (Courtier 6, Art)",
-   "line": "Courtier 6, Art",
+   "title": "Osaretin (Courtier 6, Sight)",
+   "line": "Courtier 6, Sight",
    "file": "people_osaretin.html"
   },
   {

@@ -594,7 +594,7 @@ export function verifyEuphoniaBuilder({ engine = defaultEngine, srd = read('srd'
     if (book.classNamed('Danae') && !(grace?.count === 1 && grace.from.join() === 'Deception,Intimidation,Performance,Persuasion')) fail('Courtly Grace doesn\'t ask one of its four skills');
   }
   // The Courtier's accomplishments, as its table and its words count them:
-  // two at level 1 and eight at 20; the College of Arms gives The Code and,
+  // two at level 1 and eight at 20; the College of Honor gives The Code and,
   // forgoing no art, leaves an accomplishment of Letters open; Regard is
   // the different arts; one taken "twice" can't be taken a third time; and it
   // prepares its spells, two at level 1, with two cantrips chosen beside
@@ -605,14 +605,21 @@ export function verifyEuphoniaBuilder({ engine = defaultEngine, srd = read('srd'
     const one = courtier(1, '', [{ name: 'The Library', art: 'Letters' }, { name: 'Every Table', art: 'Society' }]);
     // Since the trims (release-2026-12-16) each accomplishment is one art: five
     // at level 6, with The Code, reach all five.
-    const arms = courtier(6, 'Arms', [{ name: 'Correspondence' }, { name: 'A Secret' }, { name: 'The Stage' }, { name: 'Horse and Bow' }, { name: 'Every Table' }]);
+    const arms = courtier(6, 'Honor', [{ name: 'Correspondence' }, { name: 'A Secret' }, { name: 'The Stage' }, { name: 'Horse and Bow' }, { name: 'Every Table' }]);
     const thrice = courtier(5, '', [{ name: 'A Secret' }, { name: 'A Secret' }, { name: 'A Secret' }, { name: 'The Stage' }]);
     const every = one?.choices.find(c => c.key === 'Courtier accomplishment 1');
     const casting = one?.spellChoices.find(c => c.key === 'Courtier');
     if (!(accomplishments(one)?.count === 2 && accomplishments(courtier(20, '', []))?.count === 8)) fail(`the Courtier's accomplishments count ${accomplishments(one)?.count} at level 1, not its table's 2`);
-    if (arms?.problems.some(p => p.field === 'option:Courtier:0') || !accomplishments(arms)?.given.some(g => g.name === 'The Code')) fail('the College of Arms closes Letters, or doesn\'t give The Code');
+    if (arms?.problems.some(p => p.field === 'option:Courtier:0') || !accomplishments(arms)?.given.some(g => g.name === 'The Code')) fail('the College of Honor closes Letters, or doesn\'t give The Code');
     if (accomplishments(one)?.regard !== 2 || accomplishments(arms)?.regard !== 5) fail(`Regard reads ${accomplishments(one)?.regard} and ${accomplishments(arms)?.regard}, not 2 and 5`);
     if (!thrice?.problems.some(p => p.field === 'option:Courtier:2' && /twice/.test(p.message))) fail('a Courtier takes A Secret three times');
+    // A Secret (basket 5): a level 1 or 2 spell from any class's list, of the
+    // Courtier's four schools; at level 6 both levels have slots.
+    const secret = arms?.spellChoices.find(c => /A Secret/.test(c.label));
+    const four = ['Enchantment', 'Illusion', 'Divination', 'Abjuration'], courtierList = new Set(book.classNamed('Courtier').spellList.map(sp => sp.name));
+    if (!(secret?.prepared === 1 && secret.verb === 'always prepared' && secret.highest === 2 && secret.list.length
+          && secret.list.every(sp => [1, 2].includes(sp.level) && four.includes(sp.school)) && secret.list.some(sp => sp.level === 2) && secret.list.some(sp => !courtierList.has(sp.name))))
+      fail(`A Secret offers ${secret?.list.length ?? 'nothing'}: not one level 1 or 2 spell of the four schools from any class's list`);
     if (!(casting?.prepared === 2 && casting.verb === 'prepared' && casting.cantrips === 2 && casting.given.map(s => s.name).join() === 'Prestidigitation,Mending,Message' && casting.list.some(sp => sp.name === 'Vicious Mockery'))) fail(`the Courtier's spells read ${JSON.stringify(casting && { prepared: casting.prepared, verb: casting.verb, cantrips: casting.cantrips, given: casting.given.map(s => s.name) })}`);
     if (!(every?.count === 2 && every.from.join() === 'Deception,Insight,Intimidation,Persuasion')) fail('Every Table doesn\'t ask two of its four skills');
     if (!arms?.proficientWeapons.some(w => w.name === 'Longbow')) fail('Horse and Bow gives no proficiency with Longbows');
@@ -850,7 +857,7 @@ export function verifyEuphoniaBuilder({ engine = defaultEngine, srd = read('srd'
   const sneaky = run(someone([{ class: 'Rogue', level: 5, subclass: 'Thief' }]), 'Rogue 5');
   const sneakDice = srd.classes.find(c => c.name === 'Rogue').table.rows[4]['Sneak Attack'];
   if (!(hitOf(sneaky, 'Shortsword')?.riders.some(r => r.includes(sneakDice)) && !hitOf(sneaky, 'Spear')?.riders.length)) fail(`Sneak Attack: ${JSON.stringify(sneaky?.attacks.map(a => [a.name, a.riders]))}`);
-  const courtly = run(someone([{ class: 'Courtier', level: 5, subclass: 'Arms' }]), 'Courtier 5');
+  const courtly = run(someone([{ class: 'Courtier', level: 5, subclass: 'Honor' }]), 'Courtier 5');
   if (!(hitOf(courtly, 'Rapier')?.riders.some(r => /^Telling Cut/.test(r)) && !hitOf(courtly, 'Unarmed Strike')?.riders.length)) fail(`Telling Cut: ${JSON.stringify(courtly?.attacks.map(a => [a.name, a.riders]))}`);
   const cleric5 = run(someone([{ class: 'Cleric', level: 5, subclass: 'Life Domain' }], { spells: { Cleric: ['Guiding Bolt'] } }), 'Cleric 5');
   const bolt5 = hitOf(cleric5, 'Guiding Bolt'), guiding = srd.spells.find(x => x.name === 'Guiding Bolt');
