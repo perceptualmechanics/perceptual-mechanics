@@ -4445,3 +4445,7 @@ after the click, the old test fails as CI did and the new one passes.
 - **The Classes' lost row.** The contents page used to hide whatever ran past its foot, so 0.2.1's Classes lost its Magic Items row. Contents now run on to a second page instead, and The Classes takes two (281 to 282 pages).
 - **Basket 4's chapter lines** bring Life on the Border back to one contents page.
 - **Pages changed:** 6 of 815, the contents pages plus two Counsellor pages whose printed page numbers moved. Tests: 61 unit, 853 browser passed.
+
+### 7.15.22 — The builder's level is a menu
+
+**The level is a dropdown.** Each class row in the character builder now picks its level from a menu of 1–20, set like the subclass menu beside it. It used to be a number box. A screen reader names it "Level" (a combobox), and the same rule as before flags a multiclass total over 20. Tests: 61 unit and 853 browser tests passed; the subclass test now chooses its levels from the menu.

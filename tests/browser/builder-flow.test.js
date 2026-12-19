@@ -133,13 +133,9 @@ describe.each([['phone', PHONE], ['desktop', DESKTOP]])('the builder\'s flow on 
     });
     afterAll(() => close());
 
-    // Retyped as a person does: the old number deleted, which leaves the
-    // field empty (level 0) on the way, then the new one.
-    const typeLevel = async n => {
-      await page.click('[data-key=level-0]');
-      await page.keyboard.press('End');
-      for (let i = 0; i < 3; i++) await page.keyboard.press('Backspace');
-      await page.keyboard.type(String(n));
+    // Chosen from the level menu, as a person does.
+    const chooseLevel = async n => {
+      await page.select('[data-key=level-0]', String(n));
       await page.waitForFunction(n => document.querySelector('.sheet')?.textContent.includes(`Bard ${n}`), {}, n);
     };
     const shown = () => page.evaluate(() => {
@@ -149,12 +145,12 @@ describe.each([['phone', PHONE], ['desktop', DESKTOP]])('the builder\'s flow on 
 
     test('at level 2 the subclass is gone from the sheet and the menu', async () => {
       expect(await shown()).toMatchObject({ value: 'College of Lore', disabled: false, sheet: true });
-      await typeLevel(2);
+      await chooseLevel(2);
       expect(await shown()).toEqual({ value: '', disabled: true, sheet: false, problem: false });
     });
 
     test('and back at level 3 it returns', async () => {
-      await typeLevel(3);
+      await chooseLevel(3);
       expect(await shown()).toEqual({ value: 'College of Lore', disabled: false, sheet: true, problem: false });
       expect((await shownIn(page)).classes[0].subclass).toBe('College of Lore');
     });
