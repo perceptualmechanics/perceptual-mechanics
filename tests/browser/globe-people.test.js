@@ -270,12 +270,15 @@ describe.each([['phone', PHONE], ['desktop', DESKTOP]])('the Globe\'s panel on a
     test('is named while the sheet loads, then by the sheet itself', async () => {
       // Slow the network right down, so we can catch the dialog mid-load.
       await page.emulateNetworkConditions({ download: 50_000, upload: 50_000, latency: 1500 });
-      await page.click('.map-panel-people a.sheet-link');
-      const loading = await page.waitForFunction(() => {
+      // Watching from before the click and on each change to the page, not
+      // each frame: a busy page (the globe in software WebGL) can go seconds
+      // between frames, long enough for the sheet to arrive unseen.
+      const loading = page.waitForFunction(() => {
         const d = document.querySelector('dialog.sheet-dialog');
         return d?.open && document.getElementById(d.getAttribute('aria-labelledby'))?.textContent;
-      });
-      expect(await loading.jsonValue()).toBe('Opening the sheet…');
+      }, { polling: 'mutation' });
+      await page.click('.map-panel-people a.sheet-link');
+      expect(await (await loading).jsonValue()).toBe('Opening the sheet…');
       await page.emulateNetworkConditions(null); // back to full speed
       await page.waitForFunction(() => document.getElementById('sheet-dialog-title')?.tagName === 'H2', { timeout: 20_000 });
     });

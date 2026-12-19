@@ -4427,4 +4427,10 @@ brackets it reached the builder, which gave this Artifact to every Danae at
 rule is one rarity step early, and that row tops out at Very Rare, so no row
 gives an Artifact. The clause is gone, and Orna's Sister is the DM's to
 give. Its attack now reads the book's "its damage is Force damage" instead
-of the staff's Bludgeoning. Browser tests: 853 passed.
+of the staff's Bludgeoning. Browser tests: 853 passed. **The sheet dialog's
+slow-connection test stopped racing the frame rate.** It used to look for
+"Opening the sheet…" once per frame, starting only after the click. On CI's
+software WebGL the globe can go seconds between frames, so the throttled sheet
+could arrive first, and that failed the first deploy run. It now waits from
+before the click and checks on every DOM change. With a 5 s main-thread stall
+after the click, the old test fails as CI did and the new one passes.
