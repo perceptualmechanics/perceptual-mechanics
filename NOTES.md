@@ -4434,3 +4434,14 @@ software WebGL the globe can go seconds between frames, so the throttled sheet
 could arrive first, and that failed the first deploy run. It now waits from
 before the click and checks on every DOM change. With a 5 s main-thread stall
 after the click, the old test fails as CI did and the new one passes.
+
+### 7.15.21 — Euphonia 0.2.2
+
+**Euphonia 0.2.2 (release-2026-12-18j): the contents.**
+- **The World's contents** now list its 22 sections under Powers and Factions and The State of the World, all on one page.
+- **Bookmarks:** every chapter book's go one level deeper.
+- **Where the page numbers come from:** the outline Chromium writes as it prints each chapter.
+- **The heading guard:** the build reads every heading back from the page it is credited to.
+- **The Classes' lost row.** The contents page used to hide whatever ran past its foot, so 0.2.1's Classes lost its Magic Items row. Contents now run on to a second page instead, and The Classes takes two (281 to 282 pages).
+- **Basket 4's chapter lines** bring Life on the Border back to one contents page.
+- **Pages changed:** 6 of 815, the contents pages plus two Counsellor pages whose printed page numbers moved. Tests: 61 unit, 853 browser passed.

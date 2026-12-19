@@ -1,9 +1,9 @@
 {
  "provenance": {
   "source": "Euphonia.md",
-  "sha256": "145ee2409e2cf269f8791f274db11d55717198c3e3e3932e0fc5079ec91f617c",
-  "tag": "release-2026-12-18i",
-  "commit": "3e145241e7a18287a135f1f8d10467299f7e5903",
+  "sha256": "2406682e28835a7c991ffad40b194d50f834bb98e08634f8f4f060f27934c117",
+  "tag": "release-2026-12-18j",
+  "commit": "2921f0d651781cad44b946b1d99d42c121abc27e",
   "exporter": "class-kit/site_export.py",
   "exporter_version": 49,
   "rules": {
@@ -35,7 +35,7 @@
   {
    "name": "Counsellor",
    "place": "chapter",
-   "blurb": "Int. The people class: spymasters, marshals, factors, majordomos, gamesters and the Hollowed.",
+   "blurb": "Int. The people class: spymasters, marshals, factors, gamesters and majordomos.",
    "traits": [
     {
      "trait": "Primary Ability",
@@ -701,7 +701,7 @@
   {
    "name": "Courtier",
    "place": "chapter",
-   "blurb": "A new class. The accomplished person of every court's ideal, who makes it all look effortless.",
+   "blurb": "Cha half caster. The accomplished person, as every court imagines one.",
    "traits": [
     {
      "trait": "Primary Ability",
@@ -1666,7 +1666,7 @@
   {
    "name": "Mhizha",
    "place": "chapter",
-   "blurb": "Int half caster. Mutapa’s artificer: magic through tools, and an Arc Gun in the fight.",
+   "blurb": "Int half caster. Mutapa’s artificer, who works magic through tools.",
    "traits": [
     {
      "trait": "Primary Ability",
@@ -5026,7 +5026,7 @@
   {
    "name": "Revelator",
    "place": "chapter",
-   "blurb": "Half caster. The planes of the Plenum.",
+   "blurb": "Wis half caster. The planes of the Plenum.",
    "traits": [
     {
      "trait": "Primary Ability",
