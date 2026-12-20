@@ -15,7 +15,7 @@ import { execFileSync } from 'node:child_process';
 import { createHash } from 'node:crypto';
 import { existsSync, writeFileSync } from 'node:fs';
 import { homedir } from 'node:os';
-import { join } from 'node:path';
+import { join, posix } from 'node:path';
 import { pathToFileURL } from 'node:url';
 
 const MASTER = 'euphonia/Euphonia.md';
@@ -36,7 +36,6 @@ export function releasedMaster(stamps) {
 // The book's checkout: the site's one setting for where the book is. A
 // release worktree is named the same way (the book's PROCESS.md 6.4).
 export const BOOK_REPO = process.env.EUPHONIA_REPO || join(homedir(), 'Code', 'euphonia');
-const BOOK = 'book';   // the book's own folder in that repo: the master, its stamps and its PDFs
 
 const bookGit = (...args) => {
   if (!existsSync(BOOK_REPO)) return null;
@@ -48,9 +47,33 @@ const bookGit = (...args) => {
 export const bookHere = () => bookGit('rev-parse', '--git-dir') !== null;
 export const bookHas = commit => /^[0-9a-f]{40}$/.test(commit ?? '') && bookGit('cat-file', '-e', `${commit}^{commit}`) !== null;
 
+// The book's own folder in that repo (the master, its stamps and its PDFs)
+// as `commit` holds it: the one folder that holds these files, which the
+// book's stamplib.py knows it by (TREES). Read per commit because the
+// reorg of 2026-12-20 renamed it from book/ to euphonia/, and every tag
+// before that keeps the old name; a pin is one of those tags.
+const BOOK_MARKS = ['Euphonia.md', 'tools/stamplib.py'];
+const bookDirs = new Map();
+function bookDir(commit) {
+  const sha = bookGit('rev-parse', '--verify', `${commit}^{commit}`)?.toString().trim();
+  if (!sha) return null;
+  if (!bookDirs.has(sha)) {
+    const names = bookGit('ls-tree', '-r', '--full-tree', '--name-only', '-z', sha).toString().split('\0');
+    const have = new Set(names);
+    const found = [...new Set(names.filter(n => posix.basename(n) === BOOK_MARKS[0]).map(n => posix.dirname(n)))]
+      .filter(dir => BOOK_MARKS.every(m => have.has(posix.join(dir, m))));
+    if (found.length !== 1) throw new Error(`${commit} holds ${found.length} books (folders with ${BOOK_MARKS.join(' and ')}), not one`);
+    bookDirs.set(sha, found[0]);
+  }
+  return bookDirs.get(sha);
+}
+
 // A file of the book as `commit` holds it; null where this machine hasn't
 // the checkout or the commit, as on the deploy.
-export const bookFile = (commit, file) => commit ? bookGit('show', `${commit}:${BOOK}/${file}`) : null;
+export const bookFile = (commit, file) => {
+  const dir = commit && bookDir(commit);
+  return dir == null ? null : bookGit('show', `${commit}:${posix.join(dir, file)}`);
+};
 
 // The stamps of the commit a pin names, or of another commit of the book.
 export function stampsAt(commit) {
