@@ -202,10 +202,12 @@ export function verifyEuphoniaTongues({ data = tonguesData(), book = euphoniaDat
     // any: a chapter that names it, or a sentence of the book's languages
     // that names it with the region ("The learned of Europe write to each
     // other in Latin"). A chapter's passing word for it (a Latin name) is
-    // one such tie, so the languages' sentence counts beside it. A chapter
-    // can show a people without naming them (Europe's Jews, through the
-    // ghetto and a synagogue): the tongue's `tie` quotes the chapter where it
-    // does, and the quote is dropped once the chapter names them.
+    // one such tie, so the languages' sentence counts beside it. A region's
+    // chapter (The State of the World's, all this reads) can show a people
+    // without naming them: Europe's has the ghetto and a synagogue, and the
+    // book names the Jews in Powers and Factions, which ties them to no
+    // region. The tongue's `tie` quotes the chapter where it shows them, and
+    // the quote is dropped once the chapter names them.
     const said = flat(book.languages.data).split(/(?<=\.)\s+/);
     const naming = regions.filter(r => named(t.culture, flat(r)) || said.some(x => named(t.culture, x) && named(r.name, x))).map(r => r.name);
     const home = regions.find(r => r.name === t.region);
