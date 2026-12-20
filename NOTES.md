@@ -4458,3 +4458,16 @@ after the click, the old test fails as CI did and the new one passes.
 - **A Secret reads its new rule.** It takes one level 1 or 2 spell from any class's list, of the Courtier's four schools, at a level the Courtier has slots for. The old reading of "the Courtier spell list" is gone. The builder gate checks the new one, and it fails when the school limit is taken out (119 spells offered).
 - **The Reading's twelve Courtiers** choose Honor and Sight, so all 188 people keep a full build.
 - **Pages changed:** 142 of 817. The Classes grows from 282 to 285 pages and The World shrinks from 166 to 165. Tests: 61 unit and 853 browser passed.
+
+### 7.15.24 — Euphonia 0.2.5
+
+**Euphonia 0.2.5 (release-2026-12-20b), the site's first since 0.2.3: it carries 0.2.4's basket as well.**
+- **What 0.2.4 brought:** the Revelator's sixth pathway, the Forge, with its sheet. The Classes is now in three Parts, and The Classes in the World moved to The World as one contents row. Every new spell is in one Spells appendix, and A First Look prints its classes' spells again.
+- **What 0.2.5 fixes:** the Hearth, the Forge's start, was missing from the earth ends in three places. The map gate caught one of them: the Wheel's planes table didn't list the Hearth.
+- **The Plenum has six roads.** With six, the Tree's road missed its end by 1.0. The search now judges each road as it is drawn, at the fine step, and takes the shortest that arrives. All six now arrive (the Tree within 1.2e-14). On 0.2.3's data every road's legs come out as before.
+- **The roads gate counts the book's pathways.** It no longer expects five; it fails only when the export has none, and a planted empty export fails it.
+- **The Forge in the builder:** 48 effects, all in one new build. No other build gained or lost one.
+- **60 fps held**, dragging the globe with the Plenum on (before, then after):
+  - Chrome (GPU): median 16.7 ms at both sizes; p95 16.7 to 16.8 ms at 1440x900@2x, 16.7 ms at 390x844@3x. Script per frame 2.5 to 3.0 ms, and 2.4 to 2.8 ms on the phone size.
+  - Firefox (a real window): median 8.3 ms at 120 Hz; p95 16.7 ms at 1440x900@2x, 8.4 ms at 390x844@3x. Script per frame 2 to 3 ms.
+- **Pages changed since 0.2.3:** 243 of 830. 0.2.5 alone changed 42 pages of The Classes (232 to 233). Tests: 61 unit and 853 browser passed.

@@ -1,9 +1,9 @@
 {
  "provenance": {
   "source": "Euphonia.md",
-  "sha256": "5d9bcab324188f0531df19842a184a03ff8b884a0698fa72bc658adccd15bf63",
-  "tag": "release-2026-12-19",
-  "commit": "5aa3984a630ae9053a3d80200a6644dab23b0fa3",
+  "sha256": "d6e5b7e5bfdad517159f0e6b95f8a64eb1d86bd4ea564881cc0efec3ce520fd9",
+  "tag": "release-2026-12-20b",
+  "commit": "6a14ea63335512cece90ad0410bc7d0d89c53f27",
   "exporter": "class-kit/site_export.py",
   "exporter_version": 49,
   "rules": {
@@ -35,7 +35,7 @@
   {
    "name": "Counsellor",
    "place": "chapter",
-   "blurb": "Int. The people class: spymasters, marshals, factors, gamesters and majordomos.",
+   "blurb": "Int. A brilliant mind, and the court officer it becomes.",
    "traits": [
     {
      "trait": "Primary Ability",
@@ -701,7 +701,7 @@
   {
    "name": "Courtier",
    "place": "chapter",
-   "blurb": "Cha half caster. The accomplished person, as every court imagines one.",
+   "blurb": "Cha half caster. The accomplished person every court imagines.",
    "traits": [
     {
      "trait": "Primary Ability",
@@ -1130,7 +1130,7 @@
     {
      "title": "Courtier Accomplishments",
      "feature": "Accomplishments and Regard",
-     "text": "The accomplishments are listed by the level you need to take them. Each counts as the one art in parentheses after its name.\n\n| Art | From Courtier level 1 | From Courtier level 11 |\n|---|---|---|\n| Arms | Fencing Style, Horse and Bow, The Code, The Hunt, The Second Weapon | A Master's Salle |\n| Letters | Correspondence, Tongues | The Republic of Letters |\n| Muses | An Instrument of Your Art, The Stage | A Crown's Commission |\n| Society | Every Table, Patronage, The Gaming House | The Ear of the King |\n| Mysteries | A Secret, The Library | A Great Work |\n\n### From Courtier Level 1\n\n***A Secret (Mysteries).*** Choose one level 1 or level 2 spell from any class's spell list, of a level for which you have spell slots and of one of the Courtier's four schools: Enchantment, Illusion, Divination or Abjuration. It's a secret because no Courtier was taught it. You always have it prepared. It counts as a Courtier spell for you and doesn't count against your number of prepared spells, and once per Long Rest you can cast it without expending a spell slot. You can take this accomplishment twice, choosing a different spell each time.\n\n***An Instrument of Your Art (Muses).*** You gain proficiency with one musical instrument, one type of Artisan's Tools or the Disguise Kit, and you have Advantage on ability checks you make with it. A work you make with it, given as a gift, earns you an audience with the person who receives it. You can take this accomplishment more than once, choosing a different tool each time.\n\n***Correspondence (Letters).*** You gain proficiency with Calligrapher's Supplies and the Forgery Kit. A letter you write in your own hand is opened and read by its recipient before any other mail, whoever they are, and you can tell when a letter you receive has been opened and resealed on the way, whether by a postmaster or a *cabinet noir*.\n\n***Every Table (Society).*** You gain proficiency in two of these skills: Deception, Insight, Intimidation or Persuasion.\n\n***Fencing Style (Arms).*** You gain a Fighting Style feat of your choice. You can take this accomplishment twice, choosing a different feat each time.\n\n***Horse and Bow (Arms).*** You gain proficiency with Longbows and in the Animal Handling skill, and you have Advantage on checks and saving throws to stay mounted. Effortless Arms doesn't reach a bow: you shoot on Dexterity.\n\n***Patronage (Society).*** You have a patron at one court or great house of your choice (a king's chamber, a cardinal's household, a factor of Mutapa's House of the Bird) who will receive you, lend you modest sums and speak for you to that court's authorities. If you lose the patron, you can find another at a different court after a month there. What the courts of 1668 are doing this year is a game of its own, The Season (*The DM's Book*, Adventures and Hooks).\n\n***The Code (Arms).*** You know the customs of the duel in any land you've lived in: who can challenge whom, over what, with which weapons and what the law will overlook. You can serve as a second, and a challenge you carry or accept is honored by both sides. Before a fight that begins with words, you can tell whether the other side means to keep the forms.\n\n***The Gaming House (Society).*** You gain proficiency with two Gaming Sets, and you always know when a game you're watching is crooked.\n\n***The Hunt (Arms).*** You gain proficiency in the Survival skill, and you keep a trained hawk or a brace of hounds that hunts for you but never fights. You're welcome at any hunt a court holds, and whoever rides beside you there speaks more freely than they would indoors.\n\n***The Library (Mysteries).*** You gain proficiency in two of these skills: Arcana, History, Nature or Religion.\n\n***The Second Weapon (Arms).*** You gain proficiency with one Martial weapon of your choice, and you can use the mastery property of one kind of weapon you're proficient with, in addition to the kinds Weapon Mastery gives you.\n\n***The Stage (Muses).*** You gain proficiency in the Performance skill and with the Disguise Kit. When you perform for at least 1 minute, you can choose one creature in the audience: if it isn't Hostile, its attitude toward you improves by one step until your next Long Rest, unless you give it reason otherwise.\n\n***Tongues (Letters).*** You learn two languages of your choice, and you can read any script used to write a language you know, however archaic. You can take this accomplishment more than once.\n\n### From Courtier Level 11\n\nYour seventh accomplishment comes at level 11. From then on, any accomplishment you gain or swap in can be one of these.\n\n***A Crown's Commission (Muses).*** You hold an appointment as artist to one sovereign of your choice. While you serve, you have lodging at that court, a pension of 50 GP a month and a place in its ceremonies, and your work hangs where everyone who matters will see it. Once per month you can ask the sovereign's household a favor that costs it nothing but attention: an introduction, a pass through a closed gate, a seat at a dinner.\n\n***A Great Work (Mysteries).*** Choose one level 6 spell from any class's spell list, of any school: the great work is the one time a courtier reaches past their own kind of magic. You always have it prepared, it counts as a Courtier spell for you and you can cast it once without expending a spell slot; you regain that use when you finish a Long Rest. It stays one spell as it grows: when you reach Courtier levels 13, 15 and 17, you can replace it with one a level higher (level 7, then 8, then 9), and your level 9 Great Work can be *Wish* (with all of that spell's usual risks).\n\n***A Master's Salle (Arms).*** You keep a fencing school in a city of your choice, and its pupils, from the younger children of great houses to princes, owe you a student's loyalty. In that city, or at any court where one of them now serves, you can call on a pupil once a month for a sword at your side, a message carried or a word in the right ear. The DM says which pupils are at a given court; there's usually at least one. A challenge issued in your school's name is always answered, and always by the person challenged.\n\n***The Ear of the King (Society).*** Once per month, you can have a private audience of a few minutes with any ruler who has received you before, without going through their ministers. What you say reaches them exactly as you say it. What they do about it is theirs.\n\n***The Republic of Letters (Letters).*** You keep a correspondence with scholars in the great cities of the world, from the Royal Society to the madrasas of Isfahan. Any library, archive, academy or college admits you as a colleague. Once a week, a letter to your correspondents brings back an answer to one question of learning (history, law, languages, natural philosophy or theology) as accurate as the learned world can make it, in the time the post takes."
+     "text": "The accomplishments are listed by the level you need to take them. Each counts as the one art in parentheses after its name.\n\n| Art | From Courtier level 1 | From Courtier level 11 |\n|---|---|---|\n| Arms | Fencing Style, Horse and Bow, The Code, The Hunt, The Second Weapon | A Master's Salle |\n| Letters | Correspondence, Tongues | The Republic of Letters |\n| Muses | An Instrument of Your Art, The Stage | A Crown's Commission |\n| Society | Every Table, Patronage, The Gaming House | The Ear of the King |\n| Mysteries | A Secret, The Library | A Great Work |\n\n### From Courtier Level 1\n\n***A Secret (Mysteries).*** Choose one level 1 or level 2 spell from any class's spell list, of a level for which you have spell slots and of one of the Courtier's four schools: Enchantment, Illusion, Divination or Abjuration. It's a secret because no teacher gave it to you: you found it yourself, on the Courtier list or off it. You always have it prepared. It counts as a Courtier spell for you and doesn't count against your number of prepared spells, and once per Long Rest you can cast it without expending a spell slot. You can take this accomplishment twice, choosing a different spell each time.\n\n***An Instrument of Your Art (Muses).*** You gain proficiency with one musical instrument, one type of Artisan's Tools or the Disguise Kit, and you have Advantage on ability checks you make with it. A work you make with it, given as a gift, earns you an audience with the person who receives it. You can take this accomplishment more than once, choosing a different tool each time.\n\n***Correspondence (Letters).*** You gain proficiency with Calligrapher's Supplies and the Forgery Kit. A letter you write in your own hand is opened and read by its recipient before any other mail, whoever they are, and you can tell when a letter you receive has been opened and resealed on the way, whether by a postmaster or a *cabinet noir*.\n\n***Every Table (Society).*** You gain proficiency in two of these skills: Deception, Insight, Intimidation or Persuasion.\n\n***Fencing Style (Arms).*** You gain a Fighting Style feat of your choice. You can take this accomplishment twice, choosing a different feat each time.\n\n***Horse and Bow (Arms).*** You gain proficiency with Longbows and in the Animal Handling skill, and you have Advantage on checks and saving throws to stay mounted. Effortless Arms doesn't reach a bow: you shoot on Dexterity.\n\n***Patronage (Society).*** You have a patron at one court or great house of your choice (a king's chamber, a cardinal's household, a factor of Mutapa's House of the Bird) who will receive you, lend you modest sums and speak for you to that court's authorities. If you lose the patron, you can find another at a different court after a month there. What the courts of 1668 are doing this year is a game of its own, The Season (*The DM's Book*, Adventures and Hooks).\n\n***The Code (Arms).*** You know the customs of the duel in any land you've lived in: who can challenge whom, over what, with which weapons and what the law will overlook. You can serve as a second, and a challenge you carry or accept is honored by both sides. Before a fight that begins with words, you can tell whether the other side means to keep the forms.\n\n***The Gaming House (Society).*** You gain proficiency with two Gaming Sets, and you always know when a game you're watching is crooked.\n\n***The Hunt (Arms).*** You gain proficiency in the Survival skill, and you keep a trained hawk or a brace of hounds that hunts for you but never fights. You're welcome at any hunt a court holds, and whoever rides beside you there speaks more freely than they would indoors.\n\n***The Library (Mysteries).*** You gain proficiency in two of these skills: Arcana, History, Nature or Religion.\n\n***The Second Weapon (Arms).*** You gain proficiency with one Martial weapon of your choice, and you can use the mastery property of one kind of weapon you're proficient with, in addition to the kinds Weapon Mastery gives you.\n\n***The Stage (Muses).*** You gain proficiency in the Performance skill and with the Disguise Kit. When you perform for at least 1 minute, you can choose one creature in the audience: if it isn't Hostile, its attitude toward you improves by one step until your next Long Rest, unless you give it reason otherwise.\n\n***Tongues (Letters).*** You learn two languages of your choice, and you can read any script used to write a language you know, however archaic. You can take this accomplishment more than once.\n\n### From Courtier Level 11\n\nYour seventh accomplishment comes at level 11. From then on, any accomplishment you gain or swap in can be one of these.\n\n***A Crown's Commission (Muses).*** You hold an appointment as artist to one sovereign of your choice. While you serve, you have lodging at that court, a pension of 50 GP a month and a place in its ceremonies, and your work hangs where everyone who matters will see it. Once per month you can ask the sovereign's household a favor that costs it nothing but attention: an introduction, a pass through a closed gate, a seat at a dinner.\n\n***A Great Work (Mysteries).*** Choose one level 6 spell from any class's spell list, of any school: the great work is the one time a courtier reaches past their own kind of magic. You always have it prepared, it counts as a Courtier spell for you and you can cast it once without expending a spell slot; you regain that use when you finish a Long Rest. It stays one spell as it grows: when you reach Courtier levels 13, 15 and 17, you can replace it with one a level higher (level 7, then 8, then 9), and your level 9 Great Work can be *Wish* (with all of that spell's usual risks).\n\n***A Master's Salle (Arms).*** You keep a fencing school in a city of your choice, and its pupils, from the younger children of great houses to princes, owe you a student's loyalty. In that city, or at any court where one of them now serves, you can call on a pupil once a month for a sword at your side, a message carried or a word in the right ear. The DM says which pupils are at a given court; there's usually at least one. A challenge issued in your school's name is always answered, and always by the person challenged.\n\n***The Ear of the King (Society).*** Once per month, you can have a private audience of a few minutes with any ruler who has received you before, without going through their ministers. What you say reaches them exactly as you say it. What they do about it is theirs.\n\n***The Republic of Letters (Letters).*** You keep a correspondence with scholars in the great cities of the world, from the Royal Society to the madrasas of Isfahan. Any library, archive, academy or college admits you as a colleague. Once a week, a letter to your correspondents brings back an answer to one question of learning (history, law, languages, natural philosophy or theology) as accurate as the learned world can make it, in the time the post takes."
     }
    ],
    "subclasses": [
@@ -1708,7 +1708,7 @@
   {
    "name": "Mhizha",
    "place": "chapter",
-   "blurb": "Int half caster. Mutapa’s artificer, who works magic through tools.",
+   "blurb": "Int half caster. Mutapa’s artificer: magic through tools.",
    "traits": [
     {
      "trait": "Primary Ability",
@@ -4251,7 +4251,7 @@
     {
      "name": "Vitalist",
      "place": "appendix",
-     "lead": "You couldn't find where your body stopped. The life in your chest and the life in the air, the ground, the river and the people beside you are one current, and you're a place where it runs strong. When you heal someone, you aren't giving away something of yours: you mend a little yourself, and whatever they can't hold goes on to the next one who needs it. You work with your hands as much as your simples: you lay them on a patient, the warmth runs through, and the patient feels it before the medicine.\n\nIt shows on you, too. A Vitalist has the look of someone just back from a long walk in good air, a warmth in the face that doesn't fade in a sickroom or a siege. In the villages you arrive with a basket of simples, open every window and ask for nothing but the room over the byre, and you can diagnose and treat a field, a well or a herd as readily as a patient. Europe has no school for animal doctors, and every court runs on horses, so Lanternhall calls Vitalists the horse doctors, and the Grand Equerry sends for them first.\n\nParacelsus said the body is a little world and the world a great body. Lanternhall took the inward half and found the Font; the Vitalists took the other half at its word. Every tradition has its herbal: Li Shizhen's *Bencao gangmu*, Ibn al-Baytar's book of simples on apothecaries' shelves from Cairo to Istanbul, the living practice of the Ayurvedic physicians of the Malabar coast and the knowledge an *n'anga* in Mutapa carries in memory, root by root. A Vitalist trained in one is its student, not its owner.\n\nThe bandage and the hands each have their controversy. Since 1658 Europe has argued about Sir Kenelm Digby's powder of sympathy, which heals a wound through the bandage that bound it, wherever the patient is. A Vitalist makes it work, which settles that question and starts several others. In 1666 all England talked about Valentine Greatrakes, the Irish Stroker, who cured by passing his hands over the sick, and Charles II touches thousands a year for the King's Evil. In Isfahan and Delhi a healer breathes a prayer over the sick, the *dam*. Lanternhall says most of them are sincere and a few are Vitalists.",
+     "lead": "You couldn't find where your body stopped. The life in your chest and the life in the air, the ground, the river and the people beside you are one current, and you're a place where it runs strong. When you heal someone, you aren't giving away something of yours: you mend a little yourself, and whatever they can't hold goes on to the next one who needs it. You work with your hands as much as your simples: you lay them on a patient, the warmth runs through, and the patient feels it before the medicine.\n\nIt shows on you, too. A Vitalist has the look of someone just back from a long walk in good air, a warmth in the face that doesn't fade in a sickroom or a siege. In the villages you arrive with a basket of simples, open every window and ask for nothing but the room over the byre, and you can diagnose and treat a field, a well or a herd as readily as a patient. Europe has no school for animal doctors, and every court runs on horses, so Lanternhall calls Vitalists the horse doctors, and the Grand Equerry sends for them first.\n\nParacelsus said the body is a little world and the world a great body. Lanternhall took the inward half and found the Font; the Vitalists took the other half at its word. Every tradition has its herbal: Li Shizhen's *Bencao gangmu*, Ibn al-Baytar's book of simples on apothecaries' shelves from Cairo to Istanbul, the living practice of the Ayurvedic physicians of the Malabar coast, the knowledge an *n'anga* in Mutapa carries in memory, root by root, and the plant knowledge of the Duwamish and their Coast Salish neighbors on the great sound of the northwest coast, where the first lesson is telling camas from death camas. A Vitalist trained in one is its student, not its owner. No European ship has reached that sound, and a Duwamish Vitalist there reads the herring spawn, treats a camas prairie by burning it and has never heard of Lanternhall.\n\nThe bandage and the hands each have their controversy. Since 1658 Europe has argued about Sir Kenelm Digby's powder of sympathy, which heals a wound through the bandage that bound it, wherever the patient is. A Vitalist makes it work, which settles that question and starts several others. In 1666 all England talked about Valentine Greatrakes, the Irish Stroker, who cured by passing his hands over the sick, and Charles II touches thousands a year for the King's Evil. In Isfahan and Delhi a healer breathes a prayer over the sick, the *dam*. Lanternhall says most of them are sincere and a few are Vitalists.",
      "features": [
       {
        "level": 3,
@@ -4869,6 +4869,33 @@
      "text": "You touch a willing creature and put it under.\n\nThe creature has the Unconscious condition for the duration. While the spell lasts, it can't be woken by damage or by any other means, except by your touch (no action required) or by *Dispel Magic* or comparable magic. You have Advantage on Intelligence (Medicine) checks made to treat it while it is under. It is unaware of its surroundings and remembers nothing of what is done to it."
     },
     {
+     "name": "Arc",
+     "level": 3,
+     "school": "Transmutation",
+     "classes": [
+      "Sorcerer",
+      "Wizard"
+     ],
+     "casting": "Bonus Action",
+     "damage": [
+      "Lightning"
+     ],
+     "range": "Self",
+     "reach": null,
+     "area": null,
+     "higher": "The damage increases by 1d8 for each spell slot level above 3.",
+     "attack": null,
+     "save": "Dexterity",
+     "dice": {
+      "dice": "2d8",
+      "type": "Lightning"
+     },
+     "upgrade": null,
+     "components": "V",
+     "duration": "Instantaneous",
+     "text": "You become the signal for an instant, and arrive.\n\nChoose an unoccupied space you can see within 60 feet of yourself. You teleport to that space, traveling as a line of current between the two points. Each creature in a Line 5 feet wide between the space you left and the space you arrive in must make a Dexterity saving throw, taking 2d8 Lightning damage on a failed save, or half as much damage on a successful one.\n\n**Using a Higher-Level Spell Slot.** The damage increases by 1d8 for each spell slot level above 3."
+    },
+    {
      "name": "Cold Storage",
      "level": 3,
      "school": "Transmutation",
@@ -5035,33 +5062,6 @@
      "components": "V, S, M (diamonds worth 300+ GP for each creature the spell returns to life, which the spell consumes)",
      "duration": "Concentration, up to 1 minute",
      "text": "You breathe for everyone around you, and they breathe again.\n\nWhen you cast this spell, each creature of your choice in the Emanation regains Hit Points equal to 2d8 plus your spellcasting ability modifier. Each creature of your choice in the Emanation that died since the start of your last turn returns to life, provided its body isn't missing any vital parts, and regains those Hit Points as well. Each creature of your choice in the Emanation that has the Prone condition can stand up without spending any movement, and the Blinded, Charmed, Deafened, Frightened, Paralyzed, Poisoned and Stunned conditions end on each creature of your choice in the Emanation.\n\nFor the duration, each creature of your choice in the Emanation has Advantage on saving throws against the Charmed, Frightened, Paralyzed and Stunned conditions. At the start of each of your turns for the duration, each creature of your choice in the Emanation that is Bloodied or has 0 Hit Points regains Hit Points equal to 2d8 plus your spellcasting ability modifier.\n\n**Using a Higher-Level Spell Slot.** When you cast this spell using a level 9 spell slot, the healing increases to 3d8 plus your spellcasting ability modifier."
-    },
-    {
-     "name": "Arc",
-     "level": 3,
-     "school": "Transmutation",
-     "classes": [
-      "Sorcerer",
-      "Wizard"
-     ],
-     "casting": "Bonus Action",
-     "damage": [
-      "Lightning"
-     ],
-     "range": "Self",
-     "reach": null,
-     "area": null,
-     "higher": "The damage increases by 1d8 for each spell slot level above 3.",
-     "attack": null,
-     "save": "Dexterity",
-     "dice": {
-      "dice": "2d8",
-      "type": "Lightning"
-     },
-     "upgrade": null,
-     "components": "V",
-     "duration": "Instantaneous",
-     "text": "You become the signal for an instant, and arrive.\n\nChoose an unoccupied space you can see within 60 feet of yourself. You teleport to that space, traveling as a line of current between the two points. Each creature in a Line 5 feet wide between the space you left and the space you arrive in must make a Dexterity saving throw, taking 2d8 Lightning damage on a failed save, or half as much damage on a successful one.\n\n**Using a Higher-Level Spell Slot.** The damage increases by 1d8 for each spell slot level above 3."
     }
    ]
   },
@@ -5445,7 +5445,7 @@
     {
      "level": 3,
      "name": "Revelator Pathway",
-     "text": "You gain a Revelator subclass of your choice: the pathway that called you on your spirit voyage. The Bridge, the River of Life, the Mountain, the River of Death and the Tree follow the class's features, under Revelator Subclasses, which describes the road each one walks. For the rest of your career, you gain each of your pathway's features that are of your Revelator level or lower; the Tree also has one at level 5."
+     "text": "You gain a Revelator subclass of your choice: the pathway that called you on your spirit voyage. The Bridge, the River of Life, the Mountain, the River of Death, the Tree and the Forge follow the class's features, under Revelator Subclasses, which describes the road each one walks. For the rest of your career, you gain each of your pathway's features that are of your Revelator level or lower; the Tree also has one at level 5."
     },
     {
      "level": 4,
@@ -5510,7 +5510,7 @@
     {
      "level": 20,
      "name": "The Circuit Made Whole",
-     "text": "You gain the following benefits.\n\n**Every Revelation.** You know every Revelation in the Cosmography.\n\n**Favor in the Moment.** When you roll Initiative, you regain up to two Favors. The Hard Roads add up: you regain one more for every two Hard Roads you have walked, and if you have walked all seven, you also have Advantage on the Constitution saving throw for the Strain of Reach Beyond.\n\n**The Road Walked Whole.** Getting here was the walk. The earth end where your pathway called you, its Inner Circuit plane and its Far Circuit plane are the road you took to level 20, whether or not you stood on each in the body, and the road answers you from end to end. This counts only for The Road Walked Whole; for Soul's Journey's Favors and the Hard Roads, a plane is walked only as Soul's Journey says. Once per Long Rest, as a Bonus Action, you can bring your pathway's road into the fight for 1 minute:\n\n- **The Bridge: The Sentence.** Attack rolls against the creature you have Weighed have Advantage. If you Weigh another creature, the sentence moves to it.\n- **The River of Life: Oceanus.** Your Wellspring runs as Oceanus: every creature of your choice within 60 feet of you is in it. If you have no Wellspring open, one opens under you at no cost, and either way it lasts the minute.\n- **The Mountain: The Summit.** Twofold Vista's second Influence costs no Favor, and a plane can answer you on two of your turns in a row.\n- **The River of Death: The Flood.** The Unpaid fill a 60-foot Emanation from you, as The Unpaid describes, in addition to any crowd you have already let in.\n- **The Tree: The Hall Rides Out.** You and your allies within 30 feet of you have Advantage on attack rolls."
+     "text": "You gain the following benefits.\n\n**Every Revelation.** You know every Revelation in the Cosmography.\n\n**Favor in the Moment.** When you roll Initiative, you regain up to two Favors. The Hard Roads add up: you regain one more for every two Hard Roads you have walked, and if you have walked all seven, you also have Advantage on the Constitution saving throw for the Strain of Reach Beyond.\n\n**The Road Walked Whole.** Getting here was the walk. The earth end where your pathway called you, its Inner Circuit plane and its Far Circuit plane are the road you took to level 20, whether or not you stood on each in the body, and the road answers you from end to end. This counts only for The Road Walked Whole; for Soul's Journey's Favors and the Hard Roads, a plane is walked only as Soul's Journey says. Once per Long Rest, as a Bonus Action, you can bring your pathway's road into the fight for 1 minute:\n\n- **The Bridge: The Sentence.** Attack rolls against the creature you have Weighed have Advantage. If you Weigh another creature, the sentence moves to it.\n- **The River of Life: Oceanus.** Your Wellspring runs as Oceanus: every creature of your choice within 60 feet of you is in it. If you have no Wellspring open, one opens under you at no cost, and either way it lasts the minute.\n- **The Mountain: The Summit.** Twofold Vista's second Influence costs no Favor, and a plane can answer you on two of your turns in a row.\n- **The River of Death: The Flood.** The Unpaid fill a 60-foot Emanation from you, as The Unpaid describes, in addition to any crowd you have already let in.\n- **The Tree: The Hall Rides Out.** You and your allies within 30 feet of you have Advantage on attack rolls.\n- **The Forge: The Mountain's Fire.** Each creature of your choice within 30 feet of you is tempered for the minute, without opening a vista, and Temper's reduction applies to the first damage each of them takes on each turn."
     }
    ],
    "option_lists": [],
@@ -5999,6 +5999,85 @@
        "text": "Rise Each Dawn recharges when you finish a Short or Long Rest. When an ally you can see within 30 feet of yourself drops to 0 Hit Points and doesn't die outright, you can take a Reaction to spend Rise Each Dawn on that ally instead, if you have a spirit: your spirit falls in the ally's place, and the ally drops to 1 Hit Point."
       }
      ]
+    },
+    {
+     "name": "The Forge",
+     "place": "chapter",
+     "lead": "A Revelator of the Forge has stood at the smithy in the heart of the Mountain, where every road meets. The other five pathways are roads out from the world. The Forge is where they come together and something gets made: it burns the Tree's wood, draws its water from the River of Life, quenches the work into the River of Death and sends what it makes out across the Bridge, which it built. In a fight you temper an ally against the next blow and send them in burning. Out of one, any workshop takes you in, you know who made a thing and when, and you can mend what's broken.\n\nYour road runs from the Hearth, where every fire anyone has stared into long enough opens onto the Deep Ethereal (level 3), up to the House of Song's workshops (level 7), and down at last to Gehenna's refining fire (level 15). Between them it passes through the Middle World, at the center of the Wheel, where the Mountain's fire is: from the House of Song above to Gehenna below, work shared and work sold.",
+     "features": [
+      {
+       "level": 3,
+       "name": "Forge Spells",
+       "text": "When you reach a Revelator level specified in the Forge Spells table, you thereafter always have the listed spells prepared, and you know the listed Revelation. The spells count as Revelator spells for you.\n\n| Revelator Level | Spell | Revelation |\n|---|---|---|\n| 3 | *Searing Smite* | The Hearth |\n| 5 | *Heat Metal* | — |\n| 7 | — | The House of Song |\n| 9 | *Glyph of Warding* | — |\n| 13 | *Fire Shield* | — |\n| 15 | — | Gehenna |\n| 17 | *Wall of Stone* | — |",
+       "spells": [
+        {
+         "level": 3,
+         "spells": [
+          "Searing Smite"
+         ]
+        },
+        {
+         "level": 5,
+         "spells": [
+          "Heat Metal"
+         ]
+        },
+        {
+         "level": 9,
+         "spells": [
+          "Glyph of Warding"
+         ]
+        },
+        {
+         "level": 13,
+         "spells": [
+          "Fire Shield"
+         ]
+        },
+        {
+         "level": 17,
+         "spells": [
+          "Wall of Stone"
+         ]
+        }
+       ]
+      },
+      {
+       "level": 3,
+       "name": "The Hearth",
+       "text": "You know the Revelation of the Hearth (Forge Spells table)."
+      },
+      {
+       "level": 3,
+       "name": "Temper",
+       "text": "Whenever you open a vista, of any plane and for any purpose, you can also temper one creature you can see within 30 feet of the vista: yourself or an ally. Only one creature can be tempered at a time, and tempering another ends the first. A tempered creature stays tempered until the start of your next turn. The first time it takes damage while tempered, that damage is reduced by your Proficiency Bonus."
+      },
+      {
+       "level": 3,
+       "name": "The Maker's Mark",
+       "text": "You gain proficiency with Smith's Tools and one other type of Artisan's Tools of your choice (if you already have either, choose another type instead). By handling a worked object for 1 minute, you know who made it, roughly when and where, and whether its maker was proud of it; a maker's mark meant only for another master to find is plain to you. Any smithy, mason's yard or printing house lets you borrow a bench and its tools for the day."
+      },
+      {
+       "level": 7,
+       "name": "The House of Song",
+       "text": "You know the Revelation of the House of Song (Forge Spells table)."
+      },
+      {
+       "level": 7,
+       "name": "Many Hands",
+       "text": "Work goes faster beside you. When you and at least one other creature work together at a craft, a build or a repair, the work takes half the time."
+      },
+      {
+       "level": 11,
+       "name": "White Heat",
+       "text": "A creature you've tempered deals an extra 1d6 Fire damage the first time it hits with a weapon or an Unarmed Strike on each of its turns while it's tempered.\n\n**The Span.** Once per Long Rest, with 10 minutes' work, you can raise a span of stone and iron that you can see within 60 feet of you: a bridge, a stair or a scaffold up to 60 feet long and 10 feet wide, set between two solid surfaces. It holds as much weight as a stone bridge of its size and stands for 24 hours, or until you take it down (no action required). The Forge built the Bridge, and its Revelators still build."
+      },
+      {
+       "level": 15,
+       "name": "Gehenna",
+       "text": "You know the Revelation of Gehenna (Forge Spells table).\n\n**Proof.** You have Resistance to Fire damage, and so does a creature you've tempered while it's tempered.\n\n**Whose Arms.** By handling a weapon, a piece of armor or a cannon for 1 minute, you know where it was made and who paid for it, and the name of one other buyer its makers have sold to this year. In Gehenna the forges sell to both sides of the war on Acheron, and a Forge Revelator learns to follow the money in the iron."
+      }
+     ]
     }
    ],
    "spells": {
@@ -6273,7 +6352,7 @@
     "text": "You must have a Wisdom score of 13 or higher. Gain the following traits from the Core Revelator Traits table: Hit Point Die, proficiency in one skill of your choice from the Revelator's skill list and training with Light and Medium armor and Shields. Gain the Revelator's level 1 features, which are listed in the Revelator Features table. For multiclass spell slots, add half your Revelator levels (round up). If you have levels in another class and fewer than five Revelator levels, you can call a spirit with Visiting Spirit only once, and you can't do so again until you finish a Long Rest."
    },
    "cosmography": {
-    "lead": "This is the complete list of Revelations. Each gives a Spirit Aspect (what a spirit of that plane can do, and the power it uses when you command it), an Influence and the damage your *Planar Strike* deals while a vista to that plane is open. Class and pathway features name the Revelations they grant; The Near Planes (level 5) and The Circuit (level 13) choose from here. The Cosmography Summary, above, compares them all, and The Planes by Tier gives the order you learn them in.\n\n**The Wheel.** The planes go by their names on the Wheel, the diagram in every *Cosmographia*. The diagram, and the Plenum it flattens, are in *The Player's Book*, The Plenum, The Wheel. Each cosmographer fills it with their own people's heavens and hells, and Beijing's astronomers, Cusco's ceque keepers and the Shona draw other maps entirely. These entries use the Wheel's names because they are the ones a Revelator's listeners know; the places behind them belong to the peoples who knew them first. A direction after a plane's name, as in Asphodel (Evil), is its place on the diagram, not a judgment on the plane or its dead. *Plane Shift*, *Gate* and the *Monster Manual* use the core books' names; the appendix The Planes, by Their Core Names, gives the table, with a line on what each place is.\n\n**Where they are.** Each Revelation is a place as well as a power: you can walk it (Soul's Journey) or reach it with *Plane Shift*. The Outer Planes are where the Wheel puts them. The Hidden lies wherever the barrier is thin, most of all in the Bordermarches (*Life on the Border*); the Ghostlands lie just under the Middle World, nearest at graveyards, battlefields and the scene of a bad death, though not every people's dead pass through them. The Wheel misplaces the five earth ends, listed here in pathway order, with the Middle World after them:\n\n- **The Bridgehead.** The near end of the bridge, in the Deep Ethereal: Chinvat's foot, the hall before the scales. Every road toward judgment starts here, whatever court it ends in.\n- **The Maelstrom.** Where the River of Life meets the sea at the Deep Ethereal: the whirlpool at its earth end, where the water that runs across the Plenum turns back toward its source. Any tradition that puts the blessed across the water, west over the sea or down under the pool, has a shore that touches it.\n- **The Foot of the Mountain.** The Mountain's lowest slope in the Deep Ethereal, where the world-axis rises out of the Middle World. Climb any sacred mountain far enough in spirit, and you come out at the same foot.\n- **The Source Mists.** The Lower World's edge in the Deep Ethereal: the fog over the springs where the River of Death rises, under every cave that goes deep enough.\n- **The Wells.** At the Tree's roots, where the Deep Ethereal meets the Lower World: the wells of fate and memory that every Tree tradition waters. The Wheel draws them under Asphodel because they're down.\n- **The Middle World.** The world itself, seen whole, with the axis rising through it: the material realms, the crossroads where every road meets, the Mountain's slopes. It's the Wheel's center, and the one place the Wheel draws right.",
+    "lead": "This is the complete list of Revelations. Each gives a Spirit Aspect (what a spirit of that plane can do, and the power it uses when you command it), an Influence and the damage your *Planar Strike* deals while a vista to that plane is open. Class and pathway features name the Revelations they grant; The Near Planes (level 5) and The Circuit (level 13) choose from here. The Cosmography Summary, above, compares them all, and The Planes by Tier gives the order you learn them in.\n\n**The Wheel.** The planes go by their names on the Wheel, the diagram in every *Cosmographia*. The diagram, and the Plenum it flattens, are in *The Player's Book*, The Plenum, The Wheel. Each cosmographer fills it with their own people's heavens and hells, and Beijing's astronomers, Cusco's ceque keepers and the Shona draw other maps entirely. These entries use the Wheel's names because they are the ones a Revelator's listeners know; the places behind them belong to the peoples who knew them first. A direction after a plane's name, as in Asphodel (Evil), is its place on the diagram, not a judgment on the plane or its dead. *Plane Shift*, *Gate* and the *Monster Manual* use the core books' names; the appendix The Planes, by Their Core Names, gives the table, with a line on what each place is.\n\n**Where they are.** Each Revelation is a place as well as a power: you can walk it (Soul's Journey) or reach it with *Plane Shift*. The Outer Planes are where the Wheel puts them. The Hidden lies wherever the barrier is thin, most of all in the Bordermarches (*Life on the Border*); the Ghostlands lie just under the Middle World, nearest at graveyards, battlefields and the scene of a bad death, though not every people's dead pass through them. The Wheel misplaces the six earth ends, listed here in pathway order, with the Middle World after them:\n\n- **The Bridgehead.** The near end of the bridge, in the Deep Ethereal: Chinvat's foot, the hall before the scales. Every road toward judgment starts here, whatever court it ends in.\n- **The Maelstrom.** Where the River of Life meets the sea at the Deep Ethereal: the whirlpool at its earth end, where the water that runs across the Plenum turns back toward its source. Any tradition that puts the blessed across the water, west over the sea or down under the pool, has a shore that touches it.\n- **The Foot of the Mountain.** The Mountain's lowest slope in the Deep Ethereal, where the world-axis rises out of the Middle World. Climb any sacred mountain far enough in spirit, and you come out at the same foot.\n- **The Source Mists.** The Lower World's edge in the Deep Ethereal: the fog over the springs where the River of Death rises, under every cave that goes deep enough.\n- **The Wells.** At the Tree's roots, where the Deep Ethereal meets the Lower World: the wells of fate and memory that every Tree tradition waters. The Wheel draws them under Asphodel because they're down.\n- **The Hearth.** Where every fire anyone has stared into long enough opens onto the Deep Ethereal, a smith's forge or a kitchen hearth alike. The Forge's road starts here.\n- **The Middle World.** The world itself, seen whole, with the axis rising through it: the material realms, the crossroads where every road meets, the Mountain's slopes. It's the Wheel's center, and the one place the Wheel draws right.",
     "summary": {
      "columns": [
       "Plane",
@@ -6338,6 +6417,13 @@
        "Influence": "*Urd's Thread:* add or subtract 1d6 on a D20 Test",
        "Command": "*Roots:* a creature's Speed drops to 0",
        "Strike": "Force"
+      },
+      {
+       "Plane": "The Hearth",
+       "Learned": "3 (the Forge)",
+       "Influence": "*Strike While Hot:* +1d6 Fire on the next hit",
+       "Command": "*Sparks:* Fire damage on a failed save",
+       "Strike": "Fire"
       },
       {
        "Plane": "Positive Energy",
@@ -6410,6 +6496,13 @@
        "Strike": "Force"
       },
       {
+       "Plane": "The House of Song",
+       "Learned": "7 (the Forge); 13 (choice)",
+       "Influence": "*Shared Labor:* two allies have Advantage",
+       "Command": "*Lend a Hand:* Advantage on an ally's check",
+       "Strike": "Bludgeoning"
+      },
+      {
        "Plane": "Pandemonium",
        "Learned": "13 (choice)",
        "Influence": "*Howling:* hurl a foe Prone, or carry a friend",
@@ -6417,25 +6510,11 @@
        "Strike": "Thunder"
       },
       {
-       "Plane": "Gehenna",
-       "Learned": "13 (choice)",
-       "Influence": "*Cold Bargain:* Advantage and 4d6 Fire, at a price",
-       "Command": "*Heat:* a foe has Disadvantage on its next attack",
-       "Strike": "Fire"
-      },
-      {
        "Plane": "Arcadia",
        "Learned": "13 (choice)",
        "Influence": "*Harmony:* two allies add 1d4 to attacks and saves",
        "Command": "*Keep Time:* an ally adds 1d4 to its next save",
        "Strike": "Force"
-      },
-      {
-       "Plane": "The House of Song",
-       "Learned": "13 (choice)",
-       "Influence": "*Shared Labor:* two allies have Advantage",
-       "Command": "*Lend a Hand:* Advantage on an ally's check",
-       "Strike": "Bludgeoning"
       },
       {
        "Plane": "The Sphere of the Moon",
@@ -6476,7 +6555,7 @@
        "Plane": "Chaos",
        "Learned": "15 (the Tree)",
        "Influence": "*Reshape:* Resistance to a type for 1 minute",
-       "Command": "*Unmake:* strip a Resistance",
+       "Command": "*Unshape:* strip a Resistance",
        "Strike": "Your choice"
       },
       {
@@ -6492,6 +6571,13 @@
        "Influence": "*Shield Wall:* +2 AC; +1 for neighbors",
        "Command": "*Close Ranks:* an ally can't be moved",
        "Strike": "Piercing"
+      },
+      {
+       "Plane": "Gehenna",
+       "Learned": "15 (the Forge)",
+       "Influence": "*Cold Bargain:* Advantage and 4d6 Fire, at a price",
+       "Command": "*Heat:* a foe has Disadvantage on its next attack",
+       "Strike": "Fire"
       }
      ]
     },
@@ -6656,6 +6742,24 @@
          {
           "label": "Planar Strike",
           "text": "Force damage."
+         }
+        ]
+       },
+       {
+        "name": "The Hearth",
+        "note": "the Forge",
+        "parts": [
+         {
+          "label": "Spirit Aspect: Smith",
+          "text": "*Construct.* It has Resistance to Fire damage, and it is proficient with Smith's Tools. With 10 minutes' work, it can mend one broken weapon, piece of armor or tool that isn't a magic item. **Command:** *Sparks.* One creature within 5 feet of it must succeed on a Dexterity saving throw or take Fire damage equal to your Wisdom modifier (minimum of 1) from a spray of sparks."
+         },
+         {
+          "label": "Influence: Strike While Hot",
+          "text": "The creature's next weapon attack or Unarmed Strike before the start of your next turn deals an extra 1d6 Fire damage on a hit."
+         },
+         {
+          "label": "Planar Strike",
+          "text": "Fire damage."
          }
         ]
        }
@@ -6867,67 +6971,6 @@
           "text": "Force damage."
          }
         ]
-       }
-      ]
-     },
-     {
-      "name": "The Borderlands",
-      "note": "Level 13",
-      "lead": "Before level 20, only The Circuit teaches these four.",
-      "revelations": [
-       {
-        "name": "Pandemonium",
-        "note": "Chaos, toward Evil",
-        "parts": [
-         {
-          "label": "Spirit Aspect: Howler",
-          "text": "*Aberration.* Hostile creatures within 10 feet of it have Disadvantage on saving throws to maintain Concentration. **Command:** *Howl.* Each creature of your choice within 10 feet of it must succeed on a Constitution saving throw or have the Deafened condition until the start of your next turn."
-         },
-         {
-          "label": "Influence: Howling",
-          "text": "The wind takes the creature. If it's willing, it is carried up to 30 feet in a direction you choose without provoking Opportunity Attacks. Otherwise, it makes a Strength saving throw; on a failed save, it is pushed up to 15 feet in a direction you choose and has the Prone condition."
-         },
-         {
-          "label": "Planar Strike",
-          "text": "Thunder damage."
-         }
-        ]
-       },
-       {
-        "name": "Gehenna",
-        "note": "Evil, toward Law",
-        "parts": [
-         {
-          "label": "Spirit Aspect: Furnace",
-          "text": "*Fiend.* It has Resistance to Fire damage, and it sheds Bright Light in a 10-foot radius. **Command:** *Heat.* One creature within 5 feet of it must succeed on a Constitution saving throw or have Disadvantage on its next attack roll before the start of your next turn."
-         },
-         {
-          "label": "Influence: Cold Bargain",
-          "text": "The creature's next attack roll has Advantage, and if it hits, it deals an extra 4d6 Fire damage. The creature takes 1d6 Fire damage when the Influence takes effect."
-         },
-         {
-          "label": "Planar Strike",
-          "text": "Fire damage."
-         }
-        ]
-       },
-       {
-        "name": "Arcadia",
-        "note": "Law, toward Good",
-        "parts": [
-         {
-          "label": "Spirit Aspect: Harmonious Guard",
-          "text": "*Celestial or Construct (your choice when you call it).* Once per round, when an ally within 5 feet of it fails a saving throw, it can take a Reaction to let the ally reroll the save; the ally must use the new roll. **Command:** *Keep Time.* One ally within 5 feet of it adds 1d4 to its next saving throw before the start of your next turn."
-         },
-         {
-          "label": "Influence: Harmony",
-          "text": "The creature and one other ally within 10 feet of it each add 1d4 to their attack rolls and saving throws."
-         },
-         {
-          "label": "Planar Strike",
-          "text": "Force damage."
-         }
-        ]
        },
        {
         "name": "The House of Song",
@@ -6948,6 +6991,57 @@
          {
           "label": "Planar Strike",
           "text": "Bludgeoning damage."
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "name": "The Borderlands",
+      "note": "Level 13",
+      "lead": "Before level 20, only The Circuit teaches these two.",
+      "revelations": [
+       {
+        "name": "Pandemonium",
+        "note": "Chaos, toward Evil",
+        "parts": [
+         {
+          "label": "Where Lost Things Go",
+          "text": "Everything lost ends up in Pandemonium, carried there by its winds. Ariosto's *Orlando Furioso* (1532) sends Astolfo to a valley where everything lost on earth is kept, with the wits people lose stored there in flasks. Ariosto put the valley on the Moon, and the Revelators find it here. Milton's *Paradise Lost*, printed last year, gives Pandaemonium to Mulciber to build, the smith thrown out of heaven, so lost things end up in a city made by a maker who lost his way."
+         },
+         {
+          "label": "Spirit Aspect: Howler",
+          "text": "*Aberration.* Hostile creatures within 10 feet of it have Disadvantage on saving throws to maintain Concentration. **Command:** *Howl.* Each creature of your choice within 10 feet of it must succeed on a Constitution saving throw or have the Deafened condition until the start of your next turn."
+         },
+         {
+          "label": "Influence: Howling",
+          "text": "The wind takes the creature. If it's willing, it is carried up to 30 feet in a direction you choose without provoking Opportunity Attacks. Otherwise, it makes a Strength saving throw; on a failed save, it is pushed up to 15 feet in a direction you choose and has the Prone condition."
+         },
+         {
+          "label": "Planar Strike",
+          "text": "Thunder damage."
+         }
+        ]
+       },
+       {
+        "name": "Arcadia",
+        "note": "Law, toward Good",
+        "parts": [
+         {
+          "label": "The Dream",
+          "text": "Arcadia is the dream of the perfect society, and the Wheel takes its name from the shepherds' Arcadia of Sannazaro and Sidney. The period writes the dream down again and again: More's *Utopia* (1516), Campanella's *City of the Sun* (written 1602) and Bacon's *New Atlantis* (1627). It is always just over the next hill."
+         },
+         {
+          "label": "Spirit Aspect: Harmonious Guard",
+          "text": "*Celestial or Construct (your choice when you call it).* Once per round, when an ally within 5 feet of it fails a saving throw, it can take a Reaction to let the ally reroll the save; the ally must use the new roll. **Command:** *Keep Time.* One ally within 5 feet of it adds 1d4 to its next saving throw before the start of your next turn."
+         },
+         {
+          "label": "Influence: Harmony",
+          "text": "The creature and one other ally within 10 feet of it each add 1d4 to their attack rolls and saving throws."
+         },
+         {
+          "label": "Planar Strike",
+          "text": "Force damage."
          }
         ]
        }
@@ -7073,7 +7167,7 @@
         "parts": [
          {
           "label": "Spirit Aspect: Flux",
-          "text": "*Aberration.* It can take the shape of any Tiny object, and as a Utilize action it can reshape unworked earth or stone in a 5-foot Cube. **Command:** *Unmake.* One creature within 5 feet of it loses Resistance to one damage type of your choice until the start of your next turn."
+          "text": "*Aberration.* It can take the shape of any Tiny object, and as a Utilize action it can reshape unworked earth or stone in a 5-foot Cube. **Command:** *Unshape.* One creature within 5 feet of it loses Resistance to one damage type of your choice until the start of your next turn."
          },
          {
           "label": "Influence: Reshape",
@@ -7118,6 +7212,24 @@
          {
           "label": "Planar Strike",
           "text": "Piercing damage."
+         }
+        ]
+       },
+       {
+        "name": "Gehenna",
+        "note": "Evil, toward Law",
+        "parts": [
+         {
+          "label": "Spirit Aspect: Furnace",
+          "text": "*Fiend.* It has Resistance to Fire damage, and it sheds Bright Light in a 10-foot radius. **Command:** *Heat.* One creature within 5 feet of it must succeed on a Constitution saving throw or have Disadvantage on its next attack roll before the start of your next turn."
+         },
+         {
+          "label": "Influence: Cold Bargain",
+          "text": "The creature's next attack roll has Advantage, and if it hits, it deals an extra 4d6 Fire damage. The creature takes 1d6 Fire damage when the Influence takes effect."
+         },
+         {
+          "label": "Planar Strike",
+          "text": "Fire damage."
          }
         ]
        }

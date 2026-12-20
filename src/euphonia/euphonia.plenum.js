@@ -9,7 +9,7 @@
 // (Im z2, Im z1) falls at its Wheel bearing: the Wheel is the Plenum's exact
 // shadow. The Middle World is the real curve of the patch with neither
 // height nor bearing, which the Wheel sees as its centre. N is the number of
-// the Revelator's roads, the five structures behind the Wheel.
+// the Revelator's roads, one for each pathway: the structures behind the Wheel.
 //
 // Pure, so the map gate can hold it and the build can search the roads.
 import { plain } from './euphonia.markdown.js';
@@ -68,17 +68,22 @@ export function surface(n) {
     return { pts, even, len, miss: Math.hypot(v[0] - v1[0], v[1] - v1[1]) };
   };
   // Of the curves whose control points lie on a grid about the midpoint, the
-  // shortest that arrives; the grid widens only where the near one finds none.
+  // shortest that arrives as it is drawn; the grid widens only where the near
+  // one finds none. The even steps judge first, being cheap, but near a branch
+  // point one of them can cross the bend as a chord and land on the right
+  // sheet by luck, where the drawn path goes round the other side: at degree 6
+  // a leg of the Tree arrived by even steps and fell 1.0 short as drawn (0.2.4).
   const search = (p, q) => {
     for (const reach of SEARCH_REACH) {
-      let best = null;
+      const arrive = [];
       for (const swap of [false, true]) {
         const [u0, u1] = swap ? [p[1], q[1]] : [p[0], q[0]], mid = [(u0[0] + u1[0]) / 2, (u0[1] + u1[1]) / 2];
         for (let i = -reach; i <= reach; i++) for (let j = -reach; j <= reach; j++) {
-          const c = [mid[0] + i * SEARCH_STEP, mid[1] + j * SEARCH_STEP], r = lift(p, q, c, swap);
-          if (r.miss < ARRIVES && (!best || r.len < best.len)) best = { ...r, c, swap };
+          const c = [mid[0] + i * SEARCH_STEP, mid[1] + j * SEARCH_STEP], { miss, len } = lift(p, q, c, swap);
+          if (miss < ARRIVES) arrive.push({ len, c, swap });
         }
       }
+      const best = arrive.sort((x, y) => x.len - y.len).find(r => lift(p, q, r.c, r.swap, ROAD_STEP).miss < ARRIVES);
       if (best) return best;
     }
     return null;

@@ -1,9 +1,9 @@
 {
  "provenance": {
   "source": "Euphonia.md",
-  "sha256": "5d9bcab324188f0531df19842a184a03ff8b884a0698fa72bc658adccd15bf63",
-  "tag": "release-2026-12-19",
-  "commit": "5aa3984a630ae9053a3d80200a6644dab23b0fa3",
+  "sha256": "d6e5b7e5bfdad517159f0e6b95f8a64eb1d86bd4ea564881cc0efec3ce520fd9",
+  "tag": "release-2026-12-20b",
+  "commit": "6a14ea63335512cece90ad0410bc7d0d89c53f27",
   "exporter": "class-kit/site_export.py",
   "exporter_version": 49,
   "rules": {
@@ -1578,13 +1578,18 @@
       "subclass": "The Tree",
       "name": null,
       "text": "A twig of ash that stays in leaf, or of the ceiba, the Maya *yaxche* that holds up the sky"
+     },
+     {
+      "subclass": "The Forge",
+      "name": null,
+      "text": "A coal that is always warm, or a horseshoe nail from a smithy floor"
      }
     ],
     "pieces": [],
     "homelands": [],
     "living": false,
     "prices": [],
-    "text": "A keepsake is a little of a pathway's earth end, carried home. Each pathway's line names one or two shapes it has taken; yours can be another, from your own tradition.\n\n| Pathway | Keepsake |\n|---|---|\n| The Bridge | A stone from the bridge, worn smooth on one side by every traveler |\n| The River of Life | A stoppered vial of river water that never runs dry |\n| The Mountain | A laurel leaf of beaten gold, or a stone from an *apacheta*, the cairn each Andean traveler adds to at the top of a pass |\n| The River of Death | An obol that is always cold, and is never the fare, or one of the six *mon* laid in a Japanese coffin for the ferry over the Sanzu River |\n| The Tree | A twig of ash that stays in leaf, or of the ceiba, the Maya *yaxche* that holds up the sky |\n\nWhile you carry the keepsake, you have one extra Favor; this stacks with the Atlas of Roads' Another Road. Each also does one small thing of its own:\n\n- **The Bridge.** Set on a doorsill, it tells you by its weight whether anyone has crossed the threshold since you set it down.\n- **The River of Life.** Water poured from it is clean and sweet, and the spirits of springs and wells know what you carry and come to the surface to look.\n- **The Mountain.** A host who sees it seats you in the guest's place and doesn't ask your business until you've eaten.\n- **The River of Death.** Held over a corpse, it turns colder if the spirit hasn't gone on.\n- **The Tree.** It leans toward the nearest grave, within a mile, of someone who died fighting."
+    "text": "A keepsake is a little of a pathway's earth end, carried home. Each pathway's line names one or two shapes it has taken; yours can be another, from your own tradition.\n\n| Pathway | Keepsake |\n|---|---|\n| The Bridge | A stone from the bridge, worn smooth on one side by every traveler |\n| The River of Life | A stoppered vial of river water that never runs dry |\n| The Mountain | A laurel leaf of beaten gold, or a stone from an *apacheta*, the cairn each Andean traveler adds to at the top of a pass |\n| The River of Death | An obol that is always cold, and is never the fare, or one of the six *mon* laid in a Japanese coffin for the ferry over the Sanzu River |\n| The Tree | A twig of ash that stays in leaf, or of the ceiba, the Maya *yaxche* that holds up the sky |\n| The Forge | A coal that is always warm, or a horseshoe nail from a smithy floor |\n\nWhile you carry the keepsake, you have one extra Favor; this stacks with the Atlas of Roads' Another Road. Each also does one small thing of its own:\n\n- **The Bridge.** Set on a doorsill, it tells you by its weight whether anyone has crossed the threshold since you set it down.\n- **The River of Life.** Water poured from it is clean and sweet, and the spirits of springs and wells know what you carry and come to the surface to look.\n- **The Mountain.** A host who sees it seats you in the guest's place and doesn't ask your business until you've eaten.\n- **The River of Death.** Held over a corpse, it turns colder if the spirit hasn't gone on.\n- **The Tree.** It leans toward the nearest grave, within a mile, of someone who died fighting.\n- **The Forge.** Laid on a made thing, it warms if the thing hides a flaw or was made with ill will."
    },
    {
     "name": "Repeating Crossbow",

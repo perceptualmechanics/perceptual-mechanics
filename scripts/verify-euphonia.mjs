@@ -369,14 +369,16 @@ export function verifyEuphonia(d = euphoniaData()) {
 
   // The Wheel behind the globe: every plane the table files by height and
   // bearing reads as a place on it, no two share a place, and each of the
-  // Revelator's five roads runs through two or more of them.
+  // Revelator's roads runs through two or more of them. How many roads there
+  // are is the book's to say (six since the Forge, 0.2.4): a count here would be
+  // a second copy, and the five it held went stale.
   const wheel = wheelOf(d.wheel.data, d.classes.data);
   for (const p of d.wheel.data.planes) {
     if (/\b(Good|Evil|Law|Chaos)\b/.test(p.filed) && !wheel.realms.some(r => r.name === p.name.replace(/\*\*/g, ''))) fail(`euphonia.wheel.json: ${p.name} is filed "${p.filed}", which isn't a place on the Wheel`);
   }
   const places = wheel.realms.map(r => r.at);
   if (new Set(places).size !== places.length) fail('euphonia.wheel.json: two planes share a place on the Wheel');
-  if (wheel.roads.length !== 5) fail(`the Revelator has ${wheel.roads.length} pathways, not the five roads`);
+  if (!wheel.roads.length) fail('the export has no Revelator pathways, so the Wheel has no roads');
   for (const r of wheel.roads) if (r.through.length < 2) fail(`the road ${r.name} runs through ${r.through.length} plane(s) the Wheel files`);
 
   // The colophon: what Euphonia is, in the book's own words.
