@@ -4471,3 +4471,18 @@ after the click, the old test fails as CI did and the new one passes.
   - Chrome (GPU): median 16.7 ms at both sizes; p95 16.7 to 16.8 ms at 1440x900@2x, 16.7 ms at 390x844@3x. Script per frame 2.5 to 3.0 ms, and 2.4 to 2.8 ms on the phone size.
   - Firefox (a real window): median 8.3 ms at 120 Hz; p95 16.7 ms at 1440x900@2x, 8.4 ms at 390x844@3x. Script per frame 2 to 3 ms.
 - **Pages changed since 0.2.3:** 243 of 830. 0.2.5 alone changed 42 pages of The Classes (232 to 233). Tests: 61 unit and 853 browser passed.
+
+### 7.15.25 — Euphonia 0.3.0
+
+**Euphonia 0.3.0 (release-2026-12-20c): the fixes from the 12-20 cold read, the Circle of Branches, and seventeen renames.**
+- **Renames:** the builder's effects moved with them, line for line. For example, all 40 of the Neurologist's effects are now the Anatomist's. Two things are new:
+  - the Circle of Branches, with 33 effects;
+  - the Plague Doctor's Advantage on Constitution saves, because the book now says "you and each Friendly creature".
+- **The Sealed Art's measures are a choice in the builder.** The book now hands a level 17 Mhizha "two measures already set, with properties of your choice". The builder gate failed on it as a choice the builder didn't offer.
+  - There is now a dropdown for each measure. It offers the eight properties from the feature's own table, and two measures can share one.
+  - The choice shows on the sheet and travels in the build's link.
+  - A new browser test drives it against the built site. It fails when the form isn't drawn.
+- **The Shield rule's check holds its meaning, not its opening words.** The book added "among a class's gear, such as the Physician's Ward". The check now passes both wordings and fails two planted wrong ones.
+- **The ribbon's Yiddish keeps its place in Europe.** Europe's chapter shows its Jews (the ghetto, a Prague family's synagogue) without naming them, and the new Sabbatai Zevi entry names them in the Ottomans' chapter. So the tongues gate now accepts a `tie`: a quote that must stand in the region's chapter. It fails on a wrong quote, on no tie, and on a tie kept once the chapter names the people.
+- **The borders are unchanged** apart from the master they cite.
+- **Pages changed since 0.2.5:** 556 of 841. The Classes grows from 233 to 236 pages and The World from 228 to 233. Tests: 61 unit and 857 browser passed.

@@ -202,11 +202,17 @@ export function verifyEuphoniaTongues({ data = tonguesData(), book = euphoniaDat
     // any: a chapter that names it, or a sentence of the book's languages
     // that names it with the region ("The learned of Europe write to each
     // other in Latin"). A chapter's passing word for it (a Latin name) is
-    // one such tie, so the languages' sentence counts beside it.
+    // one such tie, so the languages' sentence counts beside it. A chapter
+    // can show a people without naming them (Europe's Jews, through the
+    // ghetto and a synagogue): the tongue's `tie` quotes the chapter where it
+    // does, and the quote is dropped once the chapter names them.
     const said = flat(book.languages.data).split(/(?<=\.)\s+/);
     const naming = regions.filter(r => named(t.culture, flat(r)) || said.some(x => named(t.culture, x) && named(r.name, x))).map(r => r.name);
-    if (!regions.some(r => r.name === t.region)) errors.push(`${who}: no region ${t.region}`);
-    else if (naming.length && !naming.includes(t.region)) errors.push(`${who}: ${t.region}'s chapter doesn't name ${t.culture} (${naming.join(', ')} do)`);
+    const home = regions.find(r => r.name === t.region);
+    if (!home) errors.push(`${who}: no region ${t.region}`);
+    else if (t.tie && naming.includes(t.region)) errors.push(`${who}: ${t.region}'s chapter names ${t.culture} now; drop its tie`);
+    else if (t.tie && !flat(home).includes(t.tie)) errors.push(`${who}: its tie "${t.tie}" isn't in ${t.region}'s chapter`);
+    else if (!t.tie && naming.length && !naming.includes(t.region)) errors.push(`${who}: ${t.region}'s chapter doesn't name ${t.culture} (${naming.join(', ')} do)`);
     culture(who, t.culture);
   }
   for (const u of data.unfound) {

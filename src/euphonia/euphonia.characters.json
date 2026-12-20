@@ -1,9 +1,9 @@
 {
  "provenance": {
   "source": "Euphonia.md",
-  "sha256": "d6e5b7e5bfdad517159f0e6b95f8a64eb1d86bd4ea564881cc0efec3ce520fd9",
-  "tag": "release-2026-12-20b",
-  "commit": "6a14ea63335512cece90ad0410bc7d0d89c53f27",
+  "sha256": "a44ba3756afd6d25db6201117480d6e1daeb869d329120e5d3c80935b82c4522",
+  "tag": "release-2026-12-20c",
+  "commit": "0d5c87315bacc24249824dc38128a2bf5cb46b0f",
   "exporter": "class-kit/site_export.py",
   "exporter_version": 49,
   "rules": {
@@ -102,7 +102,7 @@
     ],
     "tool": "Herbalism Kit",
     "equipment": "Choose A or B: (A) Herbalism Kit, Healer's Kit, Quarterstaff, Book (charms and receipts), Traveler's Clothes, 10 Candles, Pouch, 12 GP; or (B) 50 GP",
-    "about": "From the back room of a family business you healed, found lost things and charmed warts and cattle, because somebody had to. England calls your kind cunning folk, New Spain says *curandero* and Kongo says *nganga*. Many of your kind read, and you do. Your magic is Lanternhall's, without its protection. In England the law has let unlicensed herb-knowers treat external complaints since 1542, but when a healer tells a court her skill came from the fairies, the court writes down the Devil. Your clients live at the edge, so you know the border too (the Hidden Domain, in *Life on the Border*). Druids, Clerics and Physicians who skipped the hospital come from here, and the Physician's Hedge Witch is the model.",
+    "about": "From the back room of a family business you healed, found lost things and charmed warts and cattle, because somebody had to. England calls your kind cunning folk, New Spain says *curandero* and Kongo says *nganga*, its word for priests as well as healers. Many of your kind read, and you do. Your magic is Lanternhall's, without its protection. In England the law has let unlicensed herb-knowers treat external complaints since 1542, but when a healer tells a court her skill came from the fairies, the court writes down the Devil. Your clients live at the edge, so you know the border too (the Hidden Domain, in *Life on the Border*). Druids, Clerics and Physicians who skipped the hospital come from here, and the Physician's Hedge Witch is the model.",
     "door": "Your network knows who's safe and who's informing in any district, and hides its own.",
     "debt": "You practiced for years without a license, and someone can prove it."
    },
@@ -198,7 +198,7 @@
     ],
     "tool": "Smith's Tools",
     "equipment": "Choose A or B: (A) Smith's Tools, Sling, 20 Sling Bullets, Dagger, Hunting Trap, 10 Iron Spikes, Hooded Lantern, Oil, Traveler's Clothes, Pouch of salt (1 CP), 14 GP; or (B) 50 GP",
-    "about": "You grew up where the Hidden come over. The village ironed and salted its doors every night of the dark half, the smith was the most important person in it and you were her hand. You know the tide by the moon, which fields nobody plows and why the fiddler who came home last spring is a hundred years out of date. You sleep light: you were indoors before the last open night because you heard it coming. You may have grown up on the world's side of the border or, rarely, on the Hidden's (*Life on the Border*), and your country's name for the Hidden is in *The World*, The State of the World. In the courts, you are the one who notices that the iron is missing from the doorframe. Rangers come from these villages, the Hidden Killer above all, and so do the Faebreaker Barbarian and the Cleric of the Hidden Domain (all in *Life on the Border*).",
+    "about": "You grew up where the Hidden come over. The village ironed and salted its doors every night of the dark half, the smith was the most important person in it and you were her hand. You know the tide by the moon, which fields nobody plows and why the fiddler who came home last spring is a hundred years out of date. You sleep light: you were indoors before the last open night because you heard it coming. You may have grown up on the world's side of the border or, rarely, on the Hidden's (*Life on the Border*), and your country's name for the Hidden is in *The World*, The State of the World. In the courts, you're the first to notice that the iron is missing from the doorframe. Rangers come from these villages, the Hidden Killer above all, and so do the Faebreaker Barbarian and the Cleric of the Hidden Domain (all in *Life on the Border*).",
     "door": "Any border village takes you in and asks you to look at its doors.",
     "debt": "Somebody you knew was taken, and nobody has brought them back."
    },
@@ -288,7 +288,7 @@
     ],
     "tool": "Choose one kind of Musical Instrument",
     "equipment": "Choose A or B: (A) Musical Instrument (same as above), Costume, Mirror, Traveler's Clothes, Bedroll, Tinderbox, Pouch, 24 GP; or (B) 50 GP",
-    "about": "You perform for a living: songs at weddings, stories in a coffeehouse, tumbling in a square, the mbira at an all-night bira where the ancestors are called, hula for a chief on Hawaiʻi, a Kazakh akyn's sung contest at the autumn pasture. In Venice the mountebanks of the Piazza San Marco sell cures between their acts, and gave Europe the word *charlatan*. Women perform everywhere, and since 1660 they have acted on London's stage as well as on those of Paris and Venice. Music is also the oldest road to the Hidden: the best players get asked to play for them, and some come back. From here come Bards, Courtiers of the College of Verse, Warlocks whose patron heard them play, Danae who learned to cross roofs in front of a crowd and Barbarians who dance before they fight.",
+    "about": "You perform for a living: songs at weddings, stories in a coffeehouse, tumbling in a square, the mbira at an all-night bira where the ancestors are called, hula for a chief on Hawaiʻi, a Kazakh akyn's sung contest at the autumn pasture. In Venice the mountebanks of the Piazza San Marco sell cures between their acts, and gave Europe the word *charlatan*. Women perform across most of the world, and since 1660 they have acted on London's stage as well as on those of Paris and Venice. Music is also the oldest road to the Hidden: the best players get asked to play for them, and some come back. From here come Bards, Courtiers of the College of Verse, Warlocks whose patron heard them play, Danae who learned to cross roofs in front of a crowd and Barbarians who dance before they fight.",
     "door": "Any fair, festival or great hall makes room for you, and the other performers there share their news and their supper.",
     "debt": "The troupe, the patron or the teacher who made you wants a share of everything you earn."
    },
@@ -425,11 +425,11 @@
       "options": [
        {
         "name": "Earth: Stone",
-        "text": "Your skin goes gray and hard as a quarry face. You gain a +2 bonus to Armor Class, and you have a Burrow Speed of 20 feet through earth and loose stone, though not worked stone; you leave no tunnel."
+        "text": "Your skin goes gray and hard as a quarry face. You gain a +2 bonus to Armor Class, and you have a Burrow Speed of 20 feet through earth and loose stone, though not worked stone; you leave no tunnel, and if the Old Shape ends while you're underground, you're shunted to the space where you last entered the earth, or the nearest unoccupied space to it."
        },
        {
         "name": "Water: The Current",
-        "text": "You move like water. Whenever you take damage, reduce it by your Proficiency Bonus, and you can move through the space of any creature."
+        "text": "You move like water. Whenever you take damage, reduce it by your Proficiency Bonus, and you can move through the space of any creature, though you can't end your move there."
        },
        {
         "name": "Air: The Wind",
@@ -492,14 +492,14 @@
    },
    {
     "name": "Divine-Blood",
-    "lead": "A divine-blood carries a god's divinity in her body, by one of two strands: descent from the god itself, or the touch of its servants. She did nothing to earn it, and owes nothing for it (Peoples, Divine-Bloods, Unearned). None of these traits is a spell, and none of them asks anything of her: the blood does them on its own.",
+    "lead": "A divine-blood carries a god's divinity in her body, by one of two strands: descent from the god itself, or the touch of its servants. She did nothing to earn it, and owes nothing for it (Peoples, Divine-Bloods, Unearned). None of these traits is a spell, and none of them asks anything of her.",
     "creature_type": "Humanoid",
     "size": "Medium (about 4–7 feet tall) or Small (about 3–4 feet tall), chosen when you select this species",
     "speed": "30 feet",
     "traits": [
      {
       "name": "Divine Strand",
-      "text": "Choose your strand: **the Line**, descent from the god itself through a line your people records, or **the Touch**, the touch of a god's servants, the messengers every heaven sends. You have the traits of your strand, below. One person can carry both strands; if your character does, choose one for its traits and describe the other."
+      "text": "Choose your strand: **the Line**, descent from the god itself through a line your people records, or **the Touch**, the touch of a god's servants, the messengers the heavens send. You have the traits of your strand, below. One person can carry both strands; if your character does, choose one for its traits and describe the other."
      },
      {
       "name": "Known on Sight",
@@ -516,7 +516,7 @@
        },
        {
         "name": "The Blood Refuses",
-        "text": "From level 3, when you fail a saving throw, you can succeed instead. Once this happens, it can't happen again until you finish a Long Rest. It isn't something you do: the blood won't have it."
+        "text": "From level 3, when you fail a saving throw, you can succeed instead: the blood won't have the failure. Once this happens, it can't happen again until you finish a Long Rest."
        },
        {
         "name": "The Blood Shows",
@@ -537,7 +537,7 @@
        },
        {
         "name": "Caught Before the Fall",
-        "text": "From level 3, when a creature you can see within 30 feet of you drops to 0 Hit Points and isn't killed outright, you can take a Reaction to have it drop to 1 Hit Point instead. Once you do, you can't do so again until you finish a Long Rest."
+        "text": "From level 3, when you or a creature you can see within 30 feet of you drops to 0 Hit Points and isn't killed outright, you can take a Reaction to have that creature (or you) drop to 1 Hit Point instead. Once you do, you can't do so again until you finish a Long Rest."
        },
        {
         "name": "Borne Up",

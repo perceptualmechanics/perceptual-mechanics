@@ -86,9 +86,11 @@ export function verifyEuphoniaBuilder({ engine = defaultEngine, srd = read('srd'
       }));
       state.spells = { ...Object.fromEntries(got.spellcasting.map(sc => [sc.class, got.spellChoices.find(c => c.key === sc.class)?.list.filter(sp => sp.level === 0).slice(0, sc.cantrips).map(sp => sp.name) ?? []])), ...state.spells };
       state.cantripTargets = Object.fromEntries(got.cantripTargets.map(c => [c.key, c.from[0]]));
-      // Wild Shape's forms, the first it allows; a name for each named
-      // choice; the first Revelation that can count as walked.
+      // Wild Shape's forms, the first it allows; the first properties for
+      // measures handed over set; a name for each named choice; the first
+      // Revelation that can count as walked.
       state.forms = Object.fromEntries(got.formChoices.map(c => [c.key, c.from.slice(0, c.count).map(b => b.name)]));
+      state.measures = Object.fromEntries(got.measureChoices.map(c => [c.key, c.offered.slice(0, c.count).map(p => p.name)]));
       state.notes = Object.fromEntries(got.noteChoices.map(c => [c.key, `A ${c.what}`]));
       state.walked = Object.fromEntries(got.walkedChoices.map(c => [c.key, c.offered[0]]));
       // A pass that changes nothing would change nothing again.

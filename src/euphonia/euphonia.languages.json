@@ -1,9 +1,9 @@
 {
  "provenance": {
   "source": "Euphonia.md",
-  "sha256": "d6e5b7e5bfdad517159f0e6b95f8a64eb1d86bd4ea564881cc0efec3ce520fd9",
-  "tag": "release-2026-12-20b",
-  "commit": "6a14ea63335512cece90ad0410bc7d0d89c53f27",
+  "sha256": "a44ba3756afd6d25db6201117480d6e1daeb869d329120e5d3c80935b82c4522",
+  "tag": "release-2026-12-20c",
+  "commit": "0d5c87315bacc24249824dc38128a2bf5cb46b0f",
   "exporter": "class-kit/site_export.py",
   "exporter_version": 49,
   "rules": {
@@ -37,7 +37,7 @@
    "**At the table.** The languages a character has in the rules are real ones here. Nothing below changes how many languages a species, background, feat or class gives; it says what they are on a 1668 sheet.",
    "- **Common** is the character's own vernacular, whether Castilian, Shona, Persian, Quechua or the Low German of Hamburg's docks. Two characters from different places don't share it. Where a monster, an NPC, a spell or an item names Common, it means the vernacular of the place where it lives or was made, and the DM says which.\n- **The two standard languages** every character starts with are two more real tongues: a second vernacular, a trade tongue (the Lingua Franca, Portuguese, Swahili) or a learned one (Latin, Arabic, Persian). Each table names the region's working tongue, and a character who wasn't raised in it takes it as one of the two unless the group agrees otherwise, so the party shares a tongue. A dwarf, gnome, halfling, orc or goliath can take the family tongue (below) as one of them instead.\n- **A language from a feat, a class or a background** is a real tongue or one of the rules' languages below, whichever fits the character.\n- **Common Sign Language** is any signed language of the period: a deaf family's or a village's home sign, a monastery's sign under a rule of silence or the sign of the Ottoman palace, where deaf servants and the sultans who learn from them talk in silence before the throne.\n- **Elvish and Sylvan** are the Hidden's own speech, which each people hears under its own name.",
    "Hearthfolk keep tongues of their own as well: Dwarvish, Gnomish, Halfling and Orc are what dwarf, gnome, halfling and orc families speak at home, and Giant is the goliaths' old tongue and the giants'. A human who speaks one learned it from neighbors, a nurse or a grandmother. Elf families speak the tongue of their country; their ancestors forgot Elvish with the rest, and an elf who speaks it learned it as anyone does. Goblin is the speech of the Hidden's soldiers, who remember. Draconic is the tongue of dragons and of the bloodlines that carry them.",
-   "Celestial, Infernal, Abyssal, Primordial and Druidic are what the rules say they are, and Thieves' Cant is as real as the period's cant. Deep Speech is the speech of the first gods' monsters, the Dark Ones of the Negative; nobody learns it at home, and a Revelator who has heard it knows better than to use it at court. Undercommon is the trade tongue of the deep places, the dark under the hills and the vaults beneath old cities, and of the things that live down there; miners and smugglers pick up its words.",
+   "Celestial, Infernal, Abyssal, Primordial and Druidic are what the rules say they are, and Thieves' Cant is as real as the period's cant. Deep Speech is the speech of the first gods' monsters, the Dark Ones of the Negative, the plane that empties life (The Plenum, The Near Planes); nobody learns it at home, and a Revelator who has heard it knows better than to use it at court. Undercommon is the trade tongue of the deep places, the dark under the hills and the vaults beneath old cities, and of the things that live down there; miners and smugglers pick up its words.",
    "A Counsellor who travels picks up languages the slow way, by ear. A party with no caster of *Comprehend Languages* hires an interpreter, and an interpreter is a person with loyalties."
   ],
   "where": "The Player's Book, The World in 1668, Languages"

@@ -84,7 +84,7 @@ export function ownBuild(d, { profile, heart, region, people, name, mentor }, { 
     ...blank(), name, species: people.species, background: background.name, homeland: region,
     base: Object.fromEntries(order.map((a, i) => [a, array[i]])), increases: { [plus2]: 2, [plus1]: 1 },
     classes, languages: { Common: [people.common], standard: [...people.standard] },
-    picks: {}, tools: {}, mastery: {}, spellAbilities: {}, forms: {}, spellSets: {}, notes: {},
+    picks: {}, tools: {}, mastery: {}, spellAbilities: {}, forms: {}, measures: {}, spellSets: {}, notes: {},
   };
   // More languages (a Rogue's Thieves' Cant, a Ranger's Deft Explorer): the
   // people's other, then the mentor's, past any the sheet speaks.
@@ -139,6 +139,7 @@ export function ownBuild(d, { profile, heart, region, people, name, mentor }, { 
         state.swaps = { ...state.swaps, [key]: take([...also('swaps', key), ...Object.keys(c.from).filter(n => c.from[n] === energy)], c.offered, 1)[0] };
       },
       forms: key => { const c = r.formChoices.find(x => x.key === key); state.forms[key] = take(also('forms', key), c.from.map(b => b.name), c.count); },
+      measures: key => { const c = r.measureChoices.find(x => x.key === key); state.measures[key] = take(also('measures', key), c.offered.map(p => p.name), c.count); },
       spellset: key => { const c = r.spellSetChoices.find(x => x.key === key); state.spellSets[key] = take(also('spellSets', key), c.sets.map(x => x.name), 1)[0]; },
       // A name the player gives (a house, a field of study): the mentor's.
       note: key => { if (theirs('notes', key)) state.notes[key] = theirs('notes', key); },

@@ -29,7 +29,7 @@ function scoresFrom(scores, background) {
 const kindOf = field => field.split(':')[0];
 // The builder's own name for each set of picks, and where it lists what it can
 // use, so a pick stored under a name it never asks for shows up.
-const CHOICES = { skills: 'choices', tools: ['toolChoices', 'toolExpertise'], languages: 'languageChoices', spells: 'spellChoices', expertise: 'expertiseChoices', mastery: 'masteryChoices', styles: 'styleChoices', originFeats: 'originChoices', kinds: 'kindChoices', notes: 'noteChoices', picks: 'pickChoices', forms: 'formChoices', spellSets: 'spellSetChoices', spellAbilities: 'abilityChoices' };
+const CHOICES = { skills: 'choices', tools: ['toolChoices', 'toolExpertise'], languages: 'languageChoices', spells: 'spellChoices', expertise: 'expertiseChoices', mastery: 'masteryChoices', styles: 'styleChoices', originFeats: 'originChoices', kinds: 'kindChoices', notes: 'noteChoices', picks: 'pickChoices', forms: 'formChoices', measures: 'measureChoices', spellSets: 'spellSetChoices', spellAbilities: 'abilityChoices' };
 const unusedPicks = (state, built) => Object.entries(CHOICES).flatMap(([slot, list]) => { const known = new Set([list].flat().flatMap(name => built[name] ?? []).map(c => c.key)); return Object.keys(state[slot] ?? {}).filter(k => !known.has(k)).map(k => `${slot}["${k}"]`); });
 // The engine lets a caster leave spells unpicked, so a finished build needs
 // this checked too.

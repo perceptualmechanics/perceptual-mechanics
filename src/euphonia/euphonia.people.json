@@ -1,9 +1,9 @@
 {
  "provenance": {
   "source": "Euphonia.md",
-  "sha256": "d6e5b7e5bfdad517159f0e6b95f8a64eb1d86bd4ea564881cc0efec3ce520fd9",
-  "tag": "release-2026-12-20b",
-  "commit": "6a14ea63335512cece90ad0410bc7d0d89c53f27",
+  "sha256": "a44ba3756afd6d25db6201117480d6e1daeb869d329120e5d3c80935b82c4522",
+  "tag": "release-2026-12-20c",
+  "commit": "0d5c87315bacc24249824dc38128a2bf5cb46b0f",
   "exporter": "class-kit/site_export.py",
   "exporter_version": 49,
   "rules": {
@@ -105,7 +105,7 @@
      },
      {
       "name": "Don Gaspar de Rojas",
-      "text": "A canon of Toledo's cathedral and keeper of the chapter's archive, who holds the list of keys to the vaults under the city and has never been told what lies at the bottom of the deepest one. He works in the archive off the cloister from the morning office to noon, and walks the Zocodover in the evening, where every court's agent in Toledo has tried to buy him a drink. Since the winter the Archbishop's guards have taken a lantern down past his last door every Friday, and he wants to know why; he is a scholar, and not knowing is the one thing he can't bear. Bring him the answer and the Great Game opens in Toledo; be slow, and a rival court buys him first.",
+      "text": "A canon of Toledo's cathedral and keeper of the chapter's archive, who holds the list of keys to the vaults under the city without knowing what lies at the bottom of the deepest one. He works in the archive off the cloister from the morning office to noon, and walks the Zocodover in the evening, where every court's agent in Toledo has tried to buy him a drink. Since the winter the Archbishop's guards have taken a lantern down past his last door every Friday, and he wants to know why; he is a scholar, and not knowing is the one thing he can't bear. Bring him the answer and the Great Game opens in Toledo; be slow, and a rival court buys him first.",
       "at": {
        "name": "Toledo",
        "modern": "Toledo",
@@ -160,7 +160,7 @@
      },
      {
       "name": "Gennaro Esposito",
-      "text": "Majordomo to one of the Neapolitan families that run the black market in unlicensed magic. A foundling with the foundlings' surname, he keeps the books, hires the crews and decides who knows what, from a back room above a chandler's shop. He wants to stay the one person the family can't do without, and keeps three ledgers to manage it, one of them true. He has one rule of his own: whoever cheats a shopkeeper under the family's protection pays it back, even the boss's nephew, and the nephew has paid. When he hires a party, he already knows what it knows.",
+      "text": "Majordomo to one of the Neapolitan families that run the black market in unlicensed magic. A foundling with the foundlings' surname, he keeps the books, hires the crews and decides who knows what, from a back room above a chandler's shop. He wants to stay the one person the family can't do without, and keeps three ledgers to manage it, one of them true. He has one rule of his own: whoever cheats a shopkeeper under the family's protection pays it back, even the nephew of the man at the family's head, and the nephew has paid. When he hires a party, he already knows what it knows.",
       "at": {
        "name": "Naples",
        "modern": "Naples",
@@ -248,7 +248,7 @@
      },
      {
       "name": "Brites Fagundes",
-      "text": "A halfling baker of the Alfama, Lisbon's old quarter, whose bread is as good on the third day as the first. A sailor from Sofala paid a debt with the Mutapan Cold Box in her back room, and she has never asked what it's worth. Lately a familiar of the Holy Office buys a loaf every day and carries it off uneaten, and she would like someone to make him stop. Her kitchen is safe to talk in, and the Cold Box is a quiet thread to Mutapa.",
+      "text": "A halfling baker of the Alfama, Lisbon's old quarter, whose bread is as good on the third day as the first. A sailor from Sofala paid a debt with the Mutapan Cold Box in her back room, and she doesn't ask what it's worth. Lately a familiar of the Holy Office buys a loaf every day and carries it off uneaten, and she would like someone to make him stop. Her kitchen is safe to talk in, and the Cold Box is a quiet thread to Mutapa.",
       "at": {
        "name": "Lisbon",
        "modern": "Lisbon",
@@ -545,7 +545,7 @@
        "country": "United Kingdom"
       },
       "anchor": "place-europe-the-welsh-border",
-      "text": "This is border country. The Hidden wait at the parish edge, a Hidden Killer keeps each parish, and the Wild Hunt rides as Herne the Hunter on the English side and as Gwyn ap Nudd's hunt on the Welsh, with the Cŵn Annwn, the hounds of the otherworld, running ahead.",
+      "text": "This is border country. The Hidden wait at the parish edge, a Hidden Killer keeps each parish, and the Wild Hunt rides on both sides of the line, known on the Welsh side as Gwyn ap Nudd's hunt, with the Cŵn Annwn, the hounds of the otherworld, running ahead.",
       "people": [
        "Étaín of the Ford",
        "Morfudd Prys"
@@ -598,7 +598,7 @@
        "country": "Russia"
       },
       "anchor": "place-europe-moscow",
-      "text": "Moscow is the tsar's city, with the German Suburb outside its walls for foreigners and a church splitting over how to cross oneself.",
+      "text": "Moscow is the tsar's city, with the German Suburb outside its walls for foreigners and a church splitting over the corrected service books.",
       "people": [
        "Avdotya Fyodorova"
       ]
@@ -688,7 +688,7 @@
      },
      {
       "name": "Amai Rutendo Chigumba",
-      "text": "Keeper of the king's granary at Sofala, who decides who eats from it and has never once asked anyone's business. At dusk she stands at the granary door with a ladle and a pot of sadza; half the guild's journeymen ate from her pot in their first month in the city, and they still bring her the first of their wages. She wants the new granary's walls up before the rains and the sickness, and puts anyone who offers to help on the end of a hod. She is the best-loved person in Sofala.",
+      "text": "Keeper of the king's granary at Sofala, who decides who eats from it and asks nobody's business. At dusk she stands at the granary door with a ladle and a pot of sadza; half the guild's journeymen ate from her pot in their first month in the city, and they still bring her the first of their wages. She wants the new granary's walls up before the rains and the sickness, and puts anyone who offers to help on the end of a hod. She is the best-loved person in Sofala.",
       "at": {
        "name": "Sofala",
        "modern": "Beira",
@@ -776,7 +776,7 @@
      },
      {
       "name": "Rashid bin Khamis al-Ghafiri",
-      "text": "A Muscat dhow captain with the storm in his blood, an air elemental-blood on his mother's side, who learned to tie winds into cord from his mother's father on the Batinah coast. Muscat's Ibadi scholars call the craft the blowing on knots the Qur'an warns against (Sura al-Falaq), which is why he sells on the Swahili quays. When the northeast monsoon brings the dhows in, he works every quay from Pate to Kilwa, selling fair winds by the knot to captains who swear they don't need them. A knot is a length of cord he has tied a wind into; untied aboard, it gives the ship a fair wind, at full sail whatever the weather, until he next sleeps. He asks 100 GP a knot and sells a ship one knot a voyage, never two: two winds in one sail fight. He wants to keep carrying dates and Gulf horses instead of guns for as long as the imam, Sultan bin Saif, lets him, and the imam's officers have started asking about his hold. A crew may hire him for a run that can't wait for the wind, or find he has sold the same wind to the ship it is racing.",
+      "text": "A Muscat dhow captain with the storm in his blood, an air elemental-blood on his mother's side, who learned to tie winds into cord from his mother's father on the Batinah coast. Muscat's Ibadi scholars call the craft the blowing on knots the Qur'an warns against (Sura al-Falaq), which is why he sells on the Swahili quays. When the northeast monsoon brings the dhows in, he works every quay from Pate to Kilwa, selling fair winds by the knot to captains who swear they don't need them. A knot is a length of cord he has tied a wind into; untied aboard, it gives the ship a fair wind from the quarter its captain names, and the ship makes its full speed under sail, however calm or contrary the day, until Rashid next finishes a Long Rest. A knot doesn't still a storm: a ship in one gets the fair wind and the storm both. He asks 100 GP a knot and sells a ship one knot a voyage, never two: two winds in one sail fight. He wants to keep carrying dates and Gulf horses instead of guns for as long as the imam, Sultan bin Saif, lets him, and the imam's officers have started asking about his hold. A crew may hire him for a run that can't wait for the wind, or find he has sold the same wind to the ship it is racing.",
       "at": {
        "name": "Muscat",
        "modern": "Muscat",
@@ -1107,7 +1107,7 @@
      },
      {
       "name": "Sulayman al-Minufi",
-      "text": "Quartermaster to the *amir al-hajj*, the bey who commands the Egyptian pilgrim caravan. He has walked to Mecca eleven times, and he counts in camels, waterskins and the gifts owed to every Bedouin shaykh whose wells the caravan drinks from. This year the caravan leaves Cairo after the end of Ramadan, carrying the new cloth for the Kaaba behind the *mahmal*, the sultan's empty litter. He is hiring guards, guides, a physician and anyone who can find water. Every year he sets out to bring back every pilgrim who walked out of Cairo behind him, and he has never once managed it. A party walks the road with him as pilgrims, guards or both.",
+      "text": "Quartermaster to the *amir al-hajj*, the bey who commands the Egyptian pilgrim caravan. He has walked to Mecca eleven times, and he counts in camels, waterskins and the gifts owed to every Bedouin shaykh whose wells the caravan drinks from. This year the caravan leaves Cairo after the end of Ramadan, carrying the new cloth for the Kaaba behind the *mahmal*, the sultan's empty litter. He is hiring guards, guides, a physician and anyone who can find water. Every year he sets out to bring back every pilgrim who walked out of Cairo behind him, and every year he comes home short. A party walks the road with him as pilgrims, guards or both; only Muslims go on past the boundary stones of the sacred ground around Mecca.",
       "at": {
        "name": "Cairo",
        "modern": "Cairo",
@@ -1118,7 +1118,7 @@
      },
      {
       "name": "Nane Gulbahar",
-      "text": "A Tabriz midwife who keeps the forty days after a birth against the Āl, and has never lost a mother to her. She sits through the night across a new mother's doorway with an iron sickle on her knees, and when something thin with a clay nose looks around the gate, she says its name without getting up. Her knees are old, and she is looking for an apprentice who isn't afraid of the dark. Whatever Tabriz calls her, she is a Hidden Killer.",
+      "text": "A Tabriz midwife who keeps the forty days after a birth against the Āl, and the Āl hasn't taken a mother from her yet. She sits through the night across a new mother's doorway with an iron sickle on her knees, and when something thin with a clay nose looks around the gate, she says its name without getting up. Her knees are old, and she is looking for an apprentice who isn't afraid of the dark. Whatever Tabriz calls her, she is a Hidden Killer.",
       "at": {
        "name": "Tabriz",
        "modern": "Tabriz",
@@ -1521,7 +1521,7 @@
      },
      {
       "name": "Kesavan Vaidyan",
-      "text": "A Malabar surgeon whose family craft is the nose rebuilt from the patient's own skin, and whose knife floats while his hands stay folded in his lap. Patients from both sides of the nose-cutting wars between Mysore and Madurai pass each other on his road without speaking, and Physicians walk it to learn the craft. He charges the poor in rice and the poligars in gold, and gives both the same attention. Somewhere is a nose he rebuilt twenty years ago, and before he dies he hopes to see it and know that it held.",
+      "text": "A Malabar surgeon whose family craft is the nose rebuilt from the patient's own skin, and whose knife floats while his hands stay folded in his lap. Most of his patients lost their noses in the wars between Mysore and Madurai, and Physicians walk his road to learn the craft. He charges the poor in rice and the poligars in gold, and gives both the same attention. Somewhere is a nose he rebuilt twenty years ago, and before he dies he hopes to see it and know that it held.",
       "at": {
        "name": "Malabar",
        "modern": "Kozhikode",
@@ -1621,7 +1621,7 @@
      },
      {
       "name": "Dilaram Begum",
-      "text": "A Courtier (Grace) and a Danae (Binding), pari-born, of a Persian family of the hearthfolk that came to the Mughal court from Isfahan in Shah Jahan's day. At Nowruz in her grandmother's Isfahan she followed the music to a pari wedding, held the thread when the bride's sleeve was knotted to the groom's, and came home a year later, to her an evening, with a spool of it that no blade will cut. Now she keeps the evenings in a walled garden of Shahjahanabad, where Rajput rajas sit beside the emperor's amirs. When a guest's hand goes to his katar, she touches his sleeve in passing, and later he finds a gray thread tied at his wrist and no wish at all to draw. The court calls her a hostess. The guests who kept a promise at her table that they meant to break call her other things, quietly. She wants the peace she has tied to hold through the emperor's new austerity, and any crew that needs two enemies at one table needs her first.",
+      "text": "A Courtier (Grace) and a Danae (Binding), pari-born, of a Persian family of the hearthfolk that came to the Mughal court from Isfahan in Shah Jahan's day. At Nowruz in her grandmother's Isfahan she followed the music to a pari wedding, held the thread when the bride's sleeve was knotted to the groom's, and came home a year later, to her an evening, with a spool of it that no blade will cut. Now she keeps the evenings in a walled garden of Shahjahanabad, where Rajput rajas sit beside the emperor's amirs. When a guest's hand goes to his katar, she touches his sleeve in passing, and later he finds a gray thread tied at his wrist and no wish at all to draw. The court calls her a hostess. The guests who kept a promise at her table that they meant to break call her other things, quietly. She wants the peace she has tied to hold through the emperor's new austerity, and any crew that needs a promise kept at the Mughal court needs her first.",
       "at": {
        "name": "Delhi",
        "modern": "Delhi",
@@ -2249,7 +2249,7 @@
      },
      {
       "name": "Chuqui Ocllo",
-      "text": "A brewer of Cusco whose house's *aqha* is poured at Situa and at half the *mink'a* gatherings in the valley. She keeps track out loud of who owes whom a day's work, back three harvests. By her grandmother's terms, the first jar of every brewing goes up to the cave above the valley where the people of the old age sit, and their sickness passes her valley by. She has fed the Sapa Inca's officers, a captured Spanish muleteer and a huaca's keeper at one bench without anyone leaving hungry or angry, and would do it again tomorrow if it kept the valley fed.",
+      "text": "A brewer of Cusco whose house's *aqha* is poured at Situa and at half the *mink'a* gatherings in the valley. She keeps track out loud of who owes whom a day's work, back three harvests. By her grandmother's terms, the first jar of every brewing goes up to the cave above the valley where the people of the old age sit, and their sickness passes her valley by. A stranger who drinks her *aqha* wakes owing her a day's work, and she names the day.",
       "at": {
        "name": "Cusco",
        "modern": "Cusco",
@@ -2260,7 +2260,7 @@
      },
      {
       "name": "Willka Mamani",
-      "text": "A Kallawaya healer of Charazani with close to a thousand plants in his head, who treats Inca runners and Spanish muleteers alike. He walks the roads with a mule and a woven bag of medicines, stopping wherever someone is sick. Both armies let him through because both need him, and he sells each exactly as much news of the other. He wants the road kept open to healers whoever wins, and has asked both commanders to swear it. A party that walks with him crosses the line as safely as anyone can, and learns a few plants on the way.",
+      "text": "A Kallawaya healer of Charazani with close to a thousand plants in his head, who treats the sick on both sides of the line. He walks the roads with a mule and a woven bag of medicines, stopping wherever someone is sick. Both armies let him through because both need him, and he sells each exactly as much news of the other. He wants the road kept open to healers whoever wins, and has asked both commanders to swear it. A party that walks with him crosses the line as safely as anyone can, and learns a few plants on the way.",
       "at": {
        "name": "Charazani",
        "modern": "Puerto Acosta",
@@ -2293,7 +2293,7 @@
      },
      {
       "name": "The Turtle Clan Mother",
-      "text": "An Onondaga Clan Mother of the Turtle Clan, among the Firekeepers, who chooses her clan's chief for the Grand Council and can remove him. Outsiders call her by her office; her name is her clan's to give. In winter she is in her longhouse, shelling beans with her daughters while a council chief explains himself to her. This winter she means the stories to be told in peace. She is the one who sends for a party in the drumming (see Hooks), and she pays in the Confederacy's remembering.",
+      "text": "An Onondaga Clan Mother of the Turtle Clan, among the Firekeepers, who chooses her clan's chief for the Grand Council and can remove him. Outsiders call her by her office; her name is her clan's to give. In winter she is in her longhouse, shelling beans with her daughters while a council chief explains himself to her. This winter she means the stories to be told in peace. She sends for a party in the drumming (see Hooks), and she pays in the Confederacy's remembering.",
       "at": {
        "name": "Onondaga",
        "modern": "Syracuse",
@@ -2715,7 +2715,7 @@
      },
      {
       "name": "Hoʻolulu",
-      "text": "A *kahuna lāʻau lapaʻau* of Kona, a healer by plants and prayer who studied twenty years before he was let near a patient, and who hurries for no one. He has treated the warriors of three rival chiefs and been thanked by all three, and is still looking for an apprentice patient enough to learn a plant's prayer before its use. When no plant answers, he goes up the mountain and asks why.",
+      "text": "A *kahuna lāʻau lapaʻau* of Kona, a healer by plants and prayer who studied twenty years before he was let near a patient, and who hurries for no one. He has kept a chief's war canoe waiting on the beach while he finished with a fisherman's child, and the chief has learned to wait. He is still looking for an apprentice patient enough to learn a plant's prayer before its use. When no plant answers, he goes up the mountain and asks why.",
       "at": {
        "name": "Kona",
        "modern": "Kailua-Kona",
@@ -3241,7 +3241,7 @@
    },
    {
     "name": "Don Gaspar de Rojas",
-    "line": "A canon of Toledo's cathedral and keeper of the chapter's archive, who holds the list of keys to the vaults under the city and has never been told what lies at the bottom of the deepest one.",
+    "line": "A canon of Toledo's cathedral and keeper of the chapter's archive, who holds the list of keys to the vaults under the city without knowing what lies at the bottom of the deepest one.",
     "region": "Europe",
     "place": "Toledo",
     "anchor": "place-europe-toledo",
@@ -3589,7 +3589,7 @@
    },
    {
     "name": "Amai Rutendo Chigumba",
-    "line": "Keeper of the king's granary at Sofala, who decides who eats from it and has never once asked anyone's business.",
+    "line": "Keeper of the king's granary at Sofala, who decides who eats from it and asks nobody's business.",
     "region": "Mutapa and the Indian Ocean",
     "place": "Sofala",
     "anchor": "place-mutapa-and-the-indian-ocean-sofala",
@@ -3925,7 +3925,7 @@
    },
    {
     "name": "Nane Gulbahar",
-    "line": "A Tabriz midwife who keeps the forty days after a birth against the Āl, and has never lost a mother to her.",
+    "line": "A Tabriz midwife who keeps the forty days after a birth against the Āl, and the Āl hasn't taken a mother from her yet.",
     "region": "The Ottomans, Persia and the Horn",
     "place": "Tabriz",
     "anchor": "place-the-ottomans-persia-and-the-horn-tabriz",
@@ -4551,7 +4551,7 @@
    },
    {
     "name": "Willka Mamani",
-    "line": "A Kallawaya healer of Charazani with close to a thousand plants in his head, who treats Inca runners and Spanish muleteers alike.",
+    "line": "A Kallawaya healer of Charazani with close to a thousand plants in his head, who treats the sick on both sides of the line.",
     "region": "The Americas",
     "place": "The roads",
     "anchor": "place-the-americas-the-roads",

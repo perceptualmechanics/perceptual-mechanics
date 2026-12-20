@@ -33,7 +33,7 @@ function classGearRules({ rules, without }) {
   const said = text('When it arrives').match(/arrives (\w+) rarit(?:y|ies) ahead|arrives (\w+) steps? early|gives the rarity (\w+) steps? below its own/);
   const ahead = NUMBERS.indexOf(said?.[1] ?? said?.[2] ?? said?.[3]);
   if (ahead < 1) throw new Error(`Class gear: "${text('When it arrives')}" doesn't say how far ahead it arrives`);
-  if (!/^A Shield goes only to a character with Shield training\b/.test(text('Shields'))) throw new Error(`Class gear: "${text('Shields')}" isn't the Shield rule`);
+  if (!/^A Shield\b[^.]*? goes only to a character with Shield training\b/.test(text('Shields'))) throw new Error(`Class gear: "${text('Shields')}" isn't the Shield rule`);
   return { ahead, without };
 }
 // What the book says the language choices are: its Common and standard
@@ -908,6 +908,20 @@ export function character(book, state) {
     const got = (state.forms?.[key] ?? []).filter(n => from.some(b => b.name === n));
     formChoices.push({ key, label: `${f.name} (${f.class} ${c.level})`, count: row.count, cr: row.cr, fly: row.fly, from, chosen: got });
     if (got.length !== row.count || new Set(got).size !== got.length) fail(`forms:${key}`, `Choose ${row.count} Beast forms for ${f.name}, up to Challenge Rating ${f.text.match(new RegExp(`^\\| ${row.level} \\| \\d+ \\| ([\\d/]+)`, 'm'))[1]}${row.fly ? '' : ', none that flies'}.`);
+  }
+  // The measures a feature hands over already set, "with properties of your
+  // choice" (the Mhizha's Sealed Art): each a property from the feature's own
+  // table, the player's. Each measure holds one, so two can share it.
+  const measureChoices = [];
+  for (const f of features) {
+    const m = f.text.match(/hands you (\w+) measures already set, with properties of your choice/);
+    if (!m) continue;
+    const count = NUMBERS.indexOf(m[1]), offered = [...f.text.matchAll(/^\| \d+ \| \*\*([^*]+)\*\* \| (.+) \|$/gm)].map(r => ({ name: r[1], text: r[2] }));
+    if (count < 1 || offered.length < 2) throw new Error(`${f.name}: "${m[0]}" with ${offered.length} properties in its table`);
+    reads(f);
+    const key = `${f.class} ${f.level} ${f.name}`, chosen = Array.from({ length: count }, (_, i) => offered.find(p => p.name === state.measures?.[key]?.[i])?.name ?? null);
+    measureChoices.push({ key, label: `${f.name} (${f.class} ${f.level})`, count, offered, chosen });
+    if (chosen.includes(null)) fail(`measures:${key}`, `Choose the property of each of the ${m[1]} measures ${f.name} hands you.`);
   }
 
   // In the order they come: by level, and at one level the class's before
@@ -2402,7 +2416,7 @@ export function character(book, state) {
     classes: known.map(c => ({ class: c.class, level: c.level, subclass: c.subclass ?? null, die: c.rules.die, source: c.rules.source, subclassBook: c.rules.subclasses.find(s => s.name === c.subclass)?.book ?? null,
       columns: Object.entries(c.rules.table.rows[c.level - 1]).filter(([k]) => ![c.rules.table.columns[0], 'Proficiency Bonus', 'Class Features', 'Cantrips', c.rules.spellsColumn, ...c.rules.slotLevels.map(String), ...(c.rules.pact ? ['Spell Slots', 'Slot Level'] : [])].includes(k)).map(([name, value]) => ({ name, value })) })),
     saves: ABILITIES.map(a => ({ ability: a, proficient: saves.includes(a), bonus: mod[a] + (saves.includes(a) ? bonus : 0) + saveBonus.reduce((n, x) => n + x.n, 0) })), saveItems: saveBonus.map(x => x.name), unattuned, attunementMax: book.attunementMax,
-    skills, choices, saveChoices, weaponChoices, cantripTargets, tools, toolChoices, toolExpertise, optionalRules, originChoices, styleChoices, expertiseChoices, optionChoices, pickChoices, kindChoices, swapChoices, noteChoices, revelationChoices, revelationsKnown, walkedChoices, formChoices, spellSetChoices, spellbooks, masteryChoices, proficientWeapons, weaponTraining, abilityChoices, packageChoices: packageChoices.map(({ kit, ...c }) => c), languageChoices, stealthDisadvantage: Boolean(worn?.stealth_disadvantage), passivePerception: 10 + skills.find(s => s.name === 'Perception').bonus, initiative, speed,
+    skills, choices, saveChoices, weaponChoices, cantripTargets, tools, toolChoices, toolExpertise, optionalRules, originChoices, styleChoices, expertiseChoices, optionChoices, pickChoices, kindChoices, swapChoices, noteChoices, revelationChoices, revelationsKnown, walkedChoices, formChoices, measureChoices, spellSetChoices, spellbooks, masteryChoices, proficientWeapons, weaponTraining, abilityChoices, packageChoices: packageChoices.map(({ kit, ...c }) => c), languageChoices, stealthDisadvantage: Boolean(worn?.stealth_disadvantage), passivePerception: 10 + skills.find(s => s.name === 'Perception').bonus, initiative, speed,
     hp, hpFrom, hpMethod: rolled ? 'Rolled' : 'Fixed', hpRolls, hitDice: Object.entries(dice).map(([die, n]) => ({ die: +die, count: n })).sort((a, b) => b.die - a.die),
     inventory: { kept, goods: goods.map(g => ({ name: g.name, count: g.count, how: g.how, cost: g.entry.cost, item: asItem(g), index: g.index })), given: givenMagic.map(m => m.item.name), removed: inventory.remove ?? [], bought, wear: told ? (told[0]?.name ?? 'none') : 'auto', wearOptions },
     load, attacks, attacksPerAction: perAction, senses, speeds: moving, defenses: Object.fromEntries(Object.entries(defenses).map(([k, v]) => [k, [...v]])),

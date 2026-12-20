@@ -125,6 +125,7 @@ export async function initBuilder(panel) {
   const targetBox = h('div', { class: 'b-picks' });
   const ruleBox = h('div', { class: 'b-picks' });
   const formBox = h('div', { class: 'b-picks' });
+  const measureBox = h('div', { class: 'b-picks' });
   const swapBox = h('div', { class: 'b-picks' });
   const walkedBox = h('div', { class: 'b-picks' });
   const noteBox = h('div', { class: 'b-picks' });
@@ -153,7 +154,7 @@ export async function initBuilder(panel) {
   const spellsBox = h('div', { class: 'b-spells' });
 
   // The choices a class's own features ask: shown only when there are some.
-  const optionSection = h('fieldset', { class: 'b-section', hidden: true }, h('legend', {}, 'Class choices'), kindBox, swapBox, pickBox, revelationBox, walkedBox, spellSetBox, formBox, saveBox, weaponBox, masteryBox, optionBox, targetBox, noteBox, ruleBox);
+  const optionSection = h('fieldset', { class: 'b-section', hidden: true }, h('legend', {}, 'Class choices'), kindBox, swapBox, pickBox, revelationBox, walkedBox, spellSetBox, formBox, measureBox, saveBox, weaponBox, masteryBox, optionBox, targetBox, noteBox, ruleBox);
 
   loaded();
   status.remove();
@@ -702,6 +703,17 @@ export async function initBuilder(panel) {
       return box;
     }));
   }
+  // The measures a feature hands over set: a property for each, from its
+  // table, each named with what it releases.
+  function renderMeasures(result) {
+    if (!fresh(measureBox, JSON.stringify(result.measureChoices.map(c => [c.key, c.chosen])))) return;
+    rebuild(measureBox, ...result.measureChoices.map(c => h('fieldset', { class: 'b-spell-choice', 'aria-describedby': idFor(`measures:${c.key}`) },
+      h('legend', {}, `${c.label}: the property of each measure you were handed`),
+      c.chosen.map((chosen, i) => h('label', { class: 'b-field' }, h('span', {}, `Measure ${i + 1}`),
+        h('select', { 'data-key': `measures-${c.key}-${i}`, onchange: e => set(s => { const got = [...(s.measures?.[c.key] ?? [])]; got[i] = e.target.value || null; s.measures = { ...s.measures, [c.key]: got }; }) },
+          options(c.offered.map(p => ({ value: p.name, label: `${p.name}: ${p.text}` })), chosen, 'Choose')))),
+      problemSlot(`measures:${c.key}`))));
+  }
   // The Attunements' picks: at each level a spell from any of the sets,
   // each named with its set, or another of its level that deals one of
   // their damage types.
@@ -1160,11 +1172,12 @@ export async function initBuilder(panel) {
           h('li', {}, `Skills: ${r.card.skills.map(x => `${x.name} ${signed(x.bonus)}`).join(', ')}; no others`),
           h('li', {}, `Monstrous Aura: ${r.card.aura.feet} feet, ${r.card.aura.save} save DC ${r.card.aura.dc}`),
           r.card.resistance ? h('li', {}, `Resistance to ${r.card.resistance} damage`) : null))),
-      result.noteChoices.some(c => c.named) || result.walkedChoices.some(c => c.chosen) || result.formChoices.some(c => c.chosen.length) ? h('section', { class: 'sheet-block', 'aria-labelledby': 'sheet-choices' }, h('h3', { id: 'sheet-choices' }, 'Chosen'),
+      result.noteChoices.some(c => c.named) || result.walkedChoices.some(c => c.chosen) || result.formChoices.some(c => c.chosen.length) || result.measureChoices.some(c => c.chosen.some(Boolean)) ? h('section', { class: 'sheet-block', 'aria-labelledby': 'sheet-choices' }, h('h3', { id: 'sheet-choices' }, 'Chosen'),
         h('ul', { class: 'sheet-plain' },
           result.noteChoices.filter(c => c.named).map(c => h('li', {}, `${c.label}: ${c.named}`)),
           result.walkedChoices.filter(c => c.chosen).map(c => h('li', {}, `${c.label}: ${c.chosen}, walked`)),
-          result.formChoices.filter(c => c.chosen.length).map(c => h('li', {}, `${c.label}: ${listed(c.chosen)}`)))) : null,
+          result.formChoices.filter(c => c.chosen.length).map(c => h('li', {}, `${c.label}: ${listed(c.chosen)}`)),
+          result.measureChoices.filter(c => c.chosen.some(Boolean)).map(c => h('li', {}, `${c.label}: measures of ${listed(c.chosen.filter(Boolean))}`)))) : null,
       result.revelationsKnown.length ? h('section', { class: 'sheet-block', 'aria-labelledby': 'sheet-revelations' },
         h('h3', { id: 'sheet-revelations' }, 'Revelations'),
         result.revelationsKnown.map(k => h('div', { class: 'sheet-revelations' },
@@ -1235,8 +1248,9 @@ export async function initBuilder(panel) {
     for (const s of later) s.hidden = !ready;
     nextNote.hidden = ready;
     classNote.hidden = state.classes.length < 2;
-    optionSection.hidden = !ready || ![result.optionChoices, result.pickChoices, result.masteryChoices, result.spellSetChoices, result.kindChoices, result.saveChoices, result.weaponChoices, result.cantripTargets, result.optionalRules, result.formChoices, result.walkedChoices, result.noteChoices, result.swapChoices].some(x => x.length) && !result.revelationChoices.some(c => !c.moot);
+    optionSection.hidden = !ready || ![result.optionChoices, result.pickChoices, result.masteryChoices, result.spellSetChoices, result.kindChoices, result.saveChoices, result.weaponChoices, result.cantripTargets, result.optionalRules, result.formChoices, result.measureChoices, result.walkedChoices, result.noteChoices, result.swapChoices].some(x => x.length) && !result.revelationChoices.some(c => !c.moot);
     renderForms(result);
+    renderMeasures(result);
     renderSwaps(result);
     renderWalked(result);
     renderNotes(result);

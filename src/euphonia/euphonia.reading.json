@@ -1,9 +1,9 @@
 {
  "provenance": {
   "source": "Euphonia.md",
-  "sha256": "d6e5b7e5bfdad517159f0e6b95f8a64eb1d86bd4ea564881cc0efec3ce520fd9",
-  "tag": "release-2026-12-20b",
-  "commit": "6a14ea63335512cece90ad0410bc7d0d89c53f27",
+  "sha256": "a44ba3756afd6d25db6201117480d6e1daeb869d329120e5d3c80935b82c4522",
+  "tag": "release-2026-12-20c",
+  "commit": "0d5c87315bacc24249824dc38128a2bf5cb46b0f",
   "exporter": "class-kit/site_export.py",
   "exporter_version": 49,
   "rules": {
@@ -2616,7 +2616,7 @@
   },
   "teach": {
    "attack": "Roll a d20 and add your attack bonus. If the total equals or beats the target's Armor Class, you hit and roll the damage. A 20 on the die always hits and is a Critical Hit: roll the damage dice twice. A 1 always misses.",
-   "signature": "This is what they do best. Each use spends one of the marks beside it, and the marks come back on the rest it names.",
+   "signature": "This is the move the person is known for. Each use spends one of the marks beside it, and the marks come back on the rest it names.",
    "help": "Take the Help action to give an ally Advantage: on their next attack roll against an enemy within 5 feet of you, or on their next check with a skill or tool you're proficient in. It lasts until the start of your next turn. With Advantage you roll two d20s and keep the higher.",
    "help_short": "Give an ally Advantage on their next attack or check.",
    "try": "Roll a d20 and add the bonus beside the ability it takes. The DM sets the number to reach; equal it or beat it and you do it.",
@@ -3005,7 +3005,7 @@
        "Shield of Faith",
        "Sanctuary",
        "Lesser Restoration",
-       "Ambulance",
+       "Litter",
        "Aid",
        "Purify Food and Drink",
        "Detect Poison and Disease",
@@ -3040,7 +3040,7 @@
        "Shield of Faith",
        "Sanctuary",
        "Lesser Restoration",
-       "Ambulance"
+       "Litter"
       ],
       "feat Sage": [
        "Prestidigitation",
@@ -8397,7 +8397,7 @@
        "Shield of Faith",
        "Aid",
        "Lesser Restoration",
-       "Ambulance",
+       "Litter",
        "Detect Poison and Disease",
        "Purify Food and Drink"
       ]
@@ -9503,7 +9503,7 @@
      "per": "turn"
     },
     "turn": [
-     "Bonus Action: Equal and Opposite, the stance that braces him inside his own push",
+     "Bonus Action: Braced, the stance that braces him inside his own push",
      "Action: Magic Missile, or Sorcerous Burst",
      "Release: one Release die on a creature his spell hurt, and Impressed Force shoves it back, or throws him clear",
      "Reaction: Shield"
@@ -10617,7 +10617,7 @@
     ],
     "level3": {
      "class": "Physician",
-     "subclass": "Neurologist",
+     "subclass": "Anatomist",
      "species": "Human",
      "background": "Sage"
     },
@@ -10652,7 +10652,7 @@
       {
        "class": "Physician",
        "level": 3,
-       "subclass": "Neurologist"
+       "subclass": "Anatomist"
       }
      ],
      "skills": {
@@ -10688,7 +10688,7 @@
        "Hold Person",
        "Detect Poison and Disease",
        "Purify Food and Drink",
-       "Anaesthesia"
+       "Stupor"
       ]
      },
      "languages": {
@@ -10826,7 +10826,7 @@
        "Detect Poison and Disease",
        "Purify Food and Drink",
        "Lesser Restoration",
-       "Anaesthesia",
+       "Stupor",
        "Calm Emotions"
       ]
      },
@@ -12369,7 +12369,7 @@
        "Shield of Faith",
        "Sanctuary",
        "Lesser Restoration",
-       "Ambulance",
+       "Litter",
        "Aid",
        "Purify Food and Drink",
        "Detect Poison and Disease",
@@ -12404,7 +12404,7 @@
        "Shield of Faith",
        "Sanctuary",
        "Lesser Restoration",
-       "Ambulance"
+       "Litter"
       ],
       "feat Sage": [
        "Prestidigitation",
@@ -13290,7 +13290,7 @@
     "turn": [
      "Bonus Action: Diagnosis, or send the Fine Instrument to hover where he needs it",
      "Action: The Incision from the hovering knife; or Cut and Close on a creature beside him",
-     "Out of a fight: Anaesthesia for the table"
+     "Out of a fight: Stupor for the table"
     ],
     "level3": {
      "class": "Physician",
@@ -13366,7 +13366,7 @@
        "Detect Poison and Disease",
        "Sleep",
        "Purify Food and Drink",
-       "Anaesthesia",
+       "Stupor",
        "Lesser Restoration",
        "Gentle Repose",
        "Aid",
@@ -13396,7 +13396,7 @@
        "Cure Wounds",
        "Healing Word",
        "Sleep",
-       "Anaesthesia",
+       "Stupor",
        "Lesser Restoration",
        "Gentle Repose"
       ],
@@ -20373,7 +20373,7 @@
        "Healing Word",
        "Shield of Faith",
        "False Life",
-       "Anaesthesia",
+       "Stupor",
        "Lesser Restoration",
        "Aid",
        "Detect Poison and Disease",
@@ -20405,7 +20405,7 @@
        "Healing Word",
        "Shield of Faith",
        "False Life",
-       "Anaesthesia",
+       "Stupor",
        "Lesser Restoration"
       ]
      }
@@ -23878,7 +23878,7 @@
        "Lesser Restoration",
        "Warding Bond",
        "Aid",
-       "Anaesthesia",
+       "Stupor",
        "Detect Poison and Disease",
        "Purify Food and Drink"
       ]
