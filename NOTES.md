@@ -4486,3 +4486,11 @@ after the click, the old test fails as CI did and the new one passes.
 - **The ribbon's Yiddish keeps its place in Europe.** Europe's chapter shows its Jews (the ghetto, a Prague family's synagogue) without naming them, and the new Sabbatai Zevi entry names them in the Ottomans' chapter. So the tongues gate now accepts a `tie`: a quote that must stand in the region's chapter. It fails on a wrong quote, on no tie, and on a tie kept once the chapter names the people.
 - **The borders are unchanged** apart from the master they cite.
 - **Pages changed since 0.2.5:** 556 of 841. The Classes grows from 233 to 236 pages and The World from 228 to 233. Tests: 61 unit and 857 browser passed.
+
+### 7.15.26 — Euphonia 0.3.1
+
+**Euphonia 0.3.1 (release-2026-12-20d): basket 10, two lines.**
+- **Europe's chapter names its Jews.** Venice's golem now walks "in the Jewish ghetto". The tongues gate failed on Yiddish's `tie` ("Europe's chapter names Jewish now; drop its tie"), so the tie came out, and with it the mechanism: no tongue needs one, and the gate is back, byte for byte, to its form before 7.15.25. It still fails Yiddish planted in India, naming Europe and the Ottomans as the chapters that name Jewish.
+- **The Revelator's calling paragraph names the Forge,** the sixth pathway it had left out. The book's own check for that (stalelint C3) is in the Euphonia repo.
+- **The builder's effects are unchanged.** So are the borders, apart from the master they cite. The World's cover was redrawn from the new PDF.
+- **Pages changed since 0.3.0:** 2 of 841, both in The World (Revelator p. 41, Europe p. 127). Tests: 61 unit and 857 browser passed.
