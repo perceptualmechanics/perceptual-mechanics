@@ -1,9 +1,9 @@
 {
  "provenance": {
   "source": "Euphonia.md",
-  "sha256": "9b78d63d8796bcb3473fdc8d13db0239520e03e1eb4f12b09aff6efc537121d1",
-  "tag": "release-2026-12-20d",
-  "commit": "4c23bdc93d3708438d311b0d4773c96f2c7a7ae5",
+  "sha256": "025c142fa5df57083bc9af5d0d26c2a6b75bca6cca1d59766b5025bcae2d0381",
+  "tag": "release-2026-12-20e",
+  "commit": "2ed2ca933a5dd47495e8484769d54cb471ef2299",
   "exporter": "class-kit/site_export.py",
   "exporter_version": 49,
   "rules": {
@@ -160,7 +160,7 @@
      },
      {
       "name": "Gennaro Esposito",
-      "text": "Majordomo to one of the Neapolitan families that run the black market in unlicensed magic. A foundling with the foundlings' surname, he keeps the books, hires the crews and decides who knows what, from a back room above a chandler's shop. He wants to stay the one person the family can't do without, and keeps three ledgers to manage it, one of them true. He has one rule of his own: whoever cheats a shopkeeper under the family's protection pays it back, even the nephew of the man at the family's head, and the nephew has paid. When he hires a party, he already knows what it knows.",
+      "text": "Majordomo to one of the Neapolitan families that run the black market in unlicensed magic. A foundling with the foundlings' surname, he keeps the books, hires the crews and decides who knows what, from a back room above a chandler's shop. He wants to stay the one person the family can't do without, and keeps three ledgers to manage it, one of them true. He has one rule of his own: whoever cheats a shopkeeper under the family's protection pays it back. When he hires a party, he already knows what it knows.",
       "at": {
        "name": "Naples",
        "modern": "Naples",
@@ -248,7 +248,7 @@
      },
      {
       "name": "Brites Fagundes",
-      "text": "A halfling baker of the Alfama, Lisbon's old quarter, whose bread is as good on the third day as the first. A sailor from Sofala paid a debt with the Mutapan Cold Box in her back room, and she doesn't ask what it's worth. Lately a familiar of the Holy Office buys a loaf every day and carries it off uneaten, and she would like someone to make him stop. Her kitchen is safe to talk in, and the Cold Box is a quiet thread to Mutapa.",
+      "text": "A halfling baker of the Alfama, Lisbon's old quarter, whose bread is as good on the third day as the first. A sailor from Sofala paid a debt with the Mutapan Cold Box in her back room, and she doesn't ask what it's worth. Lately a familiar of the Holy Office (one of its lay agents) buys a loaf every day and carries it off uneaten, and she would like someone to make him stop. Her kitchen is safe to talk in, and the Cold Box is a quiet thread to Mutapa.",
       "at": {
        "name": "Lisbon",
        "modern": "Lisbon",
@@ -281,7 +281,7 @@
      },
      {
       "name": "Étaín of the Ford",
-      "text": "One of the Irish *aos sí* of the Bordermarches, the shifting country where the Hidden Realm and the world overlap; she crossed the sea with the Wild Hunt and stayed, and has ridden with it since before the parish churches were built. A village meets her at the ford below it on the first dark night of winter, hounds ahead of her, her body turned in its skin by the ríastrad, the warp-spasm of the Irish tales. She has never been able to throw away a child's wooden horse from a raid three hundred years ago, and would give a good deal to know whose it was. In the dark half she is the Border's villain; in the light half someone patient could sit with her at the ford and talk.",
+      "text": "One of the Irish *aos sí* of the Bordermarches, the shifting country where the Hidden Realm and the world overlap; she crossed the sea with the Wild Hunt and stayed, and has ridden with it since before the parish churches were built. A village meets her at the ford below it on the first dark night of winter, hounds ahead of her, her body turned in its skin by the ríastrad of the Irish tales. She has never been able to throw away a child's wooden horse from a raid three hundred years ago, and would give a good deal to know whose it was. In the dark half she is the Border's villain; in the light half someone patient could sit with her at the ford and talk.",
       "at": {
        "name": "the ford",
        "modern": "Chester",
@@ -677,7 +677,7 @@
      },
      {
       "name": "Tapiwa Marufu",
-      "text": "An mbira player who plays every bira in Sofala's new quarter from dusk to dawn, and by day tunes the guild's singing birds, which sing mbira songs the guild says it never taught them. He has a welcome in every household in the quarter and hears what each one is praying for. He wants to know who taught the birds his songs, since nobody living did.",
+      "text": "An mbira player who plays every bira in Sofala's new quarter from dusk to dawn, and by day tunes the guild's singing birds, which sing mbira songs the guild says it never taught them. He has a welcome in every household in the quarter and hears what each one is praying for. He wants to know who taught the birds his songs, since the guild says nobody did.",
       "at": {
        "name": "Sofala",
        "modern": "Beira",
@@ -1107,7 +1107,7 @@
      },
      {
       "name": "Sulayman al-Minufi",
-      "text": "Quartermaster to the *amir al-hajj*, the bey who commands the Egyptian pilgrim caravan. He has walked to Mecca eleven times, and he counts in camels, waterskins and the gifts owed to every Bedouin shaykh whose wells the caravan drinks from. This year the caravan leaves Cairo after the end of Ramadan, carrying the new cloth for the Kaaba behind the *mahmal*, the sultan's empty litter. He is hiring guards, guides, a physician and anyone who can find water. Every year he sets out to bring back every pilgrim who walked out of Cairo behind him, and every year he comes home short. A party walks the road with him as pilgrims, guards or both; only Muslims go on past the boundary stones of the sacred ground around Mecca.",
+      "text": "Quartermaster to the *amir al-hajj*, the bey who commands the Egyptian pilgrim caravan. He has walked to Mecca eleven times, and he counts in camels, waterskins and the gifts owed to every Bedouin shaykh whose wells the caravan drinks from. Each year the caravan leaves Cairo after the end of Ramadan, carrying the new cloth for the Kaaba behind the *mahmal*, the sultan's empty litter. He hires guards, guides, a physician and anyone who can find water. Every year he sets out to bring back every pilgrim who walked out of Cairo behind him, and every year he comes home short. A party walks the road with him as pilgrims, guards or both; only Muslims go on past the boundary stones of the sacred ground around Mecca.",
       "at": {
        "name": "Cairo",
        "modern": "Cairo",

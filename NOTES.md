@@ -4494,3 +4494,12 @@ after the click, the old test fails as CI did and the new one passes.
 - **The Revelator's calling paragraph names the Forge,** the sixth pathway it had left out. The book's own check for that (stalelint C3) is in the Euphonia repo.
 - **The builder's effects are unchanged.** So are the borders, apart from the master they cite. The World's cover was redrawn from the new PDF.
 - **Pages changed since 0.3.0:** 2 of 841, both in The World (Revelator p. 41, Europe p. 127). Tests: 61 unit and 857 browser passed.
+
+### 7.15.27 — Euphonia 0.3.2
+
+**Euphonia 0.3.2 (release-2026-12-20e): basket 11.**
+- **Four features renamed, carried everywhere the site shows them:** the Hedge Witch's level 3 feature is now The Cunning Trade (the Cunning Folk background keeps its name), the Kinetic Origin's level 14 is Where It Lands, Reach Beyond opens to the Far Heavens, and the Courtier's accomplishment is The Chase. The sheets, the people's builds and the builder follow the export; the builder's effects are unchanged.
+- **New text:** Peach Blossom Spring in The Borderlands, Europe's Jewish communities in Who helps, and the Revelator's "Where a party finds one".
+- **Rules said without numbers,** among them Called It once on each turn, the Turret silent in an Antimagic Field and the Night Turns held until sunrise; 24 sheet summaries were re-read against the book.
+- **The borders are unchanged** apart from the master they cite. All nine covers were redrawn from the new PDFs.
+- **Pages changed since 0.3.1:** 195 of 841, most in The World (91) and The Player's Book (39). Tests: 61 unit and 857 browser passed.

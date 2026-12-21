@@ -1,9 +1,9 @@
 {
  "provenance": {
   "source": "Euphonia.md",
-  "sha256": "9b78d63d8796bcb3473fdc8d13db0239520e03e1eb4f12b09aff6efc537121d1",
-  "tag": "release-2026-12-20d",
-  "commit": "4c23bdc93d3708438d311b0d4773c96f2c7a7ae5",
+  "sha256": "025c142fa5df57083bc9af5d0d26c2a6b75bca6cca1d59766b5025bcae2d0381",
+  "tag": "release-2026-12-20e",
+  "commit": "2ed2ca933a5dd47495e8484769d54cb471ef2299",
   "exporter": "class-kit/site_export.py",
   "exporter_version": 49,
   "rules": {
@@ -8278,7 +8278,7 @@
         "art": "Society"
        },
        {
-        "name": "The Hunt",
+        "name": "The Chase",
         "art": "Society"
        }
       ]
@@ -11153,7 +11153,7 @@
     "turn": [
      "Bonus Action: Rip Life, Necrotic from one creature and healing to him or a friend; or Ill Wish",
      "Action: Ray of Sickness, or Cure Wounds",
-     "Out of a fight: the Cunning Folk's remedies"
+     "Out of a fight: the Cunning Trade's remedies"
     ],
     "level3": {
      "class": "Physician",
@@ -14514,7 +14514,7 @@
     "turn": [
      "Bonus Action: Rip Life on a foe, healing a friend; or Ill Wish",
      "Action: Cure Wounds, or Ray of Sickness",
-     "When the village needs her: Cunning Folk, someone at the door after dark"
+     "When the village needs her: the Cunning Trade, someone at the door after dark"
     ],
     "level3": {
      "class": "Physician",
@@ -16255,7 +16255,7 @@
      "options": {
       "Courtier": [
        {
-        "name": "The Hunt",
+        "name": "The Chase",
         "art": "Arms"
        },
        {
@@ -24327,7 +24327,7 @@
     "turn": [
      "Bonus Action: Rip Life, Necrotic from one creature and healing to him or anyone near; or Ill Wish",
      "Action: Ray of Sickness, or Poison Spray when the dice are gone",
-     "Out of a fight: the Cunning Folk's remedies"
+     "Out of a fight: the Cunning Trade's remedies"
     ],
     "level3": {
      "class": "Physician",
@@ -25204,7 +25204,7 @@
     "turn": [
      "Bonus Action: Rip Life, Necrotic from the albasty and healing to the mother; or Ill Wish",
      "Action: Blindness/Deafness on the albasty, or Cure Wounds",
-     "Out of a fight: the Cunning Folk's remedies"
+     "Out of a fight: the Cunning Trade's remedies"
     ],
     "level3": {
      "class": "Physician",
