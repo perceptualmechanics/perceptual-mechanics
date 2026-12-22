@@ -100,6 +100,9 @@ function install() {
       soundStart = now;
     }
     get currentTime() { return (now - soundStart) / 1000; }
+    // An offline context reads "suspended" until it renders; a scene that
+    // plays its notes only while the sound runs (apollo's Sunlight) asks this.
+    get state() { return 'running'; }
     resume() { return Promise.resolve(); }
     suspend() { return Promise.resolve(); }
     close() { return Promise.resolve(); }

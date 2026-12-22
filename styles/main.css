@@ -612,6 +612,8 @@ html, body {
 .pm-capture #pm-nav,
 .pm-capture #site-title-row,
 .pm-capture #scene-chrome,
+.pm-capture .apollo-rail,
+.pm-capture .apollo-ruler-toggle,
 .pm-capture #experience-loading { display: none; }
 /* The room the nav leaves, and a fade on the real clock, which no frame
    should catch halfway. */

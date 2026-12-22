@@ -26,7 +26,7 @@ Every page of the built site is checked with [axe](https://github.com/dequelabs/
 The site renders its own video frame by frame; nothing is screen-recorded. `?capture` in the address (`/?capture#outside`) turns on capture mode ([capture.js](src/utils/capture.js)), and [capture.mjs](scripts/capture/capture.mjs) drives it from a headless Chrome on the GPU. Without the flag none of it runs. [capture.test.js](tests/browser/capture.test.js) checks both cases.
 
 - **What the flag does:**
-  - Hides the nav, the title row, the skip link and every scene's chrome.
+  - Hides the nav, the title row, the skip link and every scene's chrome. Apollo, drawn without a camera, centres its band and leaves off its scale.
   - Puts time on a virtual clock: `performance.now`, `Date.now`, `requestAnimationFrame` and the timers move only when `__pmCapture.step(ms)` is called, one frame at a time.
   - Draws `Math.random` from one fixed seed.
   - Sends sound to an `OfflineAudioContext` on the same clock, so the scene's own audio graph renders sample-exact.
@@ -36,8 +36,9 @@ The site renders its own video frame by frame; nothing is screen-recorded. `?cap
 
   The pieces, their sizes, framings and events are all in `pieces.mjs`.
 - **Loops:** none of these scenes repeats on its own. Each piece renders a warmup, then its loop, then a seam, and its last `seam` seconds are crossfaded over its first. So the loop's last frame is followed by the frame the scene drew next. An event inside the seam's span plays again a loop later, so both sides of the fade carry it.
-- **Sound:** an equal-power fade across the seam, or a straight one where the same chime opens both sides. Loudness is one gain to -14 LUFS. Where that would push peaks past -1 dBTP, a limiter holds just the attacks. It runs over the loop three times and keeps the middle pass, so the seam stays continuous.
-- **Re-render:** build, serve, then render one piece (`butterfly`, `beamline`, `psyshell`, `outside`, `outside-ambient`). Pieces can render side by side.
+- **Sound:** an equal-power fade across the seam, or a straight one where the same chime opens both sides. Loudness is one gain to -14 LUFS, or to the piece's own `loudness` (the hours to leave on play at -26 LUFS, peaks under -14 dBTP). Where that would push peaks past the ceiling (-1 dBTP for the Shorts), a limiter holds just the attacks. It runs over the loop three times and keeps the middle pass, so the seam stays continuous.
+- **One continuous run:** a piece whose `seam` is 0 (`harmonics-ambient`, an hour) isn't looped. Its sound is rendered and mastered first, then each Chrome encodes its share in five-minute segments, joined at the end. A run that stops picks up at its last whole segment with `--resume`. `--sound-only` stops after the sound.
+- **Re-render:** build, serve, then render one piece (`butterfly`, `beamline`, `psyshell`, `outside`, `outside-ambient`, `harmonics-ambient`, `apollo-sunlight-ambient`). Pieces can render side by side.
 
   ```bash
   npm run build && npx vite preview --port 4173 --strictPort
@@ -55,8 +56,9 @@ The site renders its own video frame by frame; nothing is screen-recorded. `?cap
 
   The lossless frames and raw sound, several gigabytes a piece, go to `~/Movies/pm-capture/<piece>/` instead, off iCloud Drive; `--work DIR` moves them.
 
-  `outside-ambient` also writes its 60-minute file, the loop joined six times.
+  `outside-ambient` and `apollo-sunlight-ambient` also write a 60-minute file, the loop joined six times.
 - **Other runs:**
+  - See and hear a loop's seam before rendering the loop: `--seam-preview`.
   - A new caption without re-rendering: `--encode-only --caption "…"`.
   - Try a framing as stills: `--stills 0,10 --framing '{"margin":0.7}'`.
   - The front door's square loops: `--tile public/work`, cut from a render's own frames.

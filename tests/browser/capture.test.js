@@ -93,4 +93,28 @@ describe('with the flag', () => {
       expect(errors).toEqual([]);
     } finally { await close(); }
   });
+
+  // Apollo's faders stand in the scene's own container, and its Sunlight
+  // sounds a line only while the audio context says it is running.
+  test('Apollo shows the band alone, and its Sunlight is heard', async () => {
+    const { page, errors, close } = await open('/?capture', DESKTOP, { storage: { 'pm-sound-enabled:apollo': '1' } });
+    try {
+      await page.evaluate(() => { __pmCapture.soundSeconds = 8; location.hash = 'apollo'; });
+      await sceneShown(page);
+      const controls = await page.evaluate(() => [...document.querySelectorAll('#experience-container :is(button, input, fieldset)')].map(el => el.getClientRects().length));
+      expect(controls.length).toBeGreaterThan(5);
+      expect(controls.filter(Boolean)).toEqual([]);
+      await page.evaluate((n, ms) => {
+        document.querySelector('.apollo-ambient').click();
+        for (let i = 0; i < n; i++) __pmCapture.step(ms);
+      }, 240, FRAME);
+      await page.evaluate(() => __pmCapture.renderSound());
+      const peak = await page.evaluate(() => {
+        const bytes = Uint8Array.from(atob(__pmCapture.soundChunk(0, 8 * 48000)), c => c.charCodeAt(0));
+        return new Float32Array(bytes.buffer).reduce((m, v) => Math.max(m, Math.abs(v)), 0);
+      });
+      expect(peak).toBeGreaterThan(0.001);
+      expect(errors).toEqual([]);
+    } finally { await close(); }
+  });
 });

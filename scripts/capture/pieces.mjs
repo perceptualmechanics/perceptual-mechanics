@@ -75,6 +75,12 @@ export function orbitFraming({ subject, margin, azimuth = 0, elevation = null, s
 // a petal is touched and chimes.
 const press = i => `document.querySelectorAll('.pm-jumplist button')[${i}].click()`;
 
+// An hour to leave on: the level the published hour of Outside plays at.
+const AMBIENT_LOUDNESS = { integrated: -26, truePeak: -14 };
+
+// `framing` takes the camera; without one the scene keeps its own. `setup`
+// runs in the page once the scene is open. `loudness` stands in for the
+// Shorts' level.
 export const PIECES = {
   butterfly: {
     scene: 'butterfly', size: 'vertical', fps: 30, seconds: 20, seam: 1.5, warmup: 60,
@@ -110,5 +116,14 @@ export const PIECES = {
     scene: 'outside', size: 'uhd', fps: 30, seconds: 600, seam: 8, warmup: 30, sound: true,
     repeat: 6,
     framing: { subject: o => o.isMesh && o.material.type === 'MeshStandardMaterial', margin: 0.68, turns: 1 },
+  },
+  'harmonics-ambient': {
+    scene: 'harmonics', size: 'uhd', fps: 30, seconds: 3600, seam: 0, warmup: 1, sound: true,
+    loudness: AMBIENT_LOUDNESS,
+  },
+  'apollo-sunlight-ambient': {
+    scene: 'apollo', size: 'uhd', fps: 30, seconds: 600, seam: 8, warmup: 30, sound: true,
+    repeat: 6, loudness: AMBIENT_LOUDNESS,
+    setup: `document.querySelector('.apollo-ambient').click()`,
   },
 };

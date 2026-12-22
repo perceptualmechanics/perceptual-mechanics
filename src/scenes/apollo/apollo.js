@@ -10,6 +10,7 @@ import {
   wavelengthToRGB, luminousEfficiency, wavelengthToHz, visibleLines,
 } from './apollo.text.js';
 import { createApolloGL } from './apollo.gl.js';
+import { CAPTURE } from '../../utils/capture.js';
 import apolloHtml from './apollo.html?raw';
 import './apollo.css';
 
@@ -92,6 +93,12 @@ export function createApollo(container, { preview = false, initialArg = null, on
       bandX = 0; bandW = W;
       bandH = Math.max(1, Math.round(H * 0.34));
       bandY = Math.round(H * 0.5 - bandH / 2);
+    } else if (CAPTURE) {
+      // No controls to clear in a video: the band alone, centred, at the
+      // page's own share of the height and a tenth of the width clear a side.
+      bandX = Math.round(W * 0.1); bandW = W - bandX * 2;
+      bandH = Math.round(H * 0.22);
+      bandY = Math.round((H - bandH) / 2);
     } else {
       const pad = Math.round(Math.min(W * 0.06, 90 * r));
       bandX = pad; bandW = Math.max(1, W - pad * 2);
@@ -535,7 +542,7 @@ export function createApollo(container, { preview = false, initialArg = null, on
   }
 
   function drawScale() {
-    if (preview) return;
+    if (preview || CAPTURE) return;
     const r = dpr();
     ctx.save();
     ctx.fillStyle = 'rgba(201,174,116,0.55)';
