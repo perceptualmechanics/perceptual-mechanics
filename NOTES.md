@@ -4503,3 +4503,14 @@ after the click, the old test fails as CI did and the new one passes.
 - **Rules said without numbers,** among them Called It once on each turn, the Turret silent in an Antimagic Field and the Night Turns held until sunrise; 24 sheet summaries were re-read against the book.
 - **The borders are unchanged** apart from the master they cite. All nine covers were redrawn from the new PDFs.
 - **Pages changed since 0.3.1:** 195 of 841, most in The World (91) and The Player's Book (39). Tests: 61 unit and 857 browser passed.
+
+### 7.15.28 — Capture renders an hour in one take
+
+**Nothing changes for a visitor;** all of this runs only in capture mode.
+- **A piece with no seam is one continuous run.** Its sound is rendered and mastered first, then each Chrome encodes its share in five-minute segments, and `--resume` picks up after the last whole one. An hour of Harmonics at 4K took 106 minutes with two Chromes: 108,000 frames, none repeated, and the 11 joins change no more than the frames around them. In a 12-second trial, a segment deleted and drawn again came back bit for bit.
+- **Harmonics never settles.** Over 60 simulated minutes the Kuramoto order parameter averages 0.43 and moves between 0.12 and 0.75, so it needs no loop.
+- **Apollo can be filmed.** Its band stands centred, 80% of the width, with no controls or scale. Its Sunlight was silent in capture, because it sounds a line only while the audio context says it is running, and an offline one never did. A new browser test holds both; it fails without either fix.
+- **Each piece can set its own loudness and fade.** The hours to leave on play at -26 LUFS with peaks under -14 dBTP, and leave over their last 10 seconds.
+- **`--seam-preview`** shows and sounds a loop's seam before the loop is rendered.
+- **Finished files are made off iCloud and moved over whole.** iCloud Drive had timed out a write and stopped a run. An hour's working files are deleted once it is made.
+- Tests: 61 unit and 858 browser passed. Accessibility: 229 pages clean.
