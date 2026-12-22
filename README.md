@@ -54,7 +54,7 @@ The site renders its own video frame by frame; nothing is screen-recorded. `?cap
   - a 10-second seam preview;
   - `report.json`, with timings, frame-to-frame change and loudness.
 
-  The lossless frames and raw sound, several gigabytes a piece, go to `~/Movies/pm-capture/<piece>/` instead, off iCloud Drive; `--work DIR` moves them.
+  The lossless frames and raw sound, several gigabytes a piece, go to `~/Movies/pm-capture/<piece>/` instead, off iCloud Drive; `--work DIR` moves them. The finished files are made there too, and moved over whole once the run is done.
 
   `outside-ambient` and `apollo-sunlight-ambient` also write a 60-minute file, the loop joined six times. A piece's `fadeOut` takes the picture and sound out together over the hour's last seconds; the loop never fades.
 - **Other runs:**

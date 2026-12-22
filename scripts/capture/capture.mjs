@@ -9,9 +9,9 @@
 // crossfaded over the first, so the loop's last frame runs on into its first.
 // A piece with no seam is one continuous run, encoded as it is drawn.
 import { spawn, spawnSync, execFileSync } from 'node:child_process';
-import { mkdirSync, writeFileSync, appendFileSync, readFileSync, rmSync, renameSync, existsSync } from 'node:fs';
+import { mkdirSync, writeFileSync, appendFileSync, readFileSync, rmSync, renameSync, existsSync, readdirSync } from 'node:fs';
 import { homedir } from 'node:os';
-import { join } from 'node:path';
+import { basename, join } from 'node:path';
 import { parseArgs } from 'node:util';
 import { launch } from './cdp.mjs';
 import { PIECES, SIZES, orbitFraming } from './pieces.mjs';
@@ -52,10 +52,13 @@ if (opts.framing) piece.framing = { ...piece.framing, ...JSON.parse(opts.framing
 const size = SIZES[piece.size];
 const { integrated: LOUDNESS_TARGET, truePeak: TRUE_PEAK_CEILING } = piece.loudness ?? SHORTS_LOUDNESS;
 const W = size.width * size.scale, H = size.height * size.scale;
-const dir = join(opts.out, name);
 const work = join(opts.work, name);
+// Everything for ~/Documents is made here first and moved over whole when the
+// run is done: iCloud Drive can time out a file being written there.
+const dir = join(work, 'finished');
+const shelf = join(opts.out, name);
+rmSync(dir, { recursive: true, force: true });
 mkdirSync(dir, { recursive: true });
-mkdirSync(work, { recursive: true });
 
 const ffmpeg = args => new Promise((resolve, reject) => {
   const p = spawn('ffmpeg', ['-hide_banner', '-loglevel', 'error', '-y', ...args], { stdio: ['ignore', 'inherit', 'inherit'] });
@@ -63,6 +66,11 @@ const ffmpeg = args => new Promise((resolve, reject) => {
 });
 // ffmpeg's analysis filters report on stderr.
 const ffmpegLog = args => spawnSync('ffmpeg', ['-hide_banner', '-nostats', ...args], { encoding: 'utf8', maxBuffer: 1 << 30 }).stderr;
+const shelved = file => join(shelf, basename(file));
+function toShelf() {
+  mkdirSync(shelf, { recursive: true });
+  for (const f of readdirSync(dir)) renameSync(join(dir, f), join(shelf, f));
+}
 // Counted from the container, one packet a frame, rather than by decoding
 // every frame: an hour at 4K took longer to count than to join.
 const probeFrames = file => Number(execFileSync('ffprobe', ['-v', 'error', '-count_packets', '-select_streams', 'v:0',
@@ -482,7 +490,7 @@ async function longForm() {
     '-map', '0:v', '-map', '1:a', ...soundFade(piece.seconds * reps), '-c:v', 'copy', '-c:a', 'aac', '-b:a', '320k', '-movflags', '+faststart', out]);
   const joined = probeFrames(out);
   if (joined !== loopFrames * reps) throw new Error(`the hour has ${joined} frames, not ${loopFrames * reps}`);
-  report.longForm = { file: out, frames: joined, fadeOut: piece.fadeOut, loudness: loudness(out) };
+  report.longForm = { file: shelved(out), frames: joined, fadeOut: piece.fadeOut, loudness: loudness(out) };
   rmSync(join(work, 'long.f32'));
   rmSync(join(work, 'long-video.mp4'));
 }
@@ -576,7 +584,7 @@ async function renderRun(pages) {
     '-map', '0:v', ...(piece.sound ? ['-map', '1:a', ...soundFade(piece.seconds), '-c:a', 'aac', '-b:a', '320k'] : []), '-c:v', 'copy', '-movflags', '+faststart', out]);
   const frames = probeFrames(out);
   if (frames !== renderFrames) throw new Error(`the run has ${frames} frames, not ${renderFrames}`);
-  report.file = out;
+  report.file = shelved(out);
   report.fadeOut = piece.fadeOut;
   if (piece.sound) report.sound.final = loudness(out);
   await contactSheet(out);
@@ -622,4 +630,5 @@ if (opts.tile) {
   console.log(JSON.stringify(await encodeTile(opts.tile)));
 } else {
   await render();
+  toShelf();
 }
