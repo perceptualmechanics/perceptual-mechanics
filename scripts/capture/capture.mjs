@@ -631,4 +631,7 @@ if (opts.tile) {
 } else {
   await render();
   toShelf();
+  // An hour's frames and sound run to many gigabytes, and nothing is cut from
+  // them once it is made. The Shorts keep theirs, for captions and tiles.
+  if (report.longForm || report.file) rmSync(work, { recursive: true });
 }
