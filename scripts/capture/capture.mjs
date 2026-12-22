@@ -450,19 +450,39 @@ async function sheets() {
     ...(piece.sound ? ['-c:a', 'aac', '-b:a', '256k'] : []), '-movflags', '+faststart', join(dir, `${name}-seam-preview.mp4`)]);
 }
 
+// An hour's last `fadeOut` seconds, sound and picture together to silence and
+// black: the filter for a sound `seconds` long, and for a picture whose
+// fade starts at its frame `from`.
+const fadeFrames = Math.round((piece.fadeOut ?? 0) * fps);
+const soundFade = seconds => fadeFrames ? ['-af', `afade=t=out:st=${seconds - piece.fadeOut}:d=${piece.fadeOut}`] : [];
+const pictureFade = from => `fade=t=out:start_frame=${from}:nb_frames=${fadeFrames}`;
+
 async function longForm() {
   const loop = join(dir, `${name}.mp4`);
   const reps = piece.repeat;
   // The picture is the loop's own frames, joined without re-encoding; the
   // sound is joined as samples and encoded once, so no AAC priming lands at a join.
-  writeFileSync(join(work, 'video.txt'), Array.from({ length: reps }, () => `file '${loop}'`).join('\n'));
+  const parts = Array.from({ length: reps }, () => loop);
+  if (fadeFrames) {
+    // The last pass gives up its end, cut at a keyframe (one a second, no
+    // frame referring across it), to the same frames faded from the lossless run.
+    if (fadeFrames % fps || loopFrames - fadeFrames < seamFrames) throw new Error('the fade must be whole seconds, clear of the seam');
+    const body = join(work, 'last-body.mp4'), end = join(work, 'last-end.mp4');
+    await ffmpeg(['-i', loop, '-map', '0:v', '-c', 'copy', '-frames:v', String(loopFrames - fadeFrames), body]);
+    await ffmpeg(['-ss', String((loopFrames - fadeFrames) / fps), '-i', join(work, 'frames.mkv'), '-frames:v', String(fadeFrames),
+      '-vf', `${pictureFade(0)},${TO_YUV}`, ...H264, end]);
+    parts.splice(-1, 1, body, end);
+  }
+  writeFileSync(join(work, 'video.txt'), parts.map(f => `file '${f}'`).join('\n'));
   await ffmpeg(['-f', 'concat', '-safe', '0', '-i', join(work, 'video.txt'), '-map', '0:v', '-c', 'copy', join(work, 'long-video.mp4')]);
   const norm = readFileSync(join(work, 'loop-norm.f32'));
   writeFileSync(join(work, 'long.f32'), Buffer.concat(Array.from({ length: reps }, () => norm)));
   const out = join(dir, `${name}-${piece.seconds * reps / 60}min.mp4`);
   await ffmpeg(['-i', join(work, 'long-video.mp4'), ...F32, '-i', join(work, 'long.f32'),
-    '-map', '0:v', '-map', '1:a', '-c:v', 'copy', '-c:a', 'aac', '-b:a', '320k', '-movflags', '+faststart', out]);
-  report.longForm = { file: out, frames: probeFrames(out), loudness: loudness(out) };
+    '-map', '0:v', '-map', '1:a', ...soundFade(piece.seconds * reps), '-c:v', 'copy', '-c:a', 'aac', '-b:a', '320k', '-movflags', '+faststart', out]);
+  const joined = probeFrames(out);
+  if (joined !== loopFrames * reps) throw new Error(`the hour has ${joined} frames, not ${loopFrames * reps}`);
+  report.longForm = { file: out, frames: joined, fadeOut: piece.fadeOut, loudness: loudness(out) };
   rmSync(join(work, 'long.f32'));
   rmSync(join(work, 'long-video.mp4'));
 }
@@ -519,6 +539,9 @@ async function renderRun(pages) {
 
   if (opts['sound-only']) return console.log(JSON.stringify(report, null, 2));
 
+  const fadeFrom = renderFrames - fadeFrames;
+  if (fadeFrames && fadeFrom < segments.at(-1).from) throw new Error('the fade must fall within the last segment');
+
   const todo = segments.filter(s => !existsSync(s.file));
   const started = Date.now();
   const shown = progress(todo.reduce((n, s) => n + s.to - s.from, 0), started);
@@ -531,7 +554,8 @@ async function renderRun(pages) {
     for (const s of own) {
       for (; k < s.from; k++) await step(page);
       const part = s.file.replace('.mp4', '.part.mp4');
-      const enc = frameEncoder(part, ['-vf', TO_YUV, ...H264, '-video_track_timescale', VIDEO_TIMESCALE]);
+      const fades = fadeFrames && s.to > fadeFrom;
+      const enc = frameEncoder(part, ['-vf', fades ? `${pictureFade(fadeFrom - s.from)},${TO_YUV}` : TO_YUV, ...H264, '-video_track_timescale', VIDEO_TIMESCALE]);
       for (; k < s.to; k++) {
         await step(page);
         await writeAll(enc.stdin, await shot(page));
@@ -549,10 +573,11 @@ async function renderRun(pages) {
   const out = join(dir, `${name}-${piece.seconds / 60}min.mp4`);
   writeFileSync(join(work, 'video.txt'), segments.map(s => `file '${s.file}'`).join('\n'));
   await ffmpeg(['-f', 'concat', '-safe', '0', '-i', join(work, 'video.txt'), ...(piece.sound ? ['-i', join(work, 'sound-norm.wav')] : []),
-    '-map', '0:v', ...(piece.sound ? ['-map', '1:a', '-c:a', 'aac', '-b:a', '320k'] : []), '-c:v', 'copy', '-movflags', '+faststart', out]);
+    '-map', '0:v', ...(piece.sound ? ['-map', '1:a', ...soundFade(piece.seconds), '-c:a', 'aac', '-b:a', '320k'] : []), '-c:v', 'copy', '-movflags', '+faststart', out]);
   const frames = probeFrames(out);
   if (frames !== renderFrames) throw new Error(`the run has ${frames} frames, not ${renderFrames}`);
   report.file = out;
+  report.fadeOut = piece.fadeOut;
   if (piece.sound) report.sound.final = loudness(out);
   await contactSheet(out);
   // From the last frame to the first is no step of a run that plays once.

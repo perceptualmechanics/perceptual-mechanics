@@ -80,7 +80,8 @@ const AMBIENT_LOUDNESS = { integrated: -26, truePeak: -14 };
 
 // `framing` takes the camera; without one the scene keeps its own. `setup`
 // runs in the page once the scene is open. `loudness` stands in for the
-// Shorts' level.
+// Shorts' level. `fadeOut` is the seconds an hour's picture and sound take to
+// leave at its end; the loop itself never fades.
 export const PIECES = {
   butterfly: {
     scene: 'butterfly', size: 'vertical', fps: 30, seconds: 20, seam: 1.5, warmup: 60,
@@ -119,11 +120,11 @@ export const PIECES = {
   },
   'harmonics-ambient': {
     scene: 'harmonics', size: 'uhd', fps: 30, seconds: 3600, seam: 0, warmup: 1, sound: true,
-    loudness: AMBIENT_LOUDNESS,
+    fadeOut: 10, loudness: AMBIENT_LOUDNESS,
   },
   'apollo-sunlight-ambient': {
     scene: 'apollo', size: 'uhd', fps: 30, seconds: 600, seam: 8, warmup: 30, sound: true,
-    repeat: 6, loudness: AMBIENT_LOUDNESS,
+    repeat: 6, fadeOut: 10, loudness: AMBIENT_LOUDNESS,
     setup: `document.querySelector('.apollo-ambient').click()`,
   },
 };
