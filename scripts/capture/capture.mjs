@@ -439,9 +439,8 @@ async function motion(file) {
 }
 
 // The first, middle and last frames side by side, each sought to rather than
-// decoded up to.
-async function contactSheet(file) {
-  const n = probeFrames(file);
+// decoded up to. `n` is the frames before any fade, whose last is black.
+async function contactSheet(file, n = probeFrames(file)) {
   const tile = piece.size === 'vertical' ? 'scale=360:-2' : 'scale=640:-2';
   await ffmpeg([...[0, n >> 1, n - 1].flatMap(k => ['-ss', String(k / fps), '-i', file]),
     '-filter_complex', `${[0, 1, 2].map(i => `[${i}:v]trim=end_frame=1,setpts=PTS-STARTPTS,${tile}[f${i}]`).join(';')};[f0][f1][f2]concat=n=3,tile=3x1:padding=8:color=0x202020`,
@@ -587,7 +586,7 @@ async function renderRun(pages) {
   report.file = shelved(out);
   report.fadeOut = piece.fadeOut;
   if (piece.sound) report.sound.final = loudness(out);
-  await contactSheet(out);
+  await contactSheet(out, renderFrames - fadeFrames);
   // From the last frame to the first is no step of a run that plays once.
   const { seamStep, ...steps } = await motion(out);
   report.run = steps;
