@@ -4514,3 +4514,10 @@ after the click, the old test fails as CI did and the new one passes.
 - **`--seam-preview`** shows and sounds a loop's seam before the loop is rendered.
 - **Finished files are made off iCloud and moved over whole.** iCloud Drive had timed out a write and stopped a run. An hour's working files are deleted once it is made.
 - Tests: 61 unit and 858 browser passed. Accessibility: 229 pages clean.
+
+### 7.15.29 — The character sheets name the Handbook's features
+
+**A feature or feat that only the *Player's Handbook* has is named, not explained.** Each sheet gives its name, this character's own numbers and "Rules: Player's Handbook": "Arcane Ward. 18 Hit Points." SRD features are summarized as before.
+- **153 of the 200 sheets change,** in their features, feats, play notes or footer. Everything else on them, and all of the site's data, is Euphonia 0.3.2 as released.
+- **Parry prints its roll** (1d8 + 5) on the Battle Masters' sheets, and a fighting style credits one book, not two.
+- Tests: 61 unit and 858 browser passed. Accessibility: 229 pages clean.
