@@ -1,9 +1,9 @@
 {
  "provenance": {
   "source": "Euphonia.md",
-  "sha256": "48c3a5f8f031c204a363e39aaf2173519fda9d5da18f0f0ba035376bb42cb6d2",
-  "tag": "release-2026-12-24b",
-  "commit": "d052b50aa89796a29cf1dd48c33987cfef5397e0",
+  "sha256": "ac8eee78934627bbef7c61264080e51acbb3bbddf780b3d28f86df4bc1ead31b",
+  "tag": "release-2026-12-24c",
+  "commit": "c2047a4a12564e26a2d3e9238c4b0086ac4ac72f",
   "exporter": "class-kit/site_export.py",
   "exporter_version": 49,
   "rules": {
@@ -5909,7 +5909,7 @@
       {
        "level": 3,
        "name": "Tree Spells",
-       "text": "When you reach a Revelator level specified in the Tree Spells table, you thereafter always have the listed spells prepared, and you know the listed Revelation. The spells count as Revelator spells for you. Light of the Hall, at level 9, and the Reaching Root, at level 13, aren't spells (they have no components, and they can't be countered or dispelled); they are described below the table.\n\n| Revelator Level | Spell | Revelation |\n|---|---|---|\n| 3 | *Heroism* | The Wells |\n| 5 | *Magic Weapon* | — |\n| 7 | — | Valhalla |\n| 9 | Light of the Hall | — |\n| 13 | The Reaching Root | — |\n| 15 | — | Chaos |\n| 17 | *Tree Stride* | — |\n\n**Light of the Hall.** As a Bonus Action, you can expend a spell slot of level 3 or higher to shine with the light of the hall of the slain. The light is close around you and whoever stands beside you: a 10-foot Emanation from you that lasts for 1 minute, with no Concentration. While in it, you and your allies each deal an extra 1d4 Radiant damage when you hit with a weapon or an Unarmed Strike.\n\n**The Reaching Root.** As a Bonus Action, you can expend a spell slot of level 4 or higher to raise a root of the world tree from a surface in an unoccupied space you can see within 60 feet. It lasts 1 minute (Concentration, as if on a spell). When it rises, and as a Bonus Action on each of your later turns, make a melee spell attack against a creature within 30 feet of the root. On a hit, the target takes 4d8 Bludgeoning damage and is pulled up to 30 feet toward the root, and a Huge or smaller target has the Grappled condition (escape DC equal to your spell save DC). The root grapples one creature at a time, plus one for each slot level above 4, and you can make it let go (no action required).",
+       "text": "When you reach a Revelator level specified in the Tree Spells table, you thereafter always have the listed spells prepared, and you know the listed Revelation. The spells count as Revelator spells for you. Light of the Hall, at level 9, and the Reaching Root, at level 13, aren't spells (they have no components, and they can't be countered or dispelled); they are described below the table.\n\n| Revelator Level | Spell | Revelation |\n|---|---|---|\n| 3 | *Heroism* | The Wells |\n| 5 | *Magic Weapon* | — |\n| 7 | — | Valhalla |\n| 9 | Light of the Hall | — |\n| 13 | The Reaching Root | — |\n| 15 | — | Chaos |\n| 17 | *Tree Stride* | — |\n\n**Light of the Hall.** As a Bonus Action, you can expend a spell slot of level 3 or higher to shine with the light of the hall of the slain. The light is close around you and whoever stands beside you: a 10-foot Emanation from you that lasts for 1 minute, with no Concentration. While in it, you and your allies each deal an extra 1d4 Radiant damage when you hit with a weapon or an Unarmed Strike.\n\n**The Reaching Root.** As a Bonus Action, you can expend a spell slot of level 4 or higher to raise a root of the world tree from a surface in an unoccupied space you can see within 60 feet. It lasts 1 minute (Concentration, as if on a spell). When it rises, and as a Bonus Action on each of your later turns, make a melee spell attack against a creature within 30 feet of the root. On a hit, the target takes 4d8 Bludgeoning damage and is pulled up to 30 feet toward the root, and a Huge or smaller target has the Grappled condition (escape DC equal to your spell save DC). The root grapples one creature at a time, plus one for each slot level above 4, and you can make it let go (no action required). The root is the grappler, and a target's Grappled condition ends if the target is more than 30 feet from the root.",
        "spells": [
         {
          "level": 3,

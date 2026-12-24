@@ -1,9 +1,9 @@
 {
  "provenance": {
   "source": "Euphonia.md",
-  "sha256": "48c3a5f8f031c204a363e39aaf2173519fda9d5da18f0f0ba035376bb42cb6d2",
-  "tag": "release-2026-12-24b",
-  "commit": "d052b50aa89796a29cf1dd48c33987cfef5397e0",
+  "sha256": "ac8eee78934627bbef7c61264080e51acbb3bbddf780b3d28f86df4bc1ead31b",
+  "tag": "release-2026-12-24c",
+  "commit": "c2047a4a12564e26a2d3e9238c4b0086ac4ac72f",
   "exporter": "class-kit/site_export.py",
   "exporter_version": 49,
   "rules": {
@@ -16126,6 +16126,146 @@
       "Counsellor 2 Mental Index": [
        "Insight",
        "Investigation"
+      ]
+     }
+    }
+   },
+   {
+    "id": "people_marguerite_vauquelin",
+    "name": "Marguerite Vauquelin",
+    "region": "Europe",
+    "class": "Wizard",
+    "line": "A court wizard passed over by a king, now in Dutch pay, who teaches cards to a prince in the evenings.",
+    "scene": "A small room near the Binnenhof after supper, with two candles and a pack of cards. The boy across the table has been dealt a bad hand, and his face says so. The woman lays her own cards down and waits. She doesn't scold him. After a while he looks at the window, and when he picks his hand up again there is nothing on his face at all. She deals the next one. She isn't looking at the cards.",
+    "play": "You know who in a room wants whose good opinion, and with a look you can make one of them forget what they came to do.",
+    "class_note": "The licensed scholar of magic, most likely to hold a post.",
+    "traits": [
+     "lore",
+     "cunning",
+     "loyalty",
+     "justice"
+    ],
+    "sheet": "/euphonia/sheets/people_marguerite_vauquelin.html",
+    "signature": {
+     "name": "Working a Bond",
+     "line": "She charms or frightens one creature for a moment, and nobody can see her do it.",
+     "uses": "Intelligence modifier",
+     "per": "long rest"
+    },
+    "turn": [
+     "Bonus Action: Lay a bond; one creature is Charmed by you or Frightened of you until the end of your next turn (Wisdom save)",
+     "Action: Suggestion on the one giving the orders",
+     "Reaction: Shield",
+     "Out of a fight: watch a gathering for a minute, and learn who most wants to please whom"
+    ],
+    "level3": {
+     "class": "Wizard",
+     "subclass": "Enchanter",
+     "species": "Human",
+     "background": "Noble"
+    },
+    "scores": {
+     "Strength": 8,
+     "Dexterity": 12,
+     "Constitution": 13,
+     "Intelligence": 17,
+     "Wisdom": 10,
+     "Charisma": 15
+    },
+    "build": {
+     "name": "Marguerite Vauquelin",
+     "species": "Human",
+     "size": "Medium",
+     "background": "Noble",
+     "homeland": "Europe",
+     "method": "standard",
+     "base": {
+      "Strength": 8,
+      "Dexterity": 12,
+      "Constitution": 13,
+      "Intelligence": 15,
+      "Wisdom": 10,
+      "Charisma": 14
+     },
+     "increases": {
+      "Intelligence": 2,
+      "Charisma": 1
+     },
+     "classes": [
+      {
+       "class": "Wizard",
+       "level": 3,
+       "subclass": "Enchanter"
+      }
+     ],
+     "skills": {
+      "Wizard": [
+       "Insight",
+       "Investigation"
+      ],
+      "Human Skillful": [
+       "Perception"
+      ],
+      "feat Noble": [
+       "Arcana",
+       "Sleight of Hand",
+       "Intimidation"
+      ],
+      "Wizard 3 Venus at the Front instead of Persuasion": [
+       "Deception"
+      ]
+     },
+     "originFeats": {
+      "Human Versatile": "Alert"
+     },
+     "tools": {
+      "Noble tools": [
+       "Gaming Set (Playing cards)"
+      ]
+     },
+     "spellbooks": {
+      "Wizard": [
+       "Mage Armor",
+       "Shield",
+       "Disguise Self",
+       "Detect Magic",
+       "Identify",
+       "Comprehend Languages",
+       "Alarm",
+       "Unseen Servant",
+       "Detect Thoughts",
+       "See Invisibility"
+      ],
+      "book Wizard Enchantment Savant": [
+       "Charm Person",
+       "Suggestion"
+      ]
+     },
+     "languages": {
+      "Common": [
+       "French"
+      ],
+      "standard": [
+       "Dutch",
+       "Latin"
+      ]
+     },
+     "expertise": {
+      "Wizard 2 Scholar": [
+       "Investigation"
+      ]
+     },
+     "spells": {
+      "Wizard": [
+       "Mage Hand",
+       "Minor Illusion",
+       "Light",
+       "Mage Armor",
+       "Shield",
+       "Charm Person",
+       "Disguise Self",
+       "Detect Thoughts",
+       "Suggestion"
       ]
      }
     }

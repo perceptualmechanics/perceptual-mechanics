@@ -4530,3 +4530,12 @@ after the click, the old test fails as CI did and the new one passes.
 - **The builder reads three rules it had missed,** each held by its check: a school's free spells in the new wording, "one other tool" or "skill" in place of a proficiency you have, and Advantage on Constitution saves only to keep Concentration. The four Wizards add their effects; no other build's change.
 - **The borders are unchanged** apart from the master they cite. The covers were redrawn from the new PDFs.
 - **Pages changed since 0.3.2:** 400 of 899, most in The World (241) and The Classes (71). Tests: 61 unit and 858 browser passed. Accessibility: 229 pages clean.
+
+### 7.15.31 — Euphonia 0.4.2
+
+**Euphonia 0.4.2 (release-2026-12-24c).**
+- **Marguerite Vauquelin has her sheet,** and the Reading can choose her: 189 people from their full builds, 192 sheets on the site.
+- **The Reaching Root's hold** ends past 30 feet from the root, on the class page and on four sheets that carry the spell.
+- **Two new entries in Powers and Factions,** the Index (why spells have levels) and the ones who leave, and a paragraph for Wizards who aren't Children of the Emerald Tablet.
+- **The borders are unchanged** apart from the master they cite. Three covers were redrawn from the new PDFs.
+- **Pages changed since 0.4.1:** 71 of 898, 67 of them in The World. Tests: 61 unit and 860 browser passed. Accessibility: 230 pages clean.
