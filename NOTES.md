@@ -4521,3 +4521,12 @@ after the click, the old test fails as CI did and the new one passes.
 - **153 of the 200 sheets change,** in their features, feats, play notes or footer. Everything else on them, and all of the site's data, is Euphonia 0.3.2 as released.
 - **Parry prints its roll** (1d8 + 5) on the Battle Masters' sheets, and a fighting style credits one book, not two.
 - Tests: 61 unit and 858 browser passed. Accessibility: 229 pages clean.
+
+### 7.15.30 — Euphonia 0.4.1
+
+**Euphonia 0.4.1 (release-2026-12-24b),** with everything in 0.4.0, which the site never carried.
+- **Four new Wizards:** the Conjurer, Enchanter, Necromancer and Transmuter, in the class pages, the Books tab and the character builder. That makes 22 subclasses for the SRD's classes. Three magic items come with them.
+- **The world stands at May 1668.** Eight more people to meet (164), and Brussels, The Hague and Kyoto on the globe (173 places). Sheets that looked past the date were reworded.
+- **The builder reads three rules it had missed,** each held by its check: a school's free spells in the new wording, "one other tool" or "skill" in place of a proficiency you have, and Advantage on Constitution saves only to keep Concentration. The four Wizards add their effects; no other build's change.
+- **The borders are unchanged** apart from the master they cite. The covers were redrawn from the new PDFs.
+- **Pages changed since 0.3.2:** 400 of 899, most in The World (241) and The Classes (71). Tests: 61 unit and 858 browser passed. Accessibility: 229 pages clean.

@@ -187,7 +187,7 @@ export function verifyEuphoniaBuilder({ engine = defaultEngine, srd = read('srd'
     '\\b(?:when|whenever|each time) you (?:cast|use|take|make|hit|open|call|spend|expend|finish|roll|curse|draw|go|create|gain an? \\w+ level|reach|replace|transform|teleport|inscribe|travel|end|sing|study|start|set)',
     '\\b(?:creatures?|points?|spaces?|direction|ally|allies|targets?|objects?|places?|patients?|one|two) (?:of your choice|you choose|that you choose)',
     '\\byou choose (?:which|for each|when|whether|the|one of them|either|how)\\b', '\\bwhen you choose\\b', '\\bChoose (?:a|any) number of\\b', '\\bcan choose to\\b', '\\byour choice for each\\b', '\\bChoose one:',
-    '\\bChoose (?:a|an|one|any number of) (?:creature|point|Observed creature|ability score|damage type, other than)',
+    '\\bChoose (?:a|an|one|any number of) (?:creature|point|Observed creature|bound creature|ability score|damage type, other than)', '\\bchoose up to \\w+ creatures\\b',
   ].join('|'));
   // Except a choice that stands until it's made again ("When you finish a
   // Long Rest, choose the suit's model", "Choose one damage type … whenever
@@ -220,7 +220,7 @@ export function verifyEuphoniaBuilder({ engine = defaultEngine, srd = read('srd'
       return open;
     });
   };
-  const asks = text => sentencesOf(text).filter(x => CHOICE.test(x) && (!INPLAY.test(x) || STANDING.test(x)) && !/\b(?:can't|cannot|don't|doesn't) choose\b/.test(x));
+  const asks = text => sentencesOf(text).filter(x => CHOICE.test(x) && (!INPLAY.test(x) || STANDING.test(x)) && !/\b(?:can't|cannot|don't|doesn't|no longer) choose\b/.test(x));
   const unread = [];
   let units = 0;
   const cover = (c, got, f) => {
@@ -788,6 +788,17 @@ export function verifyEuphoniaBuilder({ engine = defaultEngine, srd = read('srd'
   for (const [what, field, extra] of [['a repeated standard-array score', 'base', { method: 'standard', base: fifteens }], ['an overspent Point Cost', 'base', { method: 'point', base: fifteens }], ['armor not owned', 'wear', { inventory: { wear: 'Plate Armor' } }]]) {
     const p = engine.character(book, someone([{ class: 'Fighter', level: 1 }], extra)).problems.find(x => x.field === field);
     if (!p || p.open) fail(`${what} isn't said as a broken rule: ${JSON.stringify(p)}`);
+  }
+  // A proficiency that gives way ("If you already have it, you gain
+  // proficiency with one other tool of your choice"): one gift to someone
+  // without it, and a choice in its place to someone who has it.
+  for (const [subclass, had, field, gift] of [
+    ['Conjurer', { background: 'Acolyte' }, 'toolChoices', 'Calligrapher’s Supplies'],
+    ['Enchanter', { skills: { 'Human Skillful': ['Persuasion'] } }, 'choices', 'Persuasion'],
+  ]) {
+    const asked = extra => engine.character(book, someone([{ class: 'Wizard', level: 3, subclass }], extra))[field].filter(x => x.key.includes('Wizard 3 '));
+    const lacks = asked({ background: 'Soldier', skills: {} }), has = asked(had);
+    if (lacks.length || has.length !== 1 || !has[0].key.endsWith(`instead of ${gift}`)) fail(`the ${subclass}'s ${gift}: without it, ${lacks.length} choice(s) asked; with it, ${has.map(x => x.key).join(', ') || 'none'}`);
   }
   // Skilled is one choice of skills and tools together; what's unchosen is
   // asked for as either.

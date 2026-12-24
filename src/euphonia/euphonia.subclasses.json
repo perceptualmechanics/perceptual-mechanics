@@ -1,9 +1,9 @@
 {
  "provenance": {
   "source": "Euphonia.md",
-  "sha256": "025c142fa5df57083bc9af5d0d26c2a6b75bca6cca1d59766b5025bcae2d0381",
-  "tag": "release-2026-12-20e",
-  "commit": "2ed2ca933a5dd47495e8484769d54cb471ef2299",
+  "sha256": "48c3a5f8f031c204a363e39aaf2173519fda9d5da18f0f0ba035376bb42cb6d2",
+  "tag": "release-2026-12-24b",
+  "commit": "d052b50aa89796a29cf1dd48c33987cfef5397e0",
   "exporter": "class-kit/site_export.py",
   "exporter_version": 49,
   "rules": {
@@ -30,77 +30,15 @@
    "from": "euphonia/names.json, the book's, written here by class-kit/site_export.py: edit that, not this"
   }
  },
- "withheld": [],
- "data": [
+ "withheld": [
   {
-   "class_name": "Druid",
-   "name": "Circle of Shapers",
-   "book": "Euphonia: The Classes",
-   "place": "chapter",
-   "lead": "Other druids take the shapes of beasts. You spend the same Wild Shape to give shapes to the world. In a fight the ground is yours to rearrange: a wall rises where the archers needed a clear shot, a pillar lifts a friend to the high ground, and the earth closes on the brute's ankles. Out of a fight you build, and people remember you for the bridge, the shelter and the room cut into the cliff. Where great works were raised in stone, people tell of builders who seemed to ask the stone rather than cut it, and those who build in stone now, from Europe's masons' lodges to the Inca's *mit'a* crews, count you among them.\n\n*From the record:* the master builders of Nan Madol on Pohnpei, the Inca's masons, Great Zimbabwe and the lodges that vault Europe's cathedrals.\n\n> **The Circle of Shapers at a Glance**\n>\n> **On your turn.** A spell, and a Bonus Action shaping of the field: a wall, grasping ground or a pillar under a friend who wanted the high ground. Timing is the craft: a rampart that rises before the archers loose is a wall; one that rises after is a heap of earth. From level 6 the field keeps moving under your hand: the wall walks forward, the pillar climbs.\n>\n> **Off the field.** You build: the bridge, the shelter, the room cut into the cliff.\n>\n> **To learn:** Moderate.\n\n**Wild Shape is still yours.** You can take a beast's shape as any druid can. Beast shapes and shapings of the land draw on the same uses of Wild Shape.",
-   "features": [
-    {
-     "level": 3,
-     "name": "Circle of Shapers Spells",
-     "text": "When you reach a Druid level specified in the Circle of Shapers Spells table, you thereafter always have the listed spells prepared.\n\n| Druid Level | Spells |\n|---|---|\n| 3 | *Floating Disk*, *Spike Growth* |\n| 5 | *Meld into Stone*, *Plant Growth* |\n| 7 | *Stone Shape*, *Stoneskin* |\n| 9 | *Tree Stride*, *Wall of Stone* |",
-     "spells": [
-      {
-       "level": 3,
-       "spells": [
-        "Floating Disk",
-        "Spike Growth"
-       ]
-      },
-      {
-       "level": 5,
-       "spells": [
-        "Meld into Stone",
-        "Plant Growth"
-       ]
-      },
-      {
-       "level": 7,
-       "spells": [
-        "Stone Shape",
-        "Stoneskin"
-       ]
-      },
-      {
-       "level": 9,
-       "spells": [
-        "Tree Stride",
-        "Wall of Stone"
-       ]
-      }
-     ]
-    },
-    {
-     "level": 3,
-     "name": "The Mason's Hand",
-     "text": "You can shape unworked stone, earth or wood with your bare hands as if it were wet clay: up to a 1-foot cube a minute, and it holds its new shape when you let go. Stones you join this way fit with no mortar and no gap. You also know at a touch whether a wall, a bridge or a mine's ceiling is sound, and where it will fail first.\n\n**The Lodges.** Masons' lodges, quarrymen and dry-stone wallers know you for one of their own after a look at your hands: given an evening among them, you can find a bed and hear who is building what, and who isn't paying. The lodges expect the same of you: their share of what a commission pays, and no work for a master who cheats his masons."
-    },
-    {
-     "level": 3,
-     "name": "Shape the Land",
-     "text": "*You don't move the stone. You ask it where it would rather be.*\n\nAs a Bonus Action, you can expend a use of your Wild Shape feature to shape the ground at a point you can see within 60 feet of yourself. Choose one shaping. It lasts for 1 hour or until you dismiss it (no action required). If you make a shaping while you already have as many as you can maintain (one, or two from Living Stone), your oldest shaping ends. Earth, stone and roots answer you, but open water and air don't: a shaping needs ground under it. Worked stone floors and wooden decks answer too, but slowly: a shaping there takes effect at the start of your next turn, and the floor or deck returns to its worked shape when the shaping ends.\n\n- *Rampart.* Up to three 5-foot sections of earth or stone wall rise in unoccupied spaces, each 5 feet wide and 5 feet high; each must touch another section or the point you chose. A section is a solid block: nothing moves through it, it can be climbed, and it can stand on top of another section. A single section stands as high as a Medium creature's shoulders: it gives Three-Quarters Cover to a Medium or smaller creature behind it, or Half Cover to a Large one. Two sections stacked, 10 feet high, block line of sight and give Total Cover to a Large or smaller creature behind them. Each section has AC 15 and Hit Points equal to twice your Druid level. The sections can instead lie flat, end to end, as a span or a stair up to 15 feet long, which bears any weight a stone bridge would.\n- *Pillar.* A 5-foot column rises up to 15 feet under a Medium or smaller creature or an empty space. It stops when the column, or a creature on it, would touch a ceiling, so it never crushes a rider. A willing creature rides it up safely. An unwilling creature makes a Dexterity saving throw against your spell save DC; on a failed save it's lifted, and on a success it steps off into an adjacent space of its choice. A creature on top can climb down the sides, or step off and fall. The column has AC 15 and Hit Points equal to twice your Druid level, as a Rampart section has; if it's destroyed, a creature on top falls.\n- *Grasp.* The ground within 15 feet of the point turns to roots and grinding stone. It's Difficult Terrain for creatures you don't choose. For the first minute, the roots also grasp: when such a creature enters the area for the first time on a turn or starts its turn there, it makes a Strength saving throw against your spell save DC or has the Restrained condition until the start of its next turn. A Huge or larger creature is too big to hold, and so is a Large one until you reach Druid level 6; for it, the Grasp is only Difficult Terrain.\n\nYou can use this feature once without expending a use of Wild Shape. You regain this free use when you finish a Short or Long Rest. From Druid level 10, you can spend it on The Wall Comes Up instead.\n\n**Earthworks.** The same shapings build: a rampart is a wall for a camp, a pillar is a lookout or a stair, a grasp holds a riverbank from flooding. Shapings you make outside combat can be any shape that fits their size."
-    },
-    {
-     "level": 6,
-     "name": "Raise the Works",
-     "text": "You can build. With 10 minutes of work, you can expend a use of your Wild Shape feature to raise a structure of earth, stone or wood: a wall up to 30 feet long and 10 feet high, a bridge spanning up to 5 feet per Druid level, a stair or a room with walls and a roof that fits in a 20-foot cube. Each 5-foot section has the AC and Hit Points of a Rampart section. The structure lasts until you finish your next Long Rest, then settles back into the ground.\n\nBuilding is loud and plain to see: the ground groans, and anyone within a mile who is looking knows where you are. It needn't be lonely work. Up to a number of creatures equal to your Druid level can help: each that helps you for the full 10 minutes (hauling, bracing, singing the stone along) adds 10 feet to the length of a wall or the span of a bridge.\n\n**Rework.** The land keeps answering once it has moved. As a Bonus Action, you can rework one of your shapings from Shape the Land within 60 feet of yourself without expending a use: sink your Rampart's sections and raise them in new unoccupied spaces (or lay them flat farther along), raise or lower your Pillar by up to 15 feet or move your Grasp up to 15 feet. A creature that a moved Grasp reaches isn't held until it starts its turn there. Reworking a shaping doesn't extend its duration or the Grasp's first minute."
-    },
-    {
-     "level": 10,
-     "name": "Living Stone",
-     "text": "You can maintain two shapings from Shape the Land at once.\n\n**The Wall Comes Up.** When a creature you can see within 60 feet of you is hit by an attack roll, you can take a Reaction to expend a use of your Wild Shape feature (or your free use from Shape the Land) and raise a single Rampart section in an unoccupied space between it and the attacker. If there is no such space, as against an attacker within 5 feet, the stone rises along the edge of the creature's own space and occupies no space. The section is still rising when the blow lands, so the creature has Half Cover against that attack, which can turn the hit into a miss. The section lasts for 1 minute and doesn't count against the shapings you can maintain.\n\n**Works That Grow.** A structure you raise with Raise the Works no longer settles when you finish a Long Rest; it stands until you let it go (no action required). Damage to it closes like a wound: each dawn it regains all its Hit Points and, if there's room and you wish it, grows by one 5-foot section, a wall or a bridge 5 feet longer, a room by an alcove. A number of your works up to your Wisdom modifier (minimum of 1) can grow at once; you choose which."
-    },
-    {
-     "level": 14,
-     "name": "What Stands",
-     "text": "*Nan Madol was built by people who asked, and asked, and asked, until the city stayed.*\n\nWhen you roll Initiative and have fewer than two uses of Wild Shape left, you regain one. In addition, while you maintain a shaping from Shape the Land, you and your Rampart sections have Resistance to Bludgeoning, Piercing and Slashing damage, and the sections have AC 17.\n\n**Permanence.** A structure you raise with Raise the Works that has stood for seven days stays for good: you can't let it go, and it outlasts you. It's as permanent as stone, and it stops growing. It's yours, and the land remembers who asked for it."
-    }
+   "where": "Wizard · Conjurer · Level 3: Star and Stone",
+   "reasons": [
+    "the creature type used as prose (the book says fae)"
    ]
-  },
+  }
+ ],
+ "data": [
   {
    "class_name": "Druid",
    "name": "Circle of Branches",
@@ -171,6 +109,75 @@
    ]
   },
   {
+   "class_name": "Druid",
+   "name": "Circle of Shapers",
+   "book": "Euphonia: The Classes",
+   "place": "chapter",
+   "lead": "Other druids take the shapes of beasts. You spend the same Wild Shape to give shapes to the world. In a fight the ground is yours to rearrange: a wall rises where the archers needed a clear shot, a pillar lifts a friend to the high ground, and the earth closes on the brute's ankles. Out of a fight you build, and people remember you for the bridge, the shelter and the room cut into the cliff. Where great works were raised in stone, people tell of builders who seemed to ask the stone rather than cut it, and those who build in stone now, from Europe's masons' lodges to the Inca's *mit'a* crews, count you among them.\n\n*From the record:* the master builders of Nan Madol on Pohnpei, the Inca's masons, Great Zimbabwe and the lodges that vault Europe's cathedrals.\n\n> **The Circle of Shapers at a Glance**\n>\n> **On your turn.** A spell, and a Bonus Action shaping of the field: a wall, grasping ground or a pillar under a friend who wanted the high ground. Timing is the craft: a rampart that rises before the archers loose is a wall; one that rises after is a heap of earth. From level 6 the field keeps moving under your hand: the wall walks forward, the pillar climbs.\n>\n> **Off the field.** You build: the bridge, the shelter, the room cut into the cliff.\n>\n> **To learn:** Moderate.\n\n**Wild Shape is still yours.** You can take a beast's shape as any druid can. Beast shapes and shapings of the land draw on the same uses of Wild Shape.",
+   "features": [
+    {
+     "level": 3,
+     "name": "Circle of Shapers Spells",
+     "text": "When you reach a Druid level specified in the Circle of Shapers Spells table, you thereafter always have the listed spells prepared.\n\n| Druid Level | Spells |\n|---|---|\n| 3 | *Floating Disk*, *Spike Growth* |\n| 5 | *Meld into Stone*, *Plant Growth* |\n| 7 | *Stone Shape*, *Stoneskin* |\n| 9 | *Tree Stride*, *Wall of Stone* |",
+     "spells": [
+      {
+       "level": 3,
+       "spells": [
+        "Floating Disk",
+        "Spike Growth"
+       ]
+      },
+      {
+       "level": 5,
+       "spells": [
+        "Meld into Stone",
+        "Plant Growth"
+       ]
+      },
+      {
+       "level": 7,
+       "spells": [
+        "Stone Shape",
+        "Stoneskin"
+       ]
+      },
+      {
+       "level": 9,
+       "spells": [
+        "Tree Stride",
+        "Wall of Stone"
+       ]
+      }
+     ]
+    },
+    {
+     "level": 3,
+     "name": "The Mason's Hand",
+     "text": "You can shape unworked stone, earth or wood with your bare hands as if it were wet clay: up to a 1-foot cube a minute, and it holds its new shape when you let go. Stones you join this way fit with no mortar and no gap. You also know at a touch whether a wall, a bridge or a mine's ceiling is sound, and where it will fail first.\n\n**The Lodges.** Masons' lodges, quarrymen and dry-stone wallers know you for one of their own after a look at your hands: given an evening among them, you can find a bed and hear who is building what, and who isn't paying. The lodges expect the same of you: their share of what a commission pays, and no work for a master who cheats his masons."
+    },
+    {
+     "level": 3,
+     "name": "Shape the Land",
+     "text": "*You don't move the stone. You ask it where it would rather be.*\n\nAs a Bonus Action, you can expend a use of your Wild Shape feature to shape the ground at a point you can see within 60 feet of yourself. Choose one shaping. It lasts for 1 hour or until you dismiss it (no action required). If you make a shaping while you already have as many as you can maintain (one, or two from Living Stone), your oldest shaping ends. Earth, stone and roots answer you, but open water and air don't: a shaping needs ground under it. Worked stone floors and wooden decks answer too, but slowly: a shaping there takes effect at the start of your next turn, and the floor or deck returns to its worked shape when the shaping ends.\n\n- *Rampart.* Up to three 5-foot sections of earth or stone wall rise in unoccupied spaces, each 5 feet wide and 5 feet high; each must touch another section or the point you chose. A section is a solid block: nothing moves through it, it can be climbed, and it can stand on top of another section. A single section stands as high as a Medium creature's shoulders: it gives Three-Quarters Cover to a Medium or smaller creature behind it, or Half Cover to a Large one. Two sections stacked, 10 feet high, block line of sight and give Total Cover to a Large or smaller creature behind them. Each section has AC 15 and Hit Points equal to twice your Druid level. The sections can instead lie flat, end to end, as a span or a stair up to 15 feet long, which bears any weight a stone bridge would.\n- *Pillar.* A 5-foot column rises up to 15 feet under a Medium or smaller creature or an empty space. It stops when the column, or a creature on it, would touch a ceiling, so it never crushes a rider. A willing creature rides it up safely. An unwilling creature makes a Dexterity saving throw against your spell save DC; on a failed save it's lifted, and on a success it steps off into an adjacent space of its choice. A creature on top can climb down the sides, or step off and fall. The column has AC 15 and Hit Points equal to twice your Druid level, as a Rampart section has; if it's destroyed, a creature on top falls.\n- *Grasp.* The ground within 15 feet of the point turns to roots and grinding stone. It's Difficult Terrain for creatures you don't choose. For the first minute, the roots also grasp: when such a creature enters the area for the first time on a turn or starts its turn there, it makes a Strength saving throw against your spell save DC or has the Restrained condition until the start of its next turn. A Huge or larger creature is too big to hold, and so is a Large one until you reach Druid level 6; for it, the Grasp is only Difficult Terrain.\n\nYou can use this feature once without expending a use of Wild Shape. You regain this free use when you finish a Short or Long Rest. From Druid level 10, you can spend it on The Wall Comes Up instead.\n\n**Earthworks.** The same shapings build: a rampart is a wall for a camp, a pillar is a lookout or a stair, a grasp holds a riverbank from flooding. Shapings you make outside combat can be any shape that fits their size."
+    },
+    {
+     "level": 6,
+     "name": "Raise the Works",
+     "text": "You can build. With 10 minutes of work, you can expend a use of your Wild Shape feature to raise a structure of earth, stone or wood: a wall up to 30 feet long and 10 feet high, a bridge spanning up to 5 feet per Druid level, a stair or a room with walls and a roof that fits in a 20-foot cube. Each 5-foot section has the AC and Hit Points of a Rampart section. The structure lasts until you finish your next Long Rest, then settles back into the ground.\n\nBuilding is loud and plain to see: the ground groans, and anyone within a mile who is looking knows where you are. It needn't be lonely work. Up to a number of creatures equal to your Druid level can help: each that helps you for the full 10 minutes (hauling, bracing, singing the stone along) adds 10 feet to the length of a wall or the span of a bridge.\n\n**Rework.** The land keeps answering once it has moved. As a Bonus Action, you can rework one of your shapings from Shape the Land within 60 feet of yourself without expending a use: sink your Rampart's sections and raise them in new unoccupied spaces (or lay them flat farther along), raise or lower your Pillar by up to 15 feet or move your Grasp up to 15 feet. A creature that a moved Grasp reaches isn't held until it starts its turn there. Reworking a shaping doesn't extend its duration or the Grasp's first minute."
+    },
+    {
+     "level": 10,
+     "name": "Living Stone",
+     "text": "You can maintain two shapings from Shape the Land at once.\n\n**The Wall Comes Up.** When a creature you can see within 60 feet of you is hit by an attack roll, you can take a Reaction to expend a use of your Wild Shape feature (or your free use from Shape the Land) and raise a single Rampart section in an unoccupied space between it and the attacker. If there is no such space, as against an attacker within 5 feet, the stone rises along the edge of the creature's own space and occupies no space. The section is still rising when the blow lands, so the creature has Half Cover against that attack, which can turn the hit into a miss. The section lasts for 1 minute and doesn't count against the shapings you can maintain.\n\n**Works That Grow.** A structure you raise with Raise the Works no longer settles when you finish a Long Rest; it stands until you let it go (no action required). Damage to it closes like a wound: each dawn it regains all its Hit Points and, if there's room and you wish it, grows by one 5-foot section, a wall or a bridge 5 feet longer, a room by an alcove. A number of your works up to your Wisdom modifier (minimum of 1) can grow at once; you choose which."
+    },
+    {
+     "level": 14,
+     "name": "What Stands",
+     "text": "*Nan Madol was built by people who asked, and asked, and asked, until the city stayed.*\n\nWhen you roll Initiative and have fewer than two uses of Wild Shape left, you regain one. In addition, while you maintain a shaping from Shape the Land, you and your Rampart sections have Resistance to Bludgeoning, Piercing and Slashing damage, and the sections have AC 17.\n\n**Permanence.** A structure you raise with Raise the Works that has stood for seven days stays for good: you can't let it go, and it outlasts you. It's as permanent as stone, and it stops growing. It's yours, and the land remembers who asked for it."
+    }
+   ]
+  },
+  {
    "class_name": "Sorcerer",
    "name": "Allure Origin",
    "book": "Euphonia: The Classes",
@@ -230,7 +237,7 @@
     {
      "level": 6,
      "name": "The Center of the Room",
-     "text": "*Also at this level: a d6 Release die (2d6 from Sorcerer level 8).*\n\nYou have Resistance to Psychic damage, and Advantage on saving throws to avoid or end the Charmed condition. While adored, the crowd parts for you: you can move through the space of any other creature, and it isn't Difficult Terrain for you.\n\n**The Guest.** Hosts want you. In any city, word that you're in town brings an invitation within the day to a dinner, a salon or a reception, and a gathering you attend fills."
+     "text": "*Also at this level: a d6 Release die (2d6 from Sorcerer level 8).*\n\nYou have Resistance to Psychic damage, and Advantage on saving throws to avoid or end the Charmed condition. While adored, the crowd parts for you: you can move through the space of any other creature, and it isn't Difficult Terrain for you.\n\n**The Guest.** Hosts want you. In any city, word that you're in town brings an invitation within the day to a dinner, a supper or a ball, and a gathering you attend fills."
     },
     {
      "level": 14,
@@ -249,7 +256,7 @@
    "name": "Earth Origin",
    "book": "Euphonia: The Classes",
    "place": "chapter",
-   "lead": "The plane of earth comes through as weight. An Earth sorcerer's anger makes the floor creak, loose stone answers their hand, and where the earth meets fire it runs molten, which is why their force can burn as well as crush. In a fight they slow whatever they hurt and stand where they choose to stand. Off the field they find ore, read old stone and say when the mountain will move, and every mining company and every town under a smoking peak wants one. It is the steadiest of the seven origins, and the place to start.\n\n*From the record:* Etna's eruption of 1669, which the island's Earth sorcerers already feel coming; Huaynaputina, 1600; Pele on Hawaiʻi.",
+   "lead": "The plane of earth comes through as weight. An Earth sorcerer's anger makes the floor creak, loose stone answers their hand, and where the earth meets fire it runs molten, which is why their force can burn as well as crush. In a fight they slow whatever they hurt and stand where they choose to stand. Off the field they find ore, read old stone and say when the mountain will move, and every mining company and every town under a smoking peak wants one. It is the steadiest of the seven origins, and the place to start.\n\n*From the record:* Etna, which erupted through much of the 1610s and 1620s; Huaynaputina, 1600; Pele on Hawaiʻi.",
    "features": [
     {
      "level": 3,
@@ -761,6 +768,84 @@
   },
   {
    "class_name": "Wizard",
+   "name": "Conjurer",
+   "book": "Euphonia: The Classes",
+   "place": "chapter",
+   "lead": "You call things with the oldest words in the art, copied so many times that nobody knows whose hand wrote them first: grease across a stair, a web over an alley, a familiar on your shoulder, a spirit of fire in a gateway. You have never seen where any of it comes from, and the words work anyway. The Revelator calls what she has met, in places she has been. You call what the books name, by the words they give. The Conjurer knows the words, and the Revelator knows the road.\n\nConjuration is the first magic most Wizards learn, because it is the magic most often written down. A patient reader can learn a formula from a borrowed book with no master at all. Among the Children of the Emerald Tablet it is the school with no house of its own, and a Conjurer who never takes up a house's work belongs to none (*The World*, Powers and Factions, The Children of the Emerald Tablet). Off the field, you know the copyists' trade from the inside, and you carry the stones of the fixed stars.\n\n*From the record:* the conjuring books copied by hand across Europe, the *Key of Solomon* among them; England's cunning folk, whom the south and Wales sometimes called conjurers; the fifteen Behenian stars of Agrippa's *Three Books of Occult Philosophy*, each with its stone and its herb; and the eighth sphere of the fixed stars, beyond the seven planets.\n\n> **The Conjurer at a Glance**\n>\n> **On your turn.** You cast the Conjuration spells any Wizard can start with, such as *Grease* and *Ice Knife*, and later *Web* and *Misty Step*, and yours are harder to resist (Word for Word). There is nothing extra to count. Each Conjuration spell you cast with a spell slot can carry a fixed star's virtue: courage, clear sight, temperance or proof against spells for you or a friend, or a foe driven off or held fast.\n>\n> **Off the field.** You copy Conjuration spells at half the cost, cast some as rituals that other Wizards can't and get a bed in any house of the Children, though none will vouch for you. Later you know a true stone from glass, and you can tell where a manuscript was copied and how far it has strayed from the first hand.\n>\n> **To learn:** Light.",
+   "features": [
+    {
+     "level": 3,
+     "name": "Conjuration Savant",
+     "text": "Choose two Wizard spells of the Conjuration school, each of level 2 or lower, and add them to your spellbook for free. From then on, whenever you gain access to a new level of spell slots in this class, you can add one Wizard spell of the Conjuration school to your spellbook for free. It must be of a level for which you have spell slots."
+    },
+    {
+     "level": 3,
+     "name": "Word for Word",
+     "text": "*Copied a thousand times, and the true copies still work.*\n\nA Conjuration formula is the oldest text in the art, and you keep to it exactly. You gain the following benefits.\n\n**Copied Cheap.** When you copy a Conjuration spell into your spellbook, each level of the spell takes 1 hour and costs 25 GP, half the usual time and cost. Another Wizard who copies a Conjuration spell from your spellbook while you teach them, in your company for the whole time, takes the same time and pays the same cost.\n\n**Read Aloud.** You can cast a Conjuration spell from your spellbook as a Ritual if its level is 2 or lower, even if it doesn't have the Ritual tag. Your Ritual Adept feature's rules apply: you needn't have the spell prepared, you must read it from your spellbook and the casting takes 10 minutes longer than normal.\n\n**The Words Exactly.** When you cast a Conjuration spell, your spell save DC and your spell attack modifier for that spell increase by 1. The increase also applies to any saving throw or attack roll made with your DC or your modifier by a creature or effect the spell creates, such as the spirit of *Summon Dragon*."
+    },
+    {
+     "level": 3,
+     "name": "No House",
+     "text": "You gain proficiency with Calligrapher's Supplies. If you already have it, you gain proficiency with one other tool of your choice.\n\n**Kin to Every House.** Every house of the Children of the Emerald Tablet (*The World*, Powers and Factions) teaches Conjuration, so each counts you as a distant relation, whether or not you hold a license. At any seat of any house, you can claim a bed and a meal for one night and an hour's hearing with one of its masters. Unless you've taken up that house's work, none of them will speak for you: it doesn't vouch for your license, stand surety for you or take your side in a quarrel."
+    },
+    {
+     "level": 6,
+     "name": "The Lapidary",
+     "text": "*Three stones in the pouch, and the choice of which to set.*\n\nYou carry the stones of three stars from the Star and Stone table instead of one. Whenever you finish a Long Rest, you can replace one of your stones with the stone of another star on the table.\n\n**True Stones.** By eye, you can tell a true gem from glass, and given a minute with a stone, you know its worth to within a tenth. Jewelers and lapidaries anywhere take you for a buyer who knows the trade: they show you the back room and tell you who has been buying what. You know all fifteen of Agrippa's stars, their stones and herbs and what he says each brings, and you can say which stone a client wants for which wish."
+    },
+    {
+     "level": 10,
+     "name": "The Eighth Sphere",
+     "text": "*The eighth sphere turns more slowly than any planet's. What it holds stays put.*\n\nYou gain the following benefits.\n\n**Fixed.** You have Advantage on Constitution saving throws that you make to maintain Concentration on a Conjuration spell. In addition, *Banishment* and similar magic can't send away a creature or object that one of your Conjuration spells created or called, and *Dispel Magic* treats your Conjuration spells as 1 level higher than the spell slot you used to cast them.\n\n**All Six Stones.** You carry the stones of all six stars on the Star and Stone table, and you no longer choose among them.\n\n**Copy of a Copy.** Given an hour with a manuscript or a printed book, you can tell roughly when and where it was made, whether its copyist worked from the author's own hand or from another copy, and where the copying went wrong: a line dropped, a word misread, a figure redrawn by someone who didn't understand it. Copyists, booksellers, notaries and librarians treat you as one of the trade: you can borrow a desk, read their catalogues and hear who is buying what."
+    },
+    {
+     "level": 14,
+     "name": "Draw Down a Star",
+     "text": "*A star keeps its place without anyone watching it.*\n\nWhen you cast a Conjuration spell of level 5 or lower that has a duration of Concentration, you can draw a star down into it. The spell doesn't require Concentration, so you can concentrate on another spell while it lasts. It lasts for its full duration unless you end it (no action required) or it ends by its own rules. You can set a stone in that casting as normal. Fixed doesn't raise the level of a spell you've drawn a star down into: *Dispel Magic* treats it as the level of the spell slot you used.\n\nOnce you use this feature, you can't use it again until you finish a Long Rest.\n\n**Beyond the Planets.** Your fortune is written past the planets now, where the astrologers' tables don't reach. No astrologer can cast your nativity or answer a horary question about you: the chart comes out wrong in a different way each time it is drawn, even one cast for you before you took this road. Minium's astrologers know what that means. Some of them will pay to study your chart, and some would rather you were never examined at all."
+    }
+   ]
+  },
+  {
+   "class_name": "Wizard",
+   "name": "Enchanter",
+   "book": "Euphonia: The Classes",
+   "place": "chapter",
+   "lead": "The duke across the table at cards is afraid of the cardinal, his wife wants the ambassador to notice her and the ambassador is charmed, though not by anyone in the room. You can see all of it, the way a clockmaker sees the wheels behind the face. Then you reach in: a charm laid on your friend comes off and lands on the bravo beside him, and a fear holds a moment longer than it should. You work the bonds that magic makes between people, whoever made them.\n\nThe old word, *charm*, covers a charmed ring and a charmed duke alike, and in the House of Verdigris the people who make the one work beside the people who make the other (*The World*, Powers and Factions, The Children of the Emerald Tablet). So Verdigris's enchanters are scholars of bonds and shopkeepers at once. You can read a room, name the price a buyer will pay and bring them back for more.\n\n*From the record:* Agrippa's chapter on bindings and his perfume for Venus, in *Three Books of Occult Philosophy* (1533; in English, 1651); Ficino's *De amore*; the girdle Venus lends Juno in Homer; and England's statute of 1604 against charms used to provoke love.\n\n> **The Enchanter at a Glance**\n>\n> **On your turn.** Cast a spell, and with your Bonus Action work a bond: charm or frighten one creature until the end of your next turn (Lay), or hold a charm or a fear in place so that a blow doesn't break it (Tighten). From level 6 you can move a bond from a friend onto a foe (Transfer). Any Charmed or Frightened condition counts, whoever made it, so a Courtier, an Allure sorcerer or any caster of *Charm Person* or *Fear* in the party gives you more to work with.\n>\n> **Off the field.** You see who is charmed or frightened and by whom, and who in a room wants whose good opinion. You know what a buyer will pay, and people who buy from you come back. Later you learn who owes whom at a court, charm a gift so that its owner likes you while they keep it and, at the last, turn a whole room toward one person.\n>\n> **To learn:** Moderate.",
+   "features": [
+    {
+     "level": 3,
+     "name": "Enchantment Savant",
+     "text": "Choose two Wizard spells of the Enchantment school, each of level 2 or lower, and add them to your spellbook for free. From then on, whenever you gain access to a new level of spell slots in this class, you can add one Wizard spell of the Enchantment school to your spellbook for free. It must be of a level for which you have spell slots."
+    },
+    {
+     "level": 3,
+     "name": "The Bonds of Venus",
+     "text": "*Every charm runs from someone to someone. Find both ends.*\n\nYou see the bonds that magic makes between creatures, and you can work them. A **bond** is the Charmed or the Frightened condition on a creature, whatever spell, feature or trait gave it. The bond's **source** is the creature that the bound creature is charmed by or frightened of, if any. A bond carries with it anything else the same effect imposes on the creature while the condition lasts, such as the Incapacitated condition and Speed 0 that *Hypnotic Pattern* adds, but not a course of action or a command the effect gives. If a creature has more than one bond, you choose which one you work. A Danae's knot (*Life on the Border*, Danae, Binding, Knots) isn't a bond, though the condition its Kind Words give is.\n\n**Seeing the Bonds.** You know whether each creature you can see within 60 feet of yourself is bound, by which condition, and the bond's source if you can see the source. You also see the marks that other magic leaves on a creature's passions: whether a Courtier has Stirred or Settled it (Courtier, Psyche, Wanting and Fearing), whether an Allure sorcerer's Release has made it Rapt (Sorcerer Origins, Allure Origin, Rapt) and whether its temper has been turned (*Life on the Border*, Introduction).\n\n**Who Moves Whom.** When you watch a gathering for 1 minute, choose a number of creatures there up to your Intelligence modifier (minimum of 1). For each, the DM tells you which creature present it most wants to please and which creature present it most fears, if any.\n\n**Working a Bond.** As a Bonus Action, you can work a bond in one of the following ways. You can do so a number of times equal to your Intelligence modifier (minimum of once), and you regain all expended uses when you finish a Long Rest. Working a bond isn't a spell. It takes no words or gestures, and nobody can see you do it. When working a bond calls for a saving throw, the DC equals your spell save DC.\n\n- **Lay.** Choose one creature you can see within 60 feet of yourself that can see or hear you, and choose the Charmed or the Frightened condition. The creature makes a Wisdom saving throw. On a failed save, it has that condition until the end of your next turn, with you as its source, and it doesn't know the feeling came from magic. If the creature is immune to the condition you chose, you learn so, nothing happens and the use isn't expended.\n- **Tighten.** Choose one bound creature you can see within 60 feet of yourself. Until the end of your next turn, its bond doesn't end because it takes damage or is otherwise harmed, or because another creature uses an action to shake it out of it, the creature has Disadvantage on saving throws to end the bond and, if the bond's duration would run out before then, it lasts until then instead. Tighten doesn't hold a bond whose effect ends for any other reason, such as its caster's Concentration breaking."
+    },
+    {
+     "level": 3,
+     "name": "Venus at the Front",
+     "text": "You gain proficiency in the Persuasion skill. If you already have it, you gain proficiency in one other skill of your choice.\n\n**The Shop at the Front.** You know what people will pay. When you spend 10 minutes showing a made thing to someone who might buy it, the DM tells you the most they would pay for it and what would make them pay more: a rival who wants it, a maker's name or a story. Anyone who closes an honest bargain with you is Friendly toward you for a month unless you give them cause to change, and comes to you first the next time they want something of the kind. At the House of Verdigris's seat in Nuremberg (*The World*, Powers and Factions, The Children of the Emerald Tablet), the artificers will let you sell their work on commission."
+    },
+    {
+     "level": 6,
+     "name": "The Girdle of Venus",
+     "text": "*In Homer, Venus lends Juno her girdle, and Jove forgets the war at Troy.*\n\nYour bonds pass from one creature to another, and you can work through your allies' magic. You gain the following benefits.\n\n**Transfer.** You gain a third way to work a bond. Choose one bound creature you can see within 60 feet of yourself and a second creature you can see within 30 feet of the first. The second creature can't be the bond's source, can't be immune to the bond's condition, can't already be bound by the same effect and must be a creature the effect could have affected (a Humanoid, for *Charm Person*). If it is unwilling, it makes a Wisdom saving throw. On a failed save, or if it is willing, the bond moves: it ends on the first creature, and the second creature has it instead, with the same source, for the time the bond had left and under the same rules for ending. A course of action or a command the effect gave doesn't move with it. If the effect lets a creature repeat its saving throw, the second creature repeats it against the effect's own DC. On a successful save, the bond stays where it was, and the use is expended.\n\n**Borrowed Charms.** When a creature you can see within 60 feet of yourself becomes bound by a spell or feature of one of your allies, you can take a Reaction to Tighten that bond, expending a use as normal.\n\n**Who Owes Whom.** Given a day at a court, a council or a great household, you can find out whose client any person there is: who got them their place and whose good opinion they depend on. You can also arrange an introduction to anyone there below a sovereign. The DM sets its price (a fee, a service or a gift), and the person you meet will hear you out once."
+    },
+    {
+     "level": 10,
+     "name": "Recoil",
+     "text": "*Cut a bond, and both ends spring back.*\n\nWhen a creature you can see within 60 feet of yourself becomes bound, you can take a Reaction and expend a use of Working a Bond to cut the bond: the effect ends on that creature at once, with everything it carries. If the bond's source is a creature you can see within 60 feet of yourself, you can also send the bond back: the source makes a Wisdom saving throw against your spell save DC. On a failed save, it has the same condition until the end of its next turn, with the creature you freed as its source, and nothing else the effect imposed. A source immune to that condition is unaffected.\n\n**Charmed Things.** You can charm a thing as the old word means it. Spend 10 minutes working a bond into a made thing you can hold in one hand: a ring, a fan, a letter or a box of sweetmeats. The first creature other than you that accepts it from you as a gift within the next 24 hours makes a Wisdom saving throw against your spell save DC. On a failed save, it is Friendly toward you for as long as it keeps the thing, up to 7 days, and it doesn't know why. If you harm the creature, or it gives the thing away, its attitude returns to what it was. A creature immune to the Charmed condition is unaffected. The gift sets an attitude and gives no condition, so it isn't a bond. You can have only one charmed thing at a time; charming another ends the first."
+    },
+    {
+     "level": 14,
+     "name": "The Whole Room",
+     "text": "*Ficino says the whole power of magic lies in love.*\n\nAs a Magic action, you take hold of every bond in the room. For 1 minute, you gain the following benefits. Once you use this feature, you can't use it again until you finish a Long Rest.\n\n- **Toward One Person.** When you take hold, name one creature you can see; it can be you. Each other creature of your choice within 60 feet of yourself that can see or hear you makes a Wisdom saving throw against your spell save DC. On a failed save, its attitude toward the named creature becomes Friendly, Indifferent or Hostile, your choice for each creature, until the minute ends, and it doesn't know its attitude was moved. A creature made Friendly or Indifferent toward the named creature stops attacking it and targeting it with harmful effects; if the named creature harms it, its attitude returns to what it was. A creature made Hostile toward a creature it was Friendly toward won't obey, help or protect that creature, but no attitude you set makes a creature attack anyone. A creature immune to the Charmed condition is unaffected.\n- **Every Bond in Hand.** Once on each of your turns, you can work a bond without taking a Bonus Action and without expending a use.\n\nOutside combat, you can take hold over 10 minutes of conversation instead of as a Magic action. If you do, the attitudes you set last until the next dawn instead of 1 minute. Every Bond in Hand still lasts 1 minute. A player character's attitude is the player's to play.\n\n**Purveyor.** Courts buy from you. A sovereign's or a great lord's household that has bought from you once keeps you on its books: its officers will receive you within a day of your asking, and when you vouch for a made thing (who made it, what it is worth and whether it does what its seller says), the household takes your word over any other dealer's."
+    }
+   ]
+  },
+  {
+   "class_name": "Wizard",
    "name": "Geomancer",
    "book": "Euphonia: The Classes",
    "place": "chapter",
@@ -830,6 +915,84 @@
      "level": 14,
      "name": "The Nested Spheres",
      "text": "Kepler nested the five perfect solids between the spheres of the planets and thought he'd found the plan of the heavens. He was wrong about the planets. You stand inside the figure anyway, and the world's clock waits.\n\nAt the start of your turn (no action required), you can stand inside the Nested Spheres. When this turn ends, you take another turn immediately. During the second turn, you can't expend a spell slot. Other creatures can take Reactions normally during both turns. An effect that lasts until the start or the end of your turn counts each of the two turns. The Figure fades when the second turn ends.\n\nUsing this feature doesn't expend a use of your Figures. Once you use it, you can't use it again until you finish a Long Rest.\n\n**Wrong Angles.** You can see where the world's geometry has been bent. When you enter a place, or as a Bonus Action, you can ask the DM whether any place within 60 feet of you is thin ground (*Life on the Border*, Introduction), and whether magic has altered the shape of a place you can see within the last day: a Figure, a Danae's warp (a fold in space and season; *Life on the Border*, Danae), a teleportation circle, a passage opened through a wall. The DM answers truthfully."
+    }
+   ]
+  },
+  {
+   "class_name": "Wizard",
+   "name": "Necromancer",
+   "book": "Euphonia: The Classes",
+   "place": "chapter",
+   "lead": "A man falls in the street fight, and before he has finished falling you have him in the book: his name, the hour and the knife. Your next spell lands heavier for it, the friend kneeling over him can't make himself move and nobody will raise him without asking you first. You keep the dead in order: the rites done right, the register kept, and the date and hour written down.\n\nTo most people in 1668, a necromancer raises the dead. The Children of the Emerald Tablet give the name to something quieter: a scholar of endings, who keeps the date a life began, the hour it ended and the page between. The House of Minium, Saturn's own, is full of them (*The World*, Powers and Factions, The Children of the Emerald Tablet). Off the field you cast nativities for paying clients, and you know the people who bury a town's dead, and they know you.\n\n*From the record:* Saturn's lead and the \"old men, Monkes, melancholly men\" he governs in Agrippa's *Three Books of Occult Philosophy* (1533; in English, 1651), Ficino's scholars born melancholy under Saturn in *De vita* (1489), the \"Sextons of Churches, Bearers of dead corps\" that Lilly gives Saturn in *Christian Astrology* (1647), the planetary hours, the parish register, London's searchers of the dead and the red of *minium* in a manuscript's capitals.\n\n> **The Necromancer at a Glance**\n>\n> **On your turn.** Cast a spell. When a creature dies, write it in your Register, which takes no action: your next damaging spell deals extra Necrotic damage, and from level 6 a creature beside the body stops where it stands. A fight with many deaths fills many pages, and each page helps.\n>\n> **Off the field.** You can read the last moment of anyone you've written down, cast a nativity for a fee and open any parish's burial books. Later you seal graves and doors under lead, and at the last you can write a death before it happens.\n>\n> **To learn:** Moderate.",
+   "features": [
+    {
+     "level": 3,
+     "name": "Necromancy Savant",
+     "text": "*Minium's first lesson is the order of the shelves.*\n\nChoose two Wizard spells of the Necromancy school, each of level 2 or lower, and add them to your spellbook for free. From then on, whenever you gain access to a new level of spell slots in this class, you can add one Wizard spell of the Necromancy school to your spellbook for free. It must be of a level for which you have spell slots."
+    },
+    {
+     "level": 3,
+     "name": "The Register of the Dead",
+     "text": "*Name, hour and manner, in a fair hand.*\n\nYou keep a Register: a bound book, separate from your spellbook, in which you write the dead. You start with one. Your Register can't be torn, cut or soaked through, but fire destroys it as it would any book. If yours is burned, every entry in it ends. If yours is burned or lost, you can begin a new Register in a blank book when you finish a Long Rest; entries in a lost Register stand until it burns.\n\n**Entering a Name.** When a creature you can see within 60 feet of yourself dies, you can enter it in your Register (no action required) while the Register is on your person. You can also enter a creature whose body you examine for 1 minute, if it died within the last 24 hours. You write the name it went by, if you know it, or a description if you don't; the hour; and the manner of its death. A Construct can't be entered, and each creature can be entered only once.\n\n**The Weight of a Name.** When you enter a creature as it dies, the next time you deal damage with a Wizard spell before the end of your next turn, one creature of your choice that takes the damage takes extra Necrotic damage equal to your Intelligence modifier (minimum of 1). Entering more names before then doesn't add more.\n\n**Kept.** While a creature's name stands in your Register, no spell or other magical effect can return it to life or make its body or spirit Undead without your leave, except *Wish*. An effect tried without your leave fails, and any spell slot it used is expended, but any component it would consume isn't consumed. You know which entry it was tried on and, if that creature is on the same plane as you, the direction to the creature that tried it. You can give leave for any one effect, ahead of time or as it happens, and strike out an entry, ending it, at any time (no action required, even while you are Incapacitated). While you are dead, your entries don't prevent anything.\n\n**The Last Moment.** You can spend 1 minute reading an entry. When you do, you see and hear the last 6 seconds before the creature died, as it saw and heard them, and you learn the last thing it meant to say, in its own words and in a language you understand. You can read each entry this way only once."
+    },
+    {
+     "level": 3,
+     "name": "Casting Nativities",
+     "text": "You gain proficiency with Calligrapher's Supplies. If you already have it, you gain proficiency with one other tool of your choice.\n\nGiven a person's date, hour and place of birth, and 1 hour with paper, ink and tables, you can cast their nativity: the sky at the moment they were born, drawn as a chart. Minium's astrologers accept your nativities, and courts, great households and anxious parents pay for them. A nativity is a reading and has no magical effect. It does tell you the person's temper as the art reads it: once you have cast someone's nativity, you have Advantage on Wisdom (Insight) checks to read that person. A nativity cast from a false date, hour or place tells you nothing and gives you no Advantage, and only the DM knows which ones are false."
+    },
+    {
+     "level": 6,
+     "name": "Saturn's Hour",
+     "text": "*Every seventh hour is Saturn's, and the first hour of Saturday.*\n\nWhen you enter a creature in your Register as it dies, you can choose one creature you can see that is within 30 feet of the dead creature and can see its body. The chosen creature makes a Wisdom saving throw against your spell save DC. On a failed save, until the start of your next turn, its Speed is 0 and it can't take Reactions.\n\nFrom Wizard level 10, you can choose up to two creatures instead of one.\n\n**Sextons and Searchers.** Sextons, gravediggers, parish clerks, London's searchers of the dead, the Misericordia's brothers and the holy societies that wash and bury the dead treat you as a colleague. Given an hour among them, you can read their registers and burial books, and hear who was buried this year, of what, where and who paid for it. In addition, you can tell at a glance whether a grave has been opened since it was filled."
+    },
+    {
+     "level": 10,
+     "name": "Under Lead",
+     "text": "*Lead keeps. That's why the great are buried in it.*\n\nYou can spend 1 minute pressing a seal of lead onto something closed: a door, a gate, a window, a hatch, a lid, a coffin or a grave, no more than 10 feet across. You make the seal from any scrap of lead and stamp it with Saturn's sign. You can have a number of seals equal to your Intelligence modifier (minimum of one). If you press another, your oldest seal breaks. You can break any of your seals at any distance (no action required). Your seals break when you die. Nothing else breaks one except *Wish*.\n\nWhile a seal holds:\n\n- What it closes can't be opened or damaged by any means, magical or otherwise, including *Knock* and *Dispel Magic*.\n- If every door, window and other opening of a room, a tomb or a building is under your seals, no creature can pass into or out of it through its walls, floor or ceiling, by moving through solid matter or by way of the Border Ethereal, and no creature can teleport into or out of it.\n- A body in a sealed coffin or grave doesn't decay, and it can't be raised, made Undead or questioned with *Speak with Dead*. A creature whose body it is can't return to life or rise again by any trait or magic of its own.\n\n**In the Archives.** In any archive, registry or library whose language you can read, you can find a named record in an hour that would take a clerk a week. You can tell a forged entry, a scraped page or a later hand at a glance."
+    },
+    {
+     "level": 14,
+     "name": "The Long Calendar",
+     "text": "*The Greeks named Saturn Kronos, which is Chronos, time: in Cicero, that is why he eats his children, the years.*\n\nYou can write a death before it happens. There are two ways.\n\n**Written in Red.** As a Bonus Action, you can write in red the name of a Bloodied creature you can see within 60 feet of yourself. It makes a Charisma saving throw against your spell save DC. On a failed save, for 1 minute, it can't regain Hit Points and it has Disadvantage on saving throws against your Wizard spells. If it drops to 0 Hit Points during that minute, it dies, and no trait, feature or spell can prevent it; you enter it in your Register as it dies. On a successful save, the red fades, this use isn't expended and you can't write that creature's name in red again until you finish a Short or Long Rest. Once you expend this use, you can't do so again until you finish a Short or Long Rest.\n\n**The Long Calendar.** Once you have cast a creature's true nativity (Casting Nativities), you can spend 1 hour writing its death in your Register in red: its name, a date and the hour of its birth. The date must be at least 30 days and no more than a year and a day after the day you write it. A creature that was never born (a fiend or an elemental, for instance, as the DM rules) has no nativity and can't be written this way. If the nativity was cast from a false date, hour or place, the writing does nothing, and you don't learn that until the date passes.\n\n- When you finish writing, the creature knows that its death has been written, and the date and the hour. It doesn't learn who wrote it, but until the entry ends it knows the direction to the page, and none of your seals (Under Lead) can keep it from the page.\n- On that date, at the hour of its birth by the clock where it is, the creature dies. No Hit Points, trait, feature, spell or item prevents it. It is entered in your Register as it dies, even if you aren't present; this entry doesn't trigger The Weight of a Name or Saturn's Hour.\n- The entry ends, and the creature doesn't die, if the page is burned before the hour, if you strike the date out while touching your Register (no action required) or if *Wish* is used to end it. Your own death doesn't end it.\n- You can have only one date written at a time. When it ends, either way, you can't write another for a year and a day.\n\nA written date is a clock for the whole campaign. The creature has a month or more to act, and anyone who wants it to live will come looking for the page."
+    }
+   ]
+  },
+  {
+   "class_name": "Wizard",
+   "name": "Transmuter",
+   "book": "Euphonia: The Classes",
+   "place": "chapter",
+   "lead": "The cutthroat in the doorway wears a charm against fire, and your fire reaches him anyway, cold: halfway across the room you change what it is made of, and the frost bites where the flame would have slid off. Behind him the yard is all puddles from last night's rain, and when his friends are halfway across it you set the water hard as stone around their boots. Some alchemists hold that the Work is done on the worker as well as in the flask, and that the change in matter is its outward sign. You have been doing the Work in your own soul for years, and your spells are the sign.\n\nYour planet is Mercury, the go-between, and your art is a carrying across: a quality from one element into another, a word from one tongue into another and, in time, the worker from one state into another. The translators of the House of Vermilion learn the same art (*The World*, Powers and Factions, The Children of the Emerald Tablet). Off the field you are a translator whose work is accepted by any court that honors the Children's seal, and a disputant the lecture halls know.\n\n*From the record:* Aristotle's four qualities, hot, cold, moist and dry, by which the elements pass into one another (*On Generation and Corruption*); Ripley's *Compound of Alchemy*, written in 1471 and printed in 1591, whose twelve gates include solution, which he also calls dissolution, and congelation; Khunrath's *Amphitheatrum* (1595); the Rosicrucian *Fama* (1614) and *Chymical Wedding* (1616); Boehme's *Signatura rerum*, in English since 1651; Thomas Vaughan's tracts of the 1650s; Maier's *Atalanta fugiens* (1617), fifty emblems, each with a fugue; Mercury in Lilly's *Christian Astrology* (1647); and the Latin *translatio*, a carrying across.\n\n> **The Transmuter at a Glance**\n>\n> **On your turn.** Cast a spell, and if it deals Acid, Cold, Fire, Lightning or Thunder damage, change its quality: your fire becomes frost against a foe who shrugs off fire, and the creature you choose takes a little more and loses its Resistance to it until your next turn (The Four Qualities). From level 6 a Bonus Action dissolves the ground under a foe to mud or sets water hard as stone around their legs (Dissolution and Congelation).\n>\n> **Off the field.** Your whispered *Message* reaches anyone in a language they know. You write translations the courts accept, hear when an interpreter is changing what was said and copy spells from other traditions' books. Later you dispute in the lecture halls, read an alchemist's notebook for what it is really after and, at the last, turn a little lead to gold.\n>\n> **To learn:** Moderate.",
+   "features": [
+    {
+     "level": 3,
+     "name": "Transmutation Savant",
+     "text": "*Vermilion's lecture halls begin with the Tablet, read aloud in Latin.*\n\nChoose two Wizard spells of the Transmutation school, each of level 2 or lower, and add them to your spellbook for free. From then on, whenever you gain access to a new level of spell slots in this class, you can add one Wizard spell of the Transmutation school to your spellbook for free. It must be of a level for which you have spell slots."
+    },
+    {
+     "level": 3,
+     "name": "The Four Qualities",
+     "text": "*Fire is hot and dry, air hot and moist, water cold and moist and earth cold and dry. Change one quality, Aristotle teaches, and one element becomes another; change both, and it becomes its contrary.*\n\nYou change what things are made of, beginning with your own magic.\n\n**Exchange.** Once on each of your turns, when you cast a Wizard spell that deals Acid, Cold, Fire, Lightning or Thunder damage, you can exchange its quality: change one of its damage types to another of those five for the spell's duration. The first time the spell deals damage of the new type, choose one creature it deals that damage to. That creature loses any Resistance it has to that type until the start of your next turn, starting with this damage, and takes extra damage of that type equal to your Intelligence modifier (minimum of 1), once, and halved if the spell's damage to it is halved. A creature with Immunity to the type keeps its Immunity. You can't exchange the quality of a spell cast from an item's charges."
+    },
+    {
+     "level": 3,
+     "name": "The Translators' Table",
+     "text": "*Translatio, a carrying across. Latin uses the one word for a book put into another tongue, a bishop moved to another see and a saint's bones moved to another church.*\n\nVermilion keeps the order's translators, and any Child of the art can learn their craft, as you have. You gain the following benefits.\n\n- **Of Speech.** You know the *Message* cantrip, and it doesn't count against the number of cantrips you know. If you already know it, you learn another Wizard cantrip of your choice. When you cast *Message*, its target hears your words in a language it knows, and you hear its reply in a language you know. A creature that knows no language hears only that someone spoke to it.\n- **Faithful Copy.** In 1 hour a page, you can translate a document from one language you know into another you know, and the translation says exactly what the original says, no more and no less. Vermilion's masters will put the house's seal to a translation you sign, and a court, chancery or office that honors the Children's seal accepts it as faithful.\n- **The Interpreter's Loyalties.** When you listen to an interpreter for 1 minute, you know whether they are putting each side's words faithfully into the other's language, even if you know neither language. You don't learn what they changed, only that they changed something, and for which side.\n- **Between Vocabularies.** The learned magic of other traditions (the science of letters, Daoist talisman-writing, the Kabbalists' names) writes the same spells in vocabularies that don't translate, and most Hermetic Wizards can't copy from such a book. You can. You can copy a Wizard spell into your spellbook from another tradition's book of spells as if from a Wizard's spellbook, and write a spell from your spellbook into such a book, in its own vocabulary, for a caster of that tradition to learn from. Scholars of those traditions will show you their books."
+    },
+    {
+     "level": 6,
+     "name": "Dissolution and Congelation",
+     "text": "*Ripley's* Compound of Alchemy *counts twelve gates the Work passes through, solution (his dissolution) and congelation among them. A Transmuter who has passed a gate in themselves can open it in the world.*\n\nAs a Bonus Action, you can work one of the following operations on the nonmagical ground, floor or water of a 10-foot square centered on a point you can see within 60 feet of yourself, to a depth of 1 foot. A floor or deck that softens still bears weight. You can do so a number of times equal to your Intelligence modifier (minimum of once), and you regain all expended uses when you finish a Long Rest. Each creature that isn't flying and is partly or wholly in the square, on or in what the operation changes, makes the saving throw the operation names, against your spell save DC. After 1 minute, the square returns to what it was before your first operation on it (Congelation on a dissolved square runs for its own minute), and any creature it holds is freed. A creature standing on congealed water when it returns falls in.\n\n- **Dissolution.** Earth, stone or wood in the square softens to mud, and ice to slush. For the minute, the square is Difficult Terrain. On a failed Strength saving throw, a creature sinks to the knees, and its Speed is 0 until the end of its next turn.\n- **Congelation.** Water or mud in the square, a dissolved square included, sets as hard as stone, and for the minute it bears weight like a stone floor. On a failed Dexterity saving throw, a creature has the Restrained condition, held fast at the feet or legs. It or a creature within 5 feet of it can take an action to break it free, which takes a successful Strength (Athletics) check against your spell save DC.\n\n**The Disputation.** You know the forms of the learned dispute: the presiding master, the respondent who defends the printed theses, the opponents who attack them, all in Latin. At any university or college where disputation is the custom, you're admitted as a disputant: you can rise as an opponent at any public disputation you attend and, given a week's notice and 10 GP for the printer, you can preside over one yourself, on theses you write, with a respondent of your choosing. By the evening after a disputation you preside over, the town's learned know your theses and which side they're on.\n\n**Whose Student.** When you hear someone argue a point of learning for 1 minute, you know where they were taught. If a Child of the Emerald Tablet taught them, you also know which master's student they were, and so whose vote they are."
+    },
+    {
+     "level": 10,
+     "name": "Oratory and Laboratory",
+     "text": "*Khunrath drew the alchemist's room in two halves. On the left he kneels at prayer; on the right the furnace burns. His injunction is* Ora et labora*: pray and work.*\n\nYou gain the following benefits.\n\n**The Oratory.** When you finish a Short Rest, you regain one expended use of Dissolution and Congelation. You can spend the rest at prayer, meditation or quiet reading, as your faith or habit has it, but you needn't.\n\n**The Laboratory.** Your operations can work a square up to 20 feet on a side. In addition, when you exchange a spell's quality, each creature the spell would deal the new type to that has Immunity to it has Resistance to it instead until the start of your next turn, and The Four Qualities doesn't remove that Resistance.\n\n**Two Readings.** You read any alchemical book, emblem or figure, in a language you can read, two ways: as a procedure for the bench and as the work it describes in the soul. Given an hour with someone's notebook or their furnace room, you can tell whether they are working for gold or for the soul, and how far along the Work they have come. That is worth a fee. In England the statute of 1404 against multiplying gold and silver still stands, so a prince who keeps an alchemist wants to know which kind he is paying."
+    },
+    {
+     "level": 14,
+     "name": "The Philosophers' Stone",
+     "text": "*The true philosophers, the* Fama *says, count the making of gold a parergon: a thing done on the side.*\n\nThe Work is finished, and it was finished in you. You gain the following benefits.\n\n**Unchanging.** You have Advantage on saving throws against Transmutation spells. In addition, you can't be changed against your will: you have Immunity to the Petrified condition, and no spell or other effect can change your form, size or the substance of your body unless you allow it (*Polymorph*, *Enlarge/Reduce* and *Flesh to Stone*, for example). This doesn't protect you from damage, or from being turned to dust by *Disintegrate*.\n\n**A Little Leaven.** When you see a creature within 60 feet of yourself casting a spell, you can take a Reaction to interrupt the spell. The creature makes a Constitution saving throw against your spell save DC. On a failed save, the spell dissipates with no effect, and the action, Bonus Action or Reaction used to cast it is wasted; if it was cast with a spell slot, the slot isn't expended. Its matter is yours: you regain one expended spell slot of a level no higher than the level the stopped spell was cast at, and no higher than 5. A stopped cantrip gives you nothing. On a successful save, the creature's spell takes effect normally.\n\nOnce you use A Little Leaven, you can't use it again until you finish a Long Rest, whether the creature fails or succeeds.\n\n**The Outward Sign.** Once per Long Rest, you can hold a piece of lead, tin, copper or iron weighing no more than 1 ounce for 1 minute, and it becomes gold: true gold, which passes any assay, a Chemist's Fire Assay (*The Classes*, Mhizha, Chemist) included. An ounce of gold is worth about 3 GP. It is only the sign, and you know it. Princes don't: Rudolf II knighted Edward Kelley, jailed him, and jailed him again when the gold he promised didn't come. Anyone with power who learns what you can do wants you in a castle too."
     }
    ]
   },
@@ -946,7 +1109,7 @@
     {
      "level": 14,
      "name": "The Teind",
-     "text": "*Every seventh year the Queen of Elfland pays a teind to Hell, and she was afraid it would be Thomas.*\n\nWhen you owe the Hidden a Due, you can choose not to sing your case, and sing the teind onto another instead; you can also do so when the Hidden would take its due from you after a failed check. Choose a creature you can see within 60 feet of yourself that can hear you. It makes a Charisma saving throw against your spell save DC. On a failed save, it pays instead of you: it has the Incapacitated condition until the end of its next turn, and you pay nothing. On a successful save, you pay as usual. You can sing the teind onto another twice, and you regain both uses when you finish a Long Rest."
+     "text": "*Every seventh year the Queen of Elfland pays a teind to Hell, and she was afraid it would be Thomas.*\n\nWhen you owe the Hidden a Due, you can choose not to sing your case, and sing the teind onto another instead; you can also do so when the Hidden would take its due from you after a failed check. Choose a creature you can see within 60 feet of yourself that can hear you. It makes a Charisma saving throw against your spell save DC. On a failed save, it pays instead of you: it has the Incapacitated condition until the end of its next turn, and you pay nothing. On a successful save, the Hidden takes its due from you, as if you had sung your case and failed. You can sing the teind onto another twice, and you regain both uses when you finish a Long Rest."
     },
     {
      "level": 14,

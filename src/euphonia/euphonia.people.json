@@ -1,9 +1,9 @@
 {
  "provenance": {
   "source": "Euphonia.md",
-  "sha256": "025c142fa5df57083bc9af5d0d26c2a6b75bca6cca1d59766b5025bcae2d0381",
-  "tag": "release-2026-12-20e",
-  "commit": "2ed2ca933a5dd47495e8484769d54cb471ef2299",
+  "sha256": "48c3a5f8f031c204a363e39aaf2173519fda9d5da18f0f0ba035376bb42cb6d2",
+  "tag": "release-2026-12-24b",
+  "commit": "d052b50aa89796a29cf1dd48c33987cfef5397e0",
   "exporter": "class-kit/site_export.py",
   "exporter_version": 49,
   "rules": {
@@ -72,7 +72,7 @@
      },
      {
       "name": "Fra Bertrand de Montclar",
-      "text": "A gold-scaled dragonborn knight of the Order of St John, a younger son of the Langue of Provence, holding Candia's breaches in the siege's last full year. After dark he sits with the Venetian sappers in a countermine under the Sant'Andrea bastion, listening for the Ottoman diggers through the rock. In the breach his sword lights like a church window and the men beside him can't be afraid. The Order's wounded must be off the island before the end, and he has no ship to carry them; a crew with a hull, or with its own reason to get something out of Candia before it falls, has his sword.",
+      "text": "A gold-scaled dragonborn knight of the Order of St John, a younger son of the Langue of Provence, holding Candia's breaches in the twenty-first year of the siege. After dark he sits with the Venetian sappers in a countermine under the Sant'Andrea bastion, listening for the Ottoman diggers through the rock. In the breach his sword lights like a church window and the men beside him can't be afraid. He wants the Order's wounded off the island, and he has no ship to carry them; a crew with a hull, or with its own reason to get something out of Candia, has his sword.",
       "at": {
        "name": "Candia",
        "modern": "Iraklio",
@@ -116,7 +116,7 @@
      },
      {
       "name": "Zofia Lipska",
-      "text": "A deputy to the Sejm from the Sandomierz gentry, who has ended one session with a single word of protest and knows what that word is worth. She is a dragonborn of a family that keeps its scales under lace and its dragon on its coat of arms. The king will abdicate in September, and the election that follows is open to every foreign purse: the agents of a French prince, a Neuburg and a Lorrainer have each offered to pay her debts. She lodges at an inn near Warsaw's castle when the Sejm sits, and has taken nobody's money yet. One of the three offers came with a spell on it, and she will hire a party to find out which before she votes. That is a Great Game in the east, run from an inn room.",
+      "text": "A deputy to the Sejm from the Sandomierz gentry, who has ended one session with a single word of protest and knows what that word is worth. She is a dragonborn of a family that keeps its scales under lace and its dragon on its coat of arms. The king means to give up his crown, and an election would be open to every foreign purse: the agents of a French prince, a Neuburg and a Lorrainer have each offered to pay her debts. She lodges at an inn near Warsaw's castle when the Sejm sits, and has taken nobody's money yet. One of the three offers came with a spell on it, and she will hire a party to find out which before she votes. That is a Great Game in the east, run from an inn room.",
       "at": {
        "name": "Warsaw",
        "modern": "Warsaw",
@@ -182,7 +182,7 @@
      },
      {
       "name": "Kit Harrow",
-      "text": "The Sharper: Counsellor (Gamester), 24. Her father, a Cavalier baronet, came home with the king in 1660 and lost the estate at hazard at the Groom Porter's inside two years. Kit learned the game to win it back and found she was better at it than anyone she'd ever met. She has since worked out that the game was crooked, and she knows the four men at that table. She wants the estate back or, failing that, to be owed more than anyone in England. She plays in breeches, does the season like a campaign (Whitehall in the winter, Tunbridge Wells in summer, Paris when London gets too hot) and keeps a pocketbook of every debt anyone owes her. Two earls and a bishop owe her money. Her own debt is to one moneylender in Lombard Street, who is very patient and very frightening.",
+      "text": "The Rook: Counsellor (Gamester), 24. Her father, a Cavalier baronet, came home with the king in 1660 and lost the estate at hazard at the Groom Porter's inside two years. Kit learned the game to win it back and found she was better at it than anyone she'd ever met. She has since worked out that the game was crooked, and she knows the four men at that table. She wants the estate back or, failing that, to be owed more than anyone in England. She plays in breeches, does the season like a campaign (Whitehall in the winter, Tunbridge Wells in summer, Paris when London gets too hot) and keeps a pocketbook of every debt anyone owes her. Two earls and a bishop owe her money. Her own debt is to one moneylender in Lombard Street, who is very patient and very frightening.",
       "at": {
        "name": "London",
        "modern": "London",
@@ -267,6 +267,28 @@
       },
       "place": "Leiden",
       "anchor": "place-europe-leiden"
+     },
+     {
+      "name": "Marguerite Vauquelin",
+      "text": "A court wizard of the House of Gilt, born in Rouen, and one of the three names the house sent Louis XIV when he wanted a new diviner. She was the most ruthless student of her year, and everyone expected the post to be hers, herself most of all. Louis chose somebody else. She believes he could see how badly she wanted it, and she hasn't let anyone see her want anything since. Johan de Witt, who leads the Republic, hired her for what she knows of the French court, and she earns her pay. He hasn't noticed what she does with her evenings. She spends them teaching cards and patience to the Prince of Orange, who is seventeen, a ward of the States and barred by law from his family's old office in Holland. Gilt trains its wizards to guide a monarch. Nobody would give her one, so she means to make one. Lately she has been asking him about Zeeland, where his family still has friends. She is a Wizard (Diviner, *Player's Handbook*) with a level of Courtier, and the Courtier is the part people remember.",
+      "at": {
+       "name": "The Hague",
+       "modern": "The Hague",
+       "country": "Netherlands"
+      },
+      "place": "The Hague",
+      "anchor": "place-europe-the-hague"
+     },
+     {
+      "name": "Anna Verhulst",
+      "text": "She reads the post at Brussels for the Spanish governor, and her title is clerk, because nobody has thought of a better one. Last winter she noticed that the Prince of Orange's letters had grown shorter and had stopped saying what he wanted. Somebody was teaching him. She worked out who from a stationer's bill for playing cards, and she hasn't told the governor. Marguerite Vauquelin (The Hague, above), for her part, cast to see who would stand in her way this year, and saw a woman at a desk, reading. She has no idea what it means. Verhulst could have told her in a minute, and would give a good deal to be able to see it. They haven't met, and Anna has never been to The Hague. Each has begun to wonder what the other would cost.",
+      "at": {
+       "name": "Brussels",
+       "modern": "Brussels",
+       "country": "Belgium"
+      },
+      "place": "Brussels",
+      "anchor": "place-europe-brussels"
      },
      {
       "name": "Piero Neri",
@@ -476,7 +498,7 @@
        "country": "United Kingdom"
       },
       "anchor": "place-europe-london",
-      "text": "Two years after the Great Fire, most of the City inside the walls is ash and surveyors' stakes, and the merchants meet at Gresham College until the Exchange is rebuilt.\n\n**The Sharper and the Wit.** Kit Harrow and Ned Ashcombe, a Gamester and a Courtier who work as a pair and are married, more or less. Both are English and in their twenties, very funny about the English and much better brought up than they let on.",
+      "text": "Two years after the Great Fire, most of the City inside the walls is ash and surveyors' stakes, and the merchants meet at Gresham College until the Exchange is rebuilt.\n\n**The Rook and the Wit.** Kit Harrow and Ned Ashcombe, a Gamester and a Courtier who work as a pair and are married, more or less. Both are English and in their twenties, very funny about the English and much better brought up than they let on.",
       "people": [
        "Kit Harrow",
        "Ned Ashcombe",
@@ -522,6 +544,32 @@
       "text": "Leiden is Holland's cloth town, on the Rhine. Life Here is set in it, and its hooks open with the ice fair.",
       "people": [
        "Neeltje Claesdochter"
+      ]
+     },
+     {
+      "name": "The Hague",
+      "place": {
+       "name": "The Hague",
+       "modern": "The Hague",
+       "country": "Netherlands"
+      },
+      "anchor": "place-europe-the-hague",
+      "text": "The Hague is where the Dutch Republic does its business. The States meet in the Binnenhof, and the ambassadors keep houses within a few streets of it.",
+      "people": [
+       "Marguerite Vauquelin"
+      ]
+     },
+     {
+      "name": "Brussels",
+      "place": {
+       "name": "Brussels",
+       "modern": "Brussels",
+       "country": "Belgium"
+      },
+      "anchor": "place-europe-brussels",
+      "text": "Spain governs what it still has of the Netherlands from the old dukes' palace on the hill. The imperial post has been run from Brussels for a century and a half, so a good many of Europe's letters pass through here.",
+      "people": [
+       "Anna Verhulst"
       ]
      },
      {
@@ -710,7 +758,7 @@
      },
      {
       "name": "Tsitsi",
-      "text": "The go-between at Hoerikwaggo, a Khoekhoe woman of twenty-five raised in the harbor town. When a ship comes in she is on the harbor steps, translating for everyone at once, every word exact except, now and then, one. The town calls her Tsitsi, Shona for mercy; her own name she keeps to herself. What she wants is her people's grazing, cattle and terms kept, whatever flag is in the bay. None of the sides who think they own her really does; she has bought shipwrecked Dutch sailors back from her own people and a Khoekhoe herder out of a Dutch ship's hold, and charged neither side. The San who come down from the mountains to trade ostrich-shell beads and honey deal through her and no one else. In our history the go-between at the Cape was Krotoa, who lost her husband in 1668 and her place the year after.",
+      "text": "The go-between at Hoerikwaggo, a Khoekhoe woman of twenty-five raised in the harbor town. When a ship comes in she is on the harbor steps, translating for everyone at once, every word exact except, now and then, one. The town calls her Tsitsi, Shona for mercy; her own name she keeps to herself. What she wants is her people's grazing, cattle and terms kept, whatever flag is in the bay. None of the sides who think they own her really does; she has bought shipwrecked Dutch sailors back from her own people and a Khoekhoe herder out of a Dutch ship's hold, and charged neither side. The San who come down from the mountains to trade ostrich-shell beads and honey deal through her and no one else. In our history the go-between at the Cape was a Khoekhoe woman named Krotoa.",
       "at": {
        "name": "Hoerikwaggo",
        "modern": "Cape Town",
@@ -1314,6 +1362,28 @@
       "anchor": "place-west-and-central-africa-soyo"
      },
      {
+      "name": "Dona Luzia Nimi",
+      "text": "A widow of Mbwila who holds her house's voice among the electors until her son is grown. She has been asked for it by four men who would be king, and has given each of them dinner. She wants to know which of them would let the villages plant before he went back to war, and doesn't trust any of them to tell her the truth. She'll pay somebody who has eaten in all four camps to say what they saw there.",
+      "at": {
+       "name": "São Salvador",
+       "modern": "Mbanza-Congo",
+       "country": "Angola"
+      },
+      "place": "São Salvador",
+      "anchor": "place-west-and-central-africa-sao-salvador"
+     },
+     {
+      "name": "Mestre Simão Nkanga",
+      "text": "The keeper of the letters: a century and a half of what Kongo's kings wrote to Lisbon and Rome, and what was written back. He teaches forty children in two rooms of the old Jesuit college and keeps the chests in the third. Lately he has a guest there who sleeps by day (Powers and Factions, The Great Courts and Councils, Kongo, Hooks). Each new king has sent for the letters that prove his claim. Simão sends copies, and wants the chests somewhere safe before one of them sends for the originals.",
+      "at": {
+       "name": "São Salvador",
+       "modern": "Mbanza-Congo",
+       "country": "Angola"
+      },
+      "place": "São Salvador",
+      "anchor": "place-west-and-central-africa-sao-salvador"
+     },
+     {
       "name": "Domingos Fernandes",
       "text": "A *pombeiro*, one of the African agents Luanda's merchants send inland with cloth, wine and beads to buy captives at the markets past the Kwanza. He was born enslaved in a Luanda merchant's house and bought himself free with his first caravans. He walks out after the rains with porters of his own and comes back a year later, if he comes back, and he knows every chief, toll and ford between the coast and Kasanje. He is courteous and careful and keeps no illusions about his work: he says the trade would run without him, which is true and no answer. He is raising his daughter as a lady of the town, among people who will never ask how the house was paid for. For a price he will take a party anywhere inland, or tell it which caravans are on the roads. This is the trade's face, and it isn't a governor's.",
       "at": {
@@ -1411,6 +1481,20 @@
        "Ndona Nsimba",
        "Dona Leonor Mvemba",
        "Ndona Mvita"
+      ]
+     },
+     {
+      "name": "São Salvador",
+      "place": {
+       "name": "São Salvador",
+       "modern": "Mbanza-Congo",
+       "country": "Angola"
+      },
+      "anchor": "place-west-and-central-africa-sao-salvador",
+      "text": "Mbanza Kongo stands on a flat-topped mountain ten days' walk from the sea. The Portuguese name is for its cathedral, one of about a dozen churches in the city. It was among the largest cities in this part of Africa before the war. Whole quarters are empty now, and the bells still keep the hours.",
+      "people": [
+       "Dona Luzia Nimi",
+       "Mestre Simão Nkanga"
       ]
      },
      {
@@ -1796,7 +1880,7 @@
      },
      {
       "name": "Gu Wenyuan",
-      "text": "A dragonborn calendar clerk of Yang Guangxian's Astronomical Bureau, who will be out of work the day the shadow falls the Jesuits' way, and who has found a Ming prince's sealing date that doesn't add up. At night he is at the observatory on the city wall, or in a teahouse nearby doing long division on a tea bill with his sleeve pulled down over the scales on his wrist. He wants to prove the arithmetic wrong before anyone burns the records, mostly so someone will know he was right. He is the clerk who opens the Tomb Road (see Hooks), and he may hire the party or climb down beside it.",
+      "text": "A dragonborn calendar clerk of Yang Guangxian's Astronomical Bureau, who will be out of work if the shadow falls the Jesuits' way in December, and who has found a Ming prince's sealing date that doesn't add up. At night he is at the observatory on the city wall, or in a teahouse nearby doing long division on a tea bill with his sleeve pulled down over the scales on his wrist. He wants to prove the arithmetic wrong before anyone burns the records, mostly so someone will know he was right. He is the clerk who opens the Tomb Road (see Hooks), and he may hire the party or climb down beside it.",
       "at": {
        "name": "the observatory",
        "modern": "Beijing",
@@ -1885,7 +1969,7 @@
      },
      {
       "name": "Kichibei",
-      "text": "A tempura seller at the foot of Nihonbashi in Edo, a century before the city takes to the dish, and a fire elemental-blood who has never once burned himself on the oil. His batter came from a Nagasaki cook who learned it in a Portuguese kitchen before the ban. Since spring he has been losing customers to a second stall across the bridge, whose fish is never out of season and whose owner nobody has seen in daylight, and he would very much like to know what is frying there. Every rumor on the Tōkaidō reaches his stall sooner or later.",
+      "text": "A tempura seller at the foot of Nihonbashi in Edo, who can't persuade the city to call it a proper dish, and a fire elemental-blood who has never once burned himself on the oil. His batter came from a Nagasaki cook who learned it in a Portuguese kitchen before the ban. Since spring he has been losing customers to a second stall across the bridge, whose fish is never out of season and whose owner nobody has seen in daylight, and he would very much like to know what is frying there. Every rumor on the Tōkaidō reaches his stall sooner or later.",
       "at": {
        "name": "Edo",
        "modern": "Tokyo",
@@ -1893,6 +1977,28 @@
       },
       "place": "Edo",
       "anchor": "place-east-and-southeast-asia-edo"
+     },
+     {
+      "name": "Kikuya Osen",
+      "text": "A printer's widow of Teramachi who cuts and prints an almanac that hangs on walls all over western Japan. The Bureau sends her the days and she isn't supposed to have a view of them. Peddlers have been telling her for years that the solstice comes early, and she has a drawer of their complaints. She'd like to print one true almanac before she hands over the shop, with nobody's name on it, and she needs the figures brought to her by somebody who can keep quiet.",
+      "at": {
+       "name": "Kyoto",
+       "modern": "Kyoto",
+       "country": "Japan"
+      },
+      "place": "Kyoto",
+      "anchor": "place-east-and-southeast-asia-kyoto"
+     },
+     {
+      "name": "Ashiya Dōgen",
+      "text": "A street diviner who works from a mat by the Gojō bridge without anybody's license, and claims to descend from Ashiya Dōman, the great rival of Abe no Seimei. Both of the Bureau's houses want him: one to license him, and the other to arrest him before the first one can. He is right about as often as they are and charges a tenth as much. For the right person he'll read what the Bureau has been asked not to say, and he wants his mat left where it is.",
+      "at": {
+       "name": "Kyoto",
+       "modern": "Kyoto",
+       "country": "Japan"
+      },
+      "place": "Kyoto",
+      "anchor": "place-east-and-southeast-asia-kyoto"
      },
      {
       "name": "Mori Hikozaemon",
@@ -2084,9 +2190,23 @@
        "country": "Japan"
       },
       "anchor": "place-east-and-southeast-asia-edo",
-      "text": "The shogun's castle stands over the city, and below it Nihonbashi, the bridge every road in Japan is measured from. Edo is still rebuilding from the great fire of 1657.",
+      "text": "The shogun's castle stands over the city, and below it Nihonbashi, the bridge every road in Japan is measured from. Edo was still rebuilding from the great fire of 1657 when a good part of it burned again this February.",
       "people": [
        "Kichibei"
+      ]
+     },
+     {
+      "name": "Kyoto",
+      "place": {
+       "name": "Kyoto",
+       "modern": "Kyoto",
+       "country": "Japan"
+      },
+      "anchor": "place-east-and-southeast-asia-kyoto",
+      "text": "Kyoto is the emperor's city, and the shogun's deputy watches it from beside Nijō Castle. The palace burned in 1661 and has been rebuilt. Emperor Reigen is a boy, and three sovereigns who gave up the throne before him are living in the city, one of them his father, Go-Mizunoo, who still has a good deal to say. The Bureau of Yin and Yang is here, and so are the two houses that contest it (see Powers and Factions, The Great Courts and Councils, The Shogunate).",
+      "people": [
+       "Kikuya Osen",
+       "Ashiya Dōgen"
       ]
      },
      {
@@ -2259,6 +2379,17 @@
       "anchor": "place-the-americas-cusco"
      },
      {
+      "name": "Sisa Palla",
+      "text": "A noblewoman of Hatun Ayllu, the royal house of Pachakuti, who speaks for him at court. ✦ The other houses' kings answer when they are spoken to. Hers has been missing for a century. Every morning she sets food before an empty seat and tells it the news, and when the court asks what Pachakuti thinks, she says that he is considering it. The other houses have begun to smile. She wants him found and brought home from Lima, and will spend her house's whole store of *qompi* on whoever does it.",
+      "at": {
+       "name": "Cusco",
+       "modern": "Cusco",
+       "country": "Peru"
+      },
+      "place": "Cusco",
+      "anchor": "place-the-americas-cusco"
+     },
+     {
       "name": "Willka Mamani",
       "text": "A Kallawaya healer of Charazani with close to a thousand plants in his head, who treats the sick on both sides of the line. He walks the roads with a mule and a woven bag of medicines, stopping wherever someone is sick. Both armies let him through because both need him, and he sells each exactly as much news of the other. He wants the road kept open to healers whoever wins, and has asked both commanders to swear it. A party that walks with him crosses the line as safely as anyone can, and learns a few plants on the way.",
       "at": {
@@ -2336,8 +2467,8 @@
       "anchor": "place-the-americas-mexico-city"
      },
      {
-      "name": "Quasheba",
-      "text": "A free Black woman who keeps a punch house on Thames Street, born on the Gold Coast on a Sunday and named for it in the Akan way. Captains drink at her tables, sell her the Spanish prizes the governor's court won't condemn, and tell her more than they mean to, so she knows which captains are going out and which of them won't come back. She passes the useful part up to the Maroons in the mountains, and charges them nothing for it. What she still lacks is the deed to her house in her own name, where no governor can void it.",
+      "name": "Gabriella Mpanzu",
+      "text": "Captain of a forty-foot sloop, by vote, and the vote can go the other way. She is Kongo, baptized, from a noble house that kept slaves of its own, and she doesn't pretend otherwise. After Mbwila she was sold through Luanda, in a ship running captives to Cartagena against the law. A Port Royal crew took the ship and voted to sell everyone in the hold. They kept her because their surgeon was dead and she could dress a wound. Last summer their captain was shot off Campeche, she got them home, and they voted again.",
       "at": {
        "name": "Port Royal",
        "modern": "Kingston",
@@ -2345,6 +2476,17 @@
       },
       "place": "Port Royal",
       "anchor": "place-the-americas-port-royal"
+     },
+     {
+      "name": "Catalina Biafara",
+      "text": "A healer of the *palenques*. As a girl she carried the basket for Paula de Eguiluz, whom Cartagena's Inquisition condemned as a witch and then let out of its prison to treat the bishop. Catalina took a lesson from that: they will punish you for what you know and send for you at night because you know it, so name your price before you go in. This spring a fever got into the city barracks, and she is the only one who has stopped it. Her price is forty people out of the slave pens, by name. She can't write, so she says the names aloud every night before she sleeps, and she hasn't dropped one. The governor's surgeon thinks she's bargaining.",
+      "at": {
+       "name": "Cartagena",
+       "modern": "Cartagena",
+       "country": "Colombia"
+      },
+      "place": "Cartagena",
+      "anchor": "place-the-americas-cartagena"
      },
      {
       "name": "Aj K'in Kuch",
@@ -2438,7 +2580,8 @@
       "anchor": "place-the-americas-cusco",
       "text": "The Sapa Inca rules from Cusco again, a city laid out as a puma, with the walls of Saqsaywaman for its head.",
       "people": [
-       "Chuqui Ocllo"
+       "Chuqui Ocllo",
+       "Sisa Palla"
       ]
      },
      {
@@ -2536,9 +2679,22 @@
        "country": "Jamaica"
       },
       "anchor": "place-the-americas-port-royal",
-      "text": "Port Royal is Jamaica's harbor town, built on a sand spit, where a governor's commission turns a pirate into a privateer and the taverns outnumber the churches.",
+      "text": "Port Royal is Jamaica's harbor town, built on a sand spit, where a governor's commission turns a pirate into a privateer and the taverns outnumber the churches.\n\n**Quasheba.** A free Black woman who keeps a punch house on Thames Street, born on the Gold Coast on a Sunday and named for it in the Akan way. Captains drink at her tables, sell her the Spanish prizes the governor's court won't condemn, and tell her more than they mean to, so she knows which captains are going out and which of them won't come back. She passes the useful part up to the Maroons in the mountains, and charges them nothing for it. What she still lacks is the deed to her house in her own name, where no governor can void it.",
       "people": [
-       "Quasheba"
+       "Gabriella Mpanzu"
+      ]
+     },
+     {
+      "name": "Cartagena",
+      "place": {
+       "name": "Cartagena",
+       "modern": "Cartagena",
+       "country": "Colombia"
+      },
+      "anchor": "place-the-americas-cartagena",
+      "text": "Cartagena is Spain's walled port on the Main, where the slave ships unload and the Inquisition keeps a house. A few days' walk inland, the *palenques* begin.",
+      "people": [
+       "Catalina Biafara"
       ]
      },
      {
@@ -2682,7 +2838,7 @@
      },
      {
       "name": "Asiga",
-      "text": "A Chamorro *makåhna* in Hagåtña, a healer and speaker to the ancestors, who will watch San Vitores's mission come ashore in June, studying the black-robed men the way she'd study a new plant. Chief Kepuha has welcomed the Jesuits, and she respects Kepuha. She hasn't decided whether to be the priests' best friend or their worst problem, and is in no hurry to decide. Whichever she chooses will shape the mission (see Trouble Brewing).",
+      "text": "A Chamorro *makåhna* in Hagåtña, a healer and speaker to the ancestors, who is waiting for San Vitores's mission, expected in June, and means to study the black-robed men the way she'd study a new plant. Chief Kepuha intends to welcome the Jesuits, and she respects Kepuha. She hasn't decided whether to be the priests' best friend or their worst problem, and is in no hurry to decide. Whichever she chooses will shape the mission (see Trouble Brewing).",
       "at": {
        "name": "Hagåtña",
        "modern": "Agana",
@@ -3205,7 +3361,7 @@
    },
    {
     "name": "Fra Bertrand de Montclar",
-    "line": "A gold-scaled dragonborn knight of the Order of St John, a younger son of the Langue of Provence, holding Candia's breaches in the siege's last full year.",
+    "line": "A gold-scaled dragonborn knight of the Order of St John, a younger son of the Langue of Provence, holding Candia's breaches in the twenty-first year of the siege.",
     "region": "Europe",
     "place": "Candia",
     "anchor": "place-europe-candia",
@@ -3325,7 +3481,7 @@
    },
    {
     "name": "Kit Harrow",
-    "line": "The Sharper: Counsellor (Gamester), 24.",
+    "line": "The Rook: Counsellor (Gamester), 24.",
     "region": "Europe",
     "place": "London",
     "anchor": "place-europe-london",
@@ -3417,6 +3573,30 @@
      "name": "Leiden",
      "modern": "The Hague",
      "country": "Netherlands"
+    }
+   },
+   {
+    "name": "Marguerite Vauquelin",
+    "line": "A court wizard of the House of Gilt, born in Rouen, and one of the three names the house sent Louis XIV when he wanted a new diviner.",
+    "region": "Europe",
+    "place": "The Hague",
+    "anchor": "place-europe-the-hague",
+    "at": {
+     "name": "The Hague",
+     "modern": "The Hague",
+     "country": "Netherlands"
+    }
+   },
+   {
+    "name": "Anna Verhulst",
+    "line": "She reads the post at Brussels for the Spanish governor, and her title is clerk, because nobody has thought of a better one.",
+    "region": "Europe",
+    "place": "Brussels",
+    "anchor": "place-europe-brussels",
+    "at": {
+     "name": "Brussels",
+     "modern": "Brussels",
+     "country": "Belgium"
     }
    },
    {
@@ -4032,6 +4212,30 @@
     }
    },
    {
+    "name": "Dona Luzia Nimi",
+    "line": "A widow of Mbwila who holds her house's voice among the electors until her son is grown.",
+    "region": "West and Central Africa",
+    "place": "São Salvador",
+    "anchor": "place-west-and-central-africa-sao-salvador",
+    "at": {
+     "name": "São Salvador",
+     "modern": "Mbanza-Congo",
+     "country": "Angola"
+    }
+   },
+   {
+    "name": "Mestre Simão Nkanga",
+    "line": "The keeper of the letters: a century and a half of what Kongo's kings wrote to Lisbon and Rome, and what was written back.",
+    "region": "West and Central Africa",
+    "place": "São Salvador",
+    "anchor": "place-west-and-central-africa-sao-salvador",
+    "at": {
+     "name": "São Salvador",
+     "modern": "Mbanza-Congo",
+     "country": "Angola"
+    }
+   },
+   {
     "name": "Domingos Fernandes",
     "line": "A *pombeiro*, one of the African agents Luanda's merchants send inland with cloth, wine and beads to buy captives at the markets past the Kwanza.",
     "region": "West and Central Africa",
@@ -4286,7 +4490,7 @@
    },
    {
     "name": "Gu Wenyuan",
-    "line": "A dragonborn calendar clerk of Yang Guangxian's Astronomical Bureau, who will be out of work the day the shadow falls the Jesuits' way, and who has found a Ming prince's sealing date that doesn't add up.",
+    "line": "A dragonborn calendar clerk of Yang Guangxian's Astronomical Bureau, who will be out of work if the shadow falls the Jesuits' way in December, and who has found a Ming prince's sealing date that doesn't add up.",
     "region": "East and Southeast Asia",
     "place": "Beijing",
     "anchor": "place-east-and-southeast-asia-beijing",
@@ -4383,13 +4587,37 @@
    },
    {
     "name": "Kichibei",
-    "line": "A tempura seller at the foot of Nihonbashi in Edo, a century before the city takes to the dish, and a fire elemental-blood who has never once burned himself on the oil.",
+    "line": "A tempura seller at the foot of Nihonbashi in Edo, who can't persuade the city to call it a proper dish, and a fire elemental-blood who has never once burned himself on the oil.",
     "region": "East and Southeast Asia",
     "place": "Edo",
     "anchor": "place-east-and-southeast-asia-edo",
     "at": {
      "name": "Edo",
      "modern": "Tokyo",
+     "country": "Japan"
+    }
+   },
+   {
+    "name": "Kikuya Osen",
+    "line": "A printer's widow of Teramachi who cuts and prints an almanac that hangs on walls all over western Japan.",
+    "region": "East and Southeast Asia",
+    "place": "Kyoto",
+    "anchor": "place-east-and-southeast-asia-kyoto",
+    "at": {
+     "name": "Kyoto",
+     "modern": "Kyoto",
+     "country": "Japan"
+    }
+   },
+   {
+    "name": "Ashiya Dōgen",
+    "line": "A street diviner who works from a mat by the Gojō bridge without anybody's license, and claims to descend from Ashiya Dōman, the great rival of Abe no Seimei.",
+    "region": "East and Southeast Asia",
+    "place": "Kyoto",
+    "anchor": "place-east-and-southeast-asia-kyoto",
+    "at": {
+     "name": "Kyoto",
+     "modern": "Kyoto",
      "country": "Japan"
     }
    },
@@ -4550,6 +4778,18 @@
     }
    },
    {
+    "name": "Sisa Palla",
+    "line": "A noblewoman of Hatun Ayllu, the royal house of Pachakuti, who speaks for him at court. ✦ The other houses' kings answer when they are spoken to.",
+    "region": "The Americas",
+    "place": "Cusco",
+    "anchor": "place-the-americas-cusco",
+    "at": {
+     "name": "Cusco",
+     "modern": "Cusco",
+     "country": "Peru"
+    }
+   },
+   {
     "name": "Willka Mamani",
     "line": "A Kallawaya healer of Charazani with close to a thousand plants in his head, who treats the sick on both sides of the line.",
     "region": "The Americas",
@@ -4634,8 +4874,8 @@
     }
    },
    {
-    "name": "Quasheba",
-    "line": "A free Black woman who keeps a punch house on Thames Street, born on the Gold Coast on a Sunday and named for it in the Akan way.",
+    "name": "Gabriella Mpanzu",
+    "line": "Captain of a forty-foot sloop, by vote, and the vote can go the other way.",
     "region": "The Americas",
     "place": "Port Royal",
     "anchor": "place-the-americas-port-royal",
@@ -4643,6 +4883,18 @@
      "name": "Port Royal",
      "modern": "Kingston",
      "country": "Jamaica"
+    }
+   },
+   {
+    "name": "Catalina Biafara",
+    "line": "A healer of the *palenques*.",
+    "region": "The Americas",
+    "place": "Cartagena",
+    "anchor": "place-the-americas-cartagena",
+    "at": {
+     "name": "Cartagena",
+     "modern": "Cartagena",
+     "country": "Colombia"
     }
    },
    {
@@ -4779,7 +5031,7 @@
    },
    {
     "name": "Asiga",
-    "line": "A Chamorro *makåhna* in Hagåtña, a healer and speaker to the ancestors, who will watch San Vitores's mission come ashore in June, studying the black-robed men the way she'd study a new plant.",
+    "line": "A Chamorro *makåhna* in Hagåtña, a healer and speaker to the ancestors, who is waiting for San Vitores's mission, expected in June, and means to study the black-robed men the way she'd study a new plant.",
     "region": "Oceania",
     "place": "Guam",
     "anchor": "place-oceania-guam",
@@ -5051,11 +5303,19 @@
     },
     {
      "kind": "paragraph",
-     "text": "**Real people act as history records.** Mariana of Austria, Colbert, the Kangxi Emperor, Aurangzeb, Mukombwe: they're where the record puts them, doing what it says they did, and the party can be in the room. Three rules keep that honest. First, give no real person invented words: describe what they decide, and let the record's own documents speak when you need a voice. Second, know when you've made the setting's call. An act history doesn't record, such as the Archbishop of Toledo leading an escort through Spain's gate, is one. Third, keep the record's shape: the party can delay a confessor's fall, but who was king stays as the record has it unless your table chooses otherwise. A few hooks put a succession in the party's hands (guarding Sengge's tent, say); taking one up is that choice, and from then on your table's history runs its own way. A real person makes a splendid patron, judge or obstacle, and a poor villain."
+     "text": "**Real people act as history records.** Mariana of Austria, Colbert, the Kangxi Emperor, Aurangzeb, Mukombwe: at the Mark they're where the record puts them, having done what it says they did, and the party can be in the room. Three rules keep that honest. First, give no real person invented words: describe what they decide, and let the record's own documents speak when you need a voice. Second, know when you've made the setting's call. An act history doesn't record, such as the Archbishop of Toledo leading an escort through Spain's gate, is one. Third, the record stops at the Mark. Who holds which throne in May 1668 is as the record has it; whether they still hold it in December is up to your table. A real person makes a splendid patron, judge or obstacle, and a poor villain."
     },
     {
      "kind": "paragraph",
-     "text": "**The setting's own people** are the characters the books invent: the four on the covers, Shiri, Gottlieb von Schleich and the pair called the Sharper and the Wit. They stand in the places where a party meets them, in *The World*, The State of the World, and the list below says where. Give each a scene and keep the speeches short. At home a table may play anyone, these included; the reservation in the Contributors and License appendix (*The Developer's Bible*) governs publishing, not play."
+     "text": "**The biggest man in the room.** Some real people are too large to play, and Louis XIV is the largest. Don't play him; play the room. He took the sun for his emblem, and he behaves like it: he stays where he is, and everyone else goes around him. He never hurries, because there is nobody he has to hurry for. Everyone is watching his face, and the talk stops a moment before he comes in. The party's business is with the people around him, who will tell them what he meant. If someone puts a question to him directly, his usual answer is on record, in the Duke of Saint-Simon's memoirs: *Je verrai*, \"I'll see.\" Then he moves on, and the party has a week to find out what he saw. Aurangzeb and the Kangxi Emperor can be run the same way, each with his own court's manners."
+    },
+    {
+     "kind": "paragraph",
+     "text": "He can be moved, once. The story goes that a Gascon officer who had lost an arm in his service asked him for a pension and was told *Je verrai*. If he had said that to his general, the officer answered, he would still have the arm. He got the pension on the spot. A party that wants something from the king should be right, be brief and have paid for it already."
+    },
+    {
+     "kind": "paragraph",
+     "text": "**The setting's own people** are the characters the books invent: the four on the covers, Shiri, Gottlieb von Schleich and the pair called the Rook and the Wit. They stand in the places where a party meets them, in *The World*, The State of the World, and the list below says where. Give each a scene and keep the speeches short. At home a table may play anyone, these included; the reservation in the Contributors and License appendix (*The Developer's Bible*) governs publishing, not play."
     },
     {
      "kind": "list",
@@ -5065,7 +5325,7 @@
       "**Simon Horowitz**, the Kabbalist of Venice's ghetto and the Venice Job's contact, who helps a crew because he dislikes the Ten more than thieves, in Venice.",
       "**Vitus Perennius**, Lanternhall's elf: a teacher, a licensing problem for every church and a reason for a Physician party to exist, at Lanternhall.",
       "**Anselme Lafrenaye**, the Gamester of the French court, a Counsellor's patron, rival or model, at Saint-Germain.",
-      "**Kit Harrow and Ned Ashcombe**, the Sharper and the Wit, a pair written as player characters, in London.",
+      "**Kit Harrow and Ned Ashcombe**, the Rook and the Wit, a pair written as player characters, in London.",
       "**Gottlieb von Schleich**, the envoy to the Diet whom nobody invites, who is at every conversation that matters and is paid by somebody for what he writes down, at Regensburg."
      ]
     }

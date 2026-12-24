@@ -1,9 +1,9 @@
 {
  "provenance": {
   "source": "Euphonia.md",
-  "sha256": "025c142fa5df57083bc9af5d0d26c2a6b75bca6cca1d59766b5025bcae2d0381",
-  "tag": "release-2026-12-20e",
-  "commit": "2ed2ca933a5dd47495e8484769d54cb471ef2299",
+  "sha256": "48c3a5f8f031c204a363e39aaf2173519fda9d5da18f0f0ba035376bb42cb6d2",
+  "tag": "release-2026-12-24b",
+  "commit": "d052b50aa89796a29cf1dd48c33987cfef5397e0",
   "exporter": "class-kit/site_export.py",
   "exporter_version": 49,
   "rules": {
@@ -1744,6 +1744,35 @@
     "text": "A walking stick worn smooth at the grip and notched along its length. You have a +1 bonus to attack and damage rolls made with this magic weapon.\n\n**Trail-Wise.** While you carry the staff, you can't become lost except by magic, and you always know which way is north and the way back to where you finished your last Long Rest, if it's on the same plane.\n\n**Sure Footing.** While you carry the staff, you and up to six creatures traveling with you ignore Difficult Terrain made of natural ground, such as mud, scree, snow or undergrowth, during overland travel.\n\n**Spells.** The staff has 10 charges and regains 1d6 + 4 expended charges daily at dawn. While holding it, you can expend charges to cast one of the following spells from it, using your spell save DC: *Alarm*, *Comprehend Languages*, *Create or Destroy Water*, *Feather Fall*, *Longstrider* or *Purify Food and Drink* (1 charge); *Locate Object* or *Pass without Trace* (2 charges); *Tiny Hut*, *Tongues* or *Water Walk* (3 charges); or *Locate Creature* (4 charges). If you expend the staff's last charge, roll 1d20. On a 1, the staff becomes a nonmagical quarterstaff."
    },
    {
+    "name": "Seed That Never Falls",
+    "kind": "Wondrous Item",
+    "base": null,
+    "magical": true,
+    "rarities": [
+     {
+      "rarity": "Common",
+      "bonus": null,
+      "member": null
+     }
+    ],
+    "attunement": null,
+    "cost": null,
+    "note": null,
+    "place": {
+     "class_name": "Druid",
+     "subclass": "Circle of Branches",
+     "section": "Druid Subclass: Circle of Branches",
+     "book": "Euphonia: The Classes"
+    },
+    "dm": false,
+    "members": [],
+    "pieces": [],
+    "homelands": [],
+    "living": false,
+    "prices": [],
+    "text": "A seed of the great tree you call yours, an acorn or a fig or a ceiba pod, that stays green and won't sprout, however long it's kept. The druids of Branches say it was the first seed they ever caught.\n\nWhile you hold it, a cut flower or a picked fruit you touch stays fresh for a week, and a druid of Branches can use it as a Druidic Focus. Once per Long Rest, a druid of Branches holding it can call seeds with Seeds of the Tree without expending a use of Wild Shape."
+   },
+   {
     "name": "Keeper's Basalt",
     "kind": "Wondrous Item",
     "base": null,
@@ -1773,35 +1802,6 @@
     "living": false,
     "prices": [],
     "text": "A finger-length column of black basalt, six-sided the way Pohnpei's stone grows, and warm in the hand of anyone the stone knows. Each is a piece that split in the quarrying and was never set in the city. A keeper of Nan Madol gives one to a student at the end of the first year of listening. None is ever taken from the walls, and anyone who knows Pohnpei would refuse one that claimed to come from them.\n\nWhile you hold it, you can cast *Elementalism* with it, and when you touch worked stone you know roughly how long ago it was set and whether magic shaped it. An Earth sorcerer's Stone-Reader reads the rest: when it was cut and what is hidden in it. A Circle of Shapers Druid can use it as a Druidic Focus.\n\n*Homeland:* Oceania."
-   },
-   {
-    "name": "Seed That Never Falls",
-    "kind": "Wondrous Item",
-    "base": null,
-    "magical": true,
-    "rarities": [
-     {
-      "rarity": "Common",
-      "bonus": null,
-      "member": null
-     }
-    ],
-    "attunement": null,
-    "cost": null,
-    "note": null,
-    "place": {
-     "class_name": "Druid",
-     "subclass": "Circle of Branches",
-     "section": "Druid Subclass: Circle of Branches",
-     "book": "Euphonia: The Classes"
-    },
-    "dm": false,
-    "members": [],
-    "pieces": [],
-    "homelands": [],
-    "living": false,
-    "prices": [],
-    "text": "A seed of the great tree you call yours, an acorn or a fig or a ceiba pod, that stays green and won't sprout, however long it's kept. The druids of Branches say it was the first seed they ever caught.\n\nWhile you hold it, a cut flower or a picked fruit you touch stays fresh for a week, and a druid of Branches can use it as a Druidic Focus. Once per Long Rest, a druid of Branches holding it can call seeds with Seeds of the Tree without expending a use of Wild Shape."
    },
    {
     "name": "Origin Stones",
@@ -1890,6 +1890,37 @@
     "text": "A letter folded in the old way, sealed with wax that never cracks. What's written inside is addressed to someone very high up, and nobody who has opened it has been able to read it.\n\nOnce per Long Rest, you can break the seal (it reseals at dawn) to call an angel as Call an Angel does, at Rank 2 (the table's level 3–4 row), without expending a spell slot. It counts as your angel for that fight, under Call an Angel's one-angel limit. In addition, a letter you write and seal with the same wax reaches its addressee by the next dawn, wherever on the plane they are, if they're willing to receive it."
    },
    {
+    "name": "Verdigris Pomander",
+    "kind": "Wondrous Item",
+    "base": null,
+    "magical": true,
+    "rarities": [
+     {
+      "rarity": "Uncommon",
+      "bonus": null,
+      "member": null
+     }
+    ],
+    "attunement": {
+     "by": "an Enchanter Wizard"
+    },
+    "cost": null,
+    "note": null,
+    "place": {
+     "class_name": "Wizard",
+     "subclass": "Enchanter",
+     "section": "Wizard Subclass: Enchanter",
+     "book": "Euphonia: The Classes"
+    },
+    "dm": false,
+    "members": [],
+    "pieces": [],
+    "homelands": [],
+    "living": false,
+    "prices": [],
+    "text": "A copper ball the size of a walnut, pierced like lace and green at the seams, made at a Verdigris bench to open on a hinge. Inside is Venus's perfume as Agrippa gives it: musk, ambergris, aloeswood, red roses and red coral. Agrippa also calls for sparrows' brains and pigeons' blood, and the house leaves those out.\n\nWhile you wear it, the number of times you can work a bond increases by 1. In addition, once per Long Rest, when you Lay a bond on a creature within 10 feet of yourself, you can open the pomander, and the creature has Disadvantage on the saving throw. People who meet you while you wear it remember the scent and can't name it."
+   },
+   {
     "name": "Mason's Square and Compasses",
     "kind": "Wondrous Item",
     "base": null,
@@ -1950,6 +1981,68 @@
     "living": false,
     "prices": [],
     "text": "Brass, its plates engraved for a dozen latitudes and a hundred cities, signed on the back by a family that has made them for four generations.\n\nIn your hands, the astrolabe tells the hour by day or night, your latitude, the direction and rough distance of any city engraved on its plates (Mecca is always engraved), and the hours of prayer for the place you stand. Any competent astronomer can do all this with an ordinary one, and a Geomancer does it with a plumb line and a map (The Plumb Line; Squaring the Map). This one does it in the dark, at sea, in a storm and without arithmetic, for anyone.\n\n*Homeland:* India."
+   },
+   {
+    "name": "Red-Lead Inkhorn",
+    "kind": "Wondrous Item",
+    "base": null,
+    "magical": true,
+    "rarities": [
+     {
+      "rarity": "Uncommon",
+      "bonus": null,
+      "member": null
+     }
+    ],
+    "attunement": {
+     "by": "a Necromancer Wizard"
+    },
+    "cost": null,
+    "note": null,
+    "place": {
+     "class_name": "Wizard",
+     "subclass": "Necromancer",
+     "section": "Wizard Subclass: Necromancer",
+     "book": "Euphonia: The Classes"
+    },
+    "dm": false,
+    "members": [],
+    "pieces": [],
+    "homelands": [],
+    "living": false,
+    "prices": [],
+    "text": "A horn inkpot with a pewter lid, holding red ink ground from *minium*, the red lead that gave Saturn's house its name and the scribes the red of their capitals. It never runs dry, and the ink never fades.\n\nWhile you write with it, anything you write can't be scraped, washed out or altered without the change showing plainly to anyone who reads the page. In addition, once per Long Rest, when you enter a creature in your Register with this ink as it dies, each creature you choose for Saturn's Hour has Disadvantage on its saving throw."
+   },
+   {
+    "name": "Vermilion Caduceus",
+    "kind": "Wondrous Item",
+    "base": null,
+    "magical": true,
+    "rarities": [
+     {
+      "rarity": "Uncommon",
+      "bonus": null,
+      "member": null
+     }
+    ],
+    "attunement": {
+     "by": "a Transmuter Wizard"
+    },
+    "cost": null,
+    "note": null,
+    "place": {
+     "class_name": "Wizard",
+     "subclass": "Transmuter",
+     "section": "Wizard Subclass: Transmuter",
+     "book": "Euphonia: The Classes"
+    },
+    "dm": false,
+    "members": [],
+    "pieces": [],
+    "homelands": [],
+    "living": false,
+    "prices": [],
+    "text": "A short herald's wand of black wood, after the wand Mercury carried as the gods' herald, with two serpents wound up it, the whole painted red with vermilion. Vermilion gives one to each of its translators who is sent abroad with an embassy. The wand is an Arcane Focus.\n\nWhile you are attuned to it, the number of times you can work an operation (Dissolution and Congelation) increases by 1, and while you hold it your *Message* has a range of 1 mile. In addition, once per Long Rest, you can touch the wand to a sealed letter and say the name of a language you know. When the letter is opened, it reads in that language to whoever reads it, whatever language it was written in."
    },
    {
     "name": "Mask of Manners",

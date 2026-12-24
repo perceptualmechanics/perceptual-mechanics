@@ -1,9 +1,9 @@
 {
  "provenance": {
   "source": "Euphonia.md",
-  "sha256": "025c142fa5df57083bc9af5d0d26c2a6b75bca6cca1d59766b5025bcae2d0381",
-  "tag": "release-2026-12-20e",
-  "commit": "2ed2ca933a5dd47495e8484769d54cb471ef2299",
+  "sha256": "48c3a5f8f031c204a363e39aaf2173519fda9d5da18f0f0ba035376bb42cb6d2",
+  "tag": "release-2026-12-24b",
+  "commit": "d052b50aa89796a29cf1dd48c33987cfef5397e0",
   "exporter": "class-kit/site_export.py",
   "exporter_version": 49,
   "rules": {
@@ -9092,7 +9092,7 @@
     "name": "Fra Bertrand de Montclar",
     "region": "Europe",
     "class": "Paladin",
-    "line": "A gold-dragonborn Knight of Malta holding the breach at Candia in the siege's last year.",
+    "line": "A gold-dragonborn Knight of Malta holding the breach at Candia in the siege's twenty-first year.",
     "scene": "The mine goes up under the Sant'Andrea bastion at dawn and the breach is full of janissaries before the dust is down. He is in it with the Order's banner behind him, his sword lit like a church window, and the men on either side of him are not afraid, because standing near him they can't be. They hold the breach until noon. In the afternoon the Venetians ask him to hold another one.",
     "play": "You stand where the line has to hold, and everyone near you stands steadier; when the breach fills, your breath goes across it as fire.",
     "class_note": "Keeps an oath so hard it becomes a power.",

@@ -1067,11 +1067,11 @@ export function character(book, state) {
     // Skills it names, each one ("proficiency in the Insight and Medicine
     // skills", "in the Stealth skill"): granted; one already the character's,
     // where the feature says "choose another skill" (from a class's list, if
-    // it names one), is replaced by one of the player's choice.
+    // it names one) or "you gain proficiency in one other skill", is replaced by one of the player's choice.
     const all = f.text.match(/proficiency (?:with [^.]+? and )?in the ([A-Z][\w ]+?(?:,? and [A-Z][\w ]+?)?) skills?\b/);
     if (all && !/\bor\b/.test(all[1])) {
       reads(f);
-      const instead = f.text.match(/choose another (?:tool or )?skill(?: from the (.+?)[’']s skill list)?/);
+      const instead = f.text.match(/(?:choose another (?:tool or )?|you gain proficiency in one other )skill(?: from the (.+?)[’']s skill list)?/);
       for (const sk of list(all[1])) {
         if (!book.skills.some(x => x.name === sk)) throw new Error(`${f.name}: "${sk}" isn't a skill`);
         const k = `${key} instead of ${sk}`;
@@ -1217,8 +1217,11 @@ export function character(book, state) {
     const key = `tools ${f.key ?? `${f.class} ${f.level} ${f.name}`}`, label = f.label ?? `${f.name} (${f.class} ${f.level})`;
     for (const m of f.text.matchAll(/gain proficiency (?:in the [\w ]+? skills? and )?with ([^.;]+?)(?=[.;]| \(if| and in | and you (?:have|always)| and learn| and the master)/g)) {
       if (!/Tools|Kit|Supplies|Utensils|Gaming Sets?|[Ii]nstruments?|\btools?\b/.test(m[1]) || /weapons?\b/.test(m[1])) continue;
+      // "If you already have it, you gain proficiency with one other tool":
+      // what the first one gives way to, read below, never a second gift.
+      if (/If you already have (?:it|them|[^.,]*proficiency), you $/.test(f.text.slice(0, m.index))) continue;
       reads(f);
-      const instead = f.text.match(/choose another (skill or tool|tool from the [\w ]+?[’']s tool list|type of Artisan['’]s Tools|tool)/);
+      const instead = f.text.match(/(?:choose another|you gain proficiency with one other) (skill or tool|tool from the [\w ]+?[’']s tool list|type of Artisan['’]s Tools|tool)/);
       takeTools(toolPhrase(m[1], f.name), key, label, instead ? toolCategory(instead[1].replace(/^skill or /, '')) : null);
     }
   }
@@ -1430,8 +1433,8 @@ export function character(book, state) {
     // The book: the player's spells (each on the list, of a level with
     // slots, the first ones level 1), what features write in, and any a
     // feature lets the player add free ("two Wizard spells from the
-    // Evocation school, each of which must be no higher than level 2", and
-    // one at each new level of slots). Its level 1+ spells are what the class
+    // Evocation school, each of which must be no higher than level 2", or
+    // "of the Conjuration school, each of level 2 or lower", and one at each new level of slots). Its level 1+ spells are what the class
     // prepares from.
     let list = c.rules.spellList;
     const secrets = features.find(f => f.class === c.class && /choose any of your new prepared spells from the (.+?) spell lists/.test(f.text));
@@ -1448,9 +1451,9 @@ export function character(book, state) {
       if (picks.length !== (state.spellbooks?.[c.class] ?? []).length) fail(`spells:${key}`, `A spell in the ${c.class}'s spellbook isn't a ${c.class} spell it has slots for.`);
       else if (picks.length !== free) fail(`spells:${key}`, `The ${c.class}'s spellbook takes ${free} spells of your choice; ${picks.length} are written in.`, picks.length < free);
       else if (picks.filter(sp => sp.level === 1).length < Math.min(start, free)) fail(`spells:${key}`, `The ${c.class}'s spellbook starts with ${start} level 1 spells.`);
-      const extra = features.filter(f => f.class === c.class).map(f => ({ f, m: f.text.match(/Choose (\w+) [\w ]+? spells from the (\w+) school, each of which must be no higher than level (\d), and add them to your spellbook for free/) })).filter(x => x.m).map(({ f, m }) => {
+      const extra = features.filter(f => f.class === c.class).map(f => ({ f, m: f.text.match(/Choose (\w+) [\w ]+? spells (?:from|of) the (\w+) school, each of (?:which must be no higher than level (?<top>\d)|level (?<orLower>\d) or lower), and add them to your spellbook for free/) })).filter(x => x.m).map(({ f, m }) => {
         reads(f);
-        const count = NUMBERS.indexOf(m[1]) + (/whenever you gain access to a new level of spell slots/.test(f.text) ? Math.max(0, entry.highest - +m[3]) : 0);
+        const count = NUMBERS.indexOf(m[1]) + (/whenever you gain access to a new level of spell slots/.test(f.text) ? Math.max(0, entry.highest - +(m.groups.top ?? m.groups.orLower)) : 0);
         const from = c.rules.spellList.filter(sp => sp.school === m[2] && sp.level > 0 && sp.level <= entry.highest);
         const fkey = `book ${c.class} ${f.name}`, got = (state.spellbooks?.[fkey] ?? []).map(n => from.find(sp => sp.name === n)).filter(Boolean);
         if (got.length !== count) fail(`spells:${fkey}`, `${f.name} writes ${count} ${m[2]} spells into the spellbook; ${got.length} are chosen.`, got.length < count);
@@ -2362,7 +2365,7 @@ export function character(book, state) {
     // Advantage on saves by ability, with what for where it says ("on
     // Intelligence, Wisdom, and Charisma saving throws", Gnomish Cunning;
     // "on Constitution saving throws to maintain Concentration").
-    for (const m of x.matchAll(new RegExp(`Advantage on ((?:${ABILITIES.join('|')})(?:,? (?:and |or )?(?:${ABILITIES.join('|')}))*) saving throws( to [^.,;]+)?`, 'g'))) defenses.saveAdvantages.add(`${listed(list(m[1]))} saves${m[2] ?? ''}`);
+    for (const m of x.matchAll(new RegExp(`Advantage on ((?:${ABILITIES.join('|')})(?:,? (?:and |or )?(?:${ABILITIES.join('|')}))*) saving throws(?: that you make)?( to [^.,;]+)?`, 'g'))) defenses.saveAdvantages.add(`${listed(list(m[1]))} saves${m[2] ?? ''}`);
     for (const m of x.matchAll(/Advantage on saving throws against (spells and other magical effects)/g)) defenses.saveAdvantages.add(`saves against ${m[1]}`);
     // A resistance by a choice's table ("a damage type associated with your
     // current land choice in the Circle Spells feature, as shown in the
