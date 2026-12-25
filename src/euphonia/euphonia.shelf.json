@@ -1,0 +1,10 @@
+{
+  "about": "How the site arranges the books on the Books tab, kept by the site: the rows, each with its books in order, and the books linked in words below them, each by the title the export gives it. verify-euphonia holds every published book to one place here.",
+  "rows": [
+    { "name": "Start here", "books": ["A First Look", "The Player's Book", "The Classes", "The Venice Job"] },
+    { "name": "Go deeper", "books": ["The World", "The DM's Book", "Life on the Border", "The Night the Hunt Came"] }
+  ],
+  "below": [
+    { "book": "The Developer's Bible", "line": "For people building on Euphonia." }
+  ]
+}

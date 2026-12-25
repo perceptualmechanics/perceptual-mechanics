@@ -23,6 +23,7 @@ export function euphoniaFiles() {
   const d = Object.fromEntries(FILES.map(f => [f, JSON.parse(read(`src/euphonia/euphonia.${f}.json`))]));
   d.rules = JSON.parse(read('src/euphonia/euphonia.rules.json'));
   d.links = JSON.parse(read('src/euphonia/euphonia.links.json'));
+  d.shelf = JSON.parse(read('src/euphonia/euphonia.shelf.json'));
   d.covers = JSON.parse(read('src/euphonia/euphonia.covers.json'));
   d.release = existsSync(RELEASE) ? JSON.parse(readFileSync(RELEASE, 'utf8')) : null;
   return d;
@@ -285,29 +286,33 @@ export function verifyEuphonia(d = euphoniaData()) {
   for (const b of books) if (!/^[\w-]{20,}$/.test(d.links.drive[b.pdf] ?? '')) fail(`euphonia.links.json: ${b.pdf} has no Drive file`);
   for (const pdf of Object.keys(d.links.drive)) if (!books.some(b => b.pdf === pdf)) fail(`euphonia.links.json: ${pdf} isn't a book as published`);
   for (const m of d.modules.data.modules) if (!/^\d+$/.test(String(d.links.roll20[m.key] ?? ''))) fail(`euphonia.links.json: ${m.title} has no Roll20 game`);
-  // The shelf (euphonia-page.js) shows the books in the export's order, under
-  // their groups, each cover in the theme the book build sets it in: every
-  // book needs a group, a clean line and one of the page's themes, and a
-  // group's books stand together, or the shelf would split it.
+  // The shelf (euphonia-page.js) shows the books where the site puts them
+  // (euphonia.shelf.json), each cover in the theme the book build sets it in:
+  // every book has one place there, a clean line and one of the page's themes.
+  const { rows, below } = d.shelf, shelved = rows.flatMap(r => r.books), placed = [...shelved, ...below.map(b => b.book)];
+  for (const b of books) {
+    const places = placed.filter(t => t === b.title).length;
+    if (places !== 1) fail(`euphonia.shelf.json: ${b.title} has ${places} places on the shelf, not one`);
+  }
+  for (const t of placed) if (!books.some(b => b.title === t)) fail(`euphonia.shelf.json: "${t}" isn't a book as published`);
+  for (const text of [...rows.map(r => r.name), ...below.map(b => b.line)]) { const why = problems(text, d.rules); if (why.length) fail(`euphonia.shelf.json: "${text}" has ${why.join(', ')}`); }
   const themeIds = new Set(JSON.parse(read('src/euphonia/euphonia.themes.json')).themes.map(t => t.id));
   for (const b of books) {
     if (!themeIds.has(b.theme)) fail(`euphonia.modules.json: ${b.title}'s theme "${b.theme}" isn't one of the page's (euphonia.themes.json)`);
-    if (!b.group) fail(`euphonia.modules.json: ${b.title} has no group on the shelf`);
     if (!b.line) fail(`euphonia.modules.json: ${b.title} has no line on the shelf`);
     else { const why = problems(b.line, d.rules); if (why.length) fail(`euphonia.modules.json: ${b.title}'s line has ${why.join(', ')}`); }
   }
-  const runs = books.map(b => b.group).filter((g, i, all) => g !== all[i - 1]);
-  if (new Set(runs).size !== runs.length) fail(`euphonia.modules.json: a group's books don't stand together on the shelf (${runs.join(', ')})`);
-  // Every book on the shelf stands as its cover, with its page count and
+  // Every book on a row stands as its cover, with its page count and
   // size (euphonia.covers.json, scripts/euphonia-covers.mjs): drawn at twice
   // the shelf's cover width, from the PDFs built from the released master.
   // Where the book is on this machine, the numbers are the PDF's own, and the
   // PDF is the one on Drive.
   const covers = d.covers.books, rerun = 'run node scripts/euphonia-covers.mjs';
   if (d.covers.master !== d.release?.sha256) fail(`euphonia.covers.json: the covers are from master ${d.covers.master?.slice(0, 12)}…, not the released ${d.release?.sha256?.slice(0, 12)}…; ${rerun}`);
-  for (const pdf of Object.keys(covers)) if (!books.some(b => b.pdf === pdf)) fail(`euphonia.covers.json: ${pdf} isn't on the shelf; ${rerun}`);
+  const covered = books.filter(b => shelved.includes(b.title));
+  for (const pdf of Object.keys(covers)) if (!covered.some(b => b.pdf === pdf)) fail(`euphonia.covers.json: ${pdf} isn't on a row of the shelf; ${rerun}`);
   const book = d.stamps && (file => bookFile(d.release.commit, file));
-  for (const b of books) {
+  for (const b of covered) {
     const c = covers[b.pdf];
     if (!c) { fail(`euphonia.covers.json: ${b.title} has no cover; ${rerun}`); continue; }
     if (!Number.isInteger(c.pages) || c.pages < 1 || !Number.isInteger(c.bytes) || c.bytes < 1 || !/^[0-9a-f]{64}$/.test(c.sha256 ?? '')) fail(`euphonia.covers.json: ${b.title} has no page count, size or hash`);
@@ -404,7 +409,7 @@ export function verifyEuphonia(d = euphoniaData()) {
     for (const p of problemsFound) log.push(`  ${p}`);
   } else {
     const n = k => d[k].data.length;
-    log.push(`ok: one export (${prov[0].sha256.slice(0, 12)}…, exporter v${prov[0].exporter_version}) under this gate's rules; ${checked} strings clean; ${n('classes')} classes, ${n('subclasses')} subclasses for the SRD's classes, ${d.items.data.items.length} items and ${d.items.data.weapons.length} period weapons, ${people.directory.length} people in ${anchors.length} places, ${d.sheets.data.length} character sheets shown (${d.sheets.withheld.length} waiting), ${n('regions')} regions (draft), ${n('adventures')} games, ${d.characters.data.backgrounds.length} backgrounds, ${wheel.realms.length} places on the Wheel and ${wheel.roads.length} roads; ${books.length} books on the shelf, each with its cover, page count and size${d.stamps ? ', read from the PDFs on Drive' : ''}; the ORC Notice is ${legal.orc_notice_status === 'draft' ? `a draft with ${legal.orc_open_slots.length} open slots` : 'final'}`);
+    log.push(`ok: one export (${prov[0].sha256.slice(0, 12)}…, exporter v${prov[0].exporter_version}) under this gate's rules; ${checked} strings clean; ${n('classes')} classes, ${n('subclasses')} subclasses for the SRD's classes, ${d.items.data.items.length} items and ${d.items.data.weapons.length} period weapons, ${people.directory.length} people in ${anchors.length} places, ${d.sheets.data.length} character sheets shown (${d.sheets.withheld.length} waiting), ${n('regions')} regions (draft), ${n('adventures')} games, ${d.characters.data.backgrounds.length} backgrounds, ${wheel.realms.length} places on the Wheel and ${wheel.roads.length} roads; ${shelved.length} books on the shelf's rows, each with its cover, page count and size${d.stamps ? ', read from the PDFs on Drive' : ''}, and ${below.length} linked below them; the ORC Notice is ${legal.orc_notice_status === 'draft' ? `a draft with ${legal.orc_open_slots.length} open slots` : 'final'}`);
   }
   return { ok: problemsFound.length === 0, failures: problemsFound.length, log, warnings };
 }

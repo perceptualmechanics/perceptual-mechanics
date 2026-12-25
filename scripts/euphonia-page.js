@@ -386,8 +386,8 @@ function bordersNote({ provenance: b, polities, fronts }) {
   return `<p class="note">The states of ${b.year} are Seshat's Cliopatria (<a href="https://github.com/Seshat-Global-History-Databank/cliopatria">release ${esc(b.release)}</a>, <a href="${esc(b.licence)}">CC BY 4.0</a>; ${esc(b.cite)}), cut back from the shore this map draws and simplified as its coasts are. Each region's chapter says which of its states had firm edges and which were zones. A fine line is a firm edge, drawn and argued over. Elsewhere a band of wash runs along the inside of a state's edge, as Dutch colourists coloured boundaries, with no line under it: a people's country, not a surveyor's mark. Changed from the record: ${changes}.</p>
 <p class="note">✦ marks where the book departs from the record, drawn from its chapters: dashed where the book names a firm side, washed where it names a zone, and a dotted ring for a front. ${departs}</p>`;
 }
-// The books, as the export lists them for the shelf: in its order, each in
-// its group, with its one line. Each stands as its cover, its PDF's first
+// The books, on the rows the site gives them (euphonia.shelf.json), each with
+// the export's line for it. Each stands as its cover, its PDF's first
 // page (euphonia.covers.json, drawn by scripts/euphonia-covers.mjs), over the
 // book's page count and size, read from the PDF on Google Drive
 // (euphonia.links.json) that it opens, and, where the site holds the book,
@@ -419,19 +419,18 @@ function cover(b, modules, links, covers) {
 </div>
 </li>`;
 }
-// The shelf, the books tab's panel: the books under their groups' headings.
-function shelf({ books, modules }, links, covers) {
-  const groups = [...new Set(books.map(b => b.group))];
+// The shelf, the books tab's panel: each row's books under its name, then the
+// books linked in words.
+function shelf({ books, modules }, { rows, below }, links, covers) {
+  const titled = title => books.find(b => b.title === title);
   return `<section class="shelf" id="the-books" role="tabpanel" aria-labelledby="tab-books" tabindex="-1" hidden>
-${groups.map(g => {
-    const shelved = books.filter(b => b.group === g);
-    return `<section class="shelf-group" aria-labelledby="shelf-${slug(g)}">
-<h2 id="shelf-${slug(g)}" class="shelf-heading">${esc(g)}</h2>
+${rows.map(r => `<section class="shelf-row" aria-labelledby="shelf-${slug(r.name)}">
+<h2 id="shelf-${slug(r.name)}" class="shelf-heading">${esc(r.name)}</h2>
 <ul class="shelf-books">
-${shelved.map(b => cover(b, modules, links, covers)).join('\n')}
+${r.books.map(t => cover(titled(t), modules, links, covers)).join('\n')}
 </ul>
-</section>`;
-  }).join('\n')}
+</section>`).join('\n')}
+${below.map(({ book, line }) => `<p class="shelf-below"><a href="${drive(links, titled(book).pdf)}">${esc(book)}</a> ${esc(line)}</p>`).join('\n')}
 </section>`;
 }
 // A module's page: what a table needs, as the book says it; its
@@ -560,7 +559,7 @@ export function injectEuphonia(html, d = euphoniaFiles(), world = worldData(), f
     .replace('<!--euphonia-ribbon-bottom-->', bottom)
     .replace('<!--euphonia-tabs-->', tabs())
     .replace('<!--euphonia-map-->', mapStage(d, world, fixtures, calendars, tongues))
-    .replace('<!--euphonia-builder-->', `${builder()}\n${shelf(d.modules.data, d.links, d.covers)}`)
+    .replace('<!--euphonia-builder-->', `${builder()}\n${shelf(d.modules.data, d.shelf, d.links, d.covers)}`)
     .replace('<!--euphonia-reading-->', reading(d.welcome.data))
     .replace('<!--euphonia-colophon-->', colophon(d.welcome.data))
     .replace('<!--euphonia-footer-->', euphoniaFooter(d.legal.data, { folded: true }));

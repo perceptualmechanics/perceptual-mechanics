@@ -4539,3 +4539,11 @@ after the click, the old test fails as CI did and the new one passes.
 - **Two new entries in Powers and Factions,** the Index (why spells have levels) and the ones who leave, and a paragraph for Wizards who aren't Children of the Emerald Tablet.
 - **The borders are unchanged** apart from the master they cite. Three covers were redrawn from the new PDFs.
 - **Pages changed since 0.4.1:** 71 of 898, 67 of them in The World. Tests: 61 unit and 860 browser passed. Accessibility: 230 pages clean.
+
+### 7.15.32 — The books in two rows
+
+**The Books tab is two rows of four.** *Start here* is A First Look, The Player's Book, The Classes and The Venice Job; *Go deeper* is The World, The DM's Book, Life on the Border and The Night the Hunt Came. Below both, a link in words to The Developer's Bible.
+- **Four to a board from 971px, two from 621px, one below that,** in the same order, each row's name above its own four. A browser test measures both sides of each change.
+- **The arrangement is the site's own** (`euphonia.shelf.json`), where it had followed the book's groups. The build fails unless every published book has exactly one place.
+- **The rows stand 2.4rem apart.** The page's own space under a section had been adding 3rem more.
+- Tests: 61 unit and 866 browser passed. Accessibility: 230 pages clean.

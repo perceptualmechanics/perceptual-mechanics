@@ -57,13 +57,6 @@
       "bytes": 6749523,
       "sha256": "783cec93010f2b51c0180c7e9cb00874b707fd82226c2db3c64b51d1077a9a3a",
       "built": "2026-12-24T16:46:12-05:00"
-    },
-    "Euphonia - The Developer's Bible.pdf": {
-      "cover": "euphonia/covers/the-developers-bible-640af24a.avif",
-      "pages": 21,
-      "bytes": 3403838,
-      "sha256": "640af24a0582bb477af8f71ad2a2b49bef8b2567e5bd0c338452e967d9913eb4",
-      "built": "2026-12-24T16:45:47-05:00"
     }
   }
 }

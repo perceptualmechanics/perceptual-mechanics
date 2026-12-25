@@ -1,15 +1,18 @@
 // The books' shelf, the books tab, and nowhere else: not on the Reading.
-// Every book the site publishes is on it, in the export's order under
-// its groups, each as its cover, its PDF's first page, over its page count
-// and size, with its PDF and, where the site holds the book, the part that
-// holds it. The books, their order, groups and themes come from the data
-// (modules.json, links.json, covers.json, themes.json), so a book can't drop
-// off the shelf unnoticed.
+// Every book the site publishes is on it: on its row, in the row's order, as
+// its cover, its PDF's first page, over its page count and size, with its PDF
+// and, where the site holds the book, the part that holds it; or linked in
+// words below the rows. The rows, the books and their themes come from the
+// data (shelf.json, modules.json, links.json, covers.json, themes.json), so a
+// book can't drop off the shelf unnoticed.
 import { describe, test, expect, beforeAll, afterAll } from 'vitest';
 import { open, axe, still, PHONE, DESKTOP } from './page.js';
 import { data, THEMES } from './rules.js';
 
-const { books, modules } = data('modules').data;
+const { books: published, modules } = data('modules').data;
+const { rows, below } = data('shelf');
+const titled = title => published.find(b => b.title === title);
+const books = rows.flatMap(r => r.books).map(titled);   // those on a row, in order
 const links = data('links');
 const covered = data('covers').books;
 const themes = data('themes').themes;
@@ -46,11 +49,12 @@ describe.each([['phone', PHONE], ['desktop', DESKTOP]])('the shelf on a %s', (na
   });
   afterAll(() => close());
 
-  test('every published book, in order, under its group, as its cover in its own theme, with its PDF and where the site holds it', async () => {
-    expect(books).toHaveLength(Object.keys(links.drive).length);
+  test('every published book, in order, on its row or below, as its cover in its own theme, with its PDF and where the site holds it', async () => {
+    expect(books.length + below.length).toBe(Object.keys(links.drive).length);
     expect(await page.$eval('#tab-books', t => t.getAttribute('aria-selected'))).toBe('true');
     expect(await shelved(page, '#the-books')).toEqual(books.map(b => ({ title: b.title, cover: `/${covered[b.pdf].cover}`, paper: paper(b.theme), pdf: drive(b.pdf), held: held(b) })));
-    expect(await page.$$eval('#the-books .shelf-heading', hs => hs.map(h => h.textContent))).toEqual([...new Set(books.map(b => b.group))]);
+    expect(await page.$$eval('#the-books .shelf-row', rs => rs.map(r => ({ name: r.querySelector('.shelf-heading').textContent, books: [...r.querySelectorAll('.book-title')].map(t => t.textContent) })))).toEqual(rows);
+    expect(await page.$$eval('#the-books > :last-child, #the-books .shelf-below', ps => [...new Set(ps)].map(p => ({ says: p.textContent, pdf: p.querySelector('a')?.href })))).toEqual(below.map(b => ({ says: `${b.book} ${b.line}`, pdf: drive(titled(b.book).pdf) })));
   });
 
   // The pages exactly; the size in megabytes to the two figures it's given in.
@@ -98,6 +102,28 @@ describe.each([['phone', PHONE], ['desktop', DESKTOP]])('the shelf on a %s', (na
   test('axe finds no problems', async () => expect(await axe(page, '#the-books')).toEqual([]));
   test('no horizontal scroll', async () => expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth)).toBe(0));
   test('no script errors', () => expect(errors).toEqual([]));
+});
+
+// A row's four stand on one board where they fit, then two and two, then one
+// to a line, always in the row's order and always on the page. The widths are
+// those either side of each change.
+describe('the shelf\'s columns', () => {
+  let page, close;
+  beforeAll(async () => {
+    ({ page, close } = await open('/euphonia/#books', DESKTOP));
+    await shelfShowing(page);
+  });
+  afterAll(() => close());
+
+  test.each([[1440, 4], [971, 4], [970, 2], [621, 2], [620, 1], [320, 1]])('%ipx across: %i to a line', async (width, columns) => {
+    await page.setViewport({ ...DESKTOP, width });
+    const lines = await page.$$eval('#the-books .shelf-books', uls => uls.map(ul => {
+      const at = [...ul.children].map(li => li.getBoundingClientRect()), tops = [...new Set(at.map(r => Math.round(r.top)))];
+      return { across: tops.map(y => at.filter(r => Math.round(r.top) === y).length), ordered: at.every((r, i) => !i || r.top > at[i - 1].top + 1 || r.left > at[i - 1].left) };
+    }));
+    expect(lines).toEqual(rows.map(r => ({ across: Array(r.books.length / columns).fill(columns), ordered: true })));
+    expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth)).toBeLessThanOrEqual(0);
+  });
 });
 
 // The covers held back until the shelf is drawn, then let through: every
