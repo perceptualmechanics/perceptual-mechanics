@@ -81,7 +81,7 @@ const slug = s => s.toLowerCase().replace(/['’]/g, '').replace(/[^a-z0-9]+/g, 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
   const read = name => JSON.parse(readFileSync(new URL(`src/euphonia/euphonia.${name}.json`, ROOT), 'utf8'));
   // The books on the shelf's rows; one linked in words below them has no cover.
-  const rowed = read('shelf').rows.flatMap(r => r.books), books = read('modules').data.books.filter(b => rowed.includes(b.title)), release = read('release');
+  const rowed = read('shelf').rows.flatMap(r => r.books.map(b => b.book)), books = read('modules').data.books.filter(b => rowed.includes(b.title)), release = read('release');
   const stamps = stampsAt(release.commit);
   if (!stamps) throw new Error(`no build-stamps.json at ${release.commit?.slice(0, 12)} in ${BOOK_REPO}; the covers are drawn where the book is (EUPHONIA_REPO)`);
   const book = file => bookFile(release.commit, file);

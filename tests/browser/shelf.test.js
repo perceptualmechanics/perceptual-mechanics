@@ -12,7 +12,7 @@ import { data, THEMES } from './rules.js';
 const { books: published, modules } = data('modules').data;
 const { rows, below } = data('shelf');
 const titled = title => published.find(b => b.title === title);
-const books = rows.flatMap(r => r.books).map(titled);   // those on a row, in order
+const books = rows.flatMap(r => r.books).map(b => titled(b.book));   // those on a row, in order
 const links = data('links');
 const covered = data('covers').books;
 const themes = data('themes').themes;
@@ -53,8 +53,29 @@ describe.each([['phone', PHONE], ['desktop', DESKTOP]])('the shelf on a %s', (na
     expect(books.length + below.length).toBe(Object.keys(links.drive).length);
     expect(await page.$eval('#tab-books', t => t.getAttribute('aria-selected'))).toBe('true');
     expect(await shelved(page, '#the-books')).toEqual(books.map(b => ({ title: b.title, cover: `/${covered[b.pdf].cover}`, paper: paper(b.theme), pdf: drive(b.pdf), held: held(b) })));
-    expect(await page.$$eval('#the-books .shelf-row', rs => rs.map(r => ({ name: r.querySelector('.shelf-heading').textContent, books: [...r.querySelectorAll('.book-title')].map(t => t.textContent) })))).toEqual(rows);
+    expect(await page.$$eval('#the-books .shelf-row', rs => rs.map(r => ({ name: r.querySelector('.shelf-heading').textContent, books: [...r.querySelectorAll('.book-title')].map(t => t.textContent) })))).toEqual(rows.map(r => ({ name: r.name, books: r.books.map(b => b.book) })));
     expect(await page.$$eval('#the-books > :last-child, #the-books .shelf-below', ps => [...new Set(ps)].map(p => ({ says: p.textContent, pdf: p.querySelector('a')?.href })))).toEqual(below.map(b => ({ says: `${b.book} ${b.line}`, pdf: drive(titled(b.book).pdf) })));
+  });
+
+  test('each book says the site\'s line for it, and its link what it opens', async () => {
+    const plain = s => s.replaceAll('*', '');
+    expect(await page.$$eval('#the-books .book-line', ps => ps.map(p => p.textContent))).toEqual(rows.flatMap(r => r.books).map(b => plain(b.line)));
+    const says = h => (h?.startsWith('#module-') ? 'Get the sheets' : { '#contents': 'See it on the globe', '#classes': 'Browse the classes' }[h]);
+    const inside = await page.$$eval('#the-books .book-go a[href^="#"]', as => as.map(a => [a.getAttribute('href'), a.textContent]));
+    expect(inside).toEqual(books.map(held).filter(Boolean).map(h => [h, says(h)]));
+  });
+
+  // The other tabs keep it at their foot; here it leads, and once.
+  test('what Euphonia is leads the shelf, and isn\'t said again below it', async () => {
+    const said = data('welcome').data.opening[0].replaceAll('*', '');
+    expect(await page.$eval('#the-books > :first-child', p => p.textContent)).toBe(`${said} Welcome to Euphonia`);
+    const footSays = () => page.$eval('.colophon', c => c.checkVisibility());
+    expect(await footSays()).toBe(false);
+    await page.click('#tab-builder');
+    await page.waitForFunction(() => document.getElementById('the-books').hidden);
+    expect(await footSays()).toBe(true);
+    await page.click('#tab-books');
+    await shelfShowing(page);
   });
 
   // The pages exactly; the size in megabytes to the two figures it's given in.
@@ -90,13 +111,18 @@ describe.each([['phone', PHONE], ['desktop', DESKTOP]])('the shelf on a %s', (na
     }
   });
 
-  test('a module\'s book opens its page on the globe', async () => {
-    const m = modules[0];
-    await page.click(`#the-books a[href="#module-${m.key}"]`);
-    await page.waitForSelector(`section[data-page="module-${m.key}"]:not([hidden])`, { visible: true });
-    expect(await page.$eval('#tab-map', t => t.getAttribute('aria-selected'))).toBe('true');
-    await page.evaluate(() => { location.hash = 'books'; });
-    await shelfShowing(page);
+  // Each by its own page's title: an address the panel doesn't know would
+  // leave whatever page it showed last.
+  test('each book\'s link opens its page on the globe', async () => {
+    const titles = { '#contents': 'Contents', '#classes': 'The classes', ...Object.fromEntries(modules.map(m => [`#module-${m.key}`, m.title])) };
+    for (const at of books.map(held).filter(Boolean)) {
+      await page.click(`#the-books .book-go a[href="${at}"]`);
+      await page.waitForSelector('#tab-map[aria-selected="true"]');
+      await page.waitForSelector('.map-panel h2', { visible: true });
+      expect([at, await page.$eval('.map-panel h2', h => h.textContent)]).toEqual([at, titles[at]]);
+      await page.evaluate(() => { location.hash = 'books'; });
+      await shelfShowing(page);
+    }
   });
 
   test('axe finds no problems', async () => expect(await axe(page, '#the-books')).toEqual([]));

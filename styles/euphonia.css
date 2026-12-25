@@ -97,7 +97,7 @@ footer.legal h2 {
   font-size: 0.85rem; font-weight: 600; letter-spacing: 0.08em;
   text-transform: uppercase; margin: 1.6rem 0 0.5rem; color: var(--text-muted);
 }
-/* The Licence line folds the notices; it reads as their headings do. */
+/* The License line folds the notices; it reads as their headings do. */
 footer.legal .licence summary {
   width: fit-content; margin-top: 1.6rem; cursor: pointer;
   font-size: 0.85rem; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--text-muted);
@@ -841,6 +841,9 @@ fieldset[data-touched] .b-problem, .b-problem.is-broken { color: var(--signal-te
 .shelf { --book-cover: 13rem; --book-gap: 1.6rem; --row: 4; width: calc(var(--row) * var(--book-cover) + (var(--row) - 1) * var(--book-gap)); max-width: 100%; margin: 0 auto; padding: 0.7rem 0 3rem; display: grid; gap: 2.4rem; }
 .shelf[hidden] { display: none; }
 .shelf:focus { outline: none; }
+.shelf-opening { margin: 0; color: var(--text-soft); }
+/* The shelf opens with what the foot of the other tabs says. */
+main:has(.shelf:not([hidden])) ~ .euphonia-foot .colophon { display: none; }
 .shelf-row { margin: 0; }
 .shelf-heading { margin: 0 0 0.7rem; color: var(--accent); font-size: 0.9rem; font-weight: 400; letter-spacing: 0.07em; font-variant-caps: small-caps; }
 .shelf-books { display: grid; grid-template-columns: repeat(var(--row), var(--book-cover)); gap: 1.8rem var(--book-gap); margin: 0; padding: 0; list-style: none; }

@@ -17,7 +17,7 @@ const esc = s => String(s)
 // The footer every Euphonia page carries, in the page's own text so a reader
 // with scripting off and a crawler both have it: the copyright line, the ORC
 // Notice and the SRD 5.2.1 attribution, all from Appendix E via the export.
-// Under the globe's tabs the notices fold behind a Licence line, a click
+// Under the globe's tabs the notices fold behind a License line, a click
 // away (euphonia.licence.js opens them for an address or a print); a sheet,
 // a page to print, carries them open.
 export function euphoniaFooter(legal, { folded = false } = {}) {
@@ -35,7 +35,7 @@ ${legal.orc_notice_status === 'draft' ? `    <p class="draft">A draft${slots ? `
   <p><a href="/">perceptual mechanics</a> · <a href="/text/">All the writing</a></p>
   <p class="copyright">${esc(legal.copyright)}</p>
 ${folded ? `  <details class="licence">
-  <summary>Licence</summary>
+  <summary>License</summary>
 ${notices}
   </details>` : notices}
 </footer>`;
@@ -137,10 +137,11 @@ ${forBuilders(welcome)}
 
 // What Euphonia is, at the foot of every tab, in the book's first paragraph;
 // the rest of its welcome is the Welcome page's (euphonia.welcome.json).
+const opening = welcome => `${inline(welcome.opening[0])} <a href="#welcome">Welcome to Euphonia</a>`;
 function colophon(welcome) {
   return `<section class="colophon" aria-labelledby="colophon-title">
 <h2 id="colophon-title">What is Euphonia?</h2>
-<p>${inline(welcome.opening[0])} <a href="#welcome">Welcome to Euphonia</a></p>
+<p>${opening(welcome)}</p>
 </section>`;
 }
 
@@ -386,18 +387,18 @@ function bordersNote({ provenance: b, polities, fronts }) {
   return `<p class="note">The states of ${b.year} are Seshat's Cliopatria (<a href="https://github.com/Seshat-Global-History-Databank/cliopatria">release ${esc(b.release)}</a>, <a href="${esc(b.licence)}">CC BY 4.0</a>; ${esc(b.cite)}), cut back from the shore this map draws and simplified as its coasts are. Each region's chapter says which of its states had firm edges and which were zones. A fine line is a firm edge, drawn and argued over. Elsewhere a band of wash runs along the inside of a state's edge, as Dutch colourists coloured boundaries, with no line under it: a people's country, not a surveyor's mark. Changed from the record: ${changes}.</p>
 <p class="note">✦ marks where the book departs from the record, drawn from its chapters: dashed where the book names a firm side, washed where it names a zone, and a dotted ring for a front. ${departs}</p>`;
 }
-// The books, on the rows the site gives them (euphonia.shelf.json), each with
-// the export's line for it. Each stands as its cover, its PDF's first
+// The books, on the rows and with the lines the site gives them
+// (euphonia.shelf.json). Each stands as its cover, its PDF's first
 // page (euphonia.covers.json, drawn by scripts/euphonia-covers.mjs), over the
 // book's page count and size, read from the PDF on Google Drive
 // (euphonia.links.json) that it opens, and, where the site holds the book,
 // the part that holds it: the globe's chapters, the classes, a module's page.
 const drive = (links, pdf) => `https://drive.google.com/file/d/${links.drive[pdf]}/view`;
 const moduleAddress = m => `module-${m.key}`;
-const HELD = { setting: ['#contents', 'Its world on the globe'], classes: ['#classes', 'Its classes'] };
+const HELD = { setting: ['#contents', 'See it on the globe'], classes: ['#classes', 'Browse the classes'] };
 function heldAt(b, modules) {
   const m = modules.find(x => x.pdf === b.pdf);
-  return m ? [`#${moduleAddress(m)}`, 'Its sheets and game'] : HELD[b.key];
+  return m ? [`#${moduleAddress(m)}`, 'Get the sheets'] : HELD[b.key];
 }
 // Sizes as a reader's file browser gives them: decimal megabytes, to two
 // figures.
@@ -406,31 +407,32 @@ const megabytes = bytes => `${Number((bytes / 1e6).toPrecision(2))} MB`;
 // decorative: its link is the PDF's link again, for the eye and the pointer,
 // out of the tab order and the accessibility tree. Its width and height are
 // the image's own, so the shelf keeps its shape while it loads.
-function cover(b, modules, links, covers) {
+function cover(b, line, modules, links, covers) {
   const at = heldAt(b, modules), c = covers.books[b.pdf], pdf = drive(links, b.pdf);
   const { width, height } = avifSize(readFileSync(new URL(`../public/${c.cover}`, import.meta.url)));
   return `<li class="book">
 <a class="book-cover" href="${pdf}" tabindex="-1" aria-hidden="true"><img src="/${esc(c.cover)}" width="${width}" height="${height}" alt="" loading="lazy" decoding="async" data-own-theme="${esc(b.theme)}"></a>
 <div class="book-about">
 <h3 class="book-title">${esc(b.title)}</h3>
-<p class="book-line">${inline(b.line)}</p>
+<p class="book-line">${inline(line)}</p>
 <p class="book-size">${c.pages} pages · ${megabytes(c.bytes)}</p>
 <p class="book-go"><a href="${pdf}">Read the PDF<span class="visually-hidden"> of ${esc(b.title)}</span></a>${at ? `<a href="${at[0]}">${esc(at[1])}</a>` : ''}</p>
 </div>
 </li>`;
 }
-// The shelf, the books tab's panel: each row's books under its name, then the
-// books linked in words.
-function shelf({ books, modules }, { rows, below }, links, covers) {
+// The shelf, the books tab's panel: what Euphonia is, then each row's books
+// under its name, then the books linked in words.
+function shelf({ books, modules }, { rows, below }, links, covers, welcome) {
   const titled = title => books.find(b => b.title === title);
   return `<section class="shelf" id="the-books" role="tabpanel" aria-labelledby="tab-books" tabindex="-1" hidden>
+<p class="shelf-opening">${opening(welcome)}</p>
 ${rows.map(r => `<section class="shelf-row" aria-labelledby="shelf-${slug(r.name)}">
 <h2 id="shelf-${slug(r.name)}" class="shelf-heading">${esc(r.name)}</h2>
 <ul class="shelf-books">
-${r.books.map(t => cover(titled(t), modules, links, covers)).join('\n')}
+${r.books.map(({ book, line }) => cover(titled(book), line, modules, links, covers)).join('\n')}
 </ul>
 </section>`).join('\n')}
-${below.map(({ book, line }) => `<p class="shelf-below"><a href="${drive(links, titled(book).pdf)}">${esc(book)}</a> ${esc(line)}</p>`).join('\n')}
+${below.map(({ book, line }) => `<p class="shelf-below"><a href="${drive(links, titled(book).pdf)}">${esc(book)}</a> ${inline(line)}</p>`).join('\n')}
 </section>`;
 }
 // A module's page: what a table needs, as the book says it; its
@@ -495,7 +497,7 @@ ${bordersNote(bordersData())}
 <p class="note">The sun's place is NOAA's, checked against JPL Horizons; the moon's phases are checked against Espenak's catalogue. ${esc(fixtures.moon.acknowledgment)} The moon is drawn as it looked from north of the tropics; south of them it is mirrored.</p>
 <p class="note">Each date is the one its seat's sundials gave at that moment, and the Hijri day begins at the seat's sunset. The Hijri dates are tabular (the 30-year cycle, from the civil epoch); months begun by sighting the new moon could differ by a day. Which calendar each polity kept: ${cited} (Wikipedia). The Safavids' and the Mughals' are not shown yet: no source in hand says which calendar their governments kept in 1668.</p>
 </section>
-<section class="map-panel-page" data-page="classes" data-title="The classes" hidden>
+<section class="map-panel-page" data-page="classes" data-title="The classes" data-address hidden>
 ${catalog(classes.data.map(c => `<li><span class="t">${esc(c.name)}</span><span class="n">${inline(c.blurb)}</span></li>`))}
 </section>
 <section class="map-panel-page" data-page="games" data-title="Adventures and Hooks" data-address hidden>
@@ -559,7 +561,7 @@ export function injectEuphonia(html, d = euphoniaFiles(), world = worldData(), f
     .replace('<!--euphonia-ribbon-bottom-->', bottom)
     .replace('<!--euphonia-tabs-->', tabs())
     .replace('<!--euphonia-map-->', mapStage(d, world, fixtures, calendars, tongues))
-    .replace('<!--euphonia-builder-->', `${builder()}\n${shelf(d.modules.data, d.shelf, d.links, d.covers)}`)
+    .replace('<!--euphonia-builder-->', `${builder()}\n${shelf(d.modules.data, d.shelf, d.links, d.covers, d.welcome.data)}`)
     .replace('<!--euphonia-reading-->', reading(d.welcome.data))
     .replace('<!--euphonia-colophon-->', colophon(d.welcome.data))
     .replace('<!--euphonia-footer-->', euphoniaFooter(d.legal.data, { folded: true }));

@@ -4547,3 +4547,11 @@ after the click, the old test fails as CI did and the new one passes.
 - **The arrangement is the site's own** (`euphonia.shelf.json`), where it had followed the book's groups. The build fails unless every published book has exactly one place.
 - **The rows stand 2.4rem apart.** The page's own space under a section had been adding 3rem more.
 - Tests: 61 unit and 866 browser passed. Accessibility: 230 pages clean.
+
+### 7.15.33 — The Books tab says what's in the books
+
+**New words for all nine books,** kept by the site (`euphonia.shelf.json`) instead of read from the book's export. What Euphonia is now leads the tab, and leaves its foot there; the other tabs keep it.
+- **"Browse the classes" opens the classes.** The link had opened a bare globe, or whatever page was last beside it, since the shelf was built: the classes' page had no address. A browser test now follows every link from the shelf into the globe.
+- **The links are verbs:** See it on the globe, Browse the classes, Get the sheets.
+- **"Level 3" and "License,"** as the books have them.
+- Tests: 61 unit and 870 browser passed. Accessibility: 230 pages clean.

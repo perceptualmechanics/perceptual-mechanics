@@ -1320,7 +1320,7 @@ export async function initMap(stage) {
   // A link to a region (#europe) opens its chapter; one to a place in it
   // (#place-europe-venice, from the People page), the chapter at that
   // place's fold, open; one to a page of the panel the page marks as having
-  // an address (data-address: #welcome, #contents, #games, a
+  // an address (data-address: #welcome, #contents, #classes, #games, a
   // module's #module-venice), that; one to the People page (#people), or to
   // its Notable People (#notable-people), that.
   const addressed = new Set(pages.filter(p => 'address' in p.dataset).map(pageName));

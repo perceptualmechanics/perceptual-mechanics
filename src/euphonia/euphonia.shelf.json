@@ -1,10 +1,20 @@
 {
-  "about": "How the site arranges the books on the Books tab, kept by the site: the rows, each with its books in order, and the books linked in words below them, each by the title the export gives it. verify-euphonia holds every published book to one place here.",
+  "about": "How the site arranges the books on the Books tab, kept by the site: the rows, each with its books in order, and the books linked in words below them, each by the title the export gives it, with the site's own line for it. verify-euphonia holds every published book to one place here.",
   "rows": [
-    { "name": "Start here", "books": ["A First Look", "The Player's Book", "The Classes", "The Venice Job"] },
-    { "name": "Go deeper", "books": ["The World", "The DM's Book", "Life on the Border", "The Night the Hunt Came"] }
+    { "name": "Start here", "books": [
+      { "book": "A First Look", "line": "The world in brief, three new classes and a new kind of druid to try, and a first evening to play tonight." },
+      { "book": "The Player's Book", "line": "Who you are in 1668: where you come from, what you do for a living and what you've nailed over the door." },
+      { "book": "The Classes", "line": "Six new classes, and new paths for the ones you know. Turn straight to yours." },
+      { "book": "The Venice Job", "line": "Venice has a report it means to sell. You've been paid to see that it doesn't. One session, with five level 3 characters ready to play." }
+    ] },
+    { "name": "Go deeper", "books": [
+      { "book": "The World", "line": "Every court, company and coast: who rules, who prays, who trades and who would like a word with you." },
+      { "book": "The DM's Book", "line": "What's really going on, and how to run it, with a bestiary and seven kinds of campaign." },
+      { "book": "Life on the Border", "line": "Every village knows the rules: iron over the door, salt on the threshold. This is the book of the night the rules aren't enough." },
+      { "book": "The Night the Hunt Came", "line": "The Wild Hunt is coming to a Mutapan market town, and you're in its way. One session, with four level 5 characters ready to play. You'll need *Life on the Border*." }
+    ] }
   ],
   "below": [
-    { "book": "The Developer's Bible", "line": "For people building on Euphonia." }
+    { "book": "The Developer's Bible", "line": "For anyone who wants to build on Euphonia." }
   ]
 }

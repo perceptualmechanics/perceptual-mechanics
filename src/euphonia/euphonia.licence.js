@@ -1,4 +1,4 @@
-// The footer's licences, folded behind their Licence line (euphonia-page.js),
+// The footer's licences, folded behind their License line (euphonia-page.js),
 // open when the address names one of them (the welcome's link to the ORC
 // Notice) and for a print, which carries them in full, then fold again.
 const fold = document.querySelector('footer.legal details.licence');

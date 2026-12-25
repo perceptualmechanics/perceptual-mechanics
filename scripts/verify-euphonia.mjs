@@ -288,19 +288,18 @@ export function verifyEuphonia(d = euphoniaData()) {
   for (const m of d.modules.data.modules) if (!/^\d+$/.test(String(d.links.roll20[m.key] ?? ''))) fail(`euphonia.links.json: ${m.title} has no Roll20 game`);
   // The shelf (euphonia-page.js) shows the books where the site puts them
   // (euphonia.shelf.json), each cover in the theme the book build sets it in:
-  // every book has one place there, a clean line and one of the page's themes.
-  const { rows, below } = d.shelf, shelved = rows.flatMap(r => r.books), placed = [...shelved, ...below.map(b => b.book)];
+  // every book has one place there, with a clean line, and one of the page's themes.
+  const { rows, below } = d.shelf, lined = [...rows.flatMap(r => r.books), ...below], shelved = rows.flatMap(r => r.books.map(b => b.book)), placed = lined.map(b => b.book);
   for (const b of books) {
     const places = placed.filter(t => t === b.title).length;
     if (places !== 1) fail(`euphonia.shelf.json: ${b.title} has ${places} places on the shelf, not one`);
   }
   for (const t of placed) if (!books.some(b => b.title === t)) fail(`euphonia.shelf.json: "${t}" isn't a book as published`);
-  for (const text of [...rows.map(r => r.name), ...below.map(b => b.line)]) { const why = problems(text, d.rules); if (why.length) fail(`euphonia.shelf.json: "${text}" has ${why.join(', ')}`); }
+  for (const b of lined) if (!b.line) fail(`euphonia.shelf.json: ${b.book} has no line`);
+  for (const text of [...rows.map(r => r.name), ...lined.map(b => b.line ?? '')]) { const why = problems(text, d.rules); if (why.length) fail(`euphonia.shelf.json: "${text}" has ${why.join(', ')}`); }
   const themeIds = new Set(JSON.parse(read('src/euphonia/euphonia.themes.json')).themes.map(t => t.id));
   for (const b of books) {
     if (!themeIds.has(b.theme)) fail(`euphonia.modules.json: ${b.title}'s theme "${b.theme}" isn't one of the page's (euphonia.themes.json)`);
-    if (!b.line) fail(`euphonia.modules.json: ${b.title} has no line on the shelf`);
-    else { const why = problems(b.line, d.rules); if (why.length) fail(`euphonia.modules.json: ${b.title}'s line has ${why.join(', ')}`); }
   }
   // Every book on a row stands as its cover, with its page count and
   // size (euphonia.covers.json, scripts/euphonia-covers.mjs): drawn at twice
