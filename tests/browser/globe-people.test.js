@@ -276,6 +276,23 @@ describe.each([['phone', PHONE], ['desktop', DESKTOP]])('the Globe\'s panel on a
       expect(got).toEqual({ shut: true, warned: true, inside: secrets.map(p => p.name), linked: [] });
     });
 
+    // A name the book places that only the DM's text has (the Taymyr) is a
+    // secret: nowhere on the page but in the fold, and not on the globe.
+    test('a name only the DM\'s text has shows nowhere else on the page', async () => {
+      const inText = (n, text) => new RegExp(`(?<!\\p{L})${n.replace(/^the /, '')}(?!\\p{L})`, 'iu').test(text);
+      const secret = regions.flatMap(r => r.names.map(n => n.name).filter(n => !regions.some(x => inText(n, above(x)))));
+      const got = await page.evaluate(() => {
+        const outside = root => { const c = root.cloneNode(true); for (const d of c.querySelectorAll('.map-chapter-dm, script, style')) d.remove(); return c; };
+        const parts = [outside(document.body), ...[...document.querySelectorAll('template')].map(t => outside(t.content))];
+        const said = parts.flatMap(p => [p.textContent, ...[...p.querySelectorAll('*')].flatMap(e => [...e.attributes].map(a => a.value))]).join('\n');
+        const dm = [...document.querySelectorAll('template.map-chapter')].map(t => t.content.querySelector('.map-chapter-dm').textContent).join('\n');
+        return { said, dm };
+      });
+      expect(secret.length).toBeGreaterThan(0);
+      expect(secret.filter(n => !inText(n, got.dm))).toEqual([]);
+      expect(secret.filter(n => inText(n, got.said))).toEqual([]);
+    });
+
     test('a place on the map never opens For the DM', async () => {
       for (const p of europe.places) {
         await pick(p.name);
