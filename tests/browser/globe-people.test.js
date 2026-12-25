@@ -1,5 +1,5 @@
 // The Globe's side panel: the People directory, the region chapters with
-// their place folds, and the links between them. Who lives where, how many
+// their realms' folds, and the links between them. Who lives where, how many
 // folds there are, which sections a chapter has: all read from the data
 // (people.json, regions.json), so these tests follow the book as it grows.
 import { describe, test, expect, beforeAll, afterAll } from 'vitest';
@@ -8,8 +8,10 @@ import { data, THEMES } from './rules.js';
 import { slug } from '../../src/euphonia/euphonia.places.js';
 
 const people = data('people').data.directory;          // everyone, each with a region and a place
-const regions = data('regions').data;                    // the nine chapters, each with sections and place folds
-const FOLDS = regions.flatMap(r => r.folds).length;      // every place fold in the book
+const secrets = data('people').data.regions.flatMap(r => r.secret.map(p => ({ ...p, region: r.region }))); // the people only the DM meets
+const regions = data('regions').data;                    // the nine chapters, each with sections and its realms' folds
+const FOLDS = regions.flatMap(r => r.folds).length;      // every realm's fold in the book
+const above = r => [r.opening, ...r.sections.filter(s => !s.dm).map(s => s.text)].join('\n'); // what a player reads of a chapter
 const at = anchor => people.filter(p => p.anchor === anchor).map(p => p.name); // who lives at a fold
 
 // Where a fold has landed after a link or an address: open (and every fold
@@ -166,7 +168,7 @@ describe.each([['phone', PHONE], ['desktop', DESKTOP]])('the Globe\'s panel on a
   // mention to the middle, and the faces arriving must leave it there.
   describe.each(THEMES)('a mention in %s, its faces arriving late', theme => {
     const europe = regions[0], folded = new Set(europe.folds.map(f => f.name));
-    const chapter = europe.sections.map(s => s.text).join('\n');
+    const chapter = above(europe);
     const named = europe.places.find(p => !folded.has(p.name) && chapter.includes(p.name));
     test(`${named.name} stays at the panel's middle once its faces arrive`, async () => {
       const { page, close } = await open('/euphonia/', size);
@@ -205,8 +207,8 @@ describe.each([['phone', PHONE], ['desktop', DESKTOP]])('the Globe\'s panel on a
   describe('a region chapter and its place list', () => {
     const europe = regions[0];
     const folded = new Set(europe.folds.map(f => f.name));
-    const withFold = europe.folds[0];                                    // a place with a fold of its own
-    const chapter = europe.sections.map(s => s.text).join('\n');
+    const withFold = europe.folds.find(f => f.place);                    // a place that is a realm of its own
+    const chapter = above(europe);
     const named = europe.places.find(p => !folded.has(p.name) && chapter.includes(p.name)); // no fold, but named in the text
     let page, errors, close;
     beforeAll(async () => {
@@ -215,14 +217,15 @@ describe.each([['phone', PHONE], ['desktop', DESKTOP]])('the Globe\'s panel on a
     });
     afterAll(() => close());
 
-    // What a newcomer reads first stands open, before any list: At a Glance
+    // What a newcomer reads first stands open, before any list: the opening
     // and Playing Here. The rest folds, and the places, already on the map,
     // fold last under their count.
-    test('opens on At a Glance and Playing Here, the rest and its places folded', async () => {
+    test('opens on its opening and Playing Here, the rest and its places folded', async () => {
       const got = await page.evaluate(() => {
         const region = document.querySelector('.map-panel-region');
         const placed = region.querySelector('.map-panel-placed');
         return {
+          opening: region.querySelector('.map-panel-content').firstElementChild.matches('p') && region.querySelector('.map-panel-content').textContent.indexOf('The one thing to remember:') < region.querySelector('.map-panel-content').textContent.indexOf('Playing Here'),
           open: [...region.querySelectorAll('.map-panel-content > h3')].map(h => h.textContent),
           folded: region.querySelectorAll('.map-panel-content details.map-chapter-more:not([open])').length,
           placed: { open: placed.open, title: placed.querySelector('summary').textContent, last: placed.compareDocumentPosition(region.querySelector('.map-panel-content')) === Node.DOCUMENT_POSITION_PRECEDING },
@@ -230,12 +233,13 @@ describe.each([['phone', PHONE], ['desktop', DESKTOP]])('the Globe\'s panel on a
         };
       });
       expect(got).toEqual({
-        open: ['At a Glance', 'Playing Here'],
-        folded: europe.sections.length - 2,
+        opening: true,
+        open: ['Playing Here'],
+        folded: europe.sections.length - 1,
         placed: { open: false, title: `Places on the map (${europe.places.length})`, last: true },
         firstList: expect.not.stringMatching(/map-panel-places/),
       });
-      expect(europe.sections.slice(0, 2).map(s => s.heading)).toEqual(['At a Glance', 'Playing Here']);
+      expect(europe.sections[0].heading).toBe('Playing Here');
     });
 
     // The places sit in their fold, which the reader opens first.
@@ -253,6 +257,30 @@ describe.each([['phone', PHONE], ['desktop', DESKTOP]])('the Globe\'s panel on a
     test(`${named.name}, with no fold, goes to where the chapter names it`, async () => {
       await pick(named.name);
       await page.waitForFunction(n => document.activeElement?.matches('mark.map-mention') && document.activeElement.textContent.includes(n), {}, named.name);
+    });
+
+    // What only the DM reads: shut, its warning on the fold, and the people
+    // met there named inside it and nowhere else, with no way to the globe.
+    test('For the DM is shut in every chapter, warning first, its people only inside', async () => {
+      const got = await page.evaluate(names => {
+        const chapters = [...document.querySelectorAll('template.map-chapter')].map(t => t.content);
+        const folds = chapters.map(c => [...c.querySelectorAll('.map-chapter-dm')]);
+        return {
+          shut: folds.every(f => f.length === 1 && !f[0].open && !f[0].nextElementSibling),
+          warned: folds.every(([f]) => /^For the DM Players can read everything above this line\./.test(f.querySelector('summary').textContent)),
+          inside: names.filter(n => folds.some(([f]) => [...f.querySelectorAll(':scope > p > strong')].some(s => s.textContent === `${n}.`))),
+          linked: names.filter(n => chapters.some(c => c.querySelector(`.map-person[data-person="${n}"]`)) || document.querySelector(`.map-panel-people li[data-name="${n}"]`)),
+        };
+      }, secrets.map(p => p.name));
+      expect(secrets.length).toBeGreaterThan(0);
+      expect(got).toEqual({ shut: true, warned: true, inside: secrets.map(p => p.name), linked: [] });
+    });
+
+    test('a place on the map never opens For the DM', async () => {
+      for (const p of europe.places) {
+        await pick(p.name);
+        expect(await page.$eval('.map-panel-content .map-chapter-dm', d => d.open), p.name).toBe(false);
+      }
     });
 
     test('axe finds no problems in the chapter', async () => expect(await axe(page, '.map-panel')).toEqual([]));

@@ -41,14 +41,14 @@ const EARTH_KM = 6371;
 // a region, or cites a source where the book is silent.
 export const CORRECTIONS = [
   { row: 'Kingdom of Portugal', at: { name: 'Muscat', country: 'Oman' }, to: null,
-    region: 'Mutapa and the Indian Ocean', because: ["The Ya'rubi imams took Muscat from the Portuguese"] },
+    region: 'Mutapa and the Indian Ocean', because: ["have flown the imam's flag since 1650"] },
   { row: 'New Netherland', at: { name: 'New York', country: 'United States of America' }, to: 'English Colonial Empire',
-    region: 'The Americas', because: ['The English hold New York (Dutch until 1664)'] },
+    region: 'The Americas', because: ['The English took New York from the Dutch in 1664'] },
   { row: 'Swedish Empire', at: { name: 'Cape Coast', country: 'Ghana' }, to: 'English Colonial Empire',
     region: 'West and Central Africa', because: ['Cape Coast Castle'] },
   // Kochi, Cannanore and Nagapattinam: the gazetteer has only the first, so
   // the book's sentence is taken as it reads, every port south of Goa.
-  { row: 'Portuguese Colonies', within: { country: 'India', southOf: { name: 'Panaji', country: 'India' } }, to: 'Dutch Republic', region: 'India', because: ['The Dutch hold the old Portuguese ports in the south'] },
+  { row: 'Portuguese Colonies', within: { country: 'India', southOf: { name: 'Panaji', country: 'India' } }, to: 'Dutch Republic', region: 'India', because: ['The Dutch hold the old Portuguese ports'] },
   // Dunkirk, England's one part in France, which the gazetteer doesn't have.
   { row: 'Kingdom of England', within: { country: 'France' }, to: 'Kingdom of France',
     source: { title: 'Dunkirk: sold by Charles II to France, 1662', url: 'https://en.wikipedia.org/wiki/Dunkirk' } },
@@ -470,7 +470,7 @@ export function buildBorders(zipPath, geojsonPath) {
 // The ✦ sentence a shape's star opens, whole, from the region's prose: the
 // exporter has checked that it's there once.
 function sentence(region, star) {
-  const text = region.sections.map(s => s.text).join('\n\n'), from = text.indexOf(`✦ ${star}`);
+  const text = [region.opening, ...region.sections.map(s => s.text)].join('\n\n'), from = text.indexOf(`✦ ${star}`);
   if (from < 0) throw new Error(`${region.name}: no "✦ ${star}"`);
   const end = text.slice(from).search(/[.!?](\s|$)/);
   return text.slice(from, from + end + 1);

@@ -545,7 +545,7 @@ export function verifyMapGeometry({ mount = mounting, world = worldData(), fixtu
   if (bp.tolerance_deg !== prov.tolerance_deg) fail(`euphonia.borders.json is simplified at ${bp.tolerance_deg}°, the coasts at ${prov.tolerance_deg}°`);
   if (bp.book !== vendored('regions')().provenance?.sha256) fail('euphonia.borders.json was drawn from another export of the book; run scripts/euphonia-borders.mjs again');
   if (bp.book !== vendored('release')().sha256) fail(`euphonia.borders.json was drawn from master ${bp.book?.slice(0, 12)}…, not the released one euphonia.release.json pins`);
-  const text = name => (regions.find(r => r.name === name)?.sections ?? []).map(sec => sec.text).join('\n');
+  const text = name => { const r = regions.find(x => x.name === name); return r ? [r.opening, ...r.sections.map(sec => sec.text)].join('\n') : ''; };
   const record = (borders.polities ?? []).filter(q => q.kind !== 'departs');
   for (const q of record) {
     if (!/^Q\d+$/.test(q.wikidata ?? '') || !q.label || !q.polys?.length) fail(`euphonia.borders.json: ${q.name} needs a Wikidata id, a name and its polygons`);

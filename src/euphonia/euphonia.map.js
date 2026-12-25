@@ -501,13 +501,15 @@ export async function initMap(stage) {
 
   // Where the chapter names a place, by the book's name or the modern one,
   // accents aside ("Nojpeten" finds "Nojpetén"): marked, scrolled to, and
-  // focused, so reading goes on from there. Where it doesn't, the panel says so.
+  // focused, so reading goes on from there. Where it doesn't, or only the DM's
+  // section does, the panel says so.
   const fold = t => t.normalize('NFD').replace(/[\u0300-\u036f]/g, '');
   function findName(names) {
     for (const name of names) {
       const re = new RegExp(`(?<![\\p{L}])${fold(name).replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}(?![\\p{L}])`, 'u');
       const walker = document.createTreeWalker(panelContent, NodeFilter.SHOW_TEXT);
       for (let node; (node = walker.nextNode());) {
+        if (node.parentElement.closest('.map-chapter-dm')) continue;
         // Folding can shorten the text, so each folded character keeps the
         // index of the one it came from.
         let folded = '';
@@ -547,7 +549,7 @@ export async function initMap(stage) {
     const covered = panelBar.getBoundingClientRect().bottom - el.getBoundingClientRect().top;
     if (covered > 0) panel.scrollTop -= covered;
   }
-  // A place's fold in Places, open, at the panel's top, its name focused.
+  // A realm's fold, open, at the panel's top, its name focused.
   function showFold(fold) {
     for (let d = fold; d; d = d.parentElement.closest('details')) d.open = true;
     requestAnimationFrame(() => {
@@ -555,8 +557,8 @@ export async function initMap(stage) {
       fold.querySelector('summary').focus({ preventScroll: true });
     });
   }
-  // A place with a fold of its own in Places (each fold is named as the
-  // @places line names it) opens there, with its paragraph and its people;
+  // A place that is a realm of its own (Venice: the fold is named as the
+  // @places line names it) opens there, with its text and its people;
   // any other, where the chapter names it. A panel still sliding in goes
   // straight there, so its text arrives still.
   function jumpTo(place, smooth = true) {

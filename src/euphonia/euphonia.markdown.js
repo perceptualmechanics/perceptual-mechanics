@@ -26,7 +26,9 @@ export function blocks(md) {
     if (lines.every(l => l.startsWith('>'))) return `<blockquote>${blocks(lines.map(l => l.replace(/^> ?/, '')).join('\n'))}</blockquote>`;
     if (/^\s*- /.test(lines[0])) return list(lines);
     if (lines.length > 2 && lines.every(l => l.startsWith('|')) && /^\|[\s:|-]+\|$/.test(lines[1])) return table(lines);
-    return `<p>${inline(chunk.replace(/\n/g, ' '))}</p>`;
+    // Two spaces at a line's end break it, as Markdown has it (the chapters'
+    // labeled fields, one to a line); any other line end is a space.
+    return `<p>${chunk.split(/ {2,}\n/).map(l => inline(l.replace(/\n/g, ' '))).join('<br>')}</p>`;
   }).join('\n');
 }
 

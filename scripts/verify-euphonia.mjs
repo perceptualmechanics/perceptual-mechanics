@@ -194,30 +194,39 @@ export function verifyEuphonia(d = euphoniaData()) {
 
   // Each title, ruler or power a chapter places (its @names line) stands in
   // that chapter's text, so its link has somewhere to be; and each people it
-  // letters on the globe (its @peoples line), so the label is the book's.
+  // letters on the globe (its @peoples line), so the label is the book's:
+  // above For the DM, since the globe shows nothing only the DM knows. (A
+  // @names link shows only where the text does, so the DM's text will do.)
   for (const r of d.regions.data) for (const line of ['names', 'peoples']) for (const n of r[line] ?? []) {
-    if (!new RegExp(`(?<![\\p{L}])${n.name.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}(?![\\p{L}])`, 'iu').test(r.sections.map(s => s.text).join('\n'))) fail(`${r.name}: its @${line} line places "${n.name}", which its chapter never names`);
+    if (!new RegExp(`(?<![\\p{L}])${n.name.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}(?![\\p{L}])`, 'iu').test([r.opening, ...r.sections.filter(s => line === 'names' || !s.dm).map(s => s.text)].join('\n'))) fail(`${r.name}: its @${line} line places "${n.name}", which its chapter never names${line === 'peoples' ? ' above For the DM' : ''}`);
   }
 
-  // The people a table meets, each in a place in their region's chapter.
-  // Each chapter has Places, not People, its #### headings its folds, in
-  // order, each fold's anchor once on the page; the directory names each
+  // The people a table meets, each in a realm in their region's chapter.
+  // Each chapter has The Realms, its #### headings its folds, in order, each fold's anchor once on the page; the directory names each
   // person once, in the regions' order, at the fold that holds them, and
   // each holds only directory people; each person's short entry stands in
-  // their fold as the chapter shows it. Notable People is the book's
+  // their fold as the chapter shows it. For the DM closes each chapter, the
+  // one section marked for the DM, opening with its warning; the people met
+  // only there are in no fold and not in the directory. Notable People is the book's
   // guidance: paragraphs and its index.
   const people = d.people.data, regionOrder = d.regions.data.map(r => r.name);
   const anchors = d.regions.data.flatMap(r => r.folds.map(f => f.anchor));
   if (new Set(anchors).size !== anchors.length) fail('euphonia.regions.json: two folds share an anchor');
   for (const r of d.regions.data) {
-    const headings = r.sections.map(sec => sec.heading);
-    if (headings.includes('People') || !headings.includes('Places')) fail(`euphonia.regions.json: ${r.name} has ${headings.includes('People') ? 'a People section' : 'no Places section'}`);
-    const text = r.sections.find(sec => sec.heading === 'Places')?.text ?? '';
+    if (!r.opening) fail(`euphonia.regions.json: ${r.name} has no opening`);
+    const text = r.sections.find(sec => sec.heading === 'The Realms')?.text ?? '';
+    if (!text) fail(`euphonia.regions.json: ${r.name} has no Realms section`);
+    const dm = r.sections.at(-1), secret = people.regions.find(x => x.region === r.name)?.secret ?? [];
+    if (dm.heading !== 'For the DM' || r.sections.filter(sec => sec.dm).length !== 1 || !dm.dm || !/^\*[^*\n]+\*\n\n/.test(dm.text)) fail(`euphonia.regions.json: ${r.name} doesn't close on one For the DM section that opens with its warning`);
+    for (const p of secret) {
+      if (!dm.text.includes(`**${p.name}.** ${p.text}`)) fail(`euphonia.people.json: ${p.name}, whom only the DM meets, isn't as ${r.name}'s For the DM shows them`);
+      if (people.directory.some(x => x.name === p.name) || r.folds.some(f => f.people.includes(p.name))) fail(`euphonia.people.json: ${p.name}, whom only the DM meets, is in the directory or a realm`);
+    }
     const shownFolds = [...text.matchAll(/^#### (.+)$/gm)].map(m => m[1]);
-    if (shownFolds.join('|') !== r.folds.map(f => f.name).join('|')) fail(`euphonia.regions.json: ${r.name}'s Places shows ${shownFolds.join(', ')}, not its folds (${r.folds.map(f => f.name).join(', ')})`);
+    if (shownFolds.join('|') !== r.folds.map(f => f.name).join('|')) fail(`euphonia.regions.json: ${r.name}'s Realms shows ${shownFolds.join(', ')}, not its folds (${r.folds.map(f => f.name).join(', ')})`);
     const parts = text.split(/^#### (.+)$/m);
     for (const f of r.folds) {
-      if (!f.people.length) fail(`euphonia.regions.json: ${r.name}'s ${f.name} holds no one`);
+      if (f.groups.some(g => !g.people.length) || f.groups.flatMap(g => g.people).join('|') !== f.people.join('|')) fail(`euphonia.regions.json: ${r.name}'s ${f.name} has a group with no one in it, or its groups aren't its people`);
       const body = parts[parts.indexOf(f.name) + 1] ?? '';
       for (const name of f.people) {
         const p = people.regions.find(x => x.region === r.name)?.people.find(x => x.name === name);
@@ -242,7 +251,7 @@ export function verifyEuphonia(d = euphoniaData()) {
   const SHEETS = 'public/euphonia/sheets/';
   const unescape = t => t.replace(/&#x([0-9a-f]+);/gi, (_, h) => String.fromCodePoint(parseInt(h, 16))).replace(/&#(\d+);/g, (_, n) => String.fromCodePoint(+n))
     .replace(/&(lt|gt|quot|apos|amp);/g, (_, e) => ({ lt: '<', gt: '>', quot: '"', apos: "'", amp: '&' })[e]);
-  const shown = new Set([...people.directory.map(p => p.name), ...(d.reading?.data.roster ?? []).map(p => p.name)]);
+  const shown = new Set([...people.directory.map(p => p.name), ...people.regions.flatMap(r => r.secret.map(p => p.name)), ...(d.reading?.data.roster ?? []).map(p => p.name)]);
   const files = d.sheetFiles ?? projectFiles(ROOT, SHEETS).filter(f => f.endsWith('.html'));
   const sheetText = d.sheetText ?? (f => read(SHEETS + f));
   for (const sh of d.sheets.data) {

@@ -438,14 +438,16 @@ mark.map-mention:focus { outline: 1px solid var(--accent); outline-offset: 1px; 
 /* The chapter's two actions share a line under its name. */
 .map-panel-actions { display: flex; flex-wrap: wrap; gap: 0.5rem; margin: 0 0 0.4rem; }
 .map-panel-region h3 { font-size: 1rem; margin: 1.2rem 0 0.4rem; color: var(--text-quiet); }
-/* A chapter's later sections fold under their headings, and in Places each
-   place folds the same way under its name. */
+/* A chapter's later sections fold under their headings, and in The Realms
+   each realm folds the same way under its name. */
 :is(.map-chapter-more, .map-chapter-place) { border-top: 1px solid var(--rule-faint); }
 :is(.map-chapter-more, .map-chapter-place) > summary { cursor: pointer; padding: 0.55rem 0; color: var(--text-quiet); }
 :is(.map-chapter-more, .map-chapter-place) > summary :is(h3, h4) { display: inline; margin: 0; }
 :is(.map-chapter-more, .map-chapter-place) > summary:is(:hover, :focus-visible) :is(h3, h4) { color: var(--accent-bright); }
 :is(.map-chapter-more, .map-chapter-place) > summary:focus-visible { outline: 1px solid var(--accent); outline-offset: 2px; }
 :is(.map-chapter-more, .map-chapter-place)[open] > summary { padding-bottom: 0.2rem; }
+.map-chapter-dm > summary em { display: block; font-size: 0.85rem; }
+.map-panel-content h5 { font-size: 0.9rem; margin: 1rem 0 0.3rem; color: var(--text-quiet); }
 .map-panel-placed { border-bottom: 1px solid var(--rule-faint); }
 .map-panel-content blockquote { margin: 0.8rem 0; padding-left: 1rem; border-left: 2px solid var(--line); color: var(--text-quiet); }
 

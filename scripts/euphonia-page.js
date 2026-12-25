@@ -249,28 +249,44 @@ function sheetLink(sheets, name) {
 function personName(name, at) {
   return at ? `<button type="button" class="map-person" data-person="${esc(name)}">${esc(name)}<span class="visually-hidden">, on the globe</span></button>` : esc(name);
 }
-// A region chapter's Places, as the book has them: its intro, then each
-// place (####) as a fold under the anchor the directory links to, holding
-// the place's paragraph and the people met there. A person's short entry
-// opens with their name, which turns the globe to them, and ends with their
-// sheet; the @at line under it is the book's, for the gazetteer, not the
-// reader. A full entry follows its short one as the book's own paragraphs.
+// A region chapter's text with people in it. A person's short entry opens
+// with their name, which turns the globe to them, and ends with their sheet;
+// the @at line under it is the book's, for the gazetteer, not the reader. A
+// full entry follows its short one as the book's own paragraphs. A heading
+// in it is an h5 under a realm's h4 (People to Meet in Paris), and an h4 in
+// the DM's section (Hooks). `named` is each person's name as it shows.
 const AT_LINE = /\n<!-- @at [^\n]*-->$/;
-function chapterPlaces(r, text, sheets, people) {
+function withPeople(text, named, sheets) {
+  return text.trim().split(/\n{2,}/).map(chunk => {
+    const heading = chunk.match(/^(#{4,5}) (.+)$/);
+    if (heading) return `<h${heading[1].length}>${inline(heading[2])}</h${heading[1].length}>`;
+    const lead = chunk.match(/^\*\*(.+?)\.\*\* /);
+    if (!lead || !named.has(lead[1])) return blocks(chunk);
+    const sheet = sheetLink(sheets, lead[1]);
+    return `<p><strong>${named.get(lead[1])}.</strong> ${inline(chunk.slice(lead[0].length).replace(AT_LINE, '').replace(/\n/g, ' '))}${sheet ? ` <span class="sheet-ref">${sheet}</span>` : ''}</p>`;
+  }).join('\n');
+}
+// A chapter's Realms, as the book has them: the intro, then each realm
+// (####) as a fold under the anchor the directory links to, holding its text
+// and the people met there.
+function chapterRealms(r, text, sheets, people) {
   const [intro, ...parts] = text.split(/^#### (.+)$/m);
   const folds = [];
   for (let i = 0; i < parts.length; i += 2) {
     const fold = r.folds.find(f => f.name === parts[i]);
-    if (!fold) throw new Error(`euphonia: ${r.name}'s Places names ${parts[i]}, which isn't one of its folds`);
-    const body = parts[i + 1].trim().split(/\n{2,}/).map(chunk => {
-      const lead = chunk.match(/^\*\*(.+?)\.\*\* /);
-      if (!lead || !fold.people.includes(lead[1])) return blocks(chunk);
-      const sheet = sheetLink(sheets, lead[1]);
-      return `<p><strong>${personName(lead[1], people.get(lead[1]).at)}.</strong> ${inline(chunk.slice(lead[0].length).replace(AT_LINE, '').replace(/\n/g, ' '))}${sheet ? ` <span class="sheet-ref">${sheet}</span>` : ''}</p>`;
-    }).join('\n');
-    folds.push(`<details class="map-chapter-place" id="${esc(fold.anchor)}"><summary><h4>${esc(fold.name)}</h4></summary>\n${body}\n</details>`);
+    if (!fold) throw new Error(`euphonia: ${r.name}'s Realms names ${parts[i]}, which isn't one of its folds`);
+    const named = new Map(fold.people.map(name => [name, personName(name, people.get(name).at)]));
+    folds.push(`<details class="map-chapter-place" id="${esc(fold.anchor)}"><summary><h4>${esc(fold.name)}</h4></summary>\n${withPeople(parts[i + 1], named, sheets)}\n</details>`);
   }
   return `${blocks(intro.trim())}\n${folds.join('\n')}`;
+}
+// What only the DM reads folds shut, its warning on the fold: the section's
+// first line, in italics. The people met there are the secret, so their names
+// are plain: the globe doesn't know them.
+function dmSection(sec, secret, sheets, marks) {
+  const [, warning, rest] = sec.text.match(/^\*([^*\n]+)\*\n\n([^]+)$/) ?? (() => { throw new Error(`euphonia: ${sec.heading} doesn't open with its warning, a line in italics`); })();
+  const named = new Map(secret.map(p => [p.name, esc(p.name)]));
+  return `<details class="map-chapter-more map-chapter-dm"><summary><h3>${esc(sec.heading)}</h3> <em>${inline(warning)}</em></summary>\n${globeLinks(withPeople(rest, named, sheets), marks)}\n</details>`;
 }
 function peoplePage(people, regions, status, sheets) {
   const sheet = name => sheetLink(sheets, name);
@@ -451,9 +467,9 @@ ${catalog(m.pregens.map(p => `<li><span class="t"><a class="sheet-link" href="/e
 </section>`;
 }
 
-// How many of a chapter's sections stand open: At a Glance and Playing Here,
-// the first two in every region's chapter (the globe-people test holds them).
-const OPEN_SECTIONS = 2;
+// How many of a chapter's sections stand open under its opening: Playing
+// Here, the first in every region's chapter (the globe-people test holds it).
+const OPEN_SECTIONS = 1;
 function panelSections({ classes, regions, adventures, hidden, people, sheets, welcome, modules, links }, world, fixtures, calendars, tongues, relief = reliefData()) {
   const cited = Object.values(calendars.sources).map(s => `<a href="${esc(s.url)}">${esc(s.title)}</a>`).join(', ');
   const lakes = world.historic.map(l => `${esc(l.name)} (${esc(l.date)})`).join(', ');
@@ -507,11 +523,13 @@ ${modules.data.modules.map(m => modulePage(m, links)).join('\n')}
 ${peoplePage(people.data, regions.data, regions.status, sheets.data)}
 ${ribbonsPage(tongues)}
 ${regions.data.map(r => `<template class="map-chapter" data-region="${slug(r.name)}">
+${globeLinks(blocks(r.opening), globeMarks(r))}
 ${r.sections.map((sec, i) => {
-    const body = globeLinks(sec.heading === 'Places' ? chapterPlaces(r, sec.text, sheets.data, directory) : blocks(sec.text), globeMarks(r));
-    // A chapter opens on what a newcomer reads first, its first two
-    // sections (At a Glance, with the one thing to remember, and Playing
-    // Here); the rest wait, each under its heading, until the reader opens it.
+    if (sec.dm) return dmSection(sec, people.data.regions.find(x => x.region === r.name).secret, sheets.data, globeMarks(r));
+    const body = globeLinks(sec.heading === 'The Realms' ? chapterRealms(r, sec.text, sheets.data, directory) : blocks(sec.text), globeMarks(r));
+    // A chapter opens on what a newcomer reads first, its opening (with the
+    // one thing to remember) and Playing Here; the rest wait, each under its
+    // heading, until the reader opens it.
     return i >= OPEN_SECTIONS ? `<details class="map-chapter-more"><summary><h3>${esc(sec.heading)}</h3></summary>\n${body}\n</details>` : `<h3>${esc(sec.heading)}</h3>\n${body}`;
   }).join('\n')}
 </template>`).join('\n')}`;
