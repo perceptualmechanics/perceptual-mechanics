@@ -1,11 +1,11 @@
 {
  "provenance": {
   "source": "Euphonia.md",
-  "sha256": "ac8eee78934627bbef7c61264080e51acbb3bbddf780b3d28f86df4bc1ead31b",
-  "tag": "release-2026-12-24c",
-  "commit": "c2047a4a12564e26a2d3e9238c4b0086ac4ac72f",
+  "sha256": "240627bbf75e13de8014d6031b7c3de36f98cebd3bc91c688028c2c95d770fda",
+  "tag": "release-2026-12-25",
+  "commit": "439e6b68d5374d056cf15a3cdc3f6fb654f7ff94",
   "exporter": "class-kit/site_export.py",
-  "exporter_version": 49,
+  "exporter_version": 50,
   "rules": {
    "banned": [
     "eladrin",
@@ -44,7 +44,7 @@
    "name": "Circle of Branches",
    "book": "Euphonia: The Classes",
    "place": "chapter",
-   "lead": "Peoples with a tree at the world's center tell where it reaches: the hall of the honored dead, the garden at the beginning of things, the well where fate is spun. You know where it reaches, and you bring back what grows there. In a fight you spend Wild Shape on the Tree's seeds instead of a beast's shape, and toss them to your friends: water from the Wells for luck, mead from the Hall for courage, fruit from the Garden for healing. Out of a fight the trees talk to you, and later they carry you, and in the end they let you climb.\n\nOnly the Revelator sees the whole shape of the Plenum and walks the Tree end to end. You take only its gifts, the Wells at its roots, the Hall in its branches and the Garden at its green tips: the generous side of the world's wildness. Its howling branches you leave alone.\n\n*From the record:* the World Ash of the Edda, the Maya ceiba that holds up the sky, the *ashvattha* of the Upanishads, the notched birch the Evenki shamans climb.\n\n> **The Circle of Branches at a Glance**\n>\n> **On your turn.** A spell, and a Bonus Action seed for whoever needs it most: luck, courage or healing. Choosing which gift, for whom, and when is the craft. From level 6 you step from tree to tree with a friend beside you.\n>\n> **Off the field.** The trees tell you who passed beneath them, and you feed the party.\n>\n> **To learn:** Light.\n\n**Wild Shape is still yours.** You can take a beast's shape as any druid can. Beast shapes and the Tree's seeds draw on the same uses of Wild Shape.",
+   "lead": "Peoples with a tree at the world's center tell where it reaches: the hall of the honored dead, the garden at the beginning of things, the well where fate is spun. You've been up it, and you bring back what grows there. In a fight you spend Wild Shape on the Tree's seeds and toss them to your friends, water from the Wells for luck, mead from the Hall for courage and fruit from the Garden for healing.\n\nOut of a fight the trees talk to you. They've been standing there for centuries with nobody to tell, so be prepared to listen.\n\n> **The Circle of Branches at a Glance**\n>\n> **On your turn.** Cast a spell, and as a Bonus Action toss a seed to whoever needs it most: luck, courage or healing.\n>\n> **Later on.** From level 6 you step from tree to tree with a friend beside you. At the last you open the Garden around your party, and climb into the branches to rest.\n>\n> **To learn:** Light.\n\n**Wild Shape is still yours.** You can take a beast's shape as any druid can. Beast shapes and the Tree's seeds draw on the same uses of Wild Shape.",
    "features": [
     {
      "level": 3,
@@ -113,7 +113,7 @@
    "name": "Circle of Shapers",
    "book": "Euphonia: The Classes",
    "place": "chapter",
-   "lead": "Other druids take the shapes of beasts. You spend the same Wild Shape to give shapes to the world. In a fight the ground is yours to rearrange: a wall rises where the archers needed a clear shot, a pillar lifts a friend to the high ground, and the earth closes on the brute's ankles. Out of a fight you build, and people remember you for the bridge, the shelter and the room cut into the cliff. Where great works were raised in stone, people tell of builders who seemed to ask the stone rather than cut it, and those who build in stone now, from Europe's masons' lodges to the Inca's *mit'a* crews, count you among them.\n\n*From the record:* the master builders of Nan Madol on Pohnpei, the Inca's masons, Great Zimbabwe and the lodges that vault Europe's cathedrals.\n\n> **The Circle of Shapers at a Glance**\n>\n> **On your turn.** A spell, and a Bonus Action shaping of the field: a wall, grasping ground or a pillar under a friend who wanted the high ground. Timing is the craft: a rampart that rises before the archers loose is a wall; one that rises after is a heap of earth. From level 6 the field keeps moving under your hand: the wall walks forward, the pillar climbs.\n>\n> **Off the field.** You build: the bridge, the shelter, the room cut into the cliff.\n>\n> **To learn:** Moderate.\n\n**Wild Shape is still yours.** You can take a beast's shape as any druid can. Beast shapes and shapings of the land draw on the same uses of Wild Shape.",
+   "lead": "Other druids take the shapes of beasts. You spend the same Wild Shape giving shapes to the world, so that a wall rises where the archers needed a clear shot, a pillar lifts a friend to the high ground and the earth closes on the brute's ankles. The world can be persuaded, if you know it well enough and ask it properly. Asking is a builder's skill, added to the quarrying, the hauling and the fitting, and it replaces none of them.\n\nOut of a fight you build, and you'll be remembered for it: the bridge, the shelter, the room cut into the cliff.\n\n> **The Circle of Shapers at a Glance**\n>\n> **On your turn.** Cast a spell, and as a Bonus Action shape the field with a wall, grasping ground or a pillar under a friend. Watch for the moment, because a rampart that goes up after the archers loose is only a heap of earth.\n>\n> **Later on.** From level 6 the field keeps moving under your hand: the wall walks forward and the pillar climbs. At the last, what you build can stand for good.\n>\n> **To learn:** Moderate.\n\n**Wild Shape is still yours.** You can take a beast's shape as any druid can. Beast shapes and shapings of the land draw on the same uses of Wild Shape.",
    "features": [
     {
      "level": 3,
@@ -182,7 +182,7 @@
    "name": "Allure Origin",
    "book": "Euphonia: The Classes",
    "place": "chapter",
-   "lead": "The Hidden Realm is made of glamour, and glamour has two faces: the shape it wears and the pull it has. An Allure sorcerer carries the pull. Rooms turn toward them, strangers tell them things, and people who meant to leave stay for one more song. The force comes through as wanting, and its damage is Psychic: a Release is a moment someone can't look away from. In a fight an enemy caught in their Release is easier to charm or frighten, and while they hold the room an attacker hesitates to strike them. Off the field they fill a room, and every host in a city wants them at the table. In time it overflows, and then it's the uproar at the ball everyone talks about for a year.\n\nAn Allure sorcerer isn't a Hidden creature: what came through is the realm's pull and carries no piece of it, and the iron over a door means nothing to them. The Hidden can tell the difference, and they are curious.\n\n**The pull and the sorcerer.** Allure doesn't care whether its sorcerer is wise, and your Wisdom score is a cue to how the pull has gone. A sorcerer with high Wisdom tends to become a teacher, a confessor or someone pilgrims walk a long way to sit near. One with low Wisdom tends to be run by it: every room is an audience and every quiet is a threat. The features are the same either way, and the table sees which way yours went.\n\n*From the record:* the Persian *parizad*, \"fairy-born,\" said of a face too fine to be wholly human; the *leannán sí*, the fairy lover of Irish folklore; Christina of Sweden, who gave up a throne in 1654 for a court of her own in Rome.",
+   "lead": "A room turns toward an Allure sorcerer, and keeps turning. Nobody sees it start, and the sorcerer is usually the last to notice. What came through was the pull of the Hidden Realm: it carries no piece of the Hidden, so the iron over a door means nothing to you, but the Hidden can tell the difference, and they are curious. In a fight, whoever your Release catches is easier to charm or frighten, and while you hold the room an attacker hesitates to strike you.\n\nThe pull doesn't choose its sorcerer for wisdom, and your Wisdom score is a cue to how it has gone. The wise ones end up as teachers and confessors, with a following they never asked for. The others give the gazettes a scandal to print for a month.",
    "features": [
     {
      "level": 3,
@@ -227,27 +227,27 @@
     {
      "level": 3,
      "name": "Rapt",
-     "text": "They can't look away. Your Release is a pull. The creature has Disadvantage on the next Wisdom saving throw it makes before the end of your next turn."
+     "text": "They can't look away. Once per turn, yours or anyone's, when you deal damage with a Sorcerer spell (cantrips and your origin's spells included), you can Release. Choose one creature the spell damaged. It takes extra Psychic damage equal to your Release die, and it has Disadvantage on the next Wisdom saving throw it makes before the end of your next turn. This takes no action.\n\nYour Release die is a d4. It becomes a d6 at Sorcerer level 6 and 2d6 at level 8. A Critical Hit doesn't double it, and a successful saving throw against the spell doesn't halve it."
     },
     {
      "level": 3,
      "name": "Adored",
-     "text": "This is your stance (The Plane Coming Through): you hold the room. While adored, the first time on each turn that a creature you can see targets you with an attack roll, it makes a Wisdom saving throw against your Sorcerer spell save DC. On a failed save, it has Disadvantage on the roll: it can't quite bring itself to."
+     "text": "As a Bonus Action, you can hold the room for 1 minute. While you're adored, the first time on each turn that a creature you can see targets you with an attack roll, it makes a Wisdom saving throw against your Sorcerer spell save DC. On a failed save, it has Disadvantage on the roll: it can't quite bring itself to.\n\nThis is your stance. It ends early if you have the Incapacitated condition or you end it (no action required). You can take it a number of times equal to your Proficiency Bonus, and you regain all expended uses when you finish a Long Rest."
     },
     {
      "level": 6,
      "name": "The Center of the Room",
-     "text": "*Also at this level: a d6 Release die (2d6 from Sorcerer level 8).*\n\nYou have Resistance to Psychic damage, and Advantage on saving throws to avoid or end the Charmed condition. While adored, the crowd parts for you: you can move through the space of any other creature, and it isn't Difficult Terrain for you.\n\n**The Guest.** Hosts want you. In any city, word that you're in town brings an invitation within the day to a dinner, a supper or a ball, and a gathering you attend fills."
+     "text": "You have Resistance to Psychic damage, and Advantage on saving throws to avoid or end the Charmed condition. While adored, the crowd parts for you: you can move through the space of any other creature, and it isn't Difficult Terrain for you.\n\n**The Guest.** Hosts want you. In any city, word that you're in town brings an invitation within the day to a dinner, a supper or a ball, and a gathering you attend fills."
     },
     {
      "level": 14,
      "name": "Spectacle",
-     "text": "*Also at this level: Burst.*\n\nWhen it overflows, it's bedlam, and you're the one everybody remembers. Psychic damage from your Sorcerer spells and your Release ignores Resistance.\n\n**Devotees.** When you stay a week in a town, a handful of people there take to following you. They carry messages, keep a lookout and tell you what's said about you, but they won't fight for you. They drift away a week after you leave."
+     "text": "When it overflows, it's bedlam, and you're the one everybody remembers.\n\n**Burst.** As a Bonus Action, you can spend 3 Sorcery Points to let it all out at once. Each creature of your choice in a 20-foot Emanation originating from you makes a Dexterity saving throw against your Sorcerer spell save DC, taking 6d6 Psychic damage on a failed save or half as much on a successful one.\n\nPsychic damage from your Sorcerer spells and your Release ignores Resistance.\n\n**Devotees.** When you stay a week in a town, a handful of people there take to following you. They carry messages, keep a lookout and tell you what's said about you, but they won't fight for you. They drift away a week after you leave."
     },
     {
      "level": 18,
      "name": "Fascination",
-     "text": "The moment nobody can look away from while it happens, and everybody talks about for a year. This is your Detonation (The Plane Coming Through). Once per Long Rest, when you Burst, you can make it a 30-foot Emanation, and each creature that fails its saving throw also has the Incapacitated condition until the start of your next turn: it stops to watch.\n\n**Legend.** Your name travels ahead of you. In any city you come to, people who have never met you have heard of you, and most of what they've heard isn't true."
+     "text": "The moment nobody can look away from while it happens, and everybody talks about for a year. Once per Long Rest, when you Burst, you can make it a 30-foot Emanation, and each creature that fails its saving throw also has the Incapacitated condition until the start of your next turn: it stops to watch.\n\n**Legend.** Your name travels ahead of you. In any city you come to, people who have never met you have heard of you, and most of what they've heard isn't true."
     }
    ]
   },
@@ -256,7 +256,7 @@
    "name": "Earth Origin",
    "book": "Euphonia: The Classes",
    "place": "chapter",
-   "lead": "The plane of earth comes through as weight. An Earth sorcerer's anger makes the floor creak, loose stone answers their hand, and where the earth meets fire it runs molten, which is why their force can burn as well as crush. In a fight they slow whatever they hurt and stand where they choose to stand. Off the field they find ore, read old stone and say when the mountain will move, and every mining company and every town under a smoking peak wants one. It is the steadiest of the seven origins, and the place to start.\n\n*From the record:* Etna, which erupted through much of the 1610s and 1620s; Huaynaputina, 1600; Pele on Hawaiʻi.",
+   "lead": "Earth is the slowest of the planes and the heaviest, and it comes through as weight: when an Earth sorcerer is angry, the boards complain. In a fight you slow whatever you hurt and stand where you choose to stand, and where the earth meets the fire it runs molten, so your force can burn as well as crush. Hardened, you look like a statue that has decided to walk. Doors are a problem. So are bridges.\n\nThis is the steadiest of the seven origins, and the place to start.",
    "features": [
     {
      "level": 3,
@@ -301,27 +301,27 @@
     {
      "level": 3,
      "name": "Bury",
-     "text": "The ground takes hold. Your Release is heavy. The creature's Speed is reduced by 10 feet until the start of your next turn."
+     "text": "The ground takes hold. Once per turn, yours or anyone's, when you deal damage with a Sorcerer spell (cantrips and your origin's spells included), you can Release. Choose one creature the spell damaged. It takes extra Bludgeoning or Fire damage (your choice each time) equal to your Release die, and its Speed is reduced by 10 feet until the start of your next turn. This takes no action.\n\nYour Release die is a d4. It becomes a d6 at Sorcerer level 6 and 2d6 at level 8. A Critical Hit doesn't double it, and a successful saving throw against the spell doesn't halve it."
     },
     {
      "level": 3,
      "name": "Bedrock",
-     "text": "This is your stance (The Plane Coming Through): you harden into the mountain. While hardened, you can't be moved against your will or given the Prone condition, and you have a +1 bonus to AC."
+     "text": "As a Bonus Action, you can harden into the mountain for 1 minute. While you're hardened, you can't be moved against your will or given the Prone condition, and you have a +1 bonus to AC.\n\nThis is your stance. It ends early if you have the Incapacitated condition or you end it (no action required). You can take it a number of times equal to your Proficiency Bonus, and you regain all expended uses when you finish a Long Rest.\n\n> **Your First Fight, at Level 3**\n>\n> Two bandits are coming across a yard at you.\n>\n> - **Round 1:** harden with your Bonus Action, then cast *Fire Bolt* at the first bandit. It hits, so you Release: he takes an extra d4, and his Speed drops by 10 feet.\n> - **Round 2:** do it again. The Release costs nothing. Cast *Spike Growth*, and it can happen on the bandit's own turn as he comes through the spikes."
     },
     {
      "level": 6,
      "name": "Under the Mountain",
-     "text": "*Also at this level: a d6 Release die (2d6 from Sorcerer level 8).*\n\nYou have Tremorsense out to 30 feet and Resistance to Fire damage. While you are hardened, you can burrow through sand, earth and loose stone, leaving no tunnel: you have a Burrow Speed equal to half your Speed.\n\n**Ore-Sense.** By touching the ground for 1 minute, you know whether any metal ore lies within 500 feet of you, which metals and roughly where.\n\n**Asked About the Mountain.** Villages under a mountain that breathes, and miners in any pit, bring you the questions they can't answer. By touching the ground for an hour, you know whether it will move in the coming month (a quake, a slide, a gallery giving way, a mountain waking) and roughly where. People who know what you are act on your word as they would on nobody else's."
+     "text": "You have Tremorsense out to 30 feet and Resistance to Fire damage. While you are hardened, you can burrow through sand, earth and loose stone, leaving no tunnel: you have a Burrow Speed equal to half your Speed.\n\n**Ore-Sense.** By touching the ground for 1 minute, you know whether any metal ore lies within 500 feet of you, which metals and roughly where.\n\n**Asked About the Mountain.** Villages under a mountain that breathes, and miners in any pit, bring you the questions they can't answer. By touching the ground for an hour, you know whether it will move in the coming month (a quake, a slide, a gallery giving way, a mountain waking) and roughly where. People who know what you are act on your word as they would on nobody else's."
     },
     {
      "level": 14,
      "name": "Stone-Reader",
-     "text": "*Also at this level: Burst.*\n\nBy touching worked stone, you know when it was cut and laid, and whether anything is hidden in it or behind it. You know what the last bishop walled up, and you haven't told the chapter."
+     "text": "**Burst.** As a Bonus Action, you can spend 3 Sorcery Points to let it all out at once. Each creature of your choice in a 20-foot Emanation originating from you makes a Dexterity saving throw against your Sorcerer spell save DC, taking 6d6 Bludgeoning or Fire damage (your choice) on a failed save or half as much on a successful one.\n\nBy touching worked stone, you know when it was cut and laid, and whether anything is hidden in it or behind it. You know what the last bishop walled up, and you haven't told the chapter."
     },
     {
      "level": 18,
      "name": "Cataclysm",
-     "text": "The plane of earth, all at once, for a moment. This is your Detonation (The Plane Coming Through). Once per Long Rest, when you Burst, you can make it a 30-foot Emanation, and each creature that fails its saving throw also has its Speed reduced by 30 feet until the start of your next turn and has the Prone condition unless it is Huge or larger.\n\n**Deep Roads.** Underground, you always know the shortest safe way back to the surface, and no cave, mine or tunnel can lose you."
+     "text": "The plane of earth, all at once, for a moment. Once per Long Rest, when you Burst, you can make it a 30-foot Emanation, and each creature that fails its saving throw also has its Speed reduced by 30 feet until the start of your next turn and has the Prone condition unless it is Huge or larger.\n\n**Deep Roads.** Underground, you always know the shortest safe way back to the surface, and no cave, mine or tunnel can lose you."
     }
    ]
   },
@@ -330,7 +330,7 @@
    "name": "Fire Origin",
    "book": "Euphonia: The Classes",
    "place": "chapter",
-   "lead": "When a house catches because its owner had a bad day, there is a Fire sorcerer in it. They aren't arsonists, who need a reason; the fire needs none. The plane of fire comes through as heat that won't wait to be lit, and a creature a Fire sorcerer hurts goes on burning on its own turn, long after the spell is spent. Off the field they light and snuff fires with a touch, work a forge with bare hands and read ash for how a fire began. Smiths hire them, magistrates send for them, and any town that has burned is looking for someone to blame.\n\n*From the record:* the Great Fire of London, 1666, and the French watchmaker hanged for it, who wasn't in the country when it began.",
+   "lead": "When a house catches because its owner had a bad day, there is a Fire sorcerer in it. They aren't arsonists, who need a reason; the fire needs none. A creature you hurt goes on burning on its own turn, long after the spell is spent, and when you wear the fire on purpose you look like a saint in a bad painting or a devil in a good one. Crowds part.",
    "features": [
     {
      "level": 3,
@@ -375,27 +375,27 @@
     {
      "level": 3,
      "name": "Kindle",
-     "text": "It catches like dry thatch. Your Release doesn't hit all at once. When you Release, the creature takes no Release damage then. It is Kindled instead:\n\n1. **Set the burn dice.** Put one Release die beside the creature on the table. This is its burn die (an Inferno, at level 18, sets three).\n2. **Burn.** At the start of each of the creature's turns, you roll its burn dice, and it takes that much Fire damage.\n3. **Burn down.** After each roll, take one burn die away. When the last die is gone, the fire is out.\n\n**One Fire at a Time.** A creature burns with only one Kindle. If you Kindle a creature that is already burning, compare the new burn dice with the dice it has now. If the new Kindle has more, it replaces the old one. If it has the same number or fewer, the creature takes your Release damage at once, as from an ordinary Release, and its fire is unchanged.\n\n**While It Burns.** The creature sheds Bright Light in a 5-foot radius and can't hide. The fire also goes out when the creature, or another creature within 5 feet of it, takes an action to put it out, or when the creature is submerged in water."
+     "text": "It catches like dry thatch. Once per turn, yours or anyone's, when you deal damage with a Sorcerer spell (cantrips and your origin's spells included), you can Release. Choose one creature the spell damaged. It takes no extra damage yet; it is Kindled instead. This takes no action.\n\n1. **Set the burn die.** Put one Release die beside the creature on the table. It's a d4, and becomes a d6 at Sorcerer level 6 and 2d6 at level 8.\n2. **Burn.** At the start of each of the creature's turns, roll its burn dice. It takes that much Fire damage.\n3. **Burn down.** After each roll, take one burn die away. When the last die is gone, the fire is out.\n\n**One Fire at a Time.** A creature burns with only one Kindle. If you Kindle a creature that is already burning, compare the new burn dice with the dice it has now. If the new Kindle has more, it replaces the old one. If it has the same number or fewer, the creature takes Fire damage equal to one Release die at once, and its fire is unchanged. A Critical Hit doesn't double that damage, and a successful saving throw against the spell doesn't halve it.\n\n**While It Burns.** The creature sheds Bright Light in a 5-foot radius and can't hide. The fire also goes out when the creature, or another creature within 5 feet of it, takes an action to put it out, or when the creature is submerged in water."
     },
     {
      "level": 3,
      "name": "Wreathed",
-     "text": "This is your stance (The Plane Coming Through): you wreathe yourself in fire. While wreathed, you shed Bright Light in a 20-foot radius and Dim Light for an additional 20 feet, and a creature that touches you or hits you with a melee attack roll takes Fire damage equal to your Charisma modifier."
+     "text": "As a Bonus Action, you can wreathe yourself in fire for 1 minute. While you're wreathed, you shed Bright Light in a 20-foot radius and Dim Light for an additional 20 feet, and a creature that touches you or hits you with a melee attack roll takes Fire damage equal to your Charisma modifier.\n\nThis is your stance. It ends early if you have the Incapacitated condition or you end it (no action required). You can take it a number of times equal to your Proficiency Bonus, and you regain all expended uses when you finish a Long Rest."
     },
     {
      "level": 6,
      "name": "Burning Bright",
-     "text": "*Also at this level: a d6 Release die (2d6 from Sorcerer level 8).*\n\nYou have Resistance to Fire damage, and Fire damage from your Sorcerer spells and your Kindle ignores Resistance. While you are wreathed, you have a Fly Speed equal to your Speed.\n\n**Forge-Hand.** You can heat metal or glass you hold to working temperature over 10 minutes, and keep it there as long as you hold it. For work with Smith's Tools, Glassblower's Tools, Jeweler's Tools or Cook's Utensils, you count as a forge, a furnace or an oven."
+     "text": "You have Resistance to Fire damage, and Fire damage from your Sorcerer spells and your Kindle ignores Resistance. While you are wreathed, you have a Fly Speed equal to your Speed.\n\n**Forge-Hand.** You can heat metal or glass you hold to working temperature over 10 minutes, and keep it there as long as you hold it. For work with Smith's Tools, Glassblower's Tools, Jeweler's Tools or Cook's Utensils, you count as a forge, a furnace or an oven."
     },
     {
      "level": 14,
      "name": "Wildfire",
-     "text": "*Also at this level: Burst.*\n\nWhen a Kindled creature drops to 0 Hit Points, its fire leaps: one creature of your choice within 15 feet of it becomes Kindled with the burn dice it had left.\n\n**Ash-Reader.** By touching the remains of a fire, you know how long ago it burned (to the hour, if within the last week), what fed it, whether it was set or caught and whether a sorcerer was behind it. Magistrates send for you after a fire. So, more quietly, do the people who set it."
+     "text": "**Burst.** As a Bonus Action, you can spend 3 Sorcery Points to let it all out at once. Each creature of your choice in a 20-foot Emanation originating from you makes a Dexterity saving throw against your Sorcerer spell save DC, taking 6d6 Fire damage on a failed save or half as much on a successful one.\n\nWhen a Kindled creature drops to 0 Hit Points, its fire leaps: one creature of your choice within 15 feet of it becomes Kindled with the burn dice it had left.\n\n**Ash-Reader.** By touching the remains of a fire, you know how long ago it burned (to the hour, if within the last week), what fed it, whether it was set or caught and whether a sorcerer was behind it. Magistrates send for you after a fire. So, more quietly, do the people who set it."
     },
     {
      "level": 18,
      "name": "Inferno",
-     "text": "For a moment, everything near you remembers that it can burn. This is your Detonation (The Plane Coming Through). Once per Long Rest, when you Burst, you can make it a 30-foot Emanation, and each creature that fails its saving throw is also Kindled with three burn dice.\n\n**Candlelight.** As a Bonus Action, you can light or snuff every nonmagical flame you can see at once: a chandelier, a street of lanterns, the candles on an altar."
+     "text": "For a moment, everything near you remembers that it can burn. Once per Long Rest, when you Burst, you can make it a 30-foot Emanation, and each creature that fails its saving throw is also Kindled with three burn dice.\n\n**Candlelight.** As a Bonus Action, you can light or snuff every nonmagical flame you can see at once: a chandelier, a street of lanterns, the candles on an altar."
     }
    ]
   },
@@ -404,7 +404,7 @@
    "name": "Light Origin",
    "book": "Euphonia: The Classes",
    "place": "chapter",
-   "lead": "Light is the origin most often taken for holiness, though the plane of light has no opinion about God and shines as bright through a heretic as through a nun. In a fight a Light sorcerer lights an enemy up for the next blow, dazzles whoever comes close and, in time, steps from one bright place to another. Off the field they read what was scraped from a page and hold a crowd of the devout. That brings them before every faith's oldest question about people who glow.\n\n*From the record:* the church's question, saint, fraud or witch; the mosque's, *karama* or a jinn's trick; Timkat at Gondar; Mirk Monday, 1652.",
+   "lead": "Light is radiant and merciless, and the plane of light has no opinion about God: it shines as bright through a heretic as through a nun. In a fight you light an enemy up for the next blow, dazzle whoever comes close and, in time, step from one bright place to another. Painters who have seen one of you paint their haloes larger afterward. You make a poor liar and a worse thief, since shadows don't fall quite right around you.",
    "features": [
     {
      "level": 3,
@@ -449,27 +449,27 @@
     {
      "level": 3,
      "name": "Illuminate",
-     "text": "Lit from every side at once, a thing has nowhere to keep itself. When you Release, until the start of your next turn the creature sheds Dim Light in a 5-foot radius and can't benefit from the Invisible condition, and the next attack roll against it has Advantage."
+     "text": "Lit from every side at once, a thing has nowhere to keep itself. Once per turn, yours or anyone's, when you deal damage with a Sorcerer spell (cantrips and your origin's spells included), you can Release. Choose one creature the spell damaged. It takes extra Radiant damage equal to your Release die. Until the start of your next turn, it sheds Dim Light in a 5-foot radius and can't benefit from the Invisible condition, and the next attack roll against it has Advantage. This takes no action.\n\nYour Release die is a d4. It becomes a d6 at Sorcerer level 6 and 2d6 at level 8. A Critical Hit doesn't double it, and a successful saving throw against the spell doesn't halve it."
     },
     {
      "level": 3,
      "name": "Blaze",
-     "text": "This is your stance (The Plane Coming Through): your mark blazes. While blazing, you shed Bright Light in a 20-foot radius and Dim Light for an additional 20 feet, and when a creature within 5 feet of you hits you with an attack roll, the glare takes it full in the face: it has Disadvantage on its other attack rolls this turn."
+     "text": "As a Bonus Action, you can let your mark blaze for 1 minute. While you're blazing, you shed Bright Light in a 20-foot radius and Dim Light for an additional 20 feet, and when a creature within 5 feet of you hits you with an attack roll, the glare takes it full in the face: it has Disadvantage on its other attack rolls this turn.\n\nThis is your stance. It ends early if you have the Incapacitated condition or you end it (no action required). You can take it a number of times equal to your Proficiency Bonus, and you regain all expended uses when you finish a Long Rest."
     },
     {
      "level": 6,
      "name": "Nothing Hidden",
-     "text": "*Also at this level: a d6 Release die (2d6 from Sorcerer level 8).*\n\nYou have Resistance to Radiant damage, and you can see creatures and objects that have the Invisible condition within 10 feet of yourself. While blazing, once on each of your turns you can teleport up to 30 feet to an unoccupied space you can see in Bright Light, spending that much movement: you go where the light goes.\n\n**Palimpsest.** By the light of your mark, you can read writing that has been scraped, washed or faded from a page, see a document's watermark and every correction under its ink and tell a new forgery from an old letter."
+     "text": "You have Resistance to Radiant damage, and you can see creatures and objects that have the Invisible condition within 10 feet of yourself. While blazing, once on each of your turns you can teleport up to 30 feet to an unoccupied space you can see in Bright Light, spending that much movement: you go where the light goes.\n\n**Palimpsest.** By the light of your mark, you can read writing that has been scraped, washed or faded from a page, see a document's watermark and every correction under its ink and tell a new forgery from an old letter."
     },
     {
      "level": 14,
      "name": "Searing",
-     "text": "*Also at this level: Burst.*\n\nRadiant damage from your Sorcerer spells ignores Resistance.\n\n**The Halo.** When you let your mark shed Bright Light, the devout of any faith who see it take you for something holy until you give them reason not to. While the light lasts, you have Advantage on Charisma (Persuasion) checks to calm, sway or be believed by a crowd. Word of it reaches the nearest bishop, mufti, rabbi or temple priest within the week, and each will want a word."
+     "text": "**Burst.** As a Bonus Action, you can spend 3 Sorcery Points to let it all out at once. Each creature of your choice in a 20-foot Emanation originating from you makes a Dexterity saving throw against your Sorcerer spell save DC, taking 6d6 Radiant damage on a failed save or half as much on a successful one.\n\nRadiant damage from your Sorcerer spells ignores Resistance.\n\n**The Halo.** When you let your mark shed Bright Light, the devout of any faith who see it take you for something holy until you give them reason not to. While the light lasts, you have Advantage on Charisma (Persuasion) checks to calm, sway or be believed by a crowd. Word of it reaches the nearest bishop, mufti, rabbi or temple priest within the week, and each will want a word."
     },
     {
      "level": 18,
      "name": "Dawn",
-     "text": "Noon, briefly, wherever you are. This is your Detonation (The Plane Coming Through). Once per Long Rest, when you Burst, you can make it a 30-foot Emanation, and each creature that fails its saving throw is also lit: until the start of your next turn it sheds Dim Light in a 5-foot radius, can't benefit from the Invisible condition and has the Blinded condition."
+     "text": "Noon, briefly, wherever you are. Once per Long Rest, when you Burst, you can make it a 30-foot Emanation, and each creature that fails its saving throw is also lit: until the start of your next turn it sheds Dim Light in a 5-foot radius, can't benefit from the Invisible condition and has the Blinded condition."
     }
    ]
   },
@@ -478,7 +478,7 @@
    "name": "Storm Origin",
    "book": "Euphonia: The Classes",
    "place": "chapter",
-   "lead": "A Storm sorcerer is the one the lightning marked, and they carry the thunder as well as the flash. The plane of storm comes through as speed and charge: they are gone before a blow lands, they answer a hit with thunder, and in time they take to the air. Off the field they know tomorrow's weather, tie fair winds into knots for sailors and can feel whether a Mutapan device is running or about to fail.\n\n*From the record:* the church bells cast *fulgura frango*, \"I break the lightning\"; Shango of Oyo; Illapa and the *yatiri* of the Andes; the Daoist thunder rites (*leifa*).",
+   "lead": "You're the one the lightning marked, and you carry the thunder as well as the flash. You're gone before a blow lands, you answer a hit with thunder and in time you take to the air. Charged, you crackle: dogs get under tables, hats lift off heads and the bells in a tower hum as you pass beneath it.",
    "features": [
     {
      "level": 3,
@@ -522,23 +522,28 @@
     },
     {
      "level": 3,
+     "name": "The Strike",
+     "text": "It was always going to hit somebody. Once per turn, yours or anyone's, when you deal damage with a Sorcerer spell (cantrips and your origin's spells included), you can Release. Choose one creature the spell damaged. It takes extra Lightning or Thunder damage (your choice each time) equal to your Release die. This takes no action.\n\nYour Release die is a d4. It becomes a d6 at Sorcerer level 6 and 2d6 at level 8. A Critical Hit doesn't double it, and a successful saving throw against the spell doesn't halve it."
+    },
+    {
+     "level": 3,
      "name": "Stormcharged",
-     "text": "This is your stance (The Plane Coming Through): you take on the charge before the strike. While charged, your Speed increases by 10 feet, and your movement doesn't provoke Opportunity Attacks: you're gone before the blow lands."
+     "text": "As a Bonus Action, you can take on the charge before the strike for 1 minute. While you're charged, your Speed increases by 10 feet, and your movement doesn't provoke Opportunity Attacks: you're gone before the blow lands.\n\nThis is your stance. It ends early if you have the Incapacitated condition or you end it (no action required). You can take it a number of times equal to your Proficiency Bonus, and you regain all expended uses when you finish a Long Rest."
     },
     {
      "level": 6,
      "name": "Thunderclap",
-     "text": "*Also at this level: a d6 Release die (2d6 from Sorcerer level 8).*\n\nYou have Resistance to Lightning and Thunder damage. While charged, you have a Fly Speed equal to half your Speed, though you fall if you end your turn in the air.\n\nWhen a creature within 10 feet of you hits you with an attack roll, you can take a Reaction to Release on it: it takes Thunder damage equal to one roll of your Release die, and you can push it up to 10 feet straight away from you. This counts as your one Release for the turn it happens on. It doesn't need a spell, and it doesn't fork (Eye of the Storm).\n\n**Wind-Knots.** During a Long Rest, you can tie up to three knots in a cord and give it to someone else. Whoever unties a knot before your next Long Rest gets a fair wind: for 1 hour, a sailing ship or boat they're aboard moves as though the wind were behind it, whatever the weather. Untied after your next Long Rest, a knot does nothing."
+     "text": "You have Resistance to Lightning and Thunder damage. While charged, you have a Fly Speed equal to half your Speed, though you fall if you end your turn in the air.\n\nWhen a creature within 10 feet of you hits you with an attack roll, you can take a Reaction to Release on it: it takes Thunder damage equal to one roll of your Release die, and you can push it up to 10 feet straight away from you. This counts as your one Release for the turn it happens on. It doesn't need a spell, and it doesn't fork (Eye of the Storm).\n\n**Wind-Knots.** During a Long Rest, you can tie up to three knots in a cord and give it to someone else. Whoever unties a knot before your next Long Rest gets a fair wind: for 1 hour, a sailing ship or boat they're aboard moves as though the wind were behind it, whatever the weather. Untied after your next Long Rest, a knot does nothing."
     },
     {
      "level": 14,
      "name": "Eye of the Storm",
-     "text": "*Also at this level: Burst.*\n\nYou have a Fly Speed of 60 feet and can hover.\n\n**Forked Strike.** It never takes the shortest way, and always finds the next one. When you Release, the strike also jumps to one other creature of your choice within 30 feet of the target, which takes half the Release damage. Roll the Release die once for both.\n\n**Spark-Sense.** You can feel current. By touching an object, you know whether it holds a charge of lightning or carries current, and whether a Mutapan device is running, failing or about to fail."
+     "text": "**Burst.** As a Bonus Action, you can spend 3 Sorcery Points to let it all out at once. Each creature of your choice in a 20-foot Emanation originating from you makes a Dexterity saving throw against your Sorcerer spell save DC, taking 6d6 Lightning or Thunder damage (your choice) on a failed save or half as much on a successful one.\n\nYou have a Fly Speed of 60 feet and can hover.\n\n**Forked Strike.** It never takes the shortest way, and always finds the next one. When you Release, the strike also jumps to one other creature of your choice within 30 feet of the target, which takes half the Release damage. Roll the Release die once for both.\n\n**Spark-Sense.** You can feel current. By touching an object, you know whether it holds a charge of lightning or carries current, and whether a Mutapan device is running, failing or about to fail."
     },
     {
      "level": 18,
      "name": "Hurricane",
-     "text": "The whole sky, briefly, through one person. This is your Detonation (The Plane Coming Through). Once per Long Rest, when you Burst, you can make it a 30-foot Emanation, and each creature that fails its saving throw also has the Deafened condition until the start of your next turn and is pushed up to 10 feet straight away from you.\n\n**The Weather Waits.** Once per Long Rest, you can ask the weather where you stand to wait: rain, snow or a storm already on its way holds off for an hour while you finish what you're doing."
+     "text": "The whole sky, briefly, through one person. Once per Long Rest, when you Burst, you can make it a 30-foot Emanation, and each creature that fails its saving throw also has the Deafened condition until the start of your next turn and is pushed up to 10 feet straight away from you.\n\n**The Weather Waits.** Once per Long Rest, you can ask the weather where you stand to wait: rain, snow or a storm already on its way holds off for an hour while you finish what you're doing."
     }
    ]
   },
@@ -547,7 +552,7 @@
    "name": "Frost Origin",
    "book": "Euphonia: The Classes",
    "place": "appendix",
-   "lead": "Frost is the quietest of the seven origins. The plane of cold comes through as stillness: the blood slows, then the joints, and a creature caught in a Frost sorcerer's Release loses its pace and its chance to answer back. Off the field a Frost sorcerer freezes a river to walk on, keeps a cellar cold through August and knows whether the ice will bear an army, and they are very good company in a hot summer.\n\n*From the record:* the Thames frost fairs; the May frost of 1626, for which Würzburg and Bamberg burned hundreds; the snow Istanbul carries down from the mountains to chill its sherbet.",
+   "lead": "Frost is the quietest of the seven origins. The cold comes through as stillness: the blood slows, then the joints, and a creature caught in your Release loses its pace and its chance to answer back. Rimed, you look like the figure frost draws on a winter window, white at the edges and breathing smoke. Horses won't stand near you, and wine left in your hand comes back as slush.",
    "features": [
     {
      "level": 3,
@@ -592,27 +597,27 @@
     {
      "level": 3,
      "name": "Freeze",
-     "text": "The blood slows first, then the joints, then the will. When you Release, the creature's Speed decreases by 10 feet, and it can't take Reactions, until the start of your next turn."
+     "text": "The blood slows first, then the joints, then the will. Once per turn, yours or anyone's, when you deal damage with a Sorcerer spell (cantrips and your origin's spells included), you can Release. Choose one creature the spell damaged. It takes extra Cold damage equal to your Release die, and until the start of your next turn its Speed decreases by 10 feet and it can't take Reactions. This takes no action.\n\nYour Release die is a d4. It becomes a d6 at Sorcerer level 6 and 2d6 at level 8. A Critical Hit doesn't double it, and a successful saving throw against the spell doesn't halve it."
     },
     {
      "level": 3,
      "name": "Rime",
-     "text": "This is your stance (The Plane Coming Through): you skin yourself in rime. When you take it, you gain Temporary Hit Points equal to half your Sorcerer level (round down), which last until the stance ends. While rimed, a creature that hits you with a melee attack roll has its Speed reduced by 10 feet until the start of its next turn: the cold gets into its joints."
+     "text": "As a Bonus Action, you can skin yourself in rime for 1 minute. You gain Temporary Hit Points equal to half your Sorcerer level (round down), which last until the stance ends. While you're rimed, a creature that hits you with a melee attack roll has its Speed reduced by 10 feet until the start of its next turn: the cold gets into its joints.\n\nThis is your stance. It ends early if you have the Incapacitated condition or you end it (no action required). You can take it a number of times equal to your Proficiency Bonus, and you regain all expended uses when you finish a Long Rest."
     },
     {
      "level": 6,
      "name": "Hoarfrost",
-     "text": "*Also at this level: a d6 Release die (2d6 from Sorcerer level 8).*\n\nYou have Resistance to Cold damage, and Cold damage from your Sorcerer spells ignores Resistance. When you Release, the ground in a 10-foot Emanation from the creature also becomes Difficult Terrain until the start of your next turn. While rimed, you can walk across water as if it were solid ground, freezing it under each step (it thaws behind you), and ice and snow are never Difficult Terrain for you.\n\n**Icehouse.** Once per Long Rest, you can spend 10 minutes chilling a closed space no larger than a 10-foot Cube: a cellar, a cask, a ship's hold, a sickroom. For 24 hours it stays as cold as a winter cellar, whatever the weather outside. Food kept there doesn't spoil, and anyone resting there is comfortable in any heat."
+     "text": "You have Resistance to Cold damage, and Cold damage from your Sorcerer spells ignores Resistance. When you Release, the ground in a 10-foot Emanation from the creature also becomes Difficult Terrain until the start of your next turn. While rimed, you can walk across water as if it were solid ground, freezing it under each step (it thaws behind you), and ice and snow are never Difficult Terrain for you.\n\n**Icehouse.** Once per Long Rest, you can spend 10 minutes chilling a closed space no larger than a 10-foot Cube: a cellar, a cask, a ship's hold, a sickroom. For 24 hours it stays as cold as a winter cellar, whatever the weather outside. Food kept there doesn't spoil, and anyone resting there is comfortable in any heat."
     },
     {
      "level": 14,
      "name": "Ice-Reader",
-     "text": "*Also at this level: Burst.*\n\nYou know at a glance how thick any ice you can see is, and whether it will bear a given weight: a person, a cart, a cannon, an army. On the ice you walk in front, and the column walks where you walk."
+     "text": "**Burst.** As a Bonus Action, you can spend 3 Sorcery Points to let it all out at once. Each creature of your choice in a 20-foot Emanation originating from you makes a Dexterity saving throw against your Sorcerer spell save DC, taking 6d6 Cold damage on a failed save or half as much on a successful one.\n\nYou know at a glance how thick any ice you can see is, and whether it will bear a given weight: a person, a cart, a cannon, an army. On the ice you walk in front, and the column walks where you walk."
     },
     {
      "level": 18,
      "name": "Dead of Winter",
-     "text": "Everything stops, for a breath, and the air rings like a glass. This is your Detonation (The Plane Coming Through). Once per Long Rest, when you Burst, you can make it a 30-foot Emanation, and each creature that fails its saving throw also has the Restrained condition until the start of your next turn."
+     "text": "Everything stops, for a breath, and the air rings like a glass. Once per Long Rest, when you Burst, you can make it a 30-foot Emanation, and each creature that fails its saving throw also has the Restrained condition until the start of your next turn."
     }
    ]
   },
@@ -621,7 +626,7 @@
    "name": "Kinetic Origin",
    "book": "Euphonia: The Classes",
    "place": "appendix",
-   "lead": "The Kinetic origin is force itself, the push with nothing behind it. There is no fire to blame and no storm, only a door that slams in a still room and a table that walks across the floor, and a household that has a Kinetic sorcerer in it usually sends for a priest before it thinks of anyone else. In a fight a Kinetic sorcerer shoves a creature away or throws themselves across the room, and softens the blows that land on them. Off the field they move small things at a distance, carry twice their own load and feel where a floor will give.\n\n*From the record:* Joseph Glanvill's drummer of Tedworth, in print this year; on the Swahili coast, the *mganga* called to a house that throws its own pots.",
+   "lead": "This is force itself, the push with nothing behind it. There's no fire to blame and no storm, only a door that slams in a still room and a table that walks across the floor. In a fight you shove a creature away or throw yourself across the room, and blows land soft on you once you brace; whoever struck finds themselves a step back without having taken one.",
    "features": [
     {
      "level": 3,
@@ -666,27 +671,27 @@
     {
      "level": 3,
      "name": "Impressed Force",
-     "text": "No wind, no sound, just the world briefly insisting. When you Release on a Large or smaller creature, you can push it up to 10 feet straight away from you.\n\nOr you can take the push yourself: instead of moving the creature, you fly up to 10 feet in a straight line, without provoking Opportunity Attacks. If you end in the air, you fall. The Release die still lands, but the creature isn't pushed."
+     "text": "No wind, no sound, just the world briefly insisting. Once per turn, yours or anyone's, when you deal damage with a Sorcerer spell (cantrips and your origin's spells included), you can Release. Choose one creature the spell damaged. It takes extra Force damage equal to your Release die, and if it's Large or smaller, you can push it up to 10 feet straight away from you. This takes no action.\n\nYour Release die is a d4. It becomes a d6 at Sorcerer level 6 and 2d6 at level 8. A Critical Hit doesn't double it, and a successful saving throw against the spell doesn't halve it.\n\nOr you can take the push yourself: instead of moving the creature, you fly up to 10 feet in a straight line, without provoking Opportunity Attacks. If you end in the air, you fall. The Release die still lands, but the creature isn't pushed."
     },
     {
      "level": 3,
      "name": "Braced",
-     "text": "This is your stance (The Plane Coming Through): you brace yourself inside your own push. While braced, when an attack roll hits you, the damage is reduced by half your Charisma modifier (round up, minimum of 1), and if the attacker is within 5 feet of you, you can push it up to 5 feet straight away from you (no action required)."
+     "text": "As a Bonus Action, you can brace yourself inside your own push for 1 minute. While you're braced, when an attack roll hits you, the damage is reduced by half your Charisma modifier (round up, minimum of 1), and if the attacker is within 5 feet of you, you can push it up to 5 feet straight away from you (no action required).\n\nThis is your stance. It ends early if you have the Incapacitated condition or you end it (no action required). You can take it a number of times equal to your Proficiency Bonus, and you regain all expended uses when you finish a Long Rest."
     },
     {
      "level": 6,
      "name": "Deflection",
-     "text": "*Also at this level: a d6 Release die (2d6 from Sorcerer level 8).*\n\nYou have Resistance to Force damage, and when you or a creature you can see within 30 feet of yourself is hit by an attack roll, you can take a Reaction and spend 2 or 3 Sorcery Points to reduce the damage: roll your Release die once for each point spent. You can use this Reaction a number of times equal to your Proficiency Bonus, and you regain all expended uses when you finish a Long Rest. While braced, you have a Climb Speed equal to your Speed, you can climb across ceilings with your hands free, and you take no damage from falling.\n\n**Porter.** Your carrying capacity is doubled, and you can steady anything you carry or hold: it doesn't spill, slosh or swing, however you move."
+     "text": "You have Resistance to Force damage, and when you or a creature you can see within 30 feet of yourself is hit by an attack roll, you can take a Reaction and spend 2 or 3 Sorcery Points to reduce the damage: roll your Release die once for each point spent. You can use this Reaction a number of times equal to your Proficiency Bonus, and you regain all expended uses when you finish a Long Rest. While braced, you have a Climb Speed equal to your Speed, you can climb across ceilings with your hands free, and you take no damage from falling.\n\n**Porter.** Your carrying capacity is doubled, and you can steady anything you carry or hold: it doesn't spill, slosh or swing, however you move."
     },
     {
      "level": 14,
      "name": "Where It Lands",
-     "text": "*Also at this level: Burst.*\n\nWhen you see a thing in motion (a falling beam, a thrown cask, a bolting horse, a cannonball), you know where it will come to rest, in time to call it out. Gunners, porters and anyone working under a crane want you close; in a collapse, you say where to stand."
+     "text": "**Burst.** As a Bonus Action, you can spend 3 Sorcery Points to let it all out at once. Each creature of your choice in a 20-foot Emanation originating from you makes a Dexterity saving throw against your Sorcerer spell save DC, taking 6d6 Force damage on a failed save or half as much on a successful one.\n\nWhen you see a thing in motion (a falling beam, a thrown cask, a bolting horse, a cannonball), you know where it will come to rest, in time to call it out. Gunners, porters and anyone working under a crane want you close; in a collapse, you say where to stand."
     },
     {
      "level": 18,
      "name": "Concussion",
-     "text": "The room is briefly a great deal larger, and then everyone in it is on the floor. This is your Detonation (The Plane Coming Through). Once per Long Rest, when you Burst, you can make it a 30-foot Emanation, and each creature that fails its saving throw is also pushed up to 10 feet straight away from you and has the Prone condition. Instead of pushing a creature, you can pin it where it lies: it also has the Restrained condition until the start of your next turn."
+     "text": "The room is briefly a great deal larger, and then everyone in it is on the floor. Once per Long Rest, when you Burst, you can make it a 30-foot Emanation, and each creature that fails its saving throw is also pushed up to 10 feet straight away from you and has the Prone condition. Instead of pushing a creature, you can pin it where it lies: it also has the Restrained condition until the start of your next turn."
     }
    ]
   },
@@ -695,7 +700,7 @@
    "name": "Envoy Patron",
    "book": "Euphonia: The Classes",
    "place": "chapter",
-   "lead": "You have made a pact with an angel, a being of the tier that gods send when they want something done, and in exchange for your service you can call on that tier yourself. Your angels come in bursts: each lands, does one errand (strike, guard, mend or carry) and returns, with a busy eternity ahead of it.\n\nFaiths that have messengers have stories of the people who spoke with them, and in Europe and the Islamic world many of those stories end in front of a church court, a qadi or a rabbinical bench. An Envoy is a go-between in both directions. Out of a fight you carry letters, keep protocol and witness promises, and the courts that use you have never settled whether you are a diplomat or a scandal.\n\n*From the record:* the messengers of the Abrahamic scriptures (Hebrew *mal'akh*, Arabic *malak* and Greek *angelos* all mean \"messenger\"); the messengers (*dūta*s) of Vishnu and of Yama who come for the dying in the Puranas; the messenger officials who carry a Daoist priest's burned memorial up to the heavenly court; John Dee's and Edward Kelley's angel conversations, and the Kabbalists. \"Angel\" here means the tier of being, whichever faith names it.\n\n> **The Envoy at a Glance**\n>\n> **On your turn.** With a Bonus Action and a Pact Magic slot, you call an angel for one errand: to strike the creature you name, to stand guard over a friend, to tend the wounded or to carry word. The angel takes its turn right after yours and works its errand by itself. Calling it counts as your spell slot for the turn, so you can't also cast a spell with a slot on that turn. Each fight asks one question: which errand?\n>\n> **Off the field.** You're a go-between, and your courier remembers you. You know how heaven's ranks address each other, and courts want letters carried, protocol kept and promises witnessed.\n>\n> **To learn:** Moderate.",
+   "lead": "You have made a pact with an angel, a being of the tier that gods send when they want something done, and in exchange for your service you can call on that tier yourself. Your angels come in bursts: each lands, does one errand (strike, guard, mend or carry) and returns, with a busy eternity ahead of it.\n\nOut of a fight you're a go-between, carrying letters, keeping protocol and witnessing promises, and the courts that use you have never settled whether you are a diplomat or a scandal. *Angel* only means \"messenger,\" in Hebrew, Arabic and Greek alike. Yours may answer to any faith that sends one.\n\n> **The Envoy at a Glance**\n>\n> **On your turn.** With a Bonus Action and a Pact Magic slot, call an angel for one errand: to strike the creature you name, stand guard over a friend, tend the wounded or carry word. It takes its turn right after yours and works by itself, so each fight asks you one question: which errand?\n>\n> **Off the field.** You know how heaven's ranks address each other, which turns out to be excellent practice for courts.\n>\n> **To learn:** Moderate.",
    "features": [
     {
      "level": 3,
@@ -771,7 +776,7 @@
    "name": "Conjurer",
    "book": "Euphonia: The Classes",
    "place": "chapter",
-   "lead": "You call things with the oldest words in the art, copied so many times that nobody knows whose hand wrote them first: grease across a stair, a web over an alley, a familiar on your shoulder, a spirit of fire in a gateway. You have never seen where any of it comes from, and the words work anyway. The Revelator calls what she has met, in places she has been. You call what the books name, by the words they give. The Conjurer knows the words, and the Revelator knows the road.\n\nConjuration is the first magic most Wizards learn, because it is the magic most often written down. A patient reader can learn a formula from a borrowed book with no master at all. Among the Children of the Emerald Tablet it is the school with no house of its own, and a Conjurer who never takes up a house's work belongs to none (*The World*, Powers and Factions, The Children of the Emerald Tablet). Off the field, you know the copyists' trade from the inside, and you carry the stones of the fixed stars.\n\n*From the record:* the conjuring books copied by hand across Europe, the *Key of Solomon* among them; England's cunning folk, whom the south and Wales sometimes called conjurers; the fifteen Behenian stars of Agrippa's *Three Books of Occult Philosophy*, each with its stone and its herb; and the eighth sphere of the fixed stars, beyond the seven planets.\n\n> **The Conjurer at a Glance**\n>\n> **On your turn.** You cast the Conjuration spells any Wizard can start with, such as *Grease* and *Ice Knife*, and later *Web* and *Misty Step*, and yours are harder to resist (Word for Word). There is nothing extra to count. Each Conjuration spell you cast with a spell slot can carry a fixed star's virtue: courage, clear sight, temperance or proof against spells for you or a friend, or a foe driven off or held fast.\n>\n> **Off the field.** You copy Conjuration spells at half the cost, cast some as rituals that other Wizards can't and get a bed in any house of the Children, though none will vouch for you. Later you know a true stone from glass, and you can tell where a manuscript was copied and how far it has strayed from the first hand.\n>\n> **To learn:** Light.",
+   "lead": "You call things with the oldest words in the art, copied so many times that nobody knows whose hand wrote them first: grease across a stair, a web over an alley, a familiar on your shoulder, a spirit of fire in a gateway. You have never seen where any of it comes from, and the words work anyway. The Revelator calls what she has met, in places she has been. You call what the books name, by the words they give. The Conjurer knows the words, and the Revelator knows the road.\n\nConjuration is the first magic most Wizards learn, because it's the magic most often written down. You may never have had a master at all, only a borrowed book and the patience to get it right. That has given you a copyist's eye for a page, and the pouch at your belt holds the stones of the fixed stars.\n\n> **The Conjurer at a Glance**\n>\n> **On your turn.** Cast the Conjuration spells any Wizard can start with, such as *Grease* and *Ice Knife*, and later *Web* and *Misty Step*. Yours are harder to resist, and each one can carry a star's virtue with it: courage or clear sight for a friend, a foe driven off or held fast.\n>\n> **Later on.** You carry all six stones, and at the last you can leave a spell standing while you cast another.\n>\n> **To learn:** Light.",
    "features": [
     {
      "level": 3,
@@ -810,7 +815,7 @@
    "name": "Enchanter",
    "book": "Euphonia: The Classes",
    "place": "chapter",
-   "lead": "The duke across the table at cards is afraid of the cardinal, his wife wants the ambassador to notice her and the ambassador is charmed, though not by anyone in the room. You can see all of it, the way a clockmaker sees the wheels behind the face. Then you reach in: a charm laid on your friend comes off and lands on the bravo beside him, and a fear holds a moment longer than it should. You work the bonds that magic makes between people, whoever made them.\n\nThe old word, *charm*, covers a charmed ring and a charmed duke alike, and in the House of Verdigris the people who make the one work beside the people who make the other (*The World*, Powers and Factions, The Children of the Emerald Tablet). So Verdigris's enchanters are scholars of bonds and shopkeepers at once. You can read a room, name the price a buyer will pay and bring them back for more.\n\n*From the record:* Agrippa's chapter on bindings and his perfume for Venus, in *Three Books of Occult Philosophy* (1533; in English, 1651); Ficino's *De amore*; the girdle Venus lends Juno in Homer; and England's statute of 1604 against charms used to provoke love.\n\n> **The Enchanter at a Glance**\n>\n> **On your turn.** Cast a spell, and with your Bonus Action work a bond: charm or frighten one creature until the end of your next turn (Lay), or hold a charm or a fear in place so that a blow doesn't break it (Tighten). From level 6 you can move a bond from a friend onto a foe (Transfer). Any Charmed or Frightened condition counts, whoever made it, so a Courtier, an Allure sorcerer or any caster of *Charm Person* or *Fear* in the party gives you more to work with.\n>\n> **Off the field.** You see who is charmed or frightened and by whom, and who in a room wants whose good opinion. You know what a buyer will pay, and people who buy from you come back. Later you learn who owes whom at a court, charm a gift so that its owner likes you while they keep it and, at the last, turn a whole room toward one person.\n>\n> **To learn:** Moderate.",
+   "lead": "The duke across the table at cards is afraid of the cardinal, his wife wants the ambassador to notice her and the ambassador is charmed, though not by anyone in the room. You can see all of it, the way a clockmaker sees the wheels behind the face. Then you reach in: a charm laid on your friend comes off and lands on the bravo beside him, and a fear holds a moment longer than it should. You work the bonds that magic makes between people, whoever made them.\n\nThe old word, *charm*, covers a charmed ring and a charmed duke alike, and you're at home with both: you can read a room as easily as a shop, name the price a buyer will pay and have them come back glad they paid it.\n\n> **The Enchanter at a Glance**\n>\n> **On your turn.** Cast a spell, and with your Bonus Action work a bond: charm or frighten one creature until the end of your next turn (Lay), or hold a charm or a fear in place so that a blow doesn't break it (Tighten). It doesn't matter who made the bond, so any friend who charms or frightens gives you more to work with.\n>\n> **Later on.** You move a bond from a friend onto a foe, send one back where it came from and, at the last, turn a whole room toward one person.\n>\n> **To learn:** Moderate.",
    "features": [
     {
      "level": 3,
@@ -849,7 +854,7 @@
    "name": "Geomancer",
    "book": "Euphonia: The Classes",
    "place": "chapter",
-   "lead": "You draw figures on the world, and the world obeys them: the archer on the wall goes sideways off it, and the brute coming for you can't step out of a circle. You are the Hermetic scholar who does by figure and rule what the Danae (*Life on the Border*) do by instinct.\n\nGeometry is the century's proof that the world keeps rules, and its astronomers and clockmakers have built their names on it. A Geomancer has found something they haven't: a figure drawn true is a rule the world must keep, for a moment, where it is drawn. Off the field the same eye reads floor plans, maps and clocks, and measurers anywhere in the world take you for one of their own.\n\n*From the record:* Hermetic geometry (\"as above, so below\"), the sixteen-figure sand divination (*ʿilm al-raml*) that Europe learned as geomancy, Huygens' clock that keeps time by a swinging pendulum, Kepler's nested solids and the Children of the Emerald Tablet, Europe's licensed Hermetic wizards.\n\n> **The Geomancer at a Glance**\n>\n> **On your turn.** A spell leaves your hands while your foot draws in the dust: a Figure is a Bonus Action. Each Figure does one fixed thing, with fixed distances and no damage roll, so your turn is quick to say and easy for the table to follow. Lend your figures to your friends: a Square turned on its side sends the rogue up a wall and over the roofs for a minute.\n>\n> **Off the field.** The geometry under things shows itself to you: the hidden room in a floor plan, the mason's mark, the error in a surveyor's map.\n>\n> **To learn:** Light.",
+   "lead": "You draw figures on the world, and the world obeys them: the archer on the wall goes sideways off it, and the brute coming for you finds that he can't step out of a circle. A figure drawn true is a rule the world must keep, for a moment, in the place where it's drawn.\n\nOff the field the same eye reads floor plans, maps and clocks, and finds the mistakes in them, which makes you invaluable to anyone who has hired a surveyor and unpopular with the surveyor.\n\n> **The Geomancer at a Glance**\n>\n> **On your turn.** Cast a spell, and draw a Figure in the dust with your foot as a Bonus Action. Each Figure does one fixed thing, with fixed distances and no damage roll, and your friends can use what you draw: a Square turned on its side sends the rogue up a wall and over the roofs.\n>\n> **Later on.** You draw two circles that let two hours run side by side and, at the last, the spheres of the heavens, inside which you stand while the world's clock waits.\n>\n> **To learn:** Light.",
    "features": [
     {
      "level": 3,
@@ -923,7 +928,7 @@
    "name": "Necromancer",
    "book": "Euphonia: The Classes",
    "place": "chapter",
-   "lead": "A man falls in the street fight, and before he has finished falling you have him in the book: his name, the hour and the knife. Your next spell lands heavier for it, the friend kneeling over him can't make himself move and nobody will raise him without asking you first. You keep the dead in order: the rites done right, the register kept, and the date and hour written down.\n\nTo most people in 1668, a necromancer raises the dead. The Children of the Emerald Tablet give the name to something quieter: a scholar of endings, who keeps the date a life began, the hour it ended and the page between. The House of Minium, Saturn's own, is full of them (*The World*, Powers and Factions, The Children of the Emerald Tablet). Off the field you cast nativities for paying clients, and you know the people who bury a town's dead, and they know you.\n\n*From the record:* Saturn's lead and the \"old men, Monkes, melancholly men\" he governs in Agrippa's *Three Books of Occult Philosophy* (1533; in English, 1651), Ficino's scholars born melancholy under Saturn in *De vita* (1489), the \"Sextons of Churches, Bearers of dead corps\" that Lilly gives Saturn in *Christian Astrology* (1647), the planetary hours, the parish register, London's searchers of the dead and the red of *minium* in a manuscript's capitals.\n\n> **The Necromancer at a Glance**\n>\n> **On your turn.** Cast a spell. When a creature dies, write it in your Register, which takes no action: your next damaging spell deals extra Necrotic damage, and from level 6 a creature beside the body stops where it stands. A fight with many deaths fills many pages, and each page helps.\n>\n> **Off the field.** You can read the last moment of anyone you've written down, cast a nativity for a fee and open any parish's burial books. Later you seal graves and doors under lead, and at the last you can write a death before it happens.\n>\n> **To learn:** Moderate.",
+   "lead": "A man falls in the street fight, and before he has finished falling you have him in the book: his name, the hour and the knife. Your next spell lands heavier for it, the friend kneeling over him can't make himself move and nobody will raise him without asking you first. You keep the dead in order: the rites done right, the register kept, and the date and hour written down.\n\nMost people hear *necromancer* and think of someone who raises the dead, when what you do is see that they're left where they belong. Between fights you can read a murdered man's last moment or cast a nativity for a paying client, and in any town the people who bury the dead will know you for one of their own.\n\n> **The Necromancer at a Glance**\n>\n> **On your turn.** Cast a spell. When a creature dies, write it in your Register, which takes no action: your next damaging spell deals extra Necrotic damage, and from level 6 a creature beside the body stops where it stands.\n>\n> **Later on.** You seal graves and doors under lead, and at the last you can write a death before it happens.\n>\n> **To learn:** Moderate.",
    "features": [
     {
      "level": 3,
@@ -962,7 +967,7 @@
    "name": "Transmuter",
    "book": "Euphonia: The Classes",
    "place": "chapter",
-   "lead": "The cutthroat in the doorway wears a charm against fire, and your fire reaches him anyway, cold: halfway across the room you change what it is made of, and the frost bites where the flame would have slid off. Behind him the yard is all puddles from last night's rain, and when his friends are halfway across it you set the water hard as stone around their boots. Some alchemists hold that the Work is done on the worker as well as in the flask, and that the change in matter is its outward sign. You have been doing the Work in your own soul for years, and your spells are the sign.\n\nYour planet is Mercury, the go-between, and your art is a carrying across: a quality from one element into another, a word from one tongue into another and, in time, the worker from one state into another. The translators of the House of Vermilion learn the same art (*The World*, Powers and Factions, The Children of the Emerald Tablet). Off the field you are a translator whose work is accepted by any court that honors the Children's seal, and a disputant the lecture halls know.\n\n*From the record:* Aristotle's four qualities, hot, cold, moist and dry, by which the elements pass into one another (*On Generation and Corruption*); Ripley's *Compound of Alchemy*, written in 1471 and printed in 1591, whose twelve gates include solution, which he also calls dissolution, and congelation; Khunrath's *Amphitheatrum* (1595); the Rosicrucian *Fama* (1614) and *Chymical Wedding* (1616); Boehme's *Signatura rerum*, in English since 1651; Thomas Vaughan's tracts of the 1650s; Maier's *Atalanta fugiens* (1617), fifty emblems, each with a fugue; Mercury in Lilly's *Christian Astrology* (1647); and the Latin *translatio*, a carrying across.\n\n> **The Transmuter at a Glance**\n>\n> **On your turn.** Cast a spell, and if it deals Acid, Cold, Fire, Lightning or Thunder damage, change its quality: your fire becomes frost against a foe who shrugs off fire, and the creature you choose takes a little more and loses its Resistance to it until your next turn (The Four Qualities). From level 6 a Bonus Action dissolves the ground under a foe to mud or sets water hard as stone around their legs (Dissolution and Congelation).\n>\n> **Off the field.** Your whispered *Message* reaches anyone in a language they know. You write translations the courts accept, hear when an interpreter is changing what was said and copy spells from other traditions' books. Later you dispute in the lecture halls, read an alchemist's notebook for what it is really after and, at the last, turn a little lead to gold.\n>\n> **To learn:** Moderate.",
+   "lead": "The cutthroat in the doorway wears a charm against fire, and your fire reaches him anyway, cold: halfway across the room you change what it is made of, and the frost bites where the flame would have slid off. Behind him the yard is all puddles from last night's rain, and when his friends are halfway across it you set the water hard as stone around their boots. Some alchemists hold that the Work is done on the worker as well as in the flask, and that the change in matter is its outward sign. You have been doing the Work in your own soul for years, and your spells are the sign.\n\nYour planet is Mercury, the go-between, and your art is a carrying across: a quality from one element into another, a word from one tongue into another and, in time, yourself from one state into another. Off the field you're a translator whose work any court will accept, and a disputant the lecture halls know.\n\n> **The Transmuter at a Glance**\n>\n> **On your turn.** Cast a spell, and if it deals Acid, Cold, Fire, Lightning or Thunder damage, change its quality: your fire becomes frost against a foe who shrugs off fire, and bites a little deeper. From level 6, a Bonus Action turns the ground under a foe to mud, or sets water hard as stone around their legs.\n>\n> **Later on.** You get past immunity itself, take a spell out of another caster's hands and, at the last, turn a little lead to gold.\n>\n> **To learn:** Moderate.",
    "features": [
     {
      "level": 3,
@@ -1001,7 +1006,7 @@
    "name": "Path of the Bordermarch",
    "book": "Euphonia: Life on the Border",
    "place": "border",
-   "lead": "*Ride Out with the Hunt*\n\n> **The Bordermarch at a Glance**\n>\n> Your Rage changes your body: you grow, the hero's light stands up from your brow, and you push through one defender to reach the one behind. You're a rider of the Hunt, or someone who learned its frenzy, and the party plans around you.\n>\n> Your turns are simple: hit, push through, keep going. Once a rest you can go deeper. Your blows grow heavier then, but you can't tell friend from foe until someone cools you. Your friends step out of your reach when you go deep, because they've seen it before, and when it's over the water bearer walks in with the bucket and you come back to yourself.\n\n**A Hidden Creature.** A Bordermarch Barbarian is a Hidden creature (\"The Hidden, in the rules,\" in this book's introduction): iron and salt bar it, and someone has to ask it in.",
+   "lead": "*Ride Out with the Hunt*\n\n> **The Bordermarch at a Glance**\n>\n> **On your turn.** Hit, push through, keep going. Your Rage changes your body: you grow, the hero's light stands up from your brow, and you push through one defender to reach the one behind.\n>\n> **Going deeper.** Once a rest you can go further in. Your blows grow heavier, but you can't tell friend from foe until someone cools you. Your friends step out of your reach, because they've seen it before, and when it's over somebody walks in with the bucket and you come back to yourself.\n\n**A Hidden Creature.** A Bordermarch Barbarian is a Hidden creature (\"The Hidden, in the rules,\" in this book's introduction): iron and salt bar it, and someone has to ask it in.",
    "features": [
     {
      "level": 3,
@@ -1035,7 +1040,7 @@
    "name": "Path of the Faebreaker",
    "book": "Euphonia: Life on the Border",
    "place": "border",
-   "lead": "*Hold On and Don't Let Go*\n\n> **The Faebreaker at a Glance**\n>\n> You go in after the taken, and you hold on. While you Rage, whatever you hit stays in your grip through every shape it takes and every trick it tries. Or you let go and take hold of a friend, and nothing carries them off while you have them.\n>\n> In a fight you hit, take hold and drag what you hold to where the party wants it. The choice each round is whom to hold: the thing that came, or the friend it came for.\n\n**Not a Hidden Creature.** A Faebreaker has nothing of the Hidden in it, which is why its grip holds.",
+   "lead": "*Hold On and Don't Let Go*\n\n> **The Faebreaker at a Glance**\n>\n> **On your turn.** Hit, take hold and drag what you hold to where the party wants it. While you Rage, whatever you hit stays in your grip through every shape it takes and every trick it tries.\n>\n> **Your choice each round** is whom to hold: the thing that came, or the friend it came for. Nothing carries them off while you have them.\n\n**Not a Hidden Creature.** A Faebreaker has nothing of the Hidden in it, which is why its grip holds.",
    "features": [
     {
      "level": 3,
@@ -1079,7 +1084,7 @@
    "name": "Hidden Bard",
    "book": "Euphonia: Life on the Border",
    "place": "border",
-   "lead": "*Remember What You Never Learned*\n\n> **The Hidden Bard at a Glance**\n>\n> Something old remembers for you: a tongue you never studied, the ways in and out of a place, a song you never heard. It gives first and asks after, and when it asks, you sing it your case in front of everyone.\n>\n> In a fight you read the room first (who is afraid, who is furious), then sing a season into the right person: winter to stop the frightened one where it stands, summer to set the furious one alight. The table watches every gamble you take, and the room listens when you sing.\n\n**A Hidden Creature.** A Hidden Bard is a Hidden creature (\"The Hidden, in the rules,\" in this book's introduction), and the Hidden in it is what remembers. The Hunt's fiddlers and remembrancers are Hidden Bards.",
+   "lead": "*Remember What You Never Learned*\n\n> **The Hidden Bard at a Glance**\n>\n> **On your turn.** Read the room first, for who is afraid and who is furious, then sing a season into the right person: winter to stop the frightened one where it stands, summer to set the furious one alight.\n>\n> **Off the field.** Something old remembers for you: a tongue you never studied, the ways in and out of a place, a song you never heard. When it asks for something back, you sing it your case in front of everyone.\n\n**A Hidden Creature.** A Hidden Bard is a Hidden creature (\"The Hidden, in the rules,\" in this book's introduction), and the Hidden in it is what remembers. The Hunt's fiddlers and remembrancers are Hidden Bards.",
    "features": [
     {
      "level": 3,
@@ -1123,7 +1128,7 @@
    "name": "Hidden Domain",
    "book": "Euphonia: Life on the Border",
    "place": "border",
-   "lead": "*Speak for the Village to the Hidden*\n\nYour god may be one of the mightiest of the Hidden, a great one that has never taken a body or left its hill, and the hill is its temple; or it may be your own tradition's power. Either way, it chose you. You make no pact for your own power: what you keep is a relationship, on your community's behalf.\n\n> **The Hidden Domain at a Glance**\n>\n> You speak for your village to the Hidden. You always know which way the tide is running, and that tells you what to ask for. When it runs high, the Hidden lead raiders astray for you, and riders stand blinking in the wrong field while the village shuts its doors. When it runs low, they let go of what they took, and your fallen and glamoured friends get back up at your word.\n>\n> Out of a fight, you cure what the Hidden did: the fairy-struck, the cursed and the glamoured.\n\n**Not a Hidden Creature.** A Cleric of the Hidden Domain is as mortal as the village it speaks for.",
+   "lead": "*Speak for the Village to the Hidden*\n\nYour god may be one of the mightiest of the Hidden, a great one that has never taken a body or left its hill, and the hill is its temple; or it may be your own tradition's power. Either way, it chose you. You make no pact for your own power: what you keep is a relationship, on your community's behalf.\n\n> **The Hidden Domain at a Glance**\n>\n> **On your turn.** You always know which way the tide is running, and it tells you what to ask for. When it runs high, the Hidden lead raiders astray for you, and riders stand blinking in the wrong field while the village shuts its doors. When it runs low, they let go of what they took, and your fallen and glamoured friends get back up at your word.\n>\n> **Off the field.** You cure what the Hidden did: the fairy-struck, the cursed and the glamoured.\n\n**Not a Hidden Creature.** A Cleric of the Hidden Domain is as mortal as the village it speaks for.",
    "features": [
     {
      "level": 3,
@@ -1189,7 +1194,7 @@
    "name": "Hidden Killer",
    "book": "Euphonia: Life on the Border",
    "place": "border",
-   "lead": "*Read the Tide, Ward the Door, Kill What Comes Through*\n\nThe Hidden come out of the mist with glamour on them: a friend's face, an empty field, a voice you'd follow anywhere. The Killer sees the riders for what they are, and pins them to the real long enough to kill them.\n\n> **The Hidden Killer at a Glance**\n>\n> You're why the Hunt doesn't take the village by surprise. Your work starts before dark: you read the tide, decide where the Hidden will come and ward that place, so the fight starts on your terms. In the fight you shoot with iron in every arrow, and the glamour comes off whatever you hit. Caught away from your ground, you throw a ward down where you stand.\n>\n> If you enjoy preparing, the moment the trap springs is yours.\n\n**Not a Hidden Creature.** A Hidden Killer carries nothing of the Hidden, and keeps it that way.",
+   "lead": "*Read the Tide, Ward the Door, Kill What Comes Through*\n\nThe Hidden come out of the mist with glamour on them: a friend's face, an empty field, a voice you'd follow anywhere. The Killer sees the riders for what they are, and pins them to the real long enough to kill them.\n\n> **The Hidden Killer at a Glance**\n>\n> **On your turn.** Shoot with iron in every arrow, and the glamour comes off whatever you hit. Caught away from your ground, throw a ward down where you stand.\n>\n> **Off the field.** Your work starts before dark: you read the tide, decide where the Hidden will come and ward that place, so the fight starts on your terms. If you enjoy preparing, the moment the trap springs is yours.\n\n**Not a Hidden Creature.** A Hidden Killer carries nothing of the Hidden, and keeps it that way.",
    "features": [
     {
      "level": 3,
@@ -1265,7 +1270,7 @@
    "name": "Mortal Hunter",
    "book": "Euphonia: Life on the Border",
    "place": "border",
-   "lead": "*Ride Out, Take Them, Carry Them Home*\n\n> **The Mortal Hunter at a Glance**\n>\n> You are the Hunt. A Mortal Hunter rides with the Hidden and takes people instead of killing them: the arrow strikes like sudden sickness, and when the prey staggers, the mist closes and it's gone, while its friends call its name into the fog.\n>\n> Your turn is a shot to soften the prey and, when it falters, a taking that removes it from the fight. Where you strike matters, so you lead the prey onto thin ground or bring the mist with you. Your character answers one question: whom does the Hunt want, and why?\n\n**A Hidden Creature.** A Mortal Hunter is a Hidden creature (\"The Hidden, in the rules,\" in this book's introduction): it remembers what it is while it walks in the real world, and iron and salt bar it.",
+   "lead": "*Ride Out, Take Them, Carry Them Home*\n\n> **The Mortal Hunter at a Glance**\n>\n> **On your turn.** Shoot to soften the prey, and when it falters, take it: the mist closes and it's gone from the fight, while its friends call its name into the fog. Where you strike matters, so lead the prey onto thin ground, or bring the mist with you.\n>\n> **The question you answer:** whom does the Hunt want, and why?\n\n**A Hidden Creature.** A Mortal Hunter is a Hidden creature (\"The Hidden, in the rules,\" in this book's introduction): it remembers what it is while it walks in the real world, and iron and salt bar it.",
    "features": [
     {
      "level": 3,
@@ -1341,7 +1346,7 @@
    "name": "Dreamlord Patron",
    "book": "Euphonia: Life on the Border",
    "place": "border",
-   "lead": "*Take Them Under the Hill*\n\nYour patron is the Dreamlord, the Hidden Realm itself: the whole country behind the hill, and no one lord or lady of it. It isn't the *álfar*, the *aos sí*, the *huldufólk*, the *orang bunian* or the *engkanto*, each a people of its own. The Realm can speak through any of them, or wear any face it wants (a lady in green, a white deer at the edge of the field, a voice down a well), and the face is never the point. Near the world, the Realm turns civilization inside out: roads that come to the same place twice, a market whose coins are leaves by morning. Deeper, it's a dream; at its deepest, the first dream, the first time anything wished something unreal were real. The pact is that dream wanting company. In return, you bring people there.\n\n> **The Dreamlord at a Glance**\n>\n> Your patron is the country under the hill. You step behind the world: you cast, then vanish, and when a friend is about to be cut down you take them with you. Later you can send an enemy behind the world for a round, the caster mid-spell or the brute mid-swing, and it comes back unsure where it has been.\n>\n> Out of a fight you know the Hidden's manners: when a bargain binds, when fairy gold is leaves, when someone has been to the Realm and come back.\n\n**Not a Hidden Creature.** A Dreamlord Warlock bargains with the Hidden and carries nothing of it.",
+   "lead": "*Take Them Under the Hill*\n\nYour patron is the Hidden Realm itself: the whole country behind the hill, and no one lord or lady of it. It can wear any face it wants (a lady in green, a white deer at the edge of the field, a voice down a well), and the face is never the point. Near the world, the Realm turns civilization inside out: roads that come to the same place twice, a market whose coins are leaves by morning. At its deepest it's the first dream, the first time anything wished something unreal were real. The pact is that dream wanting company.\n\n> **The Dreamlord at a Glance**\n>\n> **On your turn.** Cast, then step behind the world, and when a friend is about to be cut down take them with you. Later you can send an enemy there for a round, and it comes back unsure where it has been.\n>\n> **Off the field.** You know the Hidden's manners: when a bargain binds, when fairy gold is leaves, when someone has been to the Realm and come back.\n\n**Not a Hidden Creature.** A Dreamlord Warlock bargains with the Hidden and carries nothing of it.",
    "features": [
     {
      "level": 3,

@@ -1,11 +1,11 @@
 {
  "provenance": {
   "source": "Euphonia.md",
-  "sha256": "ac8eee78934627bbef7c61264080e51acbb3bbddf780b3d28f86df4bc1ead31b",
-  "tag": "release-2026-12-24c",
-  "commit": "c2047a4a12564e26a2d3e9238c4b0086ac4ac72f",
+  "sha256": "240627bbf75e13de8014d6031b7c3de36f98cebd3bc91c688028c2c95d770fda",
+  "tag": "release-2026-12-25",
+  "commit": "439e6b68d5374d056cf15a3cdc3f6fb654f7ff94",
   "exporter": "class-kit/site_export.py",
-  "exporter_version": 49,
+  "exporter_version": 50,
   "rules": {
    "banned": [
     "eladrin",
@@ -343,7 +343,7 @@
     {
      "name": "Gamester",
      "place": "chapter",
-     "lead": "A Gamester is a Counsellor who counts the cards, and cheats when counting isn't enough. Chance has only just become arithmetic: a gentleman's questions about dice started the letters between Pascal and Fermat in 1654, and Huygens put the result in print in 1657. Cardano had worked it out a century before and gambled away the advantage. Most of the world's players haven't heard, and the Gamester has. You call a hit before it lands, you learn any game by watching it and you keep a chair wherever the powerful play, from the king's tables at Saint-Germain down to the dice in a soldiers' camp.",
+     "lead": "On the waterfront at Mombasa, under the guns of the Portuguese fort, a captain bets his cargo on a game of bao against a quiet man in a Swahili cap. The captain has been watching the seeds. The quiet man has been watching the captain, who touches his ear when he's pleased with himself. The captain leaves without his cargo, and with an invitation to come back tomorrow.\n\nYou count the cards, and cheat when counting isn't enough. In a fight you call a hit before it lands. Chance has only just become arithmetic, in a few letters between scholars, and most of the world's players haven't heard.",
      "features": [
       {
        "level": 3,
@@ -398,14 +398,14 @@
       {
        "level": 14,
        "name": "Debt of Honor",
-       "text": "When a creature stakes something other than coin against you at play (a favor, a secret, a ship, a title) and loses, it pays, or everyone at that table knows it didn't. By default, reneging costs it its credit at that table and with everyone who heard.\n\n> **A way in.** Someone at your table staked what's inside a tomb, and lost. The marker is yours, and the tomb is still shut."
+       "text": "When a creature stakes something other than coin against you at play (a favor, a secret, a ship, a title) and loses, it pays, or everyone at that table knows it didn't. By default, reneging costs it its credit at that table and with everyone who heard."
       }
      ]
     },
     {
      "name": "Factor",
      "place": "chapter",
-     "lead": "A Factor is a Counsellor who serves a merchant or banking house abroad. The Spymaster knows whom to buy; the Factor knows what everything costs. The office is as old as long-distance credit. The Medici kept a factor in Bruges two centuries ago, the Armenian merchants of New Julfa run their whole network on partnership letters, and in 1668 a bill of exchange drawn in Surat is honored in Bandar Abbas. You carry your house's credit, you put a price on whatever you handle and in a fight you buy a foe out of it or pay a friend on the spot.",
+     "lead": "In the customs house at Sofala, an Armenian factor turns a Mutapan lamp over in his hands while it lights itself. He names its price in gold by the *mithqal*, in Venetian ducats and in Mughal rupees, and then, without changing his face, writes a letter to his partners in New Julfa that will move more silver than the whole shipment of lamps is worth.\n\nYou serve a merchant or banking house abroad, and you know what everything costs. You carry its credit, you put a price on whatever you handle and in a fight you buy a foe out of it or pay a friend on the spot.",
      "features": [
       {
        "level": 3,
@@ -445,14 +445,14 @@
       {
        "level": 14,
        "name": "The Market",
-       "text": "Over a week spent in a settlement where your house has standing, you can move its credit against one person or organization there: its loans are called in, its suppliers raise their prices, its hirelings hear they won't be paid. By default it costs them one holding or one hireling's loyalty, and a bigger move can cost them more: lost holdings, deserting hirelings or a rival who suddenly has the money to act. Once you use this feature, you can't use it again until you finish a week of downtime. Mercenaries hear what happens to a paymaster your house moves against: a creature that fights for pay or plunder makes its first saving throw against your Everyone Has a Price with Disadvantage.\n\n> **A way in.** Your house has sent you to collect a debt from someone who has just become too important to ask."
+       "text": "Over a week spent in a settlement where your house has standing, you can move its credit against one person or organization there: its loans are called in, its suppliers raise their prices, its hirelings hear they won't be paid. By default it costs them one holding or one hireling's loyalty, and a bigger move can cost them more: lost holdings, deserting hirelings or a rival who suddenly has the money to act. Once you use this feature, you can't use it again until you finish a week of downtime. Mercenaries hear what happens to a paymaster your house moves against: a creature that fights for pay or plunder makes its first saving throw against your Everyone Has a Price with Disadvantage."
       }
      ]
     },
     {
      "name": "Majordomo",
      "place": "chapter",
-     "lead": "A Majordomo is a Counsellor of the underworld: the one at the boss's elbow who keeps the books, knows the law, hires the crews, talks to the other families and says what the boss doesn't want to hear. The families borrowed the title, with a smile, from the great households, where the majordomo is the chief steward. Paris's beggars' kingdom calls its learned ones the *archisuppôts*. Whatever the job needs, you saw to it earlier: the guard was paid and the door left unlocked, and the fence and the boat that leaves at night are an hour's asking away. In a fight, you don't fight fair.",
+     "lead": "A crown that taxes a thing, bans it or keeps it for itself makes an underworld the same day, and an underworld that lasts grows a family. You're the one at the boss's elbow who keeps the books, hires the crews, talks to the other families and says what the boss doesn't want to hear. The title is the great households' word for a chief steward, and the families borrowed it with a smile.\n\nWhatever the job needs, you saw to it earlier: the guard was paid, and the door left unlocked. In a fight, you don't fight fair.",
      "features": [
       {
        "level": 3,
@@ -502,14 +502,14 @@
       {
        "level": 14,
        "name": "The Sit-Down",
-       "text": "Your name is known in every underworld, and bosses ask your advice. When you find a settlement's underworld, whoever runs it receives you as an equal, and over a week spent there you can put it to work: it carries out one job you set it (a theft, a smuggling run, a jailbreak, a forgery, a riot, a fire), and you pay what the DM says the job costs. By default the job is done, and nobody can trace it to you. Once you use this feature, you can't use it again until you finish a week of downtime.\n\nYou can call a sit-down: the heads of two or more of a settlement's underworld organizations meet under your guarantee, and while they sit at your table, no one there starts a fight. You have Advantage on any check to make them agree to terms.\n\nIn addition, no jail or prison in a settlement where you have found the underworld holds you or your companions for more than 1d4 days, unless magic holds you there.\n\n> **A way in.** A rival family's majordomo asks for a sit-down, and wants to meet without either boss knowing."
+       "text": "Your name is known in every underworld, and bosses ask your advice. When you find a settlement's underworld, whoever runs it receives you as an equal, and over a week spent there you can put it to work: it carries out one job you set it (a theft, a smuggling run, a jailbreak, a forgery, a riot, a fire), and you pay what the DM says the job costs. By default the job is done, and nobody can trace it to you. Once you use this feature, you can't use it again until you finish a week of downtime.\n\nYou can call a sit-down: the heads of two or more of a settlement's underworld organizations meet under your guarantee, and while they sit at your table, no one there starts a fight. You have Advantage on any check to make them agree to terms.\n\nIn addition, no jail or prison in a settlement where you have found the underworld holds you or your companions for more than 1d4 days, unless magic holds you there."
       }
      ]
     },
     {
      "name": "Marshal",
      "place": "chapter",
-     "lead": "A Marshal is a Counsellor who serves as an army's eyes, seeing the whole field at once, faster than anyone on it, and calling it while it happens. The old marshal kept the horses and laid out the camp. The new one knows where the bread is and where the enemy is. Louvois's magazines stock the French army's bread ahead of the march; the Sapa Inca's staff officers read a Spanish column by its dust and tie the count into a khipu. In a fight you call the next blow before it falls, and no foe you have read can hide from you. Off the field you read a camp, a road or a fortress and say how long it will last.",
+     "lead": "Above the Apurímac, a staff officer of the Sapa Inca sits on a cold rock with a khipu across his knees, reading the Spanish column by its dust. Four hundred foot, sixty horse, mules enough for nine days and the powder carried at the back where the sergeants can watch it. He ties the count into the cord, hands it to a runner, and by the next sunrise the storehouses on the column's road are empty.\n\nYou are an army's eyes. In a fight you call the next blow before it falls, and no foe you have read can hide from you. Off the field you read a camp, a road or a fortress and say how long it will last.",
      "features": [
       {
        "level": 3,
@@ -564,14 +564,14 @@
       {
        "level": 14,
        "name": "Terms",
-       "text": "Commanders on either side talk to you as a fellow officer. When you parley under a flag of truce or negotiate a surrender, a ransom, an exchange of prisoners or passage through someone's land, you have Advantage on the Charisma checks you make, and you can use your Intelligence modifier instead of your Charisma modifier for them. A commander who has met you across a field honors a truce you've agreed to, unless it has a very good reason not to.\n\n> **A way in.** The army that hired you is three days from starving, and the general hasn't been told."
+       "text": "Commanders on either side talk to you as a fellow officer. When you parley under a flag of truce or negotiate a surrender, a ransom, an exchange of prisoners or passage through someone's land, you have Advantage on the Charisma checks you make, and you can use your Intelligence modifier instead of your Charisma modifier for them. A commander who has met you across a field honors a truce you've agreed to, unless it has a very good reason not to."
       }
      ]
     },
     {
      "name": "Spymaster",
      "place": "chapter",
-     "lead": "A Spymaster is a Counsellor who serves a house by knowing everything about everyone it might face, in the back alley as well as at the ball. It's a good century for the work. The post offices of London and Paris keep back rooms where letters are opened, read and resealed, Aurangzeb keeps a news-writer (*waqia-navis*) beside every governor, and the Qing censors file memorials on every official. You read a face for what it values and fears, and you shout the warning before the spell lands. In every town, you already have someone inside the one place the party can't get into.\n\n> **The Spymaster's facts, in one place**\n>\n> When you Observe, you choose from these:\n>\n> - *Every Counsellor:* its highest ability score; its weakest saving throw; a Resistance, Immunity or Vulnerability; whether it's Bloodied; whether it's injured, sick with a disease or drunk, or has the Poisoned condition or any Exhaustion; its trade or station; whether it's armed or carrying something concealed.\n> - *Human Behavior (level 3), a creature that can speak:* whom it answers to; what it values most; whether it's hiding something right now; what it's most afraid of losing; its price.\n> - *Profile (level 6):* its most dangerous attack or ability, and whether it has used it; uses left of something it has used; whether it gives the orders; unseen allies or reinforcements nearby; whether it's not what it seems (outside a fight, a minute's study).",
+     "lead": "A woman leaves the Duchess's ball at eleven, having danced twice and said almost nothing. By morning she knows which of the guests owes money to whom, whose husband has been crying and why the Spanish envoy wore last year's lace. By noon a scullery maid in another house has told her the rest, for the price of a ribbon.\n\nYou serve a house by knowing everything about everyone it might face. You read a face for what it values and fears, and you shout the warning before the spell lands. In every town, you already have someone inside the one place the party can't get into.\n\n> **The Spymaster's facts, in one place**\n>\n> When you Observe, you choose from these:\n>\n> - *Every Counsellor:* its highest ability score; its weakest saving throw; a Resistance, Immunity or Vulnerability; whether it's Bloodied; whether it's injured, sick with a disease or drunk, or has the Poisoned condition or any Exhaustion; its trade or station; whether it's armed or carrying something concealed.\n> - *Human Behavior (level 3), a creature that can speak:* whom it answers to; what it values most; whether it's hiding something right now; what it's most afraid of losing; its price.\n> - *Profile (level 6):* its most dangerous attack or ability, and whether it has used it; uses left of something it has used; whether it gives the orders; unseen allies or reinforcements nearby; whether it's not what it seems (outside a fight, a minute's study).",
      "features": [
       {
        "level": 3,
@@ -611,14 +611,14 @@
       {
        "level": 14,
        "name": "The Back Stair",
-       "text": "You can run your Network without leaving your chair. The Back Stair, the spymasters' own society (*The World*, Powers and Factions, The Crowns and the Churches, The Back Stair), keeps a few shewstone pairs of its own at its stations, and you have the use of them. Shewstones are rare outside Mutapa; in the rules, they're *Sending Stones*. When you spend a favor, you can call on an asset in any settlement where you have ever declared one, anywhere in the world: the message goes by shewstone to the Back Stair's nearest station and by courier on, and the answer reaches you within 1 day.\n\n> **A way in.** Your best asset in the city has stopped answering, and the last thing it sent you was a name."
+       "text": "You can run your Network without leaving your chair. The Back Stair, the spymasters' own society (*The World*, Powers and Factions, The Crowns and the Churches, The Back Stair), keeps a few shewstone pairs of its own at its stations, and you have the use of them. Shewstones are rare outside Mutapa; in the rules, they're *Sending Stones*. When you spend a favor, you can call on an asset in any settlement where you have ever declared one, anywhere in the world: the message goes by shewstone to the Back Stair's nearest station and by courier on, and the answer reaches you within 1 day."
       }
      ]
     },
     {
      "name": "Hollowed",
      "place": "appendix",
-     "lead": "A Hollowed is a Counsellor whose computing has crowded out feeling. The mind works as well as it ever did, better perhaps, but it now looks at a person the way it looks at a lock, and the trades that pay for that are old ones. In play you are the Counsellor's poisoner and interrogator. Your Exploit can carry a dose, or a sentence the target can't bear to hear. Out of a fight you pass as an apothecary or a household taster, know who sells poison in any town and can read a body for the hand that killed it.\n\n*From the record:* the household taster; the mithridate, a little of everything every morning, against poison.\n\n*At the table:* settle two things with your table before the first session. First, the party's own Hollowed doesn't poison, interrogate or sell out another player character without that player's say. Second, the thing you kept (below) is what the table protects: the DM threatens it, the party notices when it's gone, and that is where the Hollowed's story lives. Keep the coldness in character.\n\nThe computation didn't take everything. Roll or choose one thing you kept.",
+     "lead": "The new taster at the Palazzo came with excellent references. She tastes the soup, the bread and the wine, and pronounces them safe, which they are. The poison was in the gloves, three days ago. She is already wondering who will hire her next, and finds she doesn't much care.\n\nA Hollowed is a Counsellor whose computing has crowded out feeling. The mind works as well as it ever did, better perhaps, but it now looks at a person the way it looks at a lock. You're a poisoner and an interrogator: your Exploit can carry a dose, or a sentence the target can't bear to hear.\n\n*At the table:* settle two things before the first session. The party's own Hollowed doesn't poison, interrogate or sell out another player's character without that player's say. And the thing you kept (below) is what the table protects: the DM threatens it, the party notices when it's gone, and that is where your story lives.\n\nThe computation didn't take everything. Roll or choose one thing you kept.",
      "features": [
       {
        "level": 3,
@@ -1137,7 +1137,7 @@
     {
      "name": "Grace",
      "place": "chapter",
-     "lead": "*The Art of Living.* A Courtier of Grace makes nothing you could hang on a wall. The work is the life itself, as Montaigne's essays and Gracián's art of worldly wisdom describe it, and the evening, as the salon and the tea ceremony keep it. The college's emblem is the crane standing watch with a stone in its raised foot, so that if it sleeps the stone falls and wakes it: Europe's old sign of vigilance, and the same bird Kyoto paints on its screens. You steady your friends, turn their failed rolls and run the evening itself: who sits where, who speaks and who goes home pleased. Only a Courtier of Grace carries a Regard past 5 (Reputation).\n\n> **Where to start.** Grace hands over more at level 3 than any other college: three features, with four named uses folded inside them. Learn Conversation first, because it's what the college is for: a minute's talk and 1 Ease, and someone thinks better of you. A Maxim a Day is a line you say each morning. Composure mostly runs by itself; it needs remembering only when a friend fails a save. The Hostess, The Cut Direct, Evenings and A Word in Time can wait until the moment for each one comes up.",
+     "lead": "*The Art of Living.* Paris, a Saturday in the Marais. Twenty people in one blue room: two duchesses, a bishop, a playwright nobody will produce, a mathematician, a Swedish envoy and a merchant's widow who isn't supposed to be there. By midnight the bishop has laughed at the playwright's joke, the mathematician has been asked to dinner by the envoy and the widow has been introduced to both duchesses as an old friend. The hostess hasn't said anything memorable all evening. That's how you know she arranged all of it.\n\nYou make nothing that could be hung on a wall. You steady your friends, turn their failed rolls and run the evening itself: who sits where, who speaks and who goes home pleased.\n\n> **Where to start.** Learn Conversation first, because it's what the college is for: a minute's talk and 1 Ease, and someone thinks better of you. The rest can wait until its moment comes up.",
      "features": [
       {
        "level": 3,
@@ -1174,7 +1174,7 @@
     {
      "name": "Honor",
      "place": "chapter",
-     "lead": "*The Duel and the Code.* A Courtier of Honor has made the duel an accomplishment: the swordplay, and the code that says who may fight whom, over what and in front of which witnesses. The fencing schools of Madrid and Bologna each teach a different art and agree on the code, and in Madrid the first lesson is a circle drawn on the floor of the salle. You challenge one creature and duel it under a code that binds both sides, and from level 6 every turn asks for two cuts or one, placed exactly.",
+     "lead": "*The Duel and the Code.* Madrid, a salle off the Calle Mayor, before the shutters are open. A circle is painted on the boards, with chords and tangents running through it like a geometry lesson. A young lord from Seville, who came to prove the Italian style better, has thrust four times and touched nothing. On the fifth the master takes one step along a chord, and the lord's blade is on the floor. The master bows, and asks whether he'd like to begin his lessons tomorrow.\n\nYou challenge one creature and duel it, under a code that binds you both, and from level 6 every turn asks for two cuts or one, placed exactly.",
      "features": [
       {
        "level": 3,
@@ -1211,7 +1211,7 @@
     {
      "name": "Psyche",
      "place": "chapter",
-     "lead": "*The Passions.* A Courtier of Psyche studies the passions, and this is the year for it: Le Brun gives his lecture on the expression of the passions in 1668, Descartes's *Passions of the Soul* came out in 1649, and the Ottoman hospitals have long treated the troubled mind with music, water and quiet. Psyche is the college of the Mysteries, the art of magic taken up as a study of its own. Where Grace wields the Courtier's social magic on a whole room, Psyche works it on one mind at a time. You know a felt passion from a performed one at a glance. With one Bonus Action you stir an enemy's passion so it falters, or settle a friend's so it holds, and your spells carry the same work with them.",
+     "lead": "*The Passions.* Edirne, the hospital of Bayezid. A patient who hasn't spoken in a year sits by the fountain. The courtier beside him doesn't play anything. She watches his face, waits for the grief to come up to the surface, and when it does, she lets him see that she sees it. He speaks for the first time since spring.\n\nYou know a felt passion from a performed one at a glance. With one Bonus Action you stir an enemy's passion so it falters, or settle a friend's so it holds, and your spells carry the same work with them.",
      "features": [
       {
        "level": 3,
@@ -1285,7 +1285,7 @@
     {
      "name": "Sight",
      "place": "chapter",
-     "lead": "*The Visual Arts.* A Courtier of Sight decides what a visitor sees, and in what order. The college has painting with light at its heart and sculpture, architecture and gardens around it: Hoogstraten's perspective boxes in The Hague; the Kanō painters' gold screens and sliding doors in the shogun's castles at Edo and Kyoto; the four-part gardens of Isfahan and Agra; and the plaques the brass-casters' guild makes for the oba's palace at Benin. In a fight you paint the field with light and shadow, lighting one creature for your friends and hiding another, and from level 6 your paintings become walls and doors.",
+     "lead": "*The Visual Arts.* The Hague, a merchant's hall. Samuel van Hoogstraten's peepshow box stands on a table: put your eye to the hole and you're looking down a Dutch house's corridor into a room where a dog sleeps by a chair. There's no corridor. The box is two feet wide. The courtier beside it is watching the guests' faces.\n\nYou decide what a visitor sees, and in what order. In a fight you paint the field with light and shadow, lighting one creature for your friends and hiding another, and from level 6 your paintings become walls and doors.",
      "features": [
       {
        "level": 3,
@@ -1322,7 +1322,7 @@
     {
      "name": "Verse",
      "place": "chapter",
-     "lead": "*Poetry and the Stage.* A Courtier of Verse is heir to the world's stages and to the poets who have stood before patrons. The stages run from Shakespeare's successors and Molière to the commedia, kabuki, kunqu and the Ottoman shadow play; the poets, from the ghazal and the griot's praise songs to the Shona clan praises (*madetembedzo*), the pulpit orator and the satire of the *filí*, Ireland's court poets. Many stages cast the same handful of parts under their own names. You put on a mask and play its part, and from level 6 your insults land as hard as your sword.",
+     "lead": "*Poetry and the Stage.* Paris, the Palais-Royal. Molière has the king's patronage and half the devout of Paris against him; *Tartuffe* is banned, and he's playing it anyway in private houses. The courtier in the second row isn't watching the stage. She's watching the archbishop's secretary, who has started to laugh.\n\nYou put on a mask and play its part, and from level 6 your insults land as hard as your sword. The parts are the same on every stage, from the commedia to kabuki to the Ottoman shadow play, only renamed.",
      "features": [
       {
        "level": 3,
@@ -2159,7 +2159,7 @@
     {
      "name": "Chemist",
      "place": "chapter",
-     "lead": "The Chemist's branch of the guild is the Great Work, taken as a workshop procedure. The alchemists describe the Work in four stages (black, white, yellow and red), and the art's three principles came down through Jabir's sulfur and mercury and Paracelsus's salt. Mutapa's Chemists made each stage do a job, and they keep the royal water that dissolves platinum. You brew a batch of healing, fire and speed elixirs each morning, and your Arc Gun can burn with acid.",
+     "lead": "The alchemists describe the Great Work in four stages, black, white, yellow and red, and spend lifetimes arguing over what they mean. Mutapa's Chemists took the same four stages and made each one do a job. You brew elixirs of healing, fire and speed each morning, your Arc Gun can burn with acid and you keep the royal water that dissolves platinum.",
      "features": [
       {
        "level": 3,
@@ -2233,7 +2233,7 @@
     {
      "name": "Constructor",
      "place": "chapter",
-     "lead": "A Constructor builds a companion and keeps it. Mutapa's first constructs were pumps, built to drain the deep mines on the Dyke every morning without tiring, and the workshops kept finding them more to do. Yours fights beside you: it holds the doorway so enemies can't pass, and strikes when you shoot.",
+     "lead": "Mutapa's first constructs were pumps, built to drain the deep mines every morning without tiring, and the workshops kept finding them more to do. Yours fights beside you: it holds the doorway so enemies can't pass, and strikes when you shoot. You'll tell people it's a machine. You've also named it, and you talk to it, and it isn't for sale.",
      "features": [
       {
        "level": 3,
@@ -2302,7 +2302,7 @@
     {
      "name": "Gunner",
      "place": "chapter",
-     "lead": "A Gunner builds the big work Mutapa doesn't sell: a gun that needs no hand on it, set where it can see the field. Gunners garrison the places Mutapa can't afford to lose, from the harbor at Sofala to Hoerikwaggo at the Cape, where the turrets look over the grazing of the Khoekhoe chiefdoms on Table Bay, the Goringhaiqua among them, who keep the arrangement for the iron and copper it brings and the ships it keeps off their herds. You set down a turret that fires whenever you do, and later you lob shells that burst over a crowd.",
+     "lead": "You build the big work Mutapa doesn't sell: a gun that needs no hand on it, carried on your back and set down in a breath where it can see the field. It fires whenever you do, and later you lob shells that burst over a crowd. One Gunner on a ridge holds what used to take a company.",
      "features": [
       {
        "level": 3,
@@ -2371,7 +2371,7 @@
     {
      "name": "Lionskin",
      "place": "chapter",
-     "lead": "A Lionskin wears the work. The name comes from the lion, Mutapa's royal animal, in whose voice the royal ancestors speak. It also comes from the lion masks the first suits wore at the king's gates, where the guard serves under the *mukomohasha*, the crown's commander. You wear a powered suit of heavy armor with the Arc Gun built in, set each morning as the quiet Lioness or the Lion that holds a gate.",
+     "lead": "You wear the work: a powered suit of heavy armor with the Arc Gun built in, set each morning as the quiet Lioness or the Lion that holds a gate. The lion is Mutapa's royal animal, in whose voice the royal ancestors speak, and the first suits stood at the king's gates in lion masks, with manes of drawn copper wire that lift and crackle when the suit is charged.",
      "features": [
       {
        "level": 3,
@@ -2445,7 +2445,7 @@
     {
      "name": "Mapmaker",
      "place": "chapter",
-     "lead": "A Mapmaker draws a map exact enough that the place has to agree with it. The guild's surveyors draw the borders of the tributary kingdoms (Uteve, Manyika and Barwe), and a senior Mapmaker always knows the longitude. You fold your map to move your friends across the field and to throw your enemies to the ground.",
+     "lead": "If a map is exact enough, the place has to agree with it. Yours is drawn on treated cloth with a wire of platinum laid into the margin, and it draws itself as you walk. Fold the map, and the place folds: your friends cross the field in a step, and your enemies go to the ground.",
      "features": [
       {
        "level": 3,
@@ -3130,7 +3130,7 @@
     {
      "name": "Ballistician",
      "place": "chapter",
-     "lead": "The Ballistician is the master gunner, the natural philosopher any army can use. Practice puts a shot near the target, and arithmetic puts it on the target. You shoot past cover and at any range, aim a battery's guns as well as your own and learn to place a shot that blunts, stops or disarms instead of one that only hurts more.\n\n*From the record:* Niccolò Tartaglia's science of gunnery (1537) and his gunner's quadrant; Galileo's parabola (1638); the gunners of the imperial foundry at Tophane, the Mughal artillery, the Jesuit Schall in Beijing, the Dutch, the Venetians and both sides of the trenches at Candia.",
+     "lead": "Candia, the twenty-first summer of the siege. The Venetian gunners had been firing at the same Ottoman battery for a week. The Ottoman gunner across the ditch had spent the week doing arithmetic on a slate. He fired once, on the eighth day, and the Venetian gun didn't fire again.\n\nPractice puts a shot near the target, and arithmetic puts it on the target. You shoot past cover and at any range, aim a battery's guns as well as your own and learn to place a shot that blunts, stops or disarms.",
      "features": [
       {
        "level": 3,
@@ -3172,7 +3172,7 @@
     {
      "name": "Crowner",
      "place": "chapter",
-     "lead": "A Crowner reads the dead for a court. Where everyone else sees a body and a story, you see the order things happened in: the wound, the fall, the hand that was or wasn't there. You read a scene and a body for what happened, find the flaw in whatever you study and name suspects that a fight proves right or wrong.\n\n*From the record:* the English coroner, the \"crowner\" of common speech and of the gravediggers in *Hamlet*, and the deodand; Song Ci's 1247 handbook on examining the dead; the physicians and surgeons who swear to a wound before the courts of Rome and the German lands. Anyone who reads the dead for a court is a Crowner here.",
+     "lead": "The jury had already decided it was the wife. Twelve men from four townships, crowded into the back room of the Bell, and the body on the table under a sheet. The crowner lifted the sheet, looked at the dead man's hands for a long time and asked the innkeeper who had laid the fire in this room, and when. The wife went home that night. The innkeeper didn't.\n\nYou read the dead for a court. You see the order things happened in, find the flaw in whatever you study and name suspects that a fight proves right or wrong. *Crowner* is England's word, for the coroner; the work is done wherever a magistrate, a qadi or a council of elders has to know how somebody died.",
      "features": [
       {
        "level": 3,
@@ -3219,7 +3219,7 @@
     {
      "name": "Experimentalist",
      "place": "chapter",
-     "lead": "An Experimentalist raises fire, lightning, thunder, cold and acid without any magic, in sealed glass mixed the night before. This is the newest work in natural philosophy, the least understood and the most likely to cost you your eyebrows. You carry two prepared experiments and release them as blasts that need no feature of the place, at a small risk to yourself.\n\n*From the record:* the Accademia del Cimento in Florence (motto *provando e riprovando*, \"trying and trying again\"; experiments published and academy closed in 1667); Boyle's air pump in London; gunpowder from China, and the Arabic books' \"Chinese snow\" for saltpeter.",
+     "lead": "The Cimento closed last year, when its patron took a cardinal's hat, and its glassware went into the Medici cupboards. Not all of it. Now the men who came for her are on the top floor of a granary in Pisa, and she is on the stairs below with one sealed vessel, and a strong suspicion about the dust hanging in the air up there that no one has yet written down.\n\nYou raise fire, lightning, thunder, cold and acid without any magic, in sealed glass mixed the night before. This is the newest work in natural philosophy, the least understood and the most likely to cost you your eyebrows.",
      "features": [
       {
        "level": 3,
@@ -3271,7 +3271,7 @@
     {
      "name": "Naturalist",
      "place": "chapter",
-     "lead": "A Naturalist studies living things until the monsters make sense. Most of them were always animals, with a range, a season and a weakness, and the people who live alongside them usually knew it first. You learn what a creature can do and what it fears by studying it, make it worse at resisting your Mechanism and turn its remains into remedies and specimens.\n\n*From the record:* Francesco Redi's flies (Florence, 1668); Maria Sibylla Merian's caterpillars (Frankfurt); Li Shizhen's *Bencao gangmu*; the Mexica herbal written down at Tlatelolco in 1552 by the Nahua scholars Martín de la Cruz and Juan Badiano.",
+     "lead": "Her grandmother said the beast that took the goats had an eagle's head and a lion's body, and had guarded gold since before the khans. She spent nine days in a blind on the ridge. It had a beak, and four legs, and a frill, and it was a mother. The gold was a vein of quartz it slept on because the stone held the day's heat into the night. She wrote it all down. Then she told the herders where it would hunt next, and when.\n\nYou study living things until the monsters make sense. You learn what a creature can do and what it fears, make it worse at resisting your Mechanism and turn its remains into remedies and specimens.",
      "features": [
       {
        "level": 3,
@@ -3313,7 +3313,7 @@
     {
      "name": "Navigator",
      "place": "chapter",
-     "lead": "A Navigator wants the position, exactly. The Pacific, the Indian Ocean and the Atlantic each have their own masters of the craft, who solved the seas they sail. You have learned from at least one of them, and you are never lost on any road, sea or plane. In a fight you call out paths that move your allies out of danger and blunt the blows and blasts aimed at them.\n\n*From the record:* Giovanni Domenico Cassini's tables of Jupiter's moons (Bologna, 1668) and the longitude problem; the pilot with a backstaff and a log line; the Arab and Gujarati masters (*mu'allim*) with a kamal and the verses of Ibn Majid; the Chinese pilot with a compass and a book of needle routes; the Carolinian master who holds a star compass of thirty-two houses in memory.",
+     "lead": "Forty days out of Surat, the pilot's reckoning and the captain's disagreed by two hundred miles. No one can hold a glass on Jupiter from a rolling deck, so she had them put her ashore on the first sandbar with a clear night over it. She timed two of Jupiter's moons into the planet's shadow against the tables she had kept from her own nights ashore at Surat, and came back aboard and said where they were. Nobody on the ship liked her much. Nobody on the ship ran aground.\n\nYou're never lost, on any road, sea or plane. In a fight you call out paths that move your allies out of danger and blunt the blows and blasts aimed at them.",
      "features": [
       {
        "level": 3,
@@ -3895,7 +3895,7 @@
     {
      "name": "Combat Medic",
      "place": "chapter",
-     "lead": "A Combat Medic serves with the soldiers and fights beside them. Every army has had healers like you, and every soldier who was carried off a field remembers who did the carrying. You wear armor, carry Martial weapons and gain Extra Attack at level 6, and once on each Attack action one shot can carry your healing to a friend across the field or a sickness into an enemy.\n\n*From the record:* Ambroise Paré, who learned surgery with the French army; the *Feldscher*, the barber-surgeons of the German and Swiss regiments; Japan's *kinsōi*, the wound doctors of the warring century.",
+     "lead": "On the Gotthard road, the medic riding with the caravan draws his bow at the brigands' captain and puts the arrow into the back of a muleteer who has just been knifed. The muleteer stands up. The brigands, who were told the caravan carried only doctors, reconsider.\n\nYou serve with the soldiers and fight beside them. You wear armor, carry Martial weapons and gain Extra Attack at level 6, and once on each Attack action one shot can carry your healing to a friend across the field, or a sickness into an enemy.",
      "features": [
       {
        "level": 3,
@@ -3937,7 +3937,7 @@
     {
      "name": "Doctor",
      "place": "chapter",
-     "lead": "The Doctor holds the title the universities give, and the art the great hospitals learned on their crowded wards: one physician keeping many patients alive at once. You link your patients in a chain of vital current. In the middle of a fight you heal and bolster them from anywhere along it, and step through the air to whichever of them needs you.\n\n*From the record:* the doctorate of Padua, Montpellier and Leiden, where since 1658 Franciscus Sylvius has taught at the bedside in the Caecilia Hospital; the *hakim*s of Isfahan and Delhi; China's scholar-physicians.",
+     "lead": "You keep many patients alive at once. You link them in a chain of vital current, heal and bolster them from anywhere along it, and step through the air to whichever of them needs you. Lanternhall says it worked this out on a ward with forty beds to one doctor. The *hakim*s of Isfahan say they have always taken a household's pulse as one.",
      "features": [
       {
        "level": 3,
@@ -3969,7 +3969,7 @@
     {
      "name": "Hedge Witch",
      "place": "chapter",
-     "lead": "The Hedge Witch knows what the schools teach but learned it from people who could never pay for a school, and works under a harder law. The vitality you give comes out of an enemy, out of the pain you and your friends share and, when you must, out of your own blood. You curse as readily as you cure.\n\n*From the record:* the cunning folk under their many names (cunning man and wise woman, *znakhar* and *znakharka*, *curandera*, *saludador*, *nganga*); the burnings of Würzburg and Bamberg, 1626–1631; Muscovy's decree of 1653 against sorcery.",
+     "lead": "In a Franconian village, the cunning woman the prince-bishop's men came to arrest curses the witch-finder to his face. The blood comes out of his mouth and goes into the wounds of the farmer who stood in the door, and the farmer gets up.\n\nYou know what the schools teach, and learned it from people who could never pay for a school. The vitality you give comes out of an enemy, out of the pain you and your friends share and, when you must, out of your own blood. Life costs life, and you decide whose.",
      "features": [
       {
        "level": 3,
@@ -4011,7 +4011,7 @@
     {
      "name": "Plague Doctor",
      "place": "chapter",
-     "lead": "The Plague Doctor is the healer a city hires before the sickness comes: masked, paid in advance and half an officer of the health board. You release your healing as a cloud of miasma that mends your friends and, from level 6, can turn noxious on your enemies. You also know the quarantine law of every port you enter.\n\n*From the record:* the beaked costume a Nuremberg engraver printed in 1656; Venice's quarantine island and its forty days; London, 1665; Wu Youxing's *Treatise on Pestilence* (Suzhou, 1642).",
+     "lead": "Naples, 1656, in a street the carts have stopped coming to. A man in a beaked mask gestures from under his robes, and a gold haze settles over the house he has been treating; by morning the fevers there have broken. Down the street a gray one settles over the men who have been looting the empty houses, and they begin to cough.\n\nYou release your healing as a cloud of miasma that mends your friends and, from level 6, can turn noxious on your enemies. You're half an officer of the health board, and you know the quarantine law of every port you enter.",
      "features": [
       {
        "level": 3,
@@ -4053,7 +4053,7 @@
     {
      "name": "Surgeon",
      "place": "chapter",
-     "lead": "The Surgeon works at a distance. Your Knife cuts where you send it, from 60 feet away, while you stand still and watch, and from level 6 it hangs in the air at a point you choose. Each cut that lands can carry your healing to someone near you or near the target. The Chirurgeons with their saws call it showmanship; a market square will stand all afternoon to see it.\n\n*From the record:* cataract couching with a fine needle, taught since the *Sushruta Samhita* and still done by itinerant oculists in market towns; Japan's *Kasuparu-ryū*, the Caspar school, grown from a report on a Dutch Company surgeon's work in Edo in 1650.",
+     "lead": "Your instrument never touches the patient. It cuts where you send it, from 60 feet away, while you stand still and watch, and from level 6 it hangs in the air at a point you choose. Each cut that lands can carry your healing to someone nearby. The Chirurgeons with their saws call it showmanship. You call the saw crude.",
      "features": [
       {
        "level": 3,
@@ -4090,7 +4090,7 @@
     {
      "name": "Anatomist",
      "place": "appendix",
-     "lead": "Your medicine works on the nerves, and through them on the mind. The anatomists have only lately begun to draw the brain and the cords that run from it. You have learned to send healing along those cords to a friend 30 feet away, to steady them against fear and charm and, when you must, to cast the spells that frighten, stun and break a mind. Out of a fight you read fear, pain and drink in anyone you talk with, and you can tell a seizure from a possession, a curse or a performance.\n\n*From the record:* Thomas Willis's *Cerebri anatome* (London, 1664), drawn by Christopher Wren, which gave *neurologia* to print; the wards for troubled minds in the hospitals of Cairo, Damascus and Aleppo; Japan's Tōdōza, the guild of blind practitioners of the needle and of massage.",
+     "lead": "Your medicine works on the nerves, and through them on the mind. You send healing along them to a friend 30 feet away, steady your friends against fear and charm and, when you must, cast the spells that frighten, stun and break a mind. You can tell a seizure from a possession, a curse or a performance.",
      "features": [
       {
        "level": 3,
@@ -4162,7 +4162,7 @@
     {
      "name": "Chirurgeon",
      "place": "appendix",
-     "lead": "You heal with a saw in hand. Wherever an army marches, someone stands in the mud behind the line and takes off the leg that would otherwise kill its owner; the Chirurgeon is the physician who decided to stand in the line instead. You fight in the front rank, and every cut you land mends you and drives the enemy back. When the fight is over you can take a ruined limb on a table and fit its owner with a new one, and in any town you can set up a barber's chair, draw teeth and hear what the place is saying.\n\n*From the record:* the barber-surgeons, who share a guild with the barbers; the Ottoman *cerrah*s and Sabuncuoğlu's *Imperial Surgery* (Amasya, 1465); the *jarrah* of a Mughal camp; the surgeons of the Nahua towns of New Spain, who close a wound with human hair and a thorn.",
+     "lead": "Wherever an army marches, someone stands in the mud behind the line and takes off the leg that would otherwise kill its owner. You decided to stand in the line instead. You fight in the front rank with a saw, and every cut you land mends you and drives the enemy back. When the fight is over you can take a ruined limb on a table, and fit its owner with a new one.",
      "features": [
       {
        "level": 3,
@@ -4209,7 +4209,7 @@
     {
      "name": "Immortalist",
      "place": "appendix",
-     "lead": "The Immortalist turned the Physician's magic inward, to see how far a body could go. You found the Font inside yourself, and you pay for spells with your own life as well as with spell slots: your Hit Point Dice become a second supply of magic. Your harm takes the form of your own energy (fire, cold, lightning, radiance or the will), and as you rise, your body stops aging, stops needing food or air and refuses to die easily. Out of a fight, you can tell by touch whether the Font has opened in someone, and the seekers in every city find you before you find them.\n\nA student from Basel crouches in an alley behind the university with a hand pressed flat to her own chest. What leaves her other hand is her pulse, made visible: it drops the man with the knife, and the friend bleeding against the wall finds the wound closing. She breathes out slowly, like someone setting down a weight she would like to pick up again.\n\nBasel calls the Font a discovery; older traditions would call it late. The Nath yogis of northern India, who follow Gorakhnath and wear the earrings given at initiation, sought the perfected body through hatha yoga and alchemy long before Basel had a university, and in a few of them, the Sandhyānāthas, the practice opened the Font. What an Immortalist calls Symbiosis they call the *siddhis*: the body that doesn't age, the body that flies. In China the Qiuxianzhe, the fallen court alchemists, went looking for it in cinnabar, while the Daoists of the Complete Perfection school refine an inner elixir in the body itself; in 1656 Wang Changyue gave the precepts to more than a thousand at the White Cloud Temple in Beijing. An Immortalist of the Sandhyānāthas, the Qiuxianzhe or the Daoists practices the specialty as their teachers did: by discipline, under a teacher, over years.\n\nTwo kinds of student find the Font: those who went looking, and those in whom it opened unasked. The second kind spend ten years learning to live with it.\n\n*For a campaign about a healer and the monster inside, see the optional rule, the Monster Within, below.*\n\n> **Further in.** The Font takes energy wherever it finds it; it needs no one source. The five energies are that truth showing in one body. The rest is beyond anyone in 1668: far below the sunlight, life crowds around the fires that vent from the sea floor, and the Font drinks their heat in the dark. The Hidden's civilization under the Indian Ocean has Immortalists of its own (*The World*, The State of the World, Mutapa and the Indian Ocean, The Hidden Here).",
+     "lead": "A student from Basel crouches in an alley behind the university with a hand pressed flat to her own chest. What leaves her other hand is her pulse, made visible: it drops the man with the knife, and the friend bleeding against the wall finds the wound closing. She breathes out slowly, like someone setting down a weight she would like to pick up again.\n\nYou turned the Physician's magic inward, to see how far a body could go, and found the Font inside yourself. You pay for spells with your own life as well as with spell slots: your Hit Point Dice become a second supply of magic. Your harm takes the form of your own energy, and as you rise your body stops aging, stops needing food or air and refuses to die easily.\n\nBasel calls it a discovery. The Nath yogis of northern India and the Daoists of the Complete Perfection school, who have been at it for centuries, are too polite to comment. They come to it by discipline, under a teacher, over years. In others it opens unasked, and they spend ten years learning to live with it.\n\n*For a campaign about a healer and the monster inside, see the optional rule, the Monster Within, below.*\n\n> **Further in.** The Font takes energy wherever it finds it; it needs no one source. The five energies are that truth showing in one body. The rest is beyond anyone in 1668: far below the sunlight, life crowds around the fires that vent from the sea floor, and the Font drinks their heat in the dark. The Hidden's civilization under the Indian Ocean has Immortalists of its own.",
      "features": [
       {
        "level": 3,
@@ -4251,7 +4251,7 @@
     {
      "name": "Vitalist",
      "place": "appendix",
-     "lead": "You couldn't find where your body stopped. The life in your chest and the life in the air, the ground, the river and the people beside you are one current, and you're a place where it runs strong. When you heal someone, you aren't giving away something of yours: you mend a little yourself, and whatever they can't hold goes on to the next one who needs it. You work with your hands as much as your simples: you lay them on a patient, the warmth runs through, and the patient feels it before the medicine.\n\nIt shows on you, too. A Vitalist has the look of someone just back from a long walk in good air, a warmth in the face that doesn't fade in a sickroom or a siege. In the villages you arrive with a basket of simples, open every window and ask for nothing but the room over the byre, and you can diagnose and treat a field, a well or a herd as readily as a patient. Europe has no school for animal doctors, and every court runs on horses, so Lanternhall calls Vitalists the horse doctors, and the Grand Equerry sends for them first.\n\nParacelsus said the body is a little world and the world a great body. Lanternhall took the inward half and found the Font; the Vitalists took the other half at its word. Many traditions have their herbal: Li Shizhen's *Bencao gangmu*, Ibn al-Baytar's book of simples on apothecaries' shelves from Cairo to Istanbul, the living practice of the Ayurvedic physicians of the Malabar coast, the knowledge an *n'anga* in Mutapa carries in memory, root by root, and the plant knowledge of the Duwamish and their Coast Salish neighbors on the great sound of the northwest coast, where the first lesson is telling camas from death camas. A Vitalist trained in one is its student and doesn't own it. No European ship has reached that sound, and a Duwamish Vitalist there reads the herring spawn, treats a camas prairie by burning it and has never heard of Lanternhall.\n\nThe bandage and the hands each have their controversy. Since 1658 Europe has argued about Sir Kenelm Digby's powder of sympathy, which heals a wound through the bandage that bound it, wherever the patient is. A Vitalist makes it work, which settles that question and starts several others. In 1666 all England talked about Valentine Greatrakes, the Irish Stroker, who cured by passing his hands over the sick, and Charles II touches thousands a year for the King's Evil. In Isfahan and Delhi a healer breathes a prayer over the sick, the *dam*. Lanternhall says most of them are sincere and a few are Vitalists.",
+     "lead": "You couldn't find where your body stopped. The life in your chest and the life in the air, the ground, the river and the people beside you are one current, and you're a place where it runs strong. When you heal someone, you mend a little yourself, and whatever they can't hold goes on to the next one who needs it. You lay your hands on a patient, the warmth runs through, and the patient feels it before the medicine.\n\nIn the villages you arrive with a basket of simples, open every window and ask for nothing but the room over the byre. You can treat a field, a well or a herd as readily as a person. Lanternhall calls you the horse doctors, which is meant to sting, and the Grand Equerry sends for you first.\n\nEvery tradition has its herbal, and the knowledge has owners. The Duwamish and their Coast Salish neighbors, on the great sound of the northwest coast, begin with telling camas from death camas. A Vitalist there treats a camas prairie by burning it, and has never heard of Lanternhall.",
      "features": [
       {
        "level": 3,
@@ -5518,7 +5518,7 @@
     {
      "name": "The Bridge",
      "place": "chapter",
-     "lead": "A Revelator of the Bridge stands in the narrow place. Many peoples that judge their dead put a crossing or a weighing in the way: the Zoroastrians' Chinvat, wide for the righteous and a blade's edge for the rest; the Sirat of the hadith, thinner than a hair; the Naihe bridge of the Ten Kings' courts; the hall where Egypt weighed the heart against Maʿat's feather; the Brig o' Dread of the Lyke Wake Dirge. A Bridge Revelator has stood at the near end of all of them and come back holding the scale. In a fight you Weigh the foe that worries you, take the blows meant for your friends and make the Weighed pay for every blow it lands. Out of one, you read seals and forms, know which clerk to see and give the evidence nobody else will.\n\nYour road runs from the Bridgehead, the bridge's near end in the Deep Ethereal (level 3), back up to the Celestial Bureaucracy (level 7) and at last across into Acheron (level 15).",
+     "lead": "*Endure What You Are Commanded to Endure*\n\nOn the old bridge at Mostar, a woman in her grandfather's mail plants herself in the middle of the span. The brigand's maul comes down on her friend and lands on her instead. She says his name aloud, the way a clerk enters a name in a register, and when he turns on her he finds every step toward her heavier than the last.\n\nMany peoples who judge their dead set a crossing in the way: the Zoroastrians' Chinvat, broad for the just and narrow as a blade for everyone else; the Sirat of the hadith, thinner than a hair; the Naihe bridge of the Ten Kings' courts. You have waited at the foot of every one, and come back holding the scale. You Weigh the foe that worries you, take the blows meant for your friends and make the Weighed pay for every blow it lands.\n\nYour road runs from the Bridgehead, in the Deep Ethereal (level 3), back up to the Celestial Bureaucracy (level 7) and at last across into Acheron (level 15).",
      "features": [
       {
        "level": 3,
@@ -5602,7 +5602,7 @@
     {
      "name": "The River of Life",
      "place": "chapter",
-     "lead": "A Revelator of the River of Life keeps people standing. You went under the water and were given back, and you carry a little of the river ever after: a Wellspring you set down in the middle of a fight and move wherever it's needed, which lifts the fallen before they have to roll. Out of a fight the water still knows you: you find out whether a well is safe, make a town's water clean and learn what a river took.\n\nThe River of Life rises in Eden (level 15), runs through Elysium (level 7) and pours out into the sea at the edge of the world. There, in the Deep Ethereal, the Maelstrom turns it back toward its source, and that whirlpool is where your road begins (level 3). Every coast has a shore that touches it. On the plateau between the Zambezi and the Limpopo, the pool spirits, the *njuzu*, draw a person under and send them home a healer, an *n'anga*. The Irish voyage tales sail west to the Land of Women and the Plain of Delight, and Urashima stayed in the dragon king's palace under the waves and came home three hundred years late.",
+     "lead": "*Heal Through the River That Never Ends*\n\nOn the beach at Bahrain, a pearl diver opens her hand toward the Gulf. Water rises clear out of the sand among the wounded, and over it drifts a pale light like the moon on a pool, which settles on the sailor who can't see and gives him back his eyes.\n\nYou went under the water and were given back, and you carry a little of the river ever after: a Wellspring you set down in the middle of a fight and move wherever it's needed, which lifts the fallen before they have to roll.\n\nThe river rises in Eden (level 15), runs through Elysium (level 7) and pours out into the sea at the edge of the world. There, in the Deep Ethereal, the Maelstrom turns it back toward its source, and that whirlpool is where your road begins (level 3). Every coast has a shore that touches it.",
      "features": [
       {
        "level": 3,
@@ -5701,7 +5701,7 @@
     {
      "name": "The Mountain",
      "place": "chapter",
-     "lead": "A Revelator of the Mountain comes from the middle of everything. Every road starts at the center, and many peoples' gods keep a house on the Mountain's slopes, so nowhere is quite foreign to you: you pick up tools, languages and manners the way a child of a crossroads town picks up every traveler's greeting. The Mountain lends its gifts freely and takes them back as freely. You change your mind more readily than other Revelators do, and your spirit stands beside your friends to turn aside the blows meant for them.\n\nThe Mountain is the heart of the earth and the world-axis that many peoples' worlds stand on: Olympus, Meru, Kunlun, Hara Berezaiti. It rises from its Foot in the Deep Ethereal (level 3), through the Middle World on its slopes (level 7), to Svarga at its summit (level 15). Its first gift is named for *arete*, Greek for excellence: being good at being what you are.",
+     "lead": "*Stand Where Every Road Meets*\n\nAt a roadside shrine in the Alborz, a Revelator lays her hand on a caravan guard's shoulder. The gray of the mountain comes up through his skin, and the first bandit to land a blade on him backs away as if he had struck a cliff and found it looking at him. Behind her, a spirit with more arms than it needs lifts the fallen mules back onto their feet.\n\nWherever a people says its gods live on a mountain, it means this one: Olympus, Meru, Kunlun, Hara Berezaiti. Every road starts there, so nowhere is quite foreign to you, and you pick up tools, languages and manners the way an innkeeper's child picks up greetings. The Mountain lends its gifts freely and takes them back as freely, and your spirit turns aside the blows meant for your friends.\n\nIt rises from its Foot in the Deep Ethereal (level 3), through the Middle World on its slopes (level 7), to Svarga at its summit (level 15).",
      "features": [
       {
        "level": 3,
@@ -5810,7 +5810,7 @@
     {
      "name": "The River of Death",
      "place": "chapter",
-     "lead": "A Revelator of the River of Death keeps company with the dead: two spirits at a time (one to scout or carry while the other stands by a friend), a crowd of unpaid shades let into a fight and at last the Ferryman himself. Many peoples send their dead over water, and many ask a fare: the obol for Charon on the Styx, six coins in the coffin for Japan's Sanzu, the tail of a cow given away in life to hold while crossing the Vaitarani, the gold-roofed bridge over the Gjöll on the road to Hel. The Wheel puts this river at the bottom and files its Revelators with the hells, but down isn't evil. At a deathbed, you tell the passenger what the crossing costs and see that they get across.\n\nThe river rises in the Source Mists, in the Deep Ethereal, where your road starts (level 3), and runs down to Asphodel (level 7) and Tartarus (level 15).",
+     "lead": "*Carry Whoever Pays the Fare*\n\nA man in a gray coat stands on a Venetian quay and waits for a ferry that went down in the lagoon a century and a half ago. At the next bell its passengers come up the steps out of the water, a whole crowd of them, wet and patient, and the men who followed him into the alley find themselves in a press of the dead.\n\nMany peoples send their dead over water, and many ask a fare: the obol for Charon, six coins in the coffin for Japan's Sanzu, the tail of a cow given away in life to hold while crossing the Vaitarani. Whoever pays is carried, and those who couldn't are the Unpaid, who wait on the bank and remember who was kind to them. You keep their company: two spirits at a time, then a crowd let into the fight, and at last the Ferryman himself.\n\nThe river rises in the Source Mists, in the Deep Ethereal (level 3), and runs down to Asphodel (level 7) and Tartarus (level 15). The learned file you with the hells. Down isn't evil.",
      "features": [
       {
        "level": 3,
@@ -5904,7 +5904,7 @@
     {
      "name": "The Tree",
      "place": "chapter",
-     "lead": "A Revelator of the Tree fights in the front rank, armed and trained by the spirits who chose them. In the press they change places with their own spirit, and when they fall they get up again. The Tree takes fighters, and it takes them through their dead: in Siberia a dead shaman's spirit chooses the next with an illness that lasts until the call is accepted, and in the north a hall's chosen dead pick up the soldier who wouldn't lie down. After that the dead stay at your back, and they're loud about it.\n\nThe Tree stands with its roots in the Wells (level 3), where the Deep Ethereal meets the Lower World (the Plenum's lower realms), its trunk through the Middle World and its branches through Valhalla (level 7), Chaos (level 15) and Eden. The peoples with a tree at the world's center each see part of it: Yggdrasil, the World Ash of the Edda; the Maya ceiba, the *yaxche*; the *ashvattha* of the Upanishads and the Gita; the notched birch the Evenki, Sakha and Altai shamans climb; the Sámi world pillar. The features carry the northern names, but a Revelator from the Lena country or the Itza lake makes the climb as their own people do, and can call each feature by their own people's name for it.",
+     "lead": "*Fight With the Dead at Your Back*\n\nOn the ice of the Great Belt, the winter the Swedish army marched across the sea, a dragoon who should be dead gets up off the ice. The gray-bearded spirit at his shoulder, a warrior from a hall that has been feasting for a thousand years, is roaring at him to get up, and he does, and roars it in turn at the next man down.\n\nYou fight in the front rank, armed and trained by the spirits who chose you. In the press you change places with your own spirit, and when you fall you get up again. The Tree takes fighters, and it takes them through their dead, who stay at your back afterward and are loud about it.\n\nThe Tree stands with its roots in the Wells (level 3), its trunk through the Middle World and its branches through Valhalla (level 7), Chaos (level 15) and Eden. The features carry the northern names, but the climb is older than the names. A Revelator from the Lena country or the Itza lake makes it as their own people do, and can call each feature by their own people's name for it.",
      "features": [
       {
        "level": 3,
@@ -6003,7 +6003,7 @@
     {
      "name": "The Forge",
      "place": "chapter",
-     "lead": "A Revelator of the Forge has stood at the smithy in the heart of the Mountain, where every road meets. The other five pathways are roads out from the world. The Forge is where they come together and something gets made: it burns the Tree's wood, draws its water from the River of Life, quenches the work into the River of Death and sends what it makes out across the Bridge, which it built. In a fight you temper an ally against the next blow and send them in burning. Out of one, any workshop takes you in, you know who made a thing and when, and you can mend what's broken.\n\nYour road runs from the Hearth, where every fire anyone has stared into long enough opens onto the Deep Ethereal (level 3), up to the House of Song's workshops (level 7), and down at last to Gehenna's refining fire (level 15). Between them it passes through the Middle World, at the center of the Wheel, where the Mountain's fire is: from the House of Song above to Gehenna below, work shared and work sold.",
+     "lead": "*Make What Outlasts You*\n\nIn a smithy at Catania, under Etna, a woman with burn scars to the elbow plunges a blade into the quenching tub. The water hisses and goes on hissing long after it should stop, and for a moment the apprentice sees it running away under the floor, downhill, toward somewhere very far below.\n\nHephaestus has a forge, and so do Ogun, Goibniu and Ptah. You've stood in it, and it's one forge, seen from different roads. It burns the Tree's wood, draws its water from the River of Life, quenches the work into the River of Death and sends what it makes out across the Bridge, which it built. In a fight you temper an ally against the next blow and send them in burning.\n\nYour road runs from the Hearth, where every fire anyone has stared into long enough opens onto the Deep Ethereal (level 3), up to the House of Song's workshops (level 7), and down at last to Gehenna's refining fire (level 15).",
      "features": [
       {
        "level": 3,
@@ -7820,7 +7820,7 @@
     {
      "name": "Binding",
      "place": "border",
-     "lead": "You learn the arts of binding yourself and others, whether with word, thread or root.\n\n*From the record:* knot magic and knotted vows: the wind that sailors buy tied in knots from the Sámi and the Finns, the garment corners knotted together at a Hindu wedding, the red thread round a child's wrist in Kraków and in Kathmandu.",
+     "lead": "In the palace at Delhi, a lady of the imperial household is sent to settle a feud between two of the princesses' women. She ties a knot in a loose piece of twine, and the two women fall silent, each suddenly feeling a profound bond with the other.\n\nYou bind yourself and others, with word, thread or root: a foe to a friend, a post or another foe, with a prohibition it pays to break.",
      "features": [
       {
        "level": 3,
@@ -7899,7 +7899,7 @@
     {
      "name": "Changing",
      "place": "border",
-     "lead": "Fate flows through and around you, and you learn to guide the stream.\n\n*From the record:* the ordinary tools of chance (a coin, a die, a card) that every gaming house kept, in Venice or in Suzhou, and every soldier's pack and sailor's sea chest carried.",
+     "lead": "On a Venetian rooftop on the night of the Sensa, a woman in a leather coat rolls a copper soldo across her knuckles, and the bravo's sword that was sure to open her companion inexplicably misses. He turns his fury on her instead, but fate flows around her, and every cut he makes at her goes comically wide.\n\nWhat people call luck, the Hidden knows as the year: things come round, and what's owed comes due. You feel the turn coming a moment before anyone else does, and keep something in the hand to meet it.",
      "features": [
       {
        "level": 3,
@@ -7988,7 +7988,7 @@
     {
      "name": "Crossing",
      "place": "border",
-     "lead": "A warded door means nothing to you when the wall beside it will do: walls, floors and roofs are only more doors, for you and for whoever you bring.\n\n*From the record:* the people who lived by doors that weren't theirs: smugglers in the Pyrenees, the couriers who carried Venice's dispatches to Istanbul, and the ferrymen and guides who brought pilgrims over the passes.",
+     "lead": "In Surat, an air elemental-blood (one of the two species Euphonia adds, descended from a being of the sphere of air) sets the point of his knife against the wall of a banker's strongroom, and a door opens on the far side of three feet of stone. When the guards come running, there is nothing there but a draft and an empty coffer.\n\nA warded door means nothing to you when the wall beside it will do. Walls, floors and roofs are only more doors, for you and for whoever you bring.",
      "features": [
       {
        "level": 3,
@@ -8067,7 +8067,7 @@
     {
      "name": "Naming",
      "place": "border",
-     "lead": "You have learned the Names of all things, and you carve them into wood, to command things and to burn them.\n\n*From the record:* the true name and its power: the Name on the golem's brow in the rabbis' stories, the Chinese custom of never writing the emperor's personal name, the ogham letters cut on a stave on a Gaelic border.",
+     "lead": "In a cellar under Prague's Old Town, a weary elf with flames whirling around him carves a Name into a rowan stave, and the stave begins to smoke. The thing that has worn a dead alchemist's body since the Emperor Rudolf's day realizes what has happened to it a second before its true Name ignites and burns out of it.\n\nYou have learned the Names of all things, and you carve them into wood, to command things and to burn them.",
      "features": [
       {
        "level": 3,
@@ -8146,7 +8146,7 @@
     {
      "name": "Shaping",
      "place": "border",
-     "lead": "You see the true shape of reality and alter it as you please: your warps become stone walls, bridges and pits.\n\n*From the record:* the method of masons and miners: the frontier fortresses, the dikes of Holland, the terraces of the Andes and the mines from the Harz to Potosí.",
+     "lead": "On the Hungarian border, a dwarf and their companions are caught on open ground while raiders fire from the reeds. The dwarf barks an invocation to the stones beneath their feet, and the earth changes: where there was a flooded meadow there is a fort of stone walls that the shot flattens against.\n\nYour warps become stone: walls, bridges and pits, where there was open ground.",
      "features": [
       {
        "level": 3,

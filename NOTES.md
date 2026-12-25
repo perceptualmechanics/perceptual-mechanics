@@ -4555,3 +4555,13 @@ after the click, the old test fails as CI did and the new one passes.
 - **The links are verbs:** See it on the globe, Browse the classes, Get the sheets.
 - **"Level 3" and "License,"** as the books have them.
 - Tests: 61 unit and 870 browser passed. Accessibility: 230 pages clean.
+
+### 7.16.0 — Euphonia 0.5.0
+
+**Euphonia 0.5.0 (release-2026-12-25),** the whole book reworded and no rule changed.
+- **Each region reads as the book has it now:** an opening, Playing Here, then its realms, each a fold with the people to meet there. For the DM is one more fold, shut, with its warning on it. Nobody named only there shows anywhere else, and picking a place on the globe never opens it.
+- **The directory lists 176 people,** up from 164.
+- **The draft note says what this is:** the foul papers, a prototype of Scott Cohen's world on groundwork written by Claude, an AI.
+- **The ribbon and the borders are unchanged.** All eight covers were redrawn from the new PDFs.
+- **Pages changed since 0.4.2:** 759 of 842. The World is 201 pages, from 267.
+- Tests: 61 unit and 876 browser passed. Accessibility: 230 pages clean.

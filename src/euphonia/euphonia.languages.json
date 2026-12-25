@@ -1,11 +1,11 @@
 {
  "provenance": {
   "source": "Euphonia.md",
-  "sha256": "ac8eee78934627bbef7c61264080e51acbb3bbddf780b3d28f86df4bc1ead31b",
-  "tag": "release-2026-12-24c",
-  "commit": "c2047a4a12564e26a2d3e9238c4b0086ac4ac72f",
+  "sha256": "240627bbf75e13de8014d6031b7c3de36f98cebd3bc91c688028c2c95d770fda",
+  "tag": "release-2026-12-25",
+  "commit": "439e6b68d5374d056cf15a3cdc3f6fb654f7ff94",
   "exporter": "class-kit/site_export.py",
-  "exporter_version": 49,
+  "exporter_version": 50,
   "rules": {
    "banned": [
     "eladrin",
@@ -33,7 +33,7 @@
  "withheld": [],
  "data": {
   "paragraphs": [
-   "There is no common tongue in 1668. A character speaks the language of home, and then whatever trade and travel added. The learned of Europe write to each other in Latin, and French is becoming the courts' second language. The Mediterranean's ports speak the Lingua Franca, a working mix of Italian and Spanish. On the Indian Ocean the ships' language is Portuguese and the coast's is Swahili. Arabic is the language of Islamic learning, Persian of administration from Isfahan to Delhi and Turkish the household language of the Ottoman and Safavid courts. The Nahua keep their own written archives in Nahuatl under Spanish rule, and the Andes speak Quechua and Aymara. The Cape's go-betweens work in Khoekhoe, Shona, Portuguese, Dutch and English.",
+   "There is no common tongue in 1668. A character speaks the language of home, and then whatever trade and travel added. The learned of Europe write to each other in Latin, and French is becoming the courts' second language. The Mediterranean's ports speak the Lingua Franca, a working mix of Italian and Spanish. On the Indian Ocean the ships' language is Portuguese and the coast's is Swahili. Arabic is the language of Islamic learning, and Persian will get you from Isfahan to Delhi.",
    "**At the table.** The languages a character has in the rules are real ones here. Nothing below changes how many languages a species, background, feat or class gives; it says what they are on a 1668 sheet.",
    "- **Common** is the character's own vernacular, whether Castilian, Shona, Persian, Quechua or the Low German of Hamburg's docks. Two characters from different places don't share it. Where a monster, an NPC, a spell or an item names Common, it means the vernacular of the place where it lives or was made, and the DM says which.\n- **The two standard languages** every character starts with are two more real tongues: a second vernacular, a trade tongue (the Lingua Franca, Portuguese, Swahili) or a learned one (Latin, Arabic, Persian). Each table names the region's working tongue, and a character who wasn't raised in it takes it as one of the two unless the group agrees otherwise, so the party shares a tongue. A dwarf, gnome, halfling, orc or goliath can take the family tongue (below) as one of them instead.\n- **A language from a feat, a class or a background** is a real tongue or one of the rules' languages below, whichever fits the character.\n- **Common Sign Language** is any signed language of the period: a deaf family's or a village's home sign, a monastery's sign under a rule of silence or the sign of the Ottoman palace, where deaf servants and the sultans who learn from them talk in silence before the throne.\n- **Elvish and Sylvan** are the Hidden's own speech, which each people hears under its own name.",
    "Hearthfolk keep tongues of their own as well: Dwarvish, Gnomish, Halfling and Orc are what dwarf, gnome, halfling and orc families speak at home, and Giant is the goliaths' old tongue and the giants'. A human who speaks one learned it from neighbors, a nurse or a grandmother. Elf families speak the tongue of their country; their ancestors forgot Elvish with the rest, and an elf who speaks it learned it as anyone does. Goblin is the speech of the Hidden's soldiers, who remember. Draconic is the tongue of dragons and of the bloodlines that carry them.",
