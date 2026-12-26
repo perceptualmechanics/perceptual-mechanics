@@ -1,9 +1,9 @@
 {
  "provenance": {
   "source": "Euphonia.md",
-  "sha256": "240627bbf75e13de8014d6031b7c3de36f98cebd3bc91c688028c2c95d770fda",
-  "tag": "release-2026-12-25",
-  "commit": "439e6b68d5374d056cf15a3cdc3f6fb654f7ff94",
+  "sha256": "a9f4ae475da50c83bd2a46b03f8555d20ea8a79033acbd8552379a2e523bb4de",
+  "tag": "release-2026-12-26",
+  "commit": "f8b88d8a60b25268f537a0a22c522a6151a924bc",
   "exporter": "class-kit/site_export.py",
   "exporter_version": 50,
   "rules": {
@@ -979,7 +979,7 @@
      {
       "Level": "17",
       "Proficiency Bonus": "+6",
-      "Class Features": "—",
+      "Class Features": "",
       "Ease": "9",
       "Telling Cut": "d10",
       "Accomplishments": "8",
@@ -1078,7 +1078,7 @@
     {
      "level": 3,
      "name": "Telling Cut",
-     "text": "Once on each of your turns when you hit a creature with a weapon attack, the creature takes extra Psychic damage equal to a roll of your Telling Cut die plus your Charisma modifier, and it can't make Opportunity Attacks against you until the start of its next turn. Your Telling Cut die is shown in the Telling Cut column of the Courtier Features table.\n\n**A Light Touch.** When your Telling Cut lands, you can also spend 1 Ease to deal 1d8 extra damage of the weapon's type. The extra damage becomes 2d8 at Courtier level 11."
+     "text": "Once on each of your turns when you hit a creature with a weapon attack, the creature takes extra Psychic damage equal to a roll of your Telling Cut die plus your Charisma modifier, and it can't make Opportunity Attacks against you until the start of its next turn. Your Telling Cut die is shown in the Telling Cut column of the Courtier Features table.\n\n**A Sharper Cut.** From Courtier level 11, you roll the die twice for Telling Cut's damage, and from level 17, three times. You still add your Charisma modifier once, and your other features that use a roll of the die still use one roll.\n\n**A Light Touch.** When your Telling Cut lands, you can also spend 1 Ease to deal 1d8 extra damage of the weapon's type. The extra damage becomes 2d8 at Courtier level 11."
     },
     {
      "level": 4,
@@ -7514,7 +7514,7 @@
      {
       "Level": "11",
       "Proficiency Bonus": "+4",
-      "Class Features": "The Middle Cycles",
+      "Class Features": "The Middle Cycles, What They Made of You",
       "Warps": "6",
       "Cantrips": "5",
       "Prepared Spells": "16",
@@ -7687,7 +7687,7 @@
     {
      "level": 1,
      "name": "Spellcasting",
-     "text": "You learn your spells in dreams. Each night the Hidden speaks to you deep in sleep, and when you wake you know what magic to prepare.\n\n**Cantrips.** You know three cantrips of your choice from the Danae spell list. Whenever you finish a Long Rest, you can replace one of your cantrips with another cantrip of your choice from the Danae spell list. When you reach Danae levels 4 and 10, you learn another cantrip of your choice from the Danae spell list, as shown in the Cantrips column of the Danae Features table.\n\n**Cantrip Damage.** When you cast a Danae cantrip that rolls only one damage die, add your Charisma modifier to the damage it deals to one target. Once your cantrips roll two or more dice (from level 5), the extra dice take its place.\n\n**Spell Slots.** The Danae Features table shows how many spell slots you have to cast your level 1+ spells. You regain all expended slots when you finish a Long Rest.\n\n**Prepared Spells of Level 1+.** You prepare the list of level 1+ spells that are available for you to cast with this feature. To start, choose four level 1 spells from the Danae spell list. The number of spells on your list increases as you gain Danae levels, as shown in the Prepared Spells column of the Danae Features table. Whenever that number increases, choose additional spells from the Danae spell list until the number of spells on your list matches the number in the table. The chosen spells must be of a level for which you have spell slots.\n\nIf another Danae feature gives you spells that you always have prepared, those spells don't count against the number of spells you can prepare with this feature, but those spells otherwise count as Danae spells for you.\n\n**Changing Your Prepared Spells.** Whenever you finish a Long Rest, you can change your list of prepared spells, replacing any of the spells there with other Danae spells for which you have spell slots.\n\n**Spellcasting Ability.** Charisma is your spellcasting ability for your Danae spells.\n\n**Spellcasting Focus.** You can use an Arcane Focus, or any tool from the Danae's tool list or your subclass's tool that you have proficiency with, as a Spellcasting Focus for your Danae spells: the Hidden's weaving runs through the work of your hands."
+     "text": "You learn your spells in dreams. Each night the Hidden speaks to you deep in sleep, and when you wake you know what magic to prepare.\n\n**Cantrips.** You know three cantrips of your choice from the Danae spell list. Whenever you finish a Long Rest, you can replace one of your cantrips with another cantrip of your choice from the Danae spell list. When you reach Danae levels 4 and 10, you learn another cantrip of your choice from the Danae spell list, as shown in the Cantrips column of the Danae Features table.\n\n**Cantrip Damage.** When you cast a Danae cantrip that deals damage, add your Charisma modifier to the damage it deals to one target.\n\n**Spell Slots.** The Danae Features table shows how many spell slots you have to cast your level 1+ spells. You regain all expended slots when you finish a Long Rest.\n\n**Prepared Spells of Level 1+.** You prepare the list of level 1+ spells that are available for you to cast with this feature. To start, choose four level 1 spells from the Danae spell list. The number of spells on your list increases as you gain Danae levels, as shown in the Prepared Spells column of the Danae Features table. Whenever that number increases, choose additional spells from the Danae spell list until the number of spells on your list matches the number in the table. The chosen spells must be of a level for which you have spell slots.\n\nIf another Danae feature gives you spells that you always have prepared, those spells don't count against the number of spells you can prepare with this feature, but those spells otherwise count as Danae spells for you.\n\n**Changing Your Prepared Spells.** Whenever you finish a Long Rest, you can change your list of prepared spells, replacing any of the spells there with other Danae spells for which you have spell slots.\n\n**Spellcasting Ability.** Charisma is your spellcasting ability for your Danae spells.\n\n**Spellcasting Focus.** You can use an Arcane Focus, or any tool from the Danae's tool list or your subclass's tool that you have proficiency with, as a Spellcasting Focus for your Danae spells: the Hidden's weaving runs through the work of your hands."
     },
     {
      "level": 1,
@@ -7770,6 +7770,11 @@
      "text": "You learn the other half's two seasons. A warp still holds only one season."
     },
     {
+     "level": 11,
+     "name": "What They Made of You",
+     "text": "*It only takes a moment. The doorway darkens, and something wearing most of your face leans out of it and takes hold.*\n\nWhen an enemy fails a saving throw against one of your warps or its season, you can let your soul show (no action required). For a heartbeat, what the Hidden made of you reaches through the warp. The creature takes 6d8 Psychic damage and has the Frightened condition, with you as the source, until the end of its next turn. You can also drag it up to 30 feet toward you or toward another of your warps. The drag isn't teleportation.\n\nYou can use this feature only once per turn. Once you use it, you must finish a Short or Long Rest before you can use it again, unless you unravel two of your warps to do so.\n\n**What Leans Out.** Choose what they see, or let how the Hidden found you decide (Becoming a Danae).\n\n| How the Hidden Found You | What Leans Out |\n|---|---|\n| The book | You, with writing under the skin. The words are still moving. |\n| The path | You, as if you'd never found the way home, and antlers grown in from all that walking. |\n| The court | You, taller, beautifully dressed, smiling the way they taught you, with one joint too many in each finger. |\n| The bargain | You, and a long hand resting on your shoulder that belongs to nobody. |\n| The crossroads | You, as you looked that night, before they sent you back. |\n| The dream | Your face and your voice, and no back to it at all: only moss, and dew, and the dark between the trees. |\n\nIf your method is Changing, yours comes seldom, and the gamblers who know what you are look down at their cards when it does."
+    },
+    {
      "level": 13,
      "name": "Name the Season",
      "text": "As a Magic action, you can choose a creature you've read that you can see within 30 feet of yourself. It makes a Wisdom saving throw against your spell save DC. On a failed save, you turn its temper to another season of your choice for 1 hour; its mood follows, its attitude toward you shifts one step in the direction you choose (Hostile to Indifferent, or Indifferent to Friendly, or the reverse), and it doesn't know it was touched. In a fight, a creature you turn from Hostile to Indifferent stops attacking you and targeting you with harmful effects, and fights on against your companions; if you harm it, it turns Hostile again. On a successful save, it knows something tried. You can use this feature a number of times equal to your Charisma modifier (minimum of once), and you regain all expended uses when you finish a Long Rest."
@@ -7797,7 +7802,7 @@
     {
      "level": 17,
      "name": "The Door Opens",
-     "text": "*Pressed to the edge, you stop holding the Hidden back. The door you carry swings open, the seasons pour out of it around your enemies, and your mortal seeming falls away: everyone near sees what the Hidden made of you, and no one wants to touch it.*\n\nWhen you go Away, you can read creatures as part of the same Reaction, as if you had used Reading the Season: up to a number equal to your Charisma modifier (minimum of 1), each one a creature you can see within 30 feet of yourself. They are read at once, and the DM tells you their tempers by the end of the turn. While you're Away, the door you carry stands open, and you gain these benefits:\n\n- **The Storm.** At the start of each of your turns, choose a season you know. Each creature of your choice in a 15-foot Emanation originating from you is subject to it, and a creature you've read has Disadvantage on any saving throw against it. This counts as one of your warps' seasons, so a creature it takes can't be taken by a warp's season on the same turn. A season's effect that would last until the start of a creature's next turn lasts until the end of its next turn instead.\n- **The Glamour Drops.** Each creature you've read that starts its turn within 30 feet of you and can see you makes a Wisdom saving throw against your spell save DC (you can spare any of them). On a failed save, it has the Charmed condition, with you as the charmer, until the start of its next turn: it can't bring itself to touch you, and must choose another target if it attacks.\n\nThe Storm takes the place of the warps Flicker leaves behind (The Door Ajar): while the door stands open, Flicker still moves you, but leaves no warp."
+     "text": "*Pressed to the edge, you stop holding the Hidden back. The door you carry swings open, the seasons pour out of it around your enemies, and your mortal seeming falls away: everyone near sees what the Hidden made of you, and no one wants to touch it.*\n\nWhen you go Away, you can read creatures as part of the same Reaction, as if you had used Reading the Season: up to a number equal to your Charisma modifier (minimum of 1), each one a creature you can see within 30 feet of yourself. They are read at once, and the DM tells you their tempers by the end of the turn. While you're Away, the door you carry stands open, and you gain these benefits:\n\n- **The Storm.** At the start of each of your turns, choose a season you know. Each creature of your choice in a 15-foot Emanation originating from you is subject to it, and a creature you've read has Disadvantage on any saving throw against it. This counts as one of your warps' seasons, so a creature it takes can't be taken by a warp's season on the same turn. A season's effect that would last until the start of a creature's next turn lasts until the end of its next turn instead.\n- **The Glamour Drops.** Each creature you've read that starts its turn within 30 feet of you and can see you makes a Wisdom saving throw against your spell save DC (you can spare any of them). On a failed save, it has the Charmed condition, with you as the charmer, until the start of its next turn: it can't bring itself to touch you, and must choose another target if it attacks.\n- **No More Hiding.** Once per round, you can use What They Made of You without expending its use or unraveling a warp.\n\nThe Storm takes the place of the warps Flicker leaves behind (The Door Ajar): while the door stands open, Flicker still moves you, but leaves no warp."
     },
     {
      "level": 18,

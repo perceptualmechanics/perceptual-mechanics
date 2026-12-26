@@ -4565,3 +4565,14 @@ after the click, the old test fails as CI did and the new one passes.
 - **The ribbon and the borders are unchanged.** All eight covers were redrawn from the new PDFs.
 - **Pages changed since 0.4.2:** 759 of 842. The World is 201 pages, from 267.
 - Tests: 61 unit and 876 browser passed. Accessibility: 230 pages clean.
+
+### 7.16.1 — Euphonia 0.5.1
+
+**Euphonia 0.5.1 (release-2026-12-26),** new rules for two classes, and two notes on the odds back in The Night the Hunt Came.
+- **Courtier:** A Sharper Cut. Telling Cut rolls its die twice from level 11, three times from 17.
+- **Danae:** Cantrip Damage adds Charisma at every level, and level 11 brings What They Made of You, with No More Hiding at 17.
+- **The builder reads them:** a cut's dice at its level, and the modifier on every Danae cantrip that deals damage. It had been adding Charisma to two leveled spells that roll one die, Bestow Curse and Ice Knife; it doesn't now.
+- **Save Advantages a rule states are listed,** whoever states them: Rooted's, with where it holds, and seven more the sheet had left out.
+- **The borders and the ribbon are unchanged** apart from the master they cite. Four covers were redrawn from the new PDFs.
+- **Pages changed since 0.5.0:** 55 of 842.
+- Tests: 61 unit and 876 browser passed. Accessibility: 230 pages clean.
