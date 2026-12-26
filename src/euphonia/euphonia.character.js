@@ -2118,12 +2118,16 @@ export function character(book, state) {
     const rage = f.text.match(/When you make an attack using (\w+)—with either a weapon or an Unarmed Strike—and deal damage to the target, you gain a bonus to the damage that increases as you gain levels as an? \w+, as shown in the ([\w ]+) column/);
     const sneak = f.text.match(/Once per turn, you can deal an extra \d+d\d+ damage to one creature you hit with an attack roll if .+? and the attack uses an? (\w+) or an? (\w+) weapon\.[\s\S]*?as shown in the ([\w ]+) column/);
     const cut = f.text.match(/Once on each of your turns when you hit a creature with a weapon attack, the creature takes extra (\w+) damage equal to a roll of your ([\w ]+) die plus your (\w+) modifier/);
+    // Its die rolled more than once from a level ("From Courtier level 11, you
+    // roll the die twice for Telling Cut's damage, and from level 17, three times").
+    const sharper = cut && f.text.match(/From (\w+) level (\d+), you roll the die twice for [\w ]+[’']s damage, and from level (\d+), three times/);
+    const cuts = sharper ? 1 + sharper.slice(2).filter(lv => known.find(k => k.class === sharper[1])?.level >= +lv).length : 1;
     const shot = f.text.match(/Once per turn, when you hit a creature you[’']re studying with an attack roll using (.+?), the attack deals the extra damage shown in the ([\w ]+) column/);
     const exploit = /hits an Observed creature/.test(f.text) && f.text.match(/The attack deals the extra damage shown in the ([\w ]+) column/);
     return [
       rage && { test: (w, ability) => ability === rage[1], note: `${atLevel(f.class, rage[2])} damage in ${f.name}` },
       sneak && { test: w => w !== UNARMED && [sneak[1], sneak[2]].some(k => hasProperty(w, k) || w.range === k), note: `${f.name} ${atLevel(f.class, sneak[3])} once a turn` },
-      cut && { test: w => w !== UNARMED, note: `${f.name} ${atLevel(f.class, cut[2])}${signedMod(mod[cut[3]])} ${cut[1]} once a turn` },
+      cut && { test: w => w !== UNARMED, note: `${f.name} ${cuts > 1 ? cuts : ''}${atLevel(f.class, cut[2])}${signedMod(mod[cut[3]])} ${cut[1]} once a turn` },
       shot && { test: w => covers(shot[1], w, f), note: `${shot[2]} ${atLevel(f.class, shot[2])} against a creature you're studying, once a turn` },
       exploit && { any: true, note: `${exploit[1]} ${atLevel(f.class, exploit[1])} against an Observed creature` },
     ].filter(Boolean);
@@ -2182,8 +2186,8 @@ export function character(book, state) {
   const damageType = sp => (sp.dice.type ? `${sp.dice.type}${sp.dice.varies ? ', or as the spell gives' : ''}` : 'of the chosen type');
   const spellAttacks = spellcasting.filter(sc => sc.ability).flatMap(sc => {
     const pick = spellChoices.find(x => x.key === sc.class);
-    const one = features.find(f => f.class === sc.class && new RegExp(`When you cast an? ${sc.class} cantrip that rolls only one damage die, add your (\\w+) modifier to the damage`).test(f.text));
-    const addOne = one?.text.match(/add your (\w+) modifier to the damage/)?.[1];
+    const one = features.find(f => f.class === sc.class && new RegExp(`When you cast an? ${sc.class} cantrip that deals damage, add your (\\w+) modifier to the damage it deals to one target`).test(f.text));
+    const addOne = one?.text.match(/add your (\w+) modifier to the damage it deals to one target/)?.[1];
     // Its cantrips, and its level 1+ spells prepared or always prepared, each
     // at its own level ("4d6 Radiant" for Guiding Bolt).
     const names = [...new Set([...(pick?.chosen ?? []).map(sp => sp.name), ...sc.given, ...sc.always.map(sp => sp.name)])];
@@ -2201,7 +2205,7 @@ export function character(book, state) {
       // And an improvement chosen for it ("You can add your Charisma modifier
       // to that spell's damage rolls", Agonizing Blast).
       const improved = cantripTargets.filter(t => t.chosen === sp.name).map(t => features.find(f => (f.key ?? `${f.class} ${f.level} ${f.name}`) === t.key)?.text.match(/You can add your (\w+) modifier to that spell[’']s damage rolls/)?.[1]).filter(Boolean);
-      const plus = (addOne && /^1d\d+$/.test(roll) ? mod[addOne] : 0) + improved.reduce((n, a) => n + mod[a], 0) + (sp.dice.plus ? mod[sp.dice.plus] : 0);
+      const plus = (addOne && sp.level === 0 ? mod[addOne] : 0) + improved.reduce((n, a) => n + mod[a], 0) + (sp.dice.plus ? mod[sp.dice.plus] : 0);
       const range = sp.reach ?? (sp.area ? `${sp.range}, a ${sp.area}` : sp.range), feet = range.match(/^(\d+) feet$/);
       // Cast in place of an attack, beside another attack in the same
       // action, it adds no modifier ("If you make another attack as part of
@@ -2323,7 +2327,7 @@ export function character(book, state) {
   const speed = Number(faster ?? species?.speed.match(/^(\d+)/)?.[1] ?? 0) + added;
   // What the species (its traits and its lineage's row) and the feats say,
   // sentence by sentence.
-  const traitSayings = [...speciesTraits.map(t => t.text), Object.values(optionRow ?? {}).slice(1).join(' '), ...feats.map(f => [f.feat.description, ...f.feat.benefits.map(b => b.text)].join('\n\n'))].flatMap(standing);
+  const traitSayings = [...speciesTraits.map(t => t.text), Object.values(optionRow ?? {}).slice(1).join('\n\n'), ...feats.map(f => [f.feat.description, ...f.feat.benefits.map(b => b.text)].join('\n\n'))].flatMap(standing);
   // Other speeds ("You also have a Climb Speed and a Swim Speed equal to
   // your Speed", "You have a Fly Speed of 60 feet"; a water elemental-blood's
   // "You have a Swim Speed equal to your Speed").
@@ -2341,7 +2345,9 @@ export function character(book, state) {
   // damage type", the feature's choice);
   // Immunity to conditions; and Advantage on saves against one ("to avoid
   // or end the Charmed condition"). One that holds only in a state ("while
-  // your Rage is active", "In Monster Form") is for play.
+  // your Rage is active", "In Monster Form") is for play, unless the state is
+  // only the ground underfoot ("While you stand on earth or stone, you have
+  // Advantage on saving throws … to avoid being moved", Rooted), listed with it.
   const defenses = { resistances: new Set(), immunities: new Set(), conditionImmunities: new Set(), conditionAdvantages: new Set(), saveAdvantages: new Set() };
   const typeChosen = f => kindChoices.find(c => c.class === f.class && c.noun === 'damage type' && c.chosen)?.chosen;
   // An item's, worn or held as the builder has it ("While you wear the
@@ -2361,12 +2367,19 @@ export function character(book, state) {
     if (/\bResistance to its damage type\b/.test(x) && book.damageTypes.includes(rowResisted)) defenses.resistances.add(rowResisted);
     if (f && /Resistance to that damage type\b/.test(x) && typeChosen(f)) defenses.resistances.add(typeChosen(f));
     for (const m of x.matchAll(/\b(?:Immunity to|immune to) (?:disease and to )?the ((?:[A-Z]\w+(?:,? (?:and )?)?)+) conditions?\b/g)) list(m[1]).forEach(c => defenses.conditionImmunities.add(c));
-    for (const m of x.matchAll(/Advantage on saving throws you make to avoid or end the (\w+) condition/g)) defenses.conditionAdvantages.add(m[1]);
+    // Advantage on saves against conditions by name ("to avoid or end the
+    // Charmed condition", "against the Frightened condition"), or against
+    // anything else it says ("against spells and other magical effects", "you
+    // make to avoid being moved or given the Prone condition").
+    for (const [, against] of yours.matchAll(/\b[Yy]ou (?:also )?(?:have|gain) (?:[^.;:]+?,? and )?Advantage on saving throws(?: and ability checks)?(?: you make| made)? ((?:to|against) [^.,;:]+)/g)) {
+      const named = against.match(/^(?:to avoid or end|against) the ((?:[A-Z]\w+(?:,? (?:and )?)?)+) conditions?\b/);
+      if (named) list(named[1]).forEach(c => defenses.conditionAdvantages.add(c));
+      else defenses.saveAdvantages.add(`saves ${against}`);
+    }
     // Advantage on saves by ability, with what for where it says ("on
     // Intelligence, Wisdom, and Charisma saving throws", Gnomish Cunning;
     // "on Constitution saving throws to maintain Concentration").
     for (const m of x.matchAll(new RegExp(`Advantage on ((?:${ABILITIES.join('|')})(?:,? (?:and |or )?(?:${ABILITIES.join('|')}))*) saving throws(?: that you make)?( to [^.,;]+)?`, 'g'))) defenses.saveAdvantages.add(`${listed(list(m[1]))} saves${m[2] ?? ''}`);
-    for (const m of x.matchAll(/Advantage on saving throws against (spells and other magical effects)/g)) defenses.saveAdvantages.add(`saves against ${m[1]}`);
     // A resistance by a choice's table ("a damage type associated with your
     // current land choice in the Circle Spells feature, as shown in the
     // Nature's Ward table"), the land chosen.
@@ -2379,6 +2392,9 @@ export function character(book, state) {
       const type = row?.[2];
       if (type && book.damageTypes.includes(type)) defenses.resistances.add(type);
     }
+  }
+  for (const text of [...speciesTraits.map(t => t.text), ...Object.values(optionRow ?? {})]) {
+    for (const [, where, what] of (text ?? '').matchAll(/While you stand on ([\w ]+), you have Advantage on saving throws(?: and ability checks)? (to avoid [^.,;|]+)/g)) defenses.saveAdvantages.add(`saves ${what.trim()}, while you stand on ${where}`);
   }
   // Senses, as the species, its lineage, feats and features give them ("You
   // have Darkvision with a range of 60 feet", "The range of your Darkvision

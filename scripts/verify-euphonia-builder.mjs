@@ -182,11 +182,13 @@ export function verifyEuphoniaBuilder({ engine = defaultEngine, srd = read('srd'
   // a Revelation that "counts as walked", "another skill", "one more
   // accomplishment", an Attunement's spells ("You can swap any of them").
   const CHOICE = /\b(?:of your choice|[Cc]hoose|your choice|You know \w+ Beast forms|counts as walked|another (?:skill|tool|cantrip)|one more \w+ from|swap any of them)\b/;
+  // Nor is a look the player describes, with no number to it ("Choose what
+  // they see, or let how the Hidden found you decide", What Leans Out).
   const INPLAY = new RegExp([
     '^(?:When|Whenever|If|As (?:a|an|part)|Once|Each (?:time|turn)|Until|While|On (?:each|a|your)|At (?:the start|the end|any point)|Immediately|After|Before|In addition, when|For (?:1|one) (?:minute|hour)|Outside combat|Out of a fight)\\b',
     '\\b(?:when|whenever|each time) you (?:cast|use|take|make|hit|open|call|spend|expend|finish|roll|curse|draw|go|create|gain an? \\w+ level|reach|replace|transform|teleport|inscribe|travel|end|sing|study|start|set)',
     '\\b(?:creatures?|points?|spaces?|direction|ally|allies|targets?|objects?|places?|patients?|one|two) (?:of your choice|you choose|that you choose)',
-    '\\byou choose (?:which|for each|when|whether|the|one of them|either|how)\\b', '\\bwhen you choose\\b', '\\bChoose (?:a|any) number of\\b', '\\bcan choose to\\b', '\\byour choice for each\\b', '\\bChoose one:',
+    '\\byou choose (?:which|for each|when|whether|the|one of them|either|how)\\b', '\\bwhen you choose\\b', '\\bChoose (?:a|any) number of\\b', '\\bcan choose to\\b', '\\bChoose what they see\\b', '\\byour choice for each\\b', '\\bChoose one:',
     '\\bChoose (?:a|an|one|any number of) (?:creature|point|Observed creature|bound creature|ability score|damage type, other than)', '\\bchoose up to \\w+ creatures\\b',
   ].join('|'));
   // Except a choice that stands until it's made again ("When you finish a
@@ -872,6 +874,22 @@ export function verifyEuphoniaBuilder({ engine = defaultEngine, srd = read('srd'
   if (!(hitOf(sneaky, 'Shortsword')?.riders.some(r => r.includes(sneakDice)) && !hitOf(sneaky, 'Spear')?.riders.length)) fail(`Sneak Attack: ${JSON.stringify(sneaky?.attacks.map(a => [a.name, a.riders]))}`);
   const courtly = run(someone([{ class: 'Courtier', level: 5, subclass: 'Honor' }]), 'Courtier 5');
   if (!(hitOf(courtly, 'Rapier')?.riders.some(r => /^Telling Cut/.test(r)) && !hitOf(courtly, 'Unarmed Strike')?.riders.length)) fail(`Telling Cut: ${JSON.stringify(courtly?.attacks.map(a => [a.name, a.riders]))}`);
+  // A Sharper Cut: the die rolled once below 11, twice from it, three times from 17.
+  for (const [level, times] of [[10, ''], [11, '2'], [16, '2'], [17, '3']]) {
+    const die = euphonia.data.find(c => c.name === 'Courtier').table.rows[level - 1]['Telling Cut'], r = run(someone([{ class: 'Courtier', level, subclass: 'Honor' }]), `Courtier ${level}`);
+    if (!hitOf(r, 'Rapier')?.riders.some(x => x.startsWith(`Telling Cut ${times}${die}`))) fail(`A Sharper Cut at ${level}: ${JSON.stringify(hitOf(r, 'Rapier')?.riders)}`);
+  }
+  // Cantrip Damage: a Danae's Charisma on her cantrip at every step of its dice.
+  const wisp = srd.spells.find(x => x.name === 'Starry Wisp');
+  for (const level of [1, 5, 11, 17]) {
+    const r = run(someone([{ class: 'Danae', level, subclass: level >= 3 ? 'Naming' : undefined }], { base: { ...ABLE, Charisma: 16 }, spells: { Danae: ['Starry Wisp'] } }), `Danae ${level}`);
+    const dice = wisp.upgrade.steps.filter(([lv]) => lv <= level).at(-1)?.[1] ?? wisp.dice.dice;
+    if (hitOf(r, 'Starry Wisp')?.damage !== `${dice} + ${r?.mod.Charisma} ${wisp.dice.type}`) fail(`Cantrip Damage at Danae ${level}: ${hitOf(r, 'Starry Wisp')?.damage}`);
+  }
+  // Rooted: a save Advantage that holds on the ground, listed with where.
+  const rootedSp = bookSpecies.find(x => Object.values(x.choice.of).some(o => /Rooted/.test(Object.values(o.row ?? {}).join(' '))));
+  const rooted = rootedSp && run({ ...someone([{ class: 'Fighter', level: 1 }]), species: rootedSp.name, option: 'Earth', originFeats: {} }, 'Earth')?.defenses.saveAdvantages;
+  if (rooted?.join() !== 'saves to avoid being moved against your will or knocked Prone, while you stand on earth or stone') fail(`Rooted: ${JSON.stringify(rooted)}`);
   const cleric5 = run(someone([{ class: 'Cleric', level: 5, subclass: 'Life Domain' }], { spells: { Cleric: ['Guiding Bolt'] } }), 'Cleric 5');
   const bolt5 = hitOf(cleric5, 'Guiding Bolt'), guiding = srd.spells.find(x => x.name === 'Guiding Bolt');
   if (!(bolt5?.damage === `${guiding.dice.dice} ${guiding.dice.type}` && bolt5.riders.includes(`With a higher slot: ${guiding.higher.replace(/\.$/, '')}`))) fail(`a Cleric's Guiding Bolt: ${JSON.stringify(bolt5)}`);
