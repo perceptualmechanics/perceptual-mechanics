@@ -1,5 +1,5 @@
-// The Euphonia page's three tabs (the Reading, the Globe, the character
-// builder): their order, the addresses that open each one, and the keyboard
+// The Euphonia page's tabs (the Reading, the rooftop, the Globe, the character
+// builder, the books): their order, the addresses that open each one, and the keyboard
 // moves a tab list should have (arrows, Home, End). Then the welcome page.
 import { describe, test, expect, afterEach } from 'vitest';
 import { open, axe, still, PHONE, DESKTOP } from './page.js';
@@ -25,15 +25,16 @@ describe.each([['phone', PHONE], ['desktop', DESKTOP]])('the tabs on a %s', (_, 
     return o;
   };
 
-  test('the Reading comes first, then the Globe, the builder and the books', async () => {
+  test('the Reading comes first, then the rooftop, the Globe, the builder and the books', async () => {
     const { page } = await at('');
-    expect((await tabState(page)).order).toEqual(['tab-reading', 'tab-map', 'tab-builder', 'tab-books']);
+    expect((await tabState(page)).order).toEqual(['tab-reading', 'tab-rooftop', 'tab-map', 'tab-builder', 'tab-books']);
   });
 
   test.each([
     ['a region\'s address opens the Globe', '#europe', 'tab-map', 'map-figure'],
     ['#builder opens the builder', '#builder', 'tab-builder', 'character-builder'],
     ['#reading opens the Reading', '#reading', 'tab-reading', 'the-reading'],
+    ['#rooftop-3 opens the rooftop', '#rooftop-3', 'tab-rooftop', 'the-rooftop'],
     ['#books opens the shelf', '#books', 'tab-books', 'the-books'],
   ])('%s', async (_, hash, tab, panel) => {
     const { page } = await at(hash);
@@ -46,12 +47,12 @@ describe.each([['phone', PHONE], ['desktop', DESKTOP]])('the tabs on a %s', (_, 
     const { page } = await at('#reading');
     await page.focus('#tab-reading');
     const moves = [];
-    for (const key of ['ArrowRight', 'ArrowRight', 'ArrowRight', 'ArrowRight', 'ArrowLeft', 'End', 'Home']) {
+    for (const key of ['ArrowRight', 'ArrowRight', 'ArrowRight', 'ArrowRight', 'ArrowRight', 'ArrowLeft', 'End', 'Home']) {
       await page.keyboard.press(key);
       moves.push(await page.evaluate(() => [document.activeElement.id, document.querySelector('[role=tab][aria-selected=true]').id]));
     }
     // Each move: focus and selection land on the same tab.
-    expect(moves.map(([focus]) => focus)).toEqual(['tab-map', 'tab-builder', 'tab-books', 'tab-reading', 'tab-books', 'tab-books', 'tab-reading']);
+    expect(moves.map(([focus]) => focus)).toEqual(['tab-rooftop', 'tab-map', 'tab-builder', 'tab-books', 'tab-reading', 'tab-books', 'tab-books', 'tab-reading']);
     expect(moves.every(([focus, selected]) => focus === selected)).toBe(true);
   });
 
@@ -97,6 +98,16 @@ describe.each([['phone', PHONE], ['desktop', DESKTOP]])('the tabs on a %s', (_, 
     await page.waitForFunction(() => document.querySelector('.euphonia-top').classList.contains('is-builder'));
     expect(await dressed()).toBe(false);
   });
+});
+
+// Five tabs are a tight fit on the narrowest phones, in the widest faces most.
+test.each(THEMES.map(t => t.id))('in %s, the tabs fit a 320px screen', async theme => {
+  const { page, close } = await open('/euphonia/#rooftop', { ...PHONE, width: 320 }, { storage: { [THEME_KEY]: theme } });
+  try {
+    await page.waitForSelector('.euphonia-tabs:not([hidden])');
+    await page.evaluate(() => document.fonts.ready);
+    expect(await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth)).toBeLessThanOrEqual(0);
+  } finally { await close(); }
 });
 
 describe.each([['phone', PHONE], ['desktop', DESKTOP]])('the welcome page on a %s', (_, size) => {

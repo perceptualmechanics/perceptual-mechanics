@@ -1,7 +1,7 @@
 // The tabs over /euphonia/: the Reading first, once the book exports it, then
-// the map, the character builder and the books' shelf. The address says which
-// is open (#builder; #books; #reading and its steps; any other address is the
-// map's, a region's chapter included),
+// the rooftop, the map, the character builder and the books' shelf. The address
+// says which is open (#builder; #books; #reading and #rooftop and their steps;
+// any other address is the map's, a region's chapter included),
 // so a link to any of them opens it. Their code loads when the tab first opens.
 // The globe starts at once, unless the page opens on the Reading: then it waits
 // for the Reading's first screen, or for its own tab, whichever comes first.
@@ -14,7 +14,6 @@ import { openSaves } from './euphonia.saves.js';
 import { brought } from './euphonia.address.js';
 import { saw } from './euphonia.seer.js';
 
-const BUILDER_HASH = '#builder', READING_HASH = '#reading', BOOKS_HASH = '#books';
 // The Reading's file, fetched beside its code rather than after it: one after
 // the other, they were most of a first visit's wait for the crossroads. The
 // glob is eager, so the address is in this module, not a chunk of its own,
@@ -25,7 +24,11 @@ function initTabs(list) {
   const tabs = [...list.querySelectorAll('[role=tab]')];
   const panels = tabs.map(t => document.getElementById(t.getAttribute('aria-controls')));
   const top = list.closest('.euphonia-top');
-  const mapTab = tabs.findIndex(t => t.id === 'tab-map'), builderTab = tabs.findIndex(t => t.id === 'tab-builder'), readingTab = tabs.findIndex(t => t.id === 'tab-reading'), booksTab = tabs.findIndex(t => t.id === 'tab-books');
+  // Each tab's name, which is its address too (#builder) but for the map's.
+  // The Reading and the rooftop have steps, each with an address of its own
+  // (#reading-s1, #rooftop-3).
+  const names = tabs.map(t => t.id.replace('tab-', ''));
+  const [mapTab, readingTab, rooftopTab, builderTab] = ['map', 'reading', 'rooftop', 'builder'].map(n => names.indexOf(n));
   // With the tabs running, the map's stage is a tab's panel, not a region of
   // its own.
   const map = panels[mapTab];
@@ -33,10 +36,15 @@ function initTabs(list) {
   map.removeAttribute('aria-label');
   map.setAttribute('aria-labelledby', tabs[mapTab].id);
 
-  const fromAddress = () => (location.hash === BUILDER_HASH ? builderTab : location.hash === BOOKS_HASH ? booksTab : readingTab >= 0 && location.hash.startsWith(READING_HASH) ? readingTab : mapTab);
-  let builder = null, reading = null, globe = null, open = -1;
-  // The step the Reading was left at, which is where its tab comes back to.
-  let readingAt = READING_HASH;
+  const fromAddress = () => {
+    const name = location.hash.slice(1), i = names.findIndex(n => n !== 'map' && (name === n || name.startsWith(`${n}-`)));
+    return i < 0 ? mapTab : i;
+  };
+  let builder = null, reading = null, rooftop = null, globe = null, open = -1;
+  // The address each tab was left at, which is where it comes back to: the
+  // step the Reading or the rooftop had reached. The map's chapters close
+  // behind it, so it comes back to the globe.
+  const leftAt = names.map(n => (n === 'map' ? '' : `#${n}`));
   const startGlobe = () => { globe ??= initMap(map); };
   // The character the builder holds.
   const built = () => { const code = openSaves().shown(); return code ? decode(code) : null; };
@@ -49,13 +57,13 @@ function initTabs(list) {
       t.tabIndex = k === i ? 0 : -1;
       panels[k].hidden = k !== i;
     });
-    const isBuilder = i === builderTab, isReading = i === readingTab, isBooks = i === booksTab;
+    const isBuilder = i === builderTab, isReading = i === readingTab;
     top.classList.toggle('is-builder', i !== mapTab);
     // The sheet is what prints while the builder is open.
-    document.documentElement.dataset.tab = isBuilder ? 'builder' : isReading ? 'reading' : isBooks ? 'books' : 'map';
+    document.documentElement.dataset.tab = names[i];
     if (focus) tabs[i].focus();
-    if (record) history.replaceState(history.state, '', `${location.pathname}${isBuilder ? BUILDER_HASH : isBooks ? BOOKS_HASH : isReading ? readingAt : ''}`);
-    if (isReading) readingAt = location.hash;
+    if (record) history.replaceState(history.state, '', `${location.pathname}${leftAt[i]}`);
+    if (i !== mapTab) leftAt[i] = location.hash;
     if (i === mapTab) startGlobe();
     if (isBuilder && !builder) builder = import('./euphonia.builder.js').then(m => m.initBuilder(panels[i]));
     if (isReading && !reading) {
@@ -65,6 +73,7 @@ function initTabs(list) {
       const file = fetch(readingFile).then(r => r.json());
       reading = import('./euphonia.reading.ui.js').then(m => m.initReading(panels[i], file));
     }
+    if (i === rooftopTab) rooftop ??= import('./euphonia.rooftop.js').then(m => m.initRooftop(panels[i]));
     // Where to come back to; the colophon, down the page, is no place to open.
     try { if (!document.getElementById(location.hash.slice(1))?.closest('.euphonia-foot')) localStorage.setItem(LAST, location.hash); } catch { /* no storage: every visit is a first */ }
   }

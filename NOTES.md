@@ -4576,3 +4576,16 @@ after the click, the old test fails as CI did and the new one passes.
 - **The borders and the ribbon are unchanged** apart from the master they cite. Four covers were redrawn from the new PDFs.
 - **Pages changed since 0.5.0:** 55 of 842.
 - Tests: 61 unit and 876 browser passed. Accessibility: 230 pages clean.
+
+### 7.17.0 — Euphonia 0.6.0, and the rooftop
+
+**Euphonia 0.6.0 (release-2026-12-26b).** A First Look is a whole small game now, and it opens on a roof in Venice.
+- **The rooftop is a tab,** right after the Reading: the game's seven steps, one to a screen, in the book's own words. Each choice is a link, so Back takes it back, and a rule that calls for a die has one to roll.
+- **Your First Fight** is in the builder, for the seven classes and the one origin that have it: open to level 4, folded after.
+- **A line on every cover.** All eight on the shelf were redrawn from the new PDFs.
+- **New rules on the sheets and in the builder:** the Lion's gate, and changes to Overcharge, Pocket, Specimens, the Master and Permanence.
+- **Lists inside lists print as the book has them.** Seven places in the PDFs had run flat.
+- **Five tabs fit a 320px phone,** in every theme. The fifth had run the bar 29px past the edge.
+- **The borders and the ribbon are unchanged** apart from the master they cite.
+- **Pages changed since 0.5.1:** 191 of 826.
+- Tests: 61 unit and 890 browser passed. Accessibility: 230 pages clean.

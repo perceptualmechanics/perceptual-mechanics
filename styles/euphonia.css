@@ -269,6 +269,12 @@ body { background: var(--ground); font-family: var(--type); }
   .euphonia-tabs { gap: 0.2rem; }
   .euphonia-tabs [role=tab] { font-size: 0.7rem; letter-spacing: 0.05em; padding: 0.45rem 0.45rem 0.4rem; white-space: nowrap; }
 }
+/* Five tabs on the narrowest phones: closer, and a face too wide even so takes
+   a second row. */
+@media (max-width: 360px) {
+  .euphonia-tabs { flex-wrap: wrap; gap: 0.1rem; }
+  .euphonia-tabs [role=tab] { letter-spacing: 0; padding-inline: 0.28rem; }
+}
 
 /* The map of 1668: a stage filling what the title and tabs leave, the
    controls over the two discs, side by side on a wide screen and stacked
@@ -835,6 +841,24 @@ fieldset[data-touched] .b-problem, .b-problem.is-broken { color: var(--signal-te
 .r-doors { margin-top: 1.1rem; padding-top: 0.7rem; border-top: 1px solid var(--line); }
 .r-doors ul { display: flex; flex-wrap: wrap; gap: 0.3rem 1.5rem; margin: 0; padding: 0; list-style: none; }
 .r-doors .welcome-open { margin: 0.5rem 0 0; padding: 0; border: 0; }
+/* The rooftop: A First Look's opening game, one step to a screen. The words are
+   the book's page; a rule stands apart in a box, as the book sets it, and a
+   choice is a link big enough for a thumb. */
+.rooftop { max-width: 40rem; min-height: calc(100svh - 8rem); margin: 0 auto; padding: 1.4rem 0 3rem; }
+.rooftop[hidden], .roof-step[hidden], .roof-dice[hidden] { display: none; }
+.rooftop:focus, .roof-step h2:focus { outline: none; }
+.roof-step h2 { margin: 0 0 1.1rem; color: var(--text); font-size: clamp(1.65rem, 4.4vw, 2.6rem); line-height: 1.16; font-weight: 400; text-wrap: balance; }
+.roof-step p { margin: 0 0 1rem; font-size: 1.12rem; line-height: 1.55; }
+.roof-step blockquote { margin: 1.2rem 0; padding: 0.9rem 1.1rem 0; border: 1px solid var(--frame); background: var(--surface-deep); overflow: hidden; }
+.roof-step ul { margin: 1.2rem 0; padding: 0; list-style: none; }
+.roof-step li { margin: 0; padding: 0.55rem 0; border-top: 1px solid var(--line); font-size: 1.12rem; line-height: 1.55; }
+.roof-go { display: inline-block; padding: 0.15rem 0; }
+.roof-go:focus-visible, .roof-book a:focus-visible, .roof-friend summary:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+.roof-dice { display: flex; flex-wrap: wrap; align-items: center; gap: 0.6rem; min-height: 2.6rem; }
+.roof-dice output { color: var(--text); font-size: 1.4rem; font-variant-numeric: tabular-nums; }
+.roof-friend { border-top: 1px solid var(--line); }
+.roof-friend summary { padding: 0.6rem 0; color: var(--text); font-size: 1.2rem; cursor: pointer; }
+.roof-book { margin-top: 1.6rem; padding-top: 1rem; border-top: 1px solid var(--line); }
 /* The books' shelf, the books tab: each book stands on its row's shelf,
    its cover over its title, its line, its size and where to read it. A cover
    is its PDF's first page, drawn at twice --book-cover by

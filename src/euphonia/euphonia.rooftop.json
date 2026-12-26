@@ -1,0 +1,102 @@
+{
+ "provenance": {
+  "source": "Euphonia.md",
+  "sha256": "413861b6f20a2ddb0ee8db12d67bf82d7a5fa9b3c134b580407f4ba11a0d819c",
+  "tag": "release-2026-12-26b",
+  "commit": "76342e2b9ebcfc09167d8dfedfdbfa875aaedacc",
+  "exporter": "class-kit/site_export.py",
+  "exporter_version": 52,
+  "rules": {
+   "banned": [
+    "eladrin",
+    "Feywild",
+    "Shadowfell",
+    "changeling",
+    "genasi",
+    "Seelie",
+    "Unseelie",
+    "Imbas",
+    "Dungeons & Dragons",
+    "D&D"
+   ],
+   "banned_because": "Someone else's names, kept out of everything Euphonia publishes (Appendix E; setting/ip-review.md).",
+   "fey_type": "\\bFey(?=\\s+(?:creatures?\\b|among the creature types))|(?<=\\*)Fey(?=\\.\\*)|(?<=\\bis )Fey\\b|(?<=\\bare )Fey\\b|\\bFey(?= (?:Ancestry|Touched|Wanderer)\\b)|(?<=\\bSummon )Fey\\b|(?<=\\bConjure )Fey\\b|\\b(?:Aberrations?|Beasts?|Celestials?|Constructs?|Dragons?|Elementals?|Fiends?|Giants?|Humanoids?|Monstrosit(?:y|ies)|Oozes?|Plants?|Undead), Fey\\b|\\bFey(?=,? (?:and|or) (?:Aberrations?|Beasts?|Celestials?|Constructs?|Dragons?|Elementals?|Fiends?|Giants?|Humanoids?|Monstrosit(?:y|ies)|Oozes?|Plants?|Undead)\\b)",
+   "fey_type_because": "\"Fey\" survives only as the creature type; the setting's prose says \"fae\" (Book Two, What's Different). The 2024 rules' own names keep it too: Fey Ancestry, Fey Touched, Fey Wanderer, Summon Fey and the SRD's Conjure Fey (Chat, 15 November). So does a list of creature types: \"any Undead, Fey, or Elemental\".",
+   "renames": {
+    "Feywild": "Hidden",
+    "Shadowfell": "Ghostlands"
+   },
+   "renames_because": "The setting's own names for those planes, the first two of the Revelator's Cosmography: the Feywild is the Hidden, the Shadowfell the Ghostlands (setting/whats-out.md, wheel-and-plenum.md). The SRD's \"the Feywild\" reads \"the Hidden\".",
+   "from": "euphonia/names.json, the book's, written here by class-kit/site_export.py: edit that, not this"
+  }
+ },
+ "withheld": [],
+ "data": {
+  "title": "You Are on a Roof in Venice",
+  "book": "A First Look",
+  "lead": "**Get a twenty-sided die (a d20), a six-sided die (a d6) and a pencil.** You don't need anyone else yet. Read until something asks you to choose or roll.\n\n**You tonight:** Hit Points **10** · Armor Class **14** · Acrobatics **+5** · Dexterity saving throw **+5** · Initiative **+3** · Shortsword **+5** to hit, **1d6 + 3** damage\n\nIt's a May night in 1668, the fair is on, and the whole city is wearing a mask. You were paid a ducat to carry a letter across Venice. A ducat is too much for a letter. You noticed that at the time.\n\nYou noticed it again when the man in the plague doctor's beak got up from his table as you did. And again on the second bridge, when there were two of him.\n\nSo now you're on a roof. Below you is a canal, black and a long way down. Ahead is a gap the width of a cart, and on the other side of it a wooden terrace where some lady dries her hair in the sun. Behind you, tiles are breaking under somebody's boots.\n\n- **To jump,** go to **1.**\n- **To turn and face him,** go to **3.**",
+  "steps": [
+   {
+    "n": 1,
+    "title": "The Jump",
+    "text": "You might make it. When you *might,* you roll.\n\n> **Roll the d20 and add your Acrobatics, +5.** If the total is **10 or more,** you make it. That's nearly the whole game: a d20, plus what you're good at, against a number.\n\n- **10 or more:** you land among somebody's drying stockings with your dignity mostly intact. Go to **2.**\n- **9 or less:** you land on the edge of the terrace and hang from it. You climb up, but he's already across. Go to **3.**"
+   },
+   {
+    "n": 2,
+    "title": "The Terrace",
+    "text": "You have a breath to spare. The letter is inside your coat, and the wax on it is blue. Nobody told you who it was from. You didn't ask, which was the other thing the ducat was for.\n\n- **To break the seal,** go to **5,** and come back here when you've read it.\n- **To keep running,** go to **4.**\n- **To wait beside the door with your sword out,** go to **3.** You've surprised him: you go first, and you don't need to roll for it."
+   },
+   {
+    "n": 3,
+    "title": "The Man in the Beak",
+    "text": "He's bigger than you, and he's stopped pretending to be a doctor. \"You've missed your turning,\" he says, quite politely, and draws a sword.\n\n> **Who goes first?** You each roll a d20. Add **3** to yours and **1** to his. High roll goes first, and then you take turns.\n>\n> **On your turn,** roll a d20 and add **5.** If the total is **12 or more,** which is his Armor Class, you hit him: roll a d6, add **3,** and take that many Hit Points from him. He has **11.**\n>\n> **On his turn,** roll a d20 for him and add **3.** If it's **14 or more,** he hits you, for a d6 plus **1.** Take it off your 10.\n\nKeep going until one of you has no Hit Points left, or until you've had enough. On any of your turns you can run instead. Go to **4.**\n\n- **He runs out first:** he sits down against the chimney with great care, and stays there. Go to **4.**\n- **You run out first:** the sky tips over. You aren't dead. You're falling, which isn't the same thing yet. Go to **6.**"
+   },
+   {
+    "n": 4,
+    "title": "The Tiles",
+    "text": "You run. There's another roof, and another, and the bells of San Marco are starting on midnight. You've just begun to think you're good at this when a tile turns under your foot.\n\n> **Sometimes the world rolls at you.** That's a *saving throw.* Roll the d20 and add yours for Dexterity, **+5.** You need **15.**\n\n- **15 or more:** you catch a chimney pot. The tile goes over without you, and it's a long time before you hear it land. Go to **7.**\n- **14 or less:** you go with the tile. Go to **6.**"
+   },
+   {
+    "n": 5,
+    "title": "The Letter",
+    "text": "It's one line long, in a very good hand.\n\n*The bearer has seen nothing, and should not be let go.*\n\nYou are the bearer. Go back to **2,** and be a little quicker about it."
+   },
+   {
+    "n": 6,
+    "title": "The Fall",
+    "text": "You go over the edge and catch the gutter. The gutter is two hundred years old and doesn't want to be involved.\n\nBelow you there's a balcony, a small one, with a pot of basil. It isn't quite under you. In the middle of its floor is a square of moonlight, and that's wrong, because the balcony is in shadow. And there are roof tiles in the moonlight. And on the roof tiles there are two bare feet.\n\n\"Well, *step* on it,\" say the feet.\n\nThe gutter lets go. You kick off the wall, you aim for the square, and you step on it.\n\nYou come *up.* There's no better word. You come up out of the slope of a roof across the canal, on warm tiles, twenty feet above the place you just fell from, and your knees are the last part of you to believe it. Go to **7.**"
+   },
+   {
+    "n": 7,
+    "title": "The Elf",
+    "text": "There's an elf sitting on the ridge of the roof with her boots off, eating somebody's cherries.\n\n\"That was nearly very good,\" she says.\n\nShe looks past you. One of the men in beaks is still coming, and there's only the one gap left between him and you. He backs up, he runs, he jumps, and he jumps *well.* She holds up a finger. Halfway over, the gap gets longer.\n\nYou see it happen. Nothing moves. There is simply more air there than there was. He hits the canal with a noise like a dropped harpsichord.\n\n\"Who sent the letter?\" you say, when you can say anything.\n\n\"Oh, I don't know.\" She offers you a cherry. The moon is behind her, and for a moment, although you're looking straight at her, you couldn't tell anyone what her face is like. Then she's only an elf again. \"But I know what it's *about.* And I know four people who'd very much like to meet somebody who can run on a roof. The question is what else you can do.\""
+   }
+  ],
+  "after": {
+   "title": "So What Else Can You Do?",
+   "text": "You've just played Euphonia. You did something risky and rolled for it, you fought or you ran, and the world did something it shouldn't. Everything else in this book is more of that, with friends.\n\nSo choose a friend to be. These are the four people the elf had in mind, and the elf, who'd be hurt to be left out. Tonight they're all beginners. Nobody stays one.\n\n**How to read a page.** *Hit Points* are how much you can take. *Armor Class* is what somebody has to roll to hit you. A number with a plus in front of it is what you add to a d20. When it says a creature *saves,* that creature rolls a d20 of its own and has to reach the number given."
+  },
+  "cast": [
+   {
+    "name": "Tilde Zorzut, Who Asks the Roof",
+    "text": "*A Danae, and an elf*\n\n**How she'd have crossed the gap.** She looks at the far roof the way you'd look at a cat you've decided to pick up. Then she steps off this one and onto that one. It's one step. She'd tell you how it's done, but all she can say is that she asked.\n\n**What she wants.** To go everywhere, and to be invited in when she gets there. The Hidden, which is what this world calls the fae, left a piece of themselves in her. So iron over a door keeps her on the step until someone asks her inside.\n\n**Hit Points 7 · Armor Class 13 · Initiative +4 · Stealth +2 · Persuasion +5 · Deception +5**\n\n- **Starry Wisp.** She flicks a mote of cold light at something up to 60 feet away: **+5** to hit, **1d8 + 3** damage.\n- **Warps** (four, and they come back after an hour's rest). As a quick extra on her turn, she bends a 5-foot square she can see within 60 feet. *Stretch* it, and every foot across takes three. Make a *Gate,* and it comes as a pair: step on one, step off the other.\n- **Denial.** When something hits her, she can spend a warp to add **3** to her Armor Class, and the blow may turn out to have missed.\n- **Twice a day, a spell:** *Command* (one word, and they save against **13** or do it), *Fog Cloud,* *Disguise Self* or *Feather Fall.*"
+   },
+   {
+    "name": "Bettina Scarpa, Who Was Expecting You",
+    "text": "*A Counsellor, and a human*\n\n**How she'd have crossed the gap.** She wouldn't be on the roof. She'd be sitting in a boat under it, because there are only two ways off that roof and one of them is wet. She'd have hired the boat an hour ago. She'd have brought a towel.\n\n**What she wants.** To know. She was a trading company's agent, and she still can't walk through a room without working out who owes whom.\n\n**Hit Points 7 · Armor Class 15 · Initiative +4 · Investigation +5 · Stealth +4 · Sleight of Hand +4**\n\n- **Sword cane.** **+5** to hit, **1d8 + 3** damage. It looks like a walking stick. That's the point of it, and so is the point.\n- **Observe.** As a quick extra on her turn, she studies someone within 60 feet and asks the DM for one plain fact: what they do for a living, whether they're armed, how badly they're hurt.\n- **Exploit.** Once a round, when *anyone* hits someone she has Observed, she says where it hurts, and the hit does **2d4** more.\n- **Sidestep** (twice, and they come back after an hour's rest). When she's hit, she takes half the damage and isn't standing there anymore."
+   },
+   {
+    "name": "Dr. Elia Pardo, Who Can Hear You Coughing",
+    "text": "*A Physician, and a human*\n\n**How he'd have crossed the gap.** He looks at the gap, and at the drop, and at his knees, and goes down through the house instead, apologizing on every landing. He's late, because there was a child with a fever on the second floor.\n\n**What he wants.** For people to stop dying of things he could have stopped. He trained at Padua and he heals with magic, and the Republic of Venice would like to see his license for that.\n\n**Hit Points 10 · Armor Class 12 · Initiative +1 · Medicine +7 · Investigation +5 · Insight +3**\n\n- **Fire Bolt.** **+5** to hit at up to 120 feet, **1d10** damage. He doesn't enjoy it.\n- **Healing Prowess** (once, and it comes back after a night's sleep). As a quick extra on his turn, he touches someone and they get back **1d6 + 3** Hit Points.\n- **Twice a day, a spell:** *Cure Wounds* (a touch, and **2d8 + 3** Hit Points back), *Healing Word* (a word at up to 60 feet, as a quick extra, for **2d4 + 3**) or *Sleep* (they save against **13** or start to nod).\n- **Shield** (the same, and it's free). When he's hit, he adds **5** to his Armor Class until his next turn, and is as surprised as anyone."
+   },
+   {
+    "name": "Cecilia dalla Pietà, Who Was Asked Over",
+    "text": "*A Courtier, and a tiefling, with small neat horns*\n\n**How she'd have crossed the gap.** She steps up to the edge, in the moonlight, and says something kind about the terrace. A shutter opens. By the time the man in the beak arrives, the lady of the house has had her servants put a plank across, and is asking whether Cecilia has eaten.\n\n**What she wants.** To be *seen.* She grew up in an orphanage famous for its music, singing from behind a grille to people who never knew her face.\n\n**Hit Points 9 · Armor Class 13 · Initiative +2 · Persuasion +5 · Performance +5 · Insight +1**\n\n- **Dagger.** **+5** to hit, up close or thrown 20 feet, **1d4 + 3** damage.\n- **Vicious Mockery.** She says one true thing to someone within 60 feet. They save against **13** or take **1d6** damage, and they roll their next attack twice and keep the worse roll.\n- **Ease** (five points, and they come back after an hour's rest). Spend one when she fails a check, and add **3** to it. Spend one when something hits her, and add **3** to her Armor Class.\n- **Twice a day, a spell:** *Dissonant Whispers* (they save against **13** or take **3d6** and run) or *Healing Word* (a word at up to 60 feet, as a quick extra, for **2d4 + 3** Hit Points back)."
+   },
+   {
+    "name": "Kudzai Moyo, Who Has Fixed Your Roof",
+    "text": "*A Mhizha, and a human, from the empire of Mutapa*\n\n**How he'd have crossed the gap.** He looks at it for some time. He takes out a rope, a hook and a small brass thing that ticks. The rope is over in a moment. It's the tile he minds. When the next person comes running across that roof, nothing will turn under their foot, and they'll never know why.\n\n**What he wants.** To put his name to something. Mutapa builds the finest machines in the world, and he learned the craft a long way from the guild that keeps the list.\n\n**Hit Points 10 · Armor Class 17 · Initiative +1 · Arcana +5 · Investigation +5 · Athletics +3**\n\n- **Arc Gun.** Lightning, at up to 120 feet: **+5** to hit, **1d10 + 3** damage. He built it.\n- **Preparations** (two a day). As a quick extra on his turn, he throws one up to 30 feet. *Smoke* hides everything in it. *Slick* puts people on their backs unless they save against **13.** *Flash* blinds.\n- **Twice a day, a spell:** *Cure Wounds* (a touch, and **2d8 + 3** Hit Points back) or *Faerie Fire* (they save against **13** or glow, and everyone attacking them rolls twice and keeps the better roll).\n- **The coat and the shield.** The coat is armor, tailored to look like a merchant's. The shield is brass, he made it himself, and he'd like you to notice the hinge. (Without it, his Armor Class is **15.**)\n- **The collar.** It's bare. The coat isn't finished. Ask him about the lion."
+   }
+  ]
+ }
+}

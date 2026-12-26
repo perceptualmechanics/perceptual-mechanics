@@ -1,11 +1,11 @@
 {
  "provenance": {
   "source": "Euphonia.md",
-  "sha256": "a9f4ae475da50c83bd2a46b03f8555d20ea8a79033acbd8552379a2e523bb4de",
-  "tag": "release-2026-12-26",
-  "commit": "f8b88d8a60b25268f537a0a22c522a6151a924bc",
+  "sha256": "413861b6f20a2ddb0ee8db12d67bf82d7a5fa9b3c134b580407f4ba11a0d819c",
+  "tag": "release-2026-12-26b",
+  "commit": "76342e2b9ebcfc09167d8dfedfdbfa875aaedacc",
   "exporter": "class-kit/site_export.py",
-  "exporter_version": 51,
+  "exporter_version": 52,
   "rules": {
    "banned": [
     "eladrin",
@@ -39,7 +39,8 @@
     "key": null,
     "theme": "letters",
     "group": "Start here",
-    "line": "The opening chapters and a few classes: the quickest way to see what Euphonia is."
+    "line": "A whole game, and a small one: ten minutes on a roof in Venice by yourself, then two evenings with friends.",
+    "cover_line": "You are on a roof in Venice."
    },
    {
     "title": "The Player's Book",
@@ -47,7 +48,8 @@
     "key": "setting",
     "theme": "qing",
     "group": "The core",
-    "line": "Our own world in 1668, where magic is real, history keeps its shape, and the African empire of Mutapa never fell."
+    "line": "Our own world in 1668, where magic is real, history keeps its shape, and the African empire of Mutapa never fell.",
+    "cover_line": "Who are you, and who wants to know?"
    },
    {
     "title": "The Classes",
@@ -55,7 +57,8 @@
     "key": "classes",
     "theme": "mutapa",
     "group": "The core",
-    "line": "The new classes and subclasses of Euphonia; each chapter stands on its own, so you can go straight to yours."
+    "line": "The new classes and subclasses of Euphonia; each chapter stands on its own, so you can go straight to yours.",
+    "cover_line": "What you can do that nobody else can."
    },
    {
     "title": "Life on the Border",
@@ -63,7 +66,8 @@
     "key": "border",
     "theme": "tawantinsuyu",
     "group": "The border",
-    "line": "The night the Hidden come down off the hill, from both sides of the door, with the classes of the riders and of those who stand against them."
+    "line": "The night the Hidden come down off the hill, from both sides of the door, with the classes of the riders and of those who stand against them.",
+    "cover_line": "Nobody opens the door at night."
    },
    {
     "title": "The World",
@@ -71,7 +75,8 @@
     "key": "world",
     "theme": "hindustan",
     "group": "Going deeper",
-    "line": "Every region and power of 1668 in depth: who rules, who prays, who trades, and what a party can do there."
+    "line": "Every region and power of 1668 in depth: who rules, who prays, who trades, and what a party can do there.",
+    "cover_line": "Everyone who wants something, and where to find them."
    },
    {
     "title": "The DM's Book",
@@ -79,7 +84,8 @@
     "key": "dm",
     "theme": "ottomans",
     "group": "Going deeper",
-    "line": "Running Euphonia: the hard parts of history, the Hidden behind the curtain, the seven games and the bestiary."
+    "line": "Running Euphonia: the hard parts of history, the Hidden behind the curtain, the seven games and the bestiary.",
+    "cover_line": "Motion, nerve and style."
    },
    {
     "title": "The Venice Job",
@@ -87,7 +93,8 @@
     "key": "venice",
     "theme": "ottomans",
     "group": "Play tonight",
-    "line": "A heist in Venice in May 1668 for five 3rd-level characters, played in one session."
+    "line": "A heist in Venice in May 1668 for five 3rd-level characters, played in one session.",
+    "cover_line": "One night, one city, one locked press."
    },
    {
     "title": "The Night the Hunt Came",
@@ -95,7 +102,8 @@
     "key": "hunt",
     "theme": "mutapa",
     "group": "Play tonight",
-    "line": "One night of the Wild Hunt at the edge of Dambarare, for four 5th-level characters, played in one session (for tables with Life on the Border)."
+    "line": "One night of the Wild Hunt at the edge of Dambarare, for four 5th-level characters, played in one session (for tables with Life on the Border).",
+    "cover_line": "It rides at midnight, for two of you."
    },
    {
     "title": "The Developer's Bible",
@@ -103,7 +111,8 @@
     "key": "dev",
     "theme": "letters",
     "group": "For developers",
-    "line": "What each book leaves open, what stays fixed, and the license: the brief for anyone building on Euphonia."
+    "line": "What each book leaves open, what stays fixed, and the license: the brief for anyone building on Euphonia.",
+    "cover_line": "The places we've left for you."
    }
   ],
   "modules": [

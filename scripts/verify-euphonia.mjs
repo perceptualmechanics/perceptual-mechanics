@@ -12,7 +12,7 @@ import { avifSize, builtPdf, coverPixels, pdfPages, sha256 } from './euphonia-co
 const ROOT = new URL('../', import.meta.url);
 const read = rel => readFileSync(new URL(rel, ROOT), 'utf8');
 // The Reading joins them once the book exports it.
-const FILES = ['classes', 'subclasses', 'items', 'people', 'sheets', 'regions', 'adventures', 'legal', 'hidden', 'characters', 'wheel', 'welcome', 'languages', 'modules', ...(existsSync(new URL('../src/euphonia/euphonia.reading.json', import.meta.url)) ? ['reading'] : [])];
+const FILES = ['classes', 'subclasses', 'items', 'people', 'sheets', 'regions', 'adventures', 'legal', 'hidden', 'characters', 'wheel', 'welcome', 'rooftop', 'languages', 'modules', ...(existsSync(new URL('../src/euphonia/euphonia.reading.json', import.meta.url)) ? ['reading'] : [])];
 
 // What may never reach a Euphonia page, besides draft brackets and braced names
 // awaiting replacement: other people's names, and "Fey" outside the creature

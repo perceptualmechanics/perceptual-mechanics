@@ -2,7 +2,7 @@
   "about": "How the site arranges the books on the Books tab, kept by the site: the rows, each with its books in order, and the books linked in words below them, each by the title the export gives it, with the site's own line for it. verify-euphonia holds every published book to one place here.",
   "rows": [
     { "name": "Start here", "books": [
-      { "book": "A First Look", "line": "The world in brief, three new classes and a new kind of druid to try, and a first evening to play tonight." },
+      { "book": "A First Look", "line": "A whole game, and a small one: ten minutes on a roof in Venice by yourself, then two evenings with friends." },
       { "book": "The Player's Book", "line": "Who you are in 1668: where you come from, what you do for a living and what you've nailed over the door." },
       { "book": "The Classes", "line": "Six new classes, and new paths for the ones you know. Turn straight to yours." },
       { "book": "The Venice Job", "line": "Venice has a report it means to sell. You've been paid to see that it doesn't. One session, with five level 3 characters ready to play." }

@@ -178,11 +178,41 @@ ${forBuilders(welcome)}
 </section>`;
 }
 
+// The rooftop, A First Look's opening game (euphonia.rooftop.json): the
+// opening, each numbered step and the people to be next, all in the page, and
+// each choice's "go to 3" a link to its step; euphonia.rooftop.js shows one at
+// a time. The exporter holds every choice to a step and every step to a choice.
+// A rule that calls for a die has it to roll, under its box. A step is named by
+// data-step, not an id: the browser would scroll to the id the address names,
+// past the tabs.
+const goLinks = html => html.replace(/\b((?:go|back) to) <strong>(\d+)([.,]?)<\/strong>/gi, '<a class="roof-go" href="#rooftop-$2">$1 <strong>$2</strong></a>$3');
+const DICE = [20, 6];
+function rooftop(r, { books }, { rows }, links) {
+  const packet = books.find(b => b.title === r.book), { line } = rows.flatMap(x => x.books).find(b => b.book === r.book);
+  const step = (name, title, body, first) => `<section class="roof-step" data-step="${name}" aria-labelledby="${name}-title"${first ? '' : ' hidden'}>
+<h2 id="${name}-title" tabindex="-1">${title}</h2>
+${body}
+</section>`;
+  const played = text => goLinks(blocks(text)).replace(/<blockquote>.*?<\/blockquote>/gs, rule => {
+    const dice = DICE.filter(n => new RegExp(`d${n}\\b`).test(rule));
+    return dice.length ? `${rule}\n<p class="roof-dice" hidden>${dice.map(n => `<button type="button" class="b-button" data-die="${n}">Roll a d${n}</button>`).join(' ')} <output aria-live="polite"></output></p>` : rule;
+  });
+  const last = r.steps.at(-1);
+  return `<section class="rooftop" id="the-rooftop" role="tabpanel" aria-labelledby="tab-rooftop" tabindex="-1" hidden>
+${step('rooftop', inline(r.title), played(r.lead), true)}
+${r.steps.map(s => step(`rooftop-${s.n}`, `${s.n}. ${inline(s.title)}`, `${played(s.text)}${s === last ? `\n<p><a class="roof-go" href="#rooftop-next">${inline(r.after.title)}</a></p>` : ''}`)).join('\n')}
+${step('rooftop-next', inline(r.after.title), `${blocks(r.after.text)}
+${r.cast.map(c => `<details class="roof-friend"><summary>${inline(c.name)}</summary>\n${blocks(c.text)}\n</details>`).join('\n')}
+<p class="roof-book"><a href="${drive(links, packet.pdf)}">${esc(r.book)}</a> ${inline(line)}</p>`)}
+</section>`;
+}
+
 // The tabs over the map and the builder. Hidden until the script that runs
 // them does: without it, the page is the map and its text.
 function tabs() {
   return `<div class="euphonia-tabs" role="tablist" aria-label="Euphonia" hidden>
-${hasReading() ? '<button type="button" role="tab" id="tab-reading" aria-controls="the-reading" aria-selected="false" tabindex="-1" aria-label="The Reading"><span class="tab-long">The </span>Reading</button>\n' : ''}<button type="button" role="tab" id="tab-map" aria-controls="map-figure" aria-selected="true">Globe</button>
+${hasReading() ? '<button type="button" role="tab" id="tab-reading" aria-controls="the-reading" aria-selected="false" tabindex="-1" aria-label="The Reading"><span class="tab-long">The </span>Reading</button>\n' : ''}<button type="button" role="tab" id="tab-rooftop" aria-controls="the-rooftop" aria-selected="false" tabindex="-1" aria-label="The rooftop"><span class="tab-long">The </span>rooftop</button>
+<button type="button" role="tab" id="tab-map" aria-controls="map-figure" aria-selected="true">Globe</button>
 <button type="button" role="tab" id="tab-builder" aria-controls="character-builder" aria-selected="false" tabindex="-1" aria-label="Character builder"><span class="tab-long">Character </span>builder</button>
 <button type="button" role="tab" id="tab-books" aria-controls="the-books" aria-selected="false" tabindex="-1" aria-label="The books"><span class="tab-long">The </span>books</button>
 </div>`;
@@ -486,7 +516,8 @@ ${regions.data.map(r => `<li><button type="button" data-region="${slug(r.name)}"
 </ul>
 <h3>The book</h3>
 <ul>
-${hasReading() ? '<li><button type="button" data-go="#reading">The Reading</button></li>\n' : ''}<li><button type="button" data-go="#books">The books</button></li>
+${hasReading() ? '<li><button type="button" data-go="#reading">The Reading</button></li>\n' : ''}<li><button type="button" data-go="#rooftop">The rooftop</button></li>
+<li><button type="button" data-go="#books">The books</button></li>
 ${pages.map(([id, name]) => `<li><button type="button" data-page="${id}">${name}</button></li>`).join('\n')}
 </ul>
 ${regions.status === 'draft' ? `${DRAFT_NOTE_HTML}\n` : ''}</nav>
@@ -580,7 +611,7 @@ export function injectEuphonia(html, d = euphoniaFiles(), world = worldData(), f
     .replace('<!--euphonia-tabs-->', tabs())
     .replace('<!--euphonia-map-->', mapStage(d, world, fixtures, calendars, tongues))
     .replace('<!--euphonia-builder-->', `${builder()}\n${shelf(d.modules.data, d.shelf, d.links, d.covers, d.welcome.data)}`)
-    .replace('<!--euphonia-reading-->', reading(d.welcome.data))
+    .replace('<!--euphonia-reading-->', `${reading(d.welcome.data)}\n${rooftop(d.rooftop.data, d.modules.data, d.shelf, d.links)}`)
     .replace('<!--euphonia-colophon-->', colophon(d.welcome.data))
     .replace('<!--euphonia-footer-->', euphoniaFooter(d.legal.data, { folded: true }));
 }

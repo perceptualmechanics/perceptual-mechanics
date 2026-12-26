@@ -1,11 +1,11 @@
 {
  "provenance": {
   "source": "Euphonia.md",
-  "sha256": "a9f4ae475da50c83bd2a46b03f8555d20ea8a79033acbd8552379a2e523bb4de",
-  "tag": "release-2026-12-26",
-  "commit": "f8b88d8a60b25268f537a0a22c522a6151a924bc",
+  "sha256": "413861b6f20a2ddb0ee8db12d67bf82d7a5fa9b3c134b580407f4ba11a0d819c",
+  "tag": "release-2026-12-26b",
+  "commit": "76342e2b9ebcfc09167d8dfedfdbfa875aaedacc",
   "exporter": "class-kit/site_export.py",
-  "exporter_version": 51,
+  "exporter_version": 52,
   "rules": {
    "banned": [
     "eladrin",
@@ -23707,7 +23707,7 @@
      "Action: Attack with the Arc Gun from the Powered Suit, a blow at a man in his face (Gauntlets)",
      "Charged: Kinetic Charge, after a hit taken or blocked, goes out in the next shot",
      "Reaction: the Lion model takes part of a blow meant for an ally beside him",
-     "Bonus Action: a Preparation, Flash or Smoke over the gateway"
+     "Bonus Action: Set the Gate, or a Preparation, Flash or Smoke over the gateway"
     ],
     "level3": {
      "class": "Mhizha",
