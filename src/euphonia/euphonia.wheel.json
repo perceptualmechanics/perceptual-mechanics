@@ -5,7 +5,7 @@
   "tag": "release-2026-12-26",
   "commit": "f8b88d8a60b25268f537a0a22c522a6151a924bc",
   "exporter": "class-kit/site_export.py",
-  "exporter_version": 50,
+  "exporter_version": 51,
   "rules": {
    "banned": [
     "eladrin",

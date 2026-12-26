@@ -45,4 +45,14 @@ export const PLACES = [
 export const placeGroups = (list, noun) => (list.every(x => PLACES.some(([p]) => p === x.place))
   ? PLACES.map(([p, label]) => [label(noun), list.filter(x => x.place === p)]).filter(([, l]) => l.length)
   : list.length ? [[`Euphonia’s ${noun}`, list]] : []);
+// The book's "Your First Fight" boxes a finished character is shown: its
+// classes', and a subclass's own for that subclass, each from the level it's
+// written at. One stands open through the SRD's first tier of play (levels 1
+// to 4), and is folded after it. A class the book prints none for has none.
+const FIRST_TIER = 4;
+export const firstFights = (book, result) => (result.problems.length ? [] : result.classes.flatMap(({ class: name, subclass, level }) => {
+  const rules = book.classNamed(name);
+  return [rules, rules.subclasses.find(x => x.name === subclass)].map(x => x?.first_fight).filter(f => f && level >= f.level)
+    .map(f => ({ ...f, class: name, open: level <= FIRST_TIER }));
+}));
 export const builderLink = state => `/euphonia/?${PARAM}=${encode(state)}#builder`;

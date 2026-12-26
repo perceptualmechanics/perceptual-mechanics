@@ -4,7 +4,7 @@
 // so a link is the character, and this browser remembers the last one.
 import { loadBook } from './euphonia.book.js';
 import { h, present } from './euphonia.dom.js';
-import { PARAM, blank, encode, decode, builderLink, choiceOptions, placeGroups, dropChoices, classChoices, subclassChoices } from './euphonia.build.js';
+import { PARAM, blank, encode, decode, builderLink, choiceOptions, placeGroups, dropChoices, classChoices, subclassChoices, firstFights } from './euphonia.build.js';
 import { openSaves } from './euphonia.saves.js';
 import { brought } from './euphonia.address.js';
 import places from 'virtual:euphonia-places';
@@ -1061,6 +1061,11 @@ export async function initBuilder(panel) {
         h('p', {}, who || 'Choose a class, a species and a background.'),
         h('p', { class: 'sheet-level' }, `Level ${result.level} · Proficiency Bonus ${signed(result.bonus)} · ${result.xp.toLocaleString('en')} XP${result.nextXp ? `, the next level at ${result.nextXp.toLocaleString('en')}` : ''}`),
         result.languageChoices.some(c => c.chosen.length || c.given.length) ? h('p', { class: 'sheet-languages' }, `Languages: ${result.languageChoices.flatMap(c => [...(c.key === 'Common' ? c.chosen.map(n => `${n} (vernacular)`) : c.chosen), ...c.given]).join(', ')}`) : null),
+      firstFights(book, result).map(f => (f.open
+        ? h('section', { class: 'sheet-block sheet-first-fight', 'aria-labelledby': `sheet-first-fight-${token(f.class)}` },
+          h('h3', { id: `sheet-first-fight-${token(f.class)}` }, f.title), h('div', { html: blocks(f.text) }))
+        : h('div', { class: 'sheet-block sheet-first-fight is-folded' }, det(`first-fight-${f.class}`, `New to this class?${result.classes.length > 1 ? ` (${f.class})` : ''}`,
+          h('div', {}, h('p', {}, h('strong', {}, f.title)), h('div', { html: blocks(f.text) })))))),
       result.background?.door || result.background?.debt ? h('section', { class: 'sheet-block', 'aria-labelledby': 'sheet-background' },
         h('h3', { id: 'sheet-background' }, result.background.name),
         h('dl', { class: 'sheet-facts' },

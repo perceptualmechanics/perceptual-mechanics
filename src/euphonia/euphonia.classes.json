@@ -5,7 +5,7 @@
   "tag": "release-2026-12-26",
   "commit": "f8b88d8a60b25268f537a0a22c522a6151a924bc",
   "exporter": "class-kit/site_export.py",
-  "exporter_version": 50,
+  "exporter_version": 51,
   "rules": {
    "banned": [
     "eladrin",
@@ -36,6 +36,11 @@
    "name": "Counsellor",
    "place": "chapter",
    "blurb": "Int. A brilliant mind, and the court officer it becomes.",
+   "first_fight": {
+    "level": 1,
+    "title": "Your First Fight, at Level 1",
+    "text": "A smuggler and two hired blades have the party cornered on a quay, and your friend the fighter is already trading blows with the smuggler.\n\n- **Your Bonus Action:** step within 10 feet and Observe the smuggler. You learn two facts: his lowest saving throw, and that he has a pistol under his coat. Tell the table both.\n- **Your action:** attack with your rapier, or take the Help action so the fighter has Advantage against him.\n- **The fighter's turn:** the fighter hits. Before the damage is rolled, point out the weakness: Exploit adds 2d4. It works once between the starts of your turns, on any hit against a creature you've Observed.\n- **When a blade hits you:** take your Reaction for Sidestep, halve the damage and step up to 10 feet away."
+   },
    "traits": [
     {
      "trait": "Primary Ability",
@@ -344,6 +349,7 @@
      "name": "Gamester",
      "place": "chapter",
      "lead": "On the waterfront at Mombasa, under the guns of the Portuguese fort, a captain bets his cargo on a game of bao against a quiet man in a Swahili cap. The captain has been watching the seeds. The quiet man has been watching the captain, who touches his ear when he's pleased with himself. The captain leaves without his cargo, and with an invitation to come back tomorrow.\n\nYou count the cards, and cheat when counting isn't enough. In a fight you call a hit before it lands. Chance has only just become arithmetic, in a few letters between scholars, and most of the world's players haven't heard.",
+     "first_fight": null,
      "features": [
       {
        "level": 3,
@@ -406,6 +412,7 @@
      "name": "Factor",
      "place": "chapter",
      "lead": "In the customs house at Sofala, an Armenian factor turns a Mutapan lamp over in his hands while it lights itself. He names its price in gold by the *mithqal*, in Venetian ducats and in Mughal rupees, and then, without changing his face, writes a letter to his partners in New Julfa that will move more silver than the whole shipment of lamps is worth.\n\nYou serve a merchant or banking house abroad, and you know what everything costs. You carry its credit, you put a price on whatever you handle and in a fight you buy a foe out of it or pay a friend on the spot.",
+     "first_fight": null,
      "features": [
       {
        "level": 3,
@@ -453,6 +460,7 @@
      "name": "Majordomo",
      "place": "chapter",
      "lead": "A crown that taxes a thing, bans it or keeps it for itself makes an underworld the same day, and an underworld that lasts grows a family. You're the one at the boss's elbow who keeps the books, hires the crews, talks to the other families and says what the boss doesn't want to hear. The title is the great households' word for a chief steward, and the families borrowed it with a smile.\n\nWhatever the job needs, you saw to it earlier: the guard was paid, and the door left unlocked. In a fight, you don't fight fair.",
+     "first_fight": null,
      "features": [
       {
        "level": 3,
@@ -510,6 +518,7 @@
      "name": "Marshal",
      "place": "chapter",
      "lead": "Above the Apurímac, a staff officer of the Sapa Inca sits on a cold rock with a khipu across his knees, reading the Spanish column by its dust. Four hundred foot, sixty horse, mules enough for nine days and the powder carried at the back where the sergeants can watch it. He ties the count into the cord, hands it to a runner, and by the next sunrise the storehouses on the column's road are empty.\n\nYou are an army's eyes. In a fight you call the next blow before it falls, and no foe you have read can hide from you. Off the field you read a camp, a road or a fortress and say how long it will last.",
+     "first_fight": null,
      "features": [
       {
        "level": 3,
@@ -572,6 +581,7 @@
      "name": "Spymaster",
      "place": "chapter",
      "lead": "A woman leaves the Duchess's ball at eleven, having danced twice and said almost nothing. By morning she knows which of the guests owes money to whom, whose husband has been crying and why the Spanish envoy wore last year's lace. By noon a scullery maid in another house has told her the rest, for the price of a ribbon.\n\nYou serve a house by knowing everything about everyone it might face. You read a face for what it values and fears, and you shout the warning before the spell lands. In every town, you already have someone inside the one place the party can't get into.\n\n> **The Spymaster's facts, in one place**\n>\n> When you Observe, you choose from these:\n>\n> - *Every Counsellor:* its highest ability score; its weakest saving throw; a Resistance, Immunity or Vulnerability; whether it's Bloodied; whether it's injured, sick with a disease or drunk, or has the Poisoned condition or any Exhaustion; its trade or station; whether it's armed or carrying something concealed.\n> - *Human Behavior (level 3), a creature that can speak:* whom it answers to; what it values most; whether it's hiding something right now; what it's most afraid of losing; its price.\n> - *Profile (level 6):* its most dangerous attack or ability, and whether it has used it; uses left of something it has used; whether it gives the orders; unseen allies or reinforcements nearby; whether it's not what it seems (outside a fight, a minute's study).",
+     "first_fight": null,
      "features": [
       {
        "level": 3,
@@ -619,6 +629,7 @@
      "name": "Hollowed",
      "place": "appendix",
      "lead": "The new taster at the Palazzo came with excellent references. She tastes the soup, the bread and the wine, and pronounces them safe, which they are. The poison was in the gloves, three days ago. She is already wondering who will hire her next, and finds she doesn't much care.\n\nA Hollowed is a Counsellor whose computing has crowded out feeling. The mind works as well as it ever did, better perhaps, but it now looks at a person the way it looks at a lock. You're a poisoner and an interrogator: your Exploit can carry a dose, or a sentence the target can't bear to hear.\n\n*At the table:* settle two things before the first session. The party's own Hollowed doesn't poison, interrogate or sell out another player's character without that player's say. And the thing you kept (below) is what the table protects: the DM threatens it, the party notices when it's gone, and that is where your story lives.\n\nThe computation didn't take everything. Roll or choose one thing you kept.",
+     "first_fight": null,
      "features": [
       {
        "level": 3,
@@ -702,6 +713,11 @@
    "name": "Courtier",
    "place": "chapter",
    "blurb": "Cha half caster. The accomplished person every court imagines.",
+   "first_fight": {
+    "level": 1,
+    "title": "Your First Fight, at Level 1",
+    "text": "Two bravos have followed you out of a card room into the alley.\n\n- **Your action:** *Euphony* on the bigger one. He fails his Wisdom saving throw, and while you keep Concentration he can move and talk, but he can't act. He saves again at the end of each of his turns, and with Advantage whenever he takes damage, so leave him alone.\n- **The other one's turn:** he hits you, and the DM tells you his total. If your Charisma modifier would put your AC above it, take your Reaction and spend 1 Ease for Not a Hair Out of Place: the hit becomes a miss.\n- **Your next action:** attack him with the rapier, using your Charisma modifier.\n- **Afterward,** when you fail to talk your way past the watch, spend 1 Ease for Make It Look Easy and add your Charisma modifier to the roll."
+   },
    "traits": [
     {
      "trait": "Primary Ability",
@@ -1138,6 +1154,7 @@
      "name": "Grace",
      "place": "chapter",
      "lead": "*The Art of Living.* Paris, a Saturday in the Marais. Twenty people in one blue room: two duchesses, a bishop, a playwright nobody will produce, a mathematician, a Swedish envoy and a merchant's widow who isn't supposed to be there. By midnight the bishop has laughed at the playwright's joke, the mathematician has been asked to dinner by the envoy and the widow has been introduced to both duchesses as an old friend. The hostess hasn't said anything memorable all evening. That's how you know she arranged all of it.\n\nYou make nothing that could be hung on a wall. You steady your friends, turn their failed rolls and run the evening itself: who sits where, who speaks and who goes home pleased.\n\n> **Where to start.** Learn Conversation first, because it's what the college is for: a minute's talk and 1 Ease, and someone thinks better of you. The rest can wait until its moment comes up.",
+     "first_fight": null,
      "features": [
       {
        "level": 3,
@@ -1175,6 +1192,7 @@
      "name": "Honor",
      "place": "chapter",
      "lead": "*The Duel and the Code.* Madrid, a salle off the Calle Mayor, before the shutters are open. A circle is painted on the boards, with chords and tangents running through it like a geometry lesson. A young lord from Seville, who came to prove the Italian style better, has thrust four times and touched nothing. On the fifth the master takes one step along a chord, and the lord's blade is on the floor. The master bows, and asks whether he'd like to begin his lessons tomorrow.\n\nYou challenge one creature and duel it, under a code that binds you both, and from level 6 every turn asks for two cuts or one, placed exactly.",
+     "first_fight": null,
      "features": [
       {
        "level": 3,
@@ -1212,6 +1230,7 @@
      "name": "Psyche",
      "place": "chapter",
      "lead": "*The Passions.* Edirne, the hospital of Bayezid. A patient who hasn't spoken in a year sits by the fountain. The courtier beside him doesn't play anything. She watches his face, waits for the grief to come up to the surface, and when it does, she lets him see that she sees it. He speaks for the first time since spring.\n\nYou know a felt passion from a performed one at a glance. With one Bonus Action you stir an enemy's passion so it falters, or settle a friend's so it holds, and your spells carry the same work with them.",
+     "first_fight": null,
      "features": [
       {
        "level": 3,
@@ -1286,6 +1305,7 @@
      "name": "Sight",
      "place": "chapter",
      "lead": "*The Visual Arts.* The Hague, a merchant's hall. Samuel van Hoogstraten's peepshow box stands on a table: put your eye to the hole and you're looking down a Dutch house's corridor into a room where a dog sleeps by a chair. There's no corridor. The box is two feet wide. The courtier beside it is watching the guests' faces.\n\nYou decide what a visitor sees, and in what order. In a fight you paint the field with light and shadow, lighting one creature for your friends and hiding another, and from level 6 your paintings become walls and doors.",
+     "first_fight": null,
      "features": [
       {
        "level": 3,
@@ -1323,6 +1343,7 @@
      "name": "Verse",
      "place": "chapter",
      "lead": "*Poetry and the Stage.* Paris, the Palais-Royal. Molière has the king's patronage and half the devout of Paris against him; *Tartuffe* is banned, and he's playing it anyway in private houses. The courtier in the second row isn't watching the stage. She's watching the archbishop's secretary, who has started to laugh.\n\nYou put on a mask and play its part, and from level 6 your insults land as hard as your sword. The parts are the same on every stage, from the commedia to kabuki to the Ottoman shadow play, only renamed.",
+     "first_fight": null,
      "features": [
       {
        "level": 3,
@@ -1709,6 +1730,11 @@
    "name": "Mhizha",
    "place": "chapter",
    "blurb": "Int half caster. Mutapa’s artificer: magic through tools.",
+   "first_fight": {
+    "level": 1,
+    "title": "Your First Fight, at Level 1",
+    "text": "Two guards are closing on your friend at the front, and a third has a musket on a balcony across the yard.\n\n- **Your action:** fire the Arc Gun at the musketeer: a ranged spell attack, for 1d10 plus your Intelligence modifier Lightning damage.\n- **Your Bonus Action:** throw a Slick under the two guards. Each makes a Dexterity saving throw against your spell save DC or has the Prone condition. That makes them easy for your friend's blade and hard for your gun to hit, so keep shooting the balcony.\n- **The next turn:** the gun again, or a spell when the moment calls for one, and a Smoke thrown between the balcony and your friend, so the musketeer has to guess.\n\nThat's both your Preparations. You make them again when you finish a Long Rest."
+   },
    "traits": [
     {
      "trait": "Primary Ability",
@@ -2160,6 +2186,7 @@
      "name": "Chemist",
      "place": "chapter",
      "lead": "The alchemists describe the Great Work in four stages, black, white, yellow and red, and spend lifetimes arguing over what they mean. Mutapa's Chemists took the same four stages and made each one do a job. You brew elixirs of healing, fire and speed each morning, your Arc Gun can burn with acid and you keep the royal water that dissolves platinum.",
+     "first_fight": null,
      "features": [
       {
        "level": 3,
@@ -2234,6 +2261,7 @@
      "name": "Constructor",
      "place": "chapter",
      "lead": "Mutapa's first constructs were pumps, built to drain the deep mines every morning without tiring, and the workshops kept finding them more to do. Yours fights beside you: it holds the doorway so enemies can't pass, and strikes when you shoot. You'll tell people it's a machine. You've also named it, and you talk to it, and it isn't for sale.",
+     "first_fight": null,
      "features": [
       {
        "level": 3,
@@ -2303,6 +2331,7 @@
      "name": "Gunner",
      "place": "chapter",
      "lead": "You build the big work Mutapa doesn't sell: a gun that needs no hand on it, carried on your back and set down in a breath where it can see the field. It fires whenever you do, and later you lob shells that burst over a crowd. One Gunner on a ridge holds what used to take a company.",
+     "first_fight": null,
      "features": [
       {
        "level": 3,
@@ -2372,6 +2401,7 @@
      "name": "Lionskin",
      "place": "chapter",
      "lead": "You wear the work: a powered suit of heavy armor with the Arc Gun built in, set each morning as the quiet Lioness or the Lion that holds a gate. The lion is Mutapa's royal animal, in whose voice the royal ancestors speak, and the first suits stood at the king's gates in lion masks, with manes of drawn copper wire that lift and crackle when the suit is charged.",
+     "first_fight": null,
      "features": [
       {
        "level": 3,
@@ -2446,6 +2476,7 @@
      "name": "Mapmaker",
      "place": "chapter",
      "lead": "If a map is exact enough, the place has to agree with it. Yours is drawn on treated cloth with a wire of platinum laid into the margin, and it draws itself as you walk. Fold the map, and the place folds: your friends cross the field in a step, and your enemies go to the ground.",
+     "first_fight": null,
      "features": [
       {
        "level": 3,
@@ -2848,6 +2879,11 @@
    "name": "Natural Philosopher",
    "place": "chapter",
    "blurb": "Int. No magic: the laws the world already obeys.",
+   "first_fight": {
+    "level": 1,
+    "title": "Your First Fight, at Level 1",
+    "text": "Two smugglers hold a warehouse floor: one starts toward you with a cudgel, and the other hangs back by the crates with a pistol.\n\n- **Your Bonus Action:** study the one with the pistol, and learn one fact: her Armor Class, say.\n- **Your action:** shoot her. Aim gives the shot Advantage, and on a hit she takes the bolt's damage plus 1d6 from Calculated Shot.\n- **The next turn:** study her again, which teaches you a second fact and counts as Aim, so this shot has Advantage too. If the cudgel man has reached you, step clear first, because a ranged shot with an enemy beside you has Disadvantage.\n- **When she drops,** study the smuggler with the cudgel, and do it again."
+   },
    "traits": [
     {
      "trait": "Primary Ability",
@@ -3131,6 +3167,7 @@
      "name": "Ballistician",
      "place": "chapter",
      "lead": "Candia, the twenty-first summer of the siege. The Venetian gunners had been firing at the same Ottoman battery for a week. The Ottoman gunner across the ditch had spent the week doing arithmetic on a slate. He fired once, on the eighth day, and the Venetian gun didn't fire again.\n\nPractice puts a shot near the target, and arithmetic puts it on the target. You shoot past cover and at any range, aim a battery's guns as well as your own and learn to place a shot that blunts, stops or disarms.",
+     "first_fight": null,
      "features": [
       {
        "level": 3,
@@ -3173,6 +3210,7 @@
      "name": "Crowner",
      "place": "chapter",
      "lead": "The jury had already decided it was the wife. Twelve men from four townships, crowded into the back room of the Bell, and the body on the table under a sheet. The crowner lifted the sheet, looked at the dead man's hands for a long time and asked the innkeeper who had laid the fire in this room, and when. The wife went home that night. The innkeeper didn't.\n\nYou read the dead for a court. You see the order things happened in, find the flaw in whatever you study and name suspects that a fight proves right or wrong. *Crowner* is England's word, for the coroner; the work is done wherever a magistrate, a qadi or a council of elders has to know how somebody died.",
+     "first_fight": null,
      "features": [
       {
        "level": 3,
@@ -3220,6 +3258,7 @@
      "name": "Experimentalist",
      "place": "chapter",
      "lead": "The Cimento closed last year, when its patron took a cardinal's hat, and its glassware went into the Medici cupboards. Not all of it. Now the men who came for her are on the top floor of a granary in Pisa, and she is on the stairs below with one sealed vessel, and a strong suspicion about the dust hanging in the air up there that no one has yet written down.\n\nYou raise fire, lightning, thunder, cold and acid without any magic, in sealed glass mixed the night before. This is the newest work in natural philosophy, the least understood and the most likely to cost you your eyebrows.",
+     "first_fight": null,
      "features": [
       {
        "level": 3,
@@ -3272,6 +3311,7 @@
      "name": "Naturalist",
      "place": "chapter",
      "lead": "Her grandmother said the beast that took the goats had an eagle's head and a lion's body, and had guarded gold since before the khans. She spent nine days in a blind on the ridge. It had a beak, and four legs, and a frill, and it was a mother. The gold was a vein of quartz it slept on because the stone held the day's heat into the night. She wrote it all down. Then she told the herders where it would hunt next, and when.\n\nYou study living things until the monsters make sense. You learn what a creature can do and what it fears, make it worse at resisting your Mechanism and turn its remains into remedies and specimens.",
+     "first_fight": null,
      "features": [
       {
        "level": 3,
@@ -3314,6 +3354,7 @@
      "name": "Navigator",
      "place": "chapter",
      "lead": "Forty days out of Surat, the pilot's reckoning and the captain's disagreed by two hundred miles. No one can hold a glass on Jupiter from a rolling deck, so she had them put her ashore on the first sandbar with a clear night over it. She timed two of Jupiter's moons into the planet's shadow against the tables she had kept from her own nights ashore at Surat, and came back aboard and said where they were. Nobody on the ship liked her much. Nobody on the ship ran aground.\n\nYou're never lost, on any road, sea or plane. In a fight you call out paths that move your allies out of danger and blunt the blows and blasts aimed at them.",
+     "first_fight": null,
      "features": [
       {
        "level": 3,
@@ -3387,6 +3428,11 @@
    "name": "Physician",
    "place": "chapter",
    "blurb": "Int full caster. The arcane healer.",
+   "first_fight": {
+    "level": 1,
+    "title": "Your First Fight, at Level 1",
+    "text": "Three brigands on the road. You diagnosed the party over breakfast, so your friends are already your patients.\n\n- **Your action:** a cantrip, *Poison Spray* on the nearest brigand.\n- **Your Bonus Action:** Diagnosis on their leader, 30 feet away, with an Intelligence (Medicine) check against 10 plus half its Challenge Rating. On a success, say it out loud: \"He's unharmed, and his worst save is Wisdom.\"\n- **The next turn:** your friend at the front drops. Move to them, touch them and spend your Prowess Die as a Bonus Action: they regain 1d6 plus your Intelligence modifier (reroll a 1; they're your patient) and get back up. If you can't reach them, cast *Healing Word* instead and keep the die.\n\nYour Prowess Die comes back when you finish a Long Rest. From level 2, a Short Rest returns one."
+   },
    "traits": [
     {
      "trait": "Primary Ability",
@@ -3896,6 +3942,7 @@
      "name": "Combat Medic",
      "place": "chapter",
      "lead": "On the Gotthard road, the medic riding with the caravan draws his bow at the brigands' captain and puts the arrow into the back of a muleteer who has just been knifed. The muleteer stands up. The brigands, who were told the caravan carried only doctors, reconsider.\n\nYou serve with the soldiers and fight beside them. You wear armor, carry Martial weapons and gain Extra Attack at level 6, and once on each Attack action one shot can carry your healing to a friend across the field, or a sickness into an enemy.",
+     "first_fight": null,
      "features": [
       {
        "level": 3,
@@ -3938,6 +3985,7 @@
      "name": "Doctor",
      "place": "chapter",
      "lead": "You keep many patients alive at once. You link them in a chain of vital current, heal and bolster them from anywhere along it, and step through the air to whichever of them needs you. Lanternhall says it worked this out on a ward with forty beds to one doctor. The *hakim*s of Isfahan say they have always taken a household's pulse as one.",
+     "first_fight": null,
      "features": [
       {
        "level": 3,
@@ -3970,6 +4018,7 @@
      "name": "Hedge Witch",
      "place": "chapter",
      "lead": "In a Franconian village, the cunning woman the prince-bishop's men came to arrest curses the witch-finder to his face. The blood comes out of his mouth and goes into the wounds of the farmer who stood in the door, and the farmer gets up.\n\nYou know what the schools teach, and learned it from people who could never pay for a school. The vitality you give comes out of an enemy, out of the pain you and your friends share and, when you must, out of your own blood. Life costs life, and you decide whose.",
+     "first_fight": null,
      "features": [
       {
        "level": 3,
@@ -4012,6 +4061,7 @@
      "name": "Plague Doctor",
      "place": "chapter",
      "lead": "Naples, 1656, in a street the carts have stopped coming to. A man in a beaked mask gestures from under his robes, and a gold haze settles over the house he has been treating; by morning the fevers there have broken. Down the street a gray one settles over the men who have been looting the empty houses, and they begin to cough.\n\nYou release your healing as a cloud of miasma that mends your friends and, from level 6, can turn noxious on your enemies. You're half an officer of the health board, and you know the quarantine law of every port you enter.",
+     "first_fight": null,
      "features": [
       {
        "level": 3,
@@ -4054,6 +4104,7 @@
      "name": "Surgeon",
      "place": "chapter",
      "lead": "Your instrument never touches the patient. It cuts where you send it, from 60 feet away, while you stand still and watch, and from level 6 it hangs in the air at a point you choose. Each cut that lands can carry your healing to someone nearby. The Chirurgeons with their saws call it showmanship. You call the saw crude.",
+     "first_fight": null,
      "features": [
       {
        "level": 3,
@@ -4091,6 +4142,7 @@
      "name": "Anatomist",
      "place": "appendix",
      "lead": "Your medicine works on the nerves, and through them on the mind. You send healing along them to a friend 30 feet away, steady your friends against fear and charm and, when you must, cast the spells that frighten, stun and break a mind. You can tell a seizure from a possession, a curse or a performance.",
+     "first_fight": null,
      "features": [
       {
        "level": 3,
@@ -4163,6 +4215,7 @@
      "name": "Chirurgeon",
      "place": "appendix",
      "lead": "Wherever an army marches, someone stands in the mud behind the line and takes off the leg that would otherwise kill its owner. You decided to stand in the line instead. You fight in the front rank with a saw, and every cut you land mends you and drives the enemy back. When the fight is over you can take a ruined limb on a table, and fit its owner with a new one.",
+     "first_fight": null,
      "features": [
       {
        "level": 3,
@@ -4210,6 +4263,7 @@
      "name": "Immortalist",
      "place": "appendix",
      "lead": "A student from Basel crouches in an alley behind the university with a hand pressed flat to her own chest. What leaves her other hand is her pulse, made visible: it drops the man with the knife, and the friend bleeding against the wall finds the wound closing. She breathes out slowly, like someone setting down a weight she would like to pick up again.\n\nYou turned the Physician's magic inward, to see how far a body could go, and found the Font inside yourself. You pay for spells with your own life as well as with spell slots: your Hit Point Dice become a second supply of magic. Your harm takes the form of your own energy, and as you rise your body stops aging, stops needing food or air and refuses to die easily.\n\nBasel calls it a discovery. The Nath yogis of northern India and the Daoists of the Complete Perfection school, who have been at it for centuries, are too polite to comment. They come to it by discipline, under a teacher, over years. In others it opens unasked, and they spend ten years learning to live with it.\n\n*For a campaign about a healer and the monster inside, see the optional rule, the Monster Within, below.*\n\n> **Further in.** The Font takes energy wherever it finds it; it needs no one source. The five energies are that truth showing in one body. The rest is beyond anyone in 1668: far below the sunlight, life crowds around the fires that vent from the sea floor, and the Font drinks their heat in the dark. The Hidden's civilization under the Indian Ocean has Immortalists of its own.",
+     "first_fight": null,
      "features": [
       {
        "level": 3,
@@ -4252,6 +4306,7 @@
      "name": "Vitalist",
      "place": "appendix",
      "lead": "You couldn't find where your body stopped. The life in your chest and the life in the air, the ground, the river and the people beside you are one current, and you're a place where it runs strong. When you heal someone, you mend a little yourself, and whatever they can't hold goes on to the next one who needs it. You lay your hands on a patient, the warmth runs through, and the patient feels it before the medicine.\n\nIn the villages you arrive with a basket of simples, open every window and ask for nothing but the room over the byre. You can treat a field, a well or a herd as readily as a person. Lanternhall calls you the horse doctors, which is meant to sting, and the Grand Equerry sends for you first.\n\nEvery tradition has its herbal, and the knowledge has owners. The Duwamish and their Coast Salish neighbors, on the great sound of the northwest coast, begin with telling camas from death camas. A Vitalist there treats a camas prairie by burning it, and has never heard of Lanternhall.",
+     "first_fight": null,
      "features": [
       {
        "level": 3,
@@ -5069,6 +5124,11 @@
    "name": "Revelator",
    "place": "chapter",
    "blurb": "Wis half caster. The planes of the Plenum.",
+   "first_fight": {
+    "level": 1,
+    "title": "Your First Fight, at Level 1",
+    "text": "A brigand with a pike is closing on your friend, and a second has left the party's guide Frightened.\n\n- **Your Bonus Action:** spend a Favor to open a vista to the Ghostlands beside the pikeman and let in Gloom. If he fails a Wisdom saving throw against your spell save DC, his next attack roll has Disadvantage.\n- **Your action:** cast *Planar Strike* at him. On a hit it deals 1d10 plus your Wisdom modifier Necrotic damage, because the Ghostlands is open.\n- **The next turn:** the same plane can't answer two turns in a row, so spend your second Favor on the Hidden, beside the guide, and let in Merriment. The guide shakes off the fear and has Advantage on their next saving throw, and your *Planar Strike* now deals Psychic damage.\n\nThat's both your Favors, and a Short Rest gives them back."
+   },
    "traits": [
     {
      "trait": "Primary Ability",
@@ -5519,6 +5579,7 @@
      "name": "The Bridge",
      "place": "chapter",
      "lead": "*Endure What You Are Commanded to Endure*\n\nOn the old bridge at Mostar, a woman in her grandfather's mail plants herself in the middle of the span. The brigand's maul comes down on her friend and lands on her instead. She says his name aloud, the way a clerk enters a name in a register, and when he turns on her he finds every step toward her heavier than the last.\n\nMany peoples who judge their dead set a crossing in the way: the Zoroastrians' Chinvat, broad for the just and narrow as a blade for everyone else; the Sirat of the hadith, thinner than a hair; the Naihe bridge of the Ten Kings' courts. You have waited at the foot of every one, and come back holding the scale. You Weigh the foe that worries you, take the blows meant for your friends and make the Weighed pay for every blow it lands.\n\nYour road runs from the Bridgehead, in the Deep Ethereal (level 3), back up to the Celestial Bureaucracy (level 7) and at last across into Acheron (level 15).",
+     "first_fight": null,
      "features": [
       {
        "level": 3,
@@ -5603,6 +5664,7 @@
      "name": "The River of Life",
      "place": "chapter",
      "lead": "*Heal Through the River That Never Ends*\n\nOn the beach at Bahrain, a pearl diver opens her hand toward the Gulf. Water rises clear out of the sand among the wounded, and over it drifts a pale light like the moon on a pool, which settles on the sailor who can't see and gives him back his eyes.\n\nYou went under the water and were given back, and you carry a little of the river ever after: a Wellspring you set down in the middle of a fight and move wherever it's needed, which lifts the fallen before they have to roll.\n\nThe river rises in Eden (level 15), runs through Elysium (level 7) and pours out into the sea at the edge of the world. There, in the Deep Ethereal, the Maelstrom turns it back toward its source, and that whirlpool is where your road begins (level 3). Every coast has a shore that touches it.",
+     "first_fight": null,
      "features": [
       {
        "level": 3,
@@ -5702,6 +5764,7 @@
      "name": "The Mountain",
      "place": "chapter",
      "lead": "*Stand Where Every Road Meets*\n\nAt a roadside shrine in the Alborz, a Revelator lays her hand on a caravan guard's shoulder. The gray of the mountain comes up through his skin, and the first bandit to land a blade on him backs away as if he had struck a cliff and found it looking at him. Behind her, a spirit with more arms than it needs lifts the fallen mules back onto their feet.\n\nWherever a people says its gods live on a mountain, it means this one: Olympus, Meru, Kunlun, Hara Berezaiti. Every road starts there, so nowhere is quite foreign to you, and you pick up tools, languages and manners the way an innkeeper's child picks up greetings. The Mountain lends its gifts freely and takes them back as freely, and your spirit turns aside the blows meant for your friends.\n\nIt rises from its Foot in the Deep Ethereal (level 3), through the Middle World on its slopes (level 7), to Svarga at its summit (level 15).",
+     "first_fight": null,
      "features": [
       {
        "level": 3,
@@ -5811,6 +5874,7 @@
      "name": "The River of Death",
      "place": "chapter",
      "lead": "*Carry Whoever Pays the Fare*\n\nA man in a gray coat stands on a Venetian quay and waits for a ferry that went down in the lagoon a century and a half ago. At the next bell its passengers come up the steps out of the water, a whole crowd of them, wet and patient, and the men who followed him into the alley find themselves in a press of the dead.\n\nMany peoples send their dead over water, and many ask a fare: the obol for Charon, six coins in the coffin for Japan's Sanzu, the tail of a cow given away in life to hold while crossing the Vaitarani. Whoever pays is carried, and those who couldn't are the Unpaid, who wait on the bank and remember who was kind to them. You keep their company: two spirits at a time, then a crowd let into the fight, and at last the Ferryman himself.\n\nThe river rises in the Source Mists, in the Deep Ethereal (level 3), and runs down to Asphodel (level 7) and Tartarus (level 15). The learned file you with the hells. Down isn't evil.",
+     "first_fight": null,
      "features": [
       {
        "level": 3,
@@ -5905,6 +5969,7 @@
      "name": "The Tree",
      "place": "chapter",
      "lead": "*Fight With the Dead at Your Back*\n\nOn the ice of the Great Belt, the winter the Swedish army marched across the sea, a dragoon who should be dead gets up off the ice. The gray-bearded spirit at his shoulder, a warrior from a hall that has been feasting for a thousand years, is roaring at him to get up, and he does, and roars it in turn at the next man down.\n\nYou fight in the front rank, armed and trained by the spirits who chose you. In the press you change places with your own spirit, and when you fall you get up again. The Tree takes fighters, and it takes them through their dead, who stay at your back afterward and are loud about it.\n\nThe Tree stands with its roots in the Wells (level 3), its trunk through the Middle World and its branches through Valhalla (level 7), Chaos (level 15) and Eden. The features carry the northern names, but the climb is older than the names. A Revelator from the Lena country or the Itza lake makes it as their own people do, and can call each feature by their own people's name for it.",
+     "first_fight": null,
      "features": [
       {
        "level": 3,
@@ -6004,6 +6069,7 @@
      "name": "The Forge",
      "place": "chapter",
      "lead": "*Make What Outlasts You*\n\nIn a smithy at Catania, under Etna, a woman with burn scars to the elbow plunges a blade into the quenching tub. The water hisses and goes on hissing long after it should stop, and for a moment the apprentice sees it running away under the floor, downhill, toward somewhere very far below.\n\nHephaestus has a forge, and so do Ogun, Goibniu and Ptah. You've stood in it, and it's one forge, seen from different roads. It burns the Tree's wood, draws its water from the River of Life, quenches the work into the River of Death and sends what it makes out across the Bridge, which it built. In a fight you temper an ally against the next blow and send them in burning.\n\nYour road runs from the Hearth, where every fire anyone has stared into long enough opens onto the Deep Ethereal (level 3), up to the House of Song's workshops (level 7), and down at last to Gehenna's refining fire (level 15).",
+     "first_fight": null,
      "features": [
       {
        "level": 3,
@@ -7288,6 +7354,11 @@
    "name": "Danae",
    "place": "border",
    "blurb": "Cha full caster. The Hidden’s vessels, and its courts.",
+   "first_fight": {
+    "level": 1,
+    "title": "Your First Fight, at Level 1",
+    "text": "A watchman blocks the doorway to the stair, a second is crossing the yard, and your friend is cornered by the well.\n\n- **Your action:** a spell or a cantrip, *Vicious Mockery* on the second watchman.\n- **Your Bonus Action:** a Stretch on the doorway, where the first watchman stands. He fails his Dexterity saving throw, so he's inside it, and every foot he moves there costs him 3.\n- **The next turn:** a Gate, which comes as a linked pair for one warp. Put one beside your friend and the other on the stair landing behind you. Your friend steps in and comes out on the landing, for no movement. A Gate takes anyone who walks in, so dismiss it as soon as they're through (no action required), and now the watchmen have to go the long way, through the Stretch.\n- **When a watchman hits you,** take your Reaction for Denial: end the Stretch or spend a fresh warp, and add +3 to your Armor Class against that attack.\n\nYou have four warps, and a Short Rest gives them all back."
+   },
    "traits": [
     {
      "trait": "Primary Ability",
@@ -7826,6 +7897,7 @@
      "name": "Binding",
      "place": "border",
      "lead": "In the palace at Delhi, a lady of the imperial household is sent to settle a feud between two of the princesses' women. She ties a knot in a loose piece of twine, and the two women fall silent, each suddenly feeling a profound bond with the other.\n\nYou bind yourself and others, with word, thread or root: a foe to a friend, a post or another foe, with a prohibition it pays to break.",
+     "first_fight": null,
      "features": [
       {
        "level": 3,
@@ -7905,6 +7977,7 @@
      "name": "Changing",
      "place": "border",
      "lead": "On a Venetian rooftop on the night of the Sensa, a woman in a leather coat rolls a copper soldo across her knuckles, and the bravo's sword that was sure to open her companion inexplicably misses. He turns his fury on her instead, but fate flows around her, and every cut he makes at her goes comically wide.\n\nWhat people call luck, the Hidden knows as the year: things come round, and what's owed comes due. You feel the turn coming a moment before anyone else does, and keep something in the hand to meet it.",
+     "first_fight": null,
      "features": [
       {
        "level": 3,
@@ -7994,6 +8067,7 @@
      "name": "Crossing",
      "place": "border",
      "lead": "In Surat, an air elemental-blood (one of the two species Euphonia adds, descended from a being of the sphere of air) sets the point of his knife against the wall of a banker's strongroom, and a door opens on the far side of three feet of stone. When the guards come running, there is nothing there but a draft and an empty coffer.\n\nA warded door means nothing to you when the wall beside it will do. Walls, floors and roofs are only more doors, for you and for whoever you bring.",
+     "first_fight": null,
      "features": [
       {
        "level": 3,
@@ -8073,6 +8147,7 @@
      "name": "Naming",
      "place": "border",
      "lead": "In a cellar under Prague's Old Town, a weary elf with flames whirling around him carves a Name into a rowan stave, and the stave begins to smoke. The thing that has worn a dead alchemist's body since the Emperor Rudolf's day realizes what has happened to it a second before its true Name ignites and burns out of it.\n\nYou have learned the Names of all things, and you carve them into wood, to command things and to burn them.",
+     "first_fight": null,
      "features": [
       {
        "level": 3,
@@ -8152,6 +8227,7 @@
      "name": "Shaping",
      "place": "border",
      "lead": "On the Hungarian border, a dwarf and their companions are caught on open ground while raiders fire from the reeds. The dwarf barks an invocation to the stones beneath their feet, and the earth changes: where there was a flooded meadow there is a fort of stone walls that the shot flattens against.\n\nYour warps become stone: walls, bridges and pits, where there was open ground.",
+     "first_fight": null,
      "features": [
       {
        "level": 3,

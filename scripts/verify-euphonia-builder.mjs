@@ -6,7 +6,7 @@ import { readFileSync } from 'node:fs';
 import { pathToFileURL } from 'node:url';
 import * as defaultEngine from '../src/euphonia/euphonia.character.js';
 import { effectsOf, recorded, differences } from './euphonia-effects.mjs';
-import { choiceOptions, placeGroups, PLACES } from '../src/euphonia/euphonia.build.js';
+import { choiceOptions, placeGroups, PLACES, firstFights } from '../src/euphonia/euphonia.build.js';
 
 const read = name => JSON.parse(readFileSync(new URL(`../src/euphonia/euphonia.${name}.json`, import.meta.url), 'utf8'));
 
@@ -998,6 +998,30 @@ export function verifyEuphoniaBuilder({ engine = defaultEngine, srd = read('srd'
     if (offered?.place !== r.place) fail(`${c.name}'s ${r.name}: the builder offers it ${offered ? `placed ${JSON.stringify(offered.place)}` : 'not at all'}, not as from ${r.place}`);
   }
 
+  // The "Your First Fight" boxes: every one the books print is shown to its
+  // class, or to its one subclass and no other, from the level it's written
+  // at; open to level 4 and folded from 5; and a class with none shows none.
+  // The levels are Chat's (26 December), said here and not read from the code.
+  let withBox = 0, without = 0;
+  const shown = (cls, level, subclass) => firstFights(book, { problems: [], classes: [{ class: cls, level, subclass }] });
+  for (const c of book.classes) for (const sub of c.subclasses) {
+    const own = [c, sub].filter(x => x.first_fight);
+    for (const level of [1, 2, 3, 4, 5, 20]) {
+      const got = shown(c.name, level, sub.name);
+      const due = own.filter(x => level >= x.first_fight.level);
+      if (got.map(f => f.text).join('|') !== due.map(x => x.first_fight.text).join('|')) fail(`${c.name} ${level} (${sub.name}) is shown ${got.length} first fights, not its ${due.length}`);
+      if (got.some(f => f.open !== level < 5)) fail(`${c.name} ${level}: its first fight is ${level < 5 ? 'folded' : 'open'}`);
+      if (got.length) withBox++; else without++;
+    }
+    if (own.some(x => !new RegExp(`, at Level ${x.first_fight.level}$`).test(x.first_fight.title))) fail(`${sub.name}: a first fight's title isn't at its level`);
+  }
+  const printed = [...euphonia.data, ...euphonia.data.flatMap(c => c.subclasses), ...subclasses.data];
+  for (const x of printed) if (x.features.some(f => /Your First Fight/.test(f.text))) fail(`${x.name}: a first fight is still in a feature's text, so the sheet would show it twice`);
+  const fights = printed.filter(x => x.first_fight);
+  if (!withBox || !without) fail(`the first fights were checked on ${withBox} builds with one and ${without} without: one side tested nothing`);
+  for (const c of euphonia.data) if (!c.first_fight && !euphonia.withheld.some(w => w.where.startsWith(`${c.name} ·`) && w.where.endsWith('Your First Fight'))) fail(`${c.name} has no first fight, and the export doesn't say why`);
+  if (firstFights(book, { problems: [{}], classes: [{ class: fights[0].name, level: 1 }] }).length) fail('a first fight is shown before the character is finished');
+
   // A Wood Elf's speed, and an unarmored defense, from their sentences.
   const elfSkills = { Barbarian: ['Athletics', 'Survival'], 'Elf Keen Senses': ['Insight'] };
   const elf = run({ ...someone([{ class: 'Barbarian', level: 1 }]), species: 'Elf', option: 'Wood Elf', skills: elfSkills }, 'Wood Elf');
@@ -1017,7 +1041,7 @@ export function verifyEuphoniaBuilder({ engine = defaultEngine, srd = read('srd'
 
   const log = problems.length
     ? [`\neuphonia builder: ${problems.length} problem(s):`, ...problems.map(m => `  ${m}`)]
-    : [`ok: the SRD's ${examples.length} worked examples hold; ${classes} classes and the books’ ${booked} subclasses for the SRD’s, offered first, built to level 20; all ${book.classes.reduce((n, c) => n + c.subclasses.length, 0)} subclasses at level 20 with every choice made and nothing left to ask; and ${levels} class levels showing their own tables' bonus and slots, none with a choice left open; the gear for each level, armour, shields, magic items, the hit points sentences add, origin feats and spell choices held to their rules; the setting's ${backgrounds} backgrounds built${book.unfinished.length ? `, and ${book.unfinished.join(', ')} set aside as still being written` : ''}; ${book.species.length} species placed and ${book.feats.length} feats read`];
+    : [`ok: the SRD's ${examples.length} worked examples hold; ${classes} classes and the books’ ${booked} subclasses for the SRD’s, offered first, built to level 20; all ${book.classes.reduce((n, c) => n + c.subclasses.length, 0)} subclasses at level 20 with every choice made and nothing left to ask; and ${levels} class levels showing their own tables' bonus and slots, none with a choice left open; the gear for each level, armour, shields, magic items, the hit points sentences add, origin feats and spell choices held to their rules; the setting's ${backgrounds} backgrounds built${book.unfinished.length ? `, and ${book.unfinished.join(', ')} set aside as still being written` : ''}; ${book.species.length} species placed and ${book.feats.length} feats read; ${fights.length} first fights shown to their own, on ${withBox} of ${withBox + without} builds`];
   return { ok: problems.length === 0, failures: problems.length, log };
 }
 

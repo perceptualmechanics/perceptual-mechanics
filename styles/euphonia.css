@@ -1004,6 +1004,11 @@ main:has(.shelf:not([hidden])) ~ .euphonia-foot .colophon { display: none; }
 .sheet summary:focus-visible { outline-color: var(--case); }
 .sheet details > div { color: var(--ink); }
 .sheet :is(a, .b-link) { color: var(--sheet-mark); }
+/* The book's box for a class's first fight, set off as the book sets it. */
+.sheet-first-fight { font-size: 0.92rem; }
+.sheet-first-fight:not(.is-folded) { border-left: 2px solid var(--sheet-mark); padding-left: 0.9rem; }
+.sheet-first-fight ul { margin: 0.3rem 0 0; padding-left: 1.1rem; }
+.sheet-first-fight :is(p, li) { margin: 0 0 0.35rem; }
 /* On the sheet a term stands over what it says, that tucked in under it. */
 .sheet-facts { margin: 0 0 0.8rem; font-size: 0.9rem; }
 .sheet-facts dt { color: var(--sheet-muted); margin-top: 0.35rem; }
@@ -1087,6 +1092,8 @@ main:has(.shelf:not([hidden])) ~ .euphonia-foot .colophon { display: none; }
   [data-tab=builder] .sheet-head h2 { font-size: 17pt; margin: 0; }
   [data-tab=builder] .sheet-head p { font-size: 10pt; margin: 0.1rem 0 0; }
   [data-tab=builder] .sheet-head .sheet-level { font-size: 8.5pt; padding: 0; }
+  /* A box folded away on the screen is for a newcomer, not the table. */
+  .sheet-first-fight.is-folded { display: none; }
   [data-tab=builder] .sheet-block { margin: 0.9rem 0 0; }
   [data-tab=builder] .sheet-block h3 { font-size: 10.5pt; margin: 0 0 0.3rem; break-after: avoid; }
   [data-tab=builder] .sheet-block h4 { font-size: 9.5pt; margin: 0.5rem 0 0.2rem; break-after: avoid; }
@@ -1129,7 +1136,7 @@ main:has(.shelf:not([hidden])) ~ .euphonia-foot .colophon { display: none; }
   [data-tab=builder] .sheet > * { order: 5; }
   [data-tab=builder] .sheet::before { order: -1; }
   [data-tab=builder] .sheet > .sheet-head { order: 0; }
-  [data-tab=builder] .sheet > .sheet-head + .sheet-block { order: 1; }
+  [data-tab=builder] .sheet > .sheet-block[aria-labelledby=sheet-background] { order: 1; }
   [data-tab=builder] .sheet > .sheet-block:has(> .sheet-abilities) { order: 2; }
   [data-tab=builder] .sheet > .sheet-block:has(> .sheet-stats) { order: 3; }
   [data-tab=builder] .sheet > .sheet-block:has(> .sheet-skills) { order: 4; }
