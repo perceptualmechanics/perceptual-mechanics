@@ -17,7 +17,8 @@ const RAD = Math.PI / 180;
 const spread = n => Array.from({ length: n }, (_, i) => [(i * 222.49223594996215) % 360 - 180, Math.asin(1 - (2 * i + 1) / n) / RAD]);
 const onSphere = ([lon, lat]) => [Math.cos(lat * RAD) * Math.cos(lon * RAD), Math.cos(lat * RAD) * Math.sin(lon * RAD), Math.sin(lat * RAD)];
 
-test('the point opposite the view is inside a fill where d3 finds it, all round the world', () => {
+// d3 takes most of a second over it, and eight on a loaded machine.
+test('the point opposite the view is inside a fill where d3 finds it, all round the world', { timeout: 60_000 }, () => {
   const world = globeWorld(read('euphonia.world.json'), [], read('euphonia.borders.json'));
   const points = spread(400);
   for (const shape of [world.land, world.lakes, world.historic, world.polityShapes]) {

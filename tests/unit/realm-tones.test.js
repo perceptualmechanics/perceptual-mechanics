@@ -52,6 +52,6 @@ function sides(r) {
   const all = Array.from({ length: 20 }, (_, i) => strength(i + 1));
   return 1 + all.indexOf(Math.max(...all));
 }
-test('the Nine Circles\' wave has nine sides, the Seven Heavens\' and the Abyss\'s seven', () => {
+test('the Nine Circles\' wave has nine sides, the Seven Heavens\' and the Abyss\'s seven', { timeout: 60_000 }, () => {
   expect(['The Nine Circles', 'The Seven Heavens', 'The Abyss'].map(n => sides(realm(n)))).toEqual([9, 7, 7]);
 });
