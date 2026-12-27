@@ -4,10 +4,10 @@
 // pieces on it. A piece stands on one shelf, by its main way in. `more` is a
 // quiet link under the shelf's tiles.
 export const SHELVES = {
+  play:   {},
   read:   { more: { href: '/text/', label: 'read the writing on its own' } },
   listen: {},
   watch:  {},
-  play:   {},
 };
 
 // Pieces that are not scenes: a tile and a nav button that go to a page of

@@ -4662,3 +4662,5 @@ Tests: 105 unit and 941 browser passed. Accessibility: 233 pages clean.
 **And its words have room:** 24px margins, looser lines, a full gap between paragraphs. A friend's long name lines up under itself, the builder's cards sit in two frames where they sat in four, and the books' links are far enough apart for a thumb.
 - **"Run" shows at 390x676,** an iPhone with Firefox's own bars up, in every theme; it had been fitted to 760.
 - **Above 700px nothing moved:** 10,469 elements across the five tabs measured the same before and after.
+
+**The landing opens with play,** so Euphonia is the first thing on it; then read, listen and watch, and the icons along the top in the same order.
