@@ -215,6 +215,44 @@ test('the Reading\'s tab comes back to the step it was left at, address and all'
   } finally { await close(); }
 });
 
+test('one who left a sitting can go back to it or start over; one who hasn\'t sits down', async () => {
+  const buttons = async page => { await page.waitForSelector('.r-stage .r-go'); return page.$$eval('.r-stage .r-row button', bs => bs.map(b => b.textContent)); };
+  const { page, close } = await open('/euphonia/#reading', DESKTOP);
+  try {
+    const { intro, resume, skip } = reading.frame;
+    expect(await buttons(page)).toEqual([intro.begin, skip]);
+    await page.click('.r-go');
+    await page.waitForSelector('.r-symbol');
+    await page.evaluate(() => { location.hash = 'reading'; });
+    expect(await buttons(page)).toEqual([resume, 'Start over', skip]);
+  } finally { await close(); }
+});
+
+// The picture is as wide as the two answers under it, and a laptop shows all
+// of them where the page comes to rest.
+test('on a laptop, every question shows its picture and both answers at once', async () => {
+  const symbols = Object.fromEntries(reading.symbols.map((r, i) => [`s${i + 1}`, { index: 0, weights: r.options[0].weights }])), all = [...reading.dilemmas.keys()];
+  const { page, close } = await open('/euphonia/', { width: 1512, height: 799 });
+  try {
+    for (const first of all) {
+      const drawn = [first, ...all.filter(n => n !== first)].slice(0, asked(reading));
+      await page.evaluate(s => { localStorage.setItem('pm-euphonia-reading', s); location.hash = 'reading-d1'; }, JSON.stringify({ answers: symbols, framed: true, page: 0, chosen: null, reached: 'd1', drawn }));
+      await page.reload();
+      await page.waitForSelector('.r-stage .r-picture svg');
+      for (const theme of THEMES) {
+        const seen = await page.evaluate(id => {
+          const pick = document.getElementById('theme-pick');
+          pick.value = id;
+          pick.dispatchEvent(new Event('change', { bubbles: true }));
+          const [art, answers] = ['.r-stage .r-picture', '.r-picks'].map(s => document.querySelector(s).getBoundingClientRect());
+          return { left: art.left - answers.left, wide: art.width - answers.width, below: Math.max(0, answers.bottom - innerHeight) };
+        }, theme.id);
+        expect(seen, `${reading.dilemmas[first].title}, ${theme.id}`).toEqual({ left: 0, wide: 0, below: 0 });
+      }
+    }
+  } finally { await close(); }
+});
+
 // A sitting's questions and their pictures, one ahead and no more.
 describe.each([['phone', { ...PHONE, width: 390, height: 844 }, 2], ['desktop', DESKTOP, 3]])('the Reading\'s pictures on a %s', (_, size, shape) => {
   const titles = reading.dilemmas.map(q => q.title), shown = Object.entries(pictures.questions);

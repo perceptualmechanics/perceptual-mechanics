@@ -228,6 +228,20 @@ describe.each([['phone', PHONE], ['desktop', DESKTOP]])('the rooftop on a %s', (
 
 // The front door on a phone, in every theme's face: the first choice shows
 // without scrolling, above the tabs' bar, and so does the runner.
+// The moon's disc is 98 units round, 150 down a drawing 1200 wide.
+test.each([[1512, 799], [1920, 1080], [2560, 1440], [2560, 1080], [1024, 768], [390, 844]])('the whole moon shows at %i by %i, with sky over it', async (width, height) => {
+  const { page, close } = await open('/euphonia/#rooftop', { width, height }, STILL);
+  try {
+    await page.waitForSelector('.roof-picture svg');
+    const seen = await page.evaluate(() => {
+      const frame = document.querySelector('.roof-picture').getBoundingClientRect(), art = document.querySelector('.roof-picture svg').getBoundingClientRect(), unit = art.width / 1200;
+      return { sky: (art.top + 52 * unit - frame.top) / unit, under: (frame.bottom - art.top - 248 * unit) / unit };
+    });
+    expect(seen.sky).toBeGreaterThan(19);
+    expect(seen.under).toBeGreaterThan(0);
+  } finally { await close(); }
+});
+
 test.each(THEMES.map(t => t.id))('in %s, a phone opens on the runner, the words and "Run"', async theme => {
   const { page, close } = await open('/euphonia/', { ...PHONE, width: 390, height: 760 }, { storage: { [THEME_KEY]: theme } });
   try {

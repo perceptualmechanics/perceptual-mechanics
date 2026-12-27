@@ -839,7 +839,7 @@ fieldset[data-touched] .b-problem, .b-problem.is-broken { color: var(--signal-te
 .r-road li.is-past { background: var(--frame); }
 .r-road li.is-past::after { background: var(--frame); border-color: var(--frame); }
 .r-road li.is-here::after { background: var(--signal); border-color: var(--signal); }
-.r-stage { display: grid; gap: 1.1rem; justify-items: start; }
+.r-stage { --answers: 52rem; display: grid; gap: 1.1rem; justify-items: start; }
 .r-stage > * { max-width: 100%; }
 .r-stage > [hidden] { display: none; }
 .r-stage.is-question { min-height: calc(100svh - 15rem - var(--tab-bar)); align-content: center; }
@@ -848,8 +848,9 @@ fieldset[data-touched] .b-problem, .b-problem.is-broken { color: var(--signal-te
 .r-picture { justify-self: stretch; box-sizing: border-box; aspect-ratio: 3; overflow: hidden; background: var(--pic-ground); border: 1px solid var(--frame-edge); box-shadow: 0 0 0 1px var(--case-edge); }
 .r-picture svg { display: block; width: 100%; height: 100%; }
 @media (max-width: 700px) { .r-picture { aspect-ratio: 2; } }
-/* A question under a picture runs as wide as it, so its answers stay on a
-   laptop's screen. */
+/* A question's picture is as wide as its two answers, and the question runs on
+   past it, so they all stay on a laptop's screen. */
+.is-question > .r-picture { max-width: min(100%, var(--answers)); }
 .r-picture ~ h2 { max-width: none; }
 .r-door[hidden], .r-doors[hidden] { display: none; }
 .r-doors { margin-top: 1.1rem; padding-top: 0.7rem; border-top: 1px solid var(--line); }
@@ -863,9 +864,12 @@ fieldset[data-touched] .b-problem, .b-problem.is-broken { color: var(--signal-te
 /* The drawing is three times as wide as it is high. It fills the picture's
    height, or its width where that takes more, and slides so that the scene's
    middle (--mid, in the drawing's 1200 units) is the picture's, as far as its
-   edges let it. */
-.roof-picture { --high: clamp(11rem, var(--screen, 42svh), 25rem); position: relative; height: var(--high); margin: -0.7rem calc(-1 * var(--gutter)) 0; container-type: inline-size; overflow: hidden; background: var(--pic-ground); }
-.roof-picture svg { --wide: max(3 * var(--high), 100cqw); position: absolute; top: 50%; left: 0; width: var(--wide); height: calc(var(--wide) / 3); translate: calc(-1 * clamp(0px, var(--mid) / 1200 * var(--wide) - 50cqw, var(--wide) - 100cqw)) -50%; will-change: translate; }
+   edges let it. Where it is higher than the picture it loses as much above as
+   below, but never more above than --sky, which leaves 20 units over the moon
+   (98 round, 150 down); on a very wide window the picture grows, so that the
+   moon and the roofs under it still fit. */
+.roof-picture { --high: max(11rem, min(var(--screen, 42svh), 25rem), 20vw); position: relative; height: var(--high); margin: -0.7rem calc(-1 * var(--gutter)) 0; container-type: inline-size; overflow: hidden; background: var(--pic-ground); }
+.roof-picture svg { --wide: max(3 * var(--high), 100cqw); --sky: 32; position: absolute; top: 0; left: 0; width: var(--wide); height: calc(var(--wide) / 3); translate: calc(-1 * clamp(0px, var(--mid) / 1200 * var(--wide) - 50cqw, var(--wide) - 100cqw)) calc(-1 * min((var(--wide) / 3 - var(--high)) / 2, var(--sky) / 1200 * var(--wide))); will-change: translate; }
 /* On a phone the picture has what the bar and the opening leave it, so its
    first choice shows without scrolling: 32.25rem is the header, the words and
    the button in the theme whose face runs longest (Hindustan) at 390px. */
@@ -1001,7 +1005,7 @@ main:has(.shelf:not([hidden])) ~ .euphonia-foot .colophon { display: none; }
 .r-symbol { aspect-ratio: 1; display: grid; place-items: center; padding: 23%; border-radius: 50%; color: var(--paper); background: var(--case); border: 1px solid var(--frame); box-shadow: inset 0 0 0 0.28rem var(--case), inset 0 0 0 calc(0.28rem + 1px) var(--frame-edge), 0 0 0 1px var(--case-edge); cursor: pointer; }
 .r-symbol svg { width: 100%; height: 100%; fill: none; stroke: currentColor; stroke-width: 1.25; stroke-linecap: round; stroke-linejoin: round; }
 .r-symbol:hover, .r-symbol:focus-visible { color: var(--accent); border-color: var(--accent); }
-.r-picks { justify-self: stretch; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.9rem; max-width: 52rem; }
+.r-picks { justify-self: stretch; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.9rem; max-width: var(--answers); }
 .r-pick { min-height: 7rem; padding: 1rem 1.15rem; font: inherit; font-size: 1.14rem; text-align: left; color: var(--paper); background: var(--case); border: 1px solid var(--frame); box-shadow: 0 0 0 1px var(--case-edge); cursor: pointer; }
 .r-pick small { display: block; margin-top: 0.35rem; color: var(--paper); font-size: 0.9rem; font-style: italic; }
 .r-pick:hover, .r-pick:focus-visible { border-color: var(--accent); color: var(--accent); }

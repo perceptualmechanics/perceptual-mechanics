@@ -4646,3 +4646,11 @@ after the click, the old test fails as CI did and the new one passes.
 **Fixed on the way:** arrowing along the tabs to the Reading lost the keyboard's place, because its first screen took the focus when it arrived.
 
 Tests: 105 unit and 941 browser passed. Accessibility: 233 pages clean.
+
+### 7.19.1 — The whole moon
+
+**The rooftop's moon keeps its top.** The picture lost as much above as below, which on a wide, short window cut into the moon. It now loses what it must from below: the whole disc shows, with sky over it, from 1024x768 to 2560x1440, and a phone's picture is as it was. On a very wide window the picture grows, so the runners keep their feet.
+
+**A question's picture is as wide as its two answers,** 832px, and in line with them. At 1512x799 all twelve questions show their picture and both answers at once, in every theme; the crossroads stays full width.
+
+**"Start over" says so.** Coming back to a sitting half done, the button that begins again said "Sit down".

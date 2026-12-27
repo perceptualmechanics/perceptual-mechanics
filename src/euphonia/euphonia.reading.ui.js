@@ -90,7 +90,7 @@ export async function initReading(panel, file) {
     if (framed) showDrawing(crossroads, crossroads.dataset.drawing);
     show(FIRST, framed ? crossroads : null, h('h2', {}, f.title), md('p', { class: 'r-lede' }, f.text), h('div', { class: 'r-row' },
       resume ? h('button', { type: 'button', class: 'b-button r-go', onclick: () => go(reached) }, framed ? d.frame.resume : d.frame.plain_resume) : null,
-      h('button', { type: 'button', class: resume ? 'b-button' : 'b-button r-go', onclick: () => { answers = {}; page = 0; chosen = null; reached = null; drawn = drawDilemmas(d, drawn ?? []); saw('reading', null); go(order[1]); } }, f.begin),
+      h('button', { type: 'button', class: resume ? 'b-button' : 'b-button r-go', onclick: () => { answers = {}; page = 0; chosen = null; reached = null; drawn = drawDilemmas(d, drawn ?? []); saw('reading', null); go(order[1]); } }, resume ? 'Start over' : f.begin),
       h('button', { type: 'button', class: 'b-button', onclick: () => { framed = !framed; keep(); draw(); } }, framed ? d.frame.skip : d.frame.restore)));
   }
   function symbols(i, step) {
