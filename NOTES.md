@@ -4665,3 +4665,5 @@ Tests: 105 unit and 941 browser passed. Accessibility: 233 pages clean.
 - **Above 700px nothing moved:** 10,469 elements across the five tabs measured the same before and after.
 
 **The landing opens with play,** so Euphonia is the first thing on it; then read, listen and watch, and the icons along the top in the same order.
+
+The rooftop still draws at 60 fps, a scene every half second: a median of 16.7 ms and a p95 of 16.8 or less, in Chrome and Firefox, at 1440x900 at 2x and 390x844 at 3x.
