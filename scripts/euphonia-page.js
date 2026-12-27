@@ -1,6 +1,6 @@
 import { existsSync, readFileSync } from 'node:fs';
 import { euphoniaFiles } from './verify-euphonia.mjs';
-import { avifSize } from './euphonia-covers.mjs';
+import { avifSize, coverFile, coverSizes, coverWidths } from './euphonia-covers.mjs';
 import { inline, blocks } from '../src/euphonia/euphonia.markdown.js';
 import { slug } from '../src/euphonia/euphonia.places.js';
 import { worldData, fixturesData, calendarsData, reliefData, rosesData, bordersData } from './verify-euphonia-map.mjs';
@@ -454,10 +454,10 @@ const megabytes = bytes => `${Number((bytes / 1e6).toPrecision(2))} MB`;
 // out of the tab order and the accessibility tree. Its width and height are
 // the image's own, so the shelf keeps its shape while it loads.
 function cover(b, line, modules, links, covers) {
-  const at = heldAt(b, modules), c = covers.books[b.pdf], pdf = drive(links, b.pdf);
-  const { width, height } = avifSize(readFileSync(new URL(`../public/${c.cover}`, import.meta.url)));
+  const at = heldAt(b, modules), c = covers.books[b.pdf], pdf = drive(links, b.pdf), widths = coverWidths(), largest = coverFile(c.cover, widths.at(-1));
+  const { width, height } = avifSize(readFileSync(new URL(`../public/${largest}`, import.meta.url)));
   return `<li class="book">
-<a class="book-cover" href="${pdf}" tabindex="-1" aria-hidden="true"><img src="/${esc(c.cover)}" width="${width}" height="${height}" alt="" loading="lazy" decoding="async" data-own-theme="${esc(b.theme)}"></a>
+<a class="book-cover" href="${pdf}" tabindex="-1" aria-hidden="true"><img src="/${esc(largest)}" srcset="${widths.map(w => `/${esc(coverFile(c.cover, w))} ${w}w`).join(', ')}" sizes="${coverSizes()}" width="${width}" height="${height}" alt="" loading="lazy" decoding="async" data-own-theme="${esc(b.theme)}"></a>
 <div class="book-about">
 <h3 class="book-title">${esc(b.title)}</h3>
 <p class="book-line">${inline(line)}</p>

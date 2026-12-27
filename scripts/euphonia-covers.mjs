@@ -21,18 +21,30 @@ const COVERS = new URL('../src/euphonia/euphonia.covers.json', import.meta.url);
 const COVER_DIR = 'euphonia/covers/';
 const MASTER = 'euphonia/Euphonia.md';
 // AVIF quality: at 0.8 the covers' small type stays as sharp as the PNG to
-// the eye at 2x, and the seven come to well under 100 kB.
+// the eye at 2x.
 const QUALITY = 0.8;
 
-// The width the shelf draws a cover at, in CSS pixels: its one source is the
-// shelf's --book-cover in styles/euphonia.css, in rem of the page's 16px.
-export function coverWidth() {
-  const rem = readFileSync(new URL('styles/euphonia.css', ROOT), 'utf8').match(/--book-cover:\s*([\d.]+)rem/)?.[1];
-  if (!rem) throw new Error('styles/euphonia.css sets no --book-cover, the shelf\'s cover width');
-  return Number(rem) * 16;
+// The widths the shelf draws a cover at, and where the narrow one begins:
+// their one source is the shelf's --book-cover in styles/euphonia.css, in rem
+// of the page's 16px, the second inside a phone's @media.
+function shelfCss() {
+  const css = readFileSync(new URL('styles/euphonia.css', ROOT), 'utf8'), [wide, phone, ...more] = [...css.matchAll(/--book-cover:\s*([\d.]+)rem/g)];
+  const below = phone && [...css.slice(0, phone.index).matchAll(/@media \(max-width: (\d+)px\) \{/g)].at(-1)?.[1];
+  if (!below || more.length) throw new Error('styles/euphonia.css should set --book-cover twice, for the shelf and for a phone\'s');
+  return { wide: Number(wide[1]), phone: Number(phone[1]), below };
 }
-// Drawn at twice that, for a 2x screen.
-export const coverPixels = () => 2 * coverWidth();
+// The engraved lines ripple when a browser shrinks them, so each width is
+// drawn from the page itself, for the screens it meets: 1x and 2x, and a
+// phone's 3x.
+export function coverWidths() {
+  const { wide, phone } = shelfCss();
+  return [phone, wide, 2 * phone, 3 * phone, 2 * wide].map(rem => 16 * rem).sort((a, b) => a - b);
+}
+export function coverSizes() {
+  const { wide, phone, below } = shelfCss();
+  return `(max-width: ${below}px) ${phone}rem, ${wide}rem`;
+}
+export const coverFile = (cover, width) => `${cover}-${width}.avif`;
 
 // A PDF's page count from its own page tree, by the trailer's /Root and its
 // /Pages: an independent read of what Core Graphics counts, so the gate can hold the
@@ -97,29 +109,30 @@ if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) 
     if (built?.sha256 !== sha) throw new Error(`${local} isn't the PDF the book's stamps say build_euphonia.py built; rebuild the book`);
     if (built.sources?.[MASTER] !== release.sha256) throw new Error(`${local} was built from master ${built.sources?.[MASTER]?.slice(0, 12)}…, not the released ${release.sha256.slice(0, 12)}…`);
     if (sent?.sha256 !== sha) throw new Error(`${local} isn't the PDF on Drive; publish it first`);
-    return { b, path, pdf, sha, built, file: `${COVER_DIR}${slug(b.title)}-${sha.slice(0, 8)}.avif` };
+    return { b, path, pdf, sha, built, cover: `${COVER_DIR}${slug(b.title)}-${sha.slice(0, 8)}` };
   });
 
   const swift = fileURLToPath(new URL('scripts/euphonia-covers.swift', ROOT));
-  const out = execFileSync('swift', [swift, String(coverPixels()), String(QUALITY), ...made.flatMap((m, i) => [m.path, join(tmp, `${i}.avif`)])], { encoding: 'utf8' }).trim().split('\n');
+  const widths = coverWidths(), files = made.flatMap((m, i) => widths.map(w => ({ from: join(tmp, coverFile(i, w)), to: coverFile(m.cover, w) })));
+  const out = execFileSync('swift', [swift, widths.join(','), String(QUALITY), ...made.flatMap((m, i) => [m.path, join(tmp, String(i))])], { encoding: 'utf8' }).trim().split('\n');
   const record = {};
   made.forEach((m, i) => {
-    const pages = Number(out[i].split(' ')[0]);
+    const pages = Number(out[i]);
     if (pages !== pdfPages(m.pdf)) throw new Error(`${m.b.pdf}: Core Graphics counts ${pages} pages, its page tree ${pdfPages(m.pdf)}`);
-    record[m.b.pdf] = { cover: m.file, pages, bytes: m.pdf.length, sha256: m.sha, built: m.built.at };
+    record[m.b.pdf] = { cover: m.cover, pages, bytes: m.pdf.length, sha256: m.sha, built: m.built.at };
   });
   // A cover is named by its PDF's hash, so a new build's is a new file and
   // no browser keeps the old one; the old ones go.
   const covers = fileURLToPath(new URL(`public/${COVER_DIR}`, ROOT));
   mkdirSync(covers, { recursive: true });
-  for (const f of readdirSync(covers)) if (!made.some(m => m.file === `${COVER_DIR}${f}`)) rmSync(join(covers, f));
-  made.forEach((m, i) => renameSync(join(tmp, `${i}.avif`), fileURLToPath(new URL(`public/${m.file}`, ROOT))));
+  for (const f of readdirSync(covers)) if (!files.some(x => x.to === `${COVER_DIR}${f}`)) rmSync(join(covers, f));
+  for (const x of files) renameSync(x.from, fileURLToPath(new URL(`public/${x.to}`, ROOT)));
   rmSync(tmp, { recursive: true });
   writeFileSync(COVERS, `${JSON.stringify({
-    about: 'Each book on the shelf: its cover, the first page of its PDF drawn by scripts/euphonia-covers.mjs, and its page count and size in bytes, read from the PDF that is on Drive (its sha256, as build-stamps.json records it), built from the released master.',
+    about: 'Each book on the shelf: its cover, the first page of its PDF drawn by scripts/euphonia-covers.mjs at each width the shelf shows it (the file is the cover, a hyphen, the width and .avif), and its page count and size in bytes, read from the PDF that is on Drive (its sha256, as build-stamps.json records it), built from the released master.',
     master: release.sha256,
     books: record,
   }, null, 2)}\n`);
-  const weight = made.reduce((n, m) => n + readFileSync(new URL(`public/${m.file}`, ROOT)).length, 0);
-  console.log(`euphonia.covers.json: ${made.length} covers at ${coverPixels()}px wide, ${(weight / 1000).toFixed(1)} kB in all, from master ${release.sha256.slice(0, 12)}…`);
+  const weight = w => made.reduce((n, m) => n + readFileSync(new URL(`public/${coverFile(m.cover, w)}`, ROOT)).length, 0);
+  console.log(`euphonia.covers.json: ${made.length} covers, ${widths.map(w => `${(weight(w) / 1000).toFixed(1)} kB at ${w}px`).join(', ')}, from master ${release.sha256.slice(0, 12)}…`);
 }

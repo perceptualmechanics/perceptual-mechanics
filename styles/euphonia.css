@@ -861,7 +861,7 @@ fieldset[data-touched] .b-problem, .b-problem.is-broken { color: var(--signal-te
 .roof-book { margin-top: 1.6rem; padding-top: 1rem; border-top: 1px solid var(--line); }
 /* The books' shelf, the books tab: each book stands on its row's shelf,
    its cover over its title, its line, its size and where to read it. A cover
-   is its PDF's first page, drawn at twice --book-cover by
+   is its PDF's first page, drawn for --book-cover, here and on a phone, by
    scripts/euphonia-covers.mjs; until it loads, its box, sized by the image's
    own width and height, shows the book's paper (data-own-theme). */
 .shelf { --book-cover: 13rem; --book-gap: 1.6rem; --row: 4; width: calc(var(--row) * var(--book-cover) + (var(--row) - 1) * var(--book-gap)); max-width: 100%; margin: 0 auto; padding: 0.7rem 0 3rem; display: grid; gap: 2.4rem; }
@@ -894,10 +894,10 @@ main:has(.shelf:not([hidden])) ~ .euphonia-foot .colophon { display: none; }
 /* On a phone each book has a shelf of its own, the cover and its words
    both standing on it: the board is the book's, not the cover's. */
 @media (max-width: 620px) {
-  .shelf { width: 100%; }
+  .shelf { --book-cover: 7.5rem; width: 100%; }
   .shelf-books { grid-template-columns: 1fr; }
   .book { position: relative; flex-direction: row; align-items: flex-end; gap: 1rem; }
-  .book-cover { position: static; flex: 0 0 7.5rem; }
+  .book-cover { position: static; flex: 0 0 var(--book-cover); }
   .book-cover::after { left: 0; right: 0; }
   .book-about { padding: 0 0 0.2rem; }
 }

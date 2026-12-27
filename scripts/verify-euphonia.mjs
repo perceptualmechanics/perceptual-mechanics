@@ -7,7 +7,7 @@ import { wheelOf } from '../src/euphonia/euphonia.wheel.js';
 import { BOOK_REPO, RELEASE, bookFile, bookHas, bookHere, releasedMaster, stampsAt } from './euphonia-release.mjs';
 import { DRAFT_NOTE, DRAFT_NOTE_HTML, HELP_URL } from './euphonia-draft-note.mjs';
 import { projectFiles } from './project-files.mjs';
-import { avifSize, builtPdf, coverPixels, pdfPages, sha256 } from './euphonia-covers.mjs';
+import { avifSize, builtPdf, coverFile, coverWidths, pdfPages, sha256 } from './euphonia-covers.mjs';
 
 const ROOT = new URL('../', import.meta.url);
 const read = rel => readFileSync(new URL(rel, ROOT), 'utf8');
@@ -311,8 +311,8 @@ export function verifyEuphonia(d = euphoniaData()) {
     if (!themeIds.has(b.theme)) fail(`euphonia.modules.json: ${b.title}'s theme "${b.theme}" isn't one of the page's (euphonia.themes.json)`);
   }
   // Every book on a row stands as its cover, with its page count and
-  // size (euphonia.covers.json, scripts/euphonia-covers.mjs): drawn at twice
-  // the shelf's cover width, from the PDFs built from the released master.
+  // size (euphonia.covers.json, scripts/euphonia-covers.mjs): drawn at each
+  // width the shelf shows it, from the PDFs built from the released master.
   // Where the book is on this machine, the numbers are the PDF's own, and the
   // PDF is the one on Drive.
   const covers = d.covers.books, rerun = 'run node scripts/euphonia-covers.mjs';
@@ -324,12 +324,14 @@ export function verifyEuphonia(d = euphoniaData()) {
     const c = covers[b.pdf];
     if (!c) { fail(`euphonia.covers.json: ${b.title} has no cover; ${rerun}`); continue; }
     if (!Number.isInteger(c.pages) || c.pages < 1 || !Number.isInteger(c.bytes) || c.bytes < 1 || !/^[0-9a-f]{64}$/.test(c.sha256 ?? '')) fail(`euphonia.covers.json: ${b.title} has no page count, size or hash`);
-    const file = new URL(`public/${c.cover}`, ROOT);
-    if (!existsSync(file)) { fail(`euphonia.covers.json: ${b.title}'s cover, public/${c.cover}, isn't there; ${rerun}`); continue; }
-    try {
-      const { width } = avifSize(readFileSync(file));
-      if (width !== coverPixels()) fail(`public/${c.cover}: ${width}px wide, where the shelf draws covers at ${coverPixels() / 2}px; ${rerun}`);
-    } catch (e) { fail(`public/${c.cover}: ${e.message}`); }
+    for (const w of coverWidths()) {
+      const name = `public/${coverFile(c.cover, w)}`, file = new URL(name, ROOT);
+      if (!existsSync(file)) { fail(`euphonia.covers.json: ${b.title}'s cover, ${name}, isn't there; ${rerun}`); continue; }
+      try {
+        const { width } = avifSize(readFileSync(file));
+        if (width !== w) fail(`${name}: ${width}px wide; ${rerun}`);
+      } catch (e) { fail(`${name}: ${e.message}`); }
+    }
     if (!book) continue;
     if (d.stamps[`drive:${b.pdf}`]?.sha256 !== c.sha256) fail(`euphonia.covers.json: ${b.pdf} on Drive isn't the PDF its cover and numbers were read from; ${rerun}`);
     const built = builtPdf(book, b.pdf);
