@@ -77,12 +77,15 @@ I had the engine play each class two ways. The **beginner** picks a foe at rando
 | Sorcerer | 32% | 10% |
 | Wizard | 25% | 10% |
 | Fighter | 20% | 10% |
+| Cleric | 14% | 10% |
 | Paladin | 13% | 13% |
+| Druid | 12% | 8% |
 | Rogue | 11% | 10% |
+| Bard | 8% | 9% |
 | Warlock | 8% | 0% |
 | Ranger | 4% | 3% |
 
-The Monk and the Barbarian change completely when you know what you’re doing. The Ranger and the Paladin hardly notice.
+The Monk and the Barbarian change completely when you know what you’re doing. The Bard, the Ranger and the Paladin hardly notice.
 
 Then I tried an **expert**, who thinks every turn through five times. It hardly helped. Over all twenty classes I tested at level 11, the expert saved 58 days in 800 and spoiled 40. You don’t need to be brilliant. You need to read your sheet.
 
