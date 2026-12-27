@@ -7,7 +7,7 @@ import { pages, ranked, asked, deeds, goesBy } from '../../src/euphonia/euphonia
 import { ownCharacter, ownChoice } from '../../src/euphonia/euphonia.own.js';
 import { rulebook, character, speciesOptions } from '../../src/euphonia/euphonia.character.js';
 import { blank, decode, PARAM } from '../../src/euphonia/euphonia.build.js';
-import { open, axe, PHONE, DESKTOP } from './page.js';
+import { open, axe, still, PHONE, DESKTOP } from './page.js';
 import { data } from './rules.js';
 import { THEMES } from '../../src/euphonia/euphonia.themes.js';
 
@@ -123,6 +123,7 @@ describe.each([['phone', PHONE], ['desktop', DESKTOP]])('the Reading on a %s', (
     expect(first).toMatchObject({ name: own.state.name, line: you.classes[own.cls], next: ['Two evenings with friends', 'Send this to a friend', 'Change one thing'] });
     expect(first.acts).toContain(own.mentor.signature.name);
     expect(await page.$eval('.r-next a', a => a.href)).toBe(await page.$eval('.roof-book a', a => a.href));
+    await still(page, '.r-stage'); // it fades in, as the reveal does
     expect(await axe(page, '.r-sheet')).toEqual([]);
     await page.reload();
     expect(await sheet()).toEqual(first);

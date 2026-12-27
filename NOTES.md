@@ -4667,3 +4667,11 @@ Tests: 105 unit and 941 browser passed. Accessibility: 233 pages clean.
 **The landing opens with play,** so Euphonia is the first thing on it; then read, listen and watch, and the icons along the top in the same order.
 
 The rooftop still draws at 60 fps, a scene every half second: a median of 16.7 ms and a p95 of 16.8 or less, in Chrome and Firefox, at 1440x900 at 2x and 390x844 at 3x.
+
+### 7.20.0 — This one is you
+
+**The Reading ends on the player.** Their own card was a class, a background and two stock lines beside three people with whole lives. Now it opens on the picture of the question that did most to choose them, says back three things they did, and only then what that makes them.
+- **The three are the answers that weighed most** toward the class, told in the order they were asked. One that swayed nothing fills a place where fewer did.
+- **"This is me" is on it too,** and opens the same sheet to play from as everybody's. Its signature move is lent by the book's person whose subclass they already share, so the sheet always has it; 41 of the book's lines about "her blade" are said to the player instead, and the build fails if one isn't.
+- **Two people never share a name there.** One reading in twelve had put the player beside a namesake, by 20,000 readings at random; whoever goes by the player's name now stays home.
+- **The sheet says what comes next:** two evenings with friends, a link to send, or one thing to change.
