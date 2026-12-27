@@ -30,17 +30,18 @@ describe('the globe\'s graphics context', () => {
   test('lost, the globe draws in 2D; given back, in WebGL again', async () => {
     const { page, errors, close } = await open('/euphonia/#europe', DESKTOP);
     try {
-      await page.waitForFunction(() => document.querySelectorAll('canvas.map-layer').length === 4);
+      await page.waitForFunction(() => document.querySelectorAll('canvas.map-layer').length === 5);
       await page.evaluate(() => {
-        for (const c of document.querySelectorAll('canvas.map-layer')) { const gl = c.getContext('webgl2'); if (gl) window.lose = gl.getExtension('WEBGL_lose_context'); }
+        // The globe's own layer, right under the canvas that takes the pointer.
+        window.lose = document.querySelector('.map-disc canvas:not([class*=map-])').previousElementSibling.getContext('webgl2').getExtension('WEBGL_lose_context');
         window.lose.loseContext();
       });
-      // The lettering and the foreground stay; the globe's own layer and the
+      // The Plenum's foreground and its surface's two layers stay; the globe's own layer and the
       // mount's back leave with the context. The next frame draws the globe.
-      await page.waitForFunction(() => document.querySelectorAll('canvas.map-layer').length === 2);
+      await page.waitForFunction(() => document.querySelectorAll('canvas.map-layer').length === 3);
       await expect.poll(() => globeInk(page), { timeout: 30_000 }).toBeGreaterThan(BLANK);
       await page.evaluate(() => window.lose.restoreContext());
-      await page.waitForFunction(() => document.querySelectorAll('canvas.map-layer').length === 4);
+      await page.waitForFunction(() => document.querySelectorAll('canvas.map-layer').length === 5);
       await expect.poll(() => globeInk(page), { timeout: 30_000 }).toBeGreaterThan(BLANK);
       expect(errors).toEqual([]);
     } finally { await close(); }

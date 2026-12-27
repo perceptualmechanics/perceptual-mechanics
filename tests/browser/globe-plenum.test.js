@@ -7,6 +7,19 @@ import { describe, test, expect, beforeAll, afterAll } from 'vitest';
 import { open, PHONE, DESKTOP } from './page.js';
 import { FLAT_STAGES, FLAT_STAGE_S } from '../../src/euphonia/euphonia.plenum.js';
 
+// The surface has canvases of its own, drawn by WebGL, which a browser clears
+// once it has shown them: kept, so they can be read. And any canvas's
+// pixels, whatever draws it.
+const readable = () => {
+  const own = HTMLCanvasElement.prototype.getContext;
+  HTMLCanvasElement.prototype.getContext = function (kind, options) { return own.call(this, kind, kind === 'webgl2' ? { ...options, preserveDrawingBuffer: true } : options); };
+  window.pixels = (c, x, y, w, h) => {
+    const flat = Object.assign(document.createElement('canvas'), { width: w, height: h }).getContext('2d');
+    flat.drawImage(c, -x, -y);
+    return flat.getImageData(0, 0, w, h).data;
+  };
+};
+
 // Plenum ink inside the world's disc on canvases over the mount, each read
 // at its own resolution: the mount's front is on the one canvas that takes
 // the pointer; any after it lie over it.
@@ -23,7 +36,7 @@ const over = () => {
   let inked = 0;
   for (const c of above) {
     const s = c.width / c.clientWidth, r = Math.floor(edge * s), x0 = Math.round(gx * s) - r, y0 = Math.round(gy * s) - r;
-    const d = c.getContext('2d').getImageData(x0, y0, 2 * r, 2 * r).data;
+    const d = window.pixels(c, x0, y0, 2 * r, 2 * r);
     for (let y = 0; y < 2 * r; y++) for (let x = 0; x < 2 * r; x++) if ((x - r) ** 2 + (y - r) ** 2 < r * r && d[4 * (y * 2 * r + x) + 3]) inked++;
   }
   return { edge, canvasesOver: above.length, inked };
@@ -50,6 +63,7 @@ describe.each([['phone', PHONE], ['desktop', DESKTOP]])('the Plenum through the 
     let page, errors, close;
     beforeAll(async () => {
       ({ page, errors, close } = await open('/euphonia/?theme=letters', size, {
+        before: readable,
         media: [{ name: 'prefers-reduced-motion', value: motion }],
         storage: { 'pm-euphonia-seer': JSON.stringify({ from: 'reading', revelator: true }) },
       }));
@@ -101,34 +115,30 @@ test('a visitor with no Revelator is offered the Plenum, and it opens', { timeou
   } finally { await close(); }
 });
 
-// The surface is drawn: its mesh, in the mount's rim colour, is stroked on
-// the Plenum's canvas behind the globe with points in its path. Read from
-// the strokes the page makes (2026-12-17: from 30 November the mesh's
-// points went into the runs the wide lines are filled from, and its strokes
-// were of empty paths).
-const countStrokes = () => {
-  const P = CanvasRenderingContext2D.prototype, points = new WeakMap(), strokes = window.plenumStrokes = [];
-  const wrap = (name, f) => { const own = P[name]; P[name] = function (...a) { f(this); return own.apply(this, a); }; };
-  wrap('beginPath', c => points.set(c, 0));
-  for (const name of ['moveTo', 'lineTo']) wrap(name, c => points.set(c, (points.get(c) ?? 0) + 1));
-  wrap('stroke', c => { if (c.canvas.classList.contains('map-plenum')) strokes.push({ style: c.strokeStyle, points: points.get(c) ?? 0 }); });
-};
+// The surface is drawn: its layer, right under the Plenum's own canvas, has
+// ink, in the mount's rim colour (2026-12-17: from 30 November the 2D
+// canvas's strokes of it were of empty paths, and nothing said so).
 test('the surface is drawn behind the globe', { timeout: 60_000 }, async () => {
   const { page, errors, close } = await open('/euphonia/?theme=letters', DESKTOP, {
     storage: { 'pm-euphonia-seer': JSON.stringify({ from: 'reading', revelator: true }) },
-    before: countStrokes,
+    before: readable,
   });
   try {
     await page.click('#tab-map');
     await page.waitForFunction(() => document.querySelector('canvas.map-plenum')?.style.opacity === '1');
     await page.evaluate(() => new Promise(r => requestAnimationFrame(() => requestAnimationFrame(r))));
-    const meshPoints = await page.evaluate(() => {
-      // The rim colour as the canvas writes it back.
-      const c = document.createElement('canvas').getContext('2d');
-      c.strokeStyle = getComputedStyle(document.querySelector('.map-stage')).getPropertyValue('--map-rim').trim();
-      return window.plenumStrokes.filter(s => s.style === c.strokeStyle).reduce((n, s) => n + s.points, 0);
+    const { share, off } = await page.evaluate(() => {
+      const c = document.querySelector('canvas.map-plenum').previousElementSibling, d = window.pixels(c, 0, 0, c.width, c.height);
+      const flat = document.createElement('canvas').getContext('2d');
+      flat.fillStyle = getComputedStyle(document.querySelector('.map-stage')).getPropertyValue('--map-rim').trim(); flat.fillRect(0, 0, 1, 1);
+      const rim = flat.getImageData(0, 0, 1, 1).data, sum = [0, 0, 0];
+      let inked = 0;
+      for (let i = 0; i < d.length; i += 4) if (d[i + 3] > 20) { inked++; for (let k = 0; k < 3; k++) sum[k] += d[i + k]; }
+      return { share: inked / (d.length / 4), off: Math.max(...sum.map((v, k) => Math.abs(v / inked - rim[k]))) };
     });
-    expect(meshPoints).toBeGreaterThan(0);
+    // Whole, its lines ink 4.3% of the layer, on the GPU and in software alike.
+    expect(share).toBeGreaterThan(0.04);
+    expect(off).toBeLessThan(2);
     expect(errors).toEqual([]);
   } finally { await close(); }
 });

@@ -203,6 +203,7 @@ export function createPlenum(canvas, fore, under, { wheel, found, colors, top, o
     // again.
     ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.clearRect(0, 0, canvas.width, canvas.height);
     if (foreInk) { rctx.clearRect(0, 0, fore.width, fore.height); foreInk = false; }
+    for (const s of surface) s?.clear();
     ringKey = '';
     draw(clock.elapsed);
   }

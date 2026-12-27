@@ -143,6 +143,11 @@ export function createMesh(canvas, side, { patches, mesh }, reach, ring) {
   return {
     // Whether it can draw: not while the context is lost.
     get ready() { return ready !== null; },
+    clear() {
+      if (!ready) return;
+      gl.bindFramebuffer(gl.FRAMEBUFFER, null);
+      gl.clearColor(0, 0, 0, 0); gl.clear(gl.COLOR_BUFFER_BIT);
+    },
     // `page` is toPage's frame, `alphas` each band's strength (before the
     // world, all one band, the first), `width` a line's in device pixels.
     draw({ w, h, rows, page, alphas, width, colour }) {
