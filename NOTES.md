@@ -4609,3 +4609,10 @@ after the click, the old test fails as CI did and the new one passes.
 - **In Euphonia's own themes and type,** and linked from its footer, nowhere louder.
 - **Links with words** read in the site's one markdown reader, beside the bare addresses it had.
 - Tests: 75 unit and 902 browser passed. Accessibility: 232 pages clean.
+
+### 7.18.1 — The Grand Tournament
+
+**The workshop's second entry:** all 63 of Euphonia's subclasses, and one guest, in a knockout cup played by the engine.
+- **Its results were read against the tournament's own records:** all 63 matches, 676 days and 3,293 fights agree.
+- **An entry's file starts with its number,** `02-grand-tournament.md`, so two entries of one day keep their order. The number isn't in the address, and no address changed.
+- Tests: 76 unit and 905 browser passed. Accessibility: 233 pages clean.

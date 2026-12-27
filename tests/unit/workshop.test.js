@@ -1,12 +1,16 @@
 // The workshop's reader (scripts/workshop.js): an entry it can't set as
 // written has to stop the build, not reach the page half-converted.
 import { describe, test, expect } from 'vitest';
-import { parseEntry, jpegSize } from '../../scripts/workshop.js';
+import { entryName, parseEntry, jpegSize } from '../../scripts/workshop.js';
 import { inline, plain } from '../../src/euphonia/euphonia.markdown.js';
 
 const entry = (...body) => ['# A title', 'By Scott Cohen · 1 January 2027', 'The opening line.', ...body].join('\n\n');
 
 describe('an entry', () => {
+  test('has its number and address from its file name', () => {
+    expect(entryName('02-grand-tournament.md')).toEqual({ number: 2, slug: 'grand-tournament' });
+    expect(() => entryName('grand-tournament.md')).toThrow(/is named/);
+  });
   test('gives its title, date and opening line', () => {
     expect(parseEntry(entry(), 'x')).toMatchObject({ title: 'A title', by: 'By Scott Cohen · 1 January 2027', date: '1 January 2027', iso: '2027-01-01', opening: 'The opening line.' });
   });

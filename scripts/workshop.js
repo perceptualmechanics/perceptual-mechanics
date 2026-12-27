@@ -62,10 +62,19 @@ export function parseEntry(markdown, name) {
   return { title, by, date, iso: day.toISOString().slice(0, 10), opening, html: body([opening, ...rest], name) };
 }
 
-// Every entry, newest first; two of one day by name, so the order never moves.
+// A file is named for its place in the run and its address: 02-grand-tournament.md
+// is the second entry, at /euphonia/workshop/grand-tournament/. The number orders
+// two entries of one day, which their dates can't.
+export function entryName(file) {
+  const [, number, slug] = file.match(/^(\d+)-([\w-]+)\.md$/) ?? [];
+  if (!slug) throw new Error(`${DIR}${file}: an entry is named "<number>-<address>.md"`);
+  return { number: Number(number), slug };
+}
+
+// Every entry, newest first.
 export const entries = () => projectFiles(ROOT, DIR).filter(f => f.endsWith('.md'))
-  .map(f => ({ slug: f.slice(0, -3), ...parseEntry(readFileSync(new URL(DIR + f, ROOT), 'utf8'), DIR + f) }))
-  .sort((a, b) => b.iso.localeCompare(a.iso) || a.slug.localeCompare(b.slug));
+  .map(f => ({ ...entryName(f), ...parseEntry(readFileSync(new URL(DIR + f, ROOT), 'utf8'), DIR + f) }))
+  .sort((a, b) => b.iso.localeCompare(a.iso) || b.number - a.number);
 
 function page({ path, title, description, heading, main, list = false }) {
   const html = `<!DOCTYPE html>

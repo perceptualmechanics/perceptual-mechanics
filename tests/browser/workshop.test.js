@@ -10,7 +10,7 @@ import { describe, test, expect } from 'vitest';
 import { open, axe, PHONE, DESKTOP } from './page.js';
 
 const DIR = new URL('../../src/workshop/', import.meta.url);
-const ENTRIES = readdirSync(DIR).filter(f => /^[\w-]+\.md$/.test(f)).map(f => ({ slug: f.slice(0, -3), md: readFileSync(new URL(f, DIR), 'utf8') }));
+const ENTRIES = readdirSync(DIR).filter(f => /^\d+-[\w-]+\.md$/.test(f)).sort().reverse().map(f => ({ slug: f.replace(/^\d+-|\.md$/g, ''), md: readFileSync(new URL(f, DIR), 'utf8') }));
 const LIST = '/euphonia/workshop/', NARROW = { ...PHONE, width: 320 };
 
 const squash = s => s.replace(/\s+/g, ' ').trim();
@@ -51,8 +51,8 @@ describe.each([['narrow phone', NARROW], ['phone', PHONE], ['desktop', DESKTOP]]
         const [title, by, opening] = md.split('\n\n');
         return { date: by.split(' · ')[1], title: words(title), to: `${LIST}${slug}/`, opening: words(opening) };
       });
-      expect(listed).toHaveLength(wanted.length);
-      expect(listed).toEqual(expect.arrayContaining(wanted));
+      // The files are numbered in the order they were written.
+      expect(listed).toEqual(wanted);
       const days = listed.map(l => Date.parse(l.date));
       expect(days).toEqual([...days].sort((a, b) => b - a));
       expect(await overflow(page)).toBe(0);
