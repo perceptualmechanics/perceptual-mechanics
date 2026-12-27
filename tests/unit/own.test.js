@@ -50,6 +50,10 @@ describe('the draw', () => {
   });
 });
 
+// The checks that build a character for every choice take up to 18 s with a core
+// to themselves, and several times that on a busy machine. The limit is there to
+// catch a hang, so it is set well clear of both.
+const PATIENCE = 120_000;
 describe('your own character', () => {
   const peoples = Object.entries(d.own.regions).flatMap(([region, rows]) => rows.map(people => ({ region, people })));
   // A sheet is wrong where the engine leaves anything open or broken, or
@@ -70,12 +74,12 @@ describe('your own character', () => {
     const species = [...new Map(peoples.map(p => [p.people.species, p])).values()];
     expect(species.length).toBeGreaterThan(1);
     expect(wrongOf(d.own.classes.flatMap(profile => d.own.backgrounds.flatMap(heart => species.map(p => ({ profile, heart, ...p })))))).toEqual([]);
-  }, 30_000);
+  }, PATIENCE);
   // Each mentor's level 2 and 3 picks must fit any sheet of the class.
   test('is complete and legal with each of the book\'s people of its class as the mentor', () => {
     const p = peoples[0], heart = d.own.backgrounds[0];
     expect(wrongOf(d.roster.map(mentor => ({ profile: d.own.classes.find(c => c.class === mentor.class), heart, ...p, mentor })))).toEqual([]);
-  }, 30_000);
+  }, PATIENCE);
   test('starts at the reading\'s level, with the subclass of the best fit of its class among all the book\'s people', () => {
     expect(d.own.level).toBe(d.level);
     const random = seeded(6);
@@ -84,7 +88,7 @@ describe('your own character', () => {
       expect(c.mentor).toBe(ranked(d, a).find(p => p.class === c.profile.class));
       expect(ownBuild(d, c, deps).state.classes).toEqual([{ class: c.profile.class, level: d.level, subclass: c.mentor.build.classes[0].subclass }]);
     }
-  });
+  }, PATIENCE);
   test('takes every people\'s species, Common and languages', () => {
     const profile = d.own.classes.find(c => c.class === 'Fighter'), heart = d.own.backgrounds[0];
     expect(wrongOf(peoples.map(p => ({ profile, heart, ...p })))).toEqual([]);
