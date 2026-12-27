@@ -53,7 +53,7 @@ bool unproject(vec2 px, out vec2 at, out float facing) {
 }`;
 
 // The square over the whole canvas, its corners at attribute 0.
-const SQUARE = `#version 300 es
+export const SQUARE = `#version 300 es
 layout(location = 0) in vec2 corner;
 void main() { gl_Position = vec4(corner, 0.0, 1.0); }`;
 
@@ -403,7 +403,7 @@ void main() {
 
 // A CSS colour as the theme writes it (#rgb, #rrggbb, rgb(), rgba()), in
 // 0 to 1.
-const rgba = css => {
+export const rgba = css => {
   const hex = css.match(/^#([0-9a-f]{3}|[0-9a-f]{6})$/i)?.[1];
   if (hex) { const h = hex.length === 3 ? [...hex].map(x => x + x).join('') : hex; return [0, 2, 4].map(i => parseInt(h.slice(i, i + 2), 16) / 255).concat(1); }
   const m = css.match(/^rgba?\(\s*([\d.]+),\s*([\d.]+),\s*([\d.]+)(?:,\s*([\d.]+))?\s*\)$/);
@@ -481,27 +481,30 @@ function fliesOver(fill, at, lonLat) {
   return odd;
 }
 
-// The renderer for one canvas, or null without WebGL2 (the 2D drawing then
-// stands). `world` is euphonia.globe.js's globeWorld. The relief's grid
-// arrives later, by grid().
-export function createGlobe(canvas, world, colors, obliquity) {
-  const gl = canvas.getContext('webgl2', { premultipliedAlpha: true, antialias: false });
-  if (!gl) return null;
+// A program from its two shaders, `p`, and its uniforms' places by name, `u`.
+export function linkProgram(gl, vertex, fragment) {
   const compile = (type, src) => {
     const s = gl.createShader(type);
     gl.shaderSource(s, src); gl.compileShader(s);
     if (!gl.getShaderParameter(s, gl.COMPILE_STATUS)) throw new Error(gl.getShaderInfoLog(s));
     return s;
   };
-  const link = (vertex, fragment) => {
-    const p = gl.createProgram();
-    gl.attachShader(p, compile(gl.VERTEX_SHADER, vertex));
-    gl.attachShader(p, compile(gl.FRAGMENT_SHADER, fragment));
-    gl.linkProgram(p);
-    if (!gl.getProgramParameter(p, gl.LINK_STATUS)) throw new Error(gl.getProgramInfoLog(p));
-    const at = new Map();
-    return { p, u: name => (at.has(name) ? at.get(name) : at.set(name, gl.getUniformLocation(p, name)).get(name)) };
-  };
+  const p = gl.createProgram();
+  gl.attachShader(p, compile(gl.VERTEX_SHADER, vertex));
+  gl.attachShader(p, compile(gl.FRAGMENT_SHADER, fragment));
+  gl.linkProgram(p);
+  if (!gl.getProgramParameter(p, gl.LINK_STATUS)) throw new Error(gl.getProgramInfoLog(p));
+  const at = new Map();
+  return { p, u: name => (at.has(name) ? at.get(name) : at.set(name, gl.getUniformLocation(p, name)).get(name)) };
+}
+
+// The renderer for one canvas, or null without WebGL2 (the 2D drawing then
+// stands). `world` is euphonia.globe.js's globeWorld. The relief's grid
+// arrives later, by grid().
+export function createGlobe(canvas, world, colors, obliquity) {
+  const gl = canvas.getContext('webgl2', { premultipliedAlpha: true, antialias: false });
+  if (!gl) return null;
+  const link = (vertex, fragment) => linkProgram(gl, vertex, fragment);
   const programs = {
     fill: link(FILL, PAINT), disc: link(DISC, PAINT), paint: link(SQUARE, PAINT), seed: link(SQUARE, SEED), flood: link(SQUARE, FLOOD),
     relief: link(SQUARE, RELIEF), line: link(LINE, LINE_FRAGMENT), colour: link(SQUARE, COLOUR),

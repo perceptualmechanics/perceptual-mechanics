@@ -195,28 +195,26 @@ export async function initMap(stage) {
   // grid joins it when it arrives. Without WebGL2, that one canvas draws it
   // all in 2D.
   const layer = () => Object.assign(document.createElement('canvas'), { className: 'map-layer' });
-  const backCanvas = layer(), globeCanvas = layer(), faceCanvas = layer(), foreCanvas = layer();
-  for (const c of [backCanvas, globeCanvas, faceCanvas, foreCanvas]) c.setAttribute('aria-hidden', 'true');
+  const backCanvas = layer(), globeCanvas = layer(), foreCanvas = layer(), meshBack = layer(), meshFore = layer();
+  for (const c of [backCanvas, globeCanvas, foreCanvas, meshBack, meshFore]) c.setAttribute('aria-hidden', 'true');
   let globe = null, relief = null;
   function raiseGlobe() {
     try { globe = createGlobe(globeCanvas, world, colors, subsolar(instant).obliquity); } catch (err) { console.warn(`The globe falls back to 2D: ${err.message}`); }
     if (globe && relief) globe.grid(relief);
     stackLayers();
   }
-  // The Plenum's lettering lies on the world, over the globe and under the
-  // mount's front; what of the Plenum passes before the world, with the earth
-  // ends about the limb, goes over the mount too, which lies within the
-  // world. In 2D the one canvas holds the globe and mount, and both go over.
+  // What of the Plenum passes before the world, with the earth ends about the
+  // limb, goes over the mount too, which lies within the world. In 2D the one
+  // canvas holds the globe and mount, and it goes over both.
   function stackLayers() {
-    if (globe) {
-      canvas.before(backCanvas, globeCanvas, faceCanvas);
-      canvas.after(foreCanvas);
-    } else {
+    if (globe) canvas.before(backCanvas, globeCanvas);
+    else {
       backCanvas.remove(); globeCanvas.remove();
-      canvas.after(faceCanvas, foreCanvas);
       canvas.style.opacity = ''; // the mount's own fade, where it has a layer to itself
     }
+    canvas.after(meshFore, foreCanvas);
   }
+  plenumCanvas.before(meshBack);
   raiseGlobe();
   if (globe) {
     fetch(reliefUrl).then(r => r.arrayBuffer()).then(bytes => { relief = bytes; globe?.grid(relief); g.baseKey = ''; redraw(); });
@@ -235,7 +233,7 @@ export async function initMap(stage) {
   // The Plenum in the Wheel's place when the reader turns to it: the globe
   // steps back as it unfolds and comes forward as it flattens, and the
   // Wheel's drawing comes up over its last stage.
-  const plenum = createPlenum(plenumCanvas, faceCanvas, foreCanvas, {
+  const plenum = createPlenum(plenumCanvas, foreCanvas, [meshBack, meshFore], {
     wheel, found: plenumFound, colors, top: document.querySelector('.euphonia-top'),
     onFlat: flat => { g.step = PLENUM_GLOBE + (1 - PLENUM_GLOBE) * smoothstep(Math.min(1, flat)); if (g.cssWidth) { placeRim(); clampZoom(); } redraw(); },
     rendering: () => frame !== 0,
@@ -750,7 +748,7 @@ export async function initMap(stage) {
       // Resized only when the size changes: setting a canvas's size throws
       // its backing away, and a phone's sheet re-frames it every frame of
       // its rise. The Plenum clears what it draws again (setFrame).
-      for (const c of [plenumCanvas, faceCanvas, foreCanvas]) if (c.width !== v.width || c.height !== v.height) { c.width = v.width; c.height = v.height; }
+      for (const c of [plenumCanvas, foreCanvas]) if (c.width !== v.width || c.height !== v.height) { c.width = v.width; c.height = v.height; }
       const [ax, ay] = anchor(), f = fit();
       plenum.setFrame({ view: { cx: ax * scale, cy: ay * scale, k: f * scale }, rim: g.rim, dpr: scale, rem: g.rem, foot: g.foot, font, smallCaps: currentTheme().smallCaps });
       g.plenumKey = `${framing}|${scale}`;

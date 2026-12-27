@@ -6,7 +6,7 @@
 //
 // Run them with `npm test`. Each was seen failing once before it was trusted.
 import { describe, test, expect } from 'vitest';
-import { setNames, uncovered, NAME_FADE, BEFORE, BESIDE } from '../../src/euphonia/euphonia.plenum.js';
+import { setNames, uncovered, ringPlaces, setRings, NAME_FADE, BEFORE, BESIDE } from '../../src/euphonia/euphonia.plenum.js';
 
 // A 1000 x 1000 window, the world at its centre with nothing to keep clear
 // of, a gap of 10 and no margin at the edge. Device pixels equal CSS pixels.
@@ -109,5 +109,56 @@ describe('the Plenum\'s names', () => {
 
   test('a name out of sight isn\'t set', () => {
     expect(set([name('Hidden', NaN, NaN)]).size).toBe(0);
+  });
+});
+
+// Four rings about the globe, 40 apart: room for a line of type on each.
+describe("the boundary's names on their rings", () => {
+  const EM = 10, axes = i => [200 + 40 * i, 200 + 40 * i], glyphs = text => [...text].map(() => 5);
+  const window = { w: 1000, h: 1000, cx: 500, cy: 500 };
+  const place = (rings, axesOf = axes) => ringPlaces(rings, window, axesOf, glyphs, EM, 1);
+  const RINGS = [{ group: 'The Echoes', ring: 0, planes: ['The Hidden', 'The Ghostlands'] }, { group: 'The Crossings', ring: 1, planes: ['The Astral'] }];
+  const upperLeft = run => run.every(g => g.x < 500 + 1 && g.y < 500 + 1);
+
+  test('each stands on its own ring, over its upper left, reading left to right', () => {
+    const set = setRings(place(RINGS), []);
+    expect(set.map(n => n.alpha)).toEqual([1, 1]);
+    set.forEach(({ run }, i) => {
+      expect(upperLeft(run)).toBe(true);
+      for (const g of run) expect(Math.hypot(g.x - 500, g.y - 500)).toBeCloseTo(axes(i)[0] + 1.5, 9);
+      run.slice(1).forEach((g, j) => expect(g.x).toBeGreaterThan(run[j].x));
+      // Spaced along the ring as the type is, a glyph's width apart.
+      run.slice(1).forEach((g, j) => expect(Math.hypot(g.x - run[j].x, g.y - run[j].y)).toBeCloseTo(5, 1));
+    });
+  });
+
+  test('its planes are named where the arc holds them, and the group where it doesn\'t', () => {
+    expect(place(RINGS)[0].text).toBe('The Hidden\u2003\u2003The Ghostlands');
+    const many = [{ ...RINGS[0], planes: Array(12).fill('The Ghostlands') }];
+    expect(place(many)[0].text).toBe('The Echoes');
+  });
+
+  test('a ring too thin for the type isn\'t lettered, nor one outside the window', () => {
+    expect(place(RINGS, i => [200 + 4 * i, 200 + 4 * i])).toEqual([]);
+    expect(place(RINGS, i => [900 + 40 * i, 900 + 40 * i])).toEqual([]);
+  });
+
+  test('one a nearer name covers moves along its ring to a clear place, a share of the way at a time, and stays', () => {
+    const places = place(RINGS.slice(1)), stood = new Map(), [first] = setRings(places, [], stood), box = first.run[4].box;
+    const over = [{ box: { l: box.l - 20, t: box.t - 20, r: box.r + 20, b: box.b + 20 }, alpha: 1 }], from = stood.get('The Crossings').bearing;
+    setRings(places, over, stood, 0.5);
+    const { to, bearing } = stood.get('The Crossings');
+    expect(to).not.toBe(from); expect(bearing).toBeCloseTo((from + to) / 2, 9);
+    const [there] = setRings(places, over, stood, 1);
+    expect(there.alpha).toBe(1);
+    setRings(places, [], stood, 1);
+    expect(stood.get('The Crossings').to).toBe(to);
+  });
+
+  test('where no place is clear it stays and fades', () => {
+    const places = place(RINGS.slice(1)), stood = new Map();
+    setRings(places, [], stood);
+    const from = stood.get('The Crossings').bearing, [n] = setRings(places, [{ box: { l: 0, t: 0, r: 1000, b: 1000 }, alpha: 1 }], stood);
+    expect(n.alpha).toBe(0); expect(stood.get('The Crossings').bearing).toBe(from);
   });
 });

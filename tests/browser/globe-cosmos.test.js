@@ -93,6 +93,29 @@ describe('the roads and realms', () => {
     await page.waitForFunction(n => window.heard.started === n + 1, {}, before);
     expect(await said(page)).toBe('The Nine Circles. Nine sides. The wave goes around nine times before it gets home.');
   });
+  test('the surface is drawn by the GPU on both sides of the world, and in 2D when the graphics are lost', { timeout: 60_000 }, async () => {
+    // The layers whose contexts are WebGL and hold only the surface: the one
+    // right under the Plenum's canvas, and the one over the pointer's.
+    const layers = () => page.evaluate(() => {
+      const under = document.querySelector('canvas.map-plenum').previousElementSibling, over = document.querySelector('.map-disc canvas:not([class*=map-])').nextElementSibling;
+      const own = document.querySelector('canvas.map-plenum');
+      return [under, over].map(c => ({ gl: Boolean(c.getContext('webgl2')), shown: getComputedStyle(c).visibility, sized: c.width === own.width && c.height === own.height }));
+    });
+    expect(await layers()).toEqual(Array(2).fill({ gl: true, shown: 'visible', sized: true }));
+    // How much of its canvas the Plenum inks itself.
+    const ink = () => page.$eval('canvas.map-plenum', c => { const d = c.getContext('2d').getImageData(0, 0, c.width, c.height).data; let n = 0; for (let i = 3; i < d.length; i += 4) if (d[i]) n++; return n / (d.length / 4); });
+    const before = await ink();
+    await page.evaluate(() => { window.lost = document.querySelector('canvas.map-plenum').previousElementSibling.getContext('webgl2').getExtension('WEBGL_lose_context'); window.lost.loseContext(); });
+    await page.waitForFunction(() => { const c = document.querySelector('canvas.map-plenum'); dispatchEvent(new Event('resize')); return c.previousElementSibling.getContext('webgl2').isContextLost(); });
+    await press(page, '.map-roads', 'The Tree'); await press(page, '.map-roads', 'The Tree');
+    expect((await layers()).map(l => l.shown)).toEqual(['hidden', 'hidden']);
+    expect(await ink()).toBeGreaterThan(before * 1.5);
+    await page.evaluate(() => window.lost.restoreContext());
+    await page.waitForFunction(() => !document.querySelector('canvas.map-plenum').previousElementSibling.getContext('webgl2').isContextLost());
+    await press(page, '.map-roads', 'The Tree'); await press(page, '.map-roads', 'The Tree');
+    expect((await layers()).map(l => l.shown)).toEqual(['visible', 'visible']);
+    expect(await ink()).toBeCloseTo(before, 2);
+  });
   test('a road held says its line; again, it lets go', async () => {
     const road = () => page.evaluate(() => [...document.querySelectorAll('.map-roads button')].filter(b => b.getAttribute('aria-pressed') === 'true').map(b => b.textContent));
     await press(page, '.map-roads', 'The River of Life');

@@ -300,18 +300,6 @@ export function layersOf(geo, found) {
 // designed: the Middle World stays upright through the world's poles, and
 // the realms keep about the world at every turn and eye.
 export const withGlobe = ({ lon0, lat0 }, homeLon, homeLat) => ({ spin: -(lon0 - homeLon) * RAD, eye: PLENUM_EYE + (lat0 - homeLat) * RAD });
-// The face's lettering lies on the world itself: a vector in the earth's
-// frame (x east and z outward at the theme's home meridian, y along its
-// axis) turned as euphonia.projection.js turns the globe (orthoLocal): about
-// the pole to bring lon0 round, then by the eye's latitude lat0.
-export function turnVector([x, y, z], { lon0, lat0 }, homeLon) {
-  const d = (lon0 - homeLon) * RAD, cd = Math.cos(d), sd = Math.sin(d), c0 = Math.cos(lat0 * RAD), s0 = Math.sin(lat0 * RAD);
-  const zz = sd * x + cd * z;
-  return [cd * x - sd * z, c0 * y - s0 * zz, s0 * y + c0 * zz];
-}
-// A vector as the home view sees it (x right, y up, z toward the reader, the
-// eye at latitude lat0) in the earth's frame above.
-export const fromHome = ([x, y, z], lat0) => { const c0 = Math.cos(lat0 * RAD), s0 = Math.sin(lat0 * RAD); return [x, c0 * y + s0 * z, -s0 * y + c0 * z]; };
 
 // ---- On the page ----
 // How deep a point lies beside the world of radius `ball`: its distance from
@@ -457,67 +445,83 @@ export function setNames(names, frame, size, taken = []) {
   return out;
 }
 
-// ---- Lettering on the world ----
-// The boundary's planes are written on the world's surface, as on a second
-// pane of glass over it (the Revelator chapter's own image), fixed to the
-// earth so they turn with it, as the Plenum does. The nearer a
-// plane is learned, the nearer the middle of the face: Vogel's spiral, each
-// a golden angle round and out by the square root of its order; each runs
-// across its own radius, turned to read. FACE keeps the farthest name's
-// middle where the surface still faces the reader.
-const GOLDEN = Math.PI * (3 - Math.sqrt(5)), FACE = 0.7;
-const readable = h => { const a = ((h + Math.PI) % (2 * Math.PI) + 2 * Math.PI) % (2 * Math.PI) - Math.PI; return Math.abs(a) > Math.PI / 2 ? a - Math.sign(a) * Math.PI : a; };
-// Each name is fixed on the earth where the spiral sets it as the home view
-// sees the world: its centre c and the way it runs t, in the earth's frame.
-const spiral = (list, lat0) => list.map((n, i) => {
-  const r = FACE * Math.sqrt((i + 0.5) / list.length), th = i * GOLDEN, x = r * Math.cos(th), y = r * Math.sin(th);
-  const c = [x, y, Math.sqrt(1 - x * x - y * y)], heading = readable(th + Math.PI / 2), d = [Math.cos(heading), Math.sin(heading), 0];
-  const dc = d[0] * c[0] + d[1] * c[1], t = unit3([d[0] - dc * c[0], d[1] - dc * c[1], -dc * c[2]]);
-  return { ...n, c: fromHome(c, lat0), t: fromHome(t, lat0) };
-});
-// Each plane by name where the face has room; where it hasn't, the groups
-// they belong to; where not even those fit, none, and the planes are named
-// in the text alone.
-export function faceNames(found, homeLat) {
-  const onFace = found.boundary.filter(g => !found.roads.some(r => g.planes.includes(r.earthEnd)));
-  return [spiral(onFace.flatMap(g => g.planes.map(p => ({ text: p, group: g.name }))), homeLat), spiral(onFace.map(g => ({ text: g.name, group: g.name })), homeLat)];
-}
-const cross = (a, b) => [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]];
-const unit3 = a => { const l = Math.hypot(...a); return a.map(v => v / l); };
-// A text's glyphs on the unit sphere, centred at c and running along the
-// great circle there the way t points: each glyph's point, its tangent and
-// its upright, for an affine that prints it as an orthographic view sees it.
-// `widths` in globe radii.
-export function onGreatCircle(c, t, widths) {
-  let s = -widths.reduce((a, b) => a + b, 0) / 2;
+// ---- Lettering on the rings ----
+// The boundary's planes lie beside the whole world and belong to no country
+// of it, so each layer is lettered along its own ring, as the Wheel letters
+// its spheres: standing on the ring, over its upper left, reading left to
+// right, and still on the page however the globe turns. The earth ends' ring
+// is lettered by its roads' own ends.
+//
+// A ring is lettered where its band, out to the next, is at least as deep as
+// the type's small letters (HOLD, in ems), and nowhere else: on a phone the
+// rings crowd together, and a name there would lie over them all. Rings next
+// to each other stand closer than a line of type (ASCENT over the ring,
+// DESCENT under it), so their names start from opposite ends of the arc, and
+// a ring spells its planes out only where half the arc holds them; once the
+// rings stand a line apart, each has its whole arc.
+const HOLD = 0.45, ASCENT = 0.75, DESCENT = 0.25, STAND = 1.5, BETWEEN = 2;
+const UPPER_LEFT = [90, 180], BEARING_STEP = 2;
+// Each lettered ring: its planes by name where its arc has room for them, or
+// else the group they belong to.
+export const ringNames = found => found.boundary.flatMap((g, ring) => (found.roads.some(r => g.planes.includes(r.earthEnd)) ? [] : [{ group: g.name, ring, planes: g.planes }]));
+// A run of glyphs along the ellipse rx × ry about (cx, cy), centred at
+// `bearing` and standing `stand` off it, clockwise: each glyph's middle on
+// the ring, how it's turned, and its box.
+function alongRing({ cx, cy, rx, ry }, bearing, widths, em, stand) {
+  const total = widths.reduce((a, b) => a + b, 0), pace = a => Math.hypot(rx * Math.sin(a), ry * Math.cos(a));
+  // Back half the run in steps of about a glyph, then on, glyph by glyph,
+  // each step paced at its middle.
+  const go = (a, s) => a - s / pace(a - s / pace(a) / 2);
+  let a = bearing * RAD;
+  for (let i = 0; i < widths.length; i++) a = go(a, -total / 2 / widths.length);
   return widths.map(w => {
-    const mid = s + w / 2; s += w;
-    const cs = Math.cos(mid), sn = Math.sin(mid), p = c.map((v, j) => cs * v + sn * t[j]), T = c.map((v, j) => -sn * v + cs * t[j]);
-    return { p, T, N: cross(T, p) };
+    const mid = go(a, w / 2); a = go(a, w);
+    const c = Math.cos(mid), s = Math.sin(mid), p = pace(mid), tx = rx * s / p, ty = ry * c / p;   // the way it reads, on the page
+    const x = cx + rx * c + ty * stand, y = cy - ry * s - tx * stand, up = (ASCENT - DESCENT) * em / 2, tall = (ASCENT + DESCENT) * em, X = x + ty * up, Y = y - tx * up;
+    const hw = (w * Math.abs(tx) + tall * Math.abs(ty)) / 2, hh = (w * Math.abs(ty) + tall * Math.abs(tx)) / 2;
+    return { x, y, turn: Math.atan2(ty, tx), at: mid / RAD, box: { l: X - hw, r: X + hw, t: Y - hh, b: Y + hh } };
   });
 }
-// Whether any two names' glyphs come within a line of each other: glyphs as
-// [name, ...point], in as many dimensions as given.
-export function clashes(glyphs, line) {
-  const out = new Set();
-  for (let i = 0; i < glyphs.length; i++) for (let j = i + 1; j < glyphs.length; j++) {
-    const [a, ...p] = glyphs[i], [b, ...q] = glyphs[j];
-    if (a !== b && Math.hypot(...p.map((v, k) => v - q[k])) < line) out.add(`${a} / ${b}`);
-  }
-  return [...out];
+// Every place each ring's name can stand whole, on the part of its ring that
+// holds it and within the window: worked out once for a frame. `axes(ring)`
+// is a ring's half-widths on the page, for one past the last too;
+// `glyphs(text)` each glyph's width at the type's size, `em`. A ring with no
+// place isn't lettered.
+export function ringPlaces(rings, { w: W, h: H, cx, cy }, axes, glyphs, em, dpr) {
+  return rings.flatMap(({ group, ring, planes }, i) => {
+    const [rx, ry] = axes(ring), [ox, oy] = axes(ring + 1);
+    // How deep the band is at a bearing, square to the ring.
+    const deep = b => { const c = Math.cos(b * RAD), s = Math.sin(b * RAD); return ((ox - rx) * c * c / rx + (oy - ry) * s * s / ry) / Math.hypot(c / rx, s / ry); };
+    const bearings = [], [first, last] = UPPER_LEFT;
+    for (let b = first; b <= last; b += BEARING_STEP) if (deep(b) >= HOLD * em) bearings.push(b);
+    const least = bearings[0], most = bearings.at(-1), arc = (most - least) * (deep((least + most) / 2) >= (ASCENT + DESCENT) * em ? 1 : 0.5);
+    for (const text of new Set([planes.join('\u2003'.repeat(BETWEEN)), group])) {
+      const widths = glyphs(text), set = bearing => alongRing({ cx, cy, rx, ry }, bearing, widths, em, STAND * dpr);
+      const places = bearings.map(bearing => ({ bearing, run: set(bearing) }))
+        .filter(({ run }) => run[0].at <= most && run.at(-1).at >= least && run.every(({ box: b }) => b.l >= 0 && b.t >= 0 && b.r <= W && b.b <= H));
+      if (places.length && (text === group || places[0].run[0].at - places[0].run.at(-1).at <= arc)) return [{ group, text, set, places, home: i % 2 ? least : most }];
+    }
+    return [];
+  });
 }
-// Glyphs closer to the limb than this (the sphere's z) aren't drawn.
-export const FACING = 0.05;
-// The largest type, from MAX_PX down to a legible MIN_PX in half pixels, at
-// which the face's names lie without two meeting, for a globe of radius k
-// device pixels. `glyphWidths(text, px)` measures each glyph.
-export const MIN_PX = 10, MAX_PX = 13;
-// Measured on the sphere, so no turn of the globe can bring two together.
-export function faceFit(lists, k, dpr, glyphWidths) {
-  for (const list of lists) for (let px = MAX_PX; px >= MIN_PX; px -= 0.5) {
-    const size = px * dpr, glyphs = [];
-    for (const n of list) onGreatCircle(n.c, n.t, glyphWidths(n.text, size).map(w => w / k)).forEach(g => glyphs.push([n.text, ...g.p.map(v => k * v)]));
-    if (!clashes(glyphs, size).length) return { list, size };
+// Sets each ring's name among its places. `over`: the boxes that win over it
+// (the names setNames set, the earth ends' marks, the map's own names) and
+// how strongly each is drawn. A name keeps its place while it's clear, moves
+// along its ring to the nearest that is when it isn't, and only where none is
+// stays and fades. `stood` keeps where each belongs (`to`) and stands
+// (`bearing`) from frame to frame; `share` is how much of the way there it
+// goes in this one.
+export function setRings(lettered, over, stood = new Map(), share = 1) {
+  const taken = [...over], out = [];
+  for (const { group, text, set, places, home } of lettered) {
+    const was = stood.get(group), from = was?.to ?? home, off = p => Math.abs(p.bearing - from), clear = run => uncovered(run.map(g => g.box), taken);
+    const nearest = places.reduce((a, b) => (off(b) < off(a) ? b : a));
+    let to = nearest;
+    if (clear(to.run) < 1) to = places.filter(p => clear(p.run) === 1).reduce((a, b) => (a && off(a) <= off(b) ? a : b), null) ?? nearest;
+    const bearing = was ? was.bearing + (to.bearing - was.bearing) * share : to.bearing, run = Math.abs(bearing - to.bearing) < BEARING_STEP / 100 ? to.run : set(bearing), alpha = clear(run);
+    stood.set(group, { to: to.bearing, bearing: run === to.run ? to.bearing : bearing });
+    out.push({ group, text, run, alpha });
+    taken.push(...run.map(({ box }) => ({ box, alpha })));
   }
-  return { list: [], size: MIN_PX * dpr };
+  return out;
 }
