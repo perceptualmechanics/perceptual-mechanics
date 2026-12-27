@@ -45,6 +45,10 @@ export default async function setup({ provide }) {
       ...LAUNCH_ARGS,
       // Classic scrollbars take 15 px of width and throw off layout checks.
       '--hide-scrollbars',
+      // A mouse, which can hover and point finely, on machines that have none
+      // (the deploy's): a desktop page is laid out for one. A page opened as a
+      // phone has touch instead (page.js).
+      '--blink-settings=primaryHoverType=2,availableHoverTypes=2,primaryPointerType=4,availablePointerTypes=4',
     ],
   });
 
