@@ -84,7 +84,8 @@ describe('the roads and realms', () => {
   });
   test('in the Plenum it says the deeper line, and the turn there makes no sound', { timeout: 60_000 }, async () => {
     const before = (await heard(page)).started;
-    await page.click('.map-line button').catch(() => page.click('.map-plenum-toggle'));
+    // The bar's button: the realm's line stands where the line's own was.
+    await page.click('.map-plenum-toggle');
     await inPlenum(page);
     expect(await said(page)).toBe('');
     expect((await heard(page)).started).toBe(before);
