@@ -2,11 +2,11 @@
 // src/euphonia/euphonia.plenum.js). The Plenum turns all the time, so each
 // name is set every frame: by its point alone, never searched for, so it
 // rides that point and can't step from place to place; where names meet, the
-// later fades instead of moving.
+// farther fades instead of moving.
 //
 // Run them with `npm test`. Each was seen failing once before it was trusted.
 import { describe, test, expect } from 'vitest';
-import { setNames, NAME_FADE, BEFORE, BESIDE } from '../../src/euphonia/euphonia.plenum.js';
+import { setNames, uncovered, NAME_FADE, BEFORE, BESIDE } from '../../src/euphonia/euphonia.plenum.js';
 
 // A 1000 x 1000 window, the world at its centre with nothing to keep clear
 // of, a gap of 10 and no margin at the edge. Device pixels equal CSS pixels.
@@ -78,6 +78,33 @@ describe('the Plenum\'s names', () => {
     const narrow = { ...mount, w: 760, cx: 380 }, held = set([name('N', 580, 500)], narrow).get('N');
     expect([held.box.l, held.box.r]).toEqual([660, 760]);
     expect(held.alpha).toBe(0);
+  });
+
+  test('where two meet, the nearer the reader stays, whichever comes first', () => {
+    const far = { ...name('Far', 800, 500), near: 1 }, close = { ...name('Close', 800, 500), near: 2 };
+    for (const names of [[far, close], [close, far]]) expect([...set(names)].map(([t, n]) => [t, n.alpha])).toEqual([['Close', 1], ['Far', 0]]);
+  });
+
+  test('one marked always shows whatever covers it, and the map\'s own names come before the rest', () => {
+    const held = { ...name('Held', 800, 500), near: 0, always: true }, close = { ...name('Close', 800, 500), near: 2 };
+    expect(set([close, held]).get('Held').alpha).toBe(1);
+    const taken = [{ l: 810, t: 490, r: 910, b: 510 }];
+    expect(setNames([close], FRAME, size, taken)[0].alpha).toBe(0);
+    expect(setNames([held], FRAME, size, taken)[0].alpha).toBe(1);
+  });
+
+  test('an earth end stands clear of its mark, and a name whose point leaves the window goes with it', () => {
+    expect(set([{ ...name('End', 800, 500, BEFORE), mark: 3 }]).get('End').box.l).toBe(813);
+    // Ten past the edge, half of two gaps, it's half there; two gaps past, gone.
+    expect(set([name('Leaving', 1010, 500)]).get('Leaving').alpha).toBeCloseTo(0.5, 9);
+    expect(set([name('Left', 1020, 500)]).get('Left').alpha).toBe(0);
+  });
+
+  test('a name set aslant is covered letter by letter, not by the box about it', () => {
+    const cell = (x, y) => ({ l: x, t: y, r: x + 10, b: y + 10 }), slant = [cell(0, 0), cell(10, 10), cell(20, 20), cell(30, 30)];
+    // In the corner the slant leaves empty.
+    expect(uncovered(slant, [{ box: cell(30, 0), alpha: 1 }])).toBe(1);
+    expect(uncovered(slant, [{ box: cell(0, 0), alpha: 1 }])).toBe(0);
   });
 
   test('a name out of sight isn\'t set', () => {

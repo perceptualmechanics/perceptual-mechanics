@@ -46,7 +46,8 @@ function catalog(items) {
 }
 
 // The map's stage: it fills the screen, under the page's title. Its globe
-// waits for the script that draws it, and its two buttons, Whole world and
+// waits for the script that draws it, as does the line under it
+// (euphonia.lines.js), and its two buttons, Whole world and
 // Contents, sit in the bar over it (euphonia/index.html). How to work the
 // globe is out of sight until the globe has the keyboard's focus, and always
 // there for a screen reader. Everything to read is in
@@ -58,7 +59,8 @@ function mapStage({ classes, regions, adventures, hidden, people, sheets, welcom
 <canvas class="map-ambient map-plenum" aria-hidden="true"></canvas>
 <canvas aria-hidden="true"></canvas>
 <div class="map-labels"></div>
-</div><p class="visually-hidden" id="map-plenum-about"></p></div>`;
+</div><p class="visually-hidden" id="map-plenum-about"></p>
+<div class="map-foot" hidden><p class="map-line"><span></span> <button type="button"></button></p><p class="map-said" aria-live="polite"></p></div></div>`;
   return `<div class="map-globe">
 ${globe}
 </div>

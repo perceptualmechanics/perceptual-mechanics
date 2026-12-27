@@ -324,6 +324,7 @@ export function wheelGeometry(view, rim) {
     realmT: WHEEL_REALMS,
   };
 }
+// Returns where each realm's name stands (wheelNames), for the pointer.
 export function drawWheel(ctx, view, realms, rim, colors, dpr, font, rem, smallCaps = true) {
   const { cx, cy, axes, point, sphereT } = wheelGeometry(view, rim), k = view.k;
   const type = (size, style = '') => { ctx.font = `${style} ${size * rem * dpr}px ${font}`; };
@@ -426,6 +427,7 @@ export function drawWheel(ctx, view, realms, rim, colors, dpr, font, rem, smallC
     ctx.restore();
   }
   ctx.restore();
+  return lettered;
 }
 
 // Over the lines: the tropics and polar circles, the book's regions and

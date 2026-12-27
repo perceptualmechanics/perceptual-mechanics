@@ -201,7 +201,7 @@ body { background: var(--ground); font-family: var(--type); padding-inline: env(
 }
 .euphonia-menu-open[hidden] { display: none; }
 /* The map's buttons have nothing to do over the builder. */
-.euphonia-top.is-builder :is(.map-reset, .map-contents-open, .map-plenum-toggle) { display: none; }
+.euphonia-top.is-builder :is(.map-reset, .map-contents-open, .map-plenum-toggle, .map-sound) { display: none; }
 
 /* The ribbons: capitals between two rules, in the theme's paper, across the
    window and fading at its edges, the words drifting left along the top and
@@ -329,8 +329,9 @@ body { background: var(--ground); font-family: var(--type); padding-inline: env(
 /* The globe's own canvas and the mount behind it (euphonia.gl.js), under the
    canvas that keeps the pointer. */
 .map-disc canvas.map-layer { position: absolute; inset: 0; pointer-events: none; }
+.map-disc canvas.is-over { cursor: pointer; }
 .map-disc canvas:active { cursor: grabbing; }
-.map-hint { position: absolute; inset: auto 0 1.2rem; z-index: 5; margin: 0 auto; width: max-content; padding: 0.45rem 0.9rem; color: var(--text); background: var(--veil); border: 1px solid var(--frame-edge); pointer-events: none; transition: opacity 0.6s; }
+.map-hint { position: absolute; inset: auto 0 calc(var(--foot) + 0.6rem); z-index: 5; margin: 0 auto; width: max-content; padding: 0.45rem 0.9rem; color: var(--text); background: var(--veil); border: 1px solid var(--frame-edge); pointer-events: none; transition: opacity 0.6s; }
 .map-hint.is-gone { opacity: 0; }
 .map-labels { position: absolute; inset: 0; pointer-events: none; overflow: hidden; }
 .map-region {
@@ -401,9 +402,35 @@ mark.map-mention:focus { outline: 1px solid var(--accent); outline-offset: 1px; 
 /* How to work the globe, out of sight until the globe has the keyboard's
    focus, when it shows over the globe's foot for whoever is at the keys. */
 .map-stage:has(.map-disc:focus-visible) .map-help.visually-hidden {
-  position: absolute; inset: auto var(--gutter) 0.6rem; width: auto; height: auto; overflow: visible; clip-path: none; white-space: normal;
+  position: absolute; inset: auto var(--gutter) calc(var(--foot) + 0.3rem); width: auto; height: auto; overflow: visible; clip-path: none; white-space: normal;
   z-index: 5; max-width: 46rem; margin-inline: auto; padding: 0.6rem 0.9rem; color: var(--text); background: var(--veil); border: 1px solid var(--frame-edge);
 }
+
+/* The line under the globe, in the map's small lettering. The globe fits in
+   the room above it (euphonia.map.js, g.foot), so it never lies on the
+   Wheel's names; on a phone that's room for two lines and a finger. What it
+   says of a road or a realm takes its place, and it goes under the glass. */
+.map-stage { --foot: 1.75rem; }
+.map-foot { position: absolute; inset: auto 0 0; z-index: 4; box-sizing: border-box; height: var(--foot); display: grid; align-items: center; padding-inline: var(--gutter); text-align: center; font-size: 0.8rem; line-height: 1.3; color: var(--text-muted); text-shadow: 0 0 3px var(--ground), 0 0 6px var(--ground); pointer-events: none; transition: opacity 0.3s, visibility 0.3s; }
+.map-foot[hidden] { display: none; }
+.map-foot p { grid-area: 1 / 1; margin: 0; transition: opacity 0.3s, visibility 0.3s; }
+.map-foot.is-away, .map-foot .is-away { opacity: 0; visibility: hidden; }
+.map-foot button { font: inherit; font-weight: 600; color: var(--accent); background: none; border: 0; min-height: var(--foot); padding: 0 0.3rem; cursor: pointer; pointer-events: auto; text-decoration: underline; text-underline-offset: 0.25em; text-shadow: inherit; }
+.map-foot button:hover { color: var(--accent-bright); }
+.map-foot button:focus-visible { outline: 2px solid var(--focus); outline-offset: -2px; }
+.map-said { color: var(--text); }
+/* The realms and roads for the keyboard: shown over the foot, as the globe's
+   help is, while the focus is among them. */
+.map-keys { margin: 0; padding: 0; list-style: none; }
+.map-keys[hidden] { display: none; }
+.map-keys.visually-hidden:focus-within {
+  inset: auto var(--gutter) calc(var(--foot) + 0.3rem); width: auto; height: auto; overflow: visible; clip-path: none; white-space: normal;
+  z-index: 5; display: flex; flex-wrap: wrap; justify-content: center; gap: 0.2rem 0.8rem; max-width: 46rem; margin-inline: auto; padding: 0.4rem 0.9rem; background: var(--veil); border: 1px solid var(--frame-edge);
+}
+.map-keys button { font: inherit; font-size: 0.85rem; min-height: 1.75rem; color: var(--text); background: none; border: 0; border-bottom: 2px solid transparent; padding: 0 0.2rem; cursor: pointer; }
+.map-keys button:focus-visible { outline: 2px solid var(--focus); outline-offset: 1px; }
+.map-keys button[aria-pressed=true] { color: var(--accent-bright); border-bottom-color: var(--signal); }
+@media (max-width: 700px) { .map-stage { --foot: 2.75rem; } }
 
 /* A region's chapter, beside the map: the scenes' panel. On a phone it is a
    sheet over the stage, under a slim strip of the globe, and the page beneath

@@ -360,26 +360,43 @@ export function crossing(S, i, j, dims, ball) {
 // World at its axis's lower end, which no turn moves (the axis stays upright
 // on the page), and each road at the middle of its course. A name whose
 // point is behind the world is hidden with it; one before it says so
-// (`where`). The point is packed x, y, NaN when out of sight.
+// (`where`). The point is packed x, y, NaN when out of sight; `near` is how
+// far toward the reader it lies.
 export function plenumNames(geo, found, rows, frame, reach, ring, filing) {
   const spot = [0, 0, 0], ball = frame.ball ?? 0;
   const seen = (row, p, i) => row[0] * p[i] + row[1] * p[i + 1] + row[2] * p[i + 2] + row[3] * p[i + 3];
   const at = (text, kind, pts, i) => {
-    const x = seen(rows[0], pts, i), y = seen(rows[1], pts, i), where = against(x, y, seen(rows[3], pts, i), ball);
-    if (where === HIDDEN) return { text, kind, where, anchors: Float64Array.of(NaN, NaN) };
+    const x = seen(rows[0], pts, i), y = seen(rows[1], pts, i), near = seen(rows[3], pts, i), where = against(x, y, near, ball);
+    if (where === HIDDEN) return { text, kind, where, near, anchors: Float64Array.of(NaN, NaN) };
     toPage(x, y, frame, reach, ring, spot);
-    return { text, kind, where, anchors: Float64Array.of(spot[0], spot[1]) };
+    return { text, kind, where, near, anchors: Float64Array.of(spot[0], spot[1]) };
   };
   // The Plenum's y runs up the page, so the lower end is the one less far up.
   const low = seen(rows[1], geo.axis, 0) < seen(rows[1], geo.axis, geo.axis.length - 4) ? 0 : geo.axis.length - 4;
   const { cx, cy, k } = frame.view, rx = k * (frame.origin + (frame.rim.x - frame.origin) * ring), ry = k * (frame.origin + (frame.rim.y - frame.origin) * ring);
   const realms = geo.realms.map((r, i) => {
-    const sx = seen(rows[0], r.p, 0), sy = seen(rows[1], r.p, 0), where = against(sx, sy, seen(rows[3], r.p, 0), ball), fx = cx + rx * Math.cos(r.at * RAD), fy = cy - ry * Math.sin(r.at * RAD);
+    const sx = seen(rows[0], r.p, 0), sy = seen(rows[1], r.p, 0), near = seen(rows[3], r.p, 0), where = against(sx, sy, near, ball), fx = cx + rx * Math.cos(r.at * RAD), fy = cy - ry * Math.sin(r.at * RAD);
     toPage(sx, sy, frame, reach, ring, spot);
     const [x, y] = spot;
-    return { text: r.name, kind: 'realm', at: i, where, anchors: where === HIDDEN ? Float64Array.of(NaN, NaN) : Float64Array.of(x + (fx - x) * filing, y + (fy - y) * filing) };
+    return { text: r.name, kind: 'realm', at: i, where, near, anchors: where === HIDDEN ? Float64Array.of(NaN, NaN) : Float64Array.of(x + (fx - x) * filing, y + (fy - y) * filing) };
   });
   return [...realms, at(found.middleWorld, 'middle', geo.axis, low), ...geo.roads.map(r => at(r.name, 'road', r.pts, r.middle))];
+}
+// Where each road leaves the world: the first point of its way in that lies
+// as deep as the Earth Ends' layer, `endsAt` (endsDepth), or its last. Its
+// name stands just beyond the mark drawn there, `mark` its radius on the page
+// (END_MARK in CSS pixels).
+export const END_MARK = 3;
+export const endsDepth = ({ nearest, layers }, geo, frame, reach, ring) => depthOf(nearest, frame.ball, reach, ring) * (layers.find(L => geo.roads.some(r => L.planes.includes(r.earthEnd)))?.share ?? 0);
+export function earthEnds(geo, rows, frame, reach, ring, endsAt, mark) {
+  const spot = [0, 0, 0];
+  const seen = (row, p, i) => row[0] * p[i] + row[1] * p[i + 1] + row[2] * p[i + 2] + row[3] * p[i + 3];
+  return geo.roads.map(r => {
+    const p = r.inward, last = p.length - 4;
+    let i = -4;
+    do { i += 4; toPage(seen(rows[0], p, i), seen(rows[1], p, i), frame, reach, ring, spot); } while (i < last && spot[2] < endsAt);
+    return { text: r.earthEnd, kind: 'end', road: r, from: i / 4, mark, where: BEFORE, near: seen(rows[3], p, i), anchors: Float64Array.of(spot[0], spot[1]) };
+  });
 }
 // Each boundary layer in the colour of what it is, by its palette name: the
 // Echoes the page's own paper, the Ethereal the sea's grey-blue waterline,
@@ -389,42 +406,53 @@ export const LAYER_COLOUR = { 'The Echoes': 'paper', 'The Border Ethereal': 'wat
 
 // ---- Names ----
 // Each name is set by its point, never searched for: it stands out from the
-// world through that point, clear of it by a gap, as the earth ends' names
-// do, so as the Plenum turns every name rides its point and none steps from
-// place to place. One beside the world keeps clear of the mount, standing
-// farther out where its point is close in (a leader joins them, euphonia.
-// plenum.ambient.js); one before the world stands by its point over it. Each
-// is held inside the window, and where that brings it in over the mount (a
-// long name on a narrow phone) it fades as it goes, gone two gaps in. Where
-// names meet, the later fades by how much of it the earlier cover, in the
-// order they come (the realms, the Middle World, the roads): a name a quarter
-// covered (NAME_FADE) is gone. Nothing moves to make room, so nothing jumps.
+// world through that point, clear of it by a gap, so as the Plenum turns
+// every name rides its point and none steps from place to place. One beside
+// the world keeps clear of the mount, standing farther out where its point is
+// close in (a leader joins them, euphonia.plenum.ambient.js); one before the
+// world, and a road's earth end, stands by its point. Each is held inside the
+// window, and where that brings it in over the mount (a long name on a narrow
+// phone) it fades as it goes, gone two gaps in; so does one whose point has
+// itself left the window, under the glass. Where names meet, the farther from
+// the reader fades by how much of it the nearer cover: a name a quarter
+// covered (NAME_FADE) is gone. The map's own names (`taken`, their boxes) are
+// nearer than any. Nothing moves to make room, so nothing jumps. A name marked
+// `always` gives way to none.
 //
 // `frame`: the window (w, h), the globe's centre and the radius names beside
 // the world keep clear of (the mount's outer edge and a gap), the gap, and
 // how far names keep in from the window's edge. Gaps in rem. `size(name)` is
-// its width and height. Returns each name in sight, its box and how strongly
-// it's drawn.
+// its width and height. Returns each name in sight, nearest first, its box
+// and how strongly it's drawn.
 export const NAME_GAP = 0.3, NAME_FADE = 0.25;
 const NAME_EDGE = 0.25;
 export const nameFrame = (w, h, view, rem, dpr) => ({ w, h, cx: view.cx, cy: view.cy, clear: view.k * MERIDIAN.outer + NAME_GAP * rem * dpr, gap: NAME_GAP * rem * dpr, edge: NAME_EDGE * rem * dpr });
 const between = (v, lo, hi) => Math.max(lo, Math.min(hi, v));
-export function setNames(names, frame, size) {
-  const { w: W, h: H, cx, cy, clear, gap, edge } = frame, out = [];
-  for (const n of names) {
+// How strongly a name is drawn under others' boxes, its own given whole or, for
+// one set aslant, letter by letter. Another covers as much as it can still be
+// read: wholly from half strength up.
+export function uncovered(boxes, others) {
+  let covered = 0, area = 0;
+  for (const box of boxes) {
+    area += (box.r - box.l) * (box.b - box.t);
+    for (const { box: o, alpha } of others) covered += Math.min(1, 2 * alpha) * Math.max(0, Math.min(box.r, o.r) - Math.max(box.l, o.l)) * Math.max(0, Math.min(box.b, o.b) - Math.max(box.t, o.t));
+  }
+  return Math.max(0, 1 - covered / area / NAME_FADE);
+}
+const nearest = (a, b) => Boolean(b.always) - Boolean(a.always) || b.near - a.near;
+export function setNames(names, frame, size, taken = []) {
+  const { w: W, h: H, cx, cy, clear, gap, edge } = frame, out = [], over = taken.map(box => ({ box, alpha: 1 }));
+  for (const n of names.filter(n => !Number.isNaN(n.anchors[0])).sort(nearest)) {
     const [ax, ay] = n.anchors;
-    if (Number.isNaN(ax)) continue;
     // Along a unit u, a box w × h reaches (w|ux| + h|uy|) / 2 from its centre.
     const { w, h } = size(n), d = Math.hypot(ax - cx, ay - cy) || 1, ux = (ax - cx) / d, uy = (ay - cy) / d;
-    const far = (n.where === BEFORE ? gap : Math.max(gap, clear - d)) + (w * Math.abs(ux) + h * Math.abs(uy)) / 2;
+    const far = (n.where === BEFORE ? gap + (n.mark ?? 0) : Math.max(gap, clear - d)) + (w * Math.abs(ux) + h * Math.abs(uy)) / 2;
     const x = between(ax + ux * far, edge + w / 2, W - edge - w / 2), y = between(ay + uy * far, edge + h / 2, H - edge - h / 2);
     const box = { l: x - w / 2, t: y - h / 2, r: x + w / 2, b: y + h / 2, ax, ay };
     const under = n.where === BEFORE ? 0 : clear - Math.hypot(between(cx, box.l, box.r) - cx, between(cy, box.t, box.b) - cy);
-    let covered = 0;
-    // An earlier name covers as much as it can still be read: wholly from
-    // half strength up.
-    for (const o of out) covered += Math.min(1, 2 * o.alpha) * Math.max(0, Math.min(box.r, o.box.r) - Math.max(box.l, o.box.l)) * Math.max(0, Math.min(box.b, o.box.b) - Math.max(box.t, o.box.t));
-    out.push({ ...n, box, alpha: Math.max(0, Math.min(1 - covered / (w * h) / NAME_FADE, 1 - under / (2 * gap))) });
+    const gone = Math.max(under, -ax, ax - W, -ay, ay - H), seen = between(1 - gone / (2 * gap), 0, 1);
+    const set = { ...n, box, alpha: n.always ? seen : Math.min(seen, uncovered([box], over)) };
+    out.push(set); over.push(set);
   }
   return out;
 }

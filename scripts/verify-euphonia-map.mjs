@@ -791,20 +791,21 @@ function plenumShape({ wheelData, found, geo, reach, ball }, fail) {
 // at the Wheel's window sizes, as it turns with the globe (every meridian,
 // eyes from pole to pole) and in its own hidden plane. Each name is set by
 // its point and rides it (euphonia.plenum.js, setNames), the Middle World's
-// below the world: none leaves the
+// below the world, and the roads' earth ends just beyond their marks: none leaves the
 // window, none beside the world runs legibly (at half strength or more)
-// under the mount, and where two meet, the later fades, so no two are ever
+// under the mount, and where two meet, the farther fades, so no two are ever
 // both legible over each other. A turning shape sometimes brings two names into line, and
 // then one fades: how many at once, and in how many frames, is reported.
 // On the world's face, no two names' glyphs within a line, on the sphere, so
 // no turn can bring them together.
 function plenumNames({ found, geo, reach, ball }, sizes, fail) {
   const P = plenumMath, LEGIBLE = 0.5;
-  const remOf = kind => (kind === 'road' ? WHEEL_SMALL_REM : WHEEL_REALM_REM), NAME_W = (t, kind) => t.length * NAME_EM * remOf(kind) * REM;
+  const remOf = kind => (kind === 'road' || kind === 'end' ? WHEEL_SMALL_REM : WHEEL_REALM_REM), NAME_W = (t, kind) => t.length * NAME_EM * remOf(kind) * REM;
   let plenumFrames = 0, unsighted = 0, faceLettered = 0, fadedMost = 0, fadedFrames = 0, uprightWorst = 0, centreWorst = 0;
   for (const [W, H] of sizes) for (const dpr of [1, 2]) {
     const m = REALM_REACH_REM * REM, f = P.PLENUM_GLOBE * Math.min(W - 2 * m, H - 2 * m) / (2 * mounting.MERIDIAN.outer);
     const view = { cx: W / 2 * dpr, cy: H / 2 * dpr, k: f * dpr }, frame = { view, rim: { x: (W / 2 - m) / f, y: (H / 2 - m) / f }, origin: mounting.MERIDIAN.outer, ball };
+    const endsAt = P.endsDepth(P.layersOf(geo, found), geo, frame, reach, WHEEL_REALMS);
     // Every turn of the globe at one density; the second repeats its
     // geometry, so it takes the home view.
     for (const lon of dpr === 1 ? MERIDIANS : [0]) for (const lat0 of dpr === 1 ? EYES_SEEN : [mounting.EYE]) {
@@ -813,7 +814,7 @@ function plenumNames({ found, geo, reach, ball }, sizes, fail) {
         for (let a = 0; a < geo.axis.length; a += 4) uprightWorst = Math.max(uprightWorst, Math.abs(P.dot(rows[0], geo.axis.subarray(a, a + 4))) / reach);
         const mid = k => geo.realms.reduce((s, r) => s + P.dot(rows[k], r.p), 0) / geo.realms.length;
         centreWorst = Math.max(centreWorst, Math.hypot(mid(0), mid(1)) / reach);
-        const names = P.plenumNames(geo, found, rows, frame, reach, WHEEL_REALMS, 0);
+        const names = [...P.plenumNames(geo, found, rows, frame, reach, WHEEL_REALMS, 0), ...P.earthEnds(geo, rows, frame, reach, WHEEL_REALMS, endsAt, P.END_MARK * dpr)];
         const got = P.setNames(names, P.nameFrame(W * dpr, H * dpr, view, REM, dpr), n => ({ w: NAME_W(n.text, n.kind) * dpr, h: remOf(n.kind) * REM * dpr * NAME_LINE }));
         plenumFrames++;
         const where = `the Plenum at ${W}x${H}, the globe facing ${lon}°, ${lat0}°, turned ${(own / RAD).toFixed(0)}°`;
@@ -828,7 +829,7 @@ function plenumNames({ found, geo, reach, ball }, sizes, fail) {
           const { l, r, t, b } = n.box, near = Math.hypot(Math.max(l, Math.min(view.cx, r)) - view.cx, Math.max(t, Math.min(view.cy, b)) - view.cy);
           if (l < 0 || r > W * dpr || t < 0 || b > H * dpr) fail(`${where}: ${n.text} leaves the window`);
           if (near < mounting.MERIDIAN.outer * view.k && n.where !== P.BEFORE && n.alpha >= LEGIBLE) fail(`${where}: ${n.text} runs legibly under the mount`);
-          // The later of two fades by the share of it the earlier covers.
+          // The farther of two, set later, fades by the share of it the nearer covers.
           for (const o of got.slice(j + 1)) if (n.alpha >= LEGIBLE && o.alpha >= LEGIBLE && l < o.box.r && o.box.l < r && t < o.box.b && o.box.t < b) {
             const share = (Math.min(r, o.box.r) - Math.max(l, o.box.l)) * (Math.min(b, o.box.b) - Math.max(t, o.box.t)) / ((o.box.r - o.box.l) * (o.box.b - o.box.t));
             if (share > P.NAME_FADE / 2) fail(`${where}: ${n.text} and ${o.text} are both legible over each other`);

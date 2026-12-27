@@ -10,12 +10,15 @@ import roseData from './euphonia.roses.json';
 import { orthoLocal, orthoUnproject, subsolar, onLand } from './euphonia.projection.js';
 import { globeWorld, projectionFor, faces } from './euphonia.globe.js';
 import { solarParams, solarEvents } from './euphonia.sun.js';
-import { fromScreen, palette, drawWheel, drawFills, drawLines, drawMarks, drawMount, maxZoom } from './euphonia.draw.js';
+import { fromScreen, palette, drawWheel, wheelGeometry, drawFills, drawLines, drawMarks, drawMount, maxZoom } from './euphonia.draw.js';
 import { viewOf, covers, EXTENT, EYE, clampEye } from './euphonia.mount.js';
 import { moonAt } from './euphonia.moon.js';
 import { createAmbient, REALM_REACH_REM } from './euphonia.ambient.js';
 import { createPlenum, SETTLE_MS } from './euphonia.plenum.ambient.js';
 import { PLENUM_GLOBE, FLAT_STAGES } from './euphonia.plenum.js';
+import { createSound } from './euphonia.sound.js';
+import { REALMS } from './euphonia.tones.js';
+import { TURN, ROADS } from './euphonia.lines.js';
 import { lastSeen } from './euphonia.seer.js';
 import { THEMES } from './euphonia.themes.js';
 import { currentTheme, setTheme } from './euphonia.theme.js';
@@ -62,6 +65,9 @@ const REGION_FIT = 0.8;
 // A press that moves less than this, in CSS pixels, before it lifts is a tap,
 // not a drag: a finger's or a hand's jitter.
 const TAP_SLOP = 4;
+// How near a realm's place on the Wheel a pointer finds it, in rem: a finger's
+// width across.
+const REALM_REACH = 1.375;
 // The Earth's mean radius in kilometres (IUGG), for distances to places.
 const EARTH_KM = 6371;
 // The tropics' and polar circles' names sit this many degrees of longitude
@@ -159,7 +165,7 @@ export async function initMap(stage) {
     mountBack: document.createElement('canvas'), mountFront: document.createElement('canvas'),
     labels: cell.querySelector('.map-labels'),
     tip: Object.assign(document.createElement('span'), { className: 'map-place', hidden: true }),
-    ...home(), width: 0, height: 0, cssWidth: 0, cssHeight: 0, cover: 0, dpr: 1, baseKey: '', step: 1,
+    ...home(), width: 0, height: 0, cssWidth: 0, cssHeight: 0, cover: 0, foot: 0, dpr: 1, baseKey: '', step: 1,
   };
 
   // The moment's readouts, on the panel's This moment page, kept up to date
@@ -234,6 +240,84 @@ export async function initMap(stage) {
     onFlat: flat => { g.step = PLENUM_GLOBE + (1 - PLENUM_GLOBE) * smoothstep(Math.min(1, flat)); if (g.cssWidth) { placeRim(); clampZoom(); } redraw(); },
     rendering: () => frame !== 0,
   });
+
+  // The line under the globe (euphonia.lines.js), which turns the Wheel to
+  // the Plenum and back as the bar's button does, and which a road held or a
+  // realm sounding stands its own line in place of. It goes when the reader
+  // zooms in, and keeps its room, so the globe doesn't jump.
+  const foot = cell.parentElement.querySelector('.map-foot'), line = foot.querySelector('.map-line'), said = foot.querySelector('.map-said');
+  const [lineSays, lineTurn] = line.children;
+  let inPlenum = false, heldRoad = null, sounding = null;
+  function say(text = '') {
+    said.replaceChildren(...text.split('*').map((part, i) => (i % 2 ? Object.assign(document.createElement('em'), { textContent: part }) : part)));
+    line.classList.toggle('is-away', Boolean(text));
+  }
+  // What the line says now: the realm sounding, or the road held, or its own.
+  const speak = () => {
+    const realm = sounding && REALMS.find(r => r.name === sounding);
+    say(realm ? `${realm.name}. ${inPlenum ? realm.deep : realm.say}` : ROADS[heldRoad]);
+  };
+  // The realms and the roads for the keyboard and a screen reader: lists out
+  // of sight until the focus is in them, when they stand over the globe's
+  // foot. The pointer finds the same things where they're drawn (cosmosAt).
+  function keys(names, className, label, press) {
+    const list = Object.assign(document.createElement('ul'), { className: `map-keys visually-hidden ${className}` });
+    list.setAttribute('aria-label', label);
+    const buttons = new Map(names.map(name => {
+      const li = document.createElement('li'), b = Object.assign(document.createElement('button'), { type: 'button', textContent: name });
+      b.addEventListener('click', () => press(name));
+      li.append(b); list.append(li);
+      return [name, b];
+    }));
+    foot.before(list);
+    return { list, buttons };
+  }
+  const soundButton = document.querySelector('.map-sound'), plenumToggle = document.querySelector('.map-plenum-toggle');
+  const sounds = createSound({
+    button: soundButton, stage,
+    onSound: voice => { sounding = voice?.name ?? null; plenum.sound(voice?.plenum ? voice : null); speak(); },
+  });
+  // A realm rings its chime on the Wheel and its wave in the Plenum.
+  function sound(name) { holdRoad(null); sounds.play(name, inPlenum); }
+  keys(plenum.describe().realms, 'map-realms', 'The realms: hear one', sound);
+  // A road held, by its name; the same one again, or none, lets it go.
+  const roads = keys(plenum.describe().roads.map(r => r.name), 'map-roads', 'The roads: light one', holdRoad);
+  let pointed = null;
+  const lightRoad = () => plenum.light(heldRoad ?? pointed);
+  function holdRoad(name) {
+    if (name && sounding) sounds.hush();
+    heldRoad = name && name !== heldRoad ? name : null;
+    for (const [road, b] of roads.buttons) b.setAttribute('aria-pressed', String(road === heldRoad));
+    lightRoad(); speak();
+  }
+  // A road pointed at, or focused, lights unless another is held.
+  function point(name) { if (pointed !== (name ?? null)) { pointed = name ?? null; lightRoad(); } }
+  for (const [name, b] of roads.buttons) { b.addEventListener('focus', () => point(name)); b.addEventListener('blur', () => point(null)); }
+  roads.list.addEventListener('keydown', e => { if (e.key === 'Escape') holdRoad(null); });
+  // What of the cosmos about the globe stands at (x, y): a realm or a road in
+  // the Plenum; on the Wheel, while it's whole, a realm, by its name or its
+  // place.
+  function cosmosAt(x, y) {
+    if (inPlenum) return plenum.at(x, y);
+    if (g.step !== 1 || !g.realmNames || recede() < 1) return null;
+    const px = x * g.dpr, py = y * g.dpr, near = REALM_REACH * g.rem * g.dpr;
+    for (const [realm, { box: b }] of g.realmNames) if (px >= b.l && px <= b.r && py >= b.t && py <= b.b) return { realm: realm.name };
+    const [ax, ay] = anchor(), f = fit(), geo = wheelGeometry({ cx: ax * g.dpr, cy: ay * g.dpr, k: f * g.dpr }, g.rim);
+    const at = wheel.realms.find(r => { if (r.at === 'centre') return false; const [rx, ry] = geo.point(geo.realmT, r.at); return Math.hypot(rx - px, ry - py) <= near; });
+    return at ? { realm: at.name } : null;
+  }
+  // Turned to one or the other: its line, its roads to reach by keyboard, and
+  // its sounds made ready. The turn itself is silent.
+  function showing(on) {
+    if (on !== inPlenum) { sounds.hush(); if (heldRoad) holdRoad(null); point(null); }
+    inPlenum = on;
+    const { says, turn } = TURN[on ? 'plenum' : 'wheel'];
+    lineSays.textContent = says; lineTurn.textContent = turn;
+    roads.list.hidden = !on;
+    sounds.ahead(on);
+  }
+  lineTurn.addEventListener('click', () => plenumToggle.click());
+  foot.hidden = false;
 
   // The labels: one button per region, at its places' mean while the globe
   // faces it.
@@ -596,8 +680,10 @@ export async function initMap(stage) {
   // globe's centre sits at `anchor`; zoomed, the mount is magnified about the
   // point `focus` (in globe radii from there), as under a glass.
   // On a phone the open panel is a sheet over the stage's foot (g.cover, its
-  // height there); the globe fits and centres in what is left above it.
-  const freeHeight = () => g.cssHeight - g.cover;
+  // height there); the globe fits and centres in what is left above it, or
+  // above the line under the globe (g.foot, the room it takes), which the
+  // sheet covers.
+  const freeHeight = () => g.cssHeight - Math.max(g.cover, g.foot);
   // The sheet leaves only a strip of the stage. The globe is sized for the
   // room it had when the sheet left it this share, and the strip is a slice
   // through its middle: fitted whole into the strip, it would be a bead.
@@ -666,7 +752,7 @@ export async function initMap(stage) {
       // its rise. The Plenum clears what it draws again (setFrame).
       for (const c of [plenumCanvas, faceCanvas, foreCanvas]) if (c.width !== v.width || c.height !== v.height) { c.width = v.width; c.height = v.height; }
       const [ax, ay] = anchor(), f = fit();
-      plenum.setFrame({ view: { cx: ax * scale, cy: ay * scale, k: f * scale }, rim: g.rim, dpr: scale, rem: g.rem, font, smallCaps: currentTheme().smallCaps });
+      plenum.setFrame({ view: { cx: ax * scale, cy: ay * scale, k: f * scale }, rim: g.rim, dpr: scale, rem: g.rem, foot: g.foot, font, smallCaps: currentTheme().smallCaps });
       g.plenumKey = `${framing}|${scale}`;
     }
     if (framing !== g.wheelKey && g.step === 1) {
@@ -675,14 +761,10 @@ export async function initMap(stage) {
       if (g.wheel.width !== g.width || g.wheel.height !== g.height) { g.wheel.width = ambientCanvas.width = g.width; g.wheel.height = ambientCanvas.height = g.height; }
       else g.wheel.getContext('2d').clearRect(0, 0, g.width, g.height);
       const [ax, ay] = anchor(), f = fit(), framed = { cx: ax * g.dpr, cy: ay * g.dpr, k: f * g.dpr };
-      drawWheel(g.wheel.getContext('2d'), framed, wheel.realms, g.rim, colors, g.dpr, font, g.rem, currentTheme().smallCaps);
+      g.realmNames = drawWheel(g.wheel.getContext('2d'), framed, wheel.realms, g.rim, colors, g.dpr, font, g.rem, currentTheme().smallCaps);
       ambient.setFrame({ view: framed, rim: g.rim, dpr: g.dpr, rem: g.rem, wheel: g.wheel });
       g.wheelKey = framing;
     }
-    // The Plenum turns and zooms with the globe, set on the earth at the
-    // theme's home.
-    const cv = cssView(), at = home();
-    plenum.setGlobe({ cx: cv.cx * scale, cy: cv.cy * scale, k: cv.k * scale, lon0: g.lon0, lat0: g.eye, homeLon: at.lon0, homeLat: at.eye });
     // Keyed on where the globe is drawn, its centre and scale, so whatever
     // moves it (a phone's sheet rising or settling among them) redraws it.
     const key = `${turn}|${v.cx}|${v.cy}|${v.k}|${v.width}x${v.height}`, based = key !== g.baseKey;
@@ -705,6 +787,11 @@ export async function initMap(stage) {
     // drawn and the theme, so its two passes are drawn into layers of their
     // own and kept until one of those changes; a turn of the globe reuses them.
     const shown = recede();
+    // The Plenum turns and zooms with the globe, set on the earth at the
+    // theme's home. It's there however close the glass comes, so it doesn't
+    // recede with the mount: it only thins before the world.
+    const cv = cssView(), at = home();
+    plenum.setGlobe({ cx: cv.cx * scale, cy: cv.cy * scale, k: cv.k * scale, lon0: g.lon0, lat0: g.eye, homeLon: at.lon0, homeLat: at.eye, whole: shown });
     const mountKey = `${g.eye}|${v.cx}|${v.cy}|${v.k}|${v.width}x${v.height}|${g.typeSet}|${currentTheme().id}`;
     const layers = globe ? [[backCanvas, 'back'], [canvas, 'front']] : [[g.mountBack, 'back'], [g.mountFront, 'front']];
     if (shown && mountKey !== g.mountKey) {
@@ -736,7 +823,7 @@ export async function initMap(stage) {
     placeLabels();
     reset.hidden = atHome();
     ambient.fade(shown * Math.max(0, plenum.flat - (FLAT_STAGES - 1)));
-    plenum.fade(shown);
+    foot.classList.toggle('is-away', g.zoom !== 1);
     // Still means no turn for SETTLE_MS after the last frame's end, however
     // long that frame took.
     if (based && scale === g.dpr) slow = performance.now() - begun > FRAME_MS;
@@ -801,7 +888,7 @@ export async function initMap(stage) {
     });
     // The book's names, and they too give way while the Plenum letters the
     // whole world's face (as it does once the mount stands whole); under the
-    // glass the Plenum recedes and they come back.
+    // glass they come back, and the Plenum's give way to them.
     const faceLettered = plenum.flat < 1 && recede() === 1;
     lettered.forEach(({ at: p, region: r, sea }, k) => {
       if (!r || faceLettered || g.zoom < regionZoom(r) || !faces(v, p)) { g.bookNames[k].hidden = true; return; }
@@ -812,6 +899,7 @@ export async function initMap(stage) {
       boxes.push({ bookName: k, x: x + side * w / 2, y, ...g.bookNameSizes[k], claim: -2, was: !g.bookNames[k].hidden });
     });
     place(boxes, open);
+    plenum.setTaken(boxes.filter(b => b.shown).map(({ x, y, ink, em }) => ({ l: x - ink / 2, t: y - em / 2, r: x + ink / 2, b: y + em / 2 })));
     for (const { k, circle, bookName, x, y, shown, over } of boxes) {
       const b = bookName !== undefined ? g.bookNames[bookName] : circle === undefined ? g.buttons[k] : g.circleNames[circle];
       b.hidden = !shown;
@@ -934,6 +1022,7 @@ export async function initMap(stage) {
     g.rem = rem;
     g.margin = REALM_REACH_REM * rem;
     g.cover = sheetCover();
+    g.foot = foot.offsetHeight;
     placeRim();
     // A name's box, and its letters' own extent: its text's width and an em.
     const measure = b => { b.hidden = false; const cs = getComputedStyle(b); return { w: b.offsetWidth, h: b.offsetHeight, ink: b.offsetWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight), em: parseFloat(cs.fontSize) }; };
@@ -1206,7 +1295,9 @@ export async function initMap(stage) {
   g.canvas.addEventListener('pointermove', e => {
     const last = pointers.get(e.pointerId);
     if (!last) {
-      const at = pointAt(e.offsetX, e.offsetY), hit = at && placeAt(at);
+      const what = cosmosAt(e.offsetX, e.offsetY), at = what ? null : pointAt(e.offsetX, e.offsetY), hit = at && placeAt(at);
+      g.canvas.classList.toggle('is-over', Boolean(what));
+      point(what?.road);
       hover(hit?.region ?? null, hit?.place ?? null);
       hold(hit ? null : at);
       return;
@@ -1228,11 +1319,15 @@ export async function initMap(stage) {
       pointers.set(e.pointerId, next);
     }
   });
-  // A single press that barely moved picks the place under it.
+  // A single press that barely moved sounds the realm, holds the road or picks
+  // the place under it; on any but the road held, that road is let go.
   const lift = e => {
     const tap = pointers.size === 1 && pointers.has(e.pointerId) && travel < TAP_SLOP && e.type === 'pointerup';
     pointers.delete(e.pointerId); pinch = 0; grip = null;
-    const at = tap && pointAt(e.offsetX, e.offsetY);
+    if (!tap) return;
+    const what = cosmosAt(e.offsetX, e.offsetY), at = what ? null : pointAt(e.offsetX, e.offsetY);
+    if (what) learned();
+    if (what?.realm) sound(what.realm); else holdRoad(what?.road);
     if (at) pickPoint(at);
   };
   // A finger that lands on the globe turns it every way, up and down too; one
@@ -1246,7 +1341,7 @@ export async function initMap(stage) {
     const onGlobe = t => t.target === g.canvas && pointAt(t.clientX - r.left, t.clientY - r.top);
     if (e.cancelable && [...e.changedTouches].some(onGlobe)) e.preventDefault();
   }, { passive: false });
-  g.canvas.addEventListener('pointerleave', () => { if (!pointers.size) { hover(null); hold(null); } });
+  g.canvas.addEventListener('pointerleave', () => { if (!pointers.size) { hover(null); hold(null); point(null); } });
   g.canvas.addEventListener('pointerup', lift);
   g.canvas.addEventListener('pointercancel', lift);
   // The wheel zooms wherever it is over the globe, a region's name included.
@@ -1335,7 +1430,7 @@ export async function initMap(stage) {
   // built, or the person last drawn in the Reading), whose own road it
   // marks. The bar's button says which shows, for everyone; the page opens
   // on whichever was showing, without the turn.
-  const plenumToggle = document.querySelector('.map-plenum-toggle'), plenumAbout = stage.querySelector('#map-plenum-about');
+  const plenumAbout = stage.querySelector('#map-plenum-about');
   const about = plenum.describe(), listed = items => (items.length > 1 ? `${items.slice(0, -1).join(', ')} and ${items.at(-1)}` : items[0]);
   const plenumText = `Behind the globe, the Plenum as a Revelator sees it, with the Wheel's realms on it and the world as its axis. On the world's surface lie ${listed(about.layers.map(g => `${g.name} (${listed(g.planes)})`))}. The Revelator's roads leave the world at their earth ends: ${listed(about.roads.map(r => `${r.name} from ${r.earthEnd}, by ${r.inner}`))}.`;
   const choice = () => { try { return sessionStorage.getItem(PLENUM_CHOICE); } catch { return null; } };
@@ -1352,6 +1447,7 @@ export async function initMap(stage) {
     plenum.setOwn(revelator ? seen : null);
     plenumAbout.textContent = on ? [plenumText, revelator && ownWords(seen)].filter(Boolean).join(' ') : '';
     plenum.show(on, { instant });
+    showing(on);
   }
   plenumToggle.addEventListener('click', () => {
     const on = plenumToggle.getAttribute('aria-pressed') !== 'true';
@@ -1360,7 +1456,7 @@ export async function initMap(stage) {
   });
   document.addEventListener('euphonia:seer', e => seer(e.detail));
   seer(lastSeen(), true);
-  plenumToggle.hidden = false;
+  plenumToggle.hidden = soundButton.hidden = false;
   moonLine.hidden = false;
   datesTable.hidden = false;
   tideLine.hidden = false;
