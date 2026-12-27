@@ -1,9 +1,9 @@
 {
  "provenance": {
   "source": "Euphonia.md",
-  "sha256": "ec399047120760f4d57dac8267c8eb04920c75cc89b97fe23e5986cc2c602b4b",
-  "tag": "release-2026-12-27",
-  "commit": "a044341b02b98ee85f1a40e26672878ce996af70",
+  "sha256": "fb463ec77cae19ec4a8f13da5b52644cc2262d8735025659161933065d35fbb0",
+  "tag": "release-2026-12-27b",
+  "commit": "2b3ec0da4a848792d12b1d9ebc398a8c8f5ec7ba",
   "exporter": "class-kit/site_export.py",
   "exporter_version": 52,
   "rules": {
@@ -421,7 +421,7 @@
      },
      {
       "label": "Keep your name",
-      "said": "you kept your name, and said no politely",
+      "said": "you kept your name from the Hidden, and said no politely",
       "cost": "The gift goes to someone else, and you'll never know what it was",
       "weights": {
        "faith": 2,
@@ -493,7 +493,7 @@
      },
      {
       "label": "Be aboard by the tide",
-      "said": "you were aboard with your books when the tide turned",
+      "said": "you left Nagasaki with your books on the morning tide",
       "cost": "You'll wonder all your life what you'd have seen",
       "weights": {
        "road": 2,
@@ -508,7 +508,7 @@
     "options": [
      {
       "label": "Speak for her in court",
-      "said": "you stood up in court and spoke for her",
+      "said": "you stood up in court and spoke for an accused cunning woman",
       "cost": "If the court won't hear it, your name is the next on its list",
       "weights": {
        "justice": 2,
@@ -517,7 +517,7 @@
      },
      {
       "label": "Get her out tonight",
-      "said": "you got her out of the cell by night",
+      "said": "you got a cunning woman out of her cell by night",
       "cost": "She lives as an outlaw, and the valley knows who helped her",
       "weights": {
        "cunning": 2,
@@ -532,7 +532,7 @@
     "options": [
      {
       "label": "Go below for the books",
-      "said": "you went below for the books",
+      "said": "you went below on a burning ship for the books",
       "cost": "Your knight fights on without you",
       "weights": {
        "lore": 2,
@@ -580,7 +580,7 @@
     "options": [
      {
       "label": "Tell the market",
-      "said": "you told the market what the buyer's gold was",
+      "said": "you told the whole market that the buyer's gold was leaves",
       "cost": "The Hidden don't forget who spoiled their market",
       "weights": {
        "truth": 2,
@@ -589,7 +589,7 @@
      },
      {
       "label": "Follow him home",
-      "said": "you followed the buyer home to see where he went",
+      "said": "you followed one of the Hidden home to see where he went",
       "cost": "You come back with what you saw, and something there knows your face",
       "weights": {
        "hidden": 2,
@@ -604,7 +604,7 @@
     "options": [
      {
       "label": "Sail with him and teach it",
-      "said": "you sailed away to teach how the stones were raised",
+      "said": "you sailed away to teach how Nan Madol was raised",
       "cost": "You leave Pohnpei, and what you teach is out in the world for good",
       "weights": {
        "craft": 2,
@@ -613,7 +613,7 @@
      },
      {
       "label": "Keep the stones' secret",
-      "said": "you kept the stones' secret",
+      "said": "you kept the secret of Nan Madol's stones",
       "cost": "The fortune sails on, to ask someone who might tell",
       "weights": {
        "faith": 2,

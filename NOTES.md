@@ -4695,3 +4695,11 @@ The rooftop still draws at 60 fps, a scene every half second: a median of 16.7 m
 - **"What is Euphonia?" isn't said twice** on the Welcome page, and the page's colors are spelled as the rest of the site spells.
 
 The globe still draws at 60 fps, turning by itself, dragged, and with a page opening and closing over it: a median of 16.7 ms and a p95 of 16.8 or less in Chrome, at 1440x900 at 2x and 390x844 at 3x. In Firefox a page opens and closes over it with the p95 it had before, 16.7.
+
+### 7.21.1 — Euphonia 0.6.2
+
+**Euphonia 0.6.2 (release-2026-12-27b).** One new feature, and a picture for every region.
+- **Think for Two,** the Counsellor's at 7th level: take the Help action and tell one friend "Now," "Behind you" or "Think." It's in the builder, and on the 26 sheets here of Counsellors who have it.
+- **The World opens each of its nine regions with its picture,** the Reading's own engravings in the book's colors.
+- **The books are a third the size,** 51 MB for all nine where they were 145, and a screen reader can follow their headings again. Putting the pages of each book together had dropped the tags that let it.
+- **Nine answers in the Reading** say what they were about when the card says them back: "you kept your name from the Hidden," where it had been "you kept your name."
