@@ -4703,3 +4703,21 @@ The globe still draws at 60 fps, turning by itself, dragged, and with a page ope
 - **The World opens each of its nine regions with its picture,** the Reading's own engravings in the book's colors.
 - **The books are a third the size,** 51 MB for all nine where they were 145, and a screen reader can follow their headings again. Putting the pages of each book together had dropped the tags that let it.
 - **Nine answers in the Reading** say what they were about when the card says them back: "you kept your name from the Hidden," where it had been "you kept your name."
+
+### 7.22.0 — It's wrong
+
+**A line under the Wheel takes it apart.** "This is the map everyone knows. It's wrong." The last two words are a button, and the Plenum had been one small word in the menu. While it shows, the line reads "This is what's really there. Put the Wheel back."
+
+**The six roads light.** Point at one and the rest dim; tap or click and it stays lit, with a line about it under the globe. They're a list of buttons too, for a keyboard or a screen reader.
+
+**Every realm has a sound,** made in the browser as it plays, with its wave drawn at the realm's own point. Sound turns them off.
+
+**The Plenum stays under the glass.** Zooming in had faded it with the Wheel. Now it keeps its strength behind and beside the world, and thins to a fifth in front of it, so the map stays readable.
+
+**No two of its names print over each other:** the roads' earth ends go by the same rule as the realms, and the nearer name stays. The near planes are lettered along their own rings, once a ring has room for a line of type, and a covered name waits for a clear place instead of blinking.
+
+**It moves on an iPhone.** Dragged, the Plenum had run at about 21 fps there, and nothing here had timed one: Safari paints a long 2D path on one thread, and the surface is some 27,000 points. The GPU draws it now, within half a level in 255 of the same picture. On the same phone each second of dragging now has a median of 17 to 20 ms, where it was 47 to 52.
+- **A drag asks less of any phone.** Which side of each coast to fill was a tenth of a drag's work, and is 1.4% of it.
+- **`scripts/phone-frames.mjs` times a real phone** against the built site.
+
+In Chrome and Firefox it holds 60 fps turning, zoomed, with a road held and a realm sounding: a median of 16.7 ms or less and a p95 of 17.0 or less, at 1440x900 at 2x and 390x844 at 3x.
