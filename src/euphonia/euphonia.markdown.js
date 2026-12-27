@@ -1,5 +1,6 @@
 // The exported text keeps the master's inline markdown, so the page and the
-// builder set what the book prints: **bold**, *italic*, and bare https links.
+// builder set what the book prints: **bold**, *italic*, and bare https links;
+// and, for the workshop's entries (scripts/workshop.js), links with words.
 
 const esc = s => s
   .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
@@ -9,13 +10,14 @@ export function inline(md) {
   return esc(md)
     .replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>')
     .replace(/\*(.+?)\*/g, '<em>$1</em>')
-    // A sentence's closing punctuation isn't part of the address.
-    .replace(/https:\/\/[^\s<]*[^\s<.,;:)]/g, url => `<a href="${url}">${url}</a>`);
+    // One pass, so the address inside a link with words isn't linked again. A
+    // sentence's closing punctuation isn't part of a bare address.
+    .replace(/\[([^\]]+)\]\((https:\/\/[^\s)]+)\)|https:\/\/[^\s<]*[^\s<.,;:)]/g, (bare, words, url = bare) => `<a href="${url}">${words ?? bare}</a>`);
 }
 
 // What a reader sees of the same text: the words without the markup.
 export function plain(md) {
-  return md.replace(/\*\*(.+?)\*\*/g, '$1').replace(/\*(.+?)\*/g, '$1');
+  return md.replace(/\*\*(.+?)\*\*/g, '$1').replace(/\*(.+?)\*/g, '$1').replace(/\[([^\]]+)\]\(https:\/\/[^\s)]+\)/g, '$1');
 }
 
 // A chapter's blocks, as the export keeps them: paragraphs, "- " lists nested

@@ -44,6 +44,7 @@ import { SCENES, LINKS, TEXT_EXEMPT } from '../src/scenes/registry.js';
 import { injectLanding } from './landing.js';
 import { getOutboundLinks } from '../src/links.js';
 import { ESSAYS, readEssay } from './essays.js';
+import { workshopPaths } from './workshop.js';
 
 const ORIGIN = 'https://perceptualmechanics.com';
 const AUTHOR = 'Scott Jason Cohen';
@@ -872,6 +873,7 @@ export function prerender(outDir) {
       changefreq: 'monthly',
     })),
     { loc: `${ORIGIN}/euphonia/`, priority: '0.9', changefreq: 'monthly' },
+    ...workshopPaths().map(p => ({ loc: `${ORIGIN}/${p}`, priority: '0.6', changefreq: 'monthly' })),
   ];
   const sitemap = `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">

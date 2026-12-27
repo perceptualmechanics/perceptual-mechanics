@@ -32,7 +32,7 @@ ${legal.orc_notice_status === 'draft' ? `    <p class="draft">A draft${slots ? `
     <p>${inline(legal.independence)}</p>
   </section>`;
   return `<footer class="legal">
-  <p><a href="/">perceptual mechanics</a> · <a href="/text/">All the writing</a></p>
+  <p><a href="/">perceptual mechanics</a> · <a href="/text/">All the writing</a> · <a href="/euphonia/workshop/">From the Workshop</a></p>
   <p class="copyright">${esc(legal.copyright)}</p>
 ${folded ? `  <details class="licence">
   <summary>License</summary>
@@ -148,7 +148,7 @@ function colophon(welcome) {
 // The theme switcher, beside Contents and Pause motion: a labelled list,
 // hidden until the script that runs it does, and a line that says aloud what
 // changed.
-function themePick() {
+export function themePick() {
   return `<label class="theme-pick" hidden>Theme <select id="theme-pick">${THEMES.map(t => `<option value="${t.id}">${esc(t.name)}</option>`).join('')}</select></label><span class="visually-hidden" id="theme-said" aria-live="polite"></span>`;
 }
 
@@ -574,8 +574,8 @@ ${r.sections.map((sec, i) => {
 // the book's repo).
 const PREVIEW = 'euphonia/og.png';
 const PREVIEW_ALT = 'The Euphonia globe, Africa and the Indian Ocean at its centre, in a ring of planes, above the word Euphonia.';
-function preview(html) {
-  const meta = re => html.match(re)?.[1] ?? (() => { throw new Error(`euphonia/index.html has no ${re.source.slice(1, 30)}…, which its link preview reads`); })();
+export function preview(html) {
+  const meta = re => html.match(re)?.[1] ?? (() => { throw new Error(`the page has no ${re.source.slice(1, 30)}…, which its link preview reads`); })();
   const description = meta(/<meta name="description" content="([^"]*)"/), url = meta(/<link rel="canonical" href="([^"]*)"/);
   const [title, site] = meta(/<title>([^<]*)<\/title>/).split(' — ');
   // A PNG names its size in its header: eight bytes of signature, then the
@@ -589,6 +589,15 @@ function preview(html) {
   return [...Object.entries(tags).map(([k, v]) => `<meta property="${k}" content="${esc(String(v))}"/>`), '<meta name="twitter:card" content="summary_large_image"/>'].join('\n  ');
 }
 
+// The themes, for the page's first script, which picks one before the page is
+// drawn (public/euphonia/theme-first.js), and the browser's own chrome in the
+// ground of the theme it opens in.
+export const themed = html => html
+  .replace('<!--euphonia-theme-color-->', THEMES[0].tokens.ground)
+  .replace('<!--euphonia-theme-ids-->', THEMES.map(t => t.id).join(' '))
+  .replace('<!--euphonia-theme-key-->', THEME_KEY)
+  .replace('<!--euphonia-theme-param-->', THEME_PARAM);
+
 // Fills euphonia/index.html's markers from the vendored export, in dev
 // and in build alike, the way landing.js fills the landing's.
 const MARKERS = ['<!--euphonia-preview-->', '<!--euphonia-colophon-->', '<!--euphonia-theme-ids-->', '<!--euphonia-theme-key-->', '<!--euphonia-theme-param-->', '<!--euphonia-theme-pick-->', '<!--euphonia-theme-color-->', '<!--euphonia-ribbon-top-->', '<!--euphonia-tabs-->', '<!--euphonia-reading-->', '<!--euphonia-map-->', '<!--euphonia-builder-->', '<!--euphonia-ribbon-bottom-->', '<!--euphonia-footer-->'];
@@ -596,15 +605,8 @@ export function injectEuphonia(html, d = euphoniaFiles(), world = worldData(), f
   const missing = MARKERS.filter(m => !html.includes(m));
   if (missing.length) throw new Error(`euphonia/index.html is missing ${missing.join(' and ')}: the page has nowhere to go`);
   const [top, bottom] = ribbons(d.regions.data, tongues);
-  return html
+  return themed(html)
     .replace('<!--euphonia-preview-->', preview(html))
-    // The browser's own chrome takes the page's ground, from the theme it opens in.
-    .replace('<!--euphonia-theme-color-->', THEMES[0].tokens.ground)
-    // The themes, for the page's first script, which picks one before the
-    // page is drawn (public/euphonia/theme-first.js), and the switcher.
-    .replace('<!--euphonia-theme-ids-->', THEMES.map(t => t.id).join(' '))
-    .replace('<!--euphonia-theme-key-->', THEME_KEY)
-    .replace('<!--euphonia-theme-param-->', THEME_PARAM)
     .replace('<!--euphonia-theme-pick-->', themePick())
     .replace('<!--euphonia-ribbon-top-->', top)
     .replace('<!--euphonia-ribbon-bottom-->', bottom)

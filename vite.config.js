@@ -28,6 +28,7 @@ import { verifyEuphoniaReading } from './scripts/verify-euphonia-reading.mjs';
 import { readingMap } from './scripts/euphonia-reading-map.mjs';
 import { verifyEuphoniaTongues, verifyTongueRibbons } from './scripts/verify-euphonia-tongues.mjs';
 import { injectEuphonia, euphoniaFooter } from './scripts/euphonia-page.js';
+import { pictureLinks, workshopPages, workshopPaths } from './scripts/workshop.js';
 
 const HERE = import.meta.dirname;
 
@@ -171,6 +172,30 @@ function euphoniaMarkupPlugin() {
     transformIndexHtml: {
       order: 'pre',
       handler: (html, { filename }) => filename === resolve(HERE, 'euphonia/index.html') ? injectEuphonia(html) : html,
+    },
+  };
+}
+
+// From the Workshop's pages (scripts/workshop.js), which have no file of their
+// own: the build takes each as an entry by the file it would be, and the dev
+// server makes one when it's asked for.
+function workshopPlugin() {
+  // Asked of every module in the build, so the folder is looked at first.
+  const DIR = resolve(HERE, 'euphonia/workshop');
+  const at = id => id.startsWith(DIR) && workshopPages().get(id.slice(HERE.length + 1));
+  return {
+    name: 'pm-workshop',
+    enforce: 'pre',
+    resolveId: id => (at(id) ? id : null),
+    load: id => at(id) || null,
+    transformIndexHtml: { order: 'post', handler: (html, { filename }) => (filename.startsWith(DIR) ? pictureLinks(html) : html) },
+    configureServer(server) {
+      server.middlewares.use(async (req, res, next) => {
+        const path = new URL(req.url, 'http://x').pathname, html = workshopPages().get(`${path.slice(1)}index.html`);
+        if (!html) return next();
+        res.setHeader('Content-Type', 'text/html');
+        res.end(await server.transformIndexHtml(path, html));
+      });
     },
   };
 }
@@ -616,7 +641,7 @@ function verifyStyleHash(outDir, root) {
 
 export default defineConfig({
   // The gates that run in workers come first, so they start before the rest.
-  plugins: [verifyEuphoniaMapPlugin(), verifyEuphoniaBuilderPlugin(), landingMarkupPlugin(), workMarkupPlugin(), euphoniaMarkupPlugin(), euphoniaPlacesPlugin(), euphoniaReadingMapPlugin(), verifyEuphoniaReadingPlugin(), euphoniaWheelPlugin(), euphoniaPlenumPlugin(), euphoniaThemesPlugin(), euphoniaFacesPlugin(), sceneAccentsPlugin(), essaysPlugin(), verifyLinksPlugin(), verifyResonancesPlugin(), verifyScrollMarksPlugin(), verifyLandingPlugin(), verifyAriaPlugin(), verifyCssInvariantsPlugin(), verifyCountsPlugin(), verifyQuizWheelPlugin(), euphoniaSheetsPlugin(), euphoniaReleasePlugin(), verifyEuphoniaPlugin(), verifyEuphoniaSrdPlugin(), verifyEuphoniaTonguesPlugin(), verifyEuphoniaThemesPlugin(), prerenderTextPages()],
+  plugins: [verifyEuphoniaMapPlugin(), verifyEuphoniaBuilderPlugin(), landingMarkupPlugin(), workMarkupPlugin(), euphoniaMarkupPlugin(), workshopPlugin(), euphoniaPlacesPlugin(), euphoniaReadingMapPlugin(), verifyEuphoniaReadingPlugin(), euphoniaWheelPlugin(), euphoniaPlenumPlugin(), euphoniaThemesPlugin(), euphoniaFacesPlugin(), sceneAccentsPlugin(), essaysPlugin(), verifyLinksPlugin(), verifyResonancesPlugin(), verifyScrollMarksPlugin(), verifyLandingPlugin(), verifyAriaPlugin(), verifyCssInvariantsPlugin(), verifyCountsPlugin(), verifyQuizWheelPlugin(), euphoniaSheetsPlugin(), euphoniaReleasePlugin(), verifyEuphoniaPlugin(), verifyEuphoniaSrdPlugin(), verifyEuphoniaTonguesPlugin(), verifyEuphoniaThemesPlugin(), prerenderTextPages()],
   build: {
     assetsInlineLimit: inlineUnderPolicy,
     cssMinify: 'esbuild',
@@ -627,6 +652,7 @@ export default defineConfig({
         main:     resolve(HERE, 'index.html'),
         euphonia: resolve(HERE, 'euphonia/index.html'),
         work:     resolve(HERE, 'work/index.html'),
+        ...Object.fromEntries(workshopPaths().map(p => [p.split('/').slice(1, -1).join('-'), resolve(HERE, p, 'index.html')])),
       },
       output: {
         manualChunks(id) {

@@ -859,6 +859,21 @@ fieldset[data-touched] .b-problem, .b-problem.is-broken { color: var(--signal-te
 .roof-friend { border-top: 1px solid var(--line); }
 .roof-friend summary { padding: 0.6rem 0; color: var(--text); font-size: 1.2rem; cursor: pointer; }
 .roof-book { margin-top: 1.6rem; padding-top: 1rem; border-top: 1px solid var(--line); }
+/* From the Workshop (scripts/workshop.js): the site's one long read, so its
+   lines stop at a comfortable length. */
+.workshop { max-width: 42rem; margin: 0 auto; padding: 0 var(--gutter); }
+.workshop main:focus { outline: none; }
+.workshop h2 { font-size: 1.34rem; font-weight: 600; line-height: 1.3; margin: 2.4rem 0 0.6rem; }
+.workshop-way { display: flex; flex-wrap: wrap; gap: 0.2rem 1.2rem; margin-bottom: 0.35rem; }
+.workshop-by { color: var(--text-muted); font-size: 0.95rem; }
+.workshop figure { margin: 1.6rem 0; }
+.workshop figure img { display: block; width: 100%; height: auto; }
+.workshop figure a:focus-visible { display: block; outline: 2px solid var(--focus); outline-offset: 2px; }
+.workshop table { width: 100%; border-collapse: collapse; margin: 0 0 1.4rem; font-variant-numeric: tabular-nums; }
+.workshop :is(th, td) { text-align: left; vertical-align: bottom; padding: 0.4rem 1rem 0.4rem 0; border-bottom: 1px solid var(--rule); line-height: 1.4; }
+.workshop hr { border: 0; border-top: 1px solid var(--rule); margin: 2.4rem 0 1.4rem; }
+.workshop ul.catalog .t { display: block; font-size: 1.2rem; line-height: 1.4; }
+
 /* The books' shelf, the books tab: each book stands on its row's shelf,
    its cover over its title, its line, its size and where to read it. A cover
    is its PDF's first page, drawn for --book-cover, here and on a phone, by
