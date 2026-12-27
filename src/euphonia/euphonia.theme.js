@@ -59,7 +59,7 @@ export function setTheme(id) {
   try { localStorage.setItem(THEME_KEY, id); } catch { /* not kept: it lasts as long as the page */ }
   if (pick) pick.value = id;
   paint();
-  if (said) said.textContent = `The page is now in the colours of ${currentTheme().name}.`;
+  if (said) said.textContent = `The page is now in the colors of ${currentTheme().name}.`;
   document.dispatchEvent(new CustomEvent('euphonia:theme', { detail: currentTheme() }));
 }
 

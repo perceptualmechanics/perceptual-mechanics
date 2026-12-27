@@ -80,8 +80,8 @@ export function verifyEuphoniaReading({ data = SITE, exported = existsSync(file(
     if (!candidate) {
       const page = injectEuphonia(readFileSync(new URL('../euphonia/index.html', import.meta.url), 'utf8'));
       const ways = [...(page.match(/<nav class="r-doors"[\s\S]*?<\/nav>/)?.[0] ?? '').matchAll(/<li><a href="#([\w-]+)">/g)].map(m => m[1]);
-      if (ways.join() !== 'games,contents,builder') fail(`the front door's ways in are ${ways.join() || 'missing'}`);
-      if (!page.includes('data-page="games"') || !page.includes('data-go="#reading"')) fail('the Reading or the adventures can\'t be reached from the panel');
+      if (ways.join() !== 'tonight,globe,builder') fail(`the front door's ways in are ${ways.join() || 'missing'}`);
+      if (!page.includes('data-page="games"') || !page.includes('data-page="tonight"') || !page.includes('data-go="#reading"')) fail('the Reading or the adventures can\'t be reached from the panel');
       // People open each person's level 3 build by its id.
       const linked = [...new Set([...page.matchAll(/\?person=([\w-]+)#builder/g)].map(m => m[1]))];
       if (!linked.length) fail('no person on the People page opens a level 3 build');

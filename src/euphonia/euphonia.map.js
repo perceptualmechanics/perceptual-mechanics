@@ -242,7 +242,7 @@ export async function initMap(stage) {
     b.type = 'button';
     b.className = 'map-region';
     b.textContent = r.name;
-    b.addEventListener('click', () => openChapter(r, b));
+    b.addEventListener('click', () => { learned(); openChapter(r, b); });
     b.addEventListener('pointerenter', () => hover(r));
     b.addEventListener('pointerleave', () => hover(null));
     b.addEventListener('focus', () => hover(r));
@@ -397,7 +397,7 @@ export async function initMap(stage) {
   function offerTheme(r) {
     const offer = r && THEMES.find(t => t.region === r.name && t.id !== currentTheme().id);
     themeOffer.hidden = !offer;
-    if (offer) { themeButton.textContent = `See the page in the colours of ${offer.name}`; themeButton.dataset.theme = offer.id; }
+    if (offer) { themeButton.textContent = `See the page in the colors of ${offer.name}`; themeButton.dataset.theme = offer.id; }
   }
   themeButton.addEventListener('click', () => setTheme(themeButton.dataset.theme));
   readNearby.addEventListener('click', () => {
@@ -425,7 +425,7 @@ export async function initMap(stage) {
   back.querySelector('button').addEventListener('click', () => { showPage('contents'); panelTitle.focus(); });
   // The front door's ways in: another page of the book, or out of the panel to
   // the globe, or by its link to the builder, whose tab then has the focus.
-  panel.querySelector('.map-panel-welcome').addEventListener('click', e => {
+  for (const door of panel.querySelectorAll('.map-panel-welcome, .map-panel-tonight')) door.addEventListener('click', e => {
     const b = e.target.closest('[data-page], [data-leave]');
     if (!b) return;
     if (b.dataset.page) { showPage(b.dataset.page); panelTitle.focus(); return; }
@@ -453,6 +453,9 @@ export async function initMap(stage) {
     const arriving = !panel.classList.contains('open');
     opener = button;
     if (panel.classList.contains('from-left')) setPanelSide(panel, false);
+    // Where it takes the whole page (euphonia.css, a phone), the page is at its
+    // top and stays there: the panel is the one thing that scrolls.
+    if (panel.offsetWidth >= stage.clientWidth) scrollTo(0, 0);
     panel.scrollTop = 0;
     panel.classList.add('open');
     return arriving;
@@ -595,7 +598,12 @@ export async function initMap(stage) {
   // On a phone the open panel is a sheet over the stage's foot (g.cover, its
   // height there); the globe fits and centres in what is left above it.
   const freeHeight = () => g.cssHeight - g.cover;
-  const fit = () => g.step * Math.min((g.cssWidth - 2 * g.margin) / (2 * EXTENT.halfWidth), (freeHeight() - 2 * g.margin) / (EXTENT.top + EXTENT.bottom));
+  // The sheet leaves only a strip of the stage. The globe is sized for the
+  // room it had when the sheet left it this share, and the strip is a slice
+  // through its middle: fitted whole into the strip, it would be a bead.
+  const SHEET_ROOM = 0.42;
+  const roomHeight = () => Math.max(freeHeight(), g.cssHeight * SHEET_ROOM);
+  const fit = () => g.step * Math.min((g.cssWidth - 2 * g.margin) / (2 * EXTENT.halfWidth), (roomHeight() - 2 * g.margin) / (EXTENT.top + EXTENT.bottom));
   const anchor = () => [g.cssWidth / 2, freeHeight() / 2 + fit() * (EXTENT.top - EXTENT.bottom) / 2];
   // The view at a scale, with the globe turned as `turn` says (its spin and
   // the eye's height), by default as it stands.
@@ -1156,8 +1164,8 @@ export async function initMap(stage) {
 
   // The Wheel's rim, about the globe's centre, in the room the globe has.
   function placeRim() {
-    const [ax, ay] = anchor(), f = fit(), margin = g.margin;
-    g.rim = { x: (Math.min(ax, g.cssWidth - ax) - margin) / f, y: (Math.min(ay, freeHeight() - ay) - margin) / f, margin: margin / f };
+    const [ax, ay] = anchor(), f = fit(), margin = g.margin, off = Math.abs(ay - freeHeight() / 2);
+    g.rim = { x: (Math.min(ax, g.cssWidth - ax) - margin) / f, y: (roomHeight() / 2 - off - margin) / f, margin: margin / f };
   }
   // How far up the stage the open panel reaches where it spans the stage, as
   // a phone's sheet does: none while closed, stepped aside or at the side.
@@ -1204,6 +1212,7 @@ export async function initMap(stage) {
       return;
     }
     travel += Math.hypot(e.offsetX - last[0], e.offsetY - last[1]);
+    if (travel >= TAP_SLOP) learned();
     const next = [e.offsetX, e.offsetY];
     if (pointers.size === 2) {
       const [a, b] = [...pointers.values()];
@@ -1261,6 +1270,44 @@ export async function initMap(stage) {
     e.preventDefault();
     keys[e.key]();
   });
+
+  // What to do with the globe, said over it on a touch screen until the reader
+  // has done either, once for good.
+  const TAUGHT = 'pm-euphonia-globe-taught';
+  const taught = () => { try { return localStorage.getItem(TAUGHT) !== null; } catch { return false; } };
+  const hint = matchMedia('(hover: none)').matches && !taught() ? Object.assign(document.createElement('p'), { className: 'map-hint', textContent: 'Drag to turn. Tap a name.' }) : null;
+  if (hint) { hint.setAttribute('aria-hidden', 'true'); cell.parentElement.append(hint); }
+  function learned() {
+    if (!hint || hint.classList.contains('is-gone')) return;
+    hint.classList.add('is-gone');
+    try { localStorage.setItem(TAUGHT, '1'); } catch { /* it lasts as long as the page */ }
+  }
+
+  // A link to the globe itself ("Explore the world") finds it whole, nothing
+  // over it, and turning as the earth does, until the reader takes hold of
+  // it, opens a page or leaves the tab. It stands still for whoever asked for
+  // less motion or paused it.
+  const TURN_DEG_PER_S = 3;
+  let drift = 0;
+  const still = () => prefersReducedMotion() || stage.closest('.euphonia-top').classList.contains('motion-paused');
+  function turnGlobe() {
+    cancelAnimationFrame(drift);
+    let last = 0;
+    const tick = now => {
+      if (!cell.checkVisibility() || panel.classList.contains('open') || still()) return;
+      if (last) { g.lon0 = ((g.lon0 - TURN_DEG_PER_S * (now - last) / 1000 + 540) % 360) - 180; redraw(); }
+      last = now;
+      drift = requestAnimationFrame(tick);
+    };
+    drift = requestAnimationFrame(tick);
+  }
+  for (const type of ['pointerdown', 'wheel', 'keydown']) stage.addEventListener(type, () => cancelAnimationFrame(drift), { passive: true });
+  function openGlobe() {
+    if (panel.classList.contains('open')) { opener = cell; closer.close(); }
+    cancelAnimationFrame(zooming);
+    resetView();
+    turnGlobe();
+  }
 
   function resetView() {
     Object.assign(g, home());
@@ -1333,6 +1380,7 @@ export async function initMap(stage) {
   }
   function openFromAddress() {
     const id = location.hash.slice(1);
+    if (id === 'globe') { openGlobe(); return; }
     const r = regions.find(x => x.id === id);
     if (r) { openChapter(r, g.cell); return; }
     const holder = chapterOf(id);
@@ -1363,6 +1411,8 @@ export async function initMap(stage) {
   });
   // The address the page opens at waits for the globe's first measure:
   // a chapter zooms to its region, and before the globe has a size the fit
-  // is no number (and the zoom with it, for good).
-  measured.then(openFromAddress);
+  // is no number (and the zoom with it, for good). A page that opens on the
+  // bare globe has it whole already, and leaves it still: it turns for the
+  // reader who followed a link to it.
+  measured.then(() => { if (location.hash !== '#globe') openFromAddress(); });
 }

@@ -230,6 +230,8 @@ describe.each([['phone', PHONE], ['desktop', DESKTOP]])('the builder\'s flow on 
     beforeAll(async () => {
       ({ page, errors, close } = await open(link(person.build), size));
       await page.waitForSelector('.b-section fieldset.b-skills');
+      // Finished characters arrive on a phone with their chapters folded.
+      if (size === PHONE) await page.evaluate(`${TOOLS}.querySelector('.b-fold').click()`);
     });
     afterAll(() => close());
 

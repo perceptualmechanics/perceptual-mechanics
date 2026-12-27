@@ -4677,3 +4677,21 @@ The rooftop still draws at 60 fps, a scene every half second: a median of 16.7 m
 - **"This is me" is on it too,** and opens the same sheet to play from as everybody's. Its signature move is lent by the book's person whose subclass they already share, so the sheet always has it; 41 of the book's lines about "her blade" are said to the player instead, and the build fails if one isn't.
 - **Two people never share a name there.** One reading in twelve had put the player beside a namesake, by 20,000 readings at random; whoever goes by the player's name now stays home.
 - **The sheet says what comes next:** two evenings with friends, a link to send, or one thing to change.
+
+### 7.21.0 — The doors open where they say
+
+**"Play tonight" asks who's there.** It had opened a list of adventures that began with a campaign. Now it's three choices: by yourself for ten minutes, with friends for two evenings, or one night with five characters ready. The whole list waits under them.
+
+**"Explore the world" opens the globe itself,** turning, with nothing over it, until you take hold. It stays still for a reader who asked for less motion.
+- **A first visit on a touch screen says what to do:** "Drag to turn. Tap a name." It fades once you've done either and never comes back.
+
+**On a phone a page over the globe takes the screen,** from under a 104px strip of the globe to the tabs. It had 58% of the stage, inside a page that scrolled as well; now the text is the one thing that scrolls.
+
+**A finished character arrives folded on a phone,** each chapter of the builder one 54px line with its name and what's chosen. A tap opens it, and a chapter a change leaves unfinished opens by itself. A wider window shows every chapter whole, as before.
+
+**Smaller things:**
+- **No answer in the Reading stays lit** from the last question's tap.
+- **From the Workshop is in the phone's menu,** where it had only been in the foot.
+- **"What is Euphonia?" isn't said twice** on the Welcome page, and the page's colors are spelled as the rest of the site spells.
+
+The globe still draws at 60 fps, turning by itself, dragged, and with a page opening and closing over it: a median of 16.7 ms and a p95 of 16.8 or less in Chrome, at 1440x900 at 2x and 390x844 at 3x. In Firefox a page opens and closes over it with the p95 it had before, 16.7.

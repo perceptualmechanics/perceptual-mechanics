@@ -5,6 +5,7 @@
 import { loadBook } from './euphonia.book.js';
 import { h, present } from './euphonia.dom.js';
 import { PARAM, blank, encode, decode, builderLink, choiceOptions, placeGroups, dropChoices, classChoices, subclassChoices, firstFights } from './euphonia.build.js';
+import { chosenIn, classLine, languages as spoken, speciesLine } from './euphonia.chosen.js';
 import { openSaves } from './euphonia.saves.js';
 import { brought } from './euphonia.address.js';
 import places from 'virtual:euphonia-places';
@@ -1027,10 +1028,9 @@ export async function initBuilder(panel) {
     const det = (key, summary, ...body) => h('details', { 'data-key': key, open: open.has(key) }, h('summary', {}, summary), ...body);
     const withheldText = new Map((srd.spell_text_withheld ?? []).map(w => [w.spell, w.names]));
     const gear = result.equipment;
-    const classLine = result.classes.map(c => `${c.class} ${c.level}${c.subclass ? ` (${c.subclass})` : ''}`).join(' / ');
     const homeland = places.regions.find(r => r.name === state.homeland);
     const placed = result.species && book.placement(result.species.name);
-    const who = [result.species && `${result.species.name}${result.option ? ` (${result.option})` : ''}`, homeland && `of ${homeland.name}`, result.background?.name, classLine].filter(Boolean).join(' · ');
+    const who = [speciesLine(result), homeland && `of ${homeland.name}`, result.background?.name, classLine(result)].filter(Boolean).join(' · ');
     // Spellcasting: the slots and what each class prepares, then the spells
     // chosen, a caster's and a feat's alike.
     const casting = result.spellcasting.length ? [
@@ -1060,7 +1060,7 @@ export async function initBuilder(panel) {
         h('h2', { id: 'sheet-title', tabindex: '-1' }, state.name.trim() || 'Your character'),
         h('p', {}, who || 'Choose a class, a species and a background.'),
         h('p', { class: 'sheet-level' }, `Level ${result.level} · Proficiency Bonus ${signed(result.bonus)} · ${result.xp.toLocaleString('en')} XP${result.nextXp ? `, the next level at ${result.nextXp.toLocaleString('en')}` : ''}`),
-        result.languageChoices.some(c => c.chosen.length || c.given.length) ? h('p', { class: 'sheet-languages' }, `Languages: ${result.languageChoices.flatMap(c => [...(c.key === 'Common' ? c.chosen.map(n => `${n} (vernacular)`) : c.chosen), ...c.given]).join(', ')}`) : null),
+        result.languageChoices.some(c => c.chosen.length || c.given.length) ? h('p', { class: 'sheet-languages' }, `Languages: ${spoken(result)}`) : null),
       firstFights(book, result).map(f => (f.open
         ? h('section', { class: 'sheet-block sheet-first-fight', 'aria-labelledby': `sheet-first-fight-${token(f.class)}` },
           h('h3', { id: `sheet-first-fight-${token(f.class)}` }, f.title), h('div', { html: blocks(f.text) }))
@@ -1214,14 +1214,24 @@ export async function initBuilder(panel) {
   // in, or before that the first with something left, and wears the theme's
   // band.
   const chapters = [...form.querySelectorAll(':scope > .b-section')].map(section => {
-    const status = h('span', { class: 'visually-hidden' });
+    const status = h('span', { class: 'visually-hidden' }), legend = section.querySelector(':scope > legend'), title = legend.textContent;
     const button = h('button', { type: 'button', class: 'b-step', onclick: () => {
       current = section; renderChapters();
       section.scrollIntoView({ block: 'start' });
       firstControl(section)?.focus({ preventScroll: true });
-    } }, section.querySelector(':scope > legend').textContent, status);
-    return { section, item: h('li', {}, button), button, status, done: false };
+    } }, title, status);
+    // On a phone a character that arrives finished comes folded, a line to a
+    // chapter: its name and what's chosen, which a tap opens (euphonia.css
+    // folds it there alone, so a window made wider shows every chapter).
+    const line = h('span', { class: 'b-fold-line' });
+    const fold = h('button', { type: 'button', class: 'b-fold', 'aria-expanded': 'true', onclick: () => setFold(section, !section.hasAttribute('data-folded')) }, h('span', { class: 'visually-hidden' }, title), line);
+    legend.after(fold);
+    return { section, title, line, item: h('li', {}, button), button, status, done: false };
   });
+  function setFold(section, folded) {
+    section.toggleAttribute('data-folded', folded);
+    section.querySelector(':scope > .b-fold').setAttribute('aria-expanded', String(!folded));
+  }
   const rail = h('nav', { class: 'b-rail', 'aria-label': 'Chapters' }, h('ol', {}, chapters.map(c => c.item)));
   form.before(rail);
   let current = null;
@@ -1235,6 +1245,8 @@ export async function initBuilder(panel) {
       c.done = !c.section.querySelector('.b-problem:not([hidden])') && (c.section !== nameSection || Boolean(state.name.trim()));
       c.status.textContent = c.done ? ', done' : ', to do';
       c.item.classList.toggle('is-done', c.done);
+      // A chapter with something left to choose never waits behind its fold.
+      if (!c.done && c.section !== nameSection) setFold(c.section, false);
     }
     const at = current && !current.hidden ? current : chapters.find(c => !c.section.hidden && !c.done)?.section;
     for (const c of chapters) {
@@ -1286,6 +1298,7 @@ export async function initBuilder(panel) {
     renderSpells(result);
     renderProblems(result);
     renderChapters();
+    for (const c of chapters) if (!c.section.hidden) c.line.textContent = ready ? chosenIn(c.title, result, state) : '';
     renderSheet(result);
     const code = encode(state);
     saved.show(code);
@@ -1301,6 +1314,7 @@ export async function initBuilder(panel) {
     renderSaved();
     for (const el of form.querySelectorAll('[data-for]')) delete el.dataset.for;
     for (const s of form.querySelectorAll('[data-touched]')) delete s.dataset.touched;
+    for (const c of chapters) setFold(c.section, false);
     classShape = null; current = null;
     nameInput.value = ''; backgroundSelect.value = '';
     // The two radio groups say what the blank state says, as when the form
@@ -1361,4 +1375,6 @@ export async function initBuilder(panel) {
   addEventListener('afterprint', () => { for (const d of closed) d.open = false; closed = []; });
   sheet.hidden = false;
   update();
+  const showing = chapters.filter(c => !c.section.hidden);
+  if (showing.length > OPENING.length && showing.every(c => c.done || c.section === nameSection)) for (const c of showing) setFold(c.section, true);
 }

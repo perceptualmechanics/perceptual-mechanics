@@ -135,6 +135,20 @@ ${forBuilders(welcome)}
 </section>`;
 }
 
+// The door for somebody who wants to play now: three ways to, by who is there,
+// and the whole list after them.
+function tonightPage(books, links) {
+  const { pdf } = books.find(b => b.title === 'A First Look');
+  return `<section class="map-panel-page map-panel-tonight" data-page="tonight" data-title="${esc(doorNames().play)}" data-address hidden>
+<ul class="tonight-ways">
+<li><a href="#rooftop" data-leave="tab-rooftop">By yourself, ten minutes.</a> You’re on a roof in Venice.</li>
+<li><a href="${drive(links, pdf)}">With friends, two evenings.</a> The same roof, and the people the elf had in mind.</li>
+<li><a href="#module-venice">One night, five characters ready.</a> Venice has a report it means to sell. See that it doesn’t.</li>
+</ul>
+<p><a href="#games">More adventures</a></p>
+</section>`;
+}
+
 // What Euphonia is, at the foot of every tab, in the book's first paragraph;
 // the rest of its welcome is the Welcome page's (euphonia.welcome.json).
 const opening = welcome => `${inline(welcome.opening[0])} <a href="#welcome">Welcome to Euphonia</a>`;
@@ -172,8 +186,8 @@ function reading(welcome, firstLook) {
 <div class="r-stage is-still"><div class="r-picture" data-frame="intro" data-drawing="reading/${opening.file}" role="img" aria-label="${esc(opening.alt)}"></div><h2 data-frame="intro">${esc(intro.title)}</h2><p class="r-lede" data-frame="intro">${inline(intro.text)}</p><h2 data-frame="plain" hidden>${esc(plain.title)}</h2><p class="r-lede" data-frame="plain" hidden>${inline(plain.text)}</p><p role="status">Opening the reading…</p></div>
 <nav class="r-doors" aria-label="Other ways in">
 <ul>
-<li><a href="#games">${esc(doors.play)}</a></li>
-<li><a href="#contents">${esc(doors.explore)}</a></li>
+<li><a href="#tonight">${esc(doors.play)}</a></li>
+<li><a href="#globe">${esc(doors.explore)}</a></li>
 <li><a href="#builder">${esc(doors.know)}</a></li>
 </ul>
 ${forBuilders(welcome)}
@@ -542,6 +556,7 @@ ${bordersNote(bordersData())}
 <section class="map-panel-page" data-page="classes" data-title="The classes" data-address hidden>
 ${catalog(classes.data.map(c => `<li><span class="t">${esc(c.name)}</span><span class="n">${inline(c.blurb)}</span></li>`))}
 </section>
+${tonightPage(modules.data.books, links)}
 <section class="map-panel-page" data-page="games" data-title="Adventures and Hooks" data-address hidden>
 ${catalog(adventures.data.map(g => `<li><span class="t">${esc(g.title)}</span><span class="e">${[g.kind, g.where].filter(Boolean).map(inline).join(' · ')}</span>${g.summary ? `<span class="n">${inline(g.summary)}</span>` : ''}${g.ready ? `<span class="n">${inline(g.ready)}</span>` : ''}${moduleOf(g) ? `<span class="n"><a href="#${moduleAddress(moduleOf(g))}">${esc(moduleOf(g).title)}: its sheets, its Roll20 game and its PDF</a></span>` : ''}${g.hooks.length ? `<details><summary>Hooks</summary><ul>${g.hooks.map(h => `<li>${inline(h)}</li>`).join('')}</ul></details>` : ''}</li>`))}
 </section>

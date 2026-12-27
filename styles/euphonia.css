@@ -151,6 +151,8 @@ body { background: var(--ground); font-family: var(--type); padding-inline: env(
 .euphonia-aside button:focus-visible { color: var(--text); outline: 2px solid var(--focus); outline-offset: 2px; }
 .euphonia-aside button[aria-pressed=true] { color: var(--text); border-bottom-color: var(--signal); }
 .euphonia-aside button[hidden] { display: none; }
+/* The page's foot links it too; the bar has room for it only as a phone's Menu. */
+@media (min-width: 701px) { .euphonia-aside .from-workshop { display: none; } }
 /* The theme switcher, a list in the same voice, its name ruled under it and
    as wide as the name (field-sizing; where it isn't known, as wide as the
    longest). */
@@ -328,6 +330,8 @@ body { background: var(--ground); font-family: var(--type); padding-inline: env(
    canvas that keeps the pointer. */
 .map-disc canvas.map-layer { position: absolute; inset: 0; pointer-events: none; }
 .map-disc canvas:active { cursor: grabbing; }
+.map-hint { position: absolute; inset: auto 0 1.2rem; z-index: 5; margin: 0 auto; width: max-content; padding: 0.45rem 0.9rem; color: var(--text); background: var(--veil); border: 1px solid var(--frame-edge); pointer-events: none; transition: opacity 0.6s; }
+.map-hint.is-gone { opacity: 0; }
 .map-labels { position: absolute; inset: 0; pointer-events: none; overflow: hidden; }
 .map-region {
   position: absolute; top: 0; left: 0; pointer-events: auto; white-space: nowrap;
@@ -402,15 +406,15 @@ mark.map-mention:focus { outline: 1px solid var(--accent); outline-offset: 1px; 
 }
 
 /* A region's chapter, beside the map: the scenes' panel. On a phone it is a
-   sheet rising over the foot of the stage, so the globe above it stays in
-   view (it covered all but 47px of a 390px phone from the side); from 701px
+   sheet over the stage, under a slim strip of the globe, and the page beneath
+   stands still, so there is one thing to scroll; from 701px
    it slides in from the side away from the disc its name was on. Closed, it
    is hidden, not only moved: visibility switches after the slide, with no
    fade, so a closed panel leaves the tab order and an opening one can take
    focus at once. */
 .map-panel {
-  --panel-top: 1.4rem; --panel-side: 1.3rem;
-  position: absolute; left: 0; right: 0; bottom: 0; width: 100%; height: 58%; box-sizing: border-box; z-index: 10;
+  --panel-top: 1.4rem; --panel-side: var(--gutter); --strip: 6.5rem;
+  position: absolute; left: 0; right: 0; bottom: 0; width: 100%; height: calc(100% - var(--strip)); box-sizing: border-box; z-index: 10;
   background: var(--surface-deep); border-top: 1px solid var(--line); padding: var(--panel-top) var(--panel-side) 3rem;
   overflow-y: auto; scrollbar-width: thin; scrollbar-color: var(--line) var(--surface-deep);
   transform: translateY(100%); visibility: hidden;
@@ -431,6 +435,9 @@ mark.map-mention:focus { outline: 1px solid var(--accent); outline-offset: 1px; 
 .map-panel.open.peeked { transform: translateY(100%); visibility: hidden; transition: transform .5s cubic-bezier(.16, 1, .3, 1), visibility 0s linear .5s; }
 .map-panel.open.peeked.from-left { transform: translateX(-100%); }
 @media (min-width: 701px) { .map-panel.open.peeked { transform: translateX(100%); } }
+/* A window too short for the stage at its least (.euphonia-top) scrolls the
+   page as well, or the sheet's foot would be out of reach. */
+@media (max-width: 700px) and (min-height: 34rem) { :root:has(.map-stage:not([hidden]) > .map-panel.open:not(.peeked)) { overflow: hidden; } }
 @media (prefers-reduced-motion: reduce) { .map-panel, .map-panel.open, .map-panel.open.peeked { transition: visibility 0s; } }
 .map-peek {
   position: absolute; left: 0; right: 0; bottom: 0; z-index: 11; display: flex; align-items: center; justify-content: space-between; gap: 0.8rem;
@@ -513,6 +520,9 @@ mark.map-mention:focus { outline: 1px solid var(--accent); outline-offset: 1px; 
 }
 .welcome-ways :is(a, button):hover, .welcome-ways :is(a, button):focus-visible { border-color: var(--accent); color: var(--accent-bright); }
 .welcome-ways :is(a, button):focus-visible { outline: 1px solid var(--accent); outline-offset: 2px; }
+.tonight-ways { list-style: none; margin: 0.6rem 0 1.4rem; padding: 0; }
+.tonight-ways li { padding: 0.9rem 0; border-bottom: 1px solid var(--rule-faint); }
+.tonight-ways a { display: block; font-size: 1.15rem; }
 .welcome-open { color: var(--text-faint); font-size: 0.85rem; margin: 1.8rem 0 0; padding-top: 0.8rem; border-top: 1px solid var(--rule-faint); }
 .map-dates { width: 100%; border-collapse: collapse; margin: 0.4rem 0 1.2rem; font-size: 0.92rem; }
 .map-dates[hidden] { display: none; }
@@ -596,6 +606,7 @@ mark.map-mention:focus { outline: 1px solid var(--accent); outline-offset: 1px; 
   color: var(--accent); font-variant-caps: normal; letter-spacing: 0;
 }
 .b-section > legend ~ * { clear: both; }
+.b-fold { display: none; }
 /* On a phone the chapters take the width: the form has no frame of its own
    and a class no rule beside it, so the cards inside a chapter keep a line's
    room. */
@@ -604,6 +615,23 @@ mark.map-mention:focus { outline: 1px solid var(--accent); outline-offset: 1px; 
   .builder-form { padding-inline: 0; box-shadow: none; }
   :is(.b-section, .b-ghost) { --card-pad: 1rem; }
   .b-tools { gap: 0.9rem 1.1rem; }
+  /* A finished character's chapters, each folded to its name and what's
+     chosen on one line. The button is the line, and the whole card its
+     target; open, it's the heading's. */
+  .b-section { position: relative; }
+  .b-section:not([data-folded]) > .b-fold:has(> .b-fold-line:not(:empty)) {
+    display: block; position: absolute; z-index: 1; inset: var(--ornament-band-height, 0) 0 auto; height: 3.2rem; padding: 0 var(--card-pad);
+  }
+  .b-fold { font: inherit; text-align: right; color: var(--text-quiet); background: none; border: 0; cursor: pointer; }
+  .b-fold::after { content: ''; position: absolute; right: var(--card-pad); top: 50%; width: 0.45rem; height: 0.45rem; border: solid var(--accent); border-width: 0 1.5px 1.5px 0; transform: translateY(-75%) rotate(45deg); }
+  .b-fold[aria-expanded=true]::after { transform: translateY(-25%) rotate(225deg); }
+  .b-fold[aria-expanded=true] > .b-fold-line { display: none; }
+  .b-fold:focus-visible { outline: 2px solid var(--focus); outline-offset: -2px; }
+  .b-section[data-folded] { display: flex; align-items: center; height: 3.4rem; padding-block: 0; }
+  .b-section[data-folded]::before, .b-section[data-folded] > :not(legend, .b-fold) { display: none; }
+  .b-section[data-folded] > legend { width: auto; margin: 0; white-space: nowrap; }
+  .b-section[data-folded] > .b-fold { display: block; position: static; flex: 1; min-width: 0; height: 100%; padding: 0 1.3rem 0 0.8rem; }
+  .b-section[data-folded] .b-fold-line { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 }
 .b-field { display: grid; gap: 0.2rem; margin: 0 0 0.7rem; }
 .b-field > span { color: var(--text-quiet); font-size: 0.88rem; }
@@ -1012,7 +1040,7 @@ fieldset[data-touched] .b-problem, .b-problem.is-broken { color: var(--signal-te
 .shelf:focus { outline: none; }
 .shelf-opening { margin: 0; color: var(--text-soft); }
 /* The shelf opens with what the foot of the other tabs says. */
-main:has(.shelf:not([hidden])) ~ .euphonia-foot .colophon { display: none; }
+main:has(.shelf:not([hidden]), .map-stage:not([hidden]) > .map-panel.open > .map-panel-welcome:not([hidden])) ~ .euphonia-foot .colophon { display: none; }
 .shelf-row { margin: 0; }
 .shelf-heading { margin: 0 0 0.7rem; color: var(--accent); font-size: 0.9rem; font-weight: 400; letter-spacing: 0.07em; font-variant-caps: small-caps; }
 .shelf-books { display: grid; grid-template-columns: repeat(var(--row), var(--book-cover)); gap: 1.8rem var(--book-gap); margin: 0; padding: 0; list-style: none; }
@@ -1060,23 +1088,29 @@ main:has(.shelf:not([hidden])) ~ .euphonia-foot .colophon { display: none; }
 .r-symbols { justify-self: stretch; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: clamp(0.5rem, 2vw, 1.3rem); max-width: 56rem; }
 .r-symbol { aspect-ratio: 1; display: grid; place-items: center; padding: 23%; border-radius: 50%; color: var(--paper); background: var(--case); border: 1px solid var(--frame); box-shadow: inset 0 0 0 0.28rem var(--case), inset 0 0 0 calc(0.28rem + 1px) var(--frame-edge), 0 0 0 1px var(--case-edge); cursor: pointer; }
 .r-symbol svg { width: 100%; height: 100%; fill: none; stroke: currentColor; stroke-width: 1.25; stroke-linecap: round; stroke-linejoin: round; }
-.r-symbol:hover, .r-symbol:focus-visible { color: var(--accent); border-color: var(--accent); }
+/* Where there's a pointer to hover: on a touch screen the last tap's stays, and
+   the next question's answer looks chosen already. */
+@media (hover: hover) {
+  :is(.r-symbol, .r-pick):hover { color: var(--accent); border-color: var(--accent); }
+  .r-map circle:hover { fill: var(--map-historic); }
+  .r-regions button:hover { color: var(--accent); }
+}
+.r-symbol:focus-visible { color: var(--accent); border-color: var(--accent); }
 .r-picks { justify-self: stretch; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.9rem; max-width: var(--answers); }
 .r-pick { min-height: 7rem; padding: 1rem 1.15rem; font: inherit; font-size: 1.14rem; text-align: left; color: var(--paper); background: var(--case); border: 1px solid var(--frame); box-shadow: 0 0 0 1px var(--case-edge); cursor: pointer; }
 .r-pick small { display: block; margin-top: 0.35rem; color: var(--paper); font-size: 0.9rem; font-style: italic; }
 @media (max-width: 700px) { .r-picks { gap: 1rem; } }
-.r-pick:hover, .r-pick:focus-visible { border-color: var(--accent); color: var(--accent); }
+.r-pick:focus-visible { border-color: var(--accent); color: var(--accent); }
 .r-symbol:focus-visible, .r-pick:focus-visible, .r-regions button:focus-visible, .r-acts button:focus-visible, .r-map:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
 .r-map { justify-self: stretch; display: block; line-height: 0; border: 0.3rem solid var(--case); box-shadow: inset 0 0 0 1px var(--frame), 0 0 0 1px var(--case-edge); }
 .r-map svg { display: block; width: 100%; height: auto; background: var(--map-sea); }
 .r-map .land { fill: var(--map-land); fill-rule: evenodd; stroke: var(--map-coast); stroke-width: 0.7; }
 .r-map .grid { fill: none; stroke: var(--map-graticule); stroke-width: 0.6; }
 .r-map circle { fill: var(--map-sea); stroke: var(--map-historic); stroke-width: 2.4; cursor: pointer; }
-.r-map circle:hover, .r-map circle.is-here { fill: var(--map-historic); }
+.r-map circle.is-here { fill: var(--map-historic); }
 .r-mapname { min-height: 1.5em; margin: -0.5rem 0 0; color: var(--accent); }
 .r-regions { justify-self: stretch; display: grid; grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr)); gap: 0 1.2rem; }
 .r-regions button { padding: 0.42rem 0; font: inherit; text-align: left; color: var(--text); background: none; border: 0; border-bottom: 1px solid var(--rule); cursor: pointer; }
-.r-regions button:hover { color: var(--accent); }
 .r-cards { justify-self: stretch; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.1rem; }
 .r-card, .r-sheet { color: var(--ink); background: var(--paper); border: 0.4rem solid var(--case); box-shadow: inset 0 0 0 1px var(--frame), 0 0 0 1px var(--case-edge); padding: 1.1rem 1.25rem 1.25rem; min-width: 0; }
 :root[data-ornament] :is(.r-card, .r-sheet)::before { content: ''; display: block; height: var(--ornament-band-height); margin: -1.1rem -1.25rem 0.9rem; background: var(--ornament-band) 0 0 / auto 100% repeat-x; }
