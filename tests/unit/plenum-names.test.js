@@ -146,13 +146,29 @@ describe("the boundary's names on their rings", () => {
   test('one a nearer name covers moves along its ring to a clear place, a share of the way at a time, and stays', () => {
     const places = place(RINGS.slice(1)), stood = new Map(), [first] = setRings(places, [], stood), box = first.run[4].box;
     const over = [{ box: { l: box.l - 20, t: box.t - 20, r: box.r + 20, b: box.b + 20 }, alpha: 1 }], from = stood.get('The Crossings').bearing;
-    setRings(places, over, stood, 0.5);
+    setRings(places, over, stood, 0.1);
     const { to, bearing } = stood.get('The Crossings');
-    expect(to).not.toBe(from); expect(bearing).toBeCloseTo((from + to) / 2, 9);
-    const [there] = setRings(places, over, stood, 1);
+    expect(to).not.toBe(from); expect(Math.sign(bearing - from)).toBe(Math.sign(to - from)); expect(Math.abs(bearing - from)).toBeLessThan(Math.abs(to - from) / 2);
+    const [there] = setRings(places, over, stood);
     expect(there.alpha).toBe(1);
-    setRings(places, [], stood, 1);
+    setRings(places, [], stood);
     expect(stood.get('The Crossings').to).toBe(to);
+  });
+
+  // The whole of the upper left covered, then clear again.
+  const everywhere = [{ box: { l: 0, t: 0, r: 1000, b: 1000 }, alpha: 1 }];
+  test('one that went comes back only once a place has stayed clear, and not while the globe turns', () => {
+    const places = place(RINGS.slice(1)), stood = new Map(), alpha = (over, turned) => setRings(places, over, stood, 0.1, turned)[0].alpha;
+    setRings(places, [], stood);
+    expect(alpha(everywhere)).toBe(0);
+    // Names passing one after another don't blink it.
+    for (let i = 0; i < 40; i++) expect(alpha(i % 10 ? [] : everywhere)).toBe(0);
+    let waited = 0;
+    while (!alpha([]) && waited < 100) waited++;
+    expect(waited).toBeGreaterThan(3); expect(waited).toBeLessThan(20);
+    expect(alpha(everywhere)).toBe(0);
+    for (let i = 0; i < 40; i++) expect(alpha([], true)).toBe(0);
+    expect(alpha([])).toBe(1);
   });
 
   test('where no place is clear it stays and fades', () => {

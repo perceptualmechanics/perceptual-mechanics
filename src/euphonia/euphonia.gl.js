@@ -452,9 +452,9 @@ const onSphere = ([lon, lat]) => [Math.cos(lat * RAD) * Math.cos(lon * RAD), Mat
 // A fill's rings on the unit sphere, for FILL: each edge, densified as the
 // lines are, nine floats (its ends and its ring's first point). And each
 // ring as fliesOver() asks of it: its bounding cap, centre and the cosine of
-// its radius (none past a hemisphere's), and the ring as d3 reads it, with
-// whether its winding takes in its larger side, as a polity's holes do.
-function fillOf(rings) {
+// its radius (none past a hemisphere's), its corners on the sphere, and
+// whether the point opposite the centre lies in its smaller side.
+export function fillOf(rings) {
   const edges = [], caps = [];
   for (const ring of rings) {
     const pts = densified(ring).map(onSphere), first = pts[0];
@@ -462,8 +462,9 @@ function fillOf(rings) {
     for (let i = 1; i < pts.length; i++) edges.push(...pts[i - 1], ...pts[i], ...first);
     const sum = pts.slice(1).reduce((s, p) => s.map((x, i) => x + p[i]), [0, 0, 0]), norm = Math.hypot(...sum);
     const centre = sum.map(x => x / norm), cos = pts.reduce((least, p) => Math.min(least, p[0] * centre[0] + p[1] * centre[1] + p[2] * centre[2]), 1);
-    const polygon = { type: 'Polygon', coordinates: [ring] };
-    caps.push({ centre, cos: norm > 0 && cos > 0 ? cos : -Infinity, polygon, larger: geoArea(polygon) > 2 * Math.PI });
+    const polygon = { type: 'Polygon', coordinates: [ring] }, larger = geoArea(polygon) > 2 * Math.PI, far = centre.map(x => -x);
+    const lonLat = [Math.atan2(far[1], far[0]) / RAD, Math.asin(Math.max(-1, Math.min(1, far[2]))) / RAD];
+    caps.push({ centre, cos: norm > 0 && cos > 0 ? cos : -Infinity, far, farInside: geoContains(polygon, lonLat) !== larger, corners: new Float64Array(ring.flatMap(onSphere)) });
   }
   return { data: new Float32Array(edges), count: edges.length / 9, rings: caps };
 }
@@ -471,12 +472,32 @@ function fillOf(rings) {
 // smaller side, as the stencil fills it. FILL's parity fills each ring's
 // side away from the point opposite the view, so where that point lies
 // inside a ring, the visible disc is that ring's other side, and the disc is
-// turned over once. The caps leave d3 only the few rings near the point.
-function fliesOver(fill, at, lonLat) {
+// turned over once. The caps leave only the few rings near the point.
+//
+// A ring is asked by the arc from the point to the one opposite its centre:
+// each edge it crosses changes sides. Only the edges that straddle the arc's
+// great circle can, so all but a few cost one dot product; d3's geoContains,
+// which works each corner's angles, took a quarter of a drag's script.
+export function fliesOver(fill, at) {
+  const [px, py, pz] = at;
   let odd = false;
-  for (const r of fill.rings) {
-    if (r.centre[0] * at[0] + r.centre[1] * at[1] + r.centre[2] * at[2] < r.cos) continue;
-    if (geoContains(r.polygon, lonLat) !== r.larger) odd = !odd;
+  for (const { centre: c, cos, far: [qx, qy, qz], farInside, corners } of fill.rings) {
+    if (c[0] * px + c[1] * py + c[2] * pz < cos) continue;
+    const nx = py * qz - pz * qy, ny = pz * qx - px * qz, nz = px * qy - py * qx;
+    let inside = farInside, o = corners.length - 3, was = nx * corners[o] + ny * corners[o + 1] + nz * corners[o + 2];
+    for (let i = 0; i < corners.length; o = i, i += 3) {
+      const side = nx * corners[i] + ny * corners[i + 1] + nz * corners[i + 2], up = side > 0;
+      if (up !== was > 0) {
+        // The edge's own great circle has the point and the far one on
+        // opposite sides, the way round that puts the crossing on the arc.
+        const ax = corners[o], ay = corners[o + 1], az = corners[o + 2], bx = corners[i], by = corners[i + 1], bz = corners[i + 2];
+        const mx = ay * bz - az * by, my = az * bx - ax * bz, mz = ax * by - ay * bx;
+        const p = mx * px + my * py + mz * pz, q = mx * qx + my * qy + mz * qz;
+        if (up ? p > 0 && q < 0 : p < 0 && q > 0) inside = !inside;
+      }
+      was = side;
+    }
+    if (inside) odd = !odd;
   }
   return odd;
 }
@@ -651,7 +672,7 @@ export function createGlobe(canvas, world, colors, obliquity) {
   // disc turned over where the point opposite the view lies inside, then
   // painted over the disc where the stencil is set. The view's uniforms are
   // set for the frame first, by fillView.
-  const turn = new Float32Array(9), opposite = [0, 0, 0], oppositeLonLat = [0, 0];
+  const turn = new Float32Array(9), opposite = [0, 0, 0];
   let discSides = 0;
   const fillView = v => {
     // The rows right, up and toward the eye of PROJECTION's rotation, column
@@ -659,7 +680,6 @@ export function createGlobe(canvas, world, colors, obliquity) {
     const l = v.lon0 * RAD, p = v.lat0 * RAD, cl = Math.cos(l), sl = Math.sin(l), c0 = Math.cos(p), s0 = Math.sin(p);
     turn.set([-sl, -s0 * cl, c0 * cl, cl, -s0 * sl, c0 * sl, 0, c0, s0]);
     opposite[0] = -c0 * cl; opposite[1] = -c0 * sl; opposite[2] = -s0;
-    oppositeLonLat[0] = v.lon0 + 180; oppositeLonLat[1] = -v.lat0;
     // An inscribed polygon's sides stray k(1 − cos(π/n)) from its circle.
     discSides = Math.ceil(Math.PI / Math.acos(1 - DISC_SAG / v.k));
     for (const prog of [programs.fill, programs.disc]) {
@@ -670,17 +690,6 @@ export function createGlobe(canvas, world, colors, obliquity) {
       else gl.uniform1i(prog.u('sides'), discSides);
     }
   };
-  // Whether each fill's disc is turned over, kept until the turn changes:
-  // d3's tests depend on nothing else, and a phone's sheet moves and scales
-  // the globe every frame of its rise without turning it (the tests cost
-  // 88 ms of a half-second opening at a phone's speed).
-  const flips = new Map();
-  let flipLon = NaN, flipLat = NaN;
-  const flipped = f => {
-    if (oppositeLonLat[0] !== flipLon || oppositeLonLat[1] !== flipLat) { flips.clear(); flipLon = oppositeLonLat[0]; flipLat = oppositeLonLat[1]; }
-    if (!flips.has(f)) flips.set(f, fliesOver(f, opposite, oppositeLonLat));
-    return flips.get(f);
-  };
   const fill = (f, channel) => {
     gl.clear(gl.STENCIL_BUFFER_BIT);
     gl.colorMask(false, false, false, false);
@@ -688,7 +697,7 @@ export function createGlobe(canvas, world, colors, obliquity) {
     gl.useProgram(programs.fill.p);
     gl.bindVertexArray(f.vao);
     gl.drawArraysInstanced(gl.TRIANGLES, 0, 12, f.count);
-    if (flipped(f)) { gl.useProgram(programs.paint.p); square(); }
+    if (fliesOver(f, opposite)) { gl.useProgram(programs.paint.p); square(); }
     gl.colorMask(...channel);
     gl.stencilFunc(gl.NOTEQUAL, 0, 0xff); gl.stencilOp(gl.KEEP, gl.KEEP, gl.KEEP);
     gl.useProgram(programs.disc.p);

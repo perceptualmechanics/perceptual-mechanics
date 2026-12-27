@@ -452,15 +452,13 @@ export function setNames(names, frame, size, taken = []) {
 // right, and still on the page however the globe turns. The earth ends' ring
 // is lettered by its roads' own ends.
 //
-// A ring is lettered where its band, out to the next, is at least as deep as
-// the type's small letters (HOLD, in ems), and nowhere else: on a phone the
-// rings crowd together, and a name there would lie over them all. Rings next
-// to each other stand closer than a line of type (ASCENT over the ring,
-// DESCENT under it), so their names start from opposite ends of the arc, and
-// a ring spells its planes out only where half the arc holds them; once the
-// rings stand a line apart, each has its whole arc.
-const HOLD = 0.45, ASCENT = 0.75, DESCENT = 0.25, STAND = 1.5, BETWEEN = 2;
-const UPPER_LEFT = [90, 180], BEARING_STEP = 2;
+// A ring is lettered where its band, out to the next, holds a line of type
+// (ASCENT over the ring and DESCENT under it, in ems, standing STAND px off
+// it), and nowhere else: about the whole globe the rings crowd together, and
+// the names come in ring by ring as the reader closes in. Neighbours start
+// from opposite ends of the arc, so they don't stand in a row.
+const ASCENT = 0.75, DESCENT = 0.25, STAND = 1.5, BETWEEN = 2;
+const UPPER_LEFT = [90, 180], BEARING_STEP = 2, BEARINGS = Array.from({ length: (UPPER_LEFT[1] - UPPER_LEFT[0]) / BEARING_STEP + 1 }, (_, i) => UPPER_LEFT[0] + BEARING_STEP * i);
 // Each lettered ring: its planes by name where its arc has room for them, or
 // else the group they belong to.
 export const ringNames = found => found.boundary.flatMap((g, ring) => (found.roads.some(r => g.planes.includes(r.earthEnd)) ? [] : [{ group: g.name, ring, planes: g.planes }]));
@@ -483,45 +481,50 @@ function alongRing({ cx, cy, rx, ry }, bearing, widths, em, stand) {
   });
 }
 // Every place each ring's name can stand whole, on the part of its ring that
-// holds it and within the window: worked out once for a frame. `axes(ring)`
-// is a ring's half-widths on the page, for one past the last too;
-// `glyphs(text)` each glyph's width at the type's size, `em`. A ring with no
-// place isn't lettered.
+// holds it and within the window, and the box a letter would have at each
+// bearing (`spots`): worked out once for a frame. `axes(ring)` is a ring's
+// half-widths on the page, for one past the last too; `glyphs(text)` each
+// glyph's width at the type's size, `em`. A ring with no place isn't lettered.
 export function ringPlaces(rings, { w: W, h: H, cx, cy }, axes, glyphs, em, dpr) {
   return rings.flatMap(({ group, ring, planes }, i) => {
     const [rx, ry] = axes(ring), [ox, oy] = axes(ring + 1);
     // How deep the band is at a bearing, square to the ring.
     const deep = b => { const c = Math.cos(b * RAD), s = Math.sin(b * RAD); return ((ox - rx) * c * c / rx + (oy - ry) * s * s / ry) / Math.hypot(c / rx, s / ry); };
-    const bearings = [], [first, last] = UPPER_LEFT;
-    for (let b = first; b <= last; b += BEARING_STEP) if (deep(b) >= HOLD * em) bearings.push(b);
-    const least = bearings[0], most = bearings.at(-1), arc = (most - least) * (deep((least + most) / 2) >= (ASCENT + DESCENT) * em ? 1 : 0.5);
+    const holds = BEARINGS.filter(b => deep(b) >= (ASCENT + DESCENT) * em + STAND * dpr), least = holds[0], most = holds.at(-1);
     for (const text of new Set([planes.join('\u2003'.repeat(BETWEEN)), group])) {
       const widths = glyphs(text), set = bearing => alongRing({ cx, cy, rx, ry }, bearing, widths, em, STAND * dpr);
-      const places = bearings.map(bearing => ({ bearing, run: set(bearing) }))
+      const places = holds.map(bearing => ({ bearing, run: set(bearing) }))
         .filter(({ run }) => run[0].at <= most && run.at(-1).at >= least && run.every(({ box: b }) => b.l >= 0 && b.t >= 0 && b.r <= W && b.b <= H));
-      if (places.length && (text === group || places[0].run[0].at - places[0].run.at(-1).at <= arc)) return [{ group, text, set, places, home: i % 2 ? least : most }];
+      if (places.length) return [{ group, text, set, places, home: i % 2 ? least : most, spots: BEARINGS.map(b => alongRing({ cx, cy, rx, ry }, b, [em], em, STAND * dpr)[0].box) }];
     }
     return [];
   });
 }
 // Sets each ring's name among its places. `over`: the boxes that win over it
 // (the names setNames set, the earth ends' marks, the map's own names) and
-// how strongly each is drawn. A name keeps its place while it's clear, moves
-// along its ring to the nearest that is when it isn't, and only where none is
-// stays and fades. `stood` keeps where each belongs (`to`) and stands
-// (`bearing`) from frame to frame; `share` is how much of the way there it
-// goes in this one.
-export function setRings(lettered, over, stood = new Map(), share = 1) {
-  const taken = [...over], out = [];
-  for (const { group, text, set, places, home } of lettered) {
-    const was = stood.get(group), from = was?.to ?? home, off = p => Math.abs(p.bearing - from), clear = run => uncovered(run.map(g => g.box), taken);
-    const nearest = places.reduce((a, b) => (off(b) < off(a) ? b : a));
-    let to = nearest;
-    if (clear(to.run) < 1) to = places.filter(p => clear(p.run) === 1).reduce((a, b) => (a && off(a) <= off(b) ? a : b), null) ?? nearest;
-    const bearing = was ? was.bearing + (to.bearing - was.bearing) * share : to.bearing, run = Math.abs(bearing - to.bearing) < BEARING_STEP / 100 ? to.run : set(bearing), alpha = clear(run);
-    stood.set(group, { to: to.bearing, bearing: run === to.run ? to.bearing : bearing });
-    out.push({ group, text, run, alpha });
-    taken.push(...run.map(({ box }) => ({ box, alpha })));
-  }
-  return out;
+// how strongly each is drawn. They ride the globe and the hidden plane, so
+// one after another crosses a ring, and a name that came back the moment
+// each had passed would blink all through a drag. So a name goes only where
+// nothing has crossed for CLEAR_S: covered, it moves along its ring to the
+// nearest such place, and where there's none it fades, and stays away until
+// there is and the globe has been let be. `stood` keeps, from frame to frame, where each belongs (`to`)
+// and stands (`bearing`), whether it's away, and how long each bearing has
+// been clear; `passed` is the seconds since the last frame, Infinity where
+// nothing moves, and `turned` whether the globe turned in it.
+// SLIDE_S is the move's time constant.
+const CLEAR_S = 1.5, SLIDE_S = 0.3;
+export function setRings(lettered, over, stood = new Map(), passed = Infinity, turned = false) {
+  const share = 1 - Math.exp(-passed / SLIDE_S), seen = over.filter(o => o.alpha > 0);
+  return lettered.map(({ group, text, set, places, home, spots }) => {
+    const was = stood.get(group), from = was?.to ?? home, off = p => Math.abs(p.bearing - from);
+    const clear = spots.map((spot, i) => (seen.some(({ box: o }) => spot.l < o.r && o.l < spot.r && spot.t < o.b && o.t < spot.b) ? 0 : (was?.clear[i] ?? CLEAR_S) + passed));
+    const nearest = (a, b) => (a && off(a) <= off(b) ? a : b);
+    const here = places.reduce(nearest, null), sure = places.filter(({ run }) => clear.every((s, i) => s >= CLEAR_S || BEARINGS[i] > run[0].at + BEARING_STEP || BEARINGS[i] < run.at(-1).at - BEARING_STEP)).reduce(nearest, null);
+    const covered = uncovered(here.run.map(g => g.box), seen) < 1, back = sure && !(was?.away && turned), away = !back && (covered || (was?.away ?? false)), to = back && (covered || was?.away) ? sure : here;
+    // One that was away comes in where it belongs; one in sight moves there.
+    const bearing = was && !was.away ? was.bearing + (to.bearing - was.bearing) * share : to.bearing, there = Math.abs(bearing - to.bearing) < BEARING_STEP / 100;
+    stood.set(group, { to: to.bearing, bearing: there ? to.bearing : bearing, away, clear });
+    const run = there ? to.run : set(bearing);
+    return { group, text, run, alpha: away ? 0 : uncovered(run.map(g => g.box), seen) };
+  });
 }

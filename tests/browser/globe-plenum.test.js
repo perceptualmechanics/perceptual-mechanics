@@ -122,6 +122,8 @@ test('the surface is drawn behind the globe', { timeout: 60_000 }, async () => {
   const { page, errors, close } = await open('/euphonia/?theme=letters', DESKTOP, {
     storage: { 'pm-euphonia-seer': JSON.stringify({ from: 'reading', revelator: true }) },
     before: readable,
+    // Held still, so it's the same picture every time.
+    media: [{ name: 'prefers-reduced-motion', value: 'reduce' }],
   });
   try {
     await page.click('#tab-map');
@@ -136,9 +138,40 @@ test('the surface is drawn behind the globe', { timeout: 60_000 }, async () => {
       for (let i = 0; i < d.length; i += 4) if (d[i + 3] > 20) { inked++; for (let k = 0; k < 3; k++) sum[k] += d[i + k]; }
       return { share: inked / (d.length / 4), off: Math.max(...sum.map((v, k) => Math.abs(v / inked - rim[k]))) };
     });
-    // Whole, its lines ink 4.3% of the layer, on the GPU and in software alike.
-    expect(share).toBeGreaterThan(0.04);
+    // Whole, its lines ink 4.25% of the layer, on the GPU and in software
+    // alike; with 200 of its lines gone, 4.18%.
+    expect(share).toBeGreaterThan(0.042);
     expect(off).toBeLessThan(2);
+    expect(errors).toEqual([]);
+  } finally { await close(); }
+});
+
+// The boundary's rings are lettered glyph by glyph, and only under the glass:
+// about the whole globe they crowd together.
+test('the rings are lettered under the glass, not about the whole globe', { timeout: 60_000 }, async () => {
+  const { page, errors, close } = await open('/euphonia/?theme=letters', DESKTOP, {
+    storage: { 'pm-euphonia-seer': JSON.stringify({ from: 'reading', revelator: true }) },
+    media: [{ name: 'prefers-reduced-motion', value: 'reduce' }],
+    before: () => {
+      const own = CanvasRenderingContext2D.prototype.fillText;
+      window.glyphs = '';
+      CanvasRenderingContext2D.prototype.fillText = function (text, ...at) { if (this.canvas.classList.contains('map-plenum') && text.length === 1) window.glyphs += text; return own.call(this, text, ...at); };
+    },
+  });
+  try {
+    await page.click('#tab-map');
+    await page.waitForFunction(() => document.querySelector('canvas.map-plenum')?.style.opacity === '1');
+    // Turned a little, so it's drawn again with everything in place.
+    const drawnAgain = async key => {
+      await page.evaluate(() => { window.glyphs = ''; });
+      await page.focus('.map-disc');
+      await page.keyboard.press(key);
+      await page.evaluate(() => new Promise(r => requestAnimationFrame(() => requestAnimationFrame(r))));
+      return page.evaluate(() => window.glyphs);
+    };
+    expect(await drawnAgain('ArrowLeft')).toBe('');
+    await drawnAgain('+');
+    expect(await drawnAgain('+')).toContain('The Border Ethereal');
     expect(errors).toEqual([]);
   } finally { await close(); }
 });

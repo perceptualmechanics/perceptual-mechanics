@@ -60,9 +60,6 @@ const ROAD_CATCH = 12;
 const LEADER_GAPS = 2;
 // How long a name takes to come or go where others cover it, in seconds.
 const NAME_S = 0.2;
-// How quickly a ring's name moves along it to a clear place (a time
-// constant), in seconds.
-const SLIDE_S = 0.3;
 // A sounding realm's wave, left ear against right: how far it reaches from
 // the realm's point, in rem (four of the realm's glows), its line's width in
 // CSS pixels, how many samples it shows at once, and the loudness it's scaled
@@ -340,8 +337,9 @@ export function createPlenum(canvas, fore, under, { wheel, found, colors, top, o
     if (boundary > 0) names.push(...ends.map(e => (reader && e.road === reader ? { ...e, always: true } : e)));
     const set = setNames(names, nameFrame(canvas.width, canvas.height - frame.foot * dpr, paged.view, rem, dpr), nameSize, taken);
     const passed = t - namesAt, step = still ? 1 : Math.min(1, passed / NAME_S), before = new Map(strength);
-    // The rings' names, which every other wins over.
-    const lettered = boundary > 0 ? letterRings(set, ends, still ? 1 : 1 - Math.exp(-passed / SLIDE_S)) : [];
+    // The rings' names, which every other wins over: under the glass alone,
+    // since about the whole globe the rings crowd together.
+    const lettered = boundary > 0 && closed > 0 ? letterRings(set, ends, still ? Infinity : passed) : [];
     namesAt = t; strength.clear();
     for (const n of [...set, ...lettered]) {
       const was = before.size ? before.get(n.text) ?? 0 : n.alpha;
@@ -432,18 +430,20 @@ export function createPlenum(canvas, fore, under, { wheel, found, colors, top, o
   // The rings' names (euphonia.plenum.js, setRings), in what's left by the
   // names already set. Their places are worked out again only when the rings
   // or the window change.
-  let ringKey = '', ringsPlaced = [];
+  let ringKey = '', ringsPlaced = [], ringsTurn = '';
   const ringStood = new Map(), ringColour = group => `rgb(${mix(colors[LAYER_COLOUR[group]] ?? colors.paper, colors.paper, 0.55).join(',')})`;
-  function letterRings(set, ends, share) {
+  function letterRings(set, ends, passed) {
     const { dpr, rem, foot } = frame, { view: { cx, cy, k }, ball } = paged, w = canvas.width, h = canvas.height - foot * dpr, key = `${cx}|${cy}|${k}|${ball}|${w}x${h}`;
     if (key !== ringKey) {
-      ringKey = key; ringStood.clear();
+      ringKey = key;
       const inner = depthOf(nearest, ball, reach, WHEEL_REALMS), t = i => inner * (layers[i]?.share ?? 1);
       type(ctx, 'ring');
       ringsPlaced = ringPlaces(rings, { w, h, cx, cy }, i => [kx(t(i)), ky(t(i))], text => [...text].map(ch => ctx.measureText(ch).width), WHEEL_SMALL_REM * rem * dpr, dpr);
     }
     const mark = END_MARK * dpr, marks = ends.map(({ anchors: [x, y] }) => ({ box: { l: x - mark, t: y - mark, r: x + mark, b: y + mark }, alpha: 1 }));
-    return setRings(ringsPlaced, [...set, ...marks, ...taken.map(box => ({ box, alpha: 1 }))], ringStood, share);
+    const facing = `${globe.lon0}|${globe.lat0}`, turned = facing !== ringsTurn;
+    ringsTurn = facing;
+    return setRings(ringsPlaced, [...set, ...marks, ...taken.map(box => ({ box, alpha: 1 }))], ringStood, passed, turned);
   }
   const lessMotion = matchMedia('(prefers-reduced-motion: reduce)');
   const moving = () => !lessMotion.matches && !top.classList.contains('motion-paused');
