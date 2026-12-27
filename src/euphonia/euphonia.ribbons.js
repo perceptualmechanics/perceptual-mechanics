@@ -12,7 +12,8 @@
 //
 // The rules sit at the capitals' tops and feet. Words in scripts without
 // capitals reach above or below them, so each ribbon is padded by the
-// farthest any word's ink reaches, measured in its faces once they load.
+// farthest any word's ink reaches, measured in its faces once they load, and
+// kept in ems: a phone's ribbon is smaller, and one turned sideways isn't.
 
 const PACE = 24; // CSS pixels a second: a word passes in about four.
 
@@ -38,8 +39,9 @@ if (button && upper && lower) {
     follow();
   });
   pace.observe(line);
-  const { fontSize, fontFamily } = getComputedStyle(upper);
-  const reach = () => {
+  const reach = async () => {
+    const { fontSize, fontFamily } = getComputedStyle(upper);
+    await document.fonts.load(`${fontSize} ${fontFamily}`, line.textContent);
     const ink = document.createElement('canvas').getContext('2d');
     ink.font = `${fontSize} ${fontFamily}`;
     const cap = ink.measureText('H').actualBoundingBoxAscent;
@@ -49,10 +51,11 @@ if (button && upper && lower) {
       above = Math.max(above, m.actualBoundingBoxAscent - cap);
       below = Math.max(below, m.actualBoundingBoxDescent);
     }
-    top.style.setProperty('--ribbon-above', `${Math.ceil(above)}px`);
-    top.style.setProperty('--ribbon-below', `${Math.ceil(below)}px`);
+    top.style.setProperty('--ribbon-above', `${Math.ceil(above) / parseFloat(fontSize)}em`);
+    top.style.setProperty('--ribbon-below', `${Math.ceil(below) / parseFloat(fontSize)}em`);
   };
-  document.fonts.load(`${fontSize} ${fontFamily}`, line.textContent).then(reach);
+  reach();
+  document.addEventListener('euphonia:theme', reach); // another face
   upper.addEventListener('scroll', follow, { passive: true });
   const offer = () => { button.hidden = still.matches; follow(); };
   still.addEventListener('change', offer);

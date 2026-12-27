@@ -229,3 +229,43 @@ test('the licences fold behind a License line, and open for their address and a 
     expect(errors).toEqual([]);
   } finally { await close(); }
 });
+
+// A phone's top row: the ribbon's words, then Menu, over the theme's rule.
+describe.each([320, 390])('the top of the page on a phone %i wide', width => {
+  test.each(THEMES.map(t => t.id))('in %s, is one row, with no letter cut and the rule from edge to edge', async theme => {
+    // It arrives in another theme, so what a letter needs is measured again.
+    const { page, errors, close } = await open('/euphonia/', { ...PHONE, width, height: 676 }, { storage: { [THEME_KEY]: THEMES.find(t => t.id !== theme).id } });
+    try {
+      await page.waitForSelector('.euphonia-menu-open:not([hidden])');
+      await page.select('#theme-pick', theme);
+      await page.evaluate(() => document.fonts.ready);
+      await page.waitForFunction(() => document.querySelector('.euphonia-top').style.getPropertyValue('--ribbon-below'));
+      const look = () => page.evaluate(() => {
+        const box = s => document.querySelector(s).getBoundingClientRect(), ribbon = box('.ribbon-top'), menu = box('.euphonia-menu-open'), bar = box('.euphonia-bar'), style = getComputedStyle(document.querySelector('.ribbon-top'));
+        const ink = document.createElement('canvas').getContext('2d');
+        ink.font = `${style.fontSize} ${style.fontFamily}`;
+        // Each word's box is trimmed to the capitals, so its foot is the baseline.
+        const cut = [...document.querySelectorAll('.ribbon-top [lang]')].filter(e => { const m = ink.measureText(e.textContent), foot = e.getBoundingClientRect().bottom; return foot - m.actualBoundingBoxAscent < ribbon.top - 0.5 || foot + m.actualBoundingBoxDescent > ribbon.bottom + 0.5; }).map(e => e.textContent);
+        return { cut, menu: [menu.width, menu.height], apart: ribbon.right <= menu.left, row: ribbon.top === bar.top && menu.bottom <= bar.bottom, rule: [bar.left, bar.right - innerWidth], low: bar.bottom < 64, under: box('.roof-picture').top - bar.bottom, wide: document.documentElement.scrollWidth - innerWidth };
+      });
+      await expect.poll(look, { timeout: 10000 }).toEqual({ cut: [], menu: [44, 44], apart: true, row: true, rule: [0, 0], low: true, under: 0, wide: 0 });
+      expect(errors).toEqual([]);
+    } finally { await close(); }
+  });
+
+  test('Menu says its name and whether it is open, and opens under the rule', async () => {
+    const { page, close } = await open('/euphonia/', { ...PHONE, width, height: 676 });
+    try {
+      const menu = await page.waitForSelector('.euphonia-menu-open:not([hidden])');
+      const said = async () => { const { name, role, expanded } = await page.accessibility.snapshot({ root: menu }); return { name, role, expanded: !!expanded }; };
+      expect(await said()).toEqual({ name: 'Menu', role: 'button', expanded: false });
+      await page.click('.euphonia-menu-open');
+      expect(await said()).toEqual({ name: 'Menu', role: 'button', expanded: true });
+      // (The rule's own height is drawn to a whole pixel.)
+      const gap = await page.evaluate(() => document.querySelector('.euphonia-aside').getBoundingClientRect().top - document.querySelector('.euphonia-bar').getBoundingClientRect().bottom);
+      expect(gap).toBeGreaterThanOrEqual(0);
+      expect(gap).toBeLessThan(1);
+      expect(await axe(page, '.euphonia-top')).toEqual([]);
+    } finally { await close(); }
+  });
+});

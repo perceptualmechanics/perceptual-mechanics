@@ -4647,10 +4647,18 @@ after the click, the old test fails as CI did and the new one passes.
 
 Tests: 105 unit and 941 browser passed. Accessibility: 233 pages clean.
 
-### 7.19.1 — The whole moon
+### 7.19.1 — The whole moon, and room on a phone
 
 **The rooftop's moon keeps its top.** The picture lost as much above as below, which on a wide, short window cut into the moon. It now loses what it must from below: the whole disc shows, with sky over it, from 1024x768 to 2560x1440, and a phone's picture is as it was. On a very wide window the picture grows, so the runners keep their feet.
 
 **A question's picture is as wide as its two answers,** 832px, and in line with them. At 1512x799 all twelve questions show their picture and both answers at once, in every theme; the crossroads stays full width.
 
 **"Start over" says so.** Coming back to a sitting half done, the button that begins again said "Sit down".
+
+**The top of the page on a phone is one row,** 60px where it was 107: the ribbon's words, three lines for Menu, and the theme's border under both from edge to edge.
+- **No letter is cut** in any of the six themes, at 320 or 390px. What is centred in the row is the words' ink, measured in the theme's face, and measured again when the theme changes; it used to be measured once, for the theme you came in on.
+- **A screen reader still hears "Menu",** and whether it's open. The button is 44px square.
+
+**And its words have room:** 24px margins, looser lines, a full gap between paragraphs. A friend's long name lines up under itself, the builder's cards sit in two frames where they sat in four, and the books' links are far enough apart for a thumb.
+- **"Run" shows at 390x676,** an iPhone with Firefox's own bars up, in every theme; it had been fitted to 760.
+- **Above 700px nothing moved:** 10,469 elements across the five tabs measured the same before and after.

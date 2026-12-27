@@ -119,6 +119,7 @@ footer.legal section a { text-decoration: underline; }
 :root {
   --gutter: 1.25rem;
 }
+@media (max-width: 700px) { :root { --gutter: 1.5rem; } }
 /* The page runs under a phone's notch and home line (viewport-fit=cover, which
    the tabs' bar needs); turned sideways, its words keep clear of the notch. */
 body { background: var(--ground); font-family: var(--type); padding-inline: env(safe-area-inset-left) env(safe-area-inset-right); }
@@ -159,24 +160,30 @@ body { background: var(--ground); font-family: var(--type); padding-inline: env(
 .theme-pick select:hover { border-bottom-color: var(--accent); }
 .theme-pick select:focus-visible { outline: 2px solid var(--focus); outline-offset: 1px; }
 .theme-pick option { color: var(--text); background-color: var(--surface-deep); }
-/* On a phone the bar is Menu alone, which opens the bar's buttons below it
-   (euphonia.tabs.js); they stacked three rows deep there, 220px of a 390x844
-   screen before the globe. The tabs go to the foot of the screen (below), "The
+/* On a phone the bar is Menu alone, three lines that open the bar's buttons
+   below it (euphonia.tabs.js); they stacked three rows deep there, 220px of a
+   390x844 screen before the globe. The bar and the top ribbon share one row:
+   the words run as far as the button, and the bar's rule runs under both,
+   from edge to edge. The tabs go to the foot of the screen (below), "The
    Reading" says "Reading" and "Character builder" "Builder" (their names stay
    whole), and the bottom ribbon, which only repeats the top one as a belt,
    gives its height to the globe. */
 .euphonia-menu-open { display: none; }
 @media (max-width: 700px) {
-	.euphonia-bar.has-menu { position: relative; gap: 0.4rem; }
+	.euphonia-top:has(> .has-menu) { --top-row: 3.2rem; --button: 2.75rem; --button-end: 0.35rem; grid-template-rows: auto minmax(0, 1fr); }
+	.euphonia-top:has(> .has-menu) > :is(.masthead, .has-menu) { grid-area: 1 / 1; }
+	.euphonia-top:has(> .has-menu) > .masthead { position: relative; z-index: 1; height: var(--top-row); margin-inline-end: calc(var(--button) + var(--button-end) - var(--gutter)); }
+	.euphonia-bar.has-menu { position: relative; box-sizing: content-box; height: var(--top-row); align-items: center; margin: 0 calc(-1 * var(--gutter)) 0.7rem; }
 	.euphonia-bar.has-menu .euphonia-menu-open {
-		display: block; margin: 0 0 0.35rem auto; font: inherit; font-size: 0.7rem; letter-spacing: 0.2em; text-transform: uppercase;
-		color: var(--text-muted); background: none; border: 1px solid var(--line); padding: 0.55rem 0.7rem; cursor: pointer;
+		display: grid; place-items: center; width: var(--button); height: var(--button); margin: 0 var(--button-end) 0 auto; padding: 0;
+		color: var(--text-muted); background: none; border: 0; cursor: pointer;
 	}
-	.euphonia-bar.has-menu .euphonia-menu-open[aria-expanded=true] { color: var(--text); border-color: var(--signal); }
-	.euphonia-bar.has-menu .euphonia-menu-open:focus-visible { outline: 2px solid var(--focus); outline-offset: 1px; }
+	.euphonia-menu-open svg { width: 1.5rem; height: 1.5rem; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; }
+	.euphonia-bar.has-menu .euphonia-menu-open[aria-expanded=true] { color: var(--accent); }
+	.euphonia-bar.has-menu .euphonia-menu-open:focus-visible { outline: 2px solid var(--focus); outline-offset: -3px; }
 	.euphonia-bar.has-menu .euphonia-aside {
-		display: none; position: absolute; top: calc(100% + 1px); right: 0; z-index: 30; margin: 0;
-		flex-direction: column; align-items: flex-end; gap: 0.6rem; padding: 0.9rem 1rem;
+		display: none; position: absolute; top: calc(100% + var(--ornament-rule-height, 1px)); right: 0; z-index: 30; margin: 0;
+		flex-direction: column; align-items: flex-end; gap: 0.6rem; padding: 0.9rem var(--gutter);
 		background: var(--surface-deep); border: 1px solid var(--line);
 	}
 	.euphonia-bar.menu-open .euphonia-aside { display: flex; }
@@ -200,16 +207,22 @@ body { background: var(--ground); font-family: var(--type); padding-inline: env(
    padded by that much on its inner side. Its outer rule lies flush with the
    window's edge, where the ink beyond it is cut. */
 .ribbon {
-  --ribbon-ink: var(--paper);
+  --ribbon-ink: var(--paper); --fade: 4em;
   margin-inline: calc(-1 * var(--gutter)); overflow: hidden;
   color: var(--ribbon-ink);
   font: 400 calc(1.5rem * sqrt(2))/1 var(--type);
   letter-spacing: 0.06em;
-  mask-image: linear-gradient(90deg, transparent, #000 4em, #000 calc(100% - 4em), transparent);
+  mask-image: linear-gradient(90deg, transparent, #000 var(--fade), #000 calc(100% - var(--fade)), transparent);
 }
 .ribbon-top { padding-block-end: var(--ribbon-below, 0); }
 .ribbon-bottom { padding-block-start: var(--ribbon-above, 0); }
 .ribbon:focus-visible { outline: 2px solid var(--focus); outline-offset: -3px; }
+/* Beside a phone's Menu the words are smaller and lose the rules, and what is
+   centred in the row (--top-row, above) is all their ink, not the capitals. */
+@media (max-width: 700px) {
+  .euphonia-top:has(> .has-menu) .ribbon-top { display: grid; align-items: center; box-sizing: border-box; height: 100%; margin-inline-end: 0; padding-block: var(--ribbon-above, 0) var(--ribbon-below, 0); font-size: 1.35rem; --fade: 2.2em; }
+  .euphonia-top:has(> .has-menu) .ribbon-top .ribbon-track { border: 0; }
+}
 .ribbon-track { display: flex; width: max-content; border-block: 1px solid var(--ribbon-ink); animation: ribbon-drift var(--ribbon-seconds, 120s) linear infinite; }
 .ribbon-bottom .ribbon-track { animation-direction: reverse; }
 /* One line across both, so they pause together. */
@@ -581,12 +594,14 @@ mark.map-mention:focus { outline: 1px solid var(--accent); outline-offset: 1px; 
   color: var(--accent); font-variant-caps: normal; letter-spacing: 0;
 }
 .b-section > legend ~ * { clear: both; }
-/* On a phone the chapters take the width: the form's frame and each card's
-   margin come in, so the cards inside a chapter keep a line's room. */
-@media (max-width: 600px) {
-  .builder-form { padding-inline: 0.6rem; }
-  :is(.b-section, .b-ghost) { --card-pad: 0.75rem; }
-  .b-class { padding-left: 0.6rem; }
+/* On a phone the chapters take the width: the form has no frame of its own
+   and a class no rule beside it, so the cards inside a chapter keep a line's
+   room. */
+@media (max-width: 700px) {
+  .builder { padding-top: 0; }
+  .builder-form { padding-inline: 0; box-shadow: none; }
+  :is(.b-section, .b-ghost) { --card-pad: 1rem; }
+  .b-tools { gap: 0.9rem 1.1rem; }
 }
 .b-field { display: grid; gap: 0.2rem; margin: 0 0 0.7rem; }
 .b-field > span { color: var(--text-quiet); font-size: 0.88rem; }
@@ -685,13 +700,14 @@ fieldset[data-touched] .b-problem, .b-problem.is-broken { color: var(--signal-te
   display: grid; grid-template-columns: repeat(auto-fill, minmax(max(11rem, (100% - 2 * var(--gap)) / 3), 1fr)); gap: var(--gap); margin: 0.3rem 0 0.8rem;
 }
 .b-card {
-  position: relative; display: flex; flex-direction: column; gap: 0.25rem; padding: 0.6rem 0.75rem 0.65rem;
+  --head: 0.6rem;
+  position: relative; display: flex; flex-direction: column; gap: 0.25rem; padding: var(--head) 0.75rem 0.65rem;
   background: var(--surface-deep); border: 1px solid var(--frame-edge); cursor: pointer;
 }
 .b-card:hover { border-color: var(--frame); }
 .b-card:has(:focus-visible) { outline: 2px solid var(--focus); outline-offset: 1px; }
 .b-card:is(:has(:checked), .is-chosen) { border-color: var(--accent); box-shadow: inset 0 0 0 1px var(--accent); }
-:root[data-ornament] .b-card:is(:has(:checked), .is-chosen) { padding-top: calc(0.6rem + var(--ornament-rule-height)); }
+:root[data-ornament] .b-card:is(:has(:checked), .is-chosen) { padding-top: calc(var(--head) + var(--ornament-rule-height)); }
 :root[data-ornament] .b-card:is(:has(:checked), .is-chosen)::before {
   content: ''; position: absolute; inset: 1px 1px auto; height: var(--ornament-rule-height);
   background: var(--ornament-rule) 0 0 / auto 100% repeat-x; pointer-events: none;
@@ -702,6 +718,13 @@ fieldset[data-touched] .b-problem, .b-problem.is-broken { color: var(--signal-te
 .b-deck-body .b-card:has(:checked) .b-card-line { -webkit-line-clamp: unset; line-clamp: none; }
 .b-card-facts { color: var(--text-muted); font-size: 0.8rem; margin-top: auto; }
 .b-card.is-chosen { cursor: default; margin: 0.3rem 0 0.4rem; }
+@media (max-width: 700px) {
+  .b-class { border-left: 0; padding-left: 0; }
+  :is(.b-deck-cards, .b-ghost-deck) { --gap: 0.8rem; }
+  .b-card { --head: 0.9rem; gap: 0.4rem; padding: var(--head) 1rem 1rem; }
+  .b-card-line { font-size: 0.95rem; line-height: 1.5; }
+  .b-card-facts { font-size: 0.88rem; }
+}
 .b-deck-chosen { margin: 0 0 0.3rem; }
 /* The rail of chapters: a list down the left on a wide window, on the form's
    ground, each a numbered way to its chapter. A lozenge, as printers set
@@ -797,6 +820,7 @@ fieldset[data-touched] .b-problem, .b-problem.is-broken { color: var(--signal-te
 /* The class's option lists and its weapons, each a group of its own. */
 .b-option-class { border: 1px solid var(--frame-edge); margin: 0 0 0.8rem; padding: 0.5rem 0.8rem 0.2rem; min-width: 0; }
 .b-group { margin: 0.3rem 0 0.2rem; color: var(--text-quiet); font-size: 0.82rem; }
+@media (max-width: 700px) { .b-group { margin: 1.1rem 0 0.5rem; font-size: 0.9rem; } }
 /* A language group: its fields, the given ones said above them. */
 .b-language { border: 0; margin: 0 0 0.6rem; padding: 0; min-width: 0; }
 .b-language > legend { color: var(--text-quiet); font-size: 0.88rem; padding: 0; margin-bottom: 0.3rem; }
@@ -847,7 +871,10 @@ fieldset[data-touched] .b-problem, .b-problem.is-broken { color: var(--signal-te
 .r-stage h2:focus { outline: none; }
 .r-picture { justify-self: stretch; box-sizing: border-box; aspect-ratio: 3; overflow: hidden; background: var(--pic-ground); border: 1px solid var(--frame-edge); box-shadow: 0 0 0 1px var(--case-edge); }
 .r-picture svg { display: block; width: 100%; height: 100%; }
-@media (max-width: 700px) { .r-picture { aspect-ratio: 2; } }
+@media (max-width: 700px) {
+  .r-picture { aspect-ratio: 2; }
+  .r-stage.is-question > h2 { font-size: 1.5rem; line-height: 1.32; }
+}
 /* A question's picture is as wide as its two answers, and the question runs on
    past it, so they all stay on a laptop's screen. */
 .is-question > .r-picture { max-width: min(100%, var(--answers)); }
@@ -868,12 +895,14 @@ fieldset[data-touched] .b-problem, .b-problem.is-broken { color: var(--signal-te
    below, but never more above than --sky, which leaves 20 units over the moon
    (98 round, 150 down); on a very wide window the picture grows, so that the
    moon and the roofs under it still fit. */
-.roof-picture { --high: max(11rem, min(var(--screen, 42svh), 25rem), 20vw); position: relative; height: var(--high); margin: -0.7rem calc(-1 * var(--gutter)) 0; container-type: inline-size; overflow: hidden; background: var(--pic-ground); }
+.roof-picture { --high: max(var(--least, 11rem), min(var(--screen, 42svh), 25rem), 20vw); position: relative; height: var(--high); margin: -0.7rem calc(-1 * var(--gutter)) 0; container-type: inline-size; overflow: hidden; background: var(--pic-ground); }
 .roof-picture svg { --wide: max(3 * var(--high), 100cqw); --sky: 32; position: absolute; top: 0; left: 0; width: var(--wide); height: calc(var(--wide) / 3); translate: calc(-1 * clamp(0px, var(--mid) / 1200 * var(--wide) - 50cqw, var(--wide) - 100cqw)) calc(-1 * min((var(--wide) / 3 - var(--high)) / 2, var(--sky) / 1200 * var(--wide))); will-change: translate; }
 /* On a phone the picture has what the bar and the opening leave it, so its
-   first choice shows without scrolling: 32.25rem is the header, the words and
-   the button in the theme whose face runs longest (Hindustan) at 390px. */
-@media (max-width: 700px) { .roof-picture { --screen: calc(100svh - var(--tab-bar) - 32.25rem); } }
+   first choice and the way past it show without scrolling: 32.25rem is the
+   header, the words and both of those in the theme whose face runs longest at
+   390px. On a shorter screen it stops at --least, and the choice still shows
+   at 676px, an iPhone with Firefox's own bars up. */
+@media (max-width: 700px) { .roof-picture { --screen: calc(100svh - var(--tab-bar) - 32.25rem); --least: 8.6rem; } }
 /* Where the view and the two of you are in each scene, in the drawing's units,
    each by the figure's middle; --face -1 turns one round. The moon hangs over
    the gap, and goes behind the elf because the story has it there. */
@@ -937,6 +966,23 @@ fieldset[data-touched] .b-problem, .b-problem.is-broken { color: var(--signal-te
 .roof-friend { border-top: 1px solid var(--line); }
 .roof-friend summary { padding: 0.6rem 0; color: var(--text); font-size: 1.2rem; cursor: pointer; }
 .roof-friend small { display: block; font-size: 1rem; color: var(--accent); }
+/* On a phone the story has a book's room: looser lines, a full gap between
+   paragraphs, and a friend's name that wraps lines up under itself, its
+   arrow drawn beside it. */
+@media (max-width: 700px) {
+  .roof-screen { padding-top: 1.5rem; }
+  .roof-screen h2 { margin-bottom: 0.85rem; font-size: 1.6rem; line-height: 1.2; }
+  .roof-screen :is(p, li) { font-size: 1.06rem; line-height: 1.62; }
+  .roof-screen p { margin-bottom: 1.05rem; }
+  .roof-choice { margin: 0.8rem 0; padding: 0.75rem 1.1rem; }
+  :is(p, div) + .roof-choice { margin-top: 1.35rem; }
+  .roof-roll { gap: 1.2rem; margin: 1.2rem 0; padding: 1.1rem; }
+  .roof-friend summary { display: block; position: relative; padding: 1rem 0 1rem 1.6rem; line-height: 1.35; }
+  .roof-friend summary::-webkit-details-marker { display: none; }
+  .roof-friend summary::before { content: ''; position: absolute; left: 0.15rem; top: 1.45rem; border-left: 0.5rem solid var(--accent); border-block: 0.33rem solid transparent; }
+  .roof-friend[open] summary::before { rotate: 90deg; }
+  .roof-friend small { margin-top: 0.3rem; line-height: 1.45; }
+}
 .roof-book { margin-top: 1.6rem; padding-top: 1rem; border-top: 1px solid var(--line); }
 .roof-plain { max-width: 40rem; margin: 0 auto; padding: 1.4rem var(--gutter) 0; }
 /* From the Workshop (scripts/workshop.js): the site's one long read, so its
@@ -988,10 +1034,18 @@ main:has(.shelf:not([hidden])) ~ .euphonia-foot .colophon { display: none; }
 }
 /* On a phone each book has a shelf of its own, the cover and its words
    both standing on it: the board is the book's, not the cover's. */
+@media (max-width: 700px) {
+  .shelf-heading { margin: 1.2rem 0 1.1rem; }
+  .book-about { gap: 0.5rem; }
+  .book-title { line-height: 1.25; }
+  .book-line { font-size: 0.98rem; line-height: 1.55; }
+  .book-go { gap: 0.2rem; }
+  .book-go a { padding-block: 0.55rem; }
+}
 @media (max-width: 620px) {
   .shelf { --book-cover: 7.5rem; width: 100%; }
-  .shelf-books { grid-template-columns: 1fr; }
-  .book { position: relative; flex-direction: row; align-items: flex-end; gap: 1rem; }
+  .shelf-books { grid-template-columns: 1fr; gap: 2.2rem; }
+  .book { position: relative; flex-direction: row; align-items: flex-end; gap: 1.1rem; }
   .book-cover { position: static; flex: 0 0 var(--book-cover); }
   .book-cover::after { left: 0; right: 0; }
   .book-about { padding: 0 0 0.2rem; }
@@ -1008,6 +1062,7 @@ main:has(.shelf:not([hidden])) ~ .euphonia-foot .colophon { display: none; }
 .r-picks { justify-self: stretch; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.9rem; max-width: var(--answers); }
 .r-pick { min-height: 7rem; padding: 1rem 1.15rem; font: inherit; font-size: 1.14rem; text-align: left; color: var(--paper); background: var(--case); border: 1px solid var(--frame); box-shadow: 0 0 0 1px var(--case-edge); cursor: pointer; }
 .r-pick small { display: block; margin-top: 0.35rem; color: var(--paper); font-size: 0.9rem; font-style: italic; }
+@media (max-width: 700px) { .r-picks { gap: 1rem; } }
 .r-pick:hover, .r-pick:focus-visible { border-color: var(--accent); color: var(--accent); }
 .r-symbol:focus-visible, .r-pick:focus-visible, .r-regions button:focus-visible, .r-acts button:focus-visible, .r-map:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
 .r-map { justify-self: stretch; display: block; line-height: 0; border: 0.3rem solid var(--case); box-shadow: inset 0 0 0 1px var(--frame), 0 0 0 1px var(--case-edge); }

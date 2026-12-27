@@ -242,8 +242,9 @@ test.each([[1512, 799], [1920, 1080], [2560, 1440], [2560, 1080], [1024, 768], [
   } finally { await close(); }
 });
 
-test.each(THEMES.map(t => t.id))('in %s, a phone opens on the runner, the words and "Run"', async theme => {
-  const { page, close } = await open('/euphonia/', { ...PHONE, width: 390, height: 760 }, { storage: { [THEME_KEY]: theme } });
+// 676 is an iPhone's 844 less Firefox's own bars.
+test.each(THEMES.flatMap(t => [[t.id, 844], [t.id, 676]]))('in %s, a phone %i tall opens on the runner, the words and "Run"', async (theme, height) => {
+  const { page, close } = await open('/euphonia/', { ...PHONE, width: 390, height }, { storage: { [THEME_KEY]: theme } });
   try {
     await at(page, 'rooftop');
     await page.waitForSelector('.roof-you');
