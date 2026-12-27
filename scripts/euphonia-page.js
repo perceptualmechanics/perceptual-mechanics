@@ -162,9 +162,11 @@ export function themePick() {
 // which). The buttons come with the file.
 const READING = new URL('../src/euphonia/euphonia.reading.json', import.meta.url);
 const hasReading = () => existsSync(READING);
+const readingFrame = () => (hasReading() ? JSON.parse(readFileSync(READING, 'utf8')).data.frame : null);
 function reading(welcome) {
-  if (!hasReading()) return '';
-  const { doors, intro, plain } = JSON.parse(readFileSync(READING, 'utf8')).data.frame;
+  const frame = readingFrame();
+  if (!frame) return '';
+  const { doors, intro, plain } = frame;
   return `<section class="reading is-door" id="the-reading" role="tabpanel" aria-labelledby="tab-reading" tabindex="-1" hidden>
 <div class="r-bar"><span class="r-act"></span><ol class="r-road" aria-hidden="true"></ol><a class="r-door" href="#builder" hidden>${esc(doors.know)}</a></div>
 <div class="r-stage is-still"><div class="r-open" data-frame="intro">${crossroadsSvg}</div><h2 data-frame="intro">${esc(intro.title)}</h2><p class="r-lede" data-frame="intro">${inline(intro.text)}</p><h2 data-frame="plain" hidden>${esc(plain.title)}</h2><p class="r-lede" data-frame="plain" hidden>${inline(plain.text)}</p><p role="status">Opening the reading…</p></div>
@@ -199,7 +201,7 @@ const TAB_ICONS = {
 };
 // Each tab: its name, the panel it opens, and its words, of which a phone
 // shows the last (tab-long is the rest).
-const TABS = [['reading', 'the-reading', 'The', 'Reading'], ['rooftop', 'the-rooftop', 'The', 'Rooftop'], ['map', 'map-figure', '', 'Globe'], ['builder', 'character-builder', 'Character', 'Builder'], ['books', 'the-books', 'The', 'Books']];
+const TABS = [['rooftop', 'the-rooftop', 'The', 'Rooftop'], ['reading', 'the-reading', 'The', 'Reading'], ['map', 'map-figure', '', 'Globe'], ['builder', 'character-builder', 'Character', 'Builder'], ['books', 'the-books', 'The', 'Books']];
 function tabs() {
   const tab = ([name, panel, long, word]) => {
     // The name whole, as a sentence has it; the Reading is a proper name.
@@ -509,8 +511,8 @@ ${regions.data.map(r => `<li><button type="button" data-region="${slug(r.name)}"
 </ul>
 <h3>The book</h3>
 <ul>
-${hasReading() ? '<li><button type="button" data-go="#reading">The Reading</button></li>\n' : ''}<li><button type="button" data-go="#rooftop">The rooftop</button></li>
-<li><button type="button" data-go="#books">The books</button></li>
+<li><button type="button" data-go="#rooftop">The rooftop</button></li>
+${hasReading() ? '<li><button type="button" data-go="#reading">The Reading</button></li>\n' : ''}<li><button type="button" data-go="#books">The books</button></li>
 ${pages.map(([id, name]) => `<li><button type="button" data-page="${id}">${name}</button></li>`).join('\n')}
 </ul>
 ${regions.status === 'draft' ? `${DRAFT_NOTE_HTML}\n` : ''}</nav>
@@ -607,7 +609,7 @@ export function injectEuphonia(html, d = euphoniaFiles(), world = worldData(), f
     .replace('<!--euphonia-tabs-->', tabs())
     .replace('<!--euphonia-map-->', mapStage(d, world, fixtures, calendars, tongues))
     .replace('<!--euphonia-builder-->', `${builder()}\n${shelf(d.modules.data, d.shelf, d.links, d.covers, d.welcome.data)}`)
-    .replace('<!--euphonia-reading-->', `${reading(d.welcome.data)}\n${rooftop(roof, roofBook)}`)
+    .replace('<!--euphonia-reading-->', `${rooftop(roof, roofBook, readingFrame())}\n${reading(d.welcome.data)}`)
     .replace('<!--euphonia-rooftop-plain-->', rooftopPlain(roof, roofBook))
     .replace('<!--euphonia-colophon-->', colophon(d.welcome.data))
     .replace('<!--euphonia-footer-->', euphoniaFooter(d.legal.data, { folded: true }));

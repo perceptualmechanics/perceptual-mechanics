@@ -5,6 +5,7 @@ import { describe, test, expect } from 'vitest';
 import { open, axe, PHONE, DESKTOP } from './page.js';
 import { data } from './rules.js';
 import { plain } from '../../src/euphonia/euphonia.markdown.js';
+import { THEMES, THEME_KEY } from '../../src/euphonia/euphonia.themes.js';
 import { SCREENS, choicesOf, rooftopWords } from '../../scripts/rooftop.js';
 
 const roof = data('rooftop').data, words = rooftopWords();
@@ -24,15 +25,16 @@ describe.each([['phone', PHONE], ['desktop', DESKTOP]])('the rooftop on a %s', (
       await at(page, 'rooftop');
       expect(await page.evaluate(() => scrollY)).toBe(0);
       // Each screen's choices, those behind a roll or a fight's end included.
-      const offered = await page.$$eval('.roof-screen', screens => screens.map(s => [s.dataset.at, [s, ...[...s.querySelectorAll('template')].map(t => t.content)].flatMap(x => [...x.querySelectorAll('.roof-choice')].map(a => a.hash.slice(1)))]));
+      const offered = await page.$$eval('.roof-screen', screens => screens.map(s => [s.dataset.at, [s, ...[...s.querySelectorAll('template')].map(t => t.content)].flatMap(x => [...x.querySelectorAll('.roof-choice:not(.is-onward)')].map(a => a.hash.slice(1)))]));
       const to = Object.fromEntries(offered), seen = new Set(), queue = ['rooftop'];
       while (queue.length) { const s = queue.shift(); if (!seen.has(s)) { seen.add(s); queue.push(...to[s]); } }
       expect([...seen].sort()).toEqual(Object.keys(SCREENS).sort());
       for (const s of seen) expect([...new Set(to[s])].sort()).toEqual([...new Set(choicesOf(s, words))].sort());
+      await choose(page, 'rooftop-gap');
       await choose(page, 'rooftop-3');
       expect(await page.evaluate(() => document.activeElement.id)).toBe('rooftop-3-title');
       await page.goBack();
-      await at(page, 'rooftop');
+      await at(page, 'rooftop-gap');
       expect(errors).toEqual([]);
     } finally { await close(); }
   });
@@ -49,7 +51,7 @@ describe.each([['phone', PHONE], ['desktop', DESKTOP]])('the rooftop on a %s', (
       expect(told.length).toBeGreaterThan(20);
       for (const p of told) expect(book).toContain(tidy(p).replace(own, '').trim());
       expect(told.join(' ')).not.toMatch(/\bpencil\b|\bgo (?:back )?to \d/i);
-      for (const s of ['rooftop', 'rooftop-1', 'rooftop-3', 'rooftop-next']) {
+      for (const s of ['rooftop', 'rooftop-gap', 'rooftop-1', 'rooftop-3', 'rooftop-7-ask', 'rooftop-next']) {
         await page.evaluate(h => { location.hash = h; }, s);
         await at(page, s);
         expect(await axe(page, '#the-rooftop')).toEqual([]);
@@ -59,9 +61,10 @@ describe.each([['phone', PHONE], ['desktop', DESKTOP]])('the rooftop on a %s', (
   });
 
   test('a roll is made, summed and told, and the choice it leads to is on the screen', async () => {
-    const { page, errors, close } = await open('/euphonia/#rooftop', size, STILL);
+    const { page, errors, close } = await open('/euphonia/#rooftop-gap', size, STILL);
     try {
-      await at(page, 'rooftop');
+      await at(page, 'rooftop-gap');
+      await page.waitForSelector('.roof-you');
       for (const [n, says, next] of [[5, "You rolled 5. Add 5 and that's 10. You needed 10.", 'rooftop-2'], [4, "You rolled 4. Add 5 and that's 9. You needed 10.", 'rooftop-3-across']]) {
         await choose(page, 'rooftop-1');
         await load(page, [n, 20]);
@@ -72,16 +75,16 @@ describe.each([['phone', PHONE], ['desktop', DESKTOP]])('the rooftop on a %s', (
         // The picture's foot, the die and the choice share the screen, clear of the tabs' bar.
         const seen = await page.evaluate(sel => {
           const box = s => document.querySelector(s).getBoundingClientRect(), bar = box('.euphonia-tabs');
-          return { figure: box('.roof-you').bottom, die: box(`${sel} .roof-die`).top, choice: box(`${sel} .roof-choice`).bottom, foot: bar.top > innerHeight / 2 ? bar.top : innerHeight };
+          return { above: box('.roof-you').top, figure: box('.roof-you').bottom, die: box(`${sel} .roof-die`).top, choice: box(`${sel} .roof-choice`).bottom, foot: bar.top > innerHeight / 2 ? bar.top : innerHeight };
         }, HERE);
-        expect(seen.figure).toBeGreaterThan(0);
+        expect(seen.above).toBeGreaterThan(0);
         expect(seen.die).toBeGreaterThan(seen.figure);
         expect(seen.choice).toBeLessThanOrEqual(seen.foot);
         // A die that has been rolled doesn't roll again, and keeps the focus.
         await press(page);
         expect(await text(page, '.roof-said')).toBe(says);
         await page.goBack();
-        await at(page, 'rooftop');
+        await at(page, 'rooftop-gap');
       }
       expect(errors).toEqual([]);
     } finally { await close(); }
@@ -149,22 +152,121 @@ describe.each([['phone', PHONE], ['desktop', DESKTOP]])('the rooftop on a %s', (
     } finally { await close(); }
   });
 
+  test('the die on the jump sends you across the moon, in full stride until you land', async () => {
+    const { page, errors, close } = await open('/euphonia/#rooftop-1', size);
+    try {
+      await at(page, 'rooftop-1');
+      await page.waitForSelector('.roof-you');
+      // Every frame from the press until she stands: the scene, the poses that
+      // show, and how far the runner is from the moon's middle, in its radii.
+      const frames = await page.evaluate(sel => new Promise(done => {
+        const seen = [], picture = document.querySelector('.roof-picture'), you = picture.querySelector('.roof-you'), disc = picture.querySelector('.roof-moon circle');
+        const middle = e => { const b = e.getBoundingClientRect(); return [b.x + b.width / 2, b.y + b.height / 2, b.width / 2]; };
+        Math.random = () => 0.62;
+        document.querySelector(`${sel} .roof-die`).click();
+        const start = performance.now();
+        const look = () => {
+          const poses = [...you.querySelectorAll('.roof-pose > *')].filter(p => getComputedStyle(p).visibility === 'visible').map(p => p.classList[0]);
+          const [x, y] = middle(you.querySelector(`.${poses[0]}`)), [mx, my, r] = middle(disc);
+          seen.push({ t: performance.now() - start, scene: picture.dataset.scene, poses, off: Math.hypot(x - mx, y - my) / r, told: document.querySelector(`${sel} .roof-said`).textContent !== '' });
+          if (seen.at(-1).t < 2600) requestAnimationFrame(look); else done(seen);
+        };
+        requestAnimationFrame(look);
+      }), HERE);
+      expect(frames.length).toBeGreaterThan(20);
+      expect(frames.every(f => f.poses.length === 1)).toBe(true);
+      // One leap, then standing: never a stride dropped in the air.
+      expect(frames.map(f => f.poses[0]).filter((p, i, all) => p !== all[i - 1])).toEqual(['as-leap', 'as-stand']);
+      expect([...new Set(frames.map(f => f.scene))]).toEqual(['leap', 'terrace']);
+      // Before the moon's face, with the die settled and the roll already told.
+      const across = frames.filter(f => f.off < 0.4);
+      expect(across.at(-1).t - across[0].t).toBeGreaterThan(300);
+      expect(across.some(f => f.told)).toBe(true);
+      expect(errors).toEqual([]);
+    } finally { await close(); }
+  });
+
+  test('it hands over to the Reading, with a way past it for someone who has been before', async () => {
+    const { page, errors, close } = await open('/euphonia/', size, STILL);
+    const opened = () => page.evaluate(() => [location.hash, document.querySelector('[role=tab][aria-selected=true]').id]);
+    try {
+      await at(page, 'rooftop');
+      await page.click(`${HERE} .roof-else a`);
+      await page.waitForFunction(() => !document.getElementById('character-builder').hidden);
+      expect(await opened()).toEqual(['#builder', 'tab-builder']);
+      await page.evaluate(() => { location.hash = 'rooftop-7-ask'; });
+      await at(page, 'rooftop-7-ask');
+      expect(await page.$$eval(`${HERE} .roof-choice`, as => as.map(a => a.textContent))).toEqual(['Find out who you are', 'Be one of her friends']);
+      await page.click(`${HERE} .is-onward`);
+      await page.waitForFunction(() => !document.getElementById('the-reading').hidden);
+      expect(await opened()).toEqual(['#reading', 'tab-reading']);
+      await page.goBack();
+      await at(page, 'rooftop-7-ask');
+      expect(errors).toEqual([]);
+    } finally { await close(); }
+  });
+
   test('the die spins and the view follows, and nothing moves for a reader who asks', async () => {
     for (const still of [false, true]) {
       const { page, close } = await open('/euphonia/#rooftop-1', size, still ? STILL : {});
       try {
         await at(page, 'rooftop-1');
+        await page.waitForSelector('.roof-you');
         // Every face the die shows from the press on.
         await page.evaluate(sel => { const face = document.querySelector(`${sel} .roof-die span`); window.faces = []; new MutationObserver(() => faces.push(face.textContent)).observe(face, { childList: true, characterData: true, subtree: true }); }, HERE);
         await press(page);
         await page.waitForSelector(`${HERE} .roof-choice`);
         expect(await page.evaluate(() => faces.length)).toBe(still ? 1 : 10);
+        if (still) expect(['terrace', 'cross']).toContain(await page.$eval('.roof-picture', p => p.dataset.scene));
         await page.evaluate(() => { location.hash = 'rooftop-7'; });
         await at(page, 'rooftop-7');
         expect(await page.evaluate(() => document.querySelector('.roof-picture').getAnimations({ subtree: true }).length > 0)).toBe(!still);
       } finally { await close(); }
     }
   });
+});
+
+// The front door on a phone, in every theme's face: the first choice shows
+// without scrolling, above the tabs' bar, and so does the runner.
+test.each(THEMES.map(t => t.id))('in %s, a phone opens on the runner, the words and "Run"', async theme => {
+  const { page, close } = await open('/euphonia/', { ...PHONE, width: 390, height: 760 }, { storage: { [THEME_KEY]: theme } });
+  try {
+    await at(page, 'rooftop');
+    await page.waitForSelector('.roof-you');
+    await page.evaluate(() => document.fonts.ready);
+    const seen = await page.evaluate(sel => {
+      const box = s => document.querySelector(s).getBoundingClientRect(), picture = box('.roof-picture'), you = box('.roof-you .as-leap');
+      return { runner: you.top > picture.top && you.bottom < picture.bottom && you.left > picture.left && you.right < picture.right, spare: box('.euphonia-tabs').top - box(`${sel} .roof-choice`).bottom, scrolled: scrollY };
+    }, HERE);
+    expect(seen).toMatchObject({ runner: true, scrolled: 0 });
+    expect(seen.spare).toBeGreaterThan(0);
+  } finally { await close(); }
+});
+
+// A quarter of a megabyte: nobody who came for the globe or a book pays for it.
+test('the picture comes when the rooftop opens, once, and the game is all there without it', async () => {
+  const { page, errors, close } = await open('/euphonia/#books', DESKTOP);
+  try {
+    const asked = [];
+    page.on('request', q => { if (/rooftop.*\.svg/.test(q.url())) asked.push(q.url()); });
+    await page.reload({ waitUntil: 'networkidle0' });
+    expect(asked).toEqual([]);
+    await page.click('#tab-rooftop');
+    await page.waitForSelector('.roof-picture svg');
+    await page.click('#tab-books');
+    await page.click('#tab-rooftop');
+    expect(asked.length).toBe(1);
+    await page.setRequestInterception(true);
+    page.on('request', q => (/rooftop.*\.svg/.test(q.url()) ? q.abort() : q.continue()));
+    await page.reload({ waitUntil: 'load' });
+    await at(page, 'rooftop');
+    await choose(page, 'rooftop-gap');
+    await choose(page, 'rooftop-1');
+    await press(page);
+    await page.waitForSelector(`${HERE} .roof-choice`);
+    expect(await page.$('.roof-picture svg')).toBe(null);
+    expect(errors).toEqual([]);
+  } finally { await close(); }
 });
 
 test('without scripts the game is on the page as the book prints it, every step with its address', async () => {

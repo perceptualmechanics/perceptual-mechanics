@@ -1,7 +1,8 @@
 // The rooftop: A First Look's opening game, as the page plays it. The story and
 // the numbers are the book's (euphonia.rooftop.json, from the export); the
 // game's own short lines are in euphonia.rooftop.words.json; the picture is
-// euphonia.rooftop.svg. Every screen is in the page, one section each, named by
+// euphonia.rooftop.svg, which the page fetches when the tab first opens. Every
+// screen is in the page, one section each, named by
 // its address; euphonia.rooftop.js shows one at a time and rolls the die.
 //
 // A screen keeps the number of the book's step it plays (#rooftop-3), so an
@@ -17,10 +18,12 @@ export const rooftopWords = () => JSON.parse(file('euphonia.rooftop.words.json')
 // Each screen, in the order the story can reach it, and the scene its picture
 // shows (styles/euphonia.css places everyone in it).
 export const SCREENS = {
-  'rooftop': 'gap', 'rooftop-1': 'gap', 'rooftop-2': 'terrace', 'rooftop-5': 'terrace', 'rooftop-2-read': 'terrace',
+  'rooftop': 'chase', 'rooftop-gap': 'gap', 'rooftop-1': 'gap', 'rooftop-2': 'terrace', 'rooftop-5': 'terrace', 'rooftop-2-read': 'terrace',
   'rooftop-3': 'fight', 'rooftop-3-across': 'cross', 'rooftop-3-ambush': 'cross',
   'rooftop-4': 'run', 'rooftop-6': 'fall', 'rooftop-6-up': 'run', 'rooftop-7': 'elf', 'rooftop-7-ask': 'elf', 'rooftop-next': 'elf',
 };
+// The screen whose roll is a leap: she is in the air while the die is.
+const LEAP = 'rooftop-1';
 // The book's step a screen plays, and what a fight, a check or a plain screen
 // offers.
 export const stepOf = at => /^rooftop-(\d+)/.exec(at)?.[1] ?? '';
@@ -91,9 +94,9 @@ function cut(paragraphs, starts) {
 function stories(r) {
   const at = n => story(textOf(r, String(n)));
   const [fall, up] = cut(at(6), 'The gutter lets go.'), [elf, ask] = cut(at(7), '"Who sent the letter?"');
-  const [letter, bearer] = cut(at(5), 'You are the bearer.');
+  const [run, gap] = cut(story(r.lead), 'So now you\'re on a roof.'), [letter, bearer] = cut(at(5), 'You are the bearer.');
   return {
-    'rooftop': story(r.lead), 'rooftop-1': at(1), 'rooftop-2': at(2), 'rooftop-5': letter, 'rooftop-2-read': [/^.*?\./.exec(bearer[0])[0]],
+    'rooftop': run, 'rooftop-gap': gap, 'rooftop-1': at(1), 'rooftop-2': at(2), 'rooftop-5': letter, 'rooftop-2-read': [/^.*?\./.exec(bearer[0])[0]],
     'rooftop-3': at(3), 'rooftop-3-across': at(3), 'rooftop-3-ambush': at(3), 'rooftop-4': at(4),
     // The last sentence of the fall is where to go next, not the story.
     'rooftop-6': fall, 'rooftop-6-up': up.map(p => p.replace(/ Go to \*\*7\.\*\*$/, '')), 'rooftop-7': elf, 'rooftop-7-ask': ask,
@@ -134,22 +137,27 @@ function friend({ name, text }) {
   return `<details class="roof-friend"><summary>${inline(name)} <small>${inline(who.replace(/^\*(.*)\*$/, '$1'))}</small></summary>\n${blocks(rest.join('\n\n'))}\n</details>`;
 }
 
-// The game, a tab's panel. `book` is the line that sends a reader to the book.
-export function rooftop(r, book) {
+// The game, a tab's panel. `book` is the line that sends a reader to the book,
+// and `reading`, where there is one, the Reading's opening: the elf hands over
+// to it, and its door for someone who has been before stands under the first
+// choice here too.
+export function rooftop(r, book, reading) {
   const words = rooftopWords(), { rules, errors } = rooftopRules(r), told = stories(r);
   if (errors.length) throw new Error(`the rooftop's numbers: ${errors.join('; ')}`);
   const screen = (at, scene) => {
     const own = words.screens[at] ?? {}, n = stepOf(at);
     const title = own.title ?? (n ? r.steps.find(s => String(s.n) === n).title : at === 'rooftop' ? r.title : r.after.title);
     const said = own.line ? [`${told[at].join(' ')} ${own.line}`] : told[at];
-    return `<section class="roof-screen" data-at="${at}" data-scene="${scene}" aria-labelledby="${at}-title"${at === 'rooftop' ? '' : ' hidden'}>
+    const onward = own.onward && reading ? `<a class="roof-choice is-onward" href="#reading">${inline(own.onward)}</a>\n` : '';
+    const known = at === 'rooftop' && reading ? `\n<p class="roof-else"><a href="#builder">${inline(reading.doors.know)}</a></p>` : '';
+    return `<section class="roof-screen" data-at="${at}" data-scene="${scene}"${at === LEAP ? ' data-leap' : ''} aria-labelledby="${at}-title"${at === 'rooftop' ? '' : ' hidden'}>
 <h2 id="${at}-title" tabindex="-1">${inline(title)}</h2>
 ${paragraphs(said)}
-${isFight(at) ? fight(r, words) : own.rule ? check(at, r, words, rules) : at === 'rooftop-next' ? `${r.cast.map(friend).join('\n')}\n${choices(own.choices)}\n${book}` : choices(own.choices)}
+${isFight(at) ? fight(r, words) : own.rule ? check(at, r, words, rules) : at === 'rooftop-next' ? `${r.cast.map(friend).join('\n')}\n${choices(own.choices)}\n${book}` : `${onward}${choices(own.choices)}${known}`}
 </section>`;
   };
   return `<section class="rooftop" id="the-rooftop" role="tabpanel" aria-labelledby="tab-rooftop" tabindex="-1" data-rules="${JSON.stringify(rules).replace(/"/g, '&quot;')}" hidden>
-<div class="roof-picture" data-scene="gap" role="img" aria-label="${words.picture}">${file('euphonia.rooftop.svg')}</div>
+<div class="roof-picture" data-scene="${SCREENS.rooftop}" role="img" aria-label="${words.picture}"></div>
 ${Object.entries(SCREENS).map(([at, scene]) => screen(at, scene)).join('\n')}
 </section>`;
 }

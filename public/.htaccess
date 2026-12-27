@@ -127,9 +127,10 @@ RewriteRule ^euphonia/(.*/)?index\.html$ /euphonia/%1 [L,R=301]
 # Compression for the same data, 2026-11-16. DreamHost gzips HTML, JS and CSS
 # on its own but sent application/json and application/octet-stream as they
 # are: 3.1 MB for Euphonia's seven largest files, 1.04 MB gzipped (measured,
-# gzip -6), and the globe waits on the world and the borders.
+# gzip -6), and the globe waits on the world and the borders. SVG joined them
+# for the rooftop's picture: 254 KB, 88 KB gzipped.
 <IfModule mod_deflate.c>
-  <FilesMatch "\.(json|bin)$">
+  <FilesMatch "\.(json|bin|svg)$">
     SetOutputFilter DEFLATE
   </FilesMatch>
 </IfModule>

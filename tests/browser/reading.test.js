@@ -20,7 +20,7 @@ describe.each([['phone', PHONE], ['desktop', DESKTOP]])('the Reading on a %s', (
   let page, errors, close;
   beforeAll(async () => {
     // A fresh context (see page.js), so no earlier Reading is remembered.
-    ({ page, errors, close } = await open('/euphonia/', size));
+    ({ page, errors, close } = await open('/euphonia/#reading', size));
     // Each step has its own address (#reading-s1, #reading-d2 …). Click, then
     // wait for the address to move on and the step clicked to be gone: the
     // next is drawn in the hashchange that follows, a task later, and until
@@ -121,8 +121,8 @@ const holdReading = () => {
   const fetch = window.fetch;
   window.fetch = (url, ...rest) => (/\/euphonia\.reading-[^/]*\.json$/.test(String(url)) ? new Promise(() => {}) : fetch(url, ...rest));
 };
-// A reader who skipped the stranger and left the page on the Reading.
-const PLAIN = { 'pm-euphonia-reading': JSON.stringify({ answers: {}, framed: false, page: 0, chosen: null, reached: null, drawn: null }), 'pm-euphonia-last': '#reading' };
+// A reader who skipped the stranger on an earlier visit.
+const PLAIN = { 'pm-euphonia-reading': JSON.stringify({ answers: {}, framed: false, page: 0, chosen: null, reached: null, drawn: null }) };
 const requested = (page, pattern) => page.evaluate(p => performance.getEntriesByType('resource').some(e => new RegExp(p).test(e.name)), pattern);
 // What the stage shows: the stranger's art, the title on screen, its buttons, its status line.
 const shownStage = page => page.$eval('.r-stage', s => ({
@@ -145,7 +145,7 @@ const sameAsSent = (page, frame) => page.evaluate(async frame => {
 
 describe.each([['phone', PHONE], ['desktop', DESKTOP]])('the Reading\'s first screen on a %s', (_, size) => {
   test('shows the crossroads before the Reading\'s file arrives, and the globe waits', async () => {
-    const { page, errors, close } = await open('/euphonia/', size, { before: holdReading });
+    const { page, errors, close } = await open('/euphonia/#reading', size, { before: holdReading });
     try {
       await page.waitForFunction(() => !document.getElementById('the-reading').hidden);
       const shown = await shownStage(page);
@@ -164,7 +164,7 @@ describe.each([['phone', PHONE], ['desktop', DESKTOP]])('the Reading\'s first sc
     } finally { await close(); }
   });
   test('the script draws the page\'s own crossroads, with its buttons, without fading it in again; then the globe starts', async () => {
-    const { page, errors, close } = await open('/euphonia/', size);
+    const { page, errors, close } = await open('/euphonia/#reading', size);
     try {
       await page.waitForSelector('.r-stage .r-go');
       expect(await sameAsSent(page, 'intro')).toEqual({ art: true, title: true, lede: true, moving: 0 });
@@ -175,7 +175,7 @@ describe.each([['phone', PHONE], ['desktop', DESKTOP]])('the Reading\'s first sc
   test('one who skipped the stranger meets the plain questions from the first paint', async () => {
     // Every frame until the buttons come, the stage as drawn: the stranger
     // must never be on screen.
-    const { page, errors, close } = await open('/euphonia/', size, { storage: PLAIN, before: () => {
+    const { page, errors, close } = await open('/euphonia/#reading', size, { storage: PLAIN, before: () => {
       window.__stranger = 0;
       const tick = () => { if (document.querySelector('.r-open')?.getBoundingClientRect().height > 0) window.__stranger++; requestAnimationFrame(tick); };
       requestAnimationFrame(tick);
@@ -188,7 +188,7 @@ describe.each([['phone', PHONE], ['desktop', DESKTOP]])('the Reading\'s first sc
     } finally { await close(); }
   });
   test('and sees them while the Reading\'s file is on its way', async () => {
-    const { page, errors, close } = await open('/euphonia/', size, { storage: PLAIN, before: holdReading });
+    const { page, errors, close } = await open('/euphonia/#reading', size, { storage: PLAIN, before: holdReading });
     try {
       await page.waitForFunction(() => !document.getElementById('the-reading').hidden);
       const shown = await shownStage(page);
@@ -200,13 +200,13 @@ describe.each([['phone', PHONE], ['desktop', DESKTOP]])('the Reading\'s first sc
 });
 
 test('the Reading\'s tab comes back to the step it was left at, address and all', async () => {
-  const { page, errors, close } = await open('/euphonia/', DESKTOP);
+  const { page, errors, close } = await open('/euphonia/#reading', DESKTOP);
   try {
     await (await page.waitForSelector('.r-go')).evaluate(e => e.click());
     await page.waitForFunction(() => /^#reading-./.test(location.hash));
     const left = await page.evaluate(() => location.hash);
     await page.click('#tab-map');
-    expect(await page.evaluate(() => location.hash)).toBe('');
+    expect(await page.evaluate(() => location.hash)).toBe('#globe');
     await page.click('#tab-reading');
     expect(await page.evaluate(() => location.hash)).toBe(left);
     expect(errors).toEqual([]);

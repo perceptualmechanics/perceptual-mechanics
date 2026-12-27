@@ -10,18 +10,29 @@ const roll = sides => 1 + Math.floor(Math.random() * sides);
 const say = (el, line, values = {}) => { el.innerHTML = inline(fill(line, values)); };
 // The die turns over this many times, this far apart, before it lands.
 const TURNS = 9, TURN_MS = 55;
+// How long she hangs across the moon once the die has landed, before she does.
+const HANG_MS = 650;
+// The scenes that have her in the air.
+const FLYING = ['chase', 'leap', 'run'];
 const lessMotion = matchMedia('(prefers-reduced-motion: reduce)');
 
-export function initRooftop(panel) {
+// `drawing` is the picture on its way, which euphonia.tabs.js asks for beside
+// this file. Resolves once it is up.
+export function initRooftop(panel, drawing) {
   const top = panel.closest('.euphonia-top'), picture = panel.querySelector('.roof-picture');
   const screens = [...panel.querySelectorAll('.roof-screen')], rules = JSON.parse(panel.dataset.rules);
   const find = () => screens.find(s => s.dataset.at === location.hash.slice(1));
-  let spinning = 0;
+  let waiting = 0;
+  const still = () => lessMotion.matches || top.classList.contains('motion-paused');
+  function scene(name) {
+    picture.classList.toggle('is-landing', FLYING.includes(picture.dataset.scene) && !FLYING.includes(name));
+    picture.dataset.scene = name;
+  }
 
   // One screen's die: `next` is what its next press does with the roll. A die
   // with nothing to roll for keeps its place in the tab order, so whoever
   // pressed it isn't dropped at the top of the page.
-  function dieOf(screen) {
+  function dieOf(screen, pressed = () => {}) {
     const die = screen.querySelector('.roof-die'), face = die.querySelector('span');
     let next = null;
     const ready = then => { next = then; die.setAttribute('aria-disabled', String(!then)); if (then) face.textContent = words.die.face; };
@@ -29,10 +40,11 @@ export function initRooftop(panel) {
       if (!next) return;
       const then = next, rolled = roll(20);
       ready(null);
-      let turns = lessMotion.matches || top.classList.contains('motion-paused') ? 0 : TURNS;
+      pressed();
+      let turns = still() ? 0 : TURNS;
       const turn = () => {
         face.textContent = turns ? roll(20) : rolled;
-        if (turns--) spinning = setTimeout(turn, TURN_MS);
+        if (turns--) waiting = setTimeout(turn, TURN_MS);
         else then(rolled);
       };
       turn();
@@ -49,9 +61,14 @@ export function initRooftop(panel) {
 
   function startCheck(screen) {
     const { add, need } = rules[screen.dataset.at], { said } = parts(screen);
-    dieOf(screen).ready(n => {
+    const leaps = 'leap' in screen.dataset;
+    dieOf(screen, () => { if (leaps) scene('leap'); }).ready(n => {
       say(said, words.rolled, { n, add, total: n + add, need });
       follow(screen, n + add >= need ? 'made' : 'missed');
+      if (!leaps) return;
+      // She lands where the next choice finds her.
+      const next = parts(screen).after.querySelector('.roof-choice').hash.slice(1), land = () => scene(screens.find(s => s.dataset.at === next).dataset.scene);
+      if (still()) land(); else waiting = setTimeout(land, HANG_MS);
     });
   }
 
@@ -97,13 +114,13 @@ export function initRooftop(panel) {
   }
 
   function show(screen, { focus = false } = {}) {
-    clearTimeout(spinning);
+    clearTimeout(waiting);
     for (const s of screens) s.hidden = s !== screen;
     // Whoever was brought down stays down: the man in the next scene is the
     // other one, so he is there already and doesn't get up and cross to it.
     picture.classList.toggle('is-another', 'down' in picture.dataset);
     delete picture.dataset.down;
-    picture.dataset.scene = screen.dataset.scene;
+    scene(screen.dataset.scene);
     if (screen.querySelector('.roof-die')) {
       const { said, after } = parts(screen);
       said.replaceChildren();
@@ -116,4 +133,5 @@ export function initRooftop(panel) {
   }
   addEventListener('hashchange', () => { const screen = find(); if (screen) show(screen, { focus: true }); });
   show(find() ?? screens[0]);
+  return drawing.then(svg => { picture.innerHTML = svg; });
 }

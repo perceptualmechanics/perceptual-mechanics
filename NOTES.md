@@ -4617,10 +4617,14 @@ after the click, the old test fails as CI did and the new one passes.
 - **An entry's file starts with its number,** `02-grand-tournament.md`, so two entries of one day keep their order. The number isn't in the address, and no address changed.
 - Tests: 76 unit and 905 browser passed. Accessibility: 233 pages clean.
 
-### 7.19.0 — The rooftop plays, and the tabs go to the thumb
+### 7.19.0 — The rooftop is the front door
 
-**The rooftop is a game now.** It was the book's page with links; it's a picture, buttons and a die that plays.
-- **Venice at night across the top,** with you in red and the man in the beak. The figures move with the story and the view follows them, all in the stylesheet, in its own colors whatever the theme.
+**The rooftop goes first, and it's a game now.** `/euphonia/` opens on it, on every visit, and the tabs run Rooftop, Reading, Globe, Builder, Books.
+- **It opens on you, already running:** the book's first two paragraphs and one button, "Run". Someone who has been before has "I know what I want" under it.
+- **It ends at the Reading:** "Find out who you are" opens it, and "Be one of her friends" the five people.
+- **The Globe has an address, `#globe`,** since the bare one is the rooftop's; a reload there stays there. Coming back to the last tab you had open went with the old front door.
+- **Venice at night across the top,** engraved like the covers in their three colors, whatever the theme. You're the runner from the cover of A First Look, and the die on the first jump sends you across the moon the way she goes there. The figures change pose with the story and the view follows them, all in the stylesheet.
+- **The picture loads with the tab,** not the page: 254 KB, 88 KB gzipped. All ten scenes match the approved drawing to the pixel.
 - **Choices say what you do,** the die spins, lands and does the sum, and a fight passes back and forth with both sides' Hit Points on the screen. No dice, pencil or step numbers needed.
 - **Every number is read out of the book's own sentences.** A new gate, `verify-euphonia-rooftop`, fails if the book says one two ways, stops saying it, or sends a reader somewhere the game doesn't; the game's own lines may not state a number at all.
 - **Each scene keeps its address,** and how you got there is in it, so Back, a reload and a shared link find the same one.
@@ -4628,6 +4632,9 @@ after the click, the old test fails as CI did and the new one passes.
 
 **On a phone the five tabs are a bar along the bottom,** an icon over a word, 59px tall. The fifth tab had pushed Menu onto a line of its own and the words down to 11px.
 - **It stays out of the way:** clear of an iPhone's home line, gone while a keyboard is up, and every page ends above it. The widest face leaves 10px to spare at 320px.
+- **The rooftop's picture takes what the words leave it,** so "Run" shows without scrolling at 390 by 760 in every theme.
 - **Fields on a phone are 16px,** so an iPhone doesn't zoom in on one and stay there.
 - **Above 700px nothing moved:** 722 elements on four tabs measured the same as the live site.
 - **60 frames a second** through the rooftop's scenes in Chrome and Firefox, at 1440x900 at 2x and 390x844 at 3x: 95% of frames within 16.7 ms.
+
+**Fixed on the way:** arrowing along the tabs to the Reading lost the keyboard's place, because its first screen took the focus when it arrived.

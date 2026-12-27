@@ -855,7 +855,7 @@ fieldset[data-touched] .b-problem, .b-problem.is-broken { color: var(--signal-te
 .r-doors ul { display: flex; flex-wrap: wrap; gap: 0.3rem 1.5rem; margin: 0; padding: 0; list-style: none; }
 .r-doors .welcome-open { margin: 0.5rem 0 0; padding: 0; border: 0; }
 /* The rooftop: A First Look's opening game (scripts/rooftop.js). The picture
-   runs the window's width over the screen's words, in its own night colours
+   runs the window's width over the screen's words, in its own three colours
    (euphonia.rooftop.svg); everything under it is the theme's. */
 .rooftop { min-height: calc(100svh - var(--tab-bar)); box-sizing: border-box; padding-bottom: 3rem; }
 .rooftop[hidden], .roof-screen[hidden] { display: none; }
@@ -864,27 +864,47 @@ fieldset[data-touched] .b-problem, .b-problem.is-broken { color: var(--signal-te
    height, or its width where that takes more, and slides so that the scene's
    middle (--mid, in the drawing's 1200 units) is the picture's, as far as its
    edges let it. */
-.roof-picture { --high: clamp(11rem, var(--screen, 42svh), 25rem); position: relative; height: var(--high); margin: -0.7rem calc(-1 * var(--gutter)) 0; container-type: inline-size; overflow: hidden; }
+.roof-picture { --high: clamp(11rem, var(--screen, 42svh), 25rem); position: relative; height: var(--high); margin: -0.7rem calc(-1 * var(--gutter)) 0; container-type: inline-size; overflow: hidden; background: var(--ground); }
 .roof-picture svg { --wide: max(3 * var(--high), 100cqw); position: absolute; top: 50%; left: 0; width: var(--wide); height: calc(var(--wide) / 3); translate: calc(-1 * clamp(0px, var(--mid) / 1200 * var(--wide) - 50cqw, var(--wide) - 100cqw)) -50%; will-change: translate; }
-/* On a phone the picture, the die and what follows a roll share a screen. */
-@media (max-width: 700px) { .roof-picture { --screen: 28svh; } }
-/* Where the view and the two of you are in each scene, in the drawing's units. */
-.roof-you { transform: translate(var(--you)) rotate(var(--you-turn, 0deg)); }
-.roof-him { transform: translate(var(--him)) rotate(var(--him-turn, 0deg)); }
-.roof-picture[data-scene=gap] { --mid: 420; --you: 400px, 262px; --him: 225px, 262px; }
-.roof-picture[data-scene=terrace] { --mid: 640; --you: 800px, 262px; --him: 330px, 262px; }
-.roof-picture[data-scene=fight] { --mid: 330; --you: 330px, 262px; --him: 240px, 262px; }
-.roof-picture[data-scene=cross] { --mid: 880; --you: 940px, 250px; --him: 850px, 250px; }
-.roof-picture[data-scene=run] { --mid: 960; --you: 1090px, 250px; --him: 790px, 250px; }
-.roof-picture[data-scene=fall] { --mid: 600; --you: 566px, 340px; --you-turn: -24deg; --him: 420px, 262px; }
-.roof-picture[data-scene=elf] { --mid: 870; --you: 890px, 250px; --him: 620px, 372px; --him-turn: 100deg; }
-.roof-picture[data-down] { --him-turn: -80deg; }
-.roof-balcony, .roof-elf, .roof-blade { opacity: 0; }
-.roof-picture[data-scene=fall] .roof-balcony, .roof-picture[data-scene=elf] .roof-elf, .roof-picture:is([data-scene=fight], [data-scene=cross]):not([data-down]) .roof-blade { opacity: 1; }
+/* On a phone the picture has what the bar and the opening leave it, so its
+   first choice shows without scrolling: 32.25rem is the header, the words and
+   the button in the theme whose face runs longest (Hindustan) at 390px. */
+@media (max-width: 700px) { .roof-picture { --screen: calc(100svh - var(--tab-bar) - 32.25rem); } }
+/* Where the view and the two of you are in each scene, in the drawing's units,
+   each by the figure's middle; --face -1 turns one round. The moon hangs over
+   the gap, and goes behind the elf because the story has it there. */
+.roof-moon { transform: translate(600px, 150px); }
+.roof-picture[data-scene=elf] .roof-moon { transform: translate(872px, 150px); }
+.roof-you { transform: translate(var(--you)); }
+.roof-him { transform: translate(var(--him)); }
+.roof-pose { transform: scale(0.2); }
+.roof-you .roof-pose { transform: scale(calc(0.2 * var(--face, 1)), 0.2); }
+.roof-picture[data-scene=chase] { --mid: 300; --you: 318px, 196px; --him: 120px, 204px; }
+.roof-picture[data-scene=gap] { --mid: 420; --you: 398px, 204px; --him: 208px, 204px; }
+.roof-picture[data-scene=leap] { --mid: 600; --you: 606px, 150px; --him: 318px, 204px; }
+.roof-picture[data-scene=terrace] { --mid: 640; --you: 824px, 203px; --him: 372px, 204px; }
+.roof-picture[data-scene=fight] { --mid: 320; --you: 368px, 204px; --him: 238px, 204px; --face: -1; }
+.roof-picture[data-scene=cross] { --mid: 880; --you: 968px, 192px; --him: 838px, 192px; --face: -1; }
+.roof-picture[data-scene=run] { --mid: 920; --you: 1010px, 184px; --him: 812px, 192px; }
+.roof-picture[data-scene=fall] { --mid: 620; --you: 644px, 206px; --him: 404px, 204px; }
+.roof-picture[data-scene=elf] { --mid: 850; --you: 1030px, 192px; --him: 610px, 196px; --face: -1; }
+/* Each figure is drawn in every pose it takes, and shows the scene's. */
+.roof-pose > * { visibility: hidden; }
+.roof-picture:is([data-scene=gap], [data-scene=terrace], [data-scene=elf]) .roof-you .as-stand,
+.roof-picture:is([data-scene=fight], [data-scene=cross]) .roof-you .as-guard,
+.roof-picture:is([data-scene=chase], [data-scene=leap], [data-scene=run]) .roof-you .as-leap,
+.roof-picture[data-scene=fall] .roof-you .as-fall,
+.roof-picture:not([data-scene=elf], [data-down]) .roof-him .as-stand,
+.roof-picture[data-down] .roof-him .as-sat,
+.roof-picture[data-scene=elf] .roof-him .as-fall { visibility: visible; }
+.roof-balcony, .roof-elf { opacity: 0; }
+.roof-picture[data-scene=fall] .roof-balcony, .roof-picture[data-scene=elf] .roof-elf { opacity: 1; }
 @media (prefers-reduced-motion: no-preference) {
   .euphonia-top:not(.motion-paused) .roof-picture svg { transition: translate 0.9s ease-in-out; }
-  .euphonia-top:not(.motion-paused) :is(.roof-you, .roof-picture:not(.is-another) .roof-him) { transition: transform 0.9s cubic-bezier(0.4, 0, 0.3, 1); }
+  .euphonia-top:not(.motion-paused) :is(.roof-moon, .roof-you, .roof-picture:not(.is-another) .roof-him) { transition: transform 0.9s cubic-bezier(0.4, 0, 0.3, 1); }
   .euphonia-top:not(.motion-paused) :is(.roof-balcony, .roof-elf) { transition: opacity 0.6s; }
+  /* A runner in the air keeps her stride until she is all but down. */
+  .euphonia-top:not(.motion-paused) .roof-picture.is-landing .roof-you :is(.roof-pose, .roof-pose > *) { transition: visibility 0s 0.78s, transform 0s 0.78s; }
 }
 .roof-screen { max-width: 40rem; margin: 0 auto; padding-top: 1rem; }
 .roof-screen h2 { margin: 0 0 0.5rem; color: var(--text); font-size: clamp(1.65rem, 4.4vw, 2.6rem); line-height: 1.1; font-weight: 400; text-wrap: balance; }
@@ -894,6 +914,9 @@ fieldset[data-touched] .b-problem, .b-problem.is-broken { color: var(--signal-te
 .roof-choice { display: block; margin: 0.6rem 0; padding: 0.65rem 1rem; font-size: 1.12rem; line-height: 1.5; color: var(--paper); background: var(--case); border: 1px solid var(--frame); text-decoration: none; }
 .roof-choice:hover { border-color: var(--accent); }
 :is(.roof-choice, .roof-die, .roof-book a, .roof-friend summary):focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+.roof-choice.is-onward { color: var(--ground); background: var(--skip); border-color: var(--skip); font-weight: 600; }
+.roof-choice.is-onward:hover { background: var(--accent-bright); }
+.roof-else { margin-top: 1.1rem; }
 .roof-roll { display: flex; align-items: center; gap: 1.1rem; margin: 0.8rem 0; padding: 0.8rem 1rem; background: var(--surface-deep); border: 1px solid var(--frame); }
 .roof-roll .roof-rule { margin: 0; color: var(--text-soft); }
 /* A twenty-sided die, seen point up; the button keeps its corners, so its

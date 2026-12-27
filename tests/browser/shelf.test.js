@@ -190,7 +190,7 @@ describe.each([['phone', PHONE], ['desktop', DESKTOP]])('the shelf as its covers
 describe.each([['phone', PHONE], ['desktop', DESKTOP]])('the Reading\'s front door on a %s', (_, size) => {
   let page, errors, close;
   beforeAll(async () => {
-    ({ page, errors, close } = await open('/euphonia/', size));
+    ({ page, errors, close } = await open('/euphonia/#reading', size));
     await page.waitForSelector('.reading.is-door .r-go', { visible: true });
   });
   afterAll(() => close());

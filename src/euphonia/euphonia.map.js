@@ -1361,19 +1361,8 @@ export async function initMap(stage) {
     const a = e.target.closest('a[href^="#"]');
     if (a && a.hash === location.hash) { e.preventDefault(); openFromAddress(); }
   });
-  // Without the Reading to open on, a first visit opens on the Welcome,
-  // without taking the focus from where the page put it; the browser
-  // remembers it was shown, and where it can't, every visit is a first. An
-  // address names what to open instead.
-  const WELCOMED = 'pm-euphonia-welcomed';
-  function firstVisit() {
-    if (location.hash || document.getElementById('tab-reading')) return false;
-    let seen = null;
-    try { seen = localStorage.getItem(WELCOMED); localStorage.setItem(WELCOMED, '1'); } catch { /* no storage: a first visit */ }
-    return !seen;
-  }
   // The address the page opens at waits for the globe's first measure:
   // a chapter zooms to its region, and before the globe has a size the fit
   // is no number (and the zoom with it, for good).
-  measured.then(() => (firstVisit() ? openPage('welcome') : openFromAddress()));
+  measured.then(openFromAddress);
 }

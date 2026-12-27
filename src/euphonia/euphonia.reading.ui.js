@@ -63,7 +63,9 @@ export async function initReading(panel, file) {
     door.href = person() ? linkFor(person()) : answers.map ? builderLink({ ...blank(), homeland: answers.map.region }) : '#builder';
     const title = stage.querySelector('h2');
     title.tabIndex = -1;
-    title.focus({ preventScroll: true });
+    // The first screen can come after its tab was opened from the keyboard,
+    // which goes on along the tabs from there.
+    if (!document.activeElement.closest('[role=tablist]')) title.focus({ preventScroll: true });
     if (at > 0) panel.scrollIntoView({ block: 'start' });
   }
   const FIRST = 'At the crossroads', SECOND = 'Who is waiting', THIRD = 'Tonight';

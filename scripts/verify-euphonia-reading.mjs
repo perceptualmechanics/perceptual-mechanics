@@ -7,7 +7,6 @@ import * as engine from '../src/euphonia/euphonia.character.js';
 import { checkReading, steps, ranked, pages, why, fnv1a, answerKey, usesOf, freshPlay, act, tonight, asked } from '../src/euphonia/euphonia.reading.js';
 import { SYMBOLS } from '../src/euphonia/euphonia.reading.symbols.js';
 import { openSaves } from '../src/euphonia/euphonia.saves.js';
-import { landing } from '../src/euphonia/euphonia.door.js';
 import { injectEuphonia } from './euphonia-page.js';
 
 const json = url => JSON.parse(readFileSync(url, 'utf8'));
@@ -35,12 +34,6 @@ export function verifyEuphoniaReading({ data = SITE, exported = existsSync(file(
   s.remove(id); if (s.list().length !== 1 || s.play(id) !== null) fail('removing a character leaves it or its play');
   const refused = openSaves({ getItem: () => null, setItem: () => { throw new Error('no'); }, removeItem: () => {} }), mem = refused.put(null, 'C', 'X');
   if (refused.ok || refused.list()[0]?.id !== mem) fail('a browser that refuses storage breaks saving, or goes unmentioned');
-  // The front door: only the bare address gets it, and a return goes back.
-  const bare = { hash: '', search: '', last: null, hasReading: true };
-  for (const [given, want] of [[{}, '#reading'], [{ last: '' }, null], [{ last: '#builder' }, '#builder'], [{ last: '#europe' }, '#europe'], [{ last: '#reading-d2' }, '#reading'], [{ last: '#reading-tonight' }, '#reading-tonight'], [{ hash: '#people' }, null], [{ search: '?c=x' }, null], [{ hasReading: false }, null]]) {
-    const got = landing({ ...bare, ...given });
-    if (got !== want) fail(`the front door: ${JSON.stringify(given)} opens ${got}, not ${want}`);
-  }
   let people = 0;
   if (exported) {
     // The page is built from the site's own export, so its links are held only

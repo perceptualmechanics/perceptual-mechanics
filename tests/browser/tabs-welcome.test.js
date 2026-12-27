@@ -1,4 +1,4 @@
-// The Euphonia page's tabs (the Reading, the rooftop, the Globe, the character
+// The Euphonia page's tabs (the rooftop, the Reading, the Globe, the character
 // builder, the books): their order, the addresses that open each one, and the keyboard
 // moves a tab list should have (arrows, Home, End). Then the welcome page.
 import { describe, test, expect, afterEach } from 'vitest';
@@ -25,9 +25,24 @@ describe.each([['phone', PHONE], ['desktop', DESKTOP]])('the tabs on a %s', (_, 
     return o;
   };
 
-  test('the Reading comes first, then the rooftop, the Globe, the builder and the books', async () => {
+  test('the rooftop comes first, then the Reading, the Globe, the builder and the books', async () => {
     const { page } = await at('');
-    expect((await tabState(page)).order).toEqual(['tab-reading', 'tab-rooftop', 'tab-map', 'tab-builder', 'tab-books']);
+    expect((await tabState(page)).order).toEqual(['tab-rooftop', 'tab-reading', 'tab-map', 'tab-builder', 'tab-books']);
+  });
+
+  test('the bare address is the rooftop\'s, on a return too, and a reload on the Globe stays there', async () => {
+    const { page } = await at('');
+    const opened = async () => [await page.evaluate(() => location.hash), (await tabState(page)).selected];
+    expect(await opened()).toEqual(['#rooftop', 'tab-rooftop']);
+    await page.click('#tab-map');
+    expect(await opened()).toEqual(['#globe', 'tab-map']);
+    await page.reload({ waitUntil: 'load' });
+    await page.waitForSelector('.euphonia-tabs:not([hidden])');
+    expect(await opened()).toEqual(['#globe', 'tab-map']);
+    await page.goto(page.url().split('#')[0].replace(/euphonia\/$/, ''));
+    await page.goto(`${page.url()}euphonia/`);
+    await page.waitForSelector('.euphonia-tabs:not([hidden])');
+    expect(await opened()).toEqual(['#rooftop', 'tab-rooftop']);
   });
 
   test.each([
@@ -44,16 +59,26 @@ describe.each([['phone', PHONE], ['desktop', DESKTOP]])('the tabs on a %s', (_, 
   });
 
   test('arrows, Home and End move along the tabs, wrapping round, and select as they go', async () => {
-    const { page } = await at('#reading');
-    await page.focus('#tab-reading');
+    const { page } = await at('#rooftop');
+    await page.focus('#tab-rooftop');
     const moves = [];
     for (const key of ['ArrowRight', 'ArrowRight', 'ArrowRight', 'ArrowRight', 'ArrowRight', 'ArrowLeft', 'End', 'Home']) {
       await page.keyboard.press(key);
       moves.push(await page.evaluate(() => [document.activeElement.id, document.querySelector('[role=tab][aria-selected=true]').id]));
     }
     // Each move: focus and selection land on the same tab.
-    expect(moves.map(([focus]) => focus)).toEqual(['tab-rooftop', 'tab-map', 'tab-builder', 'tab-books', 'tab-reading', 'tab-books', 'tab-books', 'tab-reading']);
+    expect(moves.map(([focus]) => focus)).toEqual(['tab-reading', 'tab-map', 'tab-builder', 'tab-books', 'tab-rooftop', 'tab-books', 'tab-books', 'tab-rooftop']);
     expect(moves.every(([focus, selected]) => focus === selected)).toBe(true);
+  });
+
+  test('the Reading, coming to a tab opened from the keyboard, leaves the focus on it', async () => {
+    const { page } = await at('#rooftop');
+    await page.focus('#tab-rooftop');
+    await page.keyboard.press('ArrowRight');
+    await page.waitForSelector('.r-stage .r-go');
+    expect(await page.evaluate(() => document.activeElement.id)).toBe('tab-reading');
+    await page.click('.r-go');
+    await page.waitForFunction(() => document.activeElement.matches('.r-stage h2'));
   });
 
   // Each theme sets its own face, and a wide one (Noto Serif) once pushed the
@@ -143,7 +168,7 @@ test('the bar is a phone\'s alone, says nothing of its icons, and goes while a k
     await page.waitForSelector('.euphonia-tabs:not([hidden])');
     const place = () => page.$eval('.euphonia-tabs', t => getComputedStyle(t).position);
     const names = () => page.$$eval('.euphonia-tabs [role=tab]', ts => ts.map(t => t.getAttribute('aria-label') ?? t.textContent.trim()));
-    expect([await place(), await names()]).toEqual(['fixed', ['The Reading', 'The rooftop', 'Globe', 'Character builder', 'The books']]);
+    expect([await place(), await names()]).toEqual(['fixed', ['The rooftop', 'The Reading', 'Globe', 'Character builder', 'The books']]);
     expect(await page.$$eval('.euphonia-tabs svg', s => s.every(x => x.getAttribute('aria-hidden') === 'true'))).toBe(true);
     // The globe's stage, and the panel over its foot, end where the bar begins.
     expect(await page.evaluate(() => document.querySelector('.map-stage').getBoundingClientRect().bottom <= document.querySelector('.euphonia-tabs').getBoundingClientRect().top)).toBe(true);
