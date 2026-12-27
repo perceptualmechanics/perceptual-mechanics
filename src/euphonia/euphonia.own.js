@@ -220,7 +220,7 @@ export function ownBuild(d, { profile, heart, region, people, name, mentor }, { 
     // what the engine still says is what the book leaves to the player.
     const before = JSON.stringify(state);
     if (!SOURCES.flatMap(source => fills.filter(f => f.source === source)).some(f => { f.run(); return JSON.stringify(state) !== before; })) {
-      return { state, problems: r.problems.map(p => p.message), notes: r.notes.map(n => n.message), cls, traits: profile.traits, background, people: people.people, region };
+      return { state, problems: r.problems.map(p => p.message), notes: r.notes.map(n => n.message), cls, traits: profile.traits, background, people: people.people, region, mentor };
     }
   }
   throw new Error(`${cls}: the build didn't settle`);

@@ -1082,6 +1082,10 @@ main:has(.shelf:not([hidden])) ~ .euphonia-foot .colophon { display: none; }
 :root[data-ornament] :is(.r-card, .r-sheet)::before { content: ''; display: block; height: var(--ornament-band-height); margin: -1.1rem -1.25rem 0.9rem; background: var(--ornament-band) 0 0 / auto 100% repeat-x; }
 .r-card { display: flex; flex-direction: column; gap: 0.6rem; }
 .r-mine { justify-self: stretch; max-width: 40rem; min-height: 12rem; }
+/* Their picture runs the card's width, right under the band. */
+.r-mine > .r-picture { margin: -1.1rem -1.25rem 0.4rem; border-width: 0 0 1px; box-shadow: none; }
+:root[data-ornament] .r-mine:has(> .r-picture)::before { margin-bottom: 0.5rem; }
+.r-did { font-size: 1.12rem; }
 .r-others { margin-top: 0.6rem; }
 .r-head { display: flex; gap: 0.75rem; align-items: center; }
 .r-card h3, .r-sheet h2 { margin: 0; color: var(--case); font-weight: 600; font-variant-caps: small-caps; letter-spacing: 0.03em; line-height: 1.1; }
@@ -1097,6 +1101,9 @@ main:has(.shelf:not([hidden])) ~ .euphonia-foot .colophon { display: none; }
 :is(.r-card, .r-sheet) a { color: var(--sheet-mark); }
 :is(.r-card, .r-sheet) .r-label { color: var(--sheet-mark); font-weight: 600; }
 .r-card .r-row { margin-top: auto; padding-top: 0.45rem; }
+.r-next { grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: 0.6rem 1.5rem; align-items: baseline; padding-top: 0.8rem; border-top: 1px solid var(--sheet-rule); }
+.r-link { padding: 0; font: inherit; color: var(--sheet-mark); text-decoration: underline; background: none; border: 0; cursor: pointer; }
+.r-link:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
 .r-card .r-go, .r-sheet .r-go { color: var(--paper); background: var(--case); }
 .r-sigil { display: block; width: 4.4rem; height: 4.4rem; flex: none; color: var(--sheet-mark); }
 .r-sigil svg { display: block; width: 100%; height: 100%; }

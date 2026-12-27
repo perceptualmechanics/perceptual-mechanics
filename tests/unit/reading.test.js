@@ -10,9 +10,9 @@
 // code or the data on purpose) before you trust it to catch anything.
 import { describe, test, expect } from 'vitest';
 import { readFileSync } from 'node:fs';
-import { fnv1a, answerKey, ranked, pages, checkReading, usesOf, paceOf } from '../../src/euphonia/euphonia.reading.js';
+import { fnv1a, answerKey, ranked, pages, checkReading, usesOf, paceOf, deeds, goesBy, moveKey, borrowed, saidOfSomebody } from '../../src/euphonia/euphonia.reading.js';
 import { SYMBOLS } from '../../src/euphonia/euphonia.reading.symbols.js';
-import { checkPictures } from '../../scripts/verify-euphonia-reading.mjs';
+import { checkPictures, checkYou } from '../../scripts/verify-euphonia-reading.mjs';
 
 // The real Reading data and the real region list, exactly as the site loads them.
 const read = name => JSON.parse(readFileSync(new URL(`../../src/euphonia/euphonia.${name}.json`, import.meta.url), 'utf8'));
@@ -140,5 +140,34 @@ describe('the pictures against their questions', () => {
     const p = structuredClone(right);
     change(p);
     expect(checkPictures(p, titles, files)).toEqual(says);
+  });
+});
+
+// The player's own card, at the end: what they did, what they are, and the move
+// they borrow from one of the book's people.
+describe('the player\'s own card', () => {
+  const you = read('reading.you');
+  const did = (...weights) => Object.fromEntries(weights.map((w, i) => [`d${i + 1}`, { weights: w }]));
+  test('tells the three answers that did most to choose them, strongest first', () => {
+    const a = did({ steel: 1, road: 1 }, { faith: 2 }, { mercy: 2, steel: 1 }, { mercy: 2, faith: 1 }, { road: 2 });
+    expect(deeds(reading, ['mercy', 'faith', 'steel', 'power'], a)).toEqual(['d3', 'd4', 'd2']);
+  });
+  test('tells three even where only one swayed it, the rest as they were asked', () => {
+    expect(deeds(reading, ['lore'], did({ steel: 1 }, { road: 2 }, { mercy: 1 }, { lore: 1 }, { care: 1 }))).toEqual(['d4', 'd1', 'd2']);
+  });
+  test('knows a namesake by a whole name, not by its letters', () => {
+    expect(['Ana Kitumba', 'Ana', 'Mariana', 'Anatole Roy'].map(name => goesBy('Ana', { name }))).toEqual([true, true, false, false]);
+  });
+  test('nobody\'s move comes to the player as "she" or "his"', () => {
+    const lines = reading.roster.map(p => borrowed(p, you.moves).line);
+    expect(lines.filter(saidOfSomebody)).toEqual([]);
+    // The book says some of them that way, so there was something to turn.
+    expect(reading.roster.filter(p => saidOfSomebody(p.signature.line)).length).toBeGreaterThan(0);
+  });
+  test('the site\'s words fit the Reading, and the check says what doesn\'t', () => {
+    expect(checkYou(you, reading)).toEqual([]);
+    const broken = structuredClone(you), rage = reading.roster.find(p => saidOfSomebody(p.signature.line));
+    delete broken.classes.Bard; broken.classes.Artificer = 'x'; delete broken.moves[moveKey(rage)]; broken.moves['Nobody: Nothing'] = 'x';
+    expect(checkYou(broken, reading)).toEqual(['no line for the Bard', 'a line for "Artificer", which the Reading doesn\'t build', `"${moveKey(rage)}" is said of its owner, not of the player`, 'nobody has "Nobody: Nothing" to lend']);
   });
 });

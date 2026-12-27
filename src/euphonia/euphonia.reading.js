@@ -114,6 +114,22 @@ export function why(d, p, answers, most = 3) {
   if (answers.map?.region === p.region) said.push(`your road starts in ${p.region}`);
   return said.slice(0, most);
 }
+// What the player did, for their own card: the dilemmas ("d2") whose answers did
+// most to choose these traits, strongest first. All of them are the player's
+// own, so one that swayed nothing still fills a place. `sort` keeps ties in the
+// order asked.
+export function deeds(d, traits, answers, most = 3) {
+  const weight = step => Object.entries(answers[step].weights).reduce((n, [t, w]) => n + (traits.includes(t) ? w : 0), 0);
+  return Array.from({ length: asked(d) }, (_, i) => `d${i + 1}`).sort((a, b) => weight(b) - weight(a)).slice(0, most);
+}
+// Whether somebody of the book's goes by this name: "Tetua", or the "Ana" of
+// "Ana Kitumba", but not the one in "Mariana".
+export const goesBy = (name, p) => ` ${p.name} `.includes(` ${name} `);
+// A book person's signature move, as the player's own: `moves` has the ones the
+// book says of that person ("her blade"), said to the player.
+export const moveKey = p => `${p.build.classes[0].subclass}: ${p.signature.name}`;
+export const borrowed = (p, moves) => ({ ...p.signature, line: moves[moveKey(p)] ?? p.signature.line });
+export const saidOfSomebody = line => /\b(he|him|his|she|her|hers)\b/i.test(line);
 
 // What a person's level 3 names, found among what the builder offers: the
 // subclass by its whole words ("Lore" is the College of Lore), the species by

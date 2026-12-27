@@ -8,12 +8,13 @@ import { blank, builderLink, encode } from './euphonia.build.js';
 import { openSaves } from './euphonia.saves.js';
 import { saw } from './euphonia.seer.js';
 import { inline } from './euphonia.markdown.js';
-import { checkReading, steps, asked, draw as drawDilemmas, ranked, pages, why, usesOf, paceOf, freshPlay, act, tonight } from './euphonia.reading.js';
-import { ownCharacter } from './euphonia.own.js';
+import { checkReading, steps, asked, draw as drawDilemmas, ranked, pages, why, deeds, goesBy, borrowed, fnv1a, usesOf, paceOf, freshPlay, act, tonight } from './euphonia.reading.js';
+import { ownCharacter, ownChoice } from './euphonia.own.js';
 import { KEPT } from './euphonia.door.js';
 import { SYMBOLS, symbolSvg, sigilSvg } from './euphonia.reading.symbols.js';
 import { showDrawing, fetchDrawing } from './euphonia.drawing.js';
 import pictures from './euphonia.reading.pictures.json';
+import words from './euphonia.reading.you.json';
 
 const pictureOf = q => pictures.questions[q.title];
 function frameOf({ file, alt }) {
@@ -23,6 +24,10 @@ function frameOf({ file, alt }) {
 }
 
 const ROUTE = '#reading';
+// Who is playing tonight, where it's the player's own character and not one of
+// the book's people, who go by their ids.
+const OWN = 'own';
+const sentence = said => `${said[0].toUpperCase()}${said.slice(1)}.`;
 const signed = n => (n < 0 ? `−${-n}` : `+${n}`);
 const roll = sides => 1 + Math.floor(Math.random() * sides);
 // The book's words, which carry its emphasis.
@@ -56,6 +61,12 @@ export async function initReading(panel, file) {
     return rules;
   };
   const person = () => d.roster.find(p => p.id === chosen) ?? null;
+  // The player's own character, as the cards and the sheet read one of the
+  // book's people: the same one for the same answers, on any visit.
+  const ownPerson = async () => {
+    const o = ownCharacter(d, answers, [], await loadRules());
+    return { ...o, id: `${OWN}-${fnv1a(encode(o.state)).toString(36)}`, name: o.state.name, class: o.cls, line: words.classes[o.cls], signature: borrowed(o.mentor, words.moves), build: o.state };
+  };
   const linkFor = p => builderLink(p.build);
   const go = step => { keep(); const hash = step === 'start' ? ROUTE : `${ROUTE}-${step}`; if (location.hash === hash) draw(); else location.hash = hash; };
   const sigil = p => h('span', { class: 'r-sigil', html: sigilSvg(p, d.traits, pinOf(p.region)?.x ?? 0) });
@@ -113,11 +124,13 @@ export async function initReading(panel, file) {
     show(FIRST, h('h2', {}, framed ? `“${d.map.prompt}”` : d.map.plain_prompt), art, name, h('div', { class: 'r-regions' }, map.pins.map(p => h('button', { type: 'button', onclick: () => choose(p.name), onpointerenter: () => light(p.name, true), onpointerleave: () => light(p.name, false), onfocus: () => light(p.name, true), onblur: () => light(p.name, false) }, p.name))));
   }
   function reveal() {
-    const all = pages(ranked(d, answers)), shown = all[page % all.length];
+    // Two people never share a name here, so whoever goes by the player's
+    // stays home.
+    const { name } = ownChoice(d, answers, []), all = pages(ranked(d, answers).filter(p => !goesBy(name, p))), shown = all[page % all.length];
     // The player's own character leads; it needs the rules, so it fills in
     // when they've loaded.
     const mine = h('article', { class: 'r-card r-mine', 'aria-busy': 'true' }, h('p', { role: 'status' }, 'Making your character…'));
-    show(SECOND, h('h2', {}, line('title')), mine, h('h2', { class: 'r-others' }, line('others')), h('div', { class: 'r-cards' }, shown.map(p => {
+    show(SECOND, h('h2', {}, framed ? words.title : line('title')), mine, h('h2', { class: 'r-others' }, line('others')), h('div', { class: 'r-cards' }, shown.map(p => {
       const because = why(d, p, answers);
       return h('article', { class: 'r-card' }, h('div', { class: 'r-head' }, sigil(p), h('div', {}, h('h3', {}, p.name), h('p', { class: 'r-from' }, p.region))), md('p', {}, p.line),
         h('p', {}, h('span', { class: 'r-label' }, 'To play'), h('span', { html: inline(p.play) })),
@@ -126,26 +139,37 @@ export async function initReading(panel, file) {
           md('p', { class: 'r-scene' }, p.scene), because.length ? h('p', {}, h('span', { class: 'r-label' }, 'Why you'), because.join('; ')) : null), md('p', { class: 'r-from' }, `${p.class}. ${p.class_note}`),
         h('div', { class: 'r-row' }, h('button', { type: 'button', class: 'b-button r-go', onclick: () => { chosen = p.id; saw('reading', p.build); go('tonight'); } }, 'This is me'), h('a', { href: linkFor(p) }, 'Change one thing')));
     })), all.length > 1 ? h('p', {}, h('button', { type: 'button', class: 'b-button', onclick: () => { page = (page + 1) % all.length; keep(); draw(); } }, line('more'))) : null);
-    yours(mine, shown);
+    yours(mine);
   }
-  async function yours(card, others) {
+  async function yours(card) {
     let o;
-    try { o = ownCharacter(d, answers, others, await loadRules()); } catch (err) { card.replaceChildren(h('p', { role: 'status' }, `The rules didn’t load (${err.message}); reload the page to try again.`)); card.removeAttribute('aria-busy'); return; }
+    try { o = await ownPerson(); } catch (err) { card.replaceChildren(h('p', { role: 'status' }, `The rules didn’t load (${err.message}); reload the page to try again.`)); card.removeAttribute('aria-busy'); return; }
     if (!card.isConnected) return;
-    const { state, background: bg } = o, link = builderLink(state);
+    const did = deeds(d, o.traits, answers), picture = pictureOf(d.dilemmas[drawn[did[0].slice(1) - 1]]), link = linkFor(o);
     door.href = link;
     card.removeAttribute('aria-busy');
-    card.replaceChildren(h('div', { class: 'r-head' }, sigil({ name: state.name, traits: o.traits, region: o.region }), h('div', {}, h('h3', {}, state.name), h('p', { class: 'r-from' }, `${o.people}, ${o.region}`))),
-      h('p', {}, `${o.cls} · ${state.species} · ${bg.name}`),
-      h('p', {}, h('span', { class: 'r-label' }, 'Door'), h('span', { html: inline(bg.door) })), h('p', {}, h('span', { class: 'r-label' }, 'Debt'), h('span', { html: inline(bg.debt) })),
-      h('div', { class: 'r-row' }, h('a', { class: 'b-button r-go', href: link, onclick: () => saw('reading', state) }, line('open'))));
+    card.replaceChildren(...[picture ? frameOf(picture) : null, h('div', { class: 'r-head' }, sigil(o), h('div', {}, h('h3', {}, o.name), h('p', { class: 'r-from' }, `${o.people}, ${o.region}`))),
+      // Told in the order they were asked.
+      md('p', { class: 'r-did' }, [...did].sort().map(step => sentence(answers[step].said)).join(' ')),
+      h('p', { class: 'r-did' }, h('strong', {}, `So you’re a ${o.class}.`), ` ${o.line}`),
+      h('p', {}, h('span', { class: 'r-label' }, 'A door that opens'), h('span', { html: inline(o.background.door) })), h('p', {}, h('span', { class: 'r-label' }, 'What you owe'), h('span', { html: inline(o.background.debt) })),
+      h('div', { class: 'r-row' }, h('button', { type: 'button', class: 'b-button r-go', onclick: () => { chosen = OWN; saw('reading', o.build); go('tonight'); } }, 'This is me'), h('a', { href: link, onclick: () => saw('reading', o.build) }, 'Change one thing'))].filter(Boolean));
+  }
+  // The phone's own share sheet where there is one, the clipboard where there
+  // isn't, and the words to copy by hand where that's refused.
+  async function send(p, status) {
+    const text = `I sat down at the crossroads and got up as ${p.name}, a ${p.class}. Who are you?`, url = new URL(`/euphonia/${ROUTE}`, location.origin).href;
+    if (navigator.share) { try { await navigator.share({ text, url }); } catch { /* they closed it */ } return; }
+    try { await navigator.clipboard.writeText(`${text} ${url}`); status.textContent = 'Link copied.'; } catch { status.textContent = `Copy this link: ${url}`; }
   }
   async function sheet() {
-    const p = person();
-    show(THIRD, h('h2', {}, p.name), h('p', { role: 'status' }, 'Opening the sheet…'));
+    const own = chosen === OWN, name = own ? ownChoice(d, answers, []).name : person().name;
+    show(THIRD, h('h2', {}, name), h('p', { role: 'status' }, 'Opening the sheet…'));
+    let p;
     try {
       await loadRules();
-    } catch (err) { stage.replaceChildren(h('h2', {}, p.name), h('p', { role: 'status' }, `The rules didn’t load (${err.message}); reload the page to try again.`)); return; }
+      p = own ? await ownPerson() : person();
+    } catch (err) { stage.replaceChildren(h('h2', {}, name), h('p', { role: 'status' }, `The rules didn’t load (${err.message}); reload the page to try again.`)); return; }
     if (location.hash !== `${ROUTE}-tonight`) return;
     const build = p.build, built = rules.character(rules.book, build), n = tonight(built), id = `reading-${p.id}`, sig = p.signature;
     const most = usesOf(sig, built), ctx = { maxHp: n.hp, uses: most, signature: sig }, resting = most !== null && (sig.per === 'short rest' || sig.back);
@@ -159,6 +183,7 @@ export async function initReading(panel, file) {
     const tell = (text, lesson, strong) => { result.replaceChildren(...[h('p', {}, strong ? h('strong', {}, strong) : null, strong ? ' ' : null, h('span', { html: inline(text) })), lesson && !taught.has(lesson) ? md('p', { class: 'r-from' }, d.teach[lesson]) : null].filter(Boolean)); if (lesson) taught.add(lesson); };
     const attack = () => { const r = roll(20); tell(`to hit: ${r} on the die, ${signed(n.attack.bonus)}. ${n.attack.damage} if it lands.`, 'attack', String(r + n.attack.bonus)); };
     const attempt = t => { const r = roll(20); tell(`${r} on the die, ${signed(t.bonus)}.`, 'try', String(r + t.bonus)); };
+    const sent = h('span', { role: 'status' });
     const small = (text, onclick, name) => h('button', { type: 'button', class: 'b-button', 'aria-label': name, onclick }, text);
     stage.replaceChildren(h('article', { class: 'r-sheet' }, h('div', { class: 'r-side' },
       h('div', { class: 'r-top' }, sigil(p), h('div', {}, h('h2', { tabindex: '-1' }, p.name), md('p', { class: 'r-from' }, p.line))),
@@ -168,8 +193,9 @@ export async function initReading(panel, file) {
       h('div', {}, h('span', { class: 'r-label' }, 'On your turn'), h('div', { class: 'r-acts' }, h('button', { type: 'button', onclick: attack }, 'Attack', h('small', {}, n.attack.name)), trick,
         h('button', { type: 'button', onclick: () => tell(`You can go up to ${n.speed} feet.`) }, 'Move', h('small', {}, `${n.speed} feet`)), h('button', { type: 'button', onclick: () => tell(d.teach.help) }, 'Help', h('small', { html: inline(d.teach.help_short) })))),
       h('div', {}, h('span', { class: 'r-label' }, 'If you try'), h('div', { class: 'r-acts' }, n.tries.map(t => h('button', { type: 'button', onclick: () => attempt(t) }, d.tries[t.ability], h('small', {}, `${t.ability} ${signed(t.bonus)}`)))))),
-      h('details', {}, h('summary', {}, 'The full sheet'), h('p', {}, `Armor Class ${n.ac} · Initiative ${signed(n.initiative)} · ${Object.entries(n.mods).map(([a, m]) => `${a.slice(0, 3)} ${signed(m)}`).join(' · ')}`), h('p', {}, h('a', { href: p.sheet, class: 'sheet-link' }, 'Who you could become'), ' · ', h('a', { href: builderLink(build) }, 'Open in the builder'))),
-      h('p', { class: 'r-from' }, `${saves.ok ? 'Saved on this device.' : 'This browser can’t save, so this sheet resets when you close it.'}`)));
+      h('details', {}, h('summary', {}, 'The full sheet'), h('p', {}, `Armor Class ${n.ac} · Initiative ${signed(n.initiative)} · ${Object.entries(n.mods).map(([a, m]) => `${a.slice(0, 3)} ${signed(m)}`).join(' · ')}`), p.sheet ? h('p', {}, h('a', { href: p.sheet, class: 'sheet-link' }, 'Who you could become')) : null),
+      h('p', { class: 'r-from' }, `${saves.ok ? 'Saved on this device.' : 'This browser can’t save, so this sheet resets when you close it.'}`),
+      h('div', { class: 'r-next' }, h('a', { href: panel.dataset.firstLook }, 'Two evenings with friends'), h('button', { type: 'button', class: 'r-link', onclick: () => send(p, sent) }, 'Send this to a friend'), h('a', { href: linkFor(p) }, 'Change one thing'), sent)));
     paint();
     stage.querySelector('h2').focus({ preventScroll: true });
   }
@@ -177,7 +203,7 @@ export async function initReading(panel, file) {
     if (!location.hash.startsWith(ROUTE)) return;
     const step = location.hash.slice(ROUTE.length + 1) || 'start', at = order.indexOf(step);
     const missing = order.slice(1, Math.max(at, 1)).filter(s => /^[sd]\d/.test(s) && answers[s]?.index === undefined);
-    if (at < 0 || missing.length || (at > 0 && drawn?.length !== asked(d)) || (at > order.indexOf('map') && !answers.map) || (step === 'tonight' && !person())) { go('start'); return; }
+    if (at < 0 || missing.length || (at > 0 && drawn?.length !== asked(d)) || (at > order.indexOf('map') && !answers.map) || (step === 'tonight' && !person() && chosen !== OWN)) { go('start'); return; }
     if (step !== 'start' && step !== reached) { reached = step; keep(); }
     if (step === 'start') start();
     else if (step[0] === 's') symbols(+step.slice(1) - 1, step);

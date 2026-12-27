@@ -163,11 +163,11 @@ const READING = new URL('../src/euphonia/euphonia.reading.json', import.meta.url
 const hasReading = () => existsSync(READING);
 export const readingPictures = () => JSON.parse(readFileSync(new URL('../src/euphonia/euphonia.reading.pictures.json', import.meta.url), 'utf8'));
 const readingFrame = () => (hasReading() ? JSON.parse(readFileSync(READING, 'utf8')).data.frame : null);
-function reading(welcome) {
+function reading(welcome, firstLook) {
   const frame = readingFrame();
   if (!frame) return '';
   const { doors, intro, plain } = frame, { opening } = readingPictures();
-  return `<section class="reading is-door" id="the-reading" role="tabpanel" aria-labelledby="tab-reading" tabindex="-1" hidden>
+  return `<section class="reading is-door" id="the-reading" role="tabpanel" aria-labelledby="tab-reading" tabindex="-1" data-first-look="${firstLook}" hidden>
 <div class="r-bar"><span class="r-act"></span><ol class="r-road" aria-hidden="true"></ol><a class="r-door" href="#builder" hidden>${esc(doors.know)}</a></div>
 <div class="r-stage is-still"><div class="r-picture" data-frame="intro" data-drawing="reading/${opening.file}" role="img" aria-label="${esc(opening.alt)}"></div><h2 data-frame="intro">${esc(intro.title)}</h2><p class="r-lede" data-frame="intro">${inline(intro.text)}</p><h2 data-frame="plain" hidden>${esc(plain.title)}</h2><p class="r-lede" data-frame="plain" hidden>${inline(plain.text)}</p><p role="status">Opening the reading…</p></div>
 <nav class="r-doors" aria-label="Other ways in">
@@ -183,9 +183,9 @@ ${forBuilders(welcome)}
 
 // Where the rooftop (scripts/rooftop.js) sends a reader next: the book it is
 // from, with the shelf's line for it.
-function rooftopBook(r, { books }, { rows }, links) {
-  const packet = books.find(b => b.title === r.book), { line } = rows.flatMap(x => x.books).find(b => b.book === r.book);
-  return `<p class="roof-book"><a href="${drive(links, packet.pdf)}">${esc(r.book)}</a> ${inline(line)}</p>`;
+function rooftopBook(r, { rows }, href) {
+  const { line } = rows.flatMap(x => x.books).find(b => b.book === r.book);
+  return `<p class="roof-book"><a href="${href}">${esc(r.book)}</a> ${inline(line)}</p>`;
 }
 
 // The tabs over the map and the builder. Hidden until the script that runs
@@ -597,7 +597,7 @@ export const themed = html => html
 // and in build alike, the way landing.js fills the landing's.
 const MARKERS = ['<!--euphonia-rooftop-plain-->', '<!--euphonia-preview-->', '<!--euphonia-colophon-->', '<!--euphonia-theme-ids-->', '<!--euphonia-theme-key-->', '<!--euphonia-theme-param-->', '<!--euphonia-theme-pick-->', '<!--euphonia-theme-color-->', '<!--euphonia-ribbon-top-->', '<!--euphonia-tabs-->', '<!--euphonia-reading-->', '<!--euphonia-map-->', '<!--euphonia-builder-->', '<!--euphonia-ribbon-bottom-->', '<!--euphonia-footer-->'];
 export function injectEuphonia(html, d = euphoniaFiles(), world = worldData(), fixtures = fixturesData(), calendars = calendarsData(), tongues = tonguesData()) {
-  const roof = d.rooftop.data, roofBook = rooftopBook(roof, d.modules.data, d.shelf, d.links);
+  const roof = d.rooftop.data, firstLook = drive(d.links, d.modules.data.books.find(b => b.title === roof.book).pdf), roofBook = rooftopBook(roof, d.shelf, firstLook);
   const missing = MARKERS.filter(m => !html.includes(m));
   if (missing.length) throw new Error(`euphonia/index.html is missing ${missing.join(' and ')}: the page has nowhere to go`);
   const [top, bottom] = ribbons(d.regions.data, tongues);
@@ -609,7 +609,7 @@ export function injectEuphonia(html, d = euphoniaFiles(), world = worldData(), f
     .replace('<!--euphonia-tabs-->', tabs())
     .replace('<!--euphonia-map-->', mapStage(d, world, fixtures, calendars, tongues))
     .replace('<!--euphonia-builder-->', `${builder()}\n${shelf(d.modules.data, d.shelf, d.links, d.covers, d.welcome.data)}`)
-    .replace('<!--euphonia-reading-->', `${rooftop(roof, roofBook, readingFrame())}\n${reading(d.welcome.data)}`)
+    .replace('<!--euphonia-reading-->', `${rooftop(roof, roofBook, readingFrame())}\n${reading(d.welcome.data, firstLook)}`)
     .replace('<!--euphonia-rooftop-plain-->', rooftopPlain(roof, roofBook))
     .replace('<!--euphonia-colophon-->', colophon(d.welcome.data))
     .replace('<!--euphonia-footer-->', euphoniaFooter(d.legal.data, { folded: true }));

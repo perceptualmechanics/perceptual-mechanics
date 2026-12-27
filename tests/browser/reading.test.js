@@ -3,15 +3,15 @@
 // tests (tests/unit/reading.test.js, own.test.js) check who it chooses and
 // what it builds; this checks the page shows the same.
 import { describe, test, expect, beforeAll, afterAll } from 'vitest';
-import { pages, ranked, asked } from '../../src/euphonia/euphonia.reading.js';
-import { ownCharacter } from '../../src/euphonia/euphonia.own.js';
+import { pages, ranked, asked, deeds, goesBy } from '../../src/euphonia/euphonia.reading.js';
+import { ownCharacter, ownChoice } from '../../src/euphonia/euphonia.own.js';
 import { rulebook, character, speciesOptions } from '../../src/euphonia/euphonia.character.js';
 import { blank, decode, PARAM } from '../../src/euphonia/euphonia.build.js';
 import { open, axe, PHONE, DESKTOP } from './page.js';
 import { data } from './rules.js';
 import { THEMES } from '../../src/euphonia/euphonia.themes.js';
 
-const reading = data('reading').data, pictures = data('reading.pictures');
+const reading = data('reading').data, pictures = data('reading.pictures'), you = data('reading.you');
 const book = rulebook(data('srd'), data('classes'), data('characters'), data('subclasses'), data('items').data);
 // How many answers a full Reading asks for: each symbol round, each dilemma
 // drawn, then the map.
@@ -64,18 +64,22 @@ describe.each([['phone', PHONE], ['desktop', DESKTOP]])('the Reading on a %s', (
   });
 
   test('leads with the character the recipe builds from those answers, and opens it in the builder', async () => {
-    const { answers } = await answered();
+    const { drawn, answers } = await answered();
     const own = ownCharacter(reading, answers, pages(ranked(reading, answers))[0], { book, character, speciesOptions, blank });
-    const card = await page.$eval('.r-mine', c => ({ name: c.querySelector('h3').textContent, text: c.textContent, href: c.querySelector('a.r-go').getAttribute('href') }));
+    const card = await page.$eval('.r-mine', c => ({ name: c.querySelector('h3').textContent, text: c.textContent, href: c.querySelector('.r-row a').getAttribute('href'), alt: c.querySelector('.r-picture')?.getAttribute('aria-label'), did: c.querySelector('.r-did').textContent }));
     expect(card.name).toBe(own.state.name);
-    expect(card.text).toContain(own.cls);
+    // What they did, in the order asked, then what that makes them.
+    const steps = deeds(reading, own.traits, answers), said = [...steps].sort().map(s => answers[s].said);
+    expect(card.did.toLowerCase()).toBe(`${said.join('. ')}.`.toLowerCase());
+    expect(card.text).toContain(`So you’re a ${own.cls}. ${you.classes[own.cls]}`);
+    expect(card.alt).toBe(pictures.questions[reading.dilemmas[drawn[steps[0].slice(1) - 1]].title].alt);
     const state = decode(new URL(card.href, 'https://x').searchParams.get(PARAM));
     expect(state).toEqual({ ...blank(), ...own.state });
   });
 
   test('the reveal shows the people the rule chooses for those answers', async () => {
     const { answers } = await answered();
-    const chosen = pages(ranked(reading, answers))[0].map(p => p.name);
+    const { name } = ownChoice(reading, answers, []), chosen = pages(ranked(reading, answers).filter(p => !goesBy(name, p)))[0].map(p => p.name);
     const shown = await page.$$eval('.r-cards .r-card', cs => cs.map(c => c.querySelector('h3, h2')?.textContent ?? ''));
     expect(shown).toHaveLength(chosen.length);
     chosen.forEach((name, i) => expect(shown[i]).toContain(name));
@@ -106,6 +110,36 @@ describe.each([['phone', PHONE], ['desktop', DESKTOP]])('the Reading on a %s', (
     expect(await page.$eval('#sheet-dialog-title', h => h.textContent)).toContain(name);
     expect(await axe(page, 'dialog.sheet-dialog')).toEqual([]);
     await page.$eval('.sheet-dialog-close', b => b.click());
+  });
+
+  // The player's own card opens the same sheet, and it is there after a reload.
+  test('"This is me" on your own card opens the sheet you play from, and says what comes next', async () => {
+    await page.evaluate(() => { location.hash = '#reading-reveal'; });
+    await page.waitForSelector('.r-mine:not([aria-busy]) button.r-go');
+    const { answers } = await answered(), own = ownCharacter(reading, answers, [], { book, character, speciesOptions, blank });
+    await page.$eval('.r-mine .r-go', b => b.click());
+    const sheet = () => page.waitForSelector('.r-sheet').then(() => page.$eval('.r-sheet', s => ({ name: s.querySelector('h2').textContent, line: s.querySelector('.r-top .r-from').textContent, acts: [...s.querySelectorAll('.r-acts button')].map(b => b.firstChild.textContent), next: [...s.querySelectorAll('.r-next :is(a, button)')].map(x => x.textContent) })));
+    const first = await sheet();
+    expect(first).toMatchObject({ name: own.state.name, line: you.classes[own.cls], next: ['Two evenings with friends', 'Send this to a friend', 'Change one thing'] });
+    expect(first.acts).toContain(own.mentor.signature.name);
+    expect(await page.$eval('.r-next a', a => a.href)).toBe(await page.$eval('.roof-book a', a => a.href));
+    expect(await axe(page, '.r-sheet')).toEqual([]);
+    await page.reload();
+    expect(await sheet()).toEqual(first);
+  });
+  test('"Send this to a friend" shares the words and the Reading\'s address, or copies them', async () => {
+    const send = async share => page.evaluate(async share => {
+      const got = [];
+      Object.defineProperty(navigator, 'share', { configurable: true, value: share ? async x => { got.push(x); } : undefined });
+      Object.defineProperty(navigator, 'clipboard', { configurable: true, value: { writeText: async x => { got.push(x); } } });
+      document.querySelector('.r-next button').click();
+      await new Promise(r => setTimeout(r));
+      return { got, status: document.querySelector('.r-next [role=status]').textContent };
+    }, share);
+    const url = await page.evaluate(() => `${location.origin}/euphonia/#reading`), name = await page.$eval('.r-sheet h2', x => x.textContent);
+    const own = ownChoice(reading, (await answered()).answers, []).profile.class, text = `I sat down at the crossroads and got up as ${name}, a ${own}. Who are you?`;
+    expect(await send(true)).toEqual({ got: [{ text, url }], status: '' });
+    expect(await send(false)).toEqual({ got: [`${text} ${url}`], status: 'Link copied.' });
   });
   test('no script errors', () => expect(errors).toEqual([]));
 });

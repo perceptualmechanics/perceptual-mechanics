@@ -4,7 +4,7 @@
 import { existsSync, readFileSync } from 'node:fs';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import * as engine from '../src/euphonia/euphonia.character.js';
-import { checkReading, steps, ranked, pages, why, fnv1a, answerKey, usesOf, freshPlay, act, tonight, asked } from '../src/euphonia/euphonia.reading.js';
+import { checkReading, steps, ranked, pages, why, fnv1a, answerKey, usesOf, freshPlay, act, tonight, asked, moveKey, borrowed, saidOfSomebody } from '../src/euphonia/euphonia.reading.js';
 import { landing } from '../src/euphonia/euphonia.door.js';
 import { SYMBOLS } from '../src/euphonia/euphonia.reading.symbols.js';
 import { openSaves } from '../src/euphonia/euphonia.saves.js';
@@ -27,6 +27,20 @@ export function checkPictures({ opening, questions }, titles, files = projectFil
     if (!alt) wrong.push(`${name}: its picture isn't described`);
   }
   for (const f of files) if (!used.some(([, p]) => p.file === f)) wrong.push(`reading/${f} is nobody's picture`);
+  return wrong;
+}
+
+// The words of the player's own card (euphonia.reading.you.json) against the
+// classes the Reading builds and the moves its people lend: a class with no
+// line, a move still said of the person it came from, or words for a move
+// nobody has now.
+export function checkYou({ title, classes, moves }, { own, roster }) {
+  const wrong = [], built = own.classes.map(c => c.class), lent = new Set(roster.map(moveKey));
+  if (!title) wrong.push('the card has no heading');
+  for (const c of built) if (!classes[c]) wrong.push(`no line for the ${c}`);
+  for (const c of Object.keys(classes)) if (!built.includes(c)) wrong.push(`a line for "${c}", which the Reading doesn't build`);
+  for (const key of new Set(roster.filter(p => saidOfSomebody(borrowed(p, moves).line)).map(moveKey))) wrong.push(`"${key}" is said of its owner, not of the player`);
+  for (const key of Object.keys(moves)) if (!lent.has(key)) wrong.push(`nobody has "${key}" to lend`);
   return wrong;
 }
 
@@ -74,6 +88,7 @@ export function verifyEuphoniaReading({ data = SITE, exported = existsSync(file(
     for (const m of checkReading(d, rules)) fail(`euphonia.reading.json: ${m}`);
     for (const id2 of Object.keys(SYMBOLS)) if (!d.symbols.some(r => r.options.some(o => o.id === id2))) fail(`the symbol "${id2}" is drawn but no round uses it`);
     for (const m of checkPictures(readingPictures(), d.dilemmas.map(q => q.title))) fail(`euphonia.reading.pictures.json: ${m}`);
+    for (const m of checkYou(json(file(SITE, 'reading.you')), d)) fail(`euphonia.reading.you.json: ${m}`);
     const broken = fn => { const c = structuredClone(d); fn(c); return checkReading(c, rules).length > 0; };
     for (const [what, fn] of [['an unknown trait', c => { c.roster[0].traits[0] = 'nothing'; }], ['an undrawn symbol', c => { c.symbols[0].options[0].id = 'undrawn'; }], ['an unknown region', c => { c.roster[0].region = 'Atlantis'; }], ['a roster out of order', c => { c.roster.reverse(); }], ['a missing signature', c => { delete c.roster[0].signature; }], ['three traits of one kind', c => { const p = c.roster[0], kind = c.traits[p.traits[0]].axis; p.traits[p.traits.findIndex(t => c.traits[t].axis !== kind)] = Object.keys(c.traits).find(t => c.traits[t].axis === kind && !p.traits.includes(t)); }]])
       if (!broken(fn)) fail(`the file check passes ${what}`);
