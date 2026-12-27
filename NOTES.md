@@ -4600,3 +4600,12 @@ after the click, the old test fails as CI did and the new one passes.
 - **The borders and the ribbon are unchanged** apart from the master they cite.
 - **Pages changed since 0.6.0:** 11 of 826, nine of them covers.
 - Tests: 62 unit and 894 browser passed. Accessibility: 230 pages clean.
+
+### 7.18.0 — From the Workshop
+
+**A developer's blog for Euphonia,** at /euphonia/workshop/: what we tried, what broke and what we found out.
+- **The first entry:** what 75,000 adventuring days, played by an engine, had to say about D&D, with every fight drawn as one line. The picture opens at its full size.
+- **An entry is one markdown file** in `src/workshop/`, with its pictures beside it. Its page, its line on the list, its place in the sitemap and its tests all come from the file. Markup the pages can't set as written stops the build.
+- **In Euphonia's own themes and type,** and linked from its footer, nowhere louder.
+- **Links with words** read in the site's one markdown reader, beside the bare addresses it had.
+- Tests: 75 unit and 902 browser passed. Accessibility: 232 pages clean.
