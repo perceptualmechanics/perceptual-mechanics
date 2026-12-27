@@ -8,6 +8,7 @@
 import { describe, test, expect, beforeAll, afterAll } from 'vitest';
 import { open, axe, still, PHONE, DESKTOP } from './page.js';
 import { data, THEMES } from './rules.js';
+import { coverFile, coverWidths } from '../../scripts/euphonia-covers.mjs';
 
 const { books: published, modules } = data('modules').data;
 const { rows, below } = data('shelf');
@@ -52,7 +53,7 @@ describe.each([['phone', PHONE], ['desktop', DESKTOP]])('the shelf on a %s', (na
   test('every published book, in order, on its row or below, as its cover in its own theme, with its PDF and where the site holds it', async () => {
     expect(books.length + below.length).toBe(Object.keys(links.drive).length);
     expect(await page.$eval('#tab-books', t => t.getAttribute('aria-selected'))).toBe('true');
-    expect(await shelved(page, '#the-books')).toEqual(books.map(b => ({ title: b.title, cover: `/${covered[b.pdf].cover}`, paper: paper(b.theme), pdf: drive(b.pdf), held: held(b) })));
+    expect(await shelved(page, '#the-books')).toEqual(books.map(b => ({ title: b.title, cover: `/${coverFile(covered[b.pdf].cover, coverWidths().at(-1))}`, paper: paper(b.theme), pdf: drive(b.pdf), held: held(b) })));
     expect(await page.$$eval('#the-books .shelf-row', rs => rs.map(r => ({ name: r.querySelector('.shelf-heading').textContent, books: [...r.querySelectorAll('.book-title')].map(t => t.textContent) })))).toEqual(rows.map(r => ({ name: r.name, books: r.books.map(b => b.book) })));
     expect(await page.$$eval('#the-books > :last-child, #the-books .shelf-below', ps => [...new Set(ps)].map(p => ({ says: p.textContent, pdf: p.querySelector('a')?.href })))).toEqual(below.map(b => ({ says: `${b.book} ${b.line}`, pdf: drive(titled(b.book).pdf) })));
   });
@@ -99,15 +100,15 @@ describe.each([['phone', PHONE], ['desktop', DESKTOP]])('the shelf on a %s', (na
     expect(marks).toEqual(books.map(() => ({ alt: '', hidden: 'true', tab: -1, same: true })));
   });
 
-  // At the size the image gives, so the shelf keeps its shape while covers
-  // load; drawn at twice the width the desktop shelf shows them.
-  test('each cover is sized by its own image, at twice the shelf\'s width', async () => {
-    const sizes = await page.$$eval('#the-books .book-cover img', is => is.map(i => ({ w: i.width, h: i.height, nw: i.naturalWidth, nh: i.naturalHeight, attr: [Number(i.getAttribute('width')), Number(i.getAttribute('height'))] })));
-    for (const s of sizes) {
-      expect(s.attr).toEqual([s.nw, s.nh]);
-      expect(Math.abs(s.h - s.w * s.nh / s.nw)).toBeLessThan(1);
-      if (name === 'desktop') expect(s.nw).toBe(2 * s.w);
-      else expect(s.nw).toBeGreaterThanOrEqual(2 * s.w);
+  // The width and height the markup gives hold the shelf's shape while covers
+  // load; `sizes` tells the browser the width it will show (the natural width
+  // of an image taken from a srcset is that width).
+  test('each cover keeps the shape its markup gives, at the width `sizes` says', async () => {
+    const sizes = await page.$$eval('#the-books .book-cover img', is => is.map(i => ({ w: i.width, h: i.height, nw: i.naturalWidth, attr: [Number(i.getAttribute('width')), Number(i.getAttribute('height'))] })));
+    expect(sizes).toHaveLength(books.length);
+    for (const { w, h, nw, attr } of sizes) {
+      expect(nw).toBe(w);
+      expect(Math.abs(h - w * attr[1] / attr[0])).toBeLessThan(1);
     }
   });
 
@@ -226,4 +227,16 @@ describe.each(THEMES)('the shelf in the %s theme', theme => {
     expect((await shelved(page, '#the-books')).map(c => c.paper)).toEqual(books.map(b => paper(b.theme)));
     expect(await axe(page, '#the-books')).toEqual([]);
   });
+});
+
+// Shrunk by the browser, a cover's engraved lines ripple: on each screen it
+// takes the image drawn for the very pixels the cover stands on.
+test.each([['phone', PHONE, 2], ['phone', PHONE, 3], ['desktop', DESKTOP, 1], ['desktop', DESKTOP, 2]])('on a %s (%o) at %ix, each cover is the image drawn for its size there', async (_, size, deviceScaleFactor) => {
+  const { page, close } = await open('/euphonia/#books', { ...size, deviceScaleFactor });
+  try {
+    await shelfShowing(page);
+    await coversLoaded(page);
+    const taken = await page.$$eval('#the-books .book img', is => is.map(i => ({ src: new URL(i.currentSrc).pathname, pixels: i.getBoundingClientRect().width * devicePixelRatio })));
+    expect(taken).toEqual(books.map(b => ({ src: `/${coverFile(covered[b.pdf].cover, taken[0].pixels)}`, pixels: taken[0].pixels })));
+  } finally { await close(); }
 });
