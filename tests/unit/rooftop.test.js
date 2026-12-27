@@ -1,7 +1,6 @@
 // The rooftop's gate, seen to fail for each thing it holds: the game and the
 // book playing the same numbers, the same choices, in lines that state none.
 import { describe, test, expect, vi } from 'vitest';
-import { readFileSync } from 'node:fs';
 import { euphoniaFiles } from '../../scripts/verify-euphonia.mjs';
 import { rooftopRules, rooftopWords } from '../../scripts/rooftop.js';
 import { verifyEuphoniaRooftop } from '../../scripts/verify-euphonia-rooftop.mjs';
@@ -35,11 +34,4 @@ describe('the rooftop against the book', () => {
   ])('%s fails', (_, change, says) => {
     expect(run(change).join('\n')).toMatch(says);
   });
-});
-
-// The covers' three colours, whatever the theme; gold only where there is light.
-test('the picture is drawn in black, bone and gold', () => {
-  const svg = readFileSync(new URL('../../src/euphonia/euphonia.rooftop.svg', import.meta.url), 'utf8');
-  expect([...new Set([...svg.matchAll(/(?:fill|stroke)="([^"]+)"/g)].map(m => m[1]))].sort()).toEqual(['#0a0a0a', '#d8c79a', '#f0b43c', 'none']);
-  expect(svg.match(/#f0b43c/g).length).toBe(4);
 });

@@ -2,19 +2,20 @@
 // exports it, the map, the character builder and the books' shelf. The address
 // says which is open (#builder; #books; #reading and #rooftop and their steps;
 // any other address is the map's, a region's chapter included),
-// so a link to any of them opens it. /euphonia/ alone is the front door, the
-// rooftop. Their code loads when the tab first opens.
+// so a link to any of them opens it. /euphonia/ alone opens on the rooftop, or
+// where a return left off (euphonia.door.js). Their code loads when the tab
+// first opens.
 // The globe starts at once, unless the page opens on the rooftop or the
 // Reading: then it waits for that one's first screen, or for its own tab,
 // whichever comes first. Its world, borders and relief, and the parsing of
 // them, took a slow phone's line and thread from what the visitor came for.
-import { framed } from './euphonia.door.js';
+import { LAST, landing, framed } from './euphonia.door.js';
 import { initMap } from './euphonia.map.js';
 import { decode } from './euphonia.build.js';
 import { openSaves } from './euphonia.saves.js';
 import { brought } from './euphonia.address.js';
 import { saw } from './euphonia.seer.js';
-import drawing from './euphonia.rooftop.svg?url';
+import { showDrawing } from './euphonia.drawing.js';
 
 // The Reading's file, fetched beside its code rather than after it: one after
 // the other, they were most of a first visit's wait for the crossroads. The
@@ -27,7 +28,7 @@ function initTabs(list) {
   const panels = tabs.map(t => document.getElementById(t.getAttribute('aria-controls')));
   const top = list.closest('.euphonia-top');
   // Each tab's name, which is its address too (#builder) but for the map's,
-  // which is the globe's (#globe): the bare address is the rooftop's.
+  // which is the globe's (#globe): the bare address is the front door's.
   // The Reading and the rooftop have steps, each with an address of its own
   // (#reading-s1, #rooftop-3).
   const names = tabs.map(t => t.id.replace('tab-', ''));
@@ -73,15 +74,21 @@ function initTabs(list) {
       // Before the panel's first paint, so no one sees the other opening first.
       const shown = framed() ? 'intro' : 'plain';
       for (const el of panels[i].querySelectorAll('.r-stage [data-frame]')) el.hidden = el.dataset.frame !== shown;
+      // The first screen's picture, unless this is a later step or the plain opening.
+      const picture = panels[i].querySelector('.r-picture');
+      if (location.hash === '#reading' && framed()) showDrawing(picture, picture.dataset.drawing);
+      else picture.hidden = true;
       const file = fetch(readingFile).then(r => r.json());
       reading = import('./euphonia.reading.ui.js').then(m => m.initReading(panels[i], file));
     }
     if (i === rooftopTab && !rooftop) {
-      // The picture is a quarter of a megabyte, so it comes with its tab and not
-      // with the page. Without it the game is all there but the picture.
-      const picture = fetch(drawing).then(r => (r.ok ? r.text() : ''), () => '');
-      rooftop = import('./euphonia.rooftop.js').then(m => m.initRooftop(panels[i], picture));
+      // Asked for beside the game's code rather than after it. Without it the
+      // game is all there but the picture.
+      const drawn = showDrawing(panels[i].querySelector('.roof-picture'), 'euphonia.rooftop.svg');
+      rooftop = import('./euphonia.rooftop.js').then(m => { m.initRooftop(panels[i]); return drawn; });
     }
+    // Where to come back to; the colophon, down the page, is no place to open.
+    try { if (!document.getElementById(location.hash.slice(1))?.closest('.euphonia-foot')) localStorage.setItem(LAST, location.hash); } catch { /* no storage: every visit is a first */ }
   }
 
   list.addEventListener('click', e => {
@@ -99,8 +106,10 @@ function initTabs(list) {
   addEventListener('hashchange', () => select(fromAddress(), { record: false }));
 
   list.hidden = false;
-  // A link that brings a theme or a character has said what it wants.
-  if (!location.hash && !brought.size) history.replaceState(history.state, '', `${location.pathname}#rooftop`);
+  let last = null;
+  try { last = localStorage.getItem(LAST); } catch { /* as above */ }
+  const door = landing({ hash: location.hash, search: brought.toString(), last });
+  if (door) history.replaceState(history.state, '', `${location.pathname}${door}`);
   select(fromAddress(), { record: false });
   const first = { [readingTab]: reading, [rooftopTab]: rooftop }[open];
   if (first) first.then(startGlobe, startGlobe);

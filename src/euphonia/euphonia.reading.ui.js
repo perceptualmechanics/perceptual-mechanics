@@ -11,7 +11,16 @@ import { inline } from './euphonia.markdown.js';
 import { checkReading, steps, asked, draw as drawDilemmas, ranked, pages, why, usesOf, paceOf, freshPlay, act, tonight } from './euphonia.reading.js';
 import { ownCharacter } from './euphonia.own.js';
 import { KEPT } from './euphonia.door.js';
-import { SYMBOLS, symbolSvg, sigilSvg, crossroadsSvg } from './euphonia.reading.symbols.js';
+import { SYMBOLS, symbolSvg, sigilSvg } from './euphonia.reading.symbols.js';
+import { showDrawing, fetchDrawing } from './euphonia.drawing.js';
+import pictures from './euphonia.reading.pictures.json';
+
+const pictureOf = q => pictures.questions[q.title];
+function frameOf({ file, alt }) {
+  const frame = h('div', { class: 'r-picture', role: 'img', 'aria-label': alt });
+  showDrawing(frame, `reading/${file}`);
+  return frame;
+}
 
 const ROUTE = '#reading';
 const signed = n => (n < 0 ? `−${-n}` : `+${n}`);
@@ -22,6 +31,9 @@ const md = (tag, attrs, text) => h(tag, { ...attrs, html: inline(text) });
 // `file`: the promise of euphonia.reading.json, parsed.
 export async function initReading(panel, file) {
   const stage = panel.querySelector('.r-stage'), door = panel.querySelector('.r-door'), doors = panel.querySelector('.r-doors'), label = panel.querySelector('.r-act'), road = panel.querySelector('.r-road');
+  // The crossroads came in the page (euphonia-page.js), and stays the same
+  // element, so it is never fetched or drawn twice.
+  const crossroads = stage.querySelector('.r-picture');
   let d;
   try {
     d = (await file).data;
@@ -52,8 +64,8 @@ export async function initReading(panel, file) {
     const at = order.indexOf(location.hash.slice(ROUTE.length + 1) || 'start');
     road.replaceChildren(...order.slice(1).map((_, i) => h('li', { class: i + 1 < at ? 'is-past' : i + 1 === at ? 'is-here' : null })));
     stage.replaceChildren(...children.flat().filter(Boolean));
-    // The crossroads came in the page (euphonia-page.js) and is drawn again
-    // here with its buttons: it fades in only once, with the steps after it.
+    // The first screen stands as the page had it, now with its buttons: only
+    // the steps after it fade in.
     if (at > 0) stage.classList.remove('is-still');
     stage.classList.toggle('is-question', at > 0 && at < order.indexOf('map'));
     // The first screen is the front door: the other ways in stand under it.
@@ -75,7 +87,8 @@ export async function initReading(panel, file) {
 
   function start() {
     const f = framed ? d.frame.intro : d.frame.plain, resume = order.includes(reached);
-    show(FIRST, framed ? h('div', { class: 'r-open', html: crossroadsSvg }) : null, h('h2', {}, f.title), md('p', { class: 'r-lede' }, f.text), h('div', { class: 'r-row' },
+    if (framed) showDrawing(crossroads, crossroads.dataset.drawing);
+    show(FIRST, framed ? crossroads : null, h('h2', {}, f.title), md('p', { class: 'r-lede' }, f.text), h('div', { class: 'r-row' },
       resume ? h('button', { type: 'button', class: 'b-button r-go', onclick: () => go(reached) }, framed ? d.frame.resume : d.frame.plain_resume) : null,
       h('button', { type: 'button', class: resume ? 'b-button' : 'b-button r-go', onclick: () => { answers = {}; page = 0; chosen = null; reached = null; drawn = drawDilemmas(d, drawn ?? []); saw('reading', null); go(order[1]); } }, f.begin),
       h('button', { type: 'button', class: 'b-button', onclick: () => { framed = !framed; keep(); draw(); } }, framed ? d.frame.skip : d.frame.restore)));
@@ -86,8 +99,8 @@ export async function initReading(panel, file) {
       h('button', { type: 'button', class: 'r-symbol', 'aria-label': `${o.name}: ${o.description}`, title: o.name, html: symbolSvg(o.id), onclick: () => { answers[step] = { index, weights: o.weights }; go(order[order.indexOf(step) + 1]); } }))));
   }
   function dilemma(i, step) {
-    const q = d.dilemmas[drawn[i]];
-    show(FIRST, h('p', { class: 'r-count' }, `${i + 1} of ${asked(d)} · ${q.title}`), md('h2', {}, q.scene), h('div', { class: 'r-picks' }, q.options.map((o, index) =>
+    const q = d.dilemmas[drawn[i]], picture = pictureOf(q);
+    show(FIRST, h('p', { class: 'r-count' }, `${i + 1} of ${asked(d)} · ${q.title}`), picture ? frameOf(picture) : null, md('h2', {}, q.scene), h('div', { class: 'r-picks' }, q.options.map((o, index) =>
       h('button', { type: 'button', class: 'r-pick', onclick: () => { answers[step] = { index, said: o.said, weights: o.weights }; go(order[order.indexOf(step) + 1]); } }, o.label, o.cost ? h('small', {}, o.cost) : null))));
   }
   function where() {
@@ -172,6 +185,9 @@ export async function initReading(panel, file) {
     else if (step === 'map') where();
     else if (step === 'reveal') reveal();
     else sheet();
+    // The next question's picture comes while this one is being answered.
+    const next = /^d(\d+)$/.exec(order[at + 1])?.[1], coming = next && drawn && pictureOf(d.dilemmas[drawn[next - 1]]);
+    if (coming) fetchDrawing(`reading/${coming.file}`);
   }
   addEventListener('hashchange', draw);
   draw();

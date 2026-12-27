@@ -4619,12 +4619,12 @@ after the click, the old test fails as CI did and the new one passes.
 
 ### 7.19.0 — The rooftop is the front door
 
-**The rooftop goes first, and it's a game now.** `/euphonia/` opens on it, on every visit, and the tabs run Rooftop, Reading, Globe, Builder, Books.
+**The rooftop goes first, and it's a game now.** `/euphonia/` opens on it for anyone new, and on the tab they left for anyone who has been before. The tabs run Rooftop, Reading, Globe, Builder, Books.
 - **It opens on you, already running:** the book's first two paragraphs and one button, "Run". Someone who has been before has "I know what I want" under it.
 - **It ends at the Reading:** "Find out who you are" opens it, and "Be one of her friends" the five people.
-- **The Globe has an address, `#globe`,** since the bare one is the rooftop's; a reload there stays there. Coming back to the last tab you had open went with the old front door.
-- **Venice at night across the top,** engraved like the covers in their three colors, whatever the theme. You're the runner from the cover of A First Look, and the die on the first jump sends you across the moon the way she goes there. The figures change pose with the story and the view follows them, all in the stylesheet.
-- **The picture loads with the tab,** not the page: 254 KB, 88 KB gzipped. All ten scenes match the approved drawing to the pixel.
+- **The Globe has an address, `#globe`,** since the bare one is the front door's; a reload there stays there.
+- **Venice at night across the top,** engraved like the covers, in the theme's colors. You're the runner from the cover of A First Look, and the die on the first jump sends you across the moon the way she goes there. The figures change pose with the story and the view follows them, all in the stylesheet.
+- **The picture loads with the tab,** not the page: 258 KB, 90 KB gzipped.
 - **Choices say what you do,** the die spins, lands and does the sum, and a fight passes back and forth with both sides' Hit Points on the screen. No dice, pencil or step numbers needed.
 - **Every number is read out of the book's own sentences.** A new gate, `verify-euphonia-rooftop`, fails if the book says one two ways, stops saying it, or sends a reader somewhere the game doesn't; the game's own lines may not state a number at all.
 - **Each scene keeps its address,** and how you got there is in it, so Back, a reload and a shared link find the same one.
@@ -4637,4 +4637,12 @@ after the click, the old test fails as CI did and the new one passes.
 - **Above 700px nothing moved:** 722 elements on four tabs measured the same as the live site.
 - **60 frames a second** through the rooftop's scenes in Chrome and Firefox, at 1440x900 at 2x and 390x844 at 3x: 95% of frames within 16.7 ms.
 
+**The Reading has pictures,** engraved like the covers: the crossroads on its first screen, and one for each of its twelve questions.
+- **They take the theme's colors,** as the covers differ from book to book: the dark, the lines, what the lines turn to farther off, and the light, four values a theme in `euphonia.themes.json`. A test fails if a picture has a color the theme can't reach.
+- **Each is tied to its question by title** in `euphonia.reading.pictures.json`, and the Reading's gate fails if the book renames one.
+- **They come one ahead:** 258 to 547 KB, 93 to 184 KB gzipped, fetched only for the questions a sitting draws, the next while this one is answered. Their space is kept, so nothing moves when one lands, and given back if one never does.
+- **A shared link shows the runner over Venice,** in place of the globe, at a new address (`link-card.png`), since some sites keep the picture they have for an old one.
+
 **Fixed on the way:** arrowing along the tabs to the Reading lost the keyboard's place, because its first screen took the focus when it arrived.
+
+Tests: 105 unit and 941 browser passed. Accessibility: 233 pages clean.

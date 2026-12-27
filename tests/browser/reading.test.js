@@ -9,8 +9,9 @@ import { rulebook, character, speciesOptions } from '../../src/euphonia/euphonia
 import { blank, decode, PARAM } from '../../src/euphonia/euphonia.build.js';
 import { open, axe, PHONE, DESKTOP } from './page.js';
 import { data } from './rules.js';
+import { THEMES } from '../../src/euphonia/euphonia.themes.js';
 
-const reading = data('reading').data;
+const reading = data('reading').data, pictures = data('reading.pictures');
 const book = rulebook(data('srd'), data('classes'), data('characters'), data('subclasses'), data('items').data);
 // How many answers a full Reading asks for: each symbol round, each dilemma
 // drawn, then the map.
@@ -126,17 +127,18 @@ const PLAIN = { 'pm-euphonia-reading': JSON.stringify({ answers: {}, framed: fal
 const requested = (page, pattern) => page.evaluate(p => performance.getEntriesByType('resource').some(e => new RegExp(p).test(e.name)), pattern);
 // What the stage shows: the stranger's art, the title on screen, its buttons, its status line.
 const shownStage = page => page.$eval('.r-stage', s => ({
-  art: s.querySelector('.r-open')?.getBoundingClientRect().height ?? 0,
+  art: s.querySelector('.r-picture')?.getBoundingClientRect().height ?? 0,
   title: [...s.querySelectorAll('h2')].filter(h => h.getClientRects().length).map(h => h.textContent),
   buttons: s.querySelectorAll('button').length,
   status: s.querySelector('[role=status]')?.textContent,
 }));
-// The script's opening against the page's, as the server sent it.
+// The script's opening against the page's, as the server sent it; the picture's
+// frame alone, since the drawing comes after.
 const sameAsSent = (page, frame) => page.evaluate(async frame => {
   const sent = new DOMParser().parseFromString(await (await fetch(location.pathname)).text(), 'text/html').querySelector('.r-stage');
   const stage = document.querySelector('.r-stage'), of = sel => sent.querySelector(`${sel}[data-frame=${frame}]`);
   return {
-    art: frame === 'intro' ? stage.querySelector('.r-open svg').isEqualNode(of('.r-open').querySelector('svg')) : !stage.querySelector('.r-open'),
+    art: frame === 'intro' ? stage.querySelector('.r-picture').cloneNode().isEqualNode(of('.r-picture')) : !stage.querySelector('.r-picture'),
     title: stage.querySelector('h2').innerHTML === of('h2').innerHTML,
     lede: stage.querySelector('.r-lede').innerHTML === of('.r-lede').innerHTML,
     moving: stage.getAnimations({ subtree: true }).length,
@@ -177,7 +179,7 @@ describe.each([['phone', PHONE], ['desktop', DESKTOP]])('the Reading\'s first sc
     // must never be on screen.
     const { page, errors, close } = await open('/euphonia/#reading', size, { storage: PLAIN, before: () => {
       window.__stranger = 0;
-      const tick = () => { if (document.querySelector('.r-open')?.getBoundingClientRect().height > 0) window.__stranger++; requestAnimationFrame(tick); };
+      const tick = () => { if (document.querySelector('.r-picture')?.getBoundingClientRect().height > 0) window.__stranger++; requestAnimationFrame(tick); };
       requestAnimationFrame(tick);
     } });
     try {
@@ -211,4 +213,98 @@ test('the Reading\'s tab comes back to the step it was left at, address and all'
     expect(await page.evaluate(() => location.hash)).toBe(left);
     expect(errors).toEqual([]);
   } finally { await close(); }
+});
+
+// A sitting's questions and their pictures, one ahead and no more.
+describe.each([['phone', { ...PHONE, width: 390, height: 844 }, 2], ['desktop', DESKTOP, 3]])('the Reading\'s pictures on a %s', (_, size, shape) => {
+  const titles = reading.dilemmas.map(q => q.title), shown = Object.entries(pictures.questions);
+  const drawn = [...shown.map(([t]) => titles.indexOf(t)), ...titles.keys()].filter((n, i, all) => all.indexOf(n) === i).slice(0, asked(reading)).sort((a, b) => a - b);
+  const symbols = Object.fromEntries(reading.symbols.map((r, i) => [`s${i + 1}`, { index: 0, weights: r.options[0].weights }]));
+  const storage = { 'pm-euphonia-reading': JSON.stringify({ answers: symbols, framed: true, page: 0, chosen: null, reached: `s${reading.symbols.length}`, drawn }) };
+
+  test('each question brings its own, at its shape, the next one while this is answered, and no more', async () => {
+    const { page, errors, close } = await open(`/euphonia/#reading-s${reading.symbols.length}`, size, { storage });
+    try {
+      const asked = [];
+      page.on('request', r => { const f = /\/(\w+)-[^/]*\.svg$/.exec(r.url())?.[1]; if (f) asked.push(f); });
+      await page.reload({ waitUntil: 'networkidle0' });
+      const fileAt = n => pictures.questions[titles[drawn[n]]]?.file.replace('.svg', '');
+      const due = [fileAt(0)];
+      expect(asked).toEqual(due.filter(Boolean));
+      for (let i = 0; i < drawn.length; i++) {
+        // The question answered is gone before the next one's buttons count.
+        const answer = await page.$('.r-symbol, .r-pick');
+        await answer.evaluate(e => e.click());
+        await page.waitForFunction((n, e) => location.hash === `#reading-d${n}` && !e.isConnected && document.querySelector('.r-pick'), {}, i + 1, answer);
+        await page.waitForNetworkIdle({ idleTime: 150 });
+        const want = pictures.questions[titles[drawn[i]]];
+        const got = await page.$$eval('.r-stage .r-picture', is => is.map(p => ({ alt: p.getAttribute('aria-label'), drawn: p.querySelectorAll('svg').length, wide: p.clientWidth / p.clientHeight, above: p.getBoundingClientRect().bottom <= document.querySelector('.r-stage h2').getBoundingClientRect().top })));
+        expect(got).toEqual(want ? [{ alt: want.alt, drawn: 1, wide: expect.closeTo(shape, 1), above: true }] : []);
+        due.push(fileAt(i + 1));
+        expect(new Set(asked)).toEqual(new Set(due.filter(Boolean)));
+        if (want) expect(await axe(page, '#the-reading')).toEqual([]);
+      }
+      expect(errors).toEqual([]);
+    } finally { await close(); }
+  });
+
+  test('the first screen has the crossroads, on a way back to it too', async () => {
+    const { page, close } = await open(`/euphonia/#reading-s${reading.symbols.length}`, size, { storage });
+    try {
+      await page.waitForSelector('.r-symbol');
+      await page.evaluate(() => { location.hash = 'reading'; });
+      await page.waitForFunction(alt => { const p = document.querySelector('.r-stage .r-picture'); return p?.getAttribute('aria-label') === alt && p.checkVisibility() && p.querySelector('svg'); }, {}, pictures.opening.alt);
+    } finally { await close(); }
+  });
+
+  test('a picture that never comes gives its place back', async () => {
+    const { page, errors, close } = await open('/euphonia/#reading', size);
+    try {
+      await page.setRequestInterception(true);
+      page.on('request', r => (r.url().endsWith('.svg') ? r.abort() : r.continue()));
+      await page.reload({ waitUntil: 'load' });
+      await page.waitForSelector('.r-stage .r-go');
+      await page.waitForFunction(() => !document.querySelector('.r-stage .r-picture').checkVisibility());
+      expect(errors).toEqual([]);
+    } finally { await close(); }
+  });
+
+  test('the theme colours the picture on the screen, as it changes', async () => {
+    const { page, close } = await open('/euphonia/#reading', size);
+    try {
+      await page.waitForSelector('.r-stage .r-picture svg');
+      await page.waitForSelector('#theme-pick', { visible: false });
+      for (const t of THEMES) {
+        await page.evaluate(id => { const s = document.getElementById('theme-pick'); s.value = id; s.dispatchEvent(new Event('change', { bubbles: true })); }, t.id);
+        const seen = await page.evaluate(() => {
+          const css = (s, p) => getComputedStyle(document.querySelector(`.r-stage .r-picture ${s}`))[p], [light, line, far] = ['light', 'line', 'far'].map(k => css(`.pic-stop-${k}`, 'stopColor'));
+          return { theme: document.documentElement.dataset.theme, ground: css('.pic-ground', 'fill'), line, far, light };
+        });
+        const rgb = h => `rgb(${[1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16)).join(', ')})`;
+        expect(seen).toEqual({ theme: t.id, ...Object.fromEntries(['ground', 'line', 'far', 'light'].map(k => [k, rgb(t.tokens[`pic-${k}`])])) });
+      }
+    } finally { await close(); }
+  });
+
+  test('a picture\'s place is kept before it comes, so the words don\'t move', async () => {
+    const i = drawn.findIndex(n => pictures.questions[titles[n]]);
+    const answers = { ...symbols, ...Object.fromEntries(drawn.slice(0, i).map((n, k) => [`d${k + 1}`, { index: 0, said: '', weights: {} }])) };
+    const { page, close } = await open(`/euphonia/#reading-d${i + 1}`, size, { storage: { 'pm-euphonia-reading': JSON.stringify({ answers, framed: true, page: 0, chosen: null, reached: `d${i + 1}`, drawn }) } });
+    try {
+      const held = [];
+      await page.setRequestInterception(true);
+      page.on('request', r => (r.url().endsWith('.svg') ? held.push(r) : r.continue()));
+      await page.reload({ waitUntil: 'domcontentloaded' });
+      await page.waitForSelector('.r-pick');
+      await page.waitForFunction(() => document.querySelector('.r-stage').getAnimations({ subtree: true }).every(a => a.playState === 'finished'));
+      await page.evaluate(() => document.fonts.ready);
+      // In the stage, since the reload puts the page back at its own scroll.
+      const where = () => page.$eval('.r-stage', s => [s.querySelector('h2').getBoundingClientRect().top - s.getBoundingClientRect().top, s.getBoundingClientRect().height]);
+      const before = await where();
+      expect(held.length).toBeGreaterThan(0);
+      for (const r of held) await r.continue();
+      await page.waitForSelector('.r-stage .r-picture svg');
+      expect(await where()).toEqual(before);
+    } finally { await close(); }
+  });
 });

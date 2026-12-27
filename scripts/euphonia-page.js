@@ -9,7 +9,6 @@ import { THEMES, THEME_KEY, THEME_PARAM } from '../src/euphonia/euphonia.themes.
 import { DRAFT_NOTE_HTML } from './euphonia-draft-note.mjs';
 import { OPENING } from '../src/euphonia/euphonia.steps.js';
 import { rooftop, rooftopPlain } from './rooftop.js';
-import { crossroadsSvg } from '../src/euphonia/euphonia.reading.symbols.js';
 
 const esc = s => String(s)
   .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
@@ -162,14 +161,15 @@ export function themePick() {
 // which). The buttons come with the file.
 const READING = new URL('../src/euphonia/euphonia.reading.json', import.meta.url);
 const hasReading = () => existsSync(READING);
+export const readingPictures = () => JSON.parse(readFileSync(new URL('../src/euphonia/euphonia.reading.pictures.json', import.meta.url), 'utf8'));
 const readingFrame = () => (hasReading() ? JSON.parse(readFileSync(READING, 'utf8')).data.frame : null);
 function reading(welcome) {
   const frame = readingFrame();
   if (!frame) return '';
-  const { doors, intro, plain } = frame;
+  const { doors, intro, plain } = frame, { opening } = readingPictures();
   return `<section class="reading is-door" id="the-reading" role="tabpanel" aria-labelledby="tab-reading" tabindex="-1" hidden>
 <div class="r-bar"><span class="r-act"></span><ol class="r-road" aria-hidden="true"></ol><a class="r-door" href="#builder" hidden>${esc(doors.know)}</a></div>
-<div class="r-stage is-still"><div class="r-open" data-frame="intro">${crossroadsSvg}</div><h2 data-frame="intro">${esc(intro.title)}</h2><p class="r-lede" data-frame="intro">${inline(intro.text)}</p><h2 data-frame="plain" hidden>${esc(plain.title)}</h2><p class="r-lede" data-frame="plain" hidden>${inline(plain.text)}</p><p role="status">Opening the reading…</p></div>
+<div class="r-stage is-still"><div class="r-picture" data-frame="intro" data-drawing="reading/${opening.file}" role="img" aria-label="${esc(opening.alt)}"></div><h2 data-frame="intro">${esc(intro.title)}</h2><p class="r-lede" data-frame="intro">${inline(intro.text)}</p><h2 data-frame="plain" hidden>${esc(plain.title)}</h2><p class="r-lede" data-frame="plain" hidden>${inline(plain.text)}</p><p role="status">Opening the reading…</p></div>
 <nav class="r-doors" aria-label="Other ways in">
 <ul>
 <li><a href="#games">${esc(doors.play)}</a></li>
@@ -564,11 +564,11 @@ ${r.sections.map((sec, i) => {
 // What a link to the page shows where it's posted (Open Graph, which
 // Patreon and most sites read, and X's card): the page's own title, address
 // and description from its head, so they can't drift from what the page
-// says, and its picture, sized from the file itself. The picture is Chat's,
-// made from the site's globe and ribbons (book/site-briefs/og-2026-12-01 in
-// the book's repo).
-const PREVIEW = 'euphonia/og.png';
-const PREVIEW_ALT = 'The Euphonia globe, Africa and the Indian Ocean at its centre, in a ring of planes, above the word Euphonia.';
+// says, and its picture, sized from the file itself. A new picture takes
+// a new name: some sites keep the copy they have of an address, and posts made
+// before this one still ask for the last, og.png.
+const PREVIEW = 'euphonia/link-card.png';
+const PREVIEW_ALT = 'A runner leaps between two rooftops in front of a full moon over Venice, with a masked figure behind her. Below, the word Euphonia.';
 export function preview(html) {
   const meta = re => html.match(re)?.[1] ?? (() => { throw new Error(`the page has no ${re.source.slice(1, 30)}…, which its link preview reads`); })();
   const description = meta(/<meta name="description" content="([^"]*)"/), url = meta(/<link rel="canonical" href="([^"]*)"/);

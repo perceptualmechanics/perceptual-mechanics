@@ -30,7 +30,7 @@ describe.each([['phone', PHONE], ['desktop', DESKTOP]])('the tabs on a %s', (_, 
     expect((await tabState(page)).order).toEqual(['tab-rooftop', 'tab-reading', 'tab-map', 'tab-builder', 'tab-books']);
   });
 
-  test('the bare address is the rooftop\'s, on a return too, and a reload on the Globe stays there', async () => {
+  test('a first visit opens on the rooftop, a return on the tab it left, and a reload on the Globe stays there', async () => {
     const { page } = await at('');
     const opened = async () => [await page.evaluate(() => location.hash), (await tabState(page)).selected];
     expect(await opened()).toEqual(['#rooftop', 'tab-rooftop']);
@@ -39,10 +39,16 @@ describe.each([['phone', PHONE], ['desktop', DESKTOP]])('the tabs on a %s', (_, 
     await page.reload({ waitUntil: 'load' });
     await page.waitForSelector('.euphonia-tabs:not([hidden])');
     expect(await opened()).toEqual(['#globe', 'tab-map']);
-    await page.goto(page.url().split('#')[0].replace(/euphonia\/$/, ''));
-    await page.goto(`${page.url()}euphonia/`);
-    await page.waitForSelector('.euphonia-tabs:not([hidden])');
-    expect(await opened()).toEqual(['#rooftop', 'tab-rooftop']);
+    // Away and back by the bare address; the game starts again from its opening.
+    for (const [left, back] of [['#globe', ['#globe', 'tab-map']], ['#books', ['#books', 'tab-books']], ['#rooftop-3', ['#rooftop', 'tab-rooftop']]]) {
+      await page.evaluate(h => { location.hash = h; }, left);
+      await page.waitForFunction(h => localStorage.getItem('pm-euphonia-last') === h, {}, left);
+      const site = page.url().split('/euphonia/')[0];
+      await page.goto(`${site}/`);
+      await page.goto(`${site}/euphonia/`);
+      await page.waitForSelector('.euphonia-tabs:not([hidden])');
+      expect(await opened()).toEqual(back);
+    }
   });
 
   test.each([

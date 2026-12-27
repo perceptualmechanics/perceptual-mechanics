@@ -5,14 +5,30 @@ import { existsSync, readFileSync } from 'node:fs';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import * as engine from '../src/euphonia/euphonia.character.js';
 import { checkReading, steps, ranked, pages, why, fnv1a, answerKey, usesOf, freshPlay, act, tonight, asked } from '../src/euphonia/euphonia.reading.js';
+import { landing } from '../src/euphonia/euphonia.door.js';
 import { SYMBOLS } from '../src/euphonia/euphonia.reading.symbols.js';
 import { openSaves } from '../src/euphonia/euphonia.saves.js';
-import { injectEuphonia } from './euphonia-page.js';
+import { injectEuphonia, readingPictures } from './euphonia-page.js';
+import { projectFiles } from './project-files.mjs';
 
 const json = url => JSON.parse(readFileSync(url, 'utf8'));
 const SITE = new URL('../src/euphonia/', import.meta.url);
 const file = (dir, n) => new URL(`euphonia.${n}.json`, dir);
 const fakeStore = (start = {}) => { const m = new Map(Object.entries(start)); return { getItem: k => m.get(k) ?? null, setItem: (k, v) => m.set(k, v), removeItem: k => m.delete(k), m }; };
+
+// The pictures (euphonia.reading.pictures.json) against the questions they are
+// tied to and the folder they are in: a question the book renames would lose
+// its picture without a word.
+export function checkPictures({ opening, questions }, titles, files = projectFiles(new URL('../', import.meta.url), 'src/euphonia/reading/')) {
+  const wrong = [], used = [['the opening', opening], ...Object.entries(questions)];
+  for (const title of Object.keys(questions)) if (!titles.includes(title)) wrong.push(`no question is called "${title}"`);
+  for (const [name, { file, alt }] of used) {
+    if (!files.includes(file)) wrong.push(`${name}: reading/${file} isn't there`);
+    if (!alt) wrong.push(`${name}: its picture isn't described`);
+  }
+  for (const f of files) if (!used.some(([, p]) => p.file === f)) wrong.push(`reading/${f} is nobody's picture`);
+  return wrong;
+}
 
 // `data` is a folder of the book's export. The book's release passes one it
 // hasn't shipped (--data DIR), so a build the builder refuses stops before the
@@ -34,6 +50,12 @@ export function verifyEuphoniaReading({ data = SITE, exported = existsSync(file(
   s.remove(id); if (s.list().length !== 1 || s.play(id) !== null) fail('removing a character leaves it or its play');
   const refused = openSaves({ getItem: () => null, setItem: () => { throw new Error('no'); }, removeItem: () => {} }), mem = refused.put(null, 'C', 'X');
   if (refused.ok || refused.list()[0]?.id !== mem) fail('a browser that refuses storage breaks saving, or goes unmentioned');
+  // The front door: only the bare address gets it, and a return goes back.
+  const bare = { hash: '', search: '', last: null };
+  for (const [given, want] of [[{}, '#rooftop'], [{ last: '#rooftop-3' }, '#rooftop'], [{ last: '' }, '#globe'], [{ last: '#globe' }, '#globe'], [{ last: '#builder' }, '#builder'], [{ last: '#europe' }, '#europe'], [{ last: '#reading-d2' }, '#reading'], [{ last: '#reading-tonight' }, '#reading-tonight'], [{ hash: '#people' }, null], [{ search: '?c=x' }, null]]) {
+    const got = landing({ ...bare, ...given });
+    if (got !== want) fail(`the front door: ${JSON.stringify(given)} opens ${got}, not ${want}`);
+  }
   let people = 0;
   if (exported) {
     // The page is built from the site's own export, so its links are held only
@@ -51,6 +73,7 @@ export function verifyEuphoniaReading({ data = SITE, exported = existsSync(file(
     const d = exported.data, rules = { regions: src('regions').data.map(r => r.name), drawn: Object.keys(SYMBOLS) };
     for (const m of checkReading(d, rules)) fail(`euphonia.reading.json: ${m}`);
     for (const id2 of Object.keys(SYMBOLS)) if (!d.symbols.some(r => r.options.some(o => o.id === id2))) fail(`the symbol "${id2}" is drawn but no round uses it`);
+    for (const m of checkPictures(readingPictures(), d.dilemmas.map(q => q.title))) fail(`euphonia.reading.pictures.json: ${m}`);
     const broken = fn => { const c = structuredClone(d); fn(c); return checkReading(c, rules).length > 0; };
     for (const [what, fn] of [['an unknown trait', c => { c.roster[0].traits[0] = 'nothing'; }], ['an undrawn symbol', c => { c.symbols[0].options[0].id = 'undrawn'; }], ['an unknown region', c => { c.roster[0].region = 'Atlantis'; }], ['a roster out of order', c => { c.roster.reverse(); }], ['a missing signature', c => { delete c.roster[0].signature; }], ['three traits of one kind', c => { const p = c.roster[0], kind = c.traits[p.traits[0]].axis; p.traits[p.traits.findIndex(t => c.traits[t].axis !== kind)] = Object.keys(c.traits).find(t => c.traits[t].axis === kind && !p.traits.includes(t)); }]])
       if (!broken(fn)) fail(`the file check passes ${what}`);

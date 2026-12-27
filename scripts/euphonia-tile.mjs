@@ -15,7 +15,7 @@ import { serve } from '../tests/serve.js';
 
 const CHROME = process.env.CHROME ?? '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome';
 // The theme whose region the globe faces on the tile: Mutapa's turns it to
-// Africa and the Indian Ocean, as the page's link preview (og.png) shows it.
+// Africa and the Indian Ocean.
 const THEME = 'mutapa';
 // Large enough that the names, which are sized in rem, come out as fine as
 // the coastlines once the picture is brought down to the tile.

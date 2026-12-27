@@ -166,7 +166,7 @@ describe.each([['phone', PHONE], ['desktop', DESKTOP]])('the rooftop on a %s', (
         document.querySelector(`${sel} .roof-die`).click();
         const start = performance.now();
         const look = () => {
-          const poses = [...you.querySelectorAll('.roof-pose > *')].filter(p => getComputedStyle(p).visibility === 'visible').map(p => p.classList[0]);
+          const poses = [...you.querySelectorAll('.roof-pose > *')].filter(p => getComputedStyle(p).visibility === 'visible').map(p => [...p.classList].find(c => c.startsWith('as-')));
           const [x, y] = middle(you.querySelector(`.${poses[0]}`)), [mx, my, r] = middle(disc);
           seen.push({ t: performance.now() - start, scene: picture.dataset.scene, poses, off: Math.hypot(x - mx, y - my) / r, told: document.querySelector(`${sel} .roof-said`).textContent !== '' });
           if (seen.at(-1).t < 2600) requestAnimationFrame(look); else done(seen);
@@ -264,7 +264,7 @@ test('the picture comes when the rooftop opens, once, and the game is all there 
     await choose(page, 'rooftop-1');
     await press(page);
     await page.waitForSelector(`${HERE} .roof-choice`);
-    expect(await page.$('.roof-picture svg')).toBe(null);
+    expect(await page.$eval('.roof-picture', p => [p.innerHTML, p.checkVisibility()])).toEqual(['', false]);
     expect(errors).toEqual([]);
   } finally { await close(); }
 });

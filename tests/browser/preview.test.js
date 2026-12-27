@@ -24,7 +24,7 @@ test('the link preview names the page as its head does, and its picture loads at
       };
     });
     expect(got.og).toEqual(got.head);
-    expect(got.image).toBe('https://perceptualmechanics.com/euphonia/og.png');
+    expect(got.image).toBe('https://perceptualmechanics.com/euphonia/link-card.png');
     expect(got).toMatchObject({ card: 'summary_large_image', status: 200, type: 'image/png' });
     expect(got.alt.length).toBeGreaterThan(20);
     // The size sites expect for a large preview, 1.91 : 1.

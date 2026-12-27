@@ -73,7 +73,8 @@
         "map-heaven-near": "#172029",
         "map-fire": "#24130d",
         "map-air": "#141d26",
-        "map-wheel-low": "#b4472c"
+        "map-wheel-low": "#b4472c",
+        "pic-ground": "#0a0a0a", "pic-line": "#d8c79a", "pic-far": "#7d6231", "pic-light": "#f0b43c"
       },
       "type": "'EB Garamond', 'Euphonia Arabic', 'Euphonia Armenian', 'Euphonia Georgian', 'Euphonia Hebrew', 'Euphonia Devanagari', 'Euphonia Bengali', 'Euphonia Tamil', 'Euphonia Sinhala', 'Euphonia Han', 'Euphonia Hangul', 'Euphonia Khmer', 'Euphonia Lao', 'Euphonia Myanmar', 'Euphonia Ethiopic', 'Euphonia Tibetan', 'Euphonia Thai', 'Euphonia Japanese', 'Euphonia Symbols', serif",
       "provenance": [
@@ -213,7 +214,8 @@
         "map-heaven-near": "#141f33",
         "map-fire": "#251510",
         "map-air": "#131c2a",
-        "map-wheel-low": "#b0582c"
+        "map-wheel-low": "#b0582c",
+        "pic-ground": "#0b0e15", "pic-line": "#d3c9b4", "pic-far": "#a0633a", "pic-light": "#f4c45c"
       },
       "type": "'Alegreya', 'EB Garamond', 'Euphonia Arabic', 'Euphonia Armenian', 'Euphonia Georgian', 'Euphonia Hebrew', 'Euphonia Devanagari', 'Euphonia Bengali', 'Euphonia Tamil', 'Euphonia Sinhala', 'Euphonia Han', 'Euphonia Hangul', 'Euphonia Khmer', 'Euphonia Lao', 'Euphonia Myanmar', 'Euphonia Ethiopic', 'Euphonia Tibetan', 'Euphonia Thai', 'Euphonia Japanese', 'Euphonia Symbols', serif",
       "ornament": {
@@ -400,7 +402,8 @@
         "map-heaven-near": "#15203c",
         "map-fire": "#2c1214",
         "map-air": "#131c2b",
-        "map-wheel-low": "#c42a3c"
+        "map-wheel-low": "#c42a3c",
+        "pic-ground": "#0f1011", "pic-line": "#e6dfce", "pic-far": "#5a6fc0", "pic-light": "#f6cf5e"
       },
       "type": "'Gentium Book Plus', 'EB Garamond', 'Euphonia Arabic', 'Euphonia Armenian', 'Euphonia Georgian', 'Euphonia Hebrew', 'Euphonia Devanagari', 'Euphonia Bengali', 'Euphonia Tamil', 'Euphonia Sinhala', 'Euphonia Han', 'Euphonia Hangul', 'Euphonia Khmer', 'Euphonia Lao', 'Euphonia Myanmar', 'Euphonia Ethiopic', 'Euphonia Tibetan', 'Euphonia Thai', 'Euphonia Japanese', 'Euphonia Symbols', serif",
       "smallCaps": true,
@@ -550,7 +553,8 @@
         "map-heaven-near": "#13213d",
         "map-fire": "#2a1410",
         "map-air": "#12202e",
-        "map-wheel-low": "#c8352b"
+        "map-wheel-low": "#c8352b",
+        "pic-ground": "#0a0f1a", "pic-line": "#a9d0cb", "pic-far": "#2f76a3", "pic-light": "#f4c45c"
       },
       "type": "'Amiri', 'EB Garamond', 'Euphonia Arabic', 'Euphonia Armenian', 'Euphonia Georgian', 'Euphonia Hebrew', 'Euphonia Devanagari', 'Euphonia Bengali', 'Euphonia Tamil', 'Euphonia Sinhala', 'Euphonia Han', 'Euphonia Hangul', 'Euphonia Khmer', 'Euphonia Lao', 'Euphonia Myanmar', 'Euphonia Ethiopic', 'Euphonia Tibetan', 'Euphonia Thai', 'Euphonia Japanese', 'Euphonia Symbols', serif",
       "smallCaps": false,
@@ -691,7 +695,8 @@
         "map-heaven-near": "#172240",
         "map-fire": "#2c140e",
         "map-air": "#141d2c",
-        "map-wheel-low": "#b5553a"
+        "map-wheel-low": "#b5553a",
+        "pic-ground": "#120c0a", "pic-line": "#d6ab84", "pic-far": "#a94e32", "pic-light": "#f5cb63"
       },
       "type": "'Noto Serif', 'EB Garamond', 'Euphonia Nastaliq', 'Euphonia Arabic', 'Euphonia Armenian', 'Euphonia Georgian', 'Euphonia Hebrew', 'Euphonia Devanagari', 'Euphonia Bengali', 'Euphonia Tamil', 'Euphonia Sinhala', 'Euphonia Han', 'Euphonia Hangul', 'Euphonia Khmer', 'Euphonia Lao', 'Euphonia Myanmar', 'Euphonia Ethiopic', 'Euphonia Tibetan', 'Euphonia Thai', 'Euphonia Japanese', 'Euphonia Symbols', serif",
       "smallCaps": true,
@@ -838,7 +843,8 @@
         "map-heaven-near": "#142040",
         "map-fire": "#2a120f",
         "map-air": "#121c2c",
-        "map-wheel-low": "#c8322a"
+        "map-wheel-low": "#c8322a",
+        "pic-ground": "#0b0d12", "pic-line": "#b9c8e4", "pic-far": "#3f6cbc", "pic-light": "#f4c45c"
       },
       "type": "'Source Serif 4', 'EB Garamond', 'Euphonia Arabic', 'Euphonia Armenian', 'Euphonia Georgian', 'Euphonia Hebrew', 'Euphonia Devanagari', 'Euphonia Bengali', 'Euphonia Tamil', 'Euphonia Sinhala', 'Euphonia Han', 'Euphonia Hangul', 'Euphonia Khmer', 'Euphonia Lao', 'Euphonia Myanmar', 'Euphonia Ethiopic', 'Euphonia Tibetan', 'Euphonia Thai', 'Euphonia Japanese', 'Euphonia Symbols', serif",
       "smallCaps": true,

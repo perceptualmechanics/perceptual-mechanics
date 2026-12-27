@@ -186,7 +186,6 @@ body { background: var(--ground); font-family: var(--type); padding-inline: env(
 	.tab-long { display: none; }
 	/* The front door keeps every way in on one phone screen. */
 	.reading.is-door .r-bar { display: none; }
-	.reading.is-door .r-open svg { height: clamp(5.5rem, 19svh, 10rem); }
 	.ribbon-bottom { display: none; }
 }
 .euphonia-menu-open[hidden] { display: none; }
@@ -815,10 +814,20 @@ fieldset[data-touched] .b-problem, .b-problem.is-broken { color: var(--signal-te
 .b-saved { display: flex; flex-wrap: wrap; gap: 0.5rem 0.7rem; align-items: center; }
 .b-saved-pick { display: inline-flex; gap: 0.4rem; align-items: center; font-size: 0.9rem; }
 
-/* The Reading: a road at dusk in the theme's own colours. Its questions stand
-   in the page's ground, its controls are the builder's wood and brass, its map
-   the globe's, and the people it finds are on the sheet's paper in its frame,
-   under the theme's band. */
+/* The engraved pictures (euphonia.drawing.js): their dark, their lines, what
+   the lines turn to as they leave the light, and the light. */
+.pic-ground { fill: var(--pic-ground); }
+.pic-ground-edge { stroke: var(--pic-ground); }
+.pic-line { fill: var(--pic-line); }
+.pic-line-edge { stroke: var(--pic-line); }
+.pic-light { fill: var(--pic-light); }
+.pic-stop-light { stop-color: var(--pic-light); }
+.pic-stop-line { stop-color: var(--pic-line); }
+.pic-stop-far { stop-color: var(--pic-far); }
+
+/* The Reading. Its questions stand in the page's ground, its controls are the
+   builder's wood and brass, its map the globe's, and the people it finds are
+   on the sheet's paper in its frame, under the theme's band. */
 .reading { width: 100%; max-width: 72rem; min-height: calc(100svh - 8rem - var(--tab-bar)); margin: 0 auto; padding: 0.7rem 0 3rem; }
 .reading[hidden] { display: none; }
 .reading:focus { outline: none; }
@@ -836,35 +845,26 @@ fieldset[data-touched] .b-problem, .b-problem.is-broken { color: var(--signal-te
 .r-stage.is-question { min-height: calc(100svh - 15rem - var(--tab-bar)); align-content: center; }
 .r-stage > h2 { max-width: 44rem; margin: 0; color: var(--text); font-size: clamp(1.65rem, 4.4vw, 2.6rem); line-height: 1.16; font-weight: 400; text-wrap: balance; }
 .r-stage h2:focus { outline: none; }
-.r-open { justify-self: stretch; display: block; line-height: 0; border: 1px solid var(--frame-edge); box-shadow: 0 0 0 1px var(--case-edge); }
-.r-open svg { display: block; width: 100%; height: clamp(11rem, 34vh, 21rem); }
-.r-sky-top { stop-color: var(--ground); }
-.r-sky-low { stop-color: var(--case); }
-.r-glow-in { stop-color: var(--accent); stop-opacity: 0.55; }
-.r-glow-out { stop-color: var(--accent); stop-opacity: 0; }
-.r-sky { fill: url(#r-sky); }
-.r-glow { fill: url(#r-glow); }
-.r-sun { fill: var(--signal); }
-.r-earth { fill: var(--map-land); }
-.r-way { fill: var(--line-accent); }
-.r-star { fill: var(--paper); }
-.r-figure { fill: var(--case-edge); }
-.r-flame { fill: var(--accent); }
+.r-picture { justify-self: stretch; box-sizing: border-box; aspect-ratio: 3; overflow: hidden; background: var(--pic-ground); border: 1px solid var(--frame-edge); box-shadow: 0 0 0 1px var(--case-edge); }
+.r-picture svg { display: block; width: 100%; height: 100%; }
+@media (max-width: 700px) { .r-picture { aspect-ratio: 2; } }
+/* A question under a picture runs as wide as it, so its answers stay on a
+   laptop's screen. */
+.r-picture ~ h2 { max-width: none; }
 .r-door[hidden], .r-doors[hidden] { display: none; }
 .r-doors { margin-top: 1.1rem; padding-top: 0.7rem; border-top: 1px solid var(--line); }
 .r-doors ul { display: flex; flex-wrap: wrap; gap: 0.3rem 1.5rem; margin: 0; padding: 0; list-style: none; }
 .r-doors .welcome-open { margin: 0.5rem 0 0; padding: 0; border: 0; }
 /* The rooftop: A First Look's opening game (scripts/rooftop.js). The picture
-   runs the window's width over the screen's words, in its own three colours
-   (euphonia.rooftop.svg); everything under it is the theme's. */
+   runs the window's width over the screen's words. */
 .rooftop { min-height: calc(100svh - var(--tab-bar)); box-sizing: border-box; padding-bottom: 3rem; }
-.rooftop[hidden], .roof-screen[hidden] { display: none; }
+.rooftop[hidden], .roof-screen[hidden], .roof-picture[hidden] { display: none; }
 .rooftop:focus, .roof-screen h2:focus { outline: none; }
 /* The drawing is three times as wide as it is high. It fills the picture's
    height, or its width where that takes more, and slides so that the scene's
    middle (--mid, in the drawing's 1200 units) is the picture's, as far as its
    edges let it. */
-.roof-picture { --high: clamp(11rem, var(--screen, 42svh), 25rem); position: relative; height: var(--high); margin: -0.7rem calc(-1 * var(--gutter)) 0; container-type: inline-size; overflow: hidden; background: var(--ground); }
+.roof-picture { --high: clamp(11rem, var(--screen, 42svh), 25rem); position: relative; height: var(--high); margin: -0.7rem calc(-1 * var(--gutter)) 0; container-type: inline-size; overflow: hidden; background: var(--pic-ground); }
 .roof-picture svg { --wide: max(3 * var(--high), 100cqw); position: absolute; top: 50%; left: 0; width: var(--wide); height: calc(var(--wide) / 3); translate: calc(-1 * clamp(0px, var(--mid) / 1200 * var(--wide) - 50cqw, var(--wide) - 100cqw)) -50%; will-change: translate; }
 /* On a phone the picture has what the bar and the opening leave it, so its
    first choice shows without scrolling: 32.25rem is the header, the words and

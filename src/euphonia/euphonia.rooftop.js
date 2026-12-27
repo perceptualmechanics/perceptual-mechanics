@@ -16,9 +16,9 @@ const HANG_MS = 650;
 const FLYING = ['chase', 'leap', 'run'];
 const lessMotion = matchMedia('(prefers-reduced-motion: reduce)');
 
-// `drawing` is the picture on its way, which euphonia.tabs.js asks for beside
-// this file. Resolves once it is up.
-export function initRooftop(panel, drawing) {
+// The picture comes beside this file (euphonia.tabs.js), and the scenes are set
+// on its frame whether or not it has.
+export function initRooftop(panel) {
   const top = panel.closest('.euphonia-top'), picture = panel.querySelector('.roof-picture');
   const screens = [...panel.querySelectorAll('.roof-screen')], rules = JSON.parse(panel.dataset.rules);
   const find = () => screens.find(s => s.dataset.at === location.hash.slice(1));
@@ -133,5 +133,4 @@ export function initRooftop(panel, drawing) {
   }
   addEventListener('hashchange', () => { const screen = find(); if (screen) show(screen, { focus: true }); });
   show(find() ?? screens[0]);
-  return drawing.then(svg => { picture.innerHTML = svg; });
 }

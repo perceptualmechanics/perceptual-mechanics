@@ -12,6 +12,7 @@ import { describe, test, expect } from 'vitest';
 import { readFileSync } from 'node:fs';
 import { fnv1a, answerKey, ranked, pages, checkReading, usesOf, paceOf } from '../../src/euphonia/euphonia.reading.js';
 import { SYMBOLS } from '../../src/euphonia/euphonia.reading.symbols.js';
+import { checkPictures } from '../../scripts/verify-euphonia-reading.mjs';
 
 // The real Reading data and the real region list, exactly as the site loads them.
 const read = name => JSON.parse(readFileSync(new URL(`../../src/euphonia/euphonia.${name}.json`, import.meta.url), 'utf8'));
@@ -122,5 +123,22 @@ describe('a signature no rest gives back', () => {
     const count = { uses: 1, per: 'round' }, exploit = { uses: 1, per: 'turn' };
     expect([usesOf(count, {}), usesOf(exploit, {})]).toEqual([null, null]);
     expect([paceOf(count), paceOf(exploit), paceOf({ uses: null, per: 'at will' })]).toEqual(['1 a round', '1 a turn', 'At will']);
+  });
+});
+
+// The pictures' check, seen to fail for each thing it holds.
+describe('the pictures against their questions', () => {
+  const titles = ['A ship', 'A river'], files = ['road.svg', 'ship.svg'];
+  const right = { opening: { file: 'road.svg', alt: 'A road' }, questions: { 'A ship': { file: 'ship.svg', alt: 'A ship' } } };
+  test.each([
+    ['as they are', () => {}, []],
+    ['a question the book renamed', p => { p.questions['The ship'] = p.questions['A ship']; delete p.questions['A ship']; }, ['no question is called "The ship"']],
+    ['a file that is missing', p => { p.questions['A river'] = { file: 'river.svg', alt: 'A river' }; }, ["A river: reading/river.svg isn't there"]],
+    ['a picture nobody describes', p => { p.opening.alt = ''; }, ["the opening: its picture isn't described"]],
+    ['a file nobody uses', p => { delete p.questions['A ship']; }, ["reading/ship.svg is nobody's picture"]],
+  ])('%s', (_, change, says) => {
+    const p = structuredClone(right);
+    change(p);
+    expect(checkPictures(p, titles, files)).toEqual(says);
   });
 });

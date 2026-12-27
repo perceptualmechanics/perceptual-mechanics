@@ -1,0 +1,18 @@
+{
+  "about": "The Reading's pictures, in src/euphonia/reading/: the one its first screen opens on, and each question's, by the question's title in the book. A question without one stands as it is; add a line here to give it one.",
+  "opening": { "file": "crossroads.svg", "alt": "Two roads crossing on a dark plain, and somebody sitting where they meet, holding up a light." },
+  "questions": {
+    "The ship at Sofala": { "file": "sofala.svg", "alt": "Sunrise at a harbor. A ship under a yellow flag stands off, and somebody on the quay raises a hand to it." },
+    "The gift near Kashan": { "file": "kashan.svg", "alt": "A road outside a village of domes and wind towers. A tall figure the light shines through holds out a glowing pomegranate to a traveler." },
+    "The noon shadow in Beijing": { "file": "beijing.svg", "alt": "Noon in a palace court. A tall bronze post throws its shadow along a stone table, and somebody kneels by the place where the shadow ends while officials watch." },
+    "The channel above the valley": { "file": "channel.svg", "alt": "A mountainside of terraces. The stone channel along the top has burst and its water pours down the slope. Two people work at the break, and far down the valley a campfire is burning." },
+    "The last night at Nagasaki": { "file": "nagasaki.svg", "alt": "Night in a harbor. One window is lit on a small walled island. Guards stand on its only bridge, somebody climbs the sea wall from a rowboat, and a ship waits nearby." },
+    "The cunning woman of the Murg valley": { "file": "murg.svg", "alt": "Night in a village under fir-covered hills. Somebody kneels at the door of a stone lockup, working at the lock by the light of a lantern, and a woman watches from the barred window." },
+    "The galley off Malta": { "file": "malta.svg", "alt": "Night at sea. A war galley has run her beak against a taller ship. Both are on fire, and two people fight on the deck while a third stands at the open hatch." },
+    "The horse lines at Oyo Ile": { "file": "oyo.svg", "alt": "Sunrise outside a walled city on the savanna. Horses stand along a rope and riders with lances are already mounted. On the other side is a family compound among yam mounds, and somebody stands between the two." },
+    "The buyer at Golconda": { "file": "golconda.svg", "alt": "A diamond market below a hill fort. A buyer tips a handful of gold onto a jeweler's scales, and it falls as leaves. Somebody nearby is watching him." },
+    "The stones of Nan Madol": { "file": "nanmadol.svg", "alt": "Dusk between two great walls of stacked basalt columns. A trader in a boat holds up a lamp to a family standing on the wall above him, and his ship waits on the water beyond." },
+    "The autumn pasture": { "file": "pasture.svg", "alt": "First light on the steppe. A camp is moving off with loaded camels, riders and sheep. In the grass by the last fire, somebody kneels to splint the leg of a small beaked, frilled beast." },
+    "The river in the Chocó": { "file": "choco.svg", "alt": "Rain on a jungle river in flood. The water rears up over a gravel bar where five men stand with their backs to us. An overseer, small in front of it, holds up a lantern, and somebody watches from the bank." }
+  }
+}
