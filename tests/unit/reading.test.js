@@ -10,7 +10,7 @@
 // code or the data on purpose) before you trust it to catch anything.
 import { describe, test, expect } from 'vitest';
 import { readFileSync } from 'node:fs';
-import { fnv1a, answerKey, ranked, pages, checkReading } from '../../src/euphonia/euphonia.reading.js';
+import { fnv1a, answerKey, ranked, pages, checkReading, usesOf, paceOf } from '../../src/euphonia/euphonia.reading.js';
 import { SYMBOLS } from '../../src/euphonia/euphonia.reading.symbols.js';
 
 // The real Reading data and the real region list, exactly as the site loads them.
@@ -112,5 +112,15 @@ describe('the Reading\'s data file', () => {
     const other = p.traits.findIndex(t => broken.traits[t].axis !== kind);
     p.traits[other] = Object.keys(broken.traits).find(t => broken.traits[t].axis === kind && !p.traits.includes(t));
     expect(checkReading(broken, rules).join('\n')).toMatch(/needs two traits of each kind/);
+  });
+});
+
+describe('a signature no rest gives back', () => {
+  // The Count comes once a round and Exploit once a turn: the tracker says so,
+  // and draws no circles to spend.
+  test('is told by its round or its turn, and not counted out', () => {
+    const count = { uses: 1, per: 'round' }, exploit = { uses: 1, per: 'turn' };
+    expect([usesOf(count, {}), usesOf(exploit, {})]).toEqual([null, null]);
+    expect([paceOf(count), paceOf(exploit), paceOf({ uses: null, per: 'at will' })]).toEqual(['1 a round', '1 a turn', 'At will']);
   });
 });

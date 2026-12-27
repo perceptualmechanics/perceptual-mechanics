@@ -3,7 +3,7 @@
 // and what a night's play does to a sheet.
 export const AXES = ['way', 'heart'];
 export const ABILITY_ORDER = ['Strength', 'Dexterity', 'Constitution', 'Intelligence', 'Wisdom', 'Charisma'];
-const PER = ['long rest', 'short rest', 'turn', 'at will'];
+const PER = ['long rest', 'short rest', 'turn', 'round', 'at will'];
 const SHOWN = 3;
 
 // How many dilemmas a reading asks: the book's draw from its pool.
@@ -131,6 +131,8 @@ export function usesOf(sig, r) {
   if (sig.uses === 'Proficiency Bonus') return r.bonus;
   return typeof sig.uses === 'string' ? Math.max(1, r.mod[sig.uses.replace(' modifier', '')]) : sig.uses;
 }
+// What the tracker says of one that no rest gives back.
+export const paceOf = ({ uses, per }) => uses === null || per === 'at will' ? 'At will' : `${uses} a ${per}`;
 // What a night does: Hit Points inside their range, a use spent only if one's
 // left, and each rest giving back what the signature says it does.
 export const freshPlay = (hp, uses) => ({ hp, uses });

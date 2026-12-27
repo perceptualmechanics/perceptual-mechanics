@@ -8,7 +8,7 @@ import { blank, builderLink, encode } from './euphonia.build.js';
 import { openSaves } from './euphonia.saves.js';
 import { saw } from './euphonia.seer.js';
 import { inline } from './euphonia.markdown.js';
-import { checkReading, steps, asked, draw as drawDilemmas, ranked, pages, why, usesOf, freshPlay, act, tonight } from './euphonia.reading.js';
+import { checkReading, steps, asked, draw as drawDilemmas, ranked, pages, why, usesOf, paceOf, freshPlay, act, tonight } from './euphonia.reading.js';
 import { ownCharacter } from './euphonia.own.js';
 import { KEPT } from './euphonia.door.js';
 import { SYMBOLS, symbolSvg, sigilSvg, crossroadsSvg } from './euphonia.reading.symbols.js';
@@ -138,7 +138,7 @@ export async function initReading(panel, file) {
     let play = saves.play(id) ?? freshPlay(n.hp, most);
     const taught = new Set(), result = h('div', { class: 'r-result', 'aria-live': 'polite' }, md('p', {}, sig.line));
     const hp = h('output', {}), uses = h('small', {}), trick = h('button', { type: 'button', onclick: () => { update('signature'); tell(sig.line, 'signature'); } }, sig.name, uses);
-    const paint = () => { hp.textContent = `${play.hp} / ${n.hp}`; uses.textContent = most === null ? (sig.per === 'turn' ? `${sig.uses} a turn` : 'At will') : `${'●'.repeat(play.uses)}${'○'.repeat(most - play.uses)} ${sig.back ? `${sig.back.replace('one', 'one back')}` : `until a ${sig.per}`}`; trick.disabled = most !== null && !play.uses; };
+    const paint = () => { hp.textContent = `${play.hp} / ${n.hp}`; uses.textContent = most === null ? paceOf(sig) : `${'●'.repeat(play.uses)}${'○'.repeat(most - play.uses)} ${sig.back ? `${sig.back.replace('one', 'one back')}` : `until a ${sig.per}`}`; trick.disabled = most !== null && !play.uses; };
     const update = what => { play = act(play, ctx, what); saves.setPlay(id, play); paint(); };
     // A result, with the book's line about it the first time it comes up.
     const tell = (text, lesson, strong) => { result.replaceChildren(...[h('p', {}, strong ? h('strong', {}, strong) : null, strong ? ' ' : null, h('span', { html: inline(text) })), lesson && !taught.has(lesson) ? md('p', { class: 'r-from' }, d.teach[lesson]) : null].filter(Boolean)); if (lesson) taught.add(lesson); };
