@@ -1,9 +1,9 @@
 {
  "provenance": {
   "source": "Euphonia.md",
-  "sha256": "413861b6f20a2ddb0ee8db12d67bf82d7a5fa9b3c134b580407f4ba11a0d819c",
-  "tag": "release-2026-12-26b",
-  "commit": "76342e2b9ebcfc09167d8dfedfdbfa875aaedacc",
+  "sha256": "ec399047120760f4d57dac8267c8eb04920c75cc89b97fe23e5986cc2c602b4b",
+  "tag": "release-2026-12-27",
+  "commit": "a044341b02b98ee85f1a40e26672878ce996af70",
   "exporter": "class-kit/site_export.py",
   "exporter_version": 52,
   "rules": {
@@ -354,7 +354,7 @@
       {
        "level": 3,
        "name": "The Count",
-       "text": "Once per round, when a creature is about to make an attack roll against an Observed creature and you could use Exploit, you can call the attack before the roll (no action required). If the attack hits, you use Exploit on it and roll one more of its dice. If it misses, you can't use Exploit until the start of your next turn."
+       "text": "Once per round, when a creature is about to make an attack roll against an Observed creature and you could use Exploit, you can call the attack before the roll (no action required). If the attack hits, you use Exploit on it and roll extra Exploit dice equal to half the number of dice in the Exploit column of the Counsellor Features table (round down). If it misses, you can't use Exploit until the start of your next turn."
       },
       {
        "level": 3,
@@ -1212,7 +1212,7 @@
       {
        "level": 6,
        "name": "Economy",
-       "text": "When you take the Attack action and could make more than one attack, you can make one attack instead. On a hit, it deals extra damage equal to a second roll of the weapon's damage dice plus your Charisma modifier, and your next use of The Riposte before the start of your next turn costs no Ease. Every turn asks the duelist's question: two cuts, or one cut and wait."
+       "text": "When you take the Attack action and could make more than one attack, you can make one attack instead. On a hit, it deals extra damage equal to a second roll of the weapon's damage dice plus your Charisma modifier, and your next use of The Riposte before the start of your next turn costs no Ease. If that attack reduces the creature to 0 Hit Points, you can make one more attack as part of the same action, without this extra damage. One cut, and if your foe falls, you've already turned to the next."
       },
       {
        "level": 10,

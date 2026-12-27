@@ -4589,3 +4589,14 @@ after the click, the old test fails as CI did and the new one passes.
 - **The borders and the ribbon are unchanged** apart from the master they cite.
 - **Pages changed since 0.5.1:** 191 of 826.
 - Tests: 61 unit and 890 browser passed. Accessibility: 230 pages clean.
+
+### 7.17.1 — Euphonia 0.6.1
+
+**Euphonia 0.6.1 (release-2026-12-27).** Two rules put right, and twelve sheets that had run ahead of their level.
+- **The rules:** The Count, for the Counsellor, and Economy, for the Courtier.
+- **Twelve sheets** gave a feature, a range or a number of uses their level doesn't have yet. Fifteen lines are fixed, and the book's own check now holds every sheet's round and How to Play to the features its class has by then.
+- **Covers are drawn at the size they're shown.** A browser shrinking engraved lines makes them ripple, so each cover now comes at five widths, from 120 to 416 pixels, and the browser takes the one that fits. All eight were redrawn from the new PDFs.
+- **The Reading's tracker** can say once a round.
+- **The borders and the ribbon are unchanged** apart from the master they cite.
+- **Pages changed since 0.6.0:** 11 of 826, nine of them covers.
+- Tests: 62 unit and 894 browser passed. Accessibility: 230 pages clean.

@@ -1,9 +1,9 @@
 {
  "provenance": {
   "source": "Euphonia.md",
-  "sha256": "413861b6f20a2ddb0ee8db12d67bf82d7a5fa9b3c134b580407f4ba11a0d819c",
-  "tag": "release-2026-12-26b",
-  "commit": "76342e2b9ebcfc09167d8dfedfdbfa875aaedacc",
+  "sha256": "ec399047120760f4d57dac8267c8eb04920c75cc89b97fe23e5986cc2c602b4b",
+  "tag": "release-2026-12-27",
+  "commit": "a044341b02b98ee85f1a40e26672878ce996af70",
   "exporter": "class-kit/site_export.py",
   "exporter_version": 52,
   "rules": {
@@ -5020,8 +5020,8 @@
     "signature": {
      "name": "The Count",
      "line": "He calls a friend's swing before the dice land; if it hits, it bites deeper.",
-     "uses": "Proficiency Bonus",
-     "per": "short rest"
+     "uses": 1,
+     "per": "round"
     },
     "turn": [
      "Bonus Action: Observe a creature, and Direct an ally against it",
@@ -5379,8 +5379,8 @@
     "signature": {
      "name": "The Count",
      "line": "He calls a friend's swing before the dice land; if it hits, it bites deeper.",
-     "uses": "Proficiency Bonus",
-     "per": "short rest"
+     "uses": 1,
+     "per": "round"
     },
     "turn": [
      "Bonus Action: Observe a creature, and Direct an ally against it",
@@ -13539,8 +13539,8 @@
     "signature": {
      "name": "The Count",
      "line": "He calls a friend's swing before the dice land; if it hits, it bites deeper.",
-     "uses": "Proficiency Bonus",
-     "per": "short rest"
+     "uses": 1,
+     "per": "round"
     },
     "turn": [
      "Bonus Action: Observe a creature, and Direct an ally against it",
@@ -14141,8 +14141,8 @@
     "signature": {
      "name": "The Count",
      "line": "She calls her partner's thrust before he makes it; if it lands, it bites deeper.",
-     "uses": "Proficiency Bonus",
-     "per": "short rest"
+     "uses": 1,
+     "per": "round"
     },
     "turn": [
      "Bonus Action: Observe a creature, and Direct an ally against it",
@@ -17347,8 +17347,8 @@
     "signature": {
      "name": "The Count",
      "line": "He calls a friend's swing before the seeds fall; if it hits, it bites deeper.",
-     "uses": "Proficiency Bonus",
-     "per": "short rest"
+     "uses": 1,
+     "per": "round"
     },
     "turn": [
      "Bonus Action: Observe a creature, and Direct an ally against it",
