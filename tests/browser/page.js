@@ -44,6 +44,17 @@ export async function open(path, size, { media = [], storage = {}, before } = {}
   const errors = [];
   page.on('pageerror', e => errors.push(e.message));
   await page.setViewport({ deviceScaleFactor: 1, ...size });
+  // A click scrolls to what is off the screen, but not to what lies under a
+  // phone's tabs, where it would press a tab; a reader scrolls it clear first.
+  const click = page.click.bind(page);
+  page.click = async (selector, options) => {
+    await page.$eval(selector, el => {
+      const bar = document.querySelector('.euphonia-tabs');
+      if (!bar || bar.contains(el) || getComputedStyle(bar).position !== 'fixed') return;
+      if (el.getBoundingClientRect().bottom > bar.getBoundingClientRect().top) el.scrollIntoView({ block: 'center' });
+    });
+    return click(selector, options);
+  };
   if (Object.keys(storage).length) await page.evaluateOnNewDocument(entries => {
     for (const [key, value] of Object.entries(entries)) localStorage.setItem(key, value);
   }, storage);

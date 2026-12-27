@@ -1,0 +1,20 @@
+<svg viewBox="0 0 1200 400" aria-hidden="true">
+<!-- The rooftop's picture: Venice at night. Its colours are its own in every
+     theme, so they are here and not in the theme data; where everyone stands
+     in each scene is in styles/euphonia.css. -->
+<defs><linearGradient id="roof-sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0b1630"/><stop offset="1" stop-color="#1f3f73"/></linearGradient>
+<linearGradient id="roof-sea" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#12284a"/><stop offset="1" stop-color="#050c18"/></linearGradient></defs>
+<path fill="url(#roof-sky)" d="M0 0h1200v400H0z"/>
+<circle cx="860" cy="88" r="46" fill="#f2d27a"/><circle cx="846" cy="78" r="9" fill="#dfbd63"/><circle cx="876" cy="102" r="6" fill="#dfbd63"/>
+<g fill="#eef0f2"><circle cx="120" cy="50" r="2"/><circle cx="330" cy="92" r="1.6"/><circle cx="540" cy="40" r="2"/><circle cx="1010" cy="52" r="1.8"/><circle cx="1120" cy="120" r="1.6"/><circle cx="690" cy="110" r="1.4"/></g>
+<g fill="#1a3560"><path d="M0 230h90v-30h60v30h80v-44h70v44h150v-22h70v22h120v-36h80v36h110v-20h90v20h140v-40h70v40h140v170H0z"/><path d="M470 210V80l18-44 18 44v130z"/><path d="M620 208c0-42 70-42 70 0zM700 208c0-30 50-30 50 0z"/></g>
+<path fill="url(#roof-sea)" d="M500 330h230v70H500z"/><path stroke="#6fb7b0" stroke-width="2" opacity=".5" d="M530 362h60M620 376h70M560 390h40"/>
+<g><path fill="#5a231d" d="M0 262 420 262 520 300H0z"/><path fill="#7c332a" d="M0 262h420l14 6H0z"/><path fill="#17233a" d="M0 300h508v100H0z"/><path stroke="#421813" stroke-width="3" d="M60 264l-14 34M130 264l-8 34M200 264v34M270 264l8 34M340 264l22 34M400 264l44 34"/><g fill="#f2d27a"><path d="M90 330h34v44H90zM330 330h34v44h-34z"/></g></g>
+<g><path fill="#24344f" d="M100 262v-62h30v62zM88 200h54l-10-26H98z"/></g>
+<g><path fill="#5a231d" d="M720 300 800 250h400v50z"/><path fill="#7c332a" d="M800 250h400v7H792z"/><path fill="#1b2943" d="M730 300h470v100H730z"/><path stroke="#421813" stroke-width="3" d="M850 256l-22 42M920 256l-14 42M990 256l-6 42M1060 256v42M1130 256l8 42"/><path fill="#f2d27a" d="M980 330h34v44h-34z"/>
+<path stroke="#a98a5c" stroke-width="6" d="M724 262h130M734 262v44M790 262v20M846 262v-4M734 262v-34M846 262v-34M734 230h112"/><path fill="#d9d4c6" d="M760 232h14l-2 24h-10zM800 232h14l-2 24h-10z"/></g>
+<g class="roof-balcony"><path fill="#24344f" d="M590 340h110v10H590zM596 316h4v26h-4zM620 316h4v26h-4zM666 316h4v26h-4zM692 316h4v26h-4zM590 312h110v6H590z"/><path fill="#9c6b4a" d="M680 330h16l-3 12h-10z"/><path fill="#5f7a4a" d="M678 322h20v8h-20z"/><path fill="#7fdad3" d="M618 330h46l10 10h-66z"/><path fill="#eac9a8" d="M632 330h8v7h-8zM646 330h8v7h-8z"/></g>
+<g class="roof-you"><path fill="#c8352b" d="M-11-6 -8-44h16l12 38z"/><circle cy="-54" r="9" fill="#eac9a8"/><path fill="#2a1410" d="M-11-56c0-14 22-14 22 0z"/><path stroke="#0a0f1a" stroke-width="6" d="M-4-6v6M6-6v6"/><path class="roof-blade" stroke="#eef0f2" stroke-width="3" d="M8-32l28-10"/></g>
+<g class="roof-him"><path fill="#0a0f1a" d="M-15-2-10-52h20l15 50z"/><circle cy="-62" r="10" fill="#0a0f1a"/><path fill="#efece4" d="M2-68l28 12-27 1z"/><path fill="#0a0f1a" d="M-17-68h34v-5h-9v-10H-8v10h-9z"/><path stroke="#eef0f2" stroke-width="3" d="M12-36l30-8"/></g>
+<g class="roof-elf"><path fill="#2f5f8a" d="M958 250l4-34h18l14 34z"/><circle cx="971" cy="206" r="9" fill="#eac9a8"/><path fill="#c98a3a" d="M961 206c-2-16 22-16 20 2l3 16-8-6z"/><path stroke="#eac9a8" stroke-width="5" d="M988 246l18 6M982 248l20 8M980 224l20-12"/><circle cx="1003" cy="209" r="4" fill="#c8352b"/></g>
+</svg>

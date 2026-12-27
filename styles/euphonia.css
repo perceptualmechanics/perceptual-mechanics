@@ -119,9 +119,11 @@ footer.legal section a { text-decoration: underline; }
 :root {
   --gutter: 1.25rem;
 }
-body { background: var(--ground); font-family: var(--type); }
+/* The page runs under a phone's notch and home line (viewport-fit=cover, which
+   the tabs' bar needs); turned sideways, its words keep clear of the notch. */
+body { background: var(--ground); font-family: var(--type); padding-inline: env(safe-area-inset-left) env(safe-area-inset-right); }
 .euphonia-top {
-  height: 100svh; min-height: 30rem; display: grid; grid-template-rows: auto auto minmax(0, 1fr) auto;
+  height: calc(100svh - var(--tab-bar)); min-height: 30rem; display: grid; grid-template-rows: auto auto minmax(0, 1fr) auto;
   /* One column no wider than the window: a ribbon's words run far past it. */
   grid-template-columns: minmax(0, 1fr);
   padding: 0 var(--gutter); box-sizing: border-box;
@@ -157,11 +159,12 @@ body { background: var(--ground); font-family: var(--type); }
 .theme-pick select:hover { border-bottom-color: var(--accent); }
 .theme-pick select:focus-visible { outline: 2px solid var(--focus); outline-offset: 1px; }
 .theme-pick option { color: var(--text); background-color: var(--surface-deep); }
-/* On a phone the bar is one row: the tabs, and Menu, which opens the bar's
-   buttons below it (euphonia.tabs.js); they stacked three rows deep there,
-   220px of a 390x844 screen before the globe. The tabs go compact, "The Reading"
-   says "Reading" and "Character builder" "builder" (their names stay whole), and the bottom ribbon,
-   which only repeats the top one as a belt, gives its height to the globe. */
+/* On a phone the bar is Menu alone, which opens the bar's buttons below it
+   (euphonia.tabs.js); they stacked three rows deep there, 220px of a 390x844
+   screen before the globe. The tabs go to the foot of the screen (below), "The
+   Reading" says "Reading" and "Character builder" "Builder" (their names stay
+   whole), and the bottom ribbon, which only repeats the top one as a belt,
+   gives its height to the globe. */
 .euphonia-menu-open { display: none; }
 @media (max-width: 700px) {
 	.euphonia-bar.has-menu { position: relative; gap: 0.4rem; }
@@ -263,17 +266,22 @@ body { background: var(--ground); font-family: var(--type); }
 .euphonia-tabs [role=tab]:hover { color: var(--accent-bright); }
 .euphonia-tabs [role=tab][aria-selected=true] { color: var(--accent); background: var(--ground); border-bottom-color: var(--ground); box-shadow: inset 0 2px 0 var(--signal); }
 .euphonia-tabs [role=tab]:focus-visible { outline: 2px solid var(--focus); outline-offset: -4px; }
-/* The tabs and Menu share a phone's row; where a face too wide for it can't,
-   Menu goes up a row (the bar's wrap) rather than past the screen's edge. */
-@media (max-width: 700px) {
-  .euphonia-tabs { gap: 0.2rem; }
-  .euphonia-tabs [role=tab] { font-size: 0.7rem; letter-spacing: 0.05em; padding: 0.45rem 0.45rem 0.4rem; white-space: nowrap; }
-}
-/* Five tabs on the narrowest phones: closer, and a face too wide even so takes
-   a second row. */
-@media (max-width: 360px) {
-  .euphonia-tabs { flex-wrap: wrap; gap: 0.1rem; }
-  .euphonia-tabs [role=tab] { letter-spacing: 0; padding-inline: 0.28rem; }
+.euphonia-tabs svg { display: none; }
+/* On a phone the tabs are a bar along the bottom of the screen, an icon over a
+   word, clear of an iPhone's home line. --tab-bar is the height it takes: the
+   page's end, the globe's stage and whatever a script scrolls to all stop
+   above it. Without script there are no tabs, and no bar. */
+:root { --tab-bar: 0px; }
+@media screen and (max-width: 700px) {
+  :root:has(.euphonia-tabs:not([hidden])) { --tab-bar: calc(3.75rem + env(safe-area-inset-bottom)); scroll-padding-bottom: var(--tab-bar); }
+  body { padding-bottom: var(--tab-bar); }
+  .euphonia-tabs { position: fixed; inset: auto 0 0; z-index: 40; box-sizing: border-box; height: var(--tab-bar); padding-bottom: env(safe-area-inset-bottom); display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: 0; background: var(--surface-deep); border-top: 1px solid var(--line); }
+  .euphonia-tabs [role=tab], .euphonia-tabs [role=tab][aria-selected=true] { background: none; border: 0; border-radius: 0; }
+  .euphonia-tabs [role=tab] { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 0.2rem; margin: 0; padding: 0; font-size: 0.86rem; letter-spacing: 0; line-height: 1; text-transform: none; }
+  .euphonia-tabs svg { display: block; width: 1.45rem; height: 1.45rem; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+  /* While a keyboard is up (euphonia.tabs.js), the screen left is the field's. */
+  :root.has-keyboard { --tab-bar: 0px; }
+  :root.has-keyboard .euphonia-tabs { display: none; }
 }
 
 /* The map of 1668: a stage filling what the title and tabs leave, the
@@ -590,6 +598,11 @@ mark.map-mention:focus { outline: 1px solid var(--accent); outline-offset: 1px; 
   font: inherit; color: var(--text); background: var(--surface); border: 1px solid var(--frame); padding: 0 var(--pad); min-width: 0; max-width: 100%;
   block-size: 2.2rem; box-sizing: border-box;
 }
+/* An iPhone zooms the page in on a field whose type is under 16px, and leaves
+   it there, with the tabs' bar run off both sides. */
+@media (max-width: 700px) {
+  .builder input[type=text], .builder input[type=number], .builder select, .people-find :is(select, input) { font-size: max(1rem, 16px); }
+}
 /* Every list's caret is its own: a triangle in its text's colour, so it
    brings no colour of its own, inset from the right edge as far as the text
    is from the left, so it never meets the border. One gradient, so it has no
@@ -806,7 +819,7 @@ fieldset[data-touched] .b-problem, .b-problem.is-broken { color: var(--signal-te
    in the page's ground, its controls are the builder's wood and brass, its map
    the globe's, and the people it finds are on the sheet's paper in its frame,
    under the theme's band. */
-.reading { width: 100%; max-width: 72rem; min-height: calc(100svh - 8rem); margin: 0 auto; padding: 0.7rem 0 3rem; }
+.reading { width: 100%; max-width: 72rem; min-height: calc(100svh - 8rem - var(--tab-bar)); margin: 0 auto; padding: 0.7rem 0 3rem; }
 .reading[hidden] { display: none; }
 .reading:focus { outline: none; }
 .r-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 0.35rem 1.2rem; padding-bottom: 0.55rem; margin-bottom: 1.5rem; border-bottom: 1px solid var(--line); font-size: 0.95rem; }
@@ -820,7 +833,7 @@ fieldset[data-touched] .b-problem, .b-problem.is-broken { color: var(--signal-te
 .r-stage { display: grid; gap: 1.1rem; justify-items: start; }
 .r-stage > * { max-width: 100%; }
 .r-stage > [hidden] { display: none; }
-.r-stage.is-question { min-height: calc(100svh - 15rem); align-content: center; }
+.r-stage.is-question { min-height: calc(100svh - 15rem - var(--tab-bar)); align-content: center; }
 .r-stage > h2 { max-width: 44rem; margin: 0; color: var(--text); font-size: clamp(1.65rem, 4.4vw, 2.6rem); line-height: 1.16; font-weight: 400; text-wrap: balance; }
 .r-stage h2:focus { outline: none; }
 .r-open { justify-self: stretch; display: block; line-height: 0; border: 1px solid var(--frame-edge); box-shadow: 0 0 0 1px var(--case-edge); }
@@ -841,24 +854,64 @@ fieldset[data-touched] .b-problem, .b-problem.is-broken { color: var(--signal-te
 .r-doors { margin-top: 1.1rem; padding-top: 0.7rem; border-top: 1px solid var(--line); }
 .r-doors ul { display: flex; flex-wrap: wrap; gap: 0.3rem 1.5rem; margin: 0; padding: 0; list-style: none; }
 .r-doors .welcome-open { margin: 0.5rem 0 0; padding: 0; border: 0; }
-/* The rooftop: A First Look's opening game, one step to a screen. The words are
-   the book's page; a rule stands apart in a box, as the book sets it, and a
-   choice is a link big enough for a thumb. */
-.rooftop { max-width: 40rem; min-height: calc(100svh - 8rem); margin: 0 auto; padding: 1.4rem 0 3rem; }
-.rooftop[hidden], .roof-step[hidden], .roof-dice[hidden] { display: none; }
-.rooftop:focus, .roof-step h2:focus { outline: none; }
-.roof-step h2 { margin: 0 0 1.1rem; color: var(--text); font-size: clamp(1.65rem, 4.4vw, 2.6rem); line-height: 1.16; font-weight: 400; text-wrap: balance; }
-.roof-step p { margin: 0 0 1rem; font-size: 1.12rem; line-height: 1.55; }
-.roof-step blockquote { margin: 1.2rem 0; padding: 0.9rem 1.1rem 0; border: 1px solid var(--frame); background: var(--surface-deep); overflow: hidden; }
-.roof-step ul { margin: 1.2rem 0; padding: 0; list-style: none; }
-.roof-step li { margin: 0; padding: 0.55rem 0; border-top: 1px solid var(--line); font-size: 1.12rem; line-height: 1.55; }
-.roof-go { display: inline-block; padding: 0.15rem 0; }
-.roof-go:focus-visible, .roof-book a:focus-visible, .roof-friend summary:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
-.roof-dice { display: flex; flex-wrap: wrap; align-items: center; gap: 0.6rem; min-height: 2.6rem; }
-.roof-dice output { color: var(--text); font-size: 1.4rem; font-variant-numeric: tabular-nums; }
+/* The rooftop: A First Look's opening game (scripts/rooftop.js). The picture
+   runs the window's width over the screen's words, in its own night colours
+   (euphonia.rooftop.svg); everything under it is the theme's. */
+.rooftop { min-height: calc(100svh - var(--tab-bar)); box-sizing: border-box; padding-bottom: 3rem; }
+.rooftop[hidden], .roof-screen[hidden] { display: none; }
+.rooftop:focus, .roof-screen h2:focus { outline: none; }
+/* The drawing is three times as wide as it is high. It fills the picture's
+   height, or its width where that takes more, and slides so that the scene's
+   middle (--mid, in the drawing's 1200 units) is the picture's, as far as its
+   edges let it. */
+.roof-picture { --high: clamp(11rem, var(--screen, 42svh), 25rem); position: relative; height: var(--high); margin: -0.7rem calc(-1 * var(--gutter)) 0; container-type: inline-size; overflow: hidden; }
+.roof-picture svg { --wide: max(3 * var(--high), 100cqw); position: absolute; top: 50%; left: 0; width: var(--wide); height: calc(var(--wide) / 3); translate: calc(-1 * clamp(0px, var(--mid) / 1200 * var(--wide) - 50cqw, var(--wide) - 100cqw)) -50%; will-change: translate; }
+/* On a phone the picture, the die and what follows a roll share a screen. */
+@media (max-width: 700px) { .roof-picture { --screen: 28svh; } }
+/* Where the view and the two of you are in each scene, in the drawing's units. */
+.roof-you { transform: translate(var(--you)) rotate(var(--you-turn, 0deg)); }
+.roof-him { transform: translate(var(--him)) rotate(var(--him-turn, 0deg)); }
+.roof-picture[data-scene=gap] { --mid: 420; --you: 400px, 262px; --him: 225px, 262px; }
+.roof-picture[data-scene=terrace] { --mid: 640; --you: 800px, 262px; --him: 330px, 262px; }
+.roof-picture[data-scene=fight] { --mid: 330; --you: 330px, 262px; --him: 240px, 262px; }
+.roof-picture[data-scene=cross] { --mid: 880; --you: 940px, 250px; --him: 850px, 250px; }
+.roof-picture[data-scene=run] { --mid: 960; --you: 1090px, 250px; --him: 790px, 250px; }
+.roof-picture[data-scene=fall] { --mid: 600; --you: 566px, 340px; --you-turn: -24deg; --him: 420px, 262px; }
+.roof-picture[data-scene=elf] { --mid: 870; --you: 890px, 250px; --him: 620px, 372px; --him-turn: 100deg; }
+.roof-picture[data-down] { --him-turn: -80deg; }
+.roof-balcony, .roof-elf, .roof-blade { opacity: 0; }
+.roof-picture[data-scene=fall] .roof-balcony, .roof-picture[data-scene=elf] .roof-elf, .roof-picture:is([data-scene=fight], [data-scene=cross]):not([data-down]) .roof-blade { opacity: 1; }
+@media (prefers-reduced-motion: no-preference) {
+  .euphonia-top:not(.motion-paused) .roof-picture svg { transition: translate 0.9s ease-in-out; }
+  .euphonia-top:not(.motion-paused) :is(.roof-you, .roof-picture:not(.is-another) .roof-him) { transition: transform 0.9s cubic-bezier(0.4, 0, 0.3, 1); }
+  .euphonia-top:not(.motion-paused) :is(.roof-balcony, .roof-elf) { transition: opacity 0.6s; }
+}
+.roof-screen { max-width: 40rem; margin: 0 auto; padding-top: 1rem; }
+.roof-screen h2 { margin: 0 0 0.5rem; color: var(--text); font-size: clamp(1.65rem, 4.4vw, 2.6rem); line-height: 1.1; font-weight: 400; text-wrap: balance; }
+.roof-screen :is(p, li) { font-size: 1.12rem; line-height: 1.5; }
+.roof-screen p { margin: 0 0 0.8rem; }
+/* A choice says what you do, and is big enough for a thumb. */
+.roof-choice { display: block; margin: 0.6rem 0; padding: 0.65rem 1rem; font-size: 1.12rem; line-height: 1.5; color: var(--paper); background: var(--case); border: 1px solid var(--frame); text-decoration: none; }
+.roof-choice:hover { border-color: var(--accent); }
+:is(.roof-choice, .roof-die, .roof-book a, .roof-friend summary):focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+.roof-roll { display: flex; align-items: center; gap: 1.1rem; margin: 0.8rem 0; padding: 0.8rem 1rem; background: var(--surface-deep); border: 1px solid var(--frame); }
+.roof-roll .roof-rule { margin: 0; color: var(--text-soft); }
+/* A twenty-sided die, seen point up; the button keeps its corners, so its
+   focus ring isn't cut to the die's shape. */
+.roof-die { flex: none; padding: 0; font: inherit; background: none; border: 0; cursor: pointer; }
+.roof-die span { display: block; width: 5.2rem; height: 5.7rem; line-height: 5.7rem; font-size: 1.9rem; font-weight: 600; font-variant-numeric: tabular-nums; text-align: center; color: var(--ground); background: var(--skip); clip-path: polygon(50% 0, 100% 25%, 100% 75%, 50% 100%, 0 75%, 0 25%); }
+.roof-die:hover span { background: var(--accent-bright); }
+.roof-die[aria-disabled=true] { cursor: default; }
+.roof-die[aria-disabled=true] span { color: var(--paper); background: var(--case); }
+.roof-hp { display: flex; flex-wrap: wrap; gap: 0 1.3rem; color: var(--accent); }
+.roof-said:empty { margin: 0; }
+/* It holds its last choice's margin, so one scrolled to stands off the edge. */
+.roof-after { display: flow-root; }
 .roof-friend { border-top: 1px solid var(--line); }
 .roof-friend summary { padding: 0.6rem 0; color: var(--text); font-size: 1.2rem; cursor: pointer; }
+.roof-friend small { display: block; font-size: 1rem; color: var(--accent); }
 .roof-book { margin-top: 1.6rem; padding-top: 1rem; border-top: 1px solid var(--line); }
+.roof-plain { max-width: 40rem; margin: 0 auto; padding: 1.4rem var(--gutter) 0; }
 /* From the Workshop (scripts/workshop.js): the site's one long read, so its
    lines stop at a comfortable length. */
 .workshop { max-width: 42rem; margin: 0 auto; padding: 0 var(--gutter); }

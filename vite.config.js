@@ -24,6 +24,7 @@ import { accentProperties } from './src/scenes/accents.js';
 import { verifyEuphoniaThemes } from './scripts/verify-euphonia-themes.mjs';
 import { mapReport, plenumReport, placesData, SIZES } from './scripts/verify-euphonia-map.mjs';
 import { verifyEuphoniaSrd } from './scripts/verify-euphonia-srd.mjs';
+import { verifyEuphoniaRooftop } from './scripts/verify-euphonia-rooftop.mjs';
 import { verifyEuphoniaReading } from './scripts/verify-euphonia-reading.mjs';
 import { readingMap } from './scripts/euphonia-reading-map.mjs';
 import { verifyEuphoniaTongues, verifyTongueRibbons } from './scripts/verify-euphonia-tongues.mjs';
@@ -506,6 +507,18 @@ function verifyEuphoniaReadingPlugin() {
   };
 }
 
+function verifyEuphoniaRooftopPlugin() {
+  return {
+    name: 'pm-verify-euphonia-rooftop',
+    apply: 'build',
+    buildStart() {
+      const { failures, numbers, steps, count } = verifyEuphoniaRooftop();
+      if (failures) this.error(`verify-euphonia-rooftop: ${failures} problem(s) — see above. The rooftop plays a number or offers a choice the book doesn't.`);
+      console.log(`  ✓ verify-euphonia-rooftop: ${numbers} numbers from the book, ${steps} steps' choices, ${count} lines`);
+    },
+  };
+}
+
 function verifyEuphoniaBuilderPlugin() {
   let result;
   return {
@@ -641,7 +654,7 @@ function verifyStyleHash(outDir, root) {
 
 export default defineConfig({
   // The gates that run in workers come first, so they start before the rest.
-  plugins: [verifyEuphoniaMapPlugin(), verifyEuphoniaBuilderPlugin(), landingMarkupPlugin(), workMarkupPlugin(), euphoniaMarkupPlugin(), workshopPlugin(), euphoniaPlacesPlugin(), euphoniaReadingMapPlugin(), verifyEuphoniaReadingPlugin(), euphoniaWheelPlugin(), euphoniaPlenumPlugin(), euphoniaThemesPlugin(), euphoniaFacesPlugin(), sceneAccentsPlugin(), essaysPlugin(), verifyLinksPlugin(), verifyResonancesPlugin(), verifyScrollMarksPlugin(), verifyLandingPlugin(), verifyAriaPlugin(), verifyCssInvariantsPlugin(), verifyCountsPlugin(), verifyQuizWheelPlugin(), euphoniaSheetsPlugin(), euphoniaReleasePlugin(), verifyEuphoniaPlugin(), verifyEuphoniaSrdPlugin(), verifyEuphoniaTonguesPlugin(), verifyEuphoniaThemesPlugin(), prerenderTextPages()],
+  plugins: [verifyEuphoniaMapPlugin(), verifyEuphoniaBuilderPlugin(), landingMarkupPlugin(), workMarkupPlugin(), euphoniaMarkupPlugin(), workshopPlugin(), euphoniaPlacesPlugin(), euphoniaReadingMapPlugin(), verifyEuphoniaReadingPlugin(), verifyEuphoniaRooftopPlugin(), euphoniaWheelPlugin(), euphoniaPlenumPlugin(), euphoniaThemesPlugin(), euphoniaFacesPlugin(), sceneAccentsPlugin(), essaysPlugin(), verifyLinksPlugin(), verifyResonancesPlugin(), verifyScrollMarksPlugin(), verifyLandingPlugin(), verifyAriaPlugin(), verifyCssInvariantsPlugin(), verifyCountsPlugin(), verifyQuizWheelPlugin(), euphoniaSheetsPlugin(), euphoniaReleasePlugin(), verifyEuphoniaPlugin(), verifyEuphoniaSrdPlugin(), verifyEuphoniaTonguesPlugin(), verifyEuphoniaThemesPlugin(), prerenderTextPages()],
   build: {
     assetsInlineLimit: inlineUnderPolicy,
     cssMinify: 'esbuild',

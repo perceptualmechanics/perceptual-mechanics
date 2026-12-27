@@ -8,6 +8,7 @@ import { capitalOf, ribbonLine, tonguesData } from './verify-euphonia-tongues.mj
 import { THEMES, THEME_KEY, THEME_PARAM } from '../src/euphonia/euphonia.themes.js';
 import { DRAFT_NOTE_HTML } from './euphonia-draft-note.mjs';
 import { OPENING } from '../src/euphonia/euphonia.steps.js';
+import { rooftop, rooftopPlain } from './rooftop.js';
 import { crossroadsSvg } from '../src/euphonia/euphonia.reading.symbols.js';
 
 const esc = s => String(s)
@@ -178,43 +179,35 @@ ${forBuilders(welcome)}
 </section>`;
 }
 
-// The rooftop, A First Look's opening game (euphonia.rooftop.json): the
-// opening, each numbered step and the people to be next, all in the page, and
-// each choice's "go to 3" a link to its step; euphonia.rooftop.js shows one at
-// a time. The exporter holds every choice to a step and every step to a choice.
-// A rule that calls for a die has it to roll, under its box. A step is named by
-// data-step, not an id: the browser would scroll to the id the address names,
-// past the tabs.
-const goLinks = html => html.replace(/\b((?:go|back) to) <strong>(\d+)([.,]?)<\/strong>/gi, '<a class="roof-go" href="#rooftop-$2">$1 <strong>$2</strong></a>$3');
-const DICE = [20, 6];
-function rooftop(r, { books }, { rows }, links) {
+// Where the rooftop (scripts/rooftop.js) sends a reader next: the book it is
+// from, with the shelf's line for it.
+function rooftopBook(r, { books }, { rows }, links) {
   const packet = books.find(b => b.title === r.book), { line } = rows.flatMap(x => x.books).find(b => b.book === r.book);
-  const step = (name, title, body, first) => `<section class="roof-step" data-step="${name}" aria-labelledby="${name}-title"${first ? '' : ' hidden'}>
-<h2 id="${name}-title" tabindex="-1">${title}</h2>
-${body}
-</section>`;
-  const played = text => goLinks(blocks(text)).replace(/<blockquote>.*?<\/blockquote>/gs, rule => {
-    const dice = DICE.filter(n => new RegExp(`d${n}\\b`).test(rule));
-    return dice.length ? `${rule}\n<p class="roof-dice" hidden>${dice.map(n => `<button type="button" class="b-button" data-die="${n}">Roll a d${n}</button>`).join(' ')} <output aria-live="polite"></output></p>` : rule;
-  });
-  const last = r.steps.at(-1);
-  return `<section class="rooftop" id="the-rooftop" role="tabpanel" aria-labelledby="tab-rooftop" tabindex="-1" hidden>
-${step('rooftop', inline(r.title), played(r.lead), true)}
-${r.steps.map(s => step(`rooftop-${s.n}`, `${s.n}. ${inline(s.title)}`, `${played(s.text)}${s === last ? `\n<p><a class="roof-go" href="#rooftop-next">${inline(r.after.title)}</a></p>` : ''}`)).join('\n')}
-${step('rooftop-next', inline(r.after.title), `${blocks(r.after.text)}
-${r.cast.map(c => `<details class="roof-friend"><summary>${inline(c.name)}</summary>\n${blocks(c.text)}\n</details>`).join('\n')}
-<p class="roof-book"><a href="${drive(links, packet.pdf)}">${esc(r.book)}</a> ${inline(line)}</p>`)}
-</section>`;
+  return `<p class="roof-book"><a href="${drive(links, packet.pdf)}">${esc(r.book)}</a> ${inline(line)}</p>`;
 }
 
 // The tabs over the map and the builder. Hidden until the script that runs
 // them does: without it, the page is the map and its text.
+// On a phone they are a bar along the bottom, an icon over a word; the icons
+// are drawn 24 by 24, in the word's colour, and have nothing to say of their own.
+const TAB_ICONS = {
+  reading: '<path d="M12 21V4M12 5.5h7l2 2-2 2h-7M12 11.5H5l-2 2 2 2h7"/>',
+  rooftop: '<path d="M2 14.5 12 7.5l10 7M4.5 13v7.5h15V13M10 20.5V16h4v4.5"/><path d="M19.3 2.2a2.9 2.9 0 1 0 2.5 4.1 2.7 2.7 0 0 1-2.5-4.1z"/>',
+  map: '<circle cx="12" cy="12" r="8.5"/><path d="M3.5 12h17M12 3.5c3.4 3 3.4 14 0 17M12 3.5c-3.4 3-3.4 14 0 17"/>',
+  builder: '<circle cx="12" cy="8" r="3.6"/><path d="M5 20.5c.6-4.4 3.4-6.5 7-6.5s6.4 2.1 7 6.5"/>',
+  books: '<path d="M12 6.5C10 5 7 4.5 3.5 5v13.5c3.5-.5 6.5 0 8.5 1.5 2-1.5 5-2 8.5-1.5V5C17 4.5 14 5 12 6.5zM12 6.5V20"/>',
+};
+// Each tab: its name, the panel it opens, and its words, of which a phone
+// shows the last (tab-long is the rest).
+const TABS = [['reading', 'the-reading', 'The', 'Reading'], ['rooftop', 'the-rooftop', 'The', 'Rooftop'], ['map', 'map-figure', '', 'Globe'], ['builder', 'character-builder', 'Character', 'Builder'], ['books', 'the-books', 'The', 'Books']];
 function tabs() {
+  const tab = ([name, panel, long, word]) => {
+    // The name whole, as a sentence has it; the Reading is a proper name.
+    const open = name === 'map', label = `${long} ${name === 'reading' ? word : word.toLowerCase()}`;
+    return `<button type="button" role="tab" id="tab-${name}" aria-controls="${panel}" aria-selected="${open}"${open ? '' : ` tabindex="-1" aria-label="${label}"`}><svg viewBox="0 0 24 24" aria-hidden="true">${TAB_ICONS[name]}</svg>${long ? `<span class="tab-long">${long} </span>` : ''}${word}</button>`;
+  };
   return `<div class="euphonia-tabs" role="tablist" aria-label="Euphonia" hidden>
-${hasReading() ? '<button type="button" role="tab" id="tab-reading" aria-controls="the-reading" aria-selected="false" tabindex="-1" aria-label="The Reading"><span class="tab-long">The </span>Reading</button>\n' : ''}<button type="button" role="tab" id="tab-rooftop" aria-controls="the-rooftop" aria-selected="false" tabindex="-1" aria-label="The rooftop"><span class="tab-long">The </span>rooftop</button>
-<button type="button" role="tab" id="tab-map" aria-controls="map-figure" aria-selected="true">Globe</button>
-<button type="button" role="tab" id="tab-builder" aria-controls="character-builder" aria-selected="false" tabindex="-1" aria-label="Character builder"><span class="tab-long">Character </span>builder</button>
-<button type="button" role="tab" id="tab-books" aria-controls="the-books" aria-selected="false" tabindex="-1" aria-label="The books"><span class="tab-long">The </span>books</button>
+${TABS.filter(([name]) => name !== 'reading' || hasReading()).map(tab).join('\n')}
 </div>`;
 }
 
@@ -600,8 +593,9 @@ export const themed = html => html
 
 // Fills euphonia/index.html's markers from the vendored export, in dev
 // and in build alike, the way landing.js fills the landing's.
-const MARKERS = ['<!--euphonia-preview-->', '<!--euphonia-colophon-->', '<!--euphonia-theme-ids-->', '<!--euphonia-theme-key-->', '<!--euphonia-theme-param-->', '<!--euphonia-theme-pick-->', '<!--euphonia-theme-color-->', '<!--euphonia-ribbon-top-->', '<!--euphonia-tabs-->', '<!--euphonia-reading-->', '<!--euphonia-map-->', '<!--euphonia-builder-->', '<!--euphonia-ribbon-bottom-->', '<!--euphonia-footer-->'];
+const MARKERS = ['<!--euphonia-rooftop-plain-->', '<!--euphonia-preview-->', '<!--euphonia-colophon-->', '<!--euphonia-theme-ids-->', '<!--euphonia-theme-key-->', '<!--euphonia-theme-param-->', '<!--euphonia-theme-pick-->', '<!--euphonia-theme-color-->', '<!--euphonia-ribbon-top-->', '<!--euphonia-tabs-->', '<!--euphonia-reading-->', '<!--euphonia-map-->', '<!--euphonia-builder-->', '<!--euphonia-ribbon-bottom-->', '<!--euphonia-footer-->'];
 export function injectEuphonia(html, d = euphoniaFiles(), world = worldData(), fixtures = fixturesData(), calendars = calendarsData(), tongues = tonguesData()) {
+  const roof = d.rooftop.data, roofBook = rooftopBook(roof, d.modules.data, d.shelf, d.links);
   const missing = MARKERS.filter(m => !html.includes(m));
   if (missing.length) throw new Error(`euphonia/index.html is missing ${missing.join(' and ')}: the page has nowhere to go`);
   const [top, bottom] = ribbons(d.regions.data, tongues);
@@ -613,7 +607,8 @@ export function injectEuphonia(html, d = euphoniaFiles(), world = worldData(), f
     .replace('<!--euphonia-tabs-->', tabs())
     .replace('<!--euphonia-map-->', mapStage(d, world, fixtures, calendars, tongues))
     .replace('<!--euphonia-builder-->', `${builder()}\n${shelf(d.modules.data, d.shelf, d.links, d.covers, d.welcome.data)}`)
-    .replace('<!--euphonia-reading-->', `${reading(d.welcome.data)}\n${rooftop(d.rooftop.data, d.modules.data, d.shelf, d.links)}`)
+    .replace('<!--euphonia-reading-->', `${reading(d.welcome.data)}\n${rooftop(roof, roofBook)}`)
+    .replace('<!--euphonia-rooftop-plain-->', rooftopPlain(roof, roofBook))
     .replace('<!--euphonia-colophon-->', colophon(d.welcome.data))
     .replace('<!--euphonia-footer-->', euphoniaFooter(d.legal.data, { folded: true }));
 }

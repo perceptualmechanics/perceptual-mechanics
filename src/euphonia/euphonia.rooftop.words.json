@@ -1,0 +1,46 @@
+{
+  "about": "The rooftop game's own short lines, which aren't in the book: what its buttons say, how a roll is told, and a line where the page needs one. The story and every number come from the book (euphonia.rooftop.json), so a number here is a {name} for scripts/rooftop.js to fill. A screen is named by its address, and a choice by the address it goes to.",
+  "picture": "Rooftops of Venice under a bright moon, with a canal between two roofs",
+  "die": { "face": "Roll", "label": "Roll the twenty-sided die" },
+  "rolled": "You rolled {n}. Add {add} and that's **{total}**. You needed {need}.",
+  "screens": {
+    "rooftop": { "choices": { "rooftop-1": "Jump", "rooftop-3": "Turn and face him" } },
+    "rooftop-1": {
+      "rule": "Roll a twenty-sided die and add **{add}**, because you're good at this. You need **{need}** or more. That's nearly the whole game.",
+      "made": { "rooftop-2": "Catch your breath" },
+      "missed": { "rooftop-3-across": "Get to your feet" }
+    },
+    "rooftop-2": { "choices": { "rooftop-5": "Break the seal", "rooftop-4": "Keep running", "rooftop-3-ambush": "Wait beside the door with your sword out" } },
+    "rooftop-2-read": { "line": "Behind you, somebody is measuring the gap.", "choices": { "rooftop-4": "Keep running", "rooftop-3-ambush": "Wait beside the door with your sword out" } },
+    "rooftop-4": {
+      "rule": "Sometimes the world rolls at you. That's a *saving throw.* Roll, and add **{add}** for quick feet. You need **{need}**.",
+      "made": { "rooftop-7": "Look up" },
+      "missed": { "rooftop-6": "Go with the tile" }
+    },
+    "rooftop-5": { "choices": { "rooftop-2-read": "Fold it up again, quickly" } },
+    "rooftop-6": { "choices": { "rooftop-6-up": "Let go, and step on it" } },
+    "rooftop-6-up": { "title": "Up", "choices": { "rooftop-7": "Look around" } },
+    "rooftop-7": { "choices": { "rooftop-7-ask": "\"Who sent the letter?\"" } },
+    "rooftop-7-ask": { "choices": { "rooftop-next": "So what else can you do?" } },
+    "rooftop-next": { "choices": { "rooftop": "Go back to the roof" } }
+  },
+  "fight": {
+    "run": { "rooftop-4": "That's enough. Run for it" },
+    "won": { "rooftop-4": "Go, before he arrives" },
+    "lost": { "rooftop-6": "Fall" },
+    "you": "You: **{hp}** Hit Points",
+    "him": "Him: **{hp}**",
+    "first": "**Who goes first?** Roll for yourself and add {you}. He rolls too, and adds {him}.",
+    "surprise": "You've surprised him, so you go first.",
+    "youFirst": "You have {you} and he has {him}. You go first.",
+    "himFirst": "You have {you} and he has {him}. He goes first.",
+    "yourTurn": "**Your turn.** Roll and add {add}. You need **{need}**, his Armor Class, to hit him.",
+    "hisTurn": "**His turn.** Roll for him and add {add}. He needs **{need}**, your Armor Class, to hit you.",
+    "youHit": "{n} and {add} is {total}. You hit him, for {harm}.",
+    "youMiss": "{n} and {add} is {total}. He turns it aside, still quite politely.",
+    "heHits": "{n} and {add} is {total}. He hits you, for {harm}.",
+    "heMisses": "{n} and {add} is {total}. You feel the wind of it.",
+    "youWon": "You won. There was another one of him, though.",
+    "youLost": "You have no Hit Points left."
+  }
+}

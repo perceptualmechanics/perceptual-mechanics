@@ -15,6 +15,9 @@ export function inline(md) {
     .replace(/\[([^\]]+)\]\((https:\/\/[^\s)]+)\)|https:\/\/[^\s<]*[^\s<.,;:)]/g, (bare, words, url = bare) => `<a href="${url}">${words ?? bare}</a>`);
 }
 
+// A line with its {names} filled in.
+export const fill = (line, values) => line.replace(/\{(\w+)\}/g, (_, k) => values[k]);
+
 // What a reader sees of the same text: the words without the markup.
 export function plain(md) {
   return md.replace(/\*\*(.+?)\*\*/g, '$1').replace(/\*(.+?)\*/g, '$1').replace(/\[([^\]]+)\]\(https:\/\/[^\s)]+\)/g, '$1');

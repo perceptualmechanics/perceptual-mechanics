@@ -129,3 +129,14 @@ function initMenu(bar) {
 
 const bar = document.querySelector('.euphonia-bar');
 if (bar) initMenu(bar);
+
+// A phone's keyboard comes up over the page: the window keeps its height and
+// what shows of it (the visual viewport, whatever the zoom) loses the
+// keyboard's. The tabs' bar would sit on the keyboard, or on the field being
+// typed in, so it goes while one is up. A browser's own toolbars come and go
+// by less than this, and no keyboard is shorter.
+const KEYBOARD_PX = 150;
+if (list && window.visualViewport) {
+  const measure = () => document.documentElement.classList.toggle('has-keyboard', document.documentElement.clientHeight - visualViewport.height * visualViewport.scale > KEYBOARD_PX);
+  visualViewport.addEventListener('resize', measure);
+}

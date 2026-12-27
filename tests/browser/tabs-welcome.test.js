@@ -100,13 +100,65 @@ describe.each([['phone', PHONE], ['desktop', DESKTOP]])('the tabs on a %s', (_, 
   });
 });
 
-// Five tabs are a tight fit on the narrowest phones, in the widest faces most.
-test.each(THEMES.map(t => t.id))('in %s, the tabs fit a 320px screen', async theme => {
+// An iPhone zooms in on a field with type under 16px, and stays there.
+test('on a phone no field is small enough for an iPhone to zoom in on', async () => {
+  const { page, close } = await open('/euphonia/#builder', PHONE);
+  try {
+    await page.waitForSelector('.builder select');
+    const sizes = await page.$$eval('.builder :is(input[type=text], input[type=number], select)', fs => fs.map(f => parseFloat(getComputedStyle(f).fontSize)));
+    expect(sizes.length).toBeGreaterThan(5);
+    expect(Math.min(...sizes)).toBeGreaterThanOrEqual(16);
+  } finally { await close(); }
+});
+
+// On a phone the five tabs are a bar along the bottom, whatever the theme's
+// face: five equal columns a thumb can hit, each word on one line inside its
+// own, and the page's end clear of the bar.
+test.each(THEMES.map(t => t.id))('in %s, the tabs are a bar that fits a 320px screen', async theme => {
   const { page, close } = await open('/euphonia/#rooftop', { ...PHONE, width: 320 }, { storage: { [THEME_KEY]: theme } });
   try {
     await page.waitForSelector('.euphonia-tabs:not([hidden])');
     await page.evaluate(() => document.fonts.ready);
-    expect(await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth)).toBeLessThanOrEqual(0);
+    const bar = await page.evaluate(() => {
+      scrollTo(0, document.documentElement.scrollHeight);
+      const box = document.querySelector('.euphonia-tabs').getBoundingClientRect();
+      const tabs = [...document.querySelectorAll('.euphonia-tabs [role=tab]')].map(t => {
+        const range = document.createRange(); range.selectNodeContents(t.lastChild);
+        const word = range.getBoundingClientRect(), own = t.getBoundingClientRect();
+        return { width: own.width, tall: own.height >= 58, inside: word.left >= own.left && word.right <= own.right, lines: range.getClientRects().length };
+      });
+      const foot = Math.max(...[...document.querySelectorAll('.euphonia-foot *')].filter(e => e.checkVisibility()).map(e => e.getBoundingClientRect().bottom));
+      return { sits: [box.left, box.right, box.bottom], screen: [0, innerWidth, innerHeight], tabs, clear: foot <= box.top, over: document.documentElement.scrollWidth - document.documentElement.clientWidth };
+    });
+    expect(bar.sits).toEqual(bar.screen);
+    expect(bar.tabs).toEqual(Array(5).fill({ width: 64, tall: true, inside: true, lines: 1 }));
+    expect(bar.clear).toBe(true);
+    expect(bar.over).toBeLessThanOrEqual(0);
+  } finally { await close(); }
+});
+
+test('the bar is a phone\'s alone, says nothing of its icons, and goes while a keyboard is up', async () => {
+  const { page, close } = await open('/euphonia/#europe', { ...PHONE, width: 700 });
+  try {
+    await page.waitForSelector('.euphonia-tabs:not([hidden])');
+    const place = () => page.$eval('.euphonia-tabs', t => getComputedStyle(t).position);
+    const names = () => page.$$eval('.euphonia-tabs [role=tab]', ts => ts.map(t => t.getAttribute('aria-label') ?? t.textContent.trim()));
+    expect([await place(), await names()]).toEqual(['fixed', ['The Reading', 'The rooftop', 'Globe', 'Character builder', 'The books']]);
+    expect(await page.$$eval('.euphonia-tabs svg', s => s.every(x => x.getAttribute('aria-hidden') === 'true'))).toBe(true);
+    // The globe's stage, and the panel over its foot, end where the bar begins.
+    expect(await page.evaluate(() => document.querySelector('.map-stage').getBoundingClientRect().bottom <= document.querySelector('.euphonia-tabs').getBoundingClientRect().top)).toBe(true);
+    // A keyboard takes 300px of what shows and leaves the window its height; a
+    // browser's toolbar takes less, and a zoom takes none.
+    const shows = (height, scale = 1) => page.evaluate((h, s) => {
+      Object.defineProperties(visualViewport, { height: { configurable: true, value: h }, scale: { configurable: true, value: s } });
+      visualViewport.dispatchEvent(new Event('resize'));
+      return document.querySelector('.euphonia-tabs').checkVisibility();
+    }, height, scale);
+    const { height } = PHONE;
+    expect([await shows(height - 300), await shows(height - 90), await shows(height / 2, 2), await shows((height - 300) / 2, 2), await shows(height)]).toEqual([false, true, true, false, true]);
+    await page.setViewport({ width: 701, height, deviceScaleFactor: 1 });
+    await page.waitForFunction(() => getComputedStyle(document.querySelector('.euphonia-tabs')).position === 'static');
+    expect(await page.$eval('.euphonia-tabs svg', s => s.checkVisibility())).toBe(false);
   } finally { await close(); }
 });
 

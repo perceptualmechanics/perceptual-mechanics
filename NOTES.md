@@ -4616,3 +4616,18 @@ after the click, the old test fails as CI did and the new one passes.
 - **Its results were read against the tournament's own records:** all 63 matches, 676 days and 3,293 fights agree.
 - **An entry's file starts with its number,** `02-grand-tournament.md`, so two entries of one day keep their order. The number isn't in the address, and no address changed.
 - Tests: 76 unit and 905 browser passed. Accessibility: 233 pages clean.
+
+### 7.19.0 — The rooftop plays, and the tabs go to the thumb
+
+**The rooftop is a game now.** It was the book's page with links; it's a picture, buttons and a die that plays.
+- **Venice at night across the top,** with you in red and the man in the beak. The figures move with the story and the view follows them, all in the stylesheet, in its own colors whatever the theme.
+- **Choices say what you do,** the die spins, lands and does the sum, and a fight passes back and forth with both sides' Hit Points on the screen. No dice, pencil or step numbers needed.
+- **Every number is read out of the book's own sentences.** A new gate, `verify-euphonia-rooftop`, fails if the book says one two ways, stops saying it, or sends a reader somewhere the game doesn't; the game's own lines may not state a number at all.
+- **Each scene keeps its address,** and how you got there is in it, so Back, a reload and a shared link find the same one.
+- **Readers without scripts have the game** as the book prints it. The 7.17.0 notes put its words in the page, but in a hidden panel nobody without scripts could open.
+
+**On a phone the five tabs are a bar along the bottom,** an icon over a word, 59px tall. The fifth tab had pushed Menu onto a line of its own and the words down to 11px.
+- **It stays out of the way:** clear of an iPhone's home line, gone while a keyboard is up, and every page ends above it. The widest face leaves 10px to spare at 320px.
+- **Fields on a phone are 16px,** so an iPhone doesn't zoom in on one and stay there.
+- **Above 700px nothing moved:** 722 elements on four tabs measured the same as the live site.
+- **60 frames a second** through the rooftop's scenes in Chrome and Firefox, at 1440x900 at 2x and 390x844 at 3x: 95% of frames within 16.7 ms.
