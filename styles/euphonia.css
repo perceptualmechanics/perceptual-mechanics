@@ -170,7 +170,7 @@ body { background: var(--ground); font-family: var(--type); padding-inline: env(
    gives its height to the globe. */
 .euphonia-menu-open { display: none; }
 @media (max-width: 700px) {
-	.euphonia-top:has(> .has-menu) { --top-row: 3.2rem; --button: 2.75rem; --button-end: 0.35rem; grid-template-rows: auto minmax(0, 1fr); }
+	.euphonia-top:has(> .has-menu) { --top-row: 3.2rem; --button: 2.75rem; --button-end: 0.35rem; --ribbon-size: 1.35rem; grid-template-rows: auto minmax(0, 1fr); }
 	.euphonia-top:has(> .has-menu) > :is(.masthead, .has-menu) { grid-area: 1 / 1; }
 	.euphonia-top:has(> .has-menu) > .masthead { position: relative; z-index: 1; height: var(--top-row); margin-inline-end: calc(var(--button) + var(--button-end) - var(--gutter)); }
 	.euphonia-bar.has-menu { position: relative; box-sizing: content-box; height: var(--top-row); align-items: center; margin: 0 calc(-1 * var(--gutter)) 0.7rem; }
@@ -178,7 +178,9 @@ body { background: var(--ground); font-family: var(--type); padding-inline: env(
 		display: grid; place-items: center; width: var(--button); height: var(--button); margin: 0 var(--button-end) 0 auto; padding: 0;
 		color: var(--text-muted); background: none; border: 0; cursor: pointer;
 	}
-	.euphonia-menu-open svg { width: 1.5rem; height: 1.5rem; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; }
+	/* The middle line runs through the middle of the ribbon's capitals, which its
+	   padding moves off the row's own: hence the ribbon's type size here. */
+	.euphonia-menu-open svg { width: 1.5rem; height: 1.5rem; font-size: var(--ribbon-size); transform: translateY(calc((var(--ribbon-above, 0em) - var(--ribbon-below, 0em)) / 2)); fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; }
 	.euphonia-bar.has-menu .euphonia-menu-open[aria-expanded=true] { color: var(--accent); }
 	.euphonia-bar.has-menu .euphonia-menu-open:focus-visible { outline: 2px solid var(--focus); outline-offset: -3px; }
 	.euphonia-bar.has-menu .euphonia-aside {
@@ -220,7 +222,7 @@ body { background: var(--ground); font-family: var(--type); padding-inline: env(
 /* Beside a phone's Menu the words are smaller and lose the rules, and what is
    centred in the row (--top-row, above) is all their ink, not the capitals. */
 @media (max-width: 700px) {
-  .euphonia-top:has(> .has-menu) .ribbon-top { display: grid; align-items: center; box-sizing: border-box; height: 100%; margin-inline-end: 0; padding-block: var(--ribbon-above, 0) var(--ribbon-below, 0); font-size: 1.35rem; --fade: 2.2em; }
+  .euphonia-top:has(> .has-menu) .ribbon-top { display: grid; align-items: center; box-sizing: border-box; height: 100%; margin-inline-end: 0; padding-block: var(--ribbon-above, 0) var(--ribbon-below, 0); font-size: var(--ribbon-size); --fade: 2.2em; }
   .euphonia-top:has(> .has-menu) .ribbon-top .ribbon-track { border: 0; }
 }
 .ribbon-track { display: flex; width: max-content; border-block: 1px solid var(--ribbon-ink); animation: ribbon-drift var(--ribbon-seconds, 120s) linear infinite; }

@@ -241,14 +241,14 @@ describe.each([320, 390])('the top of the page on a phone %i wide', width => {
       await page.evaluate(() => document.fonts.ready);
       await page.waitForFunction(() => document.querySelector('.euphonia-top').style.getPropertyValue('--ribbon-below'));
       const look = () => page.evaluate(() => {
-        const box = s => document.querySelector(s).getBoundingClientRect(), ribbon = box('.ribbon-top'), menu = box('.euphonia-menu-open'), bar = box('.euphonia-bar'), style = getComputedStyle(document.querySelector('.ribbon-top'));
+        const box = s => document.querySelector(s).getBoundingClientRect(), ribbon = box('.ribbon-top'), menu = box('.euphonia-menu-open'), bar = box('.euphonia-bar'), word = box('.ribbon-top [lang]'), lines = box('.euphonia-menu-open path'), style = getComputedStyle(document.querySelector('.ribbon-top'));
         const ink = document.createElement('canvas').getContext('2d');
         ink.font = `${style.fontSize} ${style.fontFamily}`;
         // Each word's box is trimmed to the capitals, so its foot is the baseline.
         const cut = [...document.querySelectorAll('.ribbon-top [lang]')].filter(e => { const m = ink.measureText(e.textContent), foot = e.getBoundingClientRect().bottom; return foot - m.actualBoundingBoxAscent < ribbon.top - 0.5 || foot + m.actualBoundingBoxDescent > ribbon.bottom + 0.5; }).map(e => e.textContent);
-        return { cut, menu: [menu.width, menu.height], apart: ribbon.right <= menu.left, row: ribbon.top === bar.top && menu.bottom <= bar.bottom, rule: [bar.left, bar.right - innerWidth], low: bar.bottom < 64, under: box('.roof-picture').top - bar.bottom, wide: document.documentElement.scrollWidth - innerWidth };
+        return { cut, menu: [menu.width, menu.height], apart: ribbon.right <= menu.left, row: ribbon.top === bar.top && menu.bottom <= bar.bottom, rule: [bar.left, bar.right - innerWidth], low: bar.bottom < 64, level: Math.abs((word.top + word.bottom) / 2 - (lines.top + lines.bottom) / 2) < 1, under: box('.roof-picture').top - bar.bottom, wide: document.documentElement.scrollWidth - innerWidth };
       });
-      await expect.poll(look, { timeout: 10000 }).toEqual({ cut: [], menu: [44, 44], apart: true, row: true, rule: [0, 0], low: true, under: 0, wide: 0 });
+      await expect.poll(look, { timeout: 10000 }).toEqual({ cut: [], menu: [44, 44], apart: true, row: true, rule: [0, 0], low: true, level: true, under: 0, wide: 0 });
       expect(errors).toEqual([]);
     } finally { await close(); }
   });

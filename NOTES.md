@@ -4658,6 +4658,7 @@ Tests: 105 unit and 941 browser passed. Accessibility: 233 pages clean.
 **The top of the page on a phone is one row,** 60px where it was 107: the ribbon's words, three lines for Menu, and the theme's border under both from edge to edge.
 - **No letter is cut** in any of the six themes, at 320 or 390px. What is centred in the row is the words' ink, measured in the theme's face, and measured again when the theme changes; it used to be measured once, for the theme you came in on.
 - **A screen reader still hears "Menu",** and whether it's open. The button is 44px square.
+- **Its three lines are level with the words,** in every theme; the words' tails had left them up to 4.5px apart.
 
 **And its words have room:** 24px margins, looser lines, a full gap between paragraphs. A friend's long name lines up under itself, the builder's cards sit in two frames where they sat in four, and the books' links are far enough apart for a thumb.
 - **"Run" shows at 390x676,** an iPhone with Firefox's own bars up, in every theme; it had been fitted to 760.
