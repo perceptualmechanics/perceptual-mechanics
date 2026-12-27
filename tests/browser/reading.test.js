@@ -225,23 +225,24 @@ describe.each([['phone', { ...PHONE, width: 390, height: 844 }, 2], ['desktop', 
   test('each question brings its own, at its shape, the next one while this is answered, and no more', async () => {
     const { page, errors, close } = await open(`/euphonia/#reading-s${reading.symbols.length}`, size, { storage });
     try {
-      const asked = [];
-      page.on('request', r => { const f = /\/(\w+)-[^/]*\.svg$/.exec(r.url())?.[1]; if (f) asked.push(f); });
-      await page.reload({ waitUntil: 'networkidle0' });
+      // The pictures this page has fetched, in order.
+      const fetched = () => page.evaluate(() => performance.getEntriesByType('resource').map(e => /\/(\w+)-[^/]*\.svg$/.exec(e.name)?.[1]).filter(Boolean));
+      await page.waitForSelector('.r-symbol');
       const fileAt = n => pictures.questions[titles[drawn[n]]]?.file.replace('.svg', '');
       const due = [fileAt(0)];
-      expect(asked).toEqual(due.filter(Boolean));
+      await expect.poll(fetched, { timeout: 10000 }).toEqual(due.filter(Boolean));
       for (let i = 0; i < drawn.length; i++) {
         // The question answered is gone before the next one's buttons count.
         const answer = await page.$('.r-symbol, .r-pick');
         await answer.evaluate(e => e.click());
         await page.waitForFunction((n, e) => location.hash === `#reading-d${n}` && !e.isConnected && document.querySelector('.r-pick'), {}, i + 1, answer);
-        await page.waitForNetworkIdle({ idleTime: 150 });
         const want = pictures.questions[titles[drawn[i]]];
+        if (want) await page.waitForSelector('.r-stage .r-picture svg');
         const got = await page.$$eval('.r-stage .r-picture', is => is.map(p => ({ alt: p.getAttribute('aria-label'), drawn: p.querySelectorAll('svg').length, wide: p.clientWidth / p.clientHeight, above: p.getBoundingClientRect().bottom <= document.querySelector('.r-stage h2').getBoundingClientRect().top })));
         expect(got).toEqual(want ? [{ alt: want.alt, drawn: 1, wide: expect.closeTo(shape, 1), above: true }] : []);
         due.push(fileAt(i + 1));
-        expect(new Set(asked)).toEqual(new Set(due.filter(Boolean)));
+        await expect.poll(fetched, { timeout: 10000 }).toEqual(due.filter(Boolean));
+        await page.waitForFunction(() => document.querySelector('.r-stage').getAnimations({ subtree: true }).every(a => a.playState === 'finished'));
         if (want) expect(await axe(page, '#the-reading')).toEqual([]);
       }
       expect(errors).toEqual([]);
