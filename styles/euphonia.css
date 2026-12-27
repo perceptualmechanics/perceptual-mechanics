@@ -1085,6 +1085,13 @@ main:has(.shelf:not([hidden])) ~ .euphonia-foot .colophon { display: none; }
 /* Their picture runs the card's width, right under the band. */
 .r-mine > .r-picture { margin: -1.1rem -1.25rem 0.4rem; border-width: 0 0 1px; box-shadow: none; }
 :root[data-ornament] .r-mine:has(> .r-picture)::before { margin-bottom: 0.5rem; }
+.r-words { display: grid; gap: 0.6rem; }
+/* Beside the words where there's room, so "This is me" stands above the fold. */
+@media (min-width: 1000px) {
+  .r-mine:has(> .r-picture) { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 1.6rem; align-items: start; max-width: none; }
+  :root[data-ornament] .r-mine:has(> .r-picture)::before { grid-column: 1 / -1; }
+  .r-mine > .r-picture { align-self: center; margin: 0; border-width: 1px; aspect-ratio: 2; }
+}
 .r-did { font-size: 1.12rem; }
 .r-others { margin-top: 0.6rem; }
 .r-head { display: flex; gap: 0.75rem; align-items: center; }

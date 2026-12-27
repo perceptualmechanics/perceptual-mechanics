@@ -10,7 +10,7 @@
 // code or the data on purpose) before you trust it to catch anything.
 import { describe, test, expect } from 'vitest';
 import { readFileSync } from 'node:fs';
-import { fnv1a, answerKey, ranked, pages, checkReading, usesOf, paceOf, deeds, goesBy, moveKey, borrowed, saidOfSomebody } from '../../src/euphonia/euphonia.reading.js';
+import { fnv1a, answerKey, asked, ranked, pages, checkReading, usesOf, paceOf, deeds, pictureFor, goesBy, moveKey, borrowed, saidOfSomebody } from '../../src/euphonia/euphonia.reading.js';
 import { SYMBOLS } from '../../src/euphonia/euphonia.reading.symbols.js';
 import { checkPictures, checkYou } from '../../scripts/verify-euphonia-reading.mjs';
 
@@ -128,18 +128,19 @@ describe('a signature no rest gives back', () => {
 
 // The pictures' check, seen to fail for each thing it holds.
 describe('the pictures against their questions', () => {
-  const titles = ['A ship', 'A river'], files = ['road.svg', 'ship.svg'];
+  const dilemmas = [{ title: 'A ship', options: [{ label: 'Board it' }] }, { title: 'A river', options: [{ label: 'Cross' }] }], files = ['road.svg', 'ship.svg'];
   const right = { opening: { file: 'road.svg', alt: 'A road' }, questions: { 'A ship': { file: 'ship.svg', alt: 'A ship' } } };
   test.each([
     ['as they are', () => {}, []],
     ['a question the book renamed', p => { p.questions['The ship'] = p.questions['A ship']; delete p.questions['A ship']; }, ['no question is called "The ship"']],
+    ['an answer the book renamed', p => { p.questions['A ship'].shows = 'Get on it'; }, ['A ship: no answer is "Get on it"']],
     ['a file that is missing', p => { p.questions['A river'] = { file: 'river.svg', alt: 'A river' }; }, ["A river: reading/river.svg isn't there"]],
     ['a picture nobody describes', p => { p.opening.alt = ''; }, ["the opening: its picture isn't described"]],
     ['a file nobody uses', p => { delete p.questions['A ship']; }, ["reading/ship.svg is nobody's picture"]],
   ])('%s', (_, change, says) => {
     const p = structuredClone(right);
     change(p);
-    expect(checkPictures(p, titles, files)).toEqual(says);
+    expect(checkPictures(p, dilemmas, files)).toEqual(says);
   });
 });
 
@@ -154,6 +155,18 @@ describe('the player\'s own card', () => {
   });
   test('tells three even where only one swayed it, the rest as they were asked', () => {
     expect(deeds(reading, ['lore'], did({ steel: 1 }, { road: 2 }, { mercy: 1 }, { lore: 1 }, { care: 1 }))).toEqual(['d4', 'd1', 'd2']);
+  });
+  // Every picture that shows an answer, asked first and weighing most, with
+  // each answer in turn: the one shown keeps it, the other goes on to the next
+  // question, whose own picture suits either.
+  const pictures = read('reading.pictures').questions, showing = reading.dilemmas.filter(q => pictures[q.title].shows);
+  test('three pictures show an answer being taken', () => {
+    expect(showing.map(q => q.title).sort()).toEqual(['The autumn pasture', 'The cunning woman of the Murg valley', 'The last night at Nagasaki']);
+  });
+  test.each(showing.map(q => [q.title, q]))('%s is on the card only of whoever did what it shows', (title, q) => {
+    const next = reading.dilemmas.findIndex(x => !pictures[x.title].shows), drawn = [reading.dilemmas.indexOf(q), ...Array(asked(reading) - 1).fill(next)];
+    const card = index => pictureFor(reading, pictures, ['steel'], drawn, Object.fromEntries(drawn.map((n, i) => [`d${i + 1}`, { index: i ? 0 : index, weights: i ? {} : { steel: 2 } }])));
+    for (const [index, o] of q.options.entries()) expect(card(index), o.label).toBe(o.label === pictures[title].shows ? pictures[title] : pictures[reading.dilemmas[next].title]);
   });
   test('knows a namesake by a whole name, not by its letters', () => {
     expect(['Ana Kitumba', 'Ana', 'Mariana', 'Anatole Roy'].map(name => goesBy('Ana', { name }))).toEqual([true, true, false, false]);

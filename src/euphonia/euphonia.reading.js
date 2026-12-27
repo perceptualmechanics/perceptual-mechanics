@@ -122,6 +122,16 @@ export function deeds(d, traits, answers, most = 3) {
   const weight = step => Object.entries(answers[step].weights).reduce((n, [t, w]) => n + (traits.includes(t) ? w : 0), 0);
   return Array.from({ length: asked(d) }, (_, i) => `d${i + 1}`).sort((a, b) => weight(b) - weight(a)).slice(0, most);
 }
+// The picture for the player's own card: of the questions that did most to
+// choose them, the first whose picture agrees with the answer they gave.
+// `drawn` is the questions dealt, "d2" the second.
+export function pictureFor(d, pictures, traits, drawn, answers) {
+  for (const step of deeds(d, traits, answers, asked(d))) {
+    const q = d.dilemmas[drawn[step.slice(1) - 1]], picture = pictures[q.title];
+    if (picture && (!picture.shows || q.options[answers[step].index].label === picture.shows)) return picture;
+  }
+  return null;
+}
 // Whether somebody of the book's goes by this name: "Tetua", or the "Ana" of
 // "Ana Kitumba", but not the one in "Mariana".
 export const goesBy = (name, p) => ` ${p.name} `.includes(` ${name} `);

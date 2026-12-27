@@ -19,9 +19,13 @@ const fakeStore = (start = {}) => { const m = new Map(Object.entries(start)); re
 // The pictures (euphonia.reading.pictures.json) against the questions they are
 // tied to and the folder they are in: a question the book renames would lose
 // its picture without a word.
-export function checkPictures({ opening, questions }, titles, files = projectFiles(new URL('../', import.meta.url), 'src/euphonia/reading/')) {
+export function checkPictures({ opening, questions }, dilemmas, files = projectFiles(new URL('../', import.meta.url), 'src/euphonia/reading/')) {
   const wrong = [], used = [['the opening', opening], ...Object.entries(questions)];
-  for (const title of Object.keys(questions)) if (!titles.includes(title)) wrong.push(`no question is called "${title}"`);
+  for (const [title, { shows }] of Object.entries(questions)) {
+    const q = dilemmas.find(x => x.title === title);
+    if (!q) wrong.push(`no question is called "${title}"`);
+    else if (shows && !q.options.some(o => o.label === shows)) wrong.push(`${title}: no answer is "${shows}"`);
+  }
   for (const [name, { file, alt }] of used) {
     if (!files.includes(file)) wrong.push(`${name}: reading/${file} isn't there`);
     if (!alt) wrong.push(`${name}: its picture isn't described`);
@@ -34,9 +38,8 @@ export function checkPictures({ opening, questions }, titles, files = projectFil
 // classes the Reading builds and the moves its people lend: a class with no
 // line, a move still said of the person it came from, or words for a move
 // nobody has now.
-export function checkYou({ title, classes, moves }, { own, roster }) {
+export function checkYou({ classes, moves }, { own, roster }) {
   const wrong = [], built = own.classes.map(c => c.class), lent = new Set(roster.map(moveKey));
-  if (!title) wrong.push('the card has no heading');
   for (const c of built) if (!classes[c]) wrong.push(`no line for the ${c}`);
   for (const c of Object.keys(classes)) if (!built.includes(c)) wrong.push(`a line for "${c}", which the Reading doesn't build`);
   for (const key of new Set(roster.filter(p => saidOfSomebody(borrowed(p, moves).line)).map(moveKey))) wrong.push(`"${key}" is said of its owner, not of the player`);
@@ -87,7 +90,7 @@ export function verifyEuphoniaReading({ data = SITE, exported = existsSync(file(
     const d = exported.data, rules = { regions: src('regions').data.map(r => r.name), drawn: Object.keys(SYMBOLS) };
     for (const m of checkReading(d, rules)) fail(`euphonia.reading.json: ${m}`);
     for (const id2 of Object.keys(SYMBOLS)) if (!d.symbols.some(r => r.options.some(o => o.id === id2))) fail(`the symbol "${id2}" is drawn but no round uses it`);
-    for (const m of checkPictures(readingPictures(), d.dilemmas.map(q => q.title))) fail(`euphonia.reading.pictures.json: ${m}`);
+    for (const m of checkPictures(readingPictures(), d.dilemmas)) fail(`euphonia.reading.pictures.json: ${m}`);
     for (const m of checkYou(json(file(SITE, 'reading.you')), d)) fail(`euphonia.reading.you.json: ${m}`);
     const broken = fn => { const c = structuredClone(d); fn(c); return checkReading(c, rules).length > 0; };
     for (const [what, fn] of [['an unknown trait', c => { c.roster[0].traits[0] = 'nothing'; }], ['an undrawn symbol', c => { c.symbols[0].options[0].id = 'undrawn'; }], ['an unknown region', c => { c.roster[0].region = 'Atlantis'; }], ['a roster out of order', c => { c.roster.reverse(); }], ['a missing signature', c => { delete c.roster[0].signature; }], ['three traits of one kind', c => { const p = c.roster[0], kind = c.traits[p.traits[0]].axis; p.traits[p.traits.findIndex(t => c.traits[t].axis !== kind)] = Object.keys(c.traits).find(t => c.traits[t].axis === kind && !p.traits.includes(t)); }]])

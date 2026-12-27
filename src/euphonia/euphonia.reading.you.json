@@ -1,6 +1,5 @@
 {
   "about": "The words of the player's own card at the end of the Reading. `classes`: the line under \"So you're a …\". `moves`: a book person's signature move, said to the player who borrows it, by subclass and move, where the book says it of that person (\"her blade\"). A move not listed is said as the book says it.",
-  "title": "This one is you.",
   "classes": {
     "Barbarian": "You fight in a fury that's a state of mind, and you're hard to put down.",
     "Bard": "You carry the words: song, story and memory that change a room.",

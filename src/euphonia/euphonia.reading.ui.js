@@ -8,7 +8,7 @@ import { blank, builderLink, encode } from './euphonia.build.js';
 import { openSaves } from './euphonia.saves.js';
 import { saw } from './euphonia.seer.js';
 import { inline } from './euphonia.markdown.js';
-import { checkReading, steps, asked, draw as drawDilemmas, ranked, pages, why, deeds, goesBy, borrowed, fnv1a, usesOf, paceOf, freshPlay, act, tonight } from './euphonia.reading.js';
+import { checkReading, steps, asked, draw as drawDilemmas, ranked, pages, why, deeds, pictureFor, goesBy, borrowed, fnv1a, usesOf, paceOf, freshPlay, act, tonight } from './euphonia.reading.js';
 import { ownCharacter, ownChoice } from './euphonia.own.js';
 import { KEPT } from './euphonia.door.js';
 import { SYMBOLS, symbolSvg, sigilSvg } from './euphonia.reading.symbols.js';
@@ -130,7 +130,7 @@ export async function initReading(panel, file) {
     // The player's own character leads; it needs the rules, so it fills in
     // when they've loaded.
     const mine = h('article', { class: 'r-card r-mine', 'aria-busy': 'true' }, h('p', { role: 'status' }, 'Making your character…'));
-    show(SECOND, h('h2', {}, framed ? words.title : line('title')), mine, h('h2', { class: 'r-others' }, line('others')), h('div', { class: 'r-cards' }, shown.map(p => {
+    show(SECOND, h('h2', {}, line('title')), mine, h('h2', { class: 'r-others' }, line('others')), h('div', { class: 'r-cards' }, shown.map(p => {
       const because = why(d, p, answers);
       return h('article', { class: 'r-card' }, h('div', { class: 'r-head' }, sigil(p), h('div', {}, h('h3', {}, p.name), h('p', { class: 'r-from' }, p.region))), md('p', {}, p.line),
         h('p', {}, h('span', { class: 'r-label' }, 'To play'), h('span', { html: inline(p.play) })),
@@ -145,15 +145,15 @@ export async function initReading(panel, file) {
     let o;
     try { o = await ownPerson(); } catch (err) { card.replaceChildren(h('p', { role: 'status' }, `The rules didn’t load (${err.message}); reload the page to try again.`)); card.removeAttribute('aria-busy'); return; }
     if (!card.isConnected) return;
-    const did = deeds(d, o.traits, answers), picture = pictureOf(d.dilemmas[drawn[did[0].slice(1) - 1]]), link = linkFor(o);
+    const did = deeds(d, o.traits, answers), picture = pictureFor(d, pictures.questions, o.traits, drawn, answers), link = linkFor(o);
     door.href = link;
     card.removeAttribute('aria-busy');
-    card.replaceChildren(...[picture ? frameOf(picture) : null, h('div', { class: 'r-head' }, sigil(o), h('div', {}, h('h3', {}, o.name), h('p', { class: 'r-from' }, `${o.people}, ${o.region}`))),
+    card.replaceChildren(...[picture ? frameOf(picture) : null, h('div', { class: 'r-words' }, h('div', { class: 'r-head' }, sigil(o), h('div', {}, h('h3', {}, o.name), h('p', { class: 'r-from' }, `${o.people}, ${o.region}`))),
       // Told in the order they were asked.
       md('p', { class: 'r-did' }, [...did].sort().map(step => sentence(answers[step].said)).join(' ')),
       h('p', { class: 'r-did' }, h('strong', {}, `So you’re a ${o.class}.`), ` ${o.line}`),
       h('p', {}, h('span', { class: 'r-label' }, 'A door that opens'), h('span', { html: inline(o.background.door) })), h('p', {}, h('span', { class: 'r-label' }, 'What you owe'), h('span', { html: inline(o.background.debt) })),
-      h('div', { class: 'r-row' }, h('button', { type: 'button', class: 'b-button r-go', onclick: () => { chosen = OWN; saw('reading', o.build); go('tonight'); } }, 'This is me'), h('a', { href: link, onclick: () => saw('reading', o.build) }, 'Change one thing'))].filter(Boolean));
+      h('div', { class: 'r-row' }, h('button', { type: 'button', class: 'b-button r-go', onclick: () => { chosen = OWN; saw('reading', o.build); go('tonight'); } }, 'This is me'), h('a', { href: link, onclick: () => saw('reading', o.build) }, 'Change one thing')))].filter(Boolean));
   }
   // The phone's own share sheet where there is one, the clipboard where there
   // isn't, and the words to copy by hand where that's refused.

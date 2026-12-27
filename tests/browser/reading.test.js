@@ -3,7 +3,7 @@
 // tests (tests/unit/reading.test.js, own.test.js) check who it chooses and
 // what it builds; this checks the page shows the same.
 import { describe, test, expect, beforeAll, afterAll } from 'vitest';
-import { pages, ranked, asked, deeds, goesBy } from '../../src/euphonia/euphonia.reading.js';
+import { pages, ranked, asked, deeds, pictureFor, goesBy } from '../../src/euphonia/euphonia.reading.js';
 import { ownCharacter, ownChoice } from '../../src/euphonia/euphonia.own.js';
 import { rulebook, character, speciesOptions } from '../../src/euphonia/euphonia.character.js';
 import { blank, decode, PARAM } from '../../src/euphonia/euphonia.build.js';
@@ -72,9 +72,17 @@ describe.each([['phone', PHONE], ['desktop', DESKTOP]])('the Reading on a %s', (
     const steps = deeds(reading, own.traits, answers), said = [...steps].sort().map(s => answers[s].said);
     expect(card.did.toLowerCase()).toBe(`${said.join('. ')}.`.toLowerCase());
     expect(card.text).toContain(`So you’re a ${own.cls}. ${you.classes[own.cls]}`);
-    expect(card.alt).toBe(pictures.questions[reading.dilemmas[drawn[steps[0].slice(1) - 1]].title].alt);
+    expect(card.alt).toBe(pictureFor(reading, pictures.questions, own.traits, drawn, answers).alt);
     const state = decode(new URL(card.href, 'https://x').searchParams.get(PARAM));
     expect(state).toEqual({ ...blank(), ...own.state });
+  });
+
+  test('the picture stands beside the words where there is room, over them where there is not', async () => {
+    const at = await page.$eval('.r-mine', c => { const [p, w] = ['.r-picture', '.r-words'].map(s => c.querySelector(s).getBoundingClientRect()); return { beside: p.right <= w.left, over: p.bottom <= w.top, go: c.querySelector('.r-go').getBoundingClientRect().bottom + scrollY }; });
+    expect(at).toMatchObject(size === PHONE ? { over: true, beside: false } : { over: false, beside: true });
+    // "This is me" stands on the first screen of a 1440 by 820 window, whose
+    // card is laid out as this one's is.
+    if (size === DESKTOP) expect(at.go).toBeLessThanOrEqual(820);
   });
 
   test('the reveal shows the people the rule chooses for those answers', async () => {

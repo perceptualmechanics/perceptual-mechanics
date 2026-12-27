@@ -4672,6 +4672,8 @@ The rooftop still draws at 60 fps, a scene every half second: a median of 16.7 m
 
 **The Reading ends on the player.** Their own card was a class, a background and two stock lines beside three people with whole lives. Now it opens on the picture of the question that did most to choose them, says back three things they did, and only then what that makes them.
 - **The three are the answers that weighed most** toward the class, told in the order they were asked. One that swayed nothing fills a place where fewer did.
+- **The picture agrees with what they did.** Three of the twelve show one answer being taken: staying with the beast, climbing onto Dejima, working the lock. Whoever gave the other answer gets the next question's, and the build fails if a picture names an answer the question doesn't have.
+- **On a wide screen the picture stands beside the words,** so "This is me" is on the first screen at 1440x820.
 - **"This is me" is on it too,** and opens the same sheet to play from as everybody's. Its signature move is lent by the book's person whose subclass they already share, so the sheet always has it; 41 of the book's lines about "her blade" are said to the player instead, and the build fails if one isn't.
 - **Two people never share a name there.** One reading in twelve had put the player beside a namesake, by 20,000 readings at random; whoever goes by the player's name now stays home.
 - **The sheet says what comes next:** two evenings with friends, a link to send, or one thing to change.
