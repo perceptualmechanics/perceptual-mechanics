@@ -46,8 +46,11 @@ export async function open(path, size, { media = [], storage = {}, before } = {}
   await page.setViewport({ deviceScaleFactor: 1, ...size });
   // A click scrolls to what is off the screen, but not to what lies under a
   // phone's tabs, where it would press a tab; a reader scrolls it clear first.
+  // It is aimed before it is pressed, and on a slow machine what it was aimed
+  // at can slide away between (a panel coming in), so that comes to rest first.
   const click = page.click.bind(page);
   page.click = async (selector, options) => {
+    await page.waitForFunction(atRest, {}, selector, true);
     await page.$eval(selector, el => {
       const bar = document.querySelector('.euphonia-tabs');
       if (!bar || bar.contains(el) || getComputedStyle(bar).position !== 'fixed') return;
@@ -71,9 +74,16 @@ export async function axe(page, selector) {
     .then(r => r.violations.map(v => `${v.id}: ${v.nodes.length}: ${v.nodes[0].target.join(' ')}`)), selector);
 }
 
+// Run in the page: whether `selector` and what it stands in (`around`), or
+// everything inside it, has stopped moving. Endless animations never finish, so
+// they're left to run.
+const atRest = (selector, around) => {
+  const el = document.querySelector(selector), moves = around ? [] : el.getAnimations({ subtree: true });
+  if (around) for (let e = el; e; e = e.parentElement) moves.push(...e.getAnimations());
+  return moves.every(a => a.playState !== 'running' || a.effect.getComputedTiming().iterations === Infinity);
+};
+
 // Wait until nothing inside `selector` is moving: axe reads colours as they
 // are drawn, so a panel still sliding in or a page still fading would be
-// measured half see-through. Endless animations never finish, so they're
-// left to run.
-export const still = (page, selector) => page.waitForFunction(sel => document.querySelector(sel).getAnimations({ subtree: true })
-  .every(a => a.playState !== 'running' || a.effect.getComputedTiming().iterations === Infinity), {}, selector);
+// measured half see-through.
+export const still = (page, selector) => page.waitForFunction(atRest, {}, selector, false);
