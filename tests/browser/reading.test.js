@@ -2,6 +2,7 @@
 // round, every dilemma it draws and the map, and look at the reveal. The unit
 // tests (tests/unit/reading.test.js, own.test.js) check who it chooses and
 // what it builds; this checks the page shows the same.
+import { readFileSync } from 'node:fs';
 import { describe, test, expect, beforeAll, afterAll } from 'vitest';
 import { pages, ranked, asked, deeds, pictureFor, goesBy } from '../../src/euphonia/euphonia.reading.js';
 import { ownCharacter, ownChoice } from '../../src/euphonia/euphonia.own.js';
@@ -389,4 +390,21 @@ describe.each([['phone', { ...PHONE, width: 390, height: 844 }, 2], ['desktop', 
       expect(await where()).toEqual(before);
     } finally { await close(); }
   });
+});
+
+// A phone shows the middle of a picture made for a wide screen, or whichever
+// side the drawing asks to keep: never without the gold figure, which is you.
+test('nobody is cropped out of their own picture on a phone', async () => {
+  const { page, close } = await open('/euphonia/#reading', PHONE);
+  try {
+    await page.waitForSelector('.r-picture svg');
+    const drawings = [pictures.opening, ...Object.values(pictures.questions)].map(({ file }) => [file, readFileSync(new URL(`../../src/euphonia/reading/${file}`, import.meta.url), 'utf8')]).filter(([, svg]) => svg.includes('pic-you'));
+    expect(drawings).toHaveLength(10);
+    const outside = await page.$eval('.r-picture', (frame, drawings) => drawings.filter(([, svg]) => {
+      frame.innerHTML = svg;
+      const f = frame.getBoundingClientRect(), y = frame.querySelector('.pic-you').getBoundingClientRect();
+      return !y.width || y.left < f.left || y.right > f.right || y.top < f.top || y.bottom > f.bottom;
+    }).map(([file]) => file), drawings);
+    expect(outside).toEqual([]);
+  } finally { await close(); }
 });

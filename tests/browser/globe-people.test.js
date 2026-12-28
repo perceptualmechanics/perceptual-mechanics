@@ -12,7 +12,8 @@ const sidebars = data('people').data.notable.blocks.filter(b => b.text?.startsWi
 const secrets = data('people').data.regions.flatMap(r => r.secret.map(p => ({ ...p, region: r.region }))); // the people only the DM meets
 const regions = data('regions').data;                    // the nine chapters, each with sections and its realms' folds
 const FOLDS = regions.flatMap(r => r.folds).length;      // every realm's fold in the book
-const above = r => [r.opening, ...r.sections.filter(s => !s.dm).map(s => s.text)].join('\n'); // what a player reads of a chapter
+const shown = r => r.sections.filter(s => !s.dm); // a chapter's sections on the globe: For the DM stays in the book
+const above = r => [r.opening, ...shown(r).map(s => s.text)].join('\n'); // what a player reads of a chapter
 const at = anchor => people.filter(p => p.anchor === anchor).map(p => p.name); // who lives at a fold
 
 // Where a fold has landed after a link or an address: open (and every fold
@@ -245,7 +246,7 @@ describe.each([['phone', PHONE], ['desktop', DESKTOP]])('the Globe\'s panel on a
       expect(got).toEqual({
         opening: true,
         open: ['Playing Here'],
-        folded: europe.sections.length - 1,
+        folded: shown(europe).length - 1,
         placed: { open: false, title: `Places on the map (${europe.places.length})`, last: true },
         firstList: expect.not.stringMatching(/map-panel-places/),
       });
@@ -269,45 +270,24 @@ describe.each([['phone', PHONE], ['desktop', DESKTOP]])('the Globe\'s panel on a
       await page.waitForFunction(n => document.activeElement?.matches('mark.map-mention') && document.activeElement.textContent.includes(n), {}, named.name);
     });
 
-    // What only the DM reads: shut, its warning on the fold, and the people
-    // met there named inside it and nowhere else, with no way to the globe.
-    test('For the DM is shut in every chapter, warning first, its people only inside', async () => {
-      const got = await page.evaluate(names => {
-        const chapters = [...document.querySelectorAll('template.map-chapter')].map(t => t.content);
-        const folds = chapters.map(c => [...c.querySelectorAll('.map-chapter-dm')]);
-        return {
-          shut: folds.every(f => f.length === 1 && !f[0].open && !f[0].nextElementSibling),
-          warned: folds.every(([f]) => /^For the DM Players can read everything above this line\./.test(f.querySelector('summary').textContent)),
-          inside: names.filter(n => folds.some(([f]) => [...f.querySelectorAll(':scope > p > strong')].some(s => s.textContent === `${n}.`))),
-          linked: names.filter(n => chapters.some(c => c.querySelector(`.map-person[data-person="${n}"]`)) || document.querySelector(`.map-panel-people li[data-name="${n}"]`)),
-        };
-      }, secrets.map(p => p.name));
-      expect(secrets.length).toBeGreaterThan(0);
-      expect(got).toEqual({ shut: true, warned: true, inside: secrets.map(p => p.name), linked: [] });
-    });
-
-    // A name the book places that only the DM's text has (the Taymyr) is a
-    // secret: nowhere on the page but in the fold, and not on the globe.
-    test('a name only the DM\'s text has shows nowhere else on the page', async () => {
+    // What only the DM reads stays in the book: no line of it is on the page,
+    // no one met only there has an entry, and a place it alone names (the
+    // Taymyr) is nowhere, on the globe or off it.
+    test('nothing only the DM reads is on the page', async () => {
+      const plain = t => t.replace(/[*✦]/g, '').replace(/[’']/g, "'").replace(/\s+/g, ' ').trim();
       const inText = (n, text) => new RegExp(`(?<!\\p{L})${n.replace(/^the /, '')}(?!\\p{L})`, 'iu').test(text);
-      const secret = regions.flatMap(r => r.names.map(n => n.name).filter(n => !regions.some(x => inText(n, above(x)))));
-      const got = await page.evaluate(() => {
-        const outside = root => { const c = root.cloneNode(true); for (const d of c.querySelectorAll('.map-chapter-dm, script, style')) d.remove(); return c; };
-        const parts = [outside(document.body), ...[...document.querySelectorAll('template')].map(t => outside(t.content))];
-        const said = parts.flatMap(p => [p.textContent, ...[...p.querySelectorAll('*')].flatMap(e => [...e.attributes].map(a => a.value))]).join('\n');
-        const dm = [...document.querySelectorAll('template.map-chapter')].map(t => t.content.querySelector('.map-chapter-dm').textContent).join('\n');
-        return { said, dm };
-      });
-      expect(secret.length).toBeGreaterThan(0);
-      expect(secret.filter(n => !inText(n, got.dm))).toEqual([]);
-      expect(secret.filter(n => inText(n, got.said))).toEqual([]);
-    });
-
-    test('a place on the map never opens For the DM', async () => {
-      for (const p of europe.places) {
-        await pick(p.name);
-        expect(await page.$eval('.map-panel-content .map-chapter-dm', d => d.open), p.name).toBe(false);
-      }
+      const said = plain(await page.evaluate(() => {
+        const text = root => { const c = root.cloneNode(true); for (const d of c.querySelectorAll('script, style')) d.remove(); return c; };
+        return [text(document.body), ...[...document.querySelectorAll('template')].map(t => text(t.content))]
+          .flatMap(p => [p.textContent, ...[...p.querySelectorAll('*')].flatMap(e => [...e.attributes].map(a => a.value))]).join('\n');
+      }));
+      const lines = regions.flatMap(r => r.sections.filter(s => s.dm).flatMap(s => s.text.split(/\n+/)).filter(l => !/^(#|<!--)/.test(l)).map(l => plain(l).slice(0, 80)).filter(l => l.length > 40));
+      const places = regions.flatMap(r => r.names.map(n => n.name).filter(n => !regions.some(x => inText(n, above(x)))));
+      expect([lines, secrets, places].every(l => l.length)).toBe(true);
+      expect(lines.filter(l => said.includes(l))).toEqual([]);
+      expect(secrets.filter(p => said.includes(plain(p.text).slice(0, 60)))).toEqual([]);
+      expect(places.filter(n => inText(n, said))).toEqual([]);
+      expect(said).not.toContain('For the DM');
     });
 
     test('axe finds no problems in the chapter', async () => expect(await axe(page, '.map-panel')).toEqual([]));

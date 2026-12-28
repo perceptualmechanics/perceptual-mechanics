@@ -2,7 +2,12 @@
   "about": "The rooftop game's own short lines, which aren't in the book: what its buttons say, how a roll is told, and a line where the page needs one. The story and every number come from the book (euphonia.rooftop.json), so a number here is a {name} for scripts/rooftop.js to fill. A screen is named by its address, and a choice by the address it goes to; `onward` is the button that hands over to the Reading.",
   "picture": "The rooftops of Venice at night, with a canal between two roofs and a full moon over the gap",
   "die": { "face": "Roll", "label": "Roll the twenty-sided die" },
-  "rolled": "You rolled {n}. Add {add} and that's **{total}**. You needed {need}.",
+  "rolled": {
+    "checkMade": "**You made it.** You rolled {n}, and {add} makes **{total}**. You needed {need}.",
+    "checkMissed": "**Not enough.** You rolled {n}, and {add} makes **{total}**. You needed {need}.",
+    "checkBest": "**A {n}!** That's the best there is. At a table, this is where people cheer.",
+    "checkWorst": "**A {n}.** That's the worst the die can do, and everybody who plays has a story about one."
+  },
   "screens": {
     "rooftop": { "choices": { "rooftop-gap": "Run" } },
     "rooftop-gap": { "title": "The Gap", "choices": { "rooftop-1": "Jump", "rooftop-3": "Turn and face him" } },
@@ -37,8 +42,12 @@
     "himFirst": "You have {you} and he has {him}. He goes first.",
     "yourTurn": "**Your turn.** Roll and add {add}. You need **{need}**, his Armor Class, to hit him.",
     "hisTurn": "**His turn.** Roll for him and add {add}. He needs **{need}**, your Armor Class, to hit you.",
-    "youHit": "{n} and {add} is {total}. You hit him, for {harm}.",
-    "youMiss": "{n} and {add} is {total}. He turns it aside, still quite politely.",
+    "youBest": "**A {n}! That's a Critical Hit.** Two dice for this one.",
+    "youWorst": "**A {n}.** You miss, and a tile goes with it.",
+    "heBest": "**He rolled a {n}.** That's a Critical Hit, and it's going to hurt.",
+    "heWorst": "**He rolled a {n}.** He bows slightly, as if he'd meant it.",
+    "youHits": "{n} and {add} is {total}. You hit him, for {harm}.",
+    "youMisses": "{n} and {add} is {total}. He turns it aside, still quite politely.",
     "heHits": "{n} and {add} is {total}. He hits you, for {harm}.",
     "heMisses": "{n} and {add} is {total}. You feel the wind of it.",
     "youWon": "You won. There was another one of him, though.",

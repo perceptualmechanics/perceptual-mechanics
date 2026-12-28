@@ -4,7 +4,7 @@
 import { describe, test, expect } from 'vitest';
 import { open, axe, PHONE, DESKTOP } from './page.js';
 import { data } from './rules.js';
-import { plain } from '../../src/euphonia/euphonia.markdown.js';
+import { fill, plain } from '../../src/euphonia/euphonia.markdown.js';
 import { THEMES, THEME_KEY } from '../../src/euphonia/euphonia.themes.js';
 import { SCREENS, choicesOf, rooftopWords } from '../../scripts/rooftop.js';
 
@@ -65,7 +65,7 @@ describe.each([['phone', PHONE], ['desktop', DESKTOP]])('the rooftop on a %s', (
     try {
       await at(page, 'rooftop-gap');
       await page.waitForSelector('.roof-you');
-      for (const [n, says, next] of [[5, "You rolled 5. Add 5 and that's 10. You needed 10.", 'rooftop-2'], [4, "You rolled 4. Add 5 and that's 9. You needed 10.", 'rooftop-3-across']]) {
+      for (const [n, says, next] of [[5, 'You made it. You rolled 5, and 5 makes 10. You needed 10.', 'rooftop-2'], [4, 'Not enough. You rolled 4, and 5 makes 9. You needed 10.', 'rooftop-3-across']]) {
         await choose(page, 'rooftop-1');
         await load(page, [n, 20]);
         await press(page);
@@ -86,6 +86,102 @@ describe.each([['phone', PHONE], ['desktop', DESKTOP]])('the rooftop on a %s', (
         await page.goBack();
         await at(page, 'rooftop-gap');
       }
+      expect(errors).toEqual([]);
+    } finally { await close(); }
+  });
+
+  // What the die shows at its ends is told first, on a line of its own; a check
+  // still comes to what its total does.
+  test('a 1 and a 20 are noticed, on the Jump and on the Tiles', async () => {
+    const { page, errors, close } = await open('/euphonia/#rooftop-1', size, STILL);
+    const { checkBest, checkWorst, checkMade, checkMissed } = words.rolled;
+    try {
+      for (const [screen, need, made, missed] of [['rooftop-1', 10, 'rooftop-2', 'rooftop-3-across'], ['rooftop-4', 15, 'rooftop-7', 'rooftop-6']]) {
+        for (const [n, end, came, next] of [[20, checkBest, checkMade, made], [1, checkWorst, checkMissed, missed]]) {
+          await page.evaluate(() => { location.hash = 'rooftop-gap'; });
+          await at(page, 'rooftop-gap');
+          await page.evaluate(h => { location.hash = h; }, screen);
+          await at(page, screen);
+          await load(page, [n, 20]);
+          await press(page);
+          expect(await page.$eval(`${HERE} .roof-said`, e => e.innerText.split('\n'))).toEqual([plain(fill(end, { n })), plain(fill(came, { n, add: 5, total: n + 5, need }))]);
+          expect(await page.$eval(`${HERE} .roof-die`, d => d.dataset.end)).toBe(n === 20 ? 'Best' : 'Worst');
+          expect(await page.$$eval(`${HERE} .roof-choice`, as => as.map(a => a.hash))).toEqual([`#${next}`]);
+        }
+      }
+      expect(errors).toEqual([]);
+    } finally { await close(); }
+  });
+
+  // 14 would do for him and 12 for you: a 20 rolls the harm die twice, for
+  // either, and the next roll's die has forgotten it.
+  test('a 1 and a 20 are noticed in the fight, whoever rolls', async () => {
+    const { page, errors, close } = await open('/euphonia/#rooftop-3-ambush', size, STILL);
+    const told = () => page.$eval(`${HERE} .roof-said`, e => e.innerText.split('\n')), hp = () => text(page, '.roof-hp');
+    const { youBest, youWorst, heBest, heWorst } = words.fight, first = (line, n) => plain(fill(line, { n }));
+    try {
+      await at(page, 'rooftop-3-ambush');
+      await load(page, [20, 20], [1, 6], [2, 6], [20, 20], [3, 6], [4, 6], [1, 20], [6, 6], [1, 20], [6, 6], [13, 20], [1, 6]);
+      await press(page);
+      expect([await told(), await hp()]).toEqual([[first(youBest, 20), '20 and 5 is 25. You hit him, for 6.'], 'You: 10 Hit PointsHim: 5']);
+      await press(page);
+      expect([await told(), await hp()]).toEqual([[first(heBest, 20), '20 and 3 is 23. He hits you, for 8.'], 'You: 2 Hit PointsHim: 5']);
+      await press(page);
+      expect([await told(), await hp()]).toEqual([[first(youWorst, 1)], 'You: 2 Hit PointsHim: 5']);
+      await press(page);
+      expect([await told(), await hp()]).toEqual([[first(heWorst, 1)], 'You: 2 Hit PointsHim: 5']);
+      expect(await page.$eval(`${HERE} .roof-die`, d => d.dataset.end)).toBe('Worst');
+      await press(page);
+      expect([await told(), await hp()]).toEqual([['13 and 5 is 18. You hit him, for 4.'], 'You: 2 Hit PointsHim: 1']);
+      expect(await page.$eval(`${HERE} .roof-die`, d => 'end' in d.dataset)).toBe(false);
+      expect(errors).toEqual([]);
+    } finally { await close(); }
+  });
+
+  // Neither end means anything there, so nothing is said of it or shown.
+  test('who goes first takes no notice of a 1 or a 20', async () => {
+    const { page, close } = await open('/euphonia/#rooftop-3', size, STILL);
+    try {
+      await at(page, 'rooftop-3');
+      await load(page, [20, 20], [1, 20]);
+      await press(page);
+      expect(await text(page, '.roof-said')).toBe('You have 23 and he has 2. You go first.');
+      expect(await page.$eval(`${HERE} .roof-die`, d => 'end' in d.dataset)).toBe(false);
+    } finally { await close(); }
+  });
+
+  // She hangs by her hands, whole and in the picture, and he is on his own roof
+  // until the reader has her climb; then he is across, without being seen to go.
+  test.each([['moving', {}], ['still', STILL]])('a jump that falls short leaves you hanging from the terrace, %s', async (_, media) => {
+    const { page, errors, close } = await open('/euphonia/#rooftop-1', size, media);
+    const scene = () => page.$eval('.roof-picture', p => p.dataset.scene);
+    const seen = () => page.evaluate(() => {
+      const box = s => document.querySelector(s).getBoundingClientRect(), frame = box('.roof-picture'), you = box('.roof-you .as-hang'), him = box('.roof-him .as-stand'), wide = box('.roof-picture svg').width / 1200, left = box('.roof-picture svg').left, top = box('.roof-picture svg').top;
+      const pose = [...document.querySelectorAll('.roof-you .roof-pose > *')].filter(p => getComputedStyle(p).visibility === 'visible').map(p => p.getAttribute('class').split(' ').at(-1));
+      return { pose, whole: you.top > frame.top && you.bottom < frame.bottom && you.left > frame.left && you.right < frame.right, hands: (you.top - top) / wide, him: (him.left + him.width / 2 - left) / wide };
+    });
+    try {
+      await at(page, 'rooftop-1');
+      await page.waitForSelector('.roof-you');
+      await load(page, ...Array(12).fill([4, 20]));
+      await press(page);
+      await page.waitForFunction(() => document.querySelector('.roof-picture').dataset.scene === 'hang');
+      await page.waitForFunction(() => !document.querySelector('.roof-picture').getAnimations({ subtree: true }).length);
+      const hangs = await seen();
+      expect(hangs).toMatchObject({ pose: ['as-hang'], whole: true });
+      // The terrace's floor is from 259 to 266, and his roof ends at 421.
+      expect(hangs.hands).toBeGreaterThan(254);
+      expect(hangs.hands).toBeLessThan(266);
+      expect(hangs.him).toBeLessThan(421);
+      expect(await scene()).toBe('hang');
+      // The words wait for the picture: the climb is told when she has climbed.
+      expect(await text(page, '.roof-after p')).toBe('You land on the edge of the terrace and hang from it.');
+      await page.click(`${HERE} .roof-choice`);
+      await at(page, 'rooftop-3-across');
+      const up = await seen();
+      expect([await scene(), up.pose]).toEqual(['cross', ['as-guard']]);
+      expect(up.him).toBeGreaterThan(800);
+      expect(await page.$eval(HERE, s => s.querySelector(':scope > p').textContent)).toBe("You climb up, but he's already across.");
       expect(errors).toEqual([]);
     } finally { await close(); }
   });
@@ -116,9 +212,9 @@ describe.each([['phone', PHONE], ['desktop', DESKTOP]])('the rooftop on a %s', (
     try {
       await at(page, 'rooftop-3-ambush');
       expect(await text(page, '.roof-said')).toBe("You've surprised him, so you go first.");
-      await load(page, [20, 20], [6, 6], [1, 20], [1, 6], [20, 20], [6, 6]);
+      await load(page, [19, 20], [6, 6], [2, 20], [1, 6], [19, 20], [6, 6]);
       await press(page); await press(page);
-      expect(await text(page, '.roof-said')).toBe('1 and 3 is 4. You feel the wind of it.');
+      expect(await text(page, '.roof-said')).toBe('2 and 3 is 5. You feel the wind of it.');
       await press(page);
       expect([await hp(), await text(page, '.roof-rule')]).toEqual(['You: 10 Hit PointsHim: 0', words.fight.youWon]);
       expect(await text(page, '.roof-after')).toBe('He sits down against the chimney with great care, and stays there.Go, before he arrives');
@@ -129,7 +225,7 @@ describe.each([['phone', PHONE], ['desktop', DESKTOP]])('the rooftop on a %s', (
       await page.goBack();
       await at(page, 'rooftop-3-ambush');
       expect(await hp()).toBe('You: 10 Hit PointsHim: 11');
-      await load(page, [1, 20], [1, 6], [20, 20], [6, 6], [1, 20], [1, 6], [20, 20], [6, 6]);
+      await load(page, [2, 20], [1, 6], [19, 20], [6, 6], [2, 20], [1, 6], [19, 20], [6, 6]);
       for (let i = 0; i < 4; i++) await press(page);
       expect([await hp(), await text(page, '.roof-rule')]).toEqual(['You: 0 Hit PointsHim: 11', words.fight.youLost]);
       await choose(page, 'rooftop-6');
@@ -141,7 +237,7 @@ describe.each([['phone', PHONE], ['desktop', DESKTOP]])('the rooftop on a %s', (
     const { page, close } = await open('/euphonia/#rooftop-3-ambush', size, STILL);
     try {
       await at(page, 'rooftop-3-ambush');
-      await load(page, [20, 20], [1, 6]);
+      await load(page, [19, 20], [1, 6]);
       await press(page);
       const before = await text(page, '.roof-hp');
       expect(before).toBe('You: 10 Hit PointsHim: 7');
@@ -217,7 +313,7 @@ describe.each([['phone', PHONE], ['desktop', DESKTOP]])('the rooftop on a %s', (
         await press(page);
         await page.waitForSelector(`${HERE} .roof-choice`);
         expect(await page.evaluate(() => faces.length)).toBe(still ? 1 : 10);
-        if (still) expect(['terrace', 'cross']).toContain(await page.$eval('.roof-picture', p => p.dataset.scene));
+        if (still) expect(['terrace', 'hang']).toContain(await page.$eval('.roof-picture', p => p.dataset.scene));
         await page.evaluate(() => { location.hash = 'rooftop-7'; });
         await at(page, 'rooftop-7');
         expect(await page.evaluate(() => document.querySelector('.roof-picture').getAnimations({ subtree: true }).length > 0)).toBe(!still);

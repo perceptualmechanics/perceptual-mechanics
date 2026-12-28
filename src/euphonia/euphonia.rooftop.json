@@ -1,9 +1,9 @@
 {
  "provenance": {
   "source": "Euphonia.md",
-  "sha256": "728bdd56678454ec7535f8660a1dcd2819da031f32f5e6e010bfd3a43fb18e28",
-  "tag": "release-2026-12-28b",
-  "commit": "c94df3161c58dc06833bae6469f79351fb3cb262",
+  "sha256": "0573f5cfee683d98b15e336dfdf34da11a8c43e720b3f79a76a642f016c8113c",
+  "tag": "release-2026-12-28c",
+  "commit": "8bdba42a90d9a3b64cb96ebba733557402d3cafa",
   "exporter": "class-kit/site_export.py",
   "exporter_version": 52,
   "rules": {
@@ -49,7 +49,7 @@
    {
     "n": 3,
     "title": "The Man in the Beak",
-    "text": "He's bigger than you, and he's stopped pretending to be a doctor. \"You've missed your turning,\" he says, quite politely, and draws a sword.\n\n> **Who goes first?** You each roll a d20. Add **3** to yours and **1** to his. High roll goes first, and then you take turns.\n>\n> **On your turn,** roll a d20 and add **5.** If the total is **12 or more,** which is his Armor Class, you hit him: roll a d6, add **3,** and take that many Hit Points from him. He has **11.**\n>\n> **On his turn,** roll a d20 for him and add **3.** If it's **14 or more,** he hits you, for a d6 plus **1.** Take it off your 10.\n\nKeep going until one of you has no Hit Points left, or until you've had enough. On any of your turns you can run instead. Go to **4.**\n\n- **He runs out first:** he sits down against the chimney with great care, and stays there. Go to **4.**\n- **You run out first:** the sky tips over. You aren't dead. You're falling, which isn't the same thing yet. Go to **6.**"
+    "text": "He's bigger than you, and he's stopped pretending to be a doctor. \"You've missed your turning,\" he says, quite politely, and draws a sword.\n\n> **Who goes first?** You each roll a d20. Add **3** to yours and **1** to his. High roll goes first, and then you take turns.\n>\n> **On your turn,** roll a d20 and add **5.** If the total is **12 or more,** which is his Armor Class, you hit him: roll a d6, add **3,** and take that many Hit Points from him. He has **11.**\n>\n> **On his turn,** roll a d20 for him and add **3.** If it's **14 or more,** he hits you, for a d6 plus **1.** Take it off your 10.\n>\n> **If the die itself shows a 20,** for you or for him, that's a **Critical Hit:** it always hits, and you roll two d6s for it instead of one, and add the same number as before. If it shows a **1,** it always misses. Everybody at the table is allowed to make a noise.\n\nKeep going until one of you has no Hit Points left, or until you've had enough. On any of your turns you can run instead. Go to **4.**\n\n- **He runs out first:** he sits down against the chimney with great care, and stays there. Go to **4.**\n- **You run out first:** the sky tips over. You aren't dead. You're falling, which isn't the same thing yet. Go to **6.**"
    },
    {
     "n": 4,

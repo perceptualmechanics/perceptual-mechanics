@@ -586,15 +586,13 @@ export async function initMap(stage) {
 
   // Where the chapter names a place, by the book's name or the modern one,
   // accents aside ("Nojpeten" finds "Nojpetén"): marked, scrolled to, and
-  // focused, so reading goes on from there. Where it doesn't, or only the DM's
-  // section does, the panel says so.
+  // focused, so reading goes on from there. Where it doesn't, the panel says so.
   const fold = t => t.normalize('NFD').replace(/[\u0300-\u036f]/g, '');
   function findName(names) {
     for (const name of names) {
       const re = new RegExp(`(?<![\\p{L}])${fold(name).replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}(?![\\p{L}])`, 'u');
       const walker = document.createTreeWalker(panelContent, NodeFilter.SHOW_TEXT);
       for (let node; (node = walker.nextNode());) {
-        if (node.parentElement.closest('.map-chapter-dm')) continue;
         // Folding can shorten the text, so each folded character keeps the
         // index of the one it came from.
         let folded = '';

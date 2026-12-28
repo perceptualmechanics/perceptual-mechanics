@@ -294,13 +294,13 @@ function personName(name, at) {
 // with their name, which turns the globe to them, and ends with their sheet;
 // the @at line under it is the book's, for the gazetteer, not the reader. A
 // full entry follows its short one as the book's own paragraphs. A heading
-// in it is an h5 under a realm's h4 (People to Meet in Paris), and an h4 in
-// the DM's section (Hooks). `named` is each person's name as it shows.
+// in it is an h5 under a realm's h4 (People to Meet in Paris). `named` is
+// each person's name as it shows.
 const AT_LINE = /\n<!-- @at [^\n]*-->$/;
 function withPeople(text, named, sheets) {
   return text.trim().split(/\n{2,}/).map(chunk => {
-    const heading = chunk.match(/^(#{4,5}) (.+)$/);
-    if (heading) return `<h${heading[1].length}>${inline(heading[2])}</h${heading[1].length}>`;
+    const heading = chunk.match(/^##### (.+)$/);
+    if (heading) return `<h5>${inline(heading[1])}</h5>`;
     const lead = chunk.match(/^\*\*(.+?)\.\*\* /);
     if (!lead || !named.has(lead[1])) return blocks(chunk);
     const sheet = sheetLink(sheets, lead[1]);
@@ -320,14 +320,6 @@ function chapterRealms(r, text, sheets, people) {
     folds.push(`<details class="map-chapter-place" id="${esc(fold.anchor)}"><summary><h4>${esc(fold.name)}</h4></summary>\n${withPeople(parts[i + 1], named, sheets)}\n</details>`);
   }
   return `${blocks(intro.trim())}\n${folds.join('\n')}`;
-}
-// What only the DM reads folds shut, its warning on the fold: the section's
-// first line, in italics. The people met there are the secret, so their names
-// are plain: the globe doesn't know them.
-function dmSection(sec, secret, sheets, marks) {
-  const [, warning, rest] = sec.text.match(/^\*([^*\n]+)\*\n\n([^]+)$/) ?? (() => { throw new Error(`euphonia: ${sec.heading} doesn't open with its warning, a line in italics`); })();
-  const named = new Map(secret.map(p => [p.name, esc(p.name)]));
-  return `<details class="map-chapter-more map-chapter-dm"><summary><h3>${esc(sec.heading)}</h3> <em>${inline(warning)}</em></summary>\n${globeLinks(withPeople(rest, named, sheets), marks)}\n</details>`;
 }
 function peoplePage(people, regions, status, sheets) {
   const sheet = name => sheetLink(sheets, name);
@@ -568,8 +560,9 @@ ${peoplePage(people.data, regions.data, regions.status, sheets.data)}
 ${ribbonsPage(tongues)}
 ${regions.data.map(r => `<template class="map-chapter" data-region="${slug(r.name)}">
 ${globeLinks(blocks(r.opening), globeMarks(r))}
-${r.sections.map((sec, i) => {
-    if (sec.dm) return dmSection(sec, people.data.regions.find(x => x.region === r.name).secret, sheets.data, globeMarks(r));
+${r.sections.filter(sec => !sec.dm).map((sec, i) => {
+    // (For the DM, which closes each chapter in the book, stays in the book:
+    // the globe is the players'.)
     const body = globeLinks(sec.heading === 'The Realms' ? chapterRealms(r, sec.text, sheets.data, directory) : blocks(sec.text), globeMarks(r));
     // A chapter opens on what a newcomer reads first, its opening (with the
     // one thing to remember) and Playing Here; the rest wait, each under its

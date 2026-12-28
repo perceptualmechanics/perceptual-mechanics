@@ -55,3 +55,31 @@ function sides(r) {
 test('the Nine Circles\' wave has nine sides, the Seven Heavens\' and the Abyss\'s seven', { timeout: 60_000 }, () => {
   expect(['The Nine Circles', 'The Seven Heavens', 'The Abyss'].map(n => sides(realm(n)))).toEqual([9, 7, 7]);
 });
+
+// A wave as a listener follows it: how loud each band of pitch is, a tenth of
+// a second at a time. Two waves are alike when those rise and fall together:
+// 1 is the same shape at any loudness. The old Abyss and Nine Circles were
+// 0.999 alike; the closest two now, Elysium and Eden, are 0.967.
+const BANDS = [150, 300, 600, 1200, 2400, Infinity], STEP = RATE / 10, ALIKE = 0.975;
+function shape(ears) {
+  const n = Math.floor(ears[0].length / STEP), soft = BANDS.map(hz => 1 - Math.exp(-2 * Math.PI * hz / RATE));
+  const loud = BANDS.map(() => new Float64Array(n));
+  for (const ear of ears) {
+    const under = BANDS.map(() => 0);
+    for (let i = 0; i < n * STEP; i++) for (let b = 0, below = 0; b < BANDS.length; b++) {
+      under[b] += soft[b] * (ear[i] - under[b]);
+      loud[b][Math.floor(i / STEP)] += (under[b] - below) ** 2;
+      below = under[b];
+    }
+  }
+  return loud.map(band => band.map(Math.sqrt));
+}
+function alike(p, q) {
+  const n = Math.min(p[0].length, q[0].length), dot = (a, b) => a.reduce((s, band, k) => s + band.subarray(0, n).reduce((t, v, i) => t + v * b[k][i], 0), 0);
+  return dot(p, q) / Math.sqrt(dot(p, p) * dot(q, q));
+}
+test('no two realms\' waves are nearly the same', { timeout: 60_000 }, () => {
+  const shapes = REALMS.map(r => [r.name, shape(wave(r, RATE))]);
+  const close = shapes.flatMap(([a, p], i) => shapes.slice(0, i).map(([b, q]) => [b, a, alike(p, q)])).filter(([, , much]) => much > ALIKE);
+  expect(close).toEqual([]);
+});

@@ -1,9 +1,9 @@
 {
  "provenance": {
   "source": "Euphonia.md",
-  "sha256": "728bdd56678454ec7535f8660a1dcd2819da031f32f5e6e010bfd3a43fb18e28",
-  "tag": "release-2026-12-28b",
-  "commit": "c94df3161c58dc06833bae6469f79351fb3cb262",
+  "sha256": "0573f5cfee683d98b15e336dfdf34da11a8c43e720b3f79a76a642f016c8113c",
+  "tag": "release-2026-12-28c",
+  "commit": "8bdba42a90d9a3b64cb96ebba733557402d3cafa",
   "exporter": "class-kit/site_export.py",
   "exporter_version": 52,
   "rules": {
@@ -6177,6 +6177,11 @@
        "level": 15,
        "name": "Gehenna",
        "text": "You know the Revelation of Gehenna (Forge Spells table).\n\n**Proof.** You have Resistance to Fire damage, and so does a creature you've tempered while it's tempered.\n\n**Whose Arms.** By handling a weapon, a piece of armor or a cannon for 1 minute, you know where it was made and who paid for it, and the name of one other buyer its makers have sold to this year. In Gehenna the forges sell to both sides of the war on Acheron, and a Forge Revelator learns to follow the money in the iron."
+      },
+      {
+       "level": 15,
+       "name": "First Matter",
+       "text": "Gehenna's is a refining fire. Leave a thing in it long enough and everything that was only metal or wood burns away. What's left on the anvil is Prime, the one substance under everything (*The Player's Book*, Magic, Prime and the Threshold). It's white, it hums, and the hair stands up along your arms. It wants to be something again. You pick up the hammer and help it remember what it was for.\n\nOnce per Long Rest, with Smith's Tools, a fire and 1 hour of work, you can take one made thing, small enough for you to lift, back to Prime and forge it again. It looks the same as it did, and if it was a magic item, it still is. Until you finish your next Long Rest, it can't be damaged or destroyed, and once in that time, whoever is using it can have it do perfectly what it was made to do (no action required):\n\n- **A weapon.** When it hits with an attack roll, the hit is a Critical Hit.\n- **A suit of armor or a Shield.** When an attack roll hits its wearer, the attack misses instead.\n- **A tool or a musical instrument.** When its user makes an ability check with it, they can treat the d20 roll as a 20.\n- **Anything else** does its one job, whatever its maker would say that is. A key opens the next lock it's turned in. A rope holds whatever is tied to it. A bell is heard by everyone it's rung for, up to 10 miles away. A lamp shows whatever is hiding in the room.\n\nAn artifact won't soften, even in this fire. Philosophers who hear about it want to know how it's done, and you tell them the truth: it wanted to be a key."
       }
      ]
     }

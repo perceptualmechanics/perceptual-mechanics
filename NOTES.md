@@ -4736,3 +4736,19 @@ In Chrome and Firefox it holds 60 fps turning, zoomed, with a road held and a re
 - **Discord, copper shot and The Arc Remembers** use the Mhizha's own save DC, not the one the Tuned Arc Gun gives their spells. For Moyo that's 19, where his sheet had said 22.
 - **Every sheet names the book a thing comes from,** *The Player's Book* or *The Classes*, where some had named a file of ours that nobody else has.
 - **In the books:** the Children of the Emerald Tablet stand with the crowns and the churches in *The World*, and *The DM's Book* has a page on what class the king is, which is under Notable People here too.
+
+### 7.23.0 — Euphonia 0.6.5
+
+**Euphonia 0.6.5 (release-2026-12-28c).** One new feature, and a price put right.
+- **First Matter,** the Forge's at 15th level: take a thing back to what it was made of and forge it again, and once it does its work perfectly. It's in the builder.
+- **A healing vista costs one Favor,** like any other. The book had said so since 15 December, and 13 of the sheets here still charged two.
+- **Kudzai,** in *The Venice Job*, is the Lion and the Oar.
+- **The Children of the Emerald Tablet** have their line back in *The World*'s contents.
+
+**The rooftop knows a 20 when it sees one.** A 20 on the die is a Critical Hit, for you or for him, and rolls two dice for harm; a 1 always misses. Each has its own line, and the die takes a color for a check or a blow. Miss the jump and you hang from the edge of the terrace first, then climb up to find him gone.
+
+**The people in the Reading's pictures are solid now,** in all eleven. A phone shows the middle two thirds of each, and in Chocó that had cut you out of your own picture; it keeps its right side now, and a test holds you inside the frame in every picture you're in.
+
+**Each realm of the Plenum sounds more like itself.** By loudness over time in six bands of pitch, the closest old pair were 0.999 alike, and 15 pairs were over 0.975. Now none is. They take longer to work out, 0.85 s for the slowest in Safari's engine where it was 0.24, so it's done ahead, while the page is idle. That's the iPhone simulator's time, not a phone's.
+
+**For the DM is off the globe.** Each region's chapter had ended with it, folded under a warning to players. It stays in *The World*, and a test fails if a line of it, or a person met only there, turns up on the page.

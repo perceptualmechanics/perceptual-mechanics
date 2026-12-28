@@ -22,8 +22,10 @@ export const SCREENS = {
   'rooftop-3': 'fight', 'rooftop-3-across': 'cross', 'rooftop-3-ambush': 'cross',
   'rooftop-4': 'run', 'rooftop-6': 'fall', 'rooftop-6-up': 'run', 'rooftop-7': 'elf', 'rooftop-7-ask': 'elf', 'rooftop-next': 'elf',
 };
-// The screen whose roll is a leap: she is in the air while the die is.
-const LEAP = 'rooftop-1';
+// The screen whose roll is a leap: she is in the air while the die is, and a
+// leap that falls short leaves her in the scene named here until the reader
+// chooses to climb.
+const LEAP = 'rooftop-1', SHORT = 'hang';
 // The book's step a screen plays, and what a fight, a check or a plain screen
 // offers.
 export const stepOf = at => /^rooftop-(\d+)/.exec(at)?.[1] ?? '';
@@ -49,11 +51,17 @@ const NUMBERS = [
   ['him.hit', '3', /roll a d20 for him and add \*\*(\d+)\.\*\*/],
   ['him.die', '3', /he hits you, for a d(\d+) plus/],
   ['him.harm', '3', /he hits you, for a d\d+ plus \*\*(\d+)\.\*\*/],
+  ['die.best', '3', /If the die itself shows a (\d+),\*\*/], ['die.worst', '3', /If it shows a \*\*(\d+),\*\* it always misses/],
+  ['die.critical', '3', /you roll (\w+) d\d+s for it instead of one/],
+  ['you.die', '3', /you roll \w+ d(\d+)s for it/], ['him.die', '3', /you roll \w+ d(\d+)s for it/],
   ['rooftop-1.add', '', /Acrobatics \*\*\+(\d+)\*\*/], ['rooftop-1.add', '1', /add your Acrobatics, \+(\d+)\./],
   ['rooftop-1.need', '1', /If the total is \*\*(\d+) or more/], ['rooftop-1.need', '1', /^- \*\*(\d+) or more:/m],
   ['rooftop-4.add', '', /Dexterity saving throw \*\*\+(\d+)\*\*/], ['rooftop-4.add', '4', /add yours for Dexterity, \*\*\+(\d+)\.\*\*/],
   ['rooftop-4.need', '4', /You need \*\*(\d+)\.\*\*/], ['rooftop-4.need', '4', /^- \*\*(\d+) or more:/m],
 ];
+
+// The book spells out how many dice there are.
+const COUNTS = { one: 1, two: 2, three: 3 };
 
 const textOf = (r, step) => step ? r.steps.find(s => String(s.n) === step).text : r.lead;
 
@@ -62,11 +70,11 @@ const textOf = (r, step) => step ? r.steps.find(s => String(s.n) === step).text 
 export function rooftopRules(r) {
   const rules = {}, errors = [];
   for (const [name, step, says] of NUMBERS) {
-    const [who, what] = name.split('.'), found = says.exec(textOf(r, step))?.[1], where = step ? `step ${step}` : 'the opening';
+    const [who, what] = name.split('.'), said = says.exec(textOf(r, step))?.[1], found = COUNTS[said] ?? Number(said), where = step ? `step ${step}` : 'the opening';
     if (!found) { errors.push(`${name}: ${where} no longer says it (${says.source})`); continue; }
     const had = (rules[who] ??= {})[what];
-    if (had !== undefined && had !== Number(found)) errors.push(`${name}: the book says ${had}, and ${found} in ${where}`);
-    rules[who][what] = Number(found);
+    if (had !== undefined && had !== found) errors.push(`${name}: the book says ${had}, and ${found} in ${where}`);
+    rules[who][what] = found;
   }
   return { rules, errors };
 }
@@ -82,6 +90,14 @@ function outcome(text, when) {
   if (!said) throw new Error(`the rooftop: no "${when}" in the book's step`);
   return said[0].toUpperCase() + said.slice(1);
 }
+// The book tells a leap that falls short in one breath. Here she hangs until
+// the reader has her climb, so its first sentence is told on the leap's screen
+// and the rest opens the next one.
+function fallsShort(r, rules) {
+  const said = outcome(textOf(r, stepOf(LEAP)), `${rules[LEAP].need - 1} or less`), end = said.indexOf('. ') + 1;
+  if (!end) throw new Error('the rooftop: a leap that falls short is one sentence, with nothing for the next screen');
+  return [said.slice(0, end), said.slice(end + 1)];
+}
 // A step cut in two where the reader acts in the middle of it: the paragraphs
 // before the one that starts so, and those from it on.
 function cut(paragraphs, starts) {
@@ -91,13 +107,13 @@ function cut(paragraphs, starts) {
 }
 
 // Each screen's story, in the book's words.
-function stories(r) {
+function stories(r, rules) {
   const at = n => story(textOf(r, String(n)));
   const [fall, up] = cut(at(6), 'The gutter lets go.'), [elf, ask] = cut(at(7), '"Who sent the letter?"');
   const [run, gap] = cut(story(r.lead), 'So now you\'re on a roof.'), [letter, bearer] = cut(at(5), 'You are the bearer.');
   return {
     'rooftop': run, 'rooftop-gap': gap, 'rooftop-1': at(1), 'rooftop-2': at(2), 'rooftop-5': letter, 'rooftop-2-read': [/^.*?\./.exec(bearer[0])[0]],
-    'rooftop-3': at(3), 'rooftop-3-across': at(3), 'rooftop-3-ambush': at(3), 'rooftop-4': at(4),
+    'rooftop-3': at(3), 'rooftop-3-across': [fallsShort(r, rules)[1], ...at(3)], 'rooftop-3-ambush': at(3), 'rooftop-4': at(4),
     // The last sentence of the fall is where to go next, not the story.
     'rooftop-6': fall, 'rooftop-6-up': up.map(p => p.replace(/ Go to \*\*7\.\*\*$/, '')), 'rooftop-7': elf, 'rooftop-7-ask': ask,
     'rooftop-next': story(r.after.text),
@@ -118,7 +134,7 @@ function check(at, r, words, rules) {
 <p class="roof-said" aria-live="polite"></p>
 <div class="roof-after" aria-live="polite"></div>
 ${turn('made', outcome(text, `${need} or more`), own.made)}
-${turn('missed', outcome(text, `${need - 1} or less`), own.missed)}`;
+${turn('missed', at === LEAP ? fallsShort(r, rules)[0] : outcome(text, `${need - 1} or less`), own.missed)}`;
 }
 function fight(r, words) {
   const text = textOf(r, '3');
@@ -142,15 +158,16 @@ function friend({ name, text }) {
 // to it, and its door for someone who has been before stands under the first
 // choice here too.
 export function rooftop(r, book, reading) {
-  const words = rooftopWords(), { rules, errors } = rooftopRules(r), told = stories(r);
+  const words = rooftopWords(), { rules, errors } = rooftopRules(r);
   if (errors.length) throw new Error(`the rooftop's numbers: ${errors.join('; ')}`);
+  const told = stories(r, rules);
   const screen = (at, scene) => {
     const own = words.screens[at] ?? {}, n = stepOf(at);
     const title = own.title ?? (n ? r.steps.find(s => String(s.n) === n).title : at === 'rooftop' ? r.title : r.after.title);
     const said = own.line ? [`${told[at].join(' ')} ${own.line}`] : told[at];
     const onward = own.onward && reading ? `<a class="roof-choice is-onward" href="#reading">${inline(own.onward)}</a>\n` : '';
     const known = at === 'rooftop' && reading ? `\n<p class="roof-else"><a href="#builder">${inline(reading.doors.know)}</a></p>` : '';
-    return `<section class="roof-screen" data-at="${at}" data-scene="${scene}"${at === LEAP ? ' data-leap' : ''} aria-labelledby="${at}-title"${at === 'rooftop' ? '' : ' hidden'}>
+    return `<section class="roof-screen" data-at="${at}" data-scene="${scene}"${at === LEAP ? ` data-leap="${SHORT}"` : ''} aria-labelledby="${at}-title"${at === 'rooftop' ? '' : ' hidden'}>
 <h2 id="${at}-title" tabindex="-1">${inline(title)}</h2>
 ${paragraphs(said)}
 ${isFight(at) ? fight(r, words) : own.rule ? check(at, r, words, rules) : at === 'rooftop-next' ? `${r.cast.map(friend).join('\n')}\n${choices(own.choices)}\n${book}` : `${onward}${choices(own.choices)}${known}`}

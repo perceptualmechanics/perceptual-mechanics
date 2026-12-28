@@ -10,8 +10,8 @@ import { SCREENS, choicesOf, isFight, rooftopRules, rooftopWords, stepOf } from 
 
 // The values each line is given to fill it.
 const ROLL = ['n', 'add', 'total'], GIVEN = {
-  rolled: [...ROLL, 'need'], rule: ['add', 'need'], you: ['hp'], him: ['hp'], first: ['you', 'him'], youFirst: ['you', 'him'], himFirst: ['you', 'him'],
-  yourTurn: ['add', 'need'], hisTurn: ['add', 'need'], youHit: [...ROLL, 'harm'], youMiss: ROLL, heHits: [...ROLL, 'harm'], heMisses: ROLL,
+  checkMade: [...ROLL, 'need'], checkMissed: [...ROLL, 'need'], checkBest: ['n'], checkWorst: ['n'], youBest: ['n'], youWorst: ['n'], heBest: ['n'], heWorst: ['n'], rule: ['add', 'need'], you: ['hp'], him: ['hp'], first: ['you', 'him'], youFirst: ['you', 'him'], himFirst: ['you', 'him'],
+  yourTurn: ['add', 'need'], hisTurn: ['add', 'need'], youHits: [...ROLL, 'harm'], youMisses: ROLL, heHits: [...ROLL, 'harm'], heMisses: ROLL,
 };
 
 function* lines(o, name = '') {
