@@ -4728,3 +4728,11 @@ In Chrome and Firefox it holds 60 fps turning, zoomed, with a road held and a re
 - **The Natural Philosopher** gets Second Causes and Duck! at 9th and Two Birds at 13th. Explosion, Eureka! and The System of the World each do one thing more, and from 9th a Navigator reads the currents without a Reaction.
 - **The Mhizha** gets Concord at 9th, which sends a touch spell down the barrel, Corposant at 11th and Discord at 13th, the one thing that stops a Mutapan device.
 - **The sheets:** six here have the new features. The 26 of Counsellors with Think for Two now say that "Now" can be a cantrip.
+
+### 7.22.2 — Euphonia 0.6.4
+
+**Euphonia 0.6.4 (release-2026-12-28b).** A small one, mostly on the sheets.
+- **Six sheets here have new rounds,** worked out turn by turn: the Ottoman court astrologer, Sarongelug, Ammakka, Simbarashe Moyo, the Chemist and Tonderai Shumba. Three of the six run over two rounds, because what the Natural Philosopher sets off in the first leaves something for the second.
+- **Discord, copper shot and The Arc Remembers** use the Mhizha's own save DC, not the one the Tuned Arc Gun gives their spells. For Moyo that's 19, where his sheet had said 22.
+- **Every sheet names the book a thing comes from,** *The Player's Book* or *The Classes*, where some had named a file of ours that nobody else has.
+- **In the books:** the Children of the Emerald Tablet stand with the crowns and the churches in *The World*, and *The DM's Book* has a page on what class the king is, which is under Notable People here too.

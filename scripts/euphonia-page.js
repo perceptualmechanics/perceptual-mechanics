@@ -338,10 +338,11 @@ ${body}
   const regional = regions.map(r => groupOf(slug(r.name), r.name, `<ul class="catalog people-list">
 ${people.directory.filter(p => p.region === r.name).map(p => `<li class="person" data-name="${esc(p.name)}"><span class="t">${personName(p.name, p.at)}</span><span class="e"><a href="#${esc(p.anchor)}">${esc(p.place)}</a>${sheet(p.name) ? ` · ${sheet(p.name)}` : ''}</span><p>${inline(p.line)}</p></li>`).join('\n')}
 </ul>`));
-  // Notable People, as the book has it: its paragraphs of guidance and its
-  // index of the full entries, each pointing to its place. It's guidance,
-  // not a group of people, so the finding hides it rather than counting it.
-  const notable = people.notable.blocks.map(b => (b.kind === 'paragraph' ? `<p>${inline(b.text)}</p>` : `<ul>${b.items.map(i => `<li>${inline(i)}</li>`).join('')}</ul>`)).join('\n');
+  // Notable People, as the book has it: its paragraphs of guidance, a sidebar
+  // among them, and its index of the full entries, each pointing to its place.
+  // It's guidance, not a group of people, so the finding hides it rather than
+  // counting it.
+  const notable = people.notable.blocks.map(b => (b.kind === 'paragraph' ? blocks(b.text) : `<ul>${b.items.map(i => `<li>${inline(i)}</li>`).join('')}</ul>`)).join('\n');
   return `<section class="map-panel-page map-panel-people" data-page="people" data-title="People" hidden>
 <div class="people-find" hidden>
 <label>Region <select class="people-in"><option value="">Everyone</option>${regions.map(r => `<option value="${slug(r.name)}">${esc(r.name)}</option>`).join('')}</select></label>

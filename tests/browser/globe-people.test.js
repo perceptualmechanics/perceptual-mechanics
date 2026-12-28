@@ -8,6 +8,7 @@ import { data, THEMES } from './rules.js';
 import { slug } from '../../src/euphonia/euphonia.places.js';
 
 const people = data('people').data.directory;          // everyone, each with a region and a place
+const sidebars = data('people').data.notable.blocks.filter(b => b.text?.startsWith('>')); // Notable People's boxes
 const secrets = data('people').data.regions.flatMap(r => r.secret.map(p => ({ ...p, region: r.region }))); // the people only the DM meets
 const regions = data('regions').data;                    // the nine chapters, each with sections and its realms' folds
 const FOLDS = regions.flatMap(r => r.folds).length;      // every realm's fold in the book
@@ -50,6 +51,15 @@ describe.each([['phone', PHONE], ['desktop', DESKTOP]])('the Globe\'s panel on a
         return { people: li.length, linked: li.filter(l => l.querySelector('a[href^="#place-"]')).length, groups: pg.querySelectorAll('.people-group').length, notable: !!pg.querySelector('.people-notes#notable-people p') };
       });
       expect(got).toEqual({ people: people.length, linked: people.length, groups: regions.length, notable: true });
+    });
+
+    // Set as a plain paragraph, a sidebar prints its markdown's own marks.
+    test('a sidebar in the panels is set as one, with no quote mark left in the text', async () => {
+      const got = await page.evaluate(() => ({
+        sidebars: document.querySelectorAll('.people-notes blockquote').length,
+        marks: [...document.querySelectorAll('.map-panel-page p')].map(p => p.textContent.trim()).filter(t => t.startsWith('>')).map(t => t.slice(0, 40)),
+      }));
+      expect(got).toEqual({ sidebars: sidebars.length, marks: [] });
     });
 
     test('Notable People isn\'t a filter; it shows with everyone and hides when narrowed to a region', async () => {

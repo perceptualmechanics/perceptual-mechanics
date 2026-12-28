@@ -1,9 +1,9 @@
 {
  "provenance": {
   "source": "Euphonia.md",
-  "sha256": "c13876c73578c88d794b0e01197bc74375b2d9d8bcd303f50fabd7da467bd78b",
-  "tag": "release-2026-12-28",
-  "commit": "d746f23128d52333f57f4849a8f12754f1409919",
+  "sha256": "728bdd56678454ec7535f8660a1dcd2819da031f32f5e6e010bfd3a43fb18e28",
+  "tag": "release-2026-12-28b",
+  "commit": "c94df3161c58dc06833bae6469f79351fb3cb262",
   "exporter": "class-kit/site_export.py",
   "exporter_version": 52,
   "rules": {
@@ -5381,6 +5381,10 @@
     {
      "kind": "paragraph",
      "text": "He can be moved, once. The story goes that a Gascon officer who had lost an arm in his service asked him for a pension and was told *Je verrai*. If he had said that to his general, the officer answered, he would still have the arm. He got the pension on the spot. A party that wants something from the king should be right, be brief and have paid for it already."
+    },
+    {
+     "kind": "paragraph",
+     "text": "> **What Class Is the King?**\n>\n> That's for you to decide, and you may never have to. But somebody at the table will ask, and the answer tells you what sort of court you're running.\n>\n> **He used to be a Fighter.** For most of Europe's history a king was meant to be the best-armed man in his own army. Gustavus Adolphus of Sweden was still leading the charge in 1632, and he died of it at Lützen. Some thrones are still won that way: Aurangzeb took his on a battlefield.\n>\n> **He's turning into a Courtier.** Louis XIV goes to his wars to be seen at them. Fifteen years ago the greatest nobles in France had armies of their own and used them against his ministers. Now they compete to hand him his shirt. A Courtier's power is the attention of a room, and nobody living has a bigger room. Other kings have noticed. The old soldiers hate it. They'll tell you that a man fights with his arm and not with his manners, and they've started losing to people with very good manners.\n>\n> **He might be anything else.** A king could be a Cleric whose prayers are answered, a Counsellor who opens the post himself or a tired man of no class at all in a very good coat.\n>\n> **Whatever you choose, know why nobody has charmed him.** A great enough Courtier can't be charmed (*The Classes*, Courtier, Level 15: Unshaken). Any other king needs somebody to cast *Mind Blank* on him every morning, and it shuts out the one who cast it along with everyone else. The best diviner in the kingdom is left reading the king's face, like the rest of the court. And if your king has neither, somebody may have got to him already."
     },
     {
      "kind": "paragraph",
