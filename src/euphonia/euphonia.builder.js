@@ -38,7 +38,7 @@ const rowTable = (species, row) => Object.entries(species.tables ?? {}).find(([,
 function rebuild(container, ...children) {
   const key = container.contains(document.activeElement) ? document.activeElement.dataset.key : null;
   container.replaceChildren(...present(children));
-  if (key) container.querySelector(`[data-key="${CSS.escape(key)}"]`)?.focus();
+  if (key) container.querySelector(`[data-key="${CSS.escape(key)}"]`)?.focus({ preventScroll: true });
 }
 
 // A person from the People page (?person=<id>): their level 3 build from the
@@ -191,7 +191,20 @@ export async function initBuilder(panel) {
   );
 
   // ---------- reading the controls into the state
-  const set = (mutate) => { mutate(state); edited = true; update(); };
+  const set = (mutate) => { mutate(state); edited = true; inPlace(worked, update); };
+  // What the player works in stays where it is on the screen while a group
+  // folds or the form is redrawn above it: the control itself, or the one
+  // rebuilt in its stead, or, when it's gone, its chapter.
+  let worked = null;
+  for (const type of ['pointerdown', 'keydown', 'click', 'change']) form.addEventListener(type, e => { worked = e.target; }, true);
+  function inPlace(el, act) {
+    const key = (el?.closest('label')?.control ?? el?.closest('[data-key]'))?.dataset.key, section = el?.closest('.b-section');
+    const tops = () => [el, key && form.querySelector(`[data-key="${CSS.escape(key)}"]`), section].map(x => (x?.getClientRects().length ? x.getBoundingClientRect().top : null));
+    const before = tops();
+    act();
+    const after = tops(), kept = before.findIndex((top, i) => top !== null && after[i] !== null);
+    if (kept >= 0) scrollBy({ top: after[kept] - before[kept], behavior: 'instant' });
+  }
   // What's left to choose reads as a note until the player works in its
   // section, on a new character or one brought back. Capturing, so the mark
   // is down before the render.
@@ -377,7 +390,7 @@ export async function initBuilder(panel) {
   const MENU_FROM = 12, opened = new Set(), pressedAway = new Map();
   let pressedOutside = [];
   document.addEventListener('pointerdown', e => { pressedOutside = [...pressedAway].filter(([g]) => !g.contains(e.target)).map(([, fold]) => fold); });
-  document.addEventListener('click', e => { if (e.detail) for (const fold of pressedOutside) fold(); pressedOutside = []; });
+  document.addEventListener('click', e => { if (e.detail) inPlace(e.target, () => { for (const fold of pressedOutside) fold(); }); pressedOutside = []; });
   // A Gaming Set under its kind, as the book's Games of 1668 lists them: the
   // kind first, then the names it also goes by, each with its people; the
   // core rules' own names beneath the kind the book makes of them.
@@ -429,7 +442,7 @@ export async function initBuilder(panel) {
       capped([...controls.querySelectorAll('input')], count);
     }
     const body = h('div', { class: 'b-choice-body', id: `choice-${idFor(dataKey)}`, hidden: !shown }, controls);
-    const folded = h('p', { class: 'b-picked', hidden: shown }, `${chosen.length ? listed(chosen.map(label)) : 'None'}. `, changeButton(dataKey, body, legend, () => unfold()));
+    const folded = h('p', { class: 'b-picked', hidden: shown }, `${chosen.length ? listed(chosen.map(label)) : 'None'}. `, changeButton(dataKey, body, legend, e => unfold(e)));
     const group = h('fieldset', { class: shown ? 'b-skills' : 'b-skills is-folded', 'aria-describedby': idFor(`${field}:${key}`) }, h('legend', {}, legend), folded, body, problemSlot(`${field}:${key}`));
     const unfold = folding(key, done, group, body, folded);
     return group;
@@ -445,13 +458,15 @@ export async function initBuilder(panel) {
     const fold = () => { opened.delete(key); body.hidden = true; folded.hidden = false; group.classList.add('is-folded'); };
     group.addEventListener('focusout', e => {
       const to = e.relatedTarget;
-      if (to && !group.contains(to) && !to.contains(group) && done && !body.hidden) fold();
+      if (to && !group.contains(to) && !to.contains(group) && done && !body.hidden) inPlace(to, fold);
     });
     for (const g of pressedAway.keys()) if (!g.isConnected) pressedAway.delete(g);
     pressedAway.set(group, () => { if (done && !body.hidden && group.isConnected) fold(); });
-    return () => {
+    // Opened from the keyboard, it scrolls to the choice the focus lands on; a
+    // press (detail counts its clicks) opens it where it is.
+    return e => {
       opened.add(key); folded.hidden = true; body.hidden = false; group.classList.remove('is-folded');
-      (body.querySelector('input[type=radio]:checked') ?? body.querySelector('input, select'))?.focus();
+      (body.querySelector('input[type=radio]:checked') ?? body.querySelector('input, select'))?.focus({ preventScroll: e.detail > 0 });
     };
   }
   const changeButton = (dataKey, body, legend, onclick) => h('button', { type: 'button', class: 'b-link', 'data-key': `${dataKey}-change`, 'aria-expanded': 'false', 'aria-controls': body.id, onclick },
@@ -482,7 +497,7 @@ export async function initBuilder(panel) {
         }))];
     }));
     const picked = groups.flatMap(([, list]) => list).find(x => x.name === chosen);
-    const folded = h('div', { class: 'b-deck-chosen', hidden: shown }, picked ? h('div', { class: 'b-card is-chosen' }, face(picked, card(picked), `card-${token(key)}-chosen`)) : null, changeButton(key, body, legend, () => unfold()));
+    const folded = h('div', { class: 'b-deck-chosen', hidden: shown }, picked ? h('div', { class: 'b-card is-chosen' }, face(picked, card(picked), `card-${token(key)}-chosen`)) : null, changeButton(key, body, legend, e => unfold(e)));
     const group = h('fieldset', { class: shown ? 'b-deck' : 'b-deck is-folded' }, h('legend', {}, legend), folded, body);
     const unfold = folding(key, done, group, body, folded);
     return group;

@@ -196,6 +196,27 @@ test('the bar is a phone\'s alone, says nothing of its icons, and goes while a k
 describe.each([['phone', PHONE], ['desktop', DESKTOP]])('the welcome page on a %s', (_, size) => {
   const welcome = data('welcome').data;
 
+  test('a press in the page keeps your place: its fold, and its text', async () => {
+    const { page, errors, close } = await open('/euphonia/#welcome', size);
+    try {
+      await page.waitForSelector('section[data-page=welcome]:not([hidden])');
+      await page.waitForFunction(() => document.activeElement.matches('.map-panel-title'));
+      const place = () => page.$eval('.map-panel', p => p.scrollTop);
+      for (const selector of ['.welcome-more summary', '.welcome-more p']) {
+        const target = await page.$(selector);
+        await target.evaluate(el => { const p = el.closest('.map-panel'); p.scrollTop += el.getBoundingClientRect().top - p.getBoundingClientRect().top - p.clientHeight / 3; });
+        const before = await place();
+        expect(before).toBeGreaterThan(0);
+        const { x, y } = await target.boundingBox();
+        await page.mouse.click(x + 20, y + 10);
+        await page.evaluate(() => new Promise(done => requestAnimationFrame(() => requestAnimationFrame(done))));
+        expect(await place()).toBe(before);
+      }
+      expect(await page.$eval('.welcome-more', d => d.open)).toBe(true);
+      expect(errors).toEqual([]);
+    } finally { await close(); }
+  });
+
   test('"More about Euphonia" holds the whole welcome, and the colophon points to it', async () => {
     const { page, errors, close } = await open('/euphonia/#welcome', size);
     try {

@@ -4767,3 +4767,9 @@ In Chrome and Firefox it holds 60 fps turning, zoomed, with a road held and a re
 - **It was the only step that did it.** The build takes all 75 subclasses at level 20 with every choice made, unmakes each of the 1,849 choices in turn, and fails if the builder doesn't ask for it. The old engine let 22 go by, every one a spell.
 
 **The sheet's small print is a whole sentence again:** "Adapted in 9 passages."
+
+### 7.23.3 — A click keeps your place
+
+**Welcome to Euphonia stays where you were reading.** Any click in it, on "More about Euphonia" or on plain text, had sent it back to the top: it took the page you were on for a link to that page. Play tonight had the same fault.
+
+**The builder holds still under the pointer.** Pressing something folds an open picker above it, and the page had moved by the picker's height, up to 2,156 px on a phone. What you press stays put now, and "Change" opens the cards where you pressed it. From the keyboard it still scrolls to the choice the focus lands on.

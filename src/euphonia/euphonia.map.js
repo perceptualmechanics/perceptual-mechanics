@@ -508,7 +508,8 @@ export async function initMap(stage) {
   // The front door's ways in: another page of the book, or out of the panel to
   // the globe, or by its link to the builder, whose tab then has the focus.
   for (const door of panel.querySelectorAll('.map-panel-welcome, .map-panel-tonight')) door.addEventListener('click', e => {
-    const b = e.target.closest('[data-page], [data-leave]');
+    // A button's page, not the page itself, which has a name of its own.
+    const b = e.target.closest('button[data-page], [data-leave]');
     if (!b) return;
     if (b.dataset.page) { showPage(b.dataset.page); panelTitle.focus(); return; }
     opener = b.dataset.leave ? document.getElementById(b.dataset.leave) : cell;

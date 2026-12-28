@@ -158,6 +158,33 @@ describe.each([['phone', PHONE], ['desktop', DESKTOP]])('the builder\'s flow on 
     test('no script errors', () => expect(errors).toEqual([]));
   });
 
+  describe('keeping your place', () => {
+    // The class cards opened, then something pressed far below them: they
+    // fold, and what was pressed stays under the pointer.
+    const revelator = { species: 'Human', size: 'Medium', background: 'Soldier', classes: [{ class: 'Revelator', level: 15, subclass: 'The Forge' }] };
+    test.each([['another choice\'s Change', '[data-key="species-change"]', '.b-section:has([data-key="species-change"])'],
+      ['a skill', 'label:has([data-key^="skills-Revelator-"]:not(:disabled))', null],
+      ['a fold of spells', '[data-key="Revelator-0"] > summary', null]])('%s stays where it was pressed', async (_, selector, stays) => {
+      const { page, errors, close } = await open(link(revelator), size);
+      try {
+        await page.waitForSelector('[data-key="class-0-change"]');
+        await page.click('[data-key="class-0-change"]');
+        const height = await page.$eval('#deck-class-0', d => d.offsetHeight);
+        expect(height).toBeGreaterThan(200);
+        const spot = await page.$eval(selector, (el, stays) => {
+          el.scrollIntoView({ block: 'center' });
+          const r = el.getBoundingClientRect();
+          return { x: r.x + r.width / 2, y: r.y + r.height / 2, top: (stays ? document.querySelector(stays) : el).getBoundingClientRect().top };
+        }, stays);
+        await page.mouse.click(spot.x, spot.y);
+        await page.evaluate(() => new Promise(done => requestAnimationFrame(() => requestAnimationFrame(done))));
+        expect(await page.$eval('#deck-class-0', d => d.hidden)).toBe(true);
+        expect(Math.abs(await page.$eval(stays ?? selector, el => el.getBoundingClientRect().top) - spot.top)).toBeLessThan(2);
+        expect(errors).toEqual([]);
+      } finally { await close(); }
+    });
+  });
+
   describe('spells left to choose', () => {
     // The list of chapters had called Spells done with none chosen. A level
     // 15 Revelator with no spells, one short, and with every one.
