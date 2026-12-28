@@ -30,7 +30,8 @@ function everyPath(here = 'rooftop') {
 // Run in the page: takes every path, then Back along it, and says which moves
 // had him over the canal in a scene that isn't the elf's, and how many times he
 // was seen to jump it. The page's pauses are cut short; his moves are not, but
-// stepped through a frame at a time.
+// stepped through a frame at a time as each scene is set, with nothing
+// drawn: the deploy's machine draws in software, too slowly to wait on.
 async function walk({ paths, roofs: [ends, begins], here }) {
   const picture = document.querySelector('.roof-picture'), him = picture.querySelector('.roof-him'), $ = sel => document.querySelector(`${here} ${sel}`);
   const later = setTimeout;
@@ -48,14 +49,15 @@ async function walk({ paths, roofs: [ends, begins], here }) {
     if (scene === 'elf') jumps += seen.includes(true); else if (overCanal() || seen.includes(true)) over.push(`${last} to ${scene}`);
     last = scene;
   };
+  look();
+  new MutationObserver(look).observe(picture, { attributeFilter: ['data-scene'] });
   const until = async ready => {
     for (let n = 0; !ready(); n++) {
-      if (n > 300) throw new Error(`${location.hash}: nothing came of it`);
-      await new Promise(done => requestAnimationFrame(done));
-      look();
+      if (n > 2000) throw new Error(`${location.hash}: nothing came of it`);
+      await new Promise(done => later(done, 0));
     }
   };
-  const arrive = async at => { await until(() => document.querySelector(here).dataset.at === at); look(); };
+  const arrive = at => until(() => document.querySelector(here).dataset.at === at);
   for (const path of paths) {
     for (const { end, next } of path) {
       const choice = () => $(`a[href="#${next}"]`), ready = () => $('.roof-die').getAttribute('aria-disabled') === 'false';
@@ -66,7 +68,6 @@ async function walk({ paths, roofs: [ends, begins], here }) {
         const hers = $('.roof-rule').textContent.startsWith('Your turn');
         Math.random = () => (end === 'missed' || (end === 'lost' && hers) ? 0.01 : 0.99);
         $('.roof-die').click();
-        look();
         await until(() => come() || ready());
       }
       choice().click();
