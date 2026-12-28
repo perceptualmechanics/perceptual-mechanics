@@ -65,6 +65,9 @@ const NAME_S = 0.2;
 // CSS pixels, how many samples it shows at once, and the loudness it's scaled
 // by at least, so a fading wave shrinks to its point.
 const WAVE_REM = 4 * GLOW_REM, WAVE_LINE = 1.3, WAVE_SAMPLES = 2048, WAVE_LOUD = 0.05, WAVE_SILENT = 0.004;
+// The name of the realm sounding stands on its own wave, so it has a halo of
+// the ground about it, as far as the globe's names have theirs, in CSS pixels.
+const HALO = 3;
 const smooth = t => t * t * (3 - 2 * t), clamp01 = t => Math.max(0, Math.min(1, t));
 // How long a turned globe stands still before the map draws it at full
 // resolution again (euphonia.map.js).
@@ -372,6 +375,11 @@ export function createPlenum(canvas, fore, under, { wheel, found, colors, top, o
         c.lineWidth = 0.6 * dpr; c.globalAlpha /= 2;
         c.beginPath(); c.moveTo(ax, ay); c.lineTo(ex, ey); c.stroke();
         c.globalAlpha *= 2;
+      }
+      if (n.kind === 'realm' && n.at === wave?.realm) {
+        c.strokeStyle = colors.ground; c.lineWidth = 2 * HALO * dpr; c.lineJoin = 'round';
+        c.strokeText(n.text, l, y);
+        c.lineJoin = 'miter';
       }
       c.fillText(n.text, l, y);
     }

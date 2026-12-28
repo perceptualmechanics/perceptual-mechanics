@@ -4752,3 +4752,11 @@ In Chrome and Firefox it holds 60 fps turning, zoomed, with a road held and a re
 **Each realm of the Plenum sounds more like itself.** By loudness over time in six bands of pitch, the closest old pair were 0.999 alike, and 15 pairs were over 0.975. Now none is. They take longer to work out, 0.85 s for the slowest in Safari's engine where it was 0.24, so it's done ahead, while the page is idle. That's the iPhone simulator's time, not a phone's.
 
 **For the DM is off the globe.** Each region's chapter had ended with it, folded under a warning to players. It stays in *The World*, and a test fails if a line of it, or a person met only there, turns up on the page.
+
+### 7.23.1 — Euphonia 0.6.6
+
+**Euphonia 0.6.6 (release-2026-12-28d).** No rules changed; two pages of *The World* did.
+- **Every power is in the contents:** all 40 in Powers and Factions, from the Children of the Emerald Tablet to the Condolers, with their pages. They're in the PDF's bookmarks too, and each name on the page is a link.
+- **The Americas open on the burst channel,** below the Inca high country. The Chocó picture stays in the Reading.
+
+**A realm's name reads over its own wave.** In the Plenum the wave had run through the letters of the House of Song and Chaos; the realm sounding has a halo about its name now, as the globe's names do.

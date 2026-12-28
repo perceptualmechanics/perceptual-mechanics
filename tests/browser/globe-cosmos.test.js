@@ -93,6 +93,21 @@ describe('the roads and realms', () => {
     await page.waitForFunction(n => window.heard.started === n + 1, {}, before);
     expect(await said(page)).toBe('The Nine Circles. Nine sides. The wave goes around nine times before it gets home.');
   });
+  test('the realm sounding has a halo of the ground about its name, over its wave, and no other name does', { timeout: 60_000 }, async () => {
+    await page.evaluate(() => {
+      window.haloed = {};
+      const own = CanvasRenderingContext2D.prototype.strokeText;
+      CanvasRenderingContext2D.prototype.strokeText = function (text, ...a) { window.haloed[text] = this.strokeStyle; return own.call(this, text, ...a); };
+    });
+    await press(page, '.map-realms', 'The House of Song');
+    await page.waitForFunction(() => window.haloed['The House of Song']);
+    const got = await page.evaluate(() => {
+      const c = document.createElement('canvas').getContext('2d');
+      c.fillStyle = getComputedStyle(document.querySelector('.map-stage')).getPropertyValue('--ground').trim();
+      return { haloed: window.haloed, ground: c.fillStyle };
+    });
+    expect(got.haloed).toEqual({ 'The House of Song': got.ground });
+  });
   test('the surface is drawn by the GPU on both sides of the world, and in 2D when the graphics are lost', { timeout: 60_000 }, async () => {
     // The layers whose contexts are WebGL and hold only the surface: the one
     // right under the Plenum's canvas, and the one over the pointer's.
