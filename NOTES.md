@@ -4721,3 +4721,10 @@ The globe still draws at 60 fps, turning by itself, dragged, and with a page ope
 - **`scripts/phone-frames.mjs` times a real phone** against the built site.
 
 In Chrome and Firefox it holds 60 fps turning, zoomed, with a road held and a realm sounding: a median of 16.7 ms or less and a p95 of 17.0 or less, at 1440x900 at 2x and 390x844 at 3x.
+
+### 7.22.1 — Euphonia 0.6.3
+
+**Euphonia 0.6.3 (release-2026-12-28).** Six new features for two classes, from 9th level on, all in the builder.
+- **The Natural Philosopher** gets Second Causes and Duck! at 9th and Two Birds at 13th. Explosion, Eureka! and The System of the World each do one thing more, and from 9th a Navigator reads the currents without a Reaction.
+- **The Mhizha** gets Concord at 9th, which sends a touch spell down the barrel, Corposant at 11th and Discord at 13th, the one thing that stops a Mutapan device.
+- **The sheets:** six here have the new features. The 26 of Counsellors with Think for Two now say that "Now" can be a cantrip.
