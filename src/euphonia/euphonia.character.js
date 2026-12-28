@@ -1342,7 +1342,13 @@ export function character(book, state) {
     if (c.length > cantrips) fail(`spells:${key}`, `${label} knows ${cantrips} cantrip${cantrips === 1 ? '' : 's'} of its choice; ${c.length} are chosen.`);
     if (p.length > prepared) fail(`spells:${key}`, `${label} ${verb === 'known' ? 'knows' : 'prepares'} ${prepared} spell${prepared === 1 ? '' : 's'}; ${p.length} are chosen.`);
     if (p.some(sp => sp.level > highest)) fail(`spells:${key}`, `${label}'s spells go up to level ${highest}.`);
-    spellChoices.push({ key, label, list: list.filter(sp => sp.level <= highest && !given.includes(sp.name) && !always.some(a => a.name === sp.name)), cantrips: mixed ? 0 : cantrips, prepared, mixed, highest, verb, given: given.map(n => allSpells.find(sp => sp.name === n) ?? { name: n, level: 0 }), always, chosen: got });
+    const open = list.filter(sp => sp.level <= highest && !given.includes(sp.name) && !always.some(a => a.name === sp.name));
+    // How many are asked for: never more than the list has left to give.
+    const asked = mixed ? [[p, prepared, open, 'cantrip or spell', 'cantrips or spells']]
+      : [[c, cantrips, open.filter(sp => sp.level === 0), 'cantrip', 'cantrips'], [p, prepared, open.filter(sp => sp.level > 0), 'spell', 'spells']];
+    const short = asked.filter(([got, count, from]) => got.length < Math.min(count, from.length));
+    if (short.length) fail(`spells:${key}`, `Choose ${listed(short.map(([, count,, one, many]) => `${count} ${count === 1 ? one : many}`))} for ${label}.`);
+    spellChoices.push({ key, label, list: open, cantrips: mixed ? 0 : cantrips, prepared, mixed, highest, verb, given: given.map(n => allSpells.find(sp => sp.name === n) ?? { name: n, level: 0 }), always, chosen: got });
   };
   // Spells a class's features grant by name, as they word it: always
   // prepared ("You always have the Divine Smite spell prepared", "You always

@@ -1014,9 +1014,9 @@ export async function initBuilder(panel) {
   // any names its renames rule changed, each once, and how many passages
   // besides (the creature type the setting calls Fae).
   const renames = srd.adapted.changes.filter(c => c.path.endsWith('/name'));
-  const renamed = [...new Set(renames.map(c => c.to))];
-  const passages = srd.adapted.changes.length - renames.length;
-  const adaptedNote = srd.adapted.changes.length ? `Adapted to the setting's names${renamed.length ? `: ${renamed.join(', ')}` : ''}${passages ? `, and ${passages} passage${passages === 1 ? '' : 's'}` : ''}.` : '';
+  const renamed = [...new Set(renames.map(c => c.to))], passages = srd.adapted.changes.length - renames.length;
+  const counted = `${passages} passage${passages === 1 ? '' : 's'}`;
+  const adaptedNote = renamed.length ? `Adapted to the setting's names: ${renamed.join(', ')}${passages ? `, and ${counted}` : ''}.` : passages ? `Adapted in ${counted}.` : '';
   const open = new Set();
   // What each part of the sheet said when last drawn, by its heading's id:
   // a part a choice changed is marked as the choice lands, and euphonia.css

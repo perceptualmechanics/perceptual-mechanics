@@ -4760,3 +4760,10 @@ In Chrome and Firefox it holds 60 fps turning, zoomed, with a road held and a re
 - **The Americas open on the burst channel,** below the Inca high country. The Chocó picture stays in the Reading.
 
 **A realm's name reads over its own wave.** In the Plenum the wave had run through the letters of the House of Song and Chaos; the realm sounding has a halo about its name now, as the globe's names do.
+
+### 7.23.2 — Spells isn't done until the spells are chosen
+
+**The builder asks for the spells left to choose.** Its list of steps had marked Spells done with none chosen: a level 15 Revelator read "0 of 12 prepared spells" and "done" together. It says "to do" now until every cantrip and spell is picked, for each class and feat that has them.
+- **It was the only step that did it.** The build takes all 75 subclasses at level 20 with every choice made, unmakes each of the 1,849 choices in turn, and fails if the builder doesn't ask for it. The old engine let 22 go by, every one a spell.
+
+**The sheet's small print is a whole sentence again:** "Adapted in 9 passages."

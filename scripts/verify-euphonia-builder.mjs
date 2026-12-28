@@ -29,19 +29,26 @@ export function verifyEuphoniaBuilder({ engine = defaultEngine, srd = read('srd'
   // one that doesn't name its languages takes as many distinct ones as it's
   // asked, and one that doesn't name a trait's or feat's spellcasting
   // ability takes the first, so other checks test only what they quote.
+  const unnamed = (got, state) => {
+    const fill = {};
+    if (!state.mastery && got.masteryChoices?.length) fill.mastery = Object.fromEntries(got.masteryChoices.map(c => [c.key, c.from.slice(0, c.count).map(w => w.name)]));
+    if (!state.languages && got.languageChoices?.length) { let n = 0; fill.languages = Object.fromEntries(got.languageChoices.map(c => [c.key, Array.from({ length: c.count }, () => `Tongue ${++n}`)])); }
+    if (!state.spellAbilities && got.abilityChoices?.length) fill.spellAbilities = Object.fromEntries(got.abilityChoices.map(c => [c.key, c.offered[0]]));
+    return fill;
+  };
   const run = (state, where) => {
     try {
-      const got = engine.character(book, state);
-      const fill = {};
-      if (!state.mastery && got.masteryChoices?.length) fill.mastery = Object.fromEntries(got.masteryChoices.map(c => [c.key, c.from.slice(0, c.count).map(w => w.name)]));
-      if (!state.languages && got.languageChoices?.length) { let n = 0; fill.languages = Object.fromEntries(got.languageChoices.map(c => [c.key, Array.from({ length: c.count }, () => `Tongue ${++n}`)])); }
-      if (!state.spellAbilities && got.abilityChoices?.length) fill.spellAbilities = Object.fromEntries(got.abilityChoices.map(c => [c.key, c.offered[0]]));
+      const got = engine.character(book, state), fill = unnamed(got, state);
       return Object.keys(fill).length ? engine.character(book, { ...state, ...fill }) : got;
     } catch (e) { fail(`${where}: ${e.message}`); return null; }
   };
+  // Every spell list's cantrips and spells, the first it offers.
+  const firstSpells = got => Object.fromEntries(got.spellChoices.map(c => [c.key, (c.mixed ? c.list.slice(0, c.prepared)
+    : [...c.list.filter(sp => sp.level === 0).slice(0, c.cantrips), ...c.list.filter(sp => sp.level > 0).slice(0, c.prepared)]).map(sp => sp.name)]));
   // The Fighting Style and Expertise a build leaves open, filled from what
   // the engine offers, distinct each time: what it asks for can be met.
   const complete = (state, where) => {
+    const spells = state.spells;
     for (let pass = 0; pass < 4; pass++) {
       const got = run(state, where);
       if (!got) return state;
@@ -53,7 +60,7 @@ export function verifyEuphoniaBuilder({ engine = defaultEngine, srd = read('srd'
       // The options a class's table counts: the first open ones it doesn't
       // already have, each counting as its first art the subclass leaves.
       state.options = Object.fromEntries(got.optionChoices.map(o => [o.class, o.open.filter(x => !o.given.some(g => g.name === x.name) && !x.requires?.length).slice(0, o.count).map(x => ({ name: x.name, art: x.arts.find(a => a !== o.forgone) }))]));
-      state.optionArts = Object.fromEntries(got.optionChoices.flatMap(o => o.given.map(g => [`${o.class} ${g.name}`, g.arts.find(a => a !== o.forgone)])));
+      state.optionArts = Object.fromEntries(got.optionChoices.flatMap(o => o.given.filter(g => g.arts.length > 1).map(g => [`${o.class} ${g.name}`, g.arts.find(a => a !== o.forgone)])));
       // A one-of choice, its first option; a Weapon Mastery, its first kinds;
       // an Origin feat a feature grants, the first that can be taken.
       state.picks = Object.fromEntries(got.pickChoices.map(c => [c.key, state.picks?.[c.key] ?? c.offered[0].name]));
@@ -73,18 +80,21 @@ export function verifyEuphoniaBuilder({ engine = defaultEngine, srd = read('srd'
       state.saves = Object.fromEntries(got.saveChoices.map(c => [c.key, c.offered[0]]));
       state.weapons = Object.fromEntries(got.weaponChoices.map(c => [c.key, c.from[0].name]));
       const revealed = new Set();
-      state.revelations = Object.fromEntries(got.revelationChoices.map(c => { const r = c.options.find(x => !revealed.has(x.name)); revealed.add(r.name); return [c.key, r.name]; }));
+      state.revelations = Object.fromEntries(got.revelationChoices.filter(c => !c.moot).map(c => { const r = c.options.find(x => !revealed.has(x.name)); revealed.add(r.name); return [c.key, r.name]; }));
       state.spellSets = Object.fromEntries(got.spellSetChoices.map(c => [c.key, c.sets[0].name]));
       // A spell picked at each level from sets (Attuned Energy): the first offered.
       state.swaps = Object.fromEntries(got.swapChoices.map(c => [c.key, state.swaps?.[c.key] ?? c.offered[0]]));
-      // A spellbook: its first level 1 spells, then the lowest others, to
-      // its count; a school's free picks, the first it offers. A class's
-      // cantrips, the first on its list (an invocation improves one).
+      // A spellbook: its first level 1 spells, then two of each level (what
+      // Signature Spells picks from), then the lowest others, to its count; a
+      // school's free picks, the first it offers. The spell lists are filled
+      // afresh each pass: a Wizard prepares from the book the last one wrote.
       state.spellbooks = Object.fromEntries(got.spellbooks.flatMap(b => {
-        const first = b.offered.filter(sp => sp.level === 1).slice(0, b.start), rest = b.offered.filter(sp => !first.includes(sp)).slice(0, b.free - first.length);
+        const first = b.offered.filter(sp => sp.level === 1).slice(0, b.start), others = b.offered.filter(sp => !first.includes(sp));
+        const each = others.filter(sp => others.filter(x => x.level === sp.level).indexOf(sp) < 2);
+        const rest = [...each, ...others.filter(sp => !each.includes(sp))].slice(0, b.free - first.length);
         return [[b.class, [...first, ...rest].map(sp => sp.name)], ...b.extra.map(x => [x.key, x.from.slice(0, x.count).map(sp => sp.name)])];
       }));
-      state.spells = { ...Object.fromEntries(got.spellcasting.map(sc => [sc.class, got.spellChoices.find(c => c.key === sc.class)?.list.filter(sp => sp.level === 0).slice(0, sc.cantrips).map(sp => sp.name) ?? []])), ...state.spells };
+      state.spells = { ...firstSpells(got), ...spells };
       state.cantripTargets = Object.fromEntries(got.cantripTargets.map(c => [c.key, c.from[0]]));
       // Wild Shape's forms, the first it allows; the first properties for
       // measures handed over set; a name for each named choice; the first
@@ -223,8 +233,8 @@ export function verifyEuphoniaBuilder({ engine = defaultEngine, srd = read('srd'
     });
   };
   const asks = text => sentencesOf(text).filter(x => CHOICE.test(x) && (!INPLAY.test(x) || STANDING.test(x)) && !/\b(?:can't|cannot|don't|doesn't|no longer) choose\b/.test(x));
-  const unread = [];
-  let units = 0;
+  const unread = [], silent = new Set();
+  let units = 0, unmade = 0;
   const cover = (c, got, f) => {
     units++;
     const left = asks(f.text), key = `${c.name} ${f.level} ${f.name}`;
@@ -244,6 +254,18 @@ export function verifyEuphoniaBuilder({ engine = defaultEngine, srd = read('srd'
       // Every choice made, nothing is left to ask: each subclass, not only
       // the SRD's own and each class's first, which are held above.
       if (got.problems.length) fail(`${c.name} (${sub.name}) at level 20, every choice made: ${got.problems.map(p => p.message).join(' ')}`);
+      // And each of them, unmade again, is asked for: the builder marks a
+      // chapter done once the engine asks nothing more of it. A language
+      // given leaves nothing to unmake, and an optional rule is the player's
+      // to leave out.
+      const whole = { ...done, ...unnamed(engine.character(book, done), done) };
+      if (engine.character(book, whole).problems.length) fail(`${c.name} (${sub.name}): a choice is open before any is unmade`);
+      for (const [kind, made] of Object.entries(whole)) if (made && typeof made === 'object' && !Array.isArray(made) && kind !== 'optional') for (const key of Object.keys(made)) {
+        if (made[key]?.length === 0) continue;
+        const { [key]: _, ...rest } = made;
+        unmade++;
+        if (!engine.character(book, { ...whole, [kind]: rest }).problems.length) silent.add(`${kind}: ${key}`);
+      }
       for (const f of got.features.filter(x => x.class === c.name && (!x.subclass || x.subclass === sub.name) && !x.option && !x.kind && (x.subclass || sub === c.subclasses[0]))) cover(c, got, { ...f, subclass: f.subclass });
       // Each option alone, the first subclass's character taking it.
       if (sub !== c.subclasses[0]) continue;
@@ -254,6 +276,7 @@ export function verifyEuphoniaBuilder({ engine = defaultEngine, srd = read('srd'
       }
     }
   }
+  if (silent.size) fail(`${silent.size} choice(s) can be left unmade and the builder doesn't ask:\n    ${[...silent].join('\n    ')}`);
   if (unread.length) fail(`${unread.length} feature(s) ask a lasting choice the builder doesn't offer:\n    ${unread.join('\n    ')}`);
 
   // Every class, to level 20 alone, with its first subclass, its feats and
@@ -484,7 +507,9 @@ export function verifyEuphoniaBuilder({ engine = defaultEngine, srd = read('srd'
   // “can prepare five level 1 Ranger spells, and … six Sorcerer spells of
   // level 1 or 2 (as well as four Sorcerer cantrips)”.
   const list = (cls, level) => book.classNamed(cls).spellList.filter(sp => sp.level === level).map(sp => sp.name);
-  const spellProblems = (state, where) => run(state, where)?.problems.filter(p => p.field.startsWith('spells:')).map(p => p.message);
+  const spellProblems = (state, where) => run(state, where)?.problems.filter(p => p.field.startsWith('spells:'));
+  // Each of these is short of spells besides: that's asked on its own.
+  const besidesShort = problems => problems?.filter(p => !/^Choose \d/.test(p.message));
   const caster = spells => spellProblems(someone([{ class: 'Ranger', level: 4, subclass: 'Hunter' }, { class: 'Sorcerer', level: 3, subclass: 'Draconic Sorcery' }], { spells }), 'spells');
   const fits = caster({ Ranger: list('Ranger', 1).slice(0, 5), Sorcerer: [...list('Sorcerer', 0).slice(0, 4), ...list('Sorcerer', 1).slice(0, 3), ...list('Sorcerer', 2).slice(0, 3)] });
   const over = [
@@ -492,7 +517,7 @@ export function verifyEuphoniaBuilder({ engine = defaultEngine, srd = read('srd'
     caster({ Sorcerer: list('Sorcerer', 0).slice(0, 5) }), caster({ Sorcerer: list('Sorcerer', 3).slice(0, 1) }),
     caster({ Sorcerer: list('Wizard', 1).filter(n => !list('Sorcerer', 1).includes(n)).slice(0, 1) }),
   ];
-  if (fits?.length || !over.every(p => p?.length === 1)) fail(`the Ranger 4 / Sorcerer 3 example's spells aren't held to five, six and four: ${JSON.stringify([fits, over])}`);
+  if (fits?.length || !over.every(p => besidesShort(p)?.length === 1)) fail(`the Ranger 4 / Sorcerer 3 example's spells aren't held to five, six and four: ${JSON.stringify([fits, over])}`);
   // Magic Initiate: an Acolyte's from the Cleric list; again by Versatile,
   // a different list.
   const initiate = (versatile, spells) => spellProblems({ ...someone([{ class: 'Fighter', level: 1 }]), background: 'Acolyte', increases: { Intelligence: 1, Wisdom: 1, Charisma: 1 }, originFeats: { 'Human Versatile': 'Magic Initiate' }, featLists: { 'Versatile (Human)': versatile }, spells }, 'magic initiate');
@@ -503,7 +528,7 @@ export function verifyEuphoniaBuilder({ engine = defaultEngine, srd = read('srd'
     initiate('Wizard', { 'feat Acolyte': list('Cleric', 1).slice(0, 2) }),
     initiate('Wizard', { 'feat Acolyte': list('Cleric', 0).slice(0, 3) }),
   ];
-  if (clean?.length || !wrong.every(p => p?.length === 1)) fail(`Magic Initiate isn't held to its list, two cantrips, one level 1 spell, and a different list each time: ${JSON.stringify([clean, wrong])}`);
+  if (clean?.length || !wrong.every(p => besidesShort(p)?.length === 1)) fail(`Magic Initiate isn't held to its list, two cantrips, one level 1 spell, and a different list each time: ${JSON.stringify([clean, wrong])}`);
   // The setting's backgrounds: each builds a character clean once its
   // choices are made; Schooled's either-or skill and its "Cleric or Wizard,
   // your choice" are choices, and nothing else.
@@ -522,13 +547,17 @@ export function verifyEuphoniaBuilder({ engine = defaultEngine, srd = read('srd'
       picks.forEach(t => taken.add(t));
       return [c.key, picks];
     }));
-    const got = first && run({ ...asked, tools }, b.name);
+    const got = first && run({ ...asked, tools, spells: firstSpells(first) }, b.name);
     if (got?.problems.length) fail(`${b.name}: ${got.problems.map(p => p.message).join(' ')}`);
     else if (!got?.feats.some(f => f.from === b.name) || (initiate && !got.spellChoices.some(c => c.key === `feat ${b.name}`))) fail(`${b.name}: its feat doesn't come through`);
     else backgrounds++;
   }
-  const schooled = (list, skill) => run({ ...someone([{ class: 'Fighter', level: 1 }]), background: 'Schooled', increases: { Intelligence: 1, Wisdom: 1, Charisma: 1 }, featLists: { Schooled: list },
-    skills: { Fighter: ['Athletics', 'Insight'], 'Human Skillful': ['Stealth'], 'Schooled skills': skill } }, 'Schooled')?.problems.map(p => p.field);
+  const schooled = (list, skill) => {
+    const state = { ...someone([{ class: 'Fighter', level: 1 }]), background: 'Schooled', increases: { Intelligence: 1, Wisdom: 1, Charisma: 1 }, featLists: { Schooled: list },
+    skills: { Fighter: ['Athletics', 'Insight'], 'Human Skillful': ['Stealth'], 'Schooled skills': skill } };
+    const got = run(state, 'Schooled');
+    return got && run({ ...state, spells: firstSpells(got) }, 'Schooled')?.problems.map(p => p.field);
+  };
   if (!(schooled('Cleric', ['Religion'])?.length === 0 && schooled('Druid', ['Arcana'])?.includes('spells:feat Schooled') && schooled('Wizard', [])?.includes('skills:Schooled skills') && schooled('Wizard', ['Nature'])?.includes('skills:Schooled skills')))
     fail('Schooled isn\'t held to Religion or Arcana and to the Cleric or Wizard list');
   const unplaced = book.species.filter(s => !book.placement(s.name)).map(s => s.name);
@@ -1041,7 +1070,7 @@ export function verifyEuphoniaBuilder({ engine = defaultEngine, srd = read('srd'
 
   const log = problems.length
     ? [`\neuphonia builder: ${problems.length} problem(s):`, ...problems.map(m => `  ${m}`)]
-    : [`ok: the SRD's ${examples.length} worked examples hold; ${classes} classes and the books’ ${booked} subclasses for the SRD’s, offered first, built to level 20; all ${book.classes.reduce((n, c) => n + c.subclasses.length, 0)} subclasses at level 20 with every choice made and nothing left to ask; and ${levels} class levels showing their own tables' bonus and slots, none with a choice left open; the gear for each level, armour, shields, magic items, the hit points sentences add, origin feats and spell choices held to their rules; the setting's ${backgrounds} backgrounds built${book.unfinished.length ? `, and ${book.unfinished.join(', ')} set aside as still being written` : ''}; ${book.species.length} species placed and ${book.feats.length} feats read; ${fights.length} first fights shown to their own, on ${withBox} of ${withBox + without} builds`];
+    : [`ok: the SRD's ${examples.length} worked examples hold; ${classes} classes and the books’ ${booked} subclasses for the SRD’s, offered first, built to level 20; all ${book.classes.reduce((n, c) => n + c.subclasses.length, 0)} subclasses at level 20 with every choice made and nothing left to ask, and each of the ${unmade} choices asked for when it's unmade; and ${levels} class levels showing their own tables' bonus and slots, none with a choice left open; the gear for each level, armour, shields, magic items, the hit points sentences add, origin feats and spell choices held to their rules; the setting's ${backgrounds} backgrounds built${book.unfinished.length ? `, and ${book.unfinished.join(', ')} set aside as still being written` : ''}; ${book.species.length} species placed and ${book.feats.length} feats read; ${fights.length} first fights shown to their own, on ${withBox} of ${withBox + without} builds`];
   return { ok: problems.length === 0, failures: problems.length, log };
 }
 

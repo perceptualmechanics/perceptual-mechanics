@@ -158,6 +158,36 @@ describe.each([['phone', PHONE], ['desktop', DESKTOP]])('the builder\'s flow on 
     test('no script errors', () => expect(errors).toEqual([]));
   });
 
+  describe('spells left to choose', () => {
+    // The list of chapters had called Spells done with none chosen. A level
+    // 15 Revelator with no spells, one short, and with every one.
+    const revelator = spells => ({ species: 'Human', size: 'Medium', background: 'Soldier', classes: [{ class: 'Revelator', level: 15, subclass: 'The Forge' }], spells: { Revelator: spells } });
+    const { list, cantrips, prepared } = rules(revelator([])).spellChoices.find(c => c.key === 'Revelator');
+    const all = [...list.filter(sp => sp.level === 0).slice(0, cantrips), ...list.filter(sp => sp.level > 0).slice(0, prepared)].map(sp => sp.name);
+    const spellsStep = page => page.$$eval('.b-step', steps => steps.map(b => b.textContent).filter(t => t.startsWith('Spells')));
+
+    test.each([['none', [], 'to do'], ['all but one', all.slice(0, -1), 'to do'], ['every one', all, 'done']])('with %s chosen, the chapter says so', async (_, spells, status) => {
+      const { page, errors, close } = await open(link(revelator(spells)), size);
+      try {
+        await page.waitForSelector('input[data-key^="spell-Revelator-"]');
+        expect(all).toHaveLength(cantrips + prepared);
+        expect(await spellsStep(page)).toEqual([`Spells, ${status}`]);
+        expect(errors).toEqual([]);
+      } finally { await close(); }
+    });
+
+    test('the sheet says how much of the SRD was adapted, in a whole sentence', async () => {
+      const { page, errors, close } = await open(link(revelator(all)), size);
+      try {
+        const { changes } = data('srd').adapted;
+        expect(changes.some(c => c.path.endsWith('/name'))).toBe(false);
+        await page.waitForSelector('input[data-key^="spell-Revelator-"]');
+        expect(await page.$eval('body', b => b.textContent.match(/Adapted [^.]*\./)?.[0])).toBe(`Adapted in ${changes.length} passages.`);
+        expect(errors).toEqual([]);
+      } finally { await close(); }
+    });
+  });
+
   describe('a full choice', () => {
     // A choice that's full greys out its other boxes, and unticking one
     // opens them again: a Rogue's skills (three of four chosen, then the
