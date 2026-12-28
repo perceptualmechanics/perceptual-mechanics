@@ -15,6 +15,9 @@ const TURNS = 9, TURN_MS = 55;
 const HANG_MS = 650;
 // The scenes that have her in the air.
 const FLYING = ['chase', 'leap', 'run'];
+// Which side of the canal the man in the beak is on: hers in one scene, over it
+// in the elf's, where he is seen to jump, and his own in the rest.
+const sideOf = scene => ({ cross: 'hers', elf: 'canal' }[scene] ?? 'his');
 const lessMotion = matchMedia('(prefers-reduced-motion: reduce)');
 
 // The picture comes beside this file (euphonia.tabs.js), and the scenes are set
@@ -32,6 +35,11 @@ export function initRooftop(panel) {
   const still = () => lessMotion.matches || top.classList.contains('motion-paused');
   function scene(name) {
     picture.classList.toggle('is-landing', FLYING.includes(picture.dataset.scene) && !FLYING.includes(name));
+    // He is there already, and isn't seen to cross to it, where he changes
+    // sides without the jump, and where the man in this scene is the other one
+    // (whoever was brought down stays down).
+    picture.classList.toggle('is-there', 'down' in picture.dataset || (name !== 'elf' && sideOf(name) !== sideOf(picture.dataset.scene)));
+    delete picture.dataset.down;
     picture.dataset.scene = name;
   }
 
@@ -133,11 +141,6 @@ export function initRooftop(panel) {
   function show(screen, { focus = false } = {}) {
     clearTimeout(waiting);
     for (const s of screens) s.hidden = s !== screen;
-    // He is there already, and isn't seen to cross to it, where the man in the
-    // next scene is the other one (whoever was brought down stays down), and
-    // where he crossed while she was climbing.
-    picture.classList.toggle('is-there', 'down' in picture.dataset || picture.dataset.scene === screens.find(s => s.dataset.leap)?.dataset.leap);
-    delete picture.dataset.down;
     scene(screen.dataset.scene);
     if (screen.querySelector('.roof-die')) {
       const { said, after } = parts(screen);

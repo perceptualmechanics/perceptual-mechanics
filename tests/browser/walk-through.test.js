@@ -55,6 +55,31 @@ describe('"Explore the world"', () => {
     expect(errors).toEqual([]);
   });
 
+  test('turns it as well for a reader who gets there before its files do', async () => {
+    const { page, errors } = await visit('/euphonia/#reading');
+    await page.setCacheEnabled(false);
+    await page.setRequestInterception(true);
+    // Its files wait until the link has been followed.
+    const held = [];
+    let followed = false;
+    page.on('request', q => (!followed && /euphonia\.(?:world|borders)-.*\.json$/.test(q.url()) ? held.push(q) : q.continue()));
+    await page.reload({ waitUntil: 'domcontentloaded' });
+    await door(page, 'globe');
+    await page.waitForFunction(() => location.hash === '#globe');
+    expect(await page.$('.map-region')).toBeNull();
+    followed = true;
+    for (const q of held) q.continue();
+    await page.waitForSelector('.map-region');
+    expect(await turns(page)).toBe(true);
+    expect(errors).toEqual([]);
+  });
+
+  test('leaves it still when the page opens on it', async () => {
+    const { page } = await visit('/euphonia/#globe');
+    await page.waitForSelector('.map-region');
+    expect(await turns(page)).toBe(false);
+  });
+
   test('leaves it still for a reader who asked for less motion', async () => {
     const { page } = await visit('/euphonia/#globe', PHONE, { media: [{ name: 'prefers-reduced-motion', value: 'reduce' }] });
     await page.waitForSelector('.map-region');

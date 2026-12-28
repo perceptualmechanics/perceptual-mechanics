@@ -150,6 +150,11 @@ const degrees = (v, pos, neg) => `${Math.abs(v).toFixed(1)}° ${v >= 0 ? pos : n
 const PLENUM_CHOICE = 'pm-euphonia-plenum';
 const smoothstep = t => t * t * (3 - 2 * t);
 
+// The address last followed within the page, which may be before the globe's
+// files have come, or what sends for them.
+let followed = null;
+addEventListener('hashchange', () => { followed = location.hash; });
+
 export async function initMap(stage) {
   // The world's rings, kept for land-or-sea, and as the globe draws them,
   // with the polities of 1668.
@@ -1507,5 +1512,5 @@ export async function initMap(stage) {
   // is no number (and the zoom with it, for good). A page that opens on the
   // bare globe has it whole already, and leaves it still: it turns for the
   // reader who followed a link to it.
-  measured.then(() => { if (location.hash !== '#globe') openFromAddress(); });
+  measured.then(() => { if (location.hash !== '#globe' || followed === '#globe') openFromAddress(); });
 }

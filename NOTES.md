@@ -4773,3 +4773,12 @@ In Chrome and Firefox it holds 60 fps turning, zoomed, with a road held and a re
 **Welcome to Euphonia stays where you were reading.** Any click in it, on "More about Euphonia" or on plain text, had sent it back to the top: it took the page you were on for a link to that page. Play tonight had the same fault.
 
 **The builder holds still under the pointer.** Pressing something folds an open picker above it, and the page had moved by the picker's height, up to 2,156 px on a phone. What you press stays put now, and "Change" opens the cards where you pressed it. From the keyboard it still scrolls to the choice the focus lands on.
+
+### 7.23.4 — One jump
+
+**The man in the beak crosses the canal once,** in front of the elf. He had slid over it upright as The Tiles opened, and again at the ambush, so the story's one jump came second. He waits at the edge of his own roof through The Tiles now, and wherever else he changes sides he is simply there.
+- **A test holds it by every path,** all 24 the choices allow and Back along each, a sixtieth of a second at a time: he is over the canal in the elf's scene and no other. The last release failed it 13 ways.
+
+**In Hindustan's face, on a phone, the runner keeps her head.** It runs longest, and the page had scrolled 5 px past her to show the choice a made Jump leads to. She clears the top by 22 px now, and a test looks in all six themes.
+
+**"Explore the world" turns the globe on a slow connection too.** Pressed before the globe's files had come, even 0.3 s before, it had opened on a globe that stood still.

@@ -977,7 +977,7 @@ fieldset[data-touched] .b-problem, .b-problem.is-broken { color: var(--signal-te
 .roof-picture[data-scene=hang] { --mid: 560; --sky: 114; --above: 1; --you: 738px, 292px; --him: 372px, 204px; }
 .roof-picture[data-scene=fight] { --mid: 320; --you: 368px, 204px; --him: 238px, 204px; --face: -1; }
 .roof-picture[data-scene=cross] { --mid: 880; --you: 968px, 192px; --him: 838px, 192px; --face: -1; }
-.roof-picture[data-scene=run] { --mid: 920; --you: 1010px, 184px; --him: 812px, 192px; }
+.roof-picture[data-scene=run] { --mid: 920; --you: 1010px, 184px; --him: 404px, 204px; }
 .roof-picture[data-scene=fall] { --mid: 620; --you: 644px, 206px; --him: 404px, 204px; }
 .roof-picture[data-scene=elf] { --mid: 850; --you: 1030px, 192px; --him: 610px, 196px; --face: -1; }
 /* Each figure is drawn in every pose it takes, and shows the scene's. */
@@ -1041,7 +1041,7 @@ fieldset[data-touched] .b-problem, .b-problem.is-broken { color: var(--signal-te
   .roof-screen p { margin-bottom: 1.05rem; }
   .roof-choice { margin: 0.8rem 0; padding: 0.75rem 1.1rem; }
   :is(p, div) + .roof-choice { margin-top: 1.35rem; }
-  .roof-roll { gap: 1.2rem; margin: 1.2rem 0; padding: 1.1rem; }
+  .roof-roll { gap: 1rem; margin: 1.2rem 0; padding: 1.1rem; }
   .roof-friend summary { display: block; position: relative; padding: 1rem 0 1rem 1.6rem; line-height: 1.35; }
   .roof-friend summary::-webkit-details-marker { display: none; }
   .roof-friend summary::before { content: ''; position: absolute; left: 0.15rem; top: 1.45rem; border-left: 0.5rem solid var(--accent); border-block: 0.33rem solid transparent; }

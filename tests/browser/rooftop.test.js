@@ -6,7 +6,7 @@ import { open, axe, PHONE, DESKTOP } from './page.js';
 import { data } from './rules.js';
 import { fill, plain } from '../../src/euphonia/euphonia.markdown.js';
 import { THEMES, THEME_KEY } from '../../src/euphonia/euphonia.themes.js';
-import { SCREENS, choicesOf, rooftopWords } from '../../scripts/rooftop.js';
+import { SCREENS, choicesOf, isFight, rooftopWords } from '../../scripts/rooftop.js';
 
 const roof = data('rooftop').data, words = rooftopWords();
 const HERE = '.roof-screen:not([hidden])';
@@ -17,6 +17,66 @@ const STILL = { media: [{ name: 'prefers-reduced-motion', value: 'reduce' }] };
 // What the next dice show: { d: sides, n: number }, in order, set in the page.
 const load = (page, ...dice) => page.evaluate(list => { Math.random = () => { const [n, sides] = list.shift(); return (n - 0.5) / sides; }; }, dice);
 const press = page => page.click(`${HERE} .roof-die`);
+
+// Where his roof ends and hers, the terrace, begins, in the drawing's units.
+const ROOFS = [421, 722];
+// Every way the choices lead from the first screen round to it again: each step
+// the screen it goes to, and what its die or fight has to come to first.
+function everyPath(here = 'rooftop') {
+  const own = isFight(here) ? words.fight : words.screens[here];
+  return ['choices', 'made', 'missed', 'run', 'won', 'lost'].flatMap(end => Object.keys(own[end] ?? {}).flatMap(next =>
+    (next === 'rooftop' ? [[]] : everyPath(next)).map(rest => [{ end, next }, ...rest])));
+}
+// Run in the page: takes every path, then Back along it, and says which moves
+// had him over the canal in a scene that isn't the elf's, and how many times he
+// was seen to jump it. The page's pauses are cut short; his moves are not, but
+// stepped through a frame at a time.
+async function walk({ paths, roofs: [ends, begins], here }) {
+  const picture = document.querySelector('.roof-picture'), him = picture.querySelector('.roof-him'), $ = sel => document.querySelector(`${here} ${sel}`);
+  const later = setTimeout;
+  window.setTimeout = f => later(f, 0);
+  const overCanal = () => { const x = new DOMMatrix(getComputedStyle(him).transform).e; return x > ends && x < begins; };
+  const over = [];
+  let walked = 0, jumps = 0, last = picture.dataset.scene;
+  const look = () => {
+    const { scene } = picture.dataset, [move] = him.getAnimations(), seen = [];
+    if (move) {
+      const { endTime } = move.effect.getComputedTiming();
+      for (let t = 0; t < endTime; t += 1000 / 60) { move.currentTime = t; seen.push(overCanal()); }
+      move.finish();
+    }
+    if (scene === 'elf') jumps += seen.includes(true); else if (overCanal() || seen.includes(true)) over.push(`${last} to ${scene}`);
+    last = scene;
+  };
+  const until = async ready => {
+    for (let n = 0; !ready(); n++) {
+      if (n > 300) throw new Error(`${location.hash}: nothing came of it`);
+      await new Promise(done => requestAnimationFrame(done));
+      look();
+    }
+  };
+  const arrive = async at => { await until(() => document.querySelector(here).dataset.at === at); look(); };
+  for (const path of paths) {
+    for (const { end, next } of path) {
+      const choice = () => $(`a[href="#${next}"]`), ready = () => $('.roof-die').getAttribute('aria-disabled') === 'false';
+      const come = () => choice() && (end !== 'won' || 'down' in picture.dataset);
+      // Every die a 20, but a miss, and her blows in a fight she loses: 1s.
+      while (!come()) {
+        await until(ready);
+        const hers = $('.roof-rule').textContent.startsWith('Your turn');
+        Math.random = () => (end === 'missed' || (end === 'lost' && hers) ? 0.01 : 0.99);
+        $('.roof-die').click();
+        look();
+        await until(() => come() || ready());
+      }
+      choice().click();
+      await arrive(next);
+    }
+    for (const at of [...path.slice(0, -1).map(s => s.next).reverse(), 'rooftop']) { history.back(); await arrive(at); }
+    walked++;
+  }
+  return { walked, jumps, over: [...new Set(over)] };
+}
 
 describe.each([['phone', PHONE], ['desktop', DESKTOP]])('the rooftop on a %s', (_, size) => {
   test('the choices reach every screen, and Back takes one back', async () => {
@@ -282,6 +342,21 @@ describe.each([['phone', PHONE], ['desktop', DESKTOP]])('the rooftop on a %s', (
     } finally { await close(); }
   });
 
+  // He is only ever over the canal as he jumps it, with the elf looking on.
+  test.each([['moving', {}], ['still', STILL]])('the man in the beak is over the canal in the elf\'s scene and no other, by every path and Back, %s', async (_, media) => {
+    const paths = everyPath(), { page, errors, close } = await open('/euphonia/#rooftop', size, media);
+    try {
+      await at(page, 'rooftop');
+      await page.waitForSelector('.roof-him');
+      const taken = new Set(paths.flat().map(s => s.next));
+      expect([...taken].sort()).toEqual(Object.keys(SCREENS).sort());
+      const seen = await page.evaluate(walk, { paths, roofs: ROOFS, here: HERE });
+      expect(seen).toMatchObject({ walked: paths.length, over: [] });
+      if (media !== STILL) expect(seen.jumps).toBeGreaterThanOrEqual(paths.length);
+      expect(errors).toEqual([]);
+    } finally { await close(); }
+  });
+
   test('it hands over to the Reading, with a way past it for someone who has been before', async () => {
     const { page, errors, close } = await open('/euphonia/', size, STILL);
     const opened = () => page.evaluate(() => [location.hash, document.querySelector('[role=tab][aria-selected=true]').id]);
@@ -351,6 +426,29 @@ test.each(THEMES.flatMap(t => [[t.id, 844], [t.id, 676]]))('in %s, a phone %i ta
     }, HERE);
     expect(seen).toMatchObject({ runner: true, scrolled: 0 });
     expect(seen.spare).toBeGreaterThan(0);
+  } finally { await close(); }
+});
+
+// Each theme's face runs to its own length, and the page opens in any of them.
+test.each(THEMES.map(t => t.id))('in %s, a phone shows the runner whole with the choice her Jump leads to', async theme => {
+  const { page, close } = await open('/euphonia/#rooftop-gap', PHONE, { ...STILL, storage: { [THEME_KEY]: theme } });
+  try {
+    await at(page, 'rooftop-gap');
+    await page.waitForSelector('.roof-you');
+    await page.evaluate(() => document.fonts.ready);
+    for (const n of [5, 4]) {
+      await choose(page, 'rooftop-1');
+      await load(page, [n, 20]);
+      await press(page);
+      const seen = await page.evaluate(sel => {
+        const box = s => document.querySelector(s).getBoundingClientRect();
+        return { runner: box('.roof-you').top, spare: box('.euphonia-tabs').top - box(`${sel} .roof-choice`).bottom };
+      }, HERE);
+      expect(seen.runner).toBeGreaterThan(0);
+      expect(seen.spare).toBeGreaterThanOrEqual(0);
+      await page.goBack();
+      await at(page, 'rooftop-gap');
+    }
   } finally { await close(); }
 });
 
