@@ -1,9 +1,9 @@
 {
  "provenance": {
   "source": "Euphonia.md",
-  "sha256": "bb669e3070cd57a74185f4942cb48582b384d4a4ca0b31f66350c57bb5a34ee4",
-  "tag": "release-2026-12-29",
-  "commit": "dc855c78c03d69d74471a427702b814051864936",
+  "sha256": "0caace6f795d50a500d5e3d5dee49ac1e47ff5cb903889dac7463d8f75a0c4cb",
+  "tag": "release-2026-12-29b",
+  "commit": "0092d9ab4badc5dbe26030762bb01a58974455da",
   "exporter": "class-kit/site_export.py",
   "exporter_version": 52,
   "rules": {
@@ -259,7 +259,7 @@
    "name": "Earth Origin",
    "book": "Euphonia: The Classes",
    "place": "chapter",
-   "lead": "Earth is the slowest of the planes and the heaviest, and it comes through as weight: when an Earth sorcerer is angry, the boards complain. In a fight you slow whatever you hurt and stand where you choose to stand, and where the earth meets the fire it runs molten, so your force can burn as well as crush. Hardened, you look like a statue that has decided to walk. Doors are a problem. So are bridges.\n\nThis is the steadiest of the seven origins, and the place to start.",
+   "lead": "Earth is the slowest of the planes and the heaviest, and it comes through as weight: when an Earth sorcerer is angry, the boards complain. In a fight you slow whatever you hurt and stand where you choose to stand, and where the earth meets the fire it runs molten, so your force can burn as well as crush. Hardened, you look like a statue that has decided to walk, and doors and bridges become a problem.\n\nThis is the steadiest of the seven origins, and the place to start.",
    "first_fight": {
     "level": 3,
     "title": "Your First Fight, at Level 3",
@@ -338,7 +338,7 @@
    "name": "Fire Origin",
    "book": "Euphonia: The Classes",
    "place": "chapter",
-   "lead": "When a house catches because its owner had a bad day, there is a Fire sorcerer in it. They aren't arsonists, who need a reason; the fire needs none. A creature you hurt goes on burning on its own turn, long after the spell is spent, and when you wear the fire on purpose you look like a saint in a bad painting or a devil in a good one. Crowds part.",
+   "lead": "When a house catches because its owner had a bad day, there is a Fire sorcerer in it. They aren't arsonists, who need a reason; the fire needs none. A creature you hurt goes on burning on its own turn, long after the spell is spent, and when you wear the fire on purpose you look like a saint in a bad painting or a devil in a good one.",
    "first_fight": null,
    "features": [
     {

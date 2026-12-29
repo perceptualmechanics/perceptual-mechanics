@@ -4787,3 +4787,11 @@ In Chrome and Firefox it holds 60 fps turning, zoomed, with a road held and a re
 
 **Euphonia 0.6.7 (release-2026-12-29).** One line: the Cleric answers to "a temple, a church or a god", in the book's table of classes and on both of the Reading's cards, yours and the people's. No rules changed.
 - **The table stays on its page.** The longer line missed fitting by 2 px and had pushed the last two classes on to the next one. Of the nine PDFs' 838 pages, one reads differently.
+
+### 7.23.6 — Euphonia 0.6.8
+
+**Euphonia 0.6.8 (release-2026-12-29b).** The whole book read through, with passages moved to where a reader meets them. No class, sheet or stat block changed its rules.
+- **Whither Dragons?** is new in *The Player's Book*: they're real, and where they went depends on how they were treated. *The DM's Book* has a page for the night a party finds one.
+- **The Revelator's Vistas opens with "In short",** in the book and in the builder: a door onto a plane, and what comes through it, in one paragraph before the detail.
+- **The Danae open in Bhaktapur,** and The Monster Within says first what to tell the table before anyone chooses it.
+- **Of the nine PDFs' 842 pages, 318 read differently,** many of them only because the text above them moved.
