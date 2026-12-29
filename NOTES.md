@@ -4795,3 +4795,8 @@ In Chrome and Firefox it holds 60 fps turning, zoomed, with a road held and a re
 - **The Revelator's Vistas opens with "In short",** in the book and in the builder: a door onto a plane, and what comes through it, in one paragraph before the detail.
 - **The Danae open in Bhaktapur,** and The Monster Within says first what to tell the table before anyone chooses it.
 - **Of the nine PDFs' 842 pages, 318 read differently,** many of them only because the text above them moved.
+
+### 7.23.7 — Euphonia 0.6.9
+
+**Euphonia 0.6.9 (release-2026-12-29c).** One new section in *The Player's Book*, Where Science Is: what the natural philosophers of 1668 know and don't, what can be done without magic, with a spell and in Mutapa, and a default for a player who asks whether a thing exists. No rules changed.
+- **It takes pages 60 and 61,** with the table whole on one, so the book is 109 pages. *The Classes* gains one sentence that points to it; the other seven PDFs are the same files.
