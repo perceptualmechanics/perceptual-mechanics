@@ -4782,3 +4782,8 @@ In Chrome and Firefox it holds 60 fps turning, zoomed, with a road held and a re
 **In Hindustan's face, on a phone, the runner keeps her head.** It runs longest, and the page had scrolled 5 px past her to show the choice a made Jump leads to. She clears the top by 22 px now, and a test looks in all six themes.
 
 **"Explore the world" turns the globe on a slow connection too.** Pressed before the globe's files had come, even 0.3 s before, it had opened on a globe that stood still.
+
+### 7.23.5 — Euphonia 0.6.7
+
+**Euphonia 0.6.7 (release-2026-12-29).** One line: the Cleric answers to "a temple, a church or a god", in the book's table of classes and on both of the Reading's cards, yours and the people's. No rules changed.
+- **The table stays on its page.** The longer line missed fitting by 2 px and had pushed the last two classes on to the next one. Of the nine PDFs' 838 pages, one reads differently.

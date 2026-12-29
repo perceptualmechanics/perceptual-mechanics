@@ -1,9 +1,9 @@
 {
  "provenance": {
   "source": "Euphonia.md",
-  "sha256": "3cb6db392d0412ec4e55d635e02f967c1789621a39db17f4f704292313fbea10",
-  "tag": "release-2026-12-28d",
-  "commit": "14dc7280d8226bf152fa5f2967ea002fedbf10c1",
+  "sha256": "bb669e3070cd57a74185f4942cb48582b384d4a4ca0b31f66350c57bb5a34ee4",
+  "tag": "release-2026-12-29",
+  "commit": "dc855c78c03d69d74471a427702b814051864936",
   "exporter": "class-kit/site_export.py",
   "exporter_version": 52,
   "rules": {
@@ -4521,7 +4521,7 @@
     "line": "The senior royal medium of Mutapa, through whom a dead king speaks on rain and war, and whom the water spirits answer at her mother's pool.",
     "scene": "The court on the plateau, the day the royal spirit is to be asked a question. An old woman in black cloth sits on a mat with her staff across her knees, and the king's counsellors sit very still. She answers the first question in her own voice, tartly. Then, without any warning at all, she doesn't: the voice that answers the second question is a man's, two hundred years old, and it has views about the shewstones.",
     "play": "You heal and you speak for the dead, and lately the dead king has said things the living one doesn't want to hear.",
-    "class_note": "Carries a holiness that works, and answers for it to a church or a god.",
+    "class_note": "Carries a holiness that works, and answers for it to a temple, a church or a god.",
     "traits": [
      "care",
      "words",
@@ -7488,7 +7488,7 @@
     "line": "A food-seller of Salvador who keeps the chest of the Rosary brotherhood.",
     "scene": "Sunday after Mass on the steps of the Rosary church in Salvador's lower city. A small woman in a white turban sits with the brotherhood's book open on her knees and counts the week's coins aloud, twice, so everyone can follow. A man with an iron collar scar sits beside her and watches the total. When it's done she looks up, smiles, and offers you a cake from her tray. \"Buy two,\" she says. \"One is for him.\"",
     "play": "You feed people, keep the brotherhood's money safe and heal whoever falls; your healing counts double.",
-    "class_note": "Carries a holiness that works, and answers for it to a church or a god.",
+    "class_note": "Carries a holiness that works, and answers for it to a temple, a church or a god.",
     "traits": [
      "care",
      "guard",
@@ -9780,7 +9780,7 @@
     "line": "A Khalkha Buddhist monk of Erdene Zuu who heals the sick on the herding round.",
     "scene": "The courtyard of Erdene Zuu, a brazier burning. A monk of forty-five sets a felt ongon on the coals, with real regret, and watches it burn. Then he turns to the woman who made it, takes her hand, which she burned trying to snatch it back, and bandages it, gently, saying a prayer for her.",
     "play": "You ride from camp to camp and heal whoever is ill; your healing counts double.",
-    "class_note": "Carries a holiness that works, and answers for it to a church or a god.",
+    "class_note": "Carries a holiness that works, and answers for it to a temple, a church or a god.",
     "traits": [
      "care",
      "power",
@@ -10474,7 +10474,7 @@
     "line": "A young preacher of Istanbul, honest, learned and certain that the lodges and the coffee are innovations.",
     "scene": "Friday, a neighborhood mosque in Istanbul. A young preacher with a voice that fills the dome preaches against coffee, and fifty men nod. On the steps afterward a porter is groaning over a foot crushed under a cask; the preacher kneels, prays, and the bone sets under his hands. \"Baraka!\" the crowd says. The preacher stands up, visibly annoyed. \"It is God,\" he says, \"not me, and not the saint at the lodge,\" and walks off to carry an old dervish's shopping home for him.",
     "play": "You preach and your prayers answer: you heal whoever is hurt, and you'd like nobody to thank a saint for it.",
-    "class_note": "Carries a holiness that works, and answers for it to a church or a god.",
+    "class_note": "Carries a holiness that works, and answers for it to a temple, a church or a god.",
     "traits": [
      "words",
      "power",
@@ -11398,7 +11398,7 @@
     "line": "A Welsh parson who goes between his village and the Hidden: bread held out, iron put away, no names.",
     "scene": "The church bell has been going since sunset, and the man ringing it is nearly sixty and out of breath. Between peals he leans out of the tower and calls down into the mist in Welsh, politely, the way you'd speak to a neighbor who has your cow: a child went missing at the ford, and he would like to talk about what would be fair.",
     "play": "You talk first, and a fight you never have is the one you win; if talk fails, you heal and turn the riders aside.",
-    "class_note": "Carries a holiness that works, and answers for it to a church or a god.",
+    "class_note": "Carries a holiness that works, and answers for it to a temple, a church or a god.",
     "traits": [
      "words",
      "care",
@@ -14014,7 +14014,7 @@
     "line": "A Wounaan jaibaná of the Chocó, hired by her people to keep a river shut against the mining families and against the man she trained to open it.",
     "scene": "A stilt house on the upper San Juan, where the miners' canoes stop and turn back. Under the house a woman of fifty-five sits cross-legged with carved wooden staffs laid out before her, talking to something in the river that isn't the river. A canoe comes round the bend, full of men from Popayán. The current changes. The canoe goes back the way it came, and its paddlers can't say why.",
     "play": "You keep a river shut by bargain and by will; whoever wants it open has to get past you.",
-    "class_note": "Carries a holiness that works, and answers for it to a church or a god.",
+    "class_note": "Carries a holiness that works, and answers for it to a temple, a church or a god.",
     "traits": [
      "guard",
      "nature",
@@ -18552,7 +18552,7 @@
     "line": "A Korean mudang outside Seoul's walls who bargains with the spirits for her neighbors and dances the General's blades.",
     "scene": "A gut outside Seoul's walls, the drums going since dusk. A woman of forty-seven in a general's hat dances barefoot on the blades of two fodder-choppers, and laughs at the faces of the scholars watching from the back. One of them sent for her. He will not say so in daylight.",
     "play": "You talk to the spirits first; when talk fails, the General in your hat strikes, and you heal whoever got hurt.",
-    "class_note": "Carries a holiness that works, and answers for it to a church or a god.",
+    "class_note": "Carries a holiness that works, and answers for it to a temple, a church or a god.",
     "traits": [
      "steel",
      "care",
@@ -19198,7 +19198,7 @@
     "line": "A married Orthodox priest of besieged Candia whose prayer over the wounded brings the light of Tabor.",
     "scene": "Night, a Greek church near the harbor at Candia. The floor is straw and the straw is wounded men, Knights of St John and Greek militia side by side. A bearded priest in a black cassock kneels between a Knight and a boy from the walls, saying the same short prayer over both in the same breath, and a light that isn't the lamps' comes up under his hands. By the icon screen his wife is counting the lamp oil, and she tells you, without looking up, what it costs this week.",
     "play": "You pray over the wounded of both sides in the same breath, and the light comes with it.",
-    "class_note": "Carries a holiness that works, and answers for it to a church or a god.",
+    "class_note": "Carries a holiness that works, and answers for it to a temple, a church or a god.",
     "traits": [
      "care",
      "words",
@@ -19448,7 +19448,7 @@
     "line": "A Florentine wool-carder and captain of the Misericordia, the brotherhood that carries the sick and buries the dead.",
     "scene": "The bell rings on the cathedral square at two in the morning. Six men in black robes and hoods come out of the brotherhood's house with a stretcher and set off at a trot. You can't see their faces. One of them, broad-shouldered, smelling faintly of raw wool, stops long enough to kneel by you in the street, put his hand on the cut on your arm and close it, and say, \"Thanks be to God. Go home.\" Then he is gone after the others.",
     "play": "You go where the sick are, carry them out and heal them; your healing counts double.",
-    "class_note": "Carries a holiness that works, and answers for it to a church or a god.",
+    "class_note": "Carries a holiness that works, and answers for it to a temple, a church or a god.",
     "traits": [
      "care",
      "craft",
@@ -20828,7 +20828,7 @@
     "line": "A priest of Pohnpei who can still ask the basalt to move, and keeps alive whoever is brought inside the walls, friend or enemy.",
     "scene": "A Spanish pilot off the reef sees it from the deck: a column of black basalt, longer than his ship's mast, lifting out of the shallows and laying itself crosswise on a wall that was already old. The figure standing on the wall doesn't look up at the ship. When the pilot asks his crew what they saw, none of them will say.",
     "play": "You heal, and your healing counts twice; out of a fight you raise and mend stone that no crew could lift.",
-    "class_note": "Carries a holiness that works, and answers for it to a church or a god.",
+    "class_note": "Carries a holiness that works, and answers for it to a temple, a church or a god.",
     "traits": [
      "care",
      "craft",
@@ -23325,7 +23325,7 @@
     "line": "An Onondaga Clan Mother who chooses her clan's chief for the Grand Council, and wants to know why the drumming started with no drummer.",
     "scene": "A longhouse at Onondaga in midwinter, snow on the roof, the fires down the middle. An older woman shells beans with her daughters while a council chief stands before her and explains himself. She doesn't look up. When he is finished she says three sentences, and he sits down. Outside, faint and steady, a drum is beating in the woods where no one is drumming.",
     "play": "You speak and the council listens; you bargain with what lives past the edge of things for your people, and when it answers, it answers with force.",
-    "class_note": "Carries a holiness that works, and answers for it to a church or a god.",
+    "class_note": "Carries a holiness that works, and answers for it to a temple, a church or a god.",
     "traits": [
      "words",
      "power",
@@ -23568,7 +23568,7 @@
     "line": "A Kedah bomoh who goes into the forest below Gunung Jerai after the children who answer the orang bunian's whistles.",
     "scene": "The edge of the forest below Gunung Jerai at dusk, the rice behind him gone gray. An old man in a faded baju steps in under the trees with a betel quid wrapped in a leaf, talking softly to the dark as if to an old neighbor, about a boy who answered a whistle he shouldn't have. Somewhere ahead there are lamps where no village should be, and music, and a child laughing.",
     "play": "You talk to the Hidden first, and a fight you never have is the one you win; when talk fails, you bring the taken back.",
-    "class_note": "Carries a holiness that works, and answers for it to a church or a god.",
+    "class_note": "Carries a holiness that works, and answers for it to a temple, a church or a god.",
     "traits": [
      "words",
      "nature",
@@ -24725,7 +24725,7 @@
     "line": "A widow of Gondar whose feasts nobody forgets, and who sets one more glass on the step for the children Eve hid.",
     "scene": "The twenty-first of the month, a courtyard in Gondar. A tall widow in white pours tej from a long-necked flask for priests, masons and a däbtära who are all arguing on one bench, while a spear leans by the door with nobody to carry it. She lights a candle for Mary, and the courtyard is suddenly bright as noon, which nobody remarks on. Then she asks you, quite directly, what you are short of.",
     "play": "You keep the feast and the faith, and when trouble comes, your prayers put the fallen back on their feet.",
-    "class_note": "Carries a holiness that works, and answers for it to a church or a god.",
+    "class_note": "Carries a holiness that works, and answers for it to a temple, a church or a god.",
     "traits": [
      "care",
      "power",
@@ -25466,7 +25466,7 @@
     "line": "A village medium outside Tianjin through whom the fox immortal speaks, healing the sick and settling quarrels.",
     "scene": "The side room of a farmhouse outside Tianjin, incense thick in the air, a family on its knees with a feverish child. An old woman sits very straight before a red paper tablet and closes her eyes. When she speaks again her voice is older and more courteous than her own, and it asks after the child's grandfather by name, and what exactly he did to a burrow under the threshing floor in the spring of the Dragon year.",
     "play": "You talk to the Hidden first, and a fight you never have is the one you win; when talk fails, you heal.",
-    "class_note": "Carries a holiness that works, and answers for it to a church or a god.",
+    "class_note": "Carries a holiness that works, and answers for it to a temple, a church or a god.",
     "traits": [
      "care",
      "words",
@@ -26057,7 +26057,7 @@
     "line": "A fairy doctor of the Burren in County Clare who bargains with the Hidden for the parish's taken children.",
     "scene": "A cottage door in the Burren on a November night, the limestone white under the moon. A woman of fifty with a bowl of new milk stands on the threshold and talks into the dark in a reasonable voice, about a child who was taken at Samhain and what would be fair to give for her. Behind her, the thing in the cradle has stopped crying to listen. Out in the dark, something is listening too, and has started to haggle.",
     "play": "You talk to the Hidden first, and a fight you never have is the one you win; when talk fails, you bring the fallen back.",
-    "class_note": "Carries a holiness that works, and answers for it to a church or a god.",
+    "class_note": "Carries a holiness that works, and answers for it to a temple, a church or a god.",
     "traits": [
      "words",
      "care",
