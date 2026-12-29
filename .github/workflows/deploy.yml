@@ -6,9 +6,13 @@ name: Build and Deploy
 # before it's merged, and nothing it does can reach the server.
 #
 # Four jobs: build (the unit tests, the audit and the build, whose dist/ it
-# hands on), browser-tests (that dist/, in halves on two machines at once),
-# a11y (axe on every page of that dist/), and deploy, which waits for them all
-# and ships the very dist/ they passed.
+# hands on), browser-tests (that dist/, shared between six machines at once),
+# a11y (axe on every page of that dist/, on two), and deploy, which waits for
+# them all and ships the very dist/ they passed.
+#
+# A branch checked in full, then merged as it stands, is the same commit: where
+# every job passed on it, and this build is the same file for file, main
+# deploys without checking it all twice (scripts/passed-before.mjs).
 #
 # A pull request runs the same checks on what merging it would make, which a
 # push to its branch doesn't see, and covers one from a fork, which pushes
@@ -25,8 +29,8 @@ on:
 # token scope is -- historically read/write on contents -- while also
 # holding the production DREAMHOST_SSH_KEY, so anything that got code
 # execution in this job could push to the repo as well as to the server.
-# Least privilege: checkout needs contents:read, and nothing here needs
-# more than that.
+# Least privilege: checkout needs contents:read, and only the build job
+# asks for more, to read this repo's earlier runs.
 permissions:
   contents: read
 
@@ -51,6 +55,12 @@ concurrency:
 jobs:
   build:
     runs-on: ubuntu-latest
+    # Reading this repo's earlier runs, to know if one passed on this commit.
+    permissions:
+      contents: read
+      actions: read
+    outputs:
+      passed: ${{ steps.before.outputs.passed }}
 
     steps:
       # Actions are pinned to full commit SHAs, not floating tags. A tag is
@@ -115,6 +125,14 @@ jobs:
       - name: List what the build made
         run: (cd dist && find . -type f -print0 | sort -z | xargs -0 sha256sum) > dist.sha256
 
+      # Only main asks: a branch is always checked in full.
+      - name: Has this build passed every check before?
+        id: before
+        if: github.ref == 'refs/heads/main'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: node scripts/passed-before.mjs >> "$GITHUB_OUTPUT"
+
       - name: Hand on the build
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
@@ -124,22 +142,24 @@ jobs:
             dist.sha256
           include-hidden-files: true
           if-no-files-found: error
-          retention-days: 1
+          # Long enough for a branch to wait a few days for its merge.
+          retention-days: 5
 
   # The browser tests (tests/browser): the built site served with the live
   # Content-Security-Policy, driven in the Chrome GitHub's Ubuntu image
   # ships, at a phone's width and a laptop's. Chrome draws WebGL in software
   # here, so the files run one at a time on each machine, and the suite is
-  # split by file across two machines (Vitest's --shard, which assigns files
-  # by a hash of their paths) to halve the wait. CI=true is set by GitHub;
+  # split by file across six machines, evenly by how long each file takes
+  # (tests/browser/shares.js). CI=true is set by GitHub;
   # the setup reads it to run Chrome the way this machine needs
   # (tests/browser/setup.js).
   browser-tests:
     needs: build
+    if: needs.build.outputs.passed != 'true'
     runs-on: ubuntu-latest
     strategy:
       matrix:
-        shard: [1, 2]
+        shard: [1, 2, 3, 4, 5, 6]
 
     steps:
       - name: Checkout
@@ -170,7 +190,11 @@ jobs:
   # artifact holds it with axe's findings for each page, pass or fail.
   a11y:
     needs: build
+    if: needs.build.outputs.passed != 'true'
     runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        shard: [1, 2]
 
     steps:
       - name: Checkout
@@ -193,21 +217,24 @@ jobs:
       - name: Accessibility checks
         env:
           CHROME: /usr/bin/google-chrome
-        run: npm run test:a11y
+        run: npm run test:a11y -- --shard=${{ matrix.shard }}/${{ strategy.job-total }}
 
       - name: Keep the results
         if: ${{ !cancelled() }}
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
-          name: a11y-results
+          name: a11y-results-${{ matrix.shard }}
           path: a11y-results/
 
-  # Only after the build, every half of the browser tests and the
-  # accessibility checks have passed, and only from main. It needs nothing of
+  # Only after the build, every share of the browser tests and the
+  # accessibility checks have passed, now or before on this very commit and
+  # build, and only from main. It needs nothing of
   # the repo but the build.
   deploy:
     needs: [build, browser-tests, a11y]
-    if: github.ref == 'refs/heads/main'
+    if: >-
+      !cancelled() && github.ref == 'refs/heads/main' && needs.build.result == 'success' &&
+      (needs.build.outputs.passed == 'true' || (needs.browser-tests.result == 'success' && needs.a11y.result == 'success'))
     runs-on: ubuntu-latest
 
     steps:

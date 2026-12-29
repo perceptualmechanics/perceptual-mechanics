@@ -13,9 +13,10 @@ export default defineConfig({
   testDir: 'tests/a11y',
   outputDir: 'a11y-results/playwright',
   globalSetup: './tests/a11y/results.js',
+  // Each page stands alone, so --shard can split them between machines.
+  fullyParallel: true,
   // Software WebGL (setup.js) is slow enough that two scenes drawing at once
   // can starve each other.
-  fullyParallel: GPU,
   workers: GPU ? undefined : 1,
   timeout: 60_000,
   forbidOnly: Boolean(process.env.CI),

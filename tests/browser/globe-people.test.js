@@ -3,9 +3,9 @@
 // folds there are, which sections a chapter has: all read from the data
 // (people.json, regions.json), so these tests follow the book as it grows.
 import { describe, test, expect, beforeAll, afterAll } from 'vitest';
-import { open, axe, still, PHONE, DESKTOP } from './page.js';
-import { data, THEMES } from './rules.js';
-import { slug } from '../../src/euphonia/euphonia.places.js';
+import { open, axe, PHONE, DESKTOP } from './page.js';
+import { data } from './rules.js';
+import { landing, arrived } from './folds.js';
 
 const people = data('people').data.directory;          // everyone, each with a region and a place
 const sidebars = data('people').data.notable.blocks.filter(b => b.text?.startsWith('>')); // Notable People's boxes
@@ -15,27 +15,6 @@ const FOLDS = regions.flatMap(r => r.folds).length;      // every realm's fold i
 const shown = r => r.sections.filter(s => !s.dm); // a chapter's sections on the globe: For the DM stays in the book
 const above = r => [r.opening, ...shown(r).map(s => s.text)].join('\n'); // what a player reads of a chapter
 const at = anchor => people.filter(p => p.anchor === anchor).map(p => p.name); // who lives at a fold
-
-// Where a fold has landed after a link or an address: open (and every fold
-// around it), in the panel's view, clear of the panel's top bar, focused, and
-// the people it names. `id` is the fold's id, e.g. 'place-europe-venice'.
-const landing = (page, id) => page.evaluate(id => {
-  const f = document.querySelector(`.map-panel-content #${id}`), panel = document.querySelector('.map-panel');
-  if (!f) return null;
-  let opens = true;
-  for (let d = f; d; d = d.parentElement.closest('details')) opens &&= d.open;
-  const fr = f.getBoundingClientRect(), pr = panel.getBoundingClientRect();
-  return {
-    region: document.querySelector('.map-panel-title').textContent,
-    opens,
-    inView: fr.top >= pr.top - 1 && fr.top < pr.bottom - 40,
-    clearOfBar: document.querySelector('.map-panel-bar').getBoundingClientRect().bottom <= f.querySelector('summary').getBoundingClientRect().top + 0.5,
-    focused: document.activeElement === f.querySelector('summary'),
-    people: [...f.querySelectorAll(':scope > p > strong > .map-person')].map(b => b.firstChild.textContent),
-  };
-}, id);
-// Wait until a fold's heading has focus: that's the page saying "I've arrived".
-const arrived = (page, id) => page.waitForFunction(id => document.activeElement === document.querySelector(`.map-panel-content #${id} > summary`), {}, id);
 
 describe.each([['phone', PHONE], ['desktop', DESKTOP]])('the Globe\'s panel on a %s', (_, size) => {
   describe('People', () => {
@@ -147,74 +126,6 @@ describe.each([['phone', PHONE], ['desktop', DESKTOP]])('the Globe\'s panel on a
     });
   });
 
-  // A slow load: the page's faces (font-display: swap) arrive after the fold
-  // is placed, and the text they reflow above it would carry it away, under
-  // the bar or out of view. The faces are held until the fold has landed,
-  // then let through; it must land again where it was, in every theme.
-  describe.each(THEMES)('a fold\'s address in %s, its faces arriving late', theme => {
-    const americas = regions.find(r => r.name === 'The Americas'), fold = americas.folds.at(-1);
-    test(`#${fold.anchor} stays clear of the bar once its faces arrive`, async () => {
-      const { page, close } = await open('/euphonia/', size);
-      try {
-        const held = [];
-        await page.setRequestInterception(true);
-        page.on('request', r => (r.resourceType() === 'font' ? held.push(r) : r.continue()));
-        await page.goto(`${page.url().split('#')[0]}?theme=${theme}#${fold.anchor}`, { waitUntil: 'domcontentloaded' });
-        await arrived(page, fold.anchor);
-        expect(await page.evaluate(() => document.fonts.status)).toBe('loading');
-        for (const r of held.splice(0)) r.continue();
-        await page.evaluate(() => document.fonts.ready);
-        await page.waitForFunction(() => new Promise(r => requestAnimationFrame(() => requestAnimationFrame(r))).then(() => true));
-        expect(await landing(page, fold.anchor)).toMatchObject({ opens: true, inView: true, clearOfBar: true, focused: true });
-        // And still at the panel's top, not carried down it: the panel scrolls
-        // in whole pixels from fractional layout, so a fold lands a pixel or so
-        // under the bar's edge (0.5 to 1.4 in every theme on a fast load).
-        const below = await page.evaluate(id => document.querySelector(`.map-panel-content #${id} > summary`).getBoundingClientRect().top - document.querySelector('.map-panel-bar').getBoundingClientRect().bottom, fold.anchor);
-        expect(below).toBeLessThan(2);
-      } finally { await close(); }
-    });
-  });
-
-  // The same for a place the chapter only names: the panel scrolls its
-  // mention to the middle, and the faces arriving must leave it there.
-  describe.each(THEMES)('a mention in %s, its faces arriving late', theme => {
-    const europe = regions[0], folded = new Set(europe.folds.map(f => f.name));
-    const chapter = above(europe);
-    const named = europe.places.find(p => !folded.has(p.name) && chapter.includes(p.name));
-    test(`${named.name} stays at the panel's middle once its faces arrive`, async () => {
-      const { page, close } = await open('/euphonia/', size);
-      try {
-        const held = [];
-        await page.setRequestInterception(true);
-        page.on('request', r => (r.resourceType() === 'font' ? held.push(r) : r.continue()));
-        await page.goto(`${page.url().split('#')[0]}?theme=${theme}#${europe.name.toLowerCase()}`, { waitUntil: 'domcontentloaded' });
-        await page.waitForSelector('.map-panel-region:not([hidden]) .map-chapter-more');
-        await page.$eval('.map-panel-placed summary', s => s.closest('details').open || s.click());
-        await page.evaluate(n => [...document.querySelectorAll('.map-panel-places button')].find(b => b.textContent.split(',')[0] === n).click(), named.name);
-        await page.waitForFunction(n => document.activeElement?.matches('mark.map-mention') && document.activeElement.textContent.includes(n), {}, named.name);
-        expect(await page.evaluate(() => document.fonts.status)).toBe('loading');
-        for (const r of held.splice(0)) r.continue();
-        await page.evaluate(() => document.fonts.ready);
-        // The panel glides there again once they have, and on a slow machine
-        // it can stand still for many frames before it starts, where the text
-        // carried it. So wait for the mark to reach the middle and stay there;
-        // a panel that never brings it back times out and fails.
-        await page.waitForFunction(() => new Promise(done => {
-          const panel = document.querySelector('.map-panel'), mark = document.activeElement;
-          let held = 0;
-          const look = () => {
-            const pinned = panel.scrollTop === 0 || panel.scrollTop >= panel.scrollHeight - panel.clientHeight - 1;
-            const fromMiddle = mark.getBoundingClientRect().top - panel.getBoundingClientRect().top - panel.clientHeight / 2;
-            if (pinned || Math.abs(fromMiddle) >= 2) done(false);
-            else if (++held === 10) done(true);
-            else requestAnimationFrame(look);
-          };
-          look();
-        }), { timeout: 20_000 });
-      } finally { await close(); }
-    });
-  });
-
   describe('a region chapter and its place list', () => {
     const europe = regions[0];
     const folded = new Set(europe.folds.map(f => f.name));
@@ -317,79 +228,5 @@ describe.each([['phone', PHONE], ['desktop', DESKTOP]])('the Globe\'s panel on a
       await page.emulateNetworkConditions(null); // back to full speed
       await page.waitForFunction(() => document.getElementById('sheet-dialog-title')?.tagName === 'H2', { timeout: 20_000 });
     });
-  });
-});
-
-// Accessibility in every theme: the People page and two folds, each theme
-// checked by axe. (Colours change per theme, so contrast is worth checking in
-// each.) One page per theme, moved from address to address as a reader's
-// links move it: each check waits for its own view, in that theme, standing
-// still.
-describe.each(THEMES)('the %s theme', theme => {
-  const europe = regions[0].folds[0].anchor, americas = regions.find(r => r.name === 'The Americas').folds.at(-1).anchor;
-  let page, close;
-  beforeAll(async () => {
-    ({ page, close } = await open(`/euphonia/?theme=${theme}`, DESKTOP));
-  });
-  afterAll(() => close());
-
-  test.each([
-    ['People', 'people', () => page.waitForSelector('.map-panel-people:not([hidden]) li.person', { visible: true })],
-    ['a fold in Europe', europe, () => arrived(page, europe)],
-    ['a fold in the Americas', americas, () => arrived(page, americas)],
-  ])('axe finds no problems on %s', async (_, hash, ready) => {
-    await page.evaluate(h => { location.hash = h; }, hash);
-    await ready();
-    await still(page, '.map-panel');
-    expect(await page.evaluate(() => document.documentElement.dataset.theme)).toBe(theme);
-    expect(await axe(page, '.map-panel')).toEqual([]);
-  });
-});
-
-// The globe's names stand where they're anchored, and none covers another:
-// a lesser name gives way to a greater until there's room for it (place()
-// in euphonia.map.js). Only regions' names, the chapters' ways in, may meet,
-// one over the other. Read from the page: each shown name's letters, its
-// text's width by an em of its height, on the whole globe and on every
-// chapter's region.
-const meeting = () => {
-  const names = [...document.querySelectorAll(':is(.map-region, .map-circle-name, .map-book-name):not([hidden])')].map(e => {
-    const range = document.createRange();
-    range.selectNodeContents(e.matches('.map-region') ? e.firstChild : e);
-    const r = range.getBoundingClientRect(), em = parseFloat(getComputedStyle(e).fontSize);
-    return { name: e.textContent.replace(', on the globe', ''), region: e.matches('.map-region'), x: r.left + r.width / 2, y: r.top + r.height / 2, w: r.width, em };
-  });
-  const met = [];
-  for (let i = 0; i < names.length; i++) for (let j = i + 1; j < names.length; j++) {
-    const a = names[i], b = names[j];
-    if (a.region && b.region) continue;
-    if (Math.abs(a.x - b.x) < (a.w + b.w) / 2 && Math.abs(a.y - b.y) < (a.em + b.em) / 2) met.push(`${a.name} / ${b.name}`);
-  }
-  return { shown: names.length, met };
-};
-
-describe.each([['phone', PHONE], ['desktop', DESKTOP]])('the globe\'s names on a %s', (_, size) => {
-  test.each([['the whole globe', ''], ...regions.map(r => [r.name, `#${slug(r.name)}`])])('none covers another: %s', async (_, hash) => {
-    const { page, errors, close } = await open(`/euphonia/?theme=letters${hash}`, size);
-    try {
-      if (!hash) await page.click('#tab-map');
-      await page.waitForFunction(() => document.querySelector('.map-stage.is-drawn'));
-      // The glass settled where the address sends it: its names unmoved for
-      // a quarter of a second of frames.
-      await page.evaluate(() => new Promise(done => {
-        let last = '', same = 0;
-        const look = () => {
-          const now = [...document.querySelectorAll('.map-region, .map-book-name')].map(e => `${e.hidden}${e.style.transform}`).join();
-          same = now === last ? same + 1 : 0;
-          last = now;
-          if (same >= 15) done(); else requestAnimationFrame(look);
-        };
-        look();
-      }));
-      const got = await page.evaluate(meeting);
-      expect(got.shown).toBeGreaterThan(0);
-      expect(got.met).toEqual([]);
-      expect(errors).toEqual([]);
-    } finally { await close(); }
   });
 });

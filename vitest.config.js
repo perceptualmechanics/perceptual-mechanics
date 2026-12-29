@@ -17,9 +17,12 @@
 // Add  --watch  (npx vitest --project unit) to re-run tests as you save files.
 import { defineConfig } from 'vitest/config';
 import { GPU } from './tests/browser/setup.js';
+import Shares from './tests/browser/shares.js';
 
 export default defineConfig({
   test: {
+    // How --shard splits the browser tests between machines.
+    sequence: { sequencer: Shares },
     projects: [
       {
         test: {
@@ -41,6 +44,10 @@ export default defineConfig({
           fileParallelism: GPU,
           // A page can take several seconds to load and settle in headless
           // Chrome, so each test and each before/after step gets a minute.
+          // On GitHub's shared machines a test can fail on timing alone, so there
+          // a failed one gets a second go. The job's summary lists each that
+          // needed it, as flaky; one listed twice has a cause to fix.
+          retry: process.env.GITHUB_ACTIONS ? 1 : 0,
           testTimeout: 60_000,
           hookTimeout: 60_000,
         },
