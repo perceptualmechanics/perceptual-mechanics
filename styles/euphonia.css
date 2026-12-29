@@ -1004,7 +1004,7 @@ fieldset[data-touched] .b-problem, .b-problem.is-broken { color: var(--signal-te
 .roof-screen :is(p, li) { font-size: 1.12rem; line-height: 1.5; }
 .roof-screen p { margin: 0 0 0.8rem; }
 /* A choice says what you do, and is big enough for a thumb. */
-.roof-choice { display: block; margin: 0.6rem 0; padding: 0.65rem 1rem; font-size: 1.12rem; line-height: 1.5; color: var(--paper); background: var(--case); border: 1px solid var(--frame); text-decoration: none; }
+.roof-choice { display: block; margin: 1.2rem 0; padding: 0.65rem 1rem; font-size: 1.12rem; line-height: 1.5; color: var(--paper); background: var(--case); border: 1px solid var(--frame); text-decoration: none; }
 .roof-choice:hover { border-color: var(--accent); }
 :is(.roof-choice, .roof-die, .roof-book a, .roof-friend summary):focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
 .roof-choice.is-onward { color: var(--ground); background: var(--skip); border-color: var(--skip); font-weight: 600; }
