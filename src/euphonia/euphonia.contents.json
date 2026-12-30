@@ -1,0 +1,36 @@
+{
+  "about": "The panel's Contents, kept by the site: its groups in order, and each entry's name with one line under it. An entry opens a page of the panel (page) or leaves for a tab's address (go, tab). The regions are the book's, in its order, each with its line here by name; the build stops if a region has no line, or a line no region. {New} and {core} are how many classes the book adds and how many it takes from the core rules.",
+  "groups": [
+    { "name": "Start here", "entries": [
+      { "name": "Welcome", "page": "welcome", "line": "What Euphonia is, and the year you've walked into." },
+      { "name": "Play tonight", "page": "tonight", "line": "Ten minutes by yourself, or an evening or two with friends." },
+      { "name": "Make a character", "go": "#builder", "tab": "builder", "line": "Pick a few things and the sheet fills itself in." }
+    ] },
+    { "name": "Who you can be", "entries": [
+      { "name": "The classes", "go": "#classes", "tab": "books", "line": "{New} new ones, and the {core} you know." },
+      { "name": "The Reading", "go": "#reading", "tab": "reading", "line": "Answer a few questions and meet someone you could play." },
+      { "name": "People", "page": "people", "line": "Who's out there, region by region, and where to find them on the globe." }
+    ] },
+    { "name": "Where you can go", "id": "regions", "regions": {
+      "Europe": "Nobody asks whether you can do magic, only who signed for it.",
+      "Mutapa and the Indian Ocean": "Everyone trades with it, and no one can copy it.",
+      "The Ottomans, Persia and the Horn": "Coffee, silk and pilgrims, and a quarrel over who may touch magic.",
+      "West and Central Africa": "Gold, brass and drums, and Europeans renting the ground under their forts.",
+      "India": "Permission is the currency.",
+      "East and Southeast Asia": "A boy emperor means to find out whose reading of the sky is right.",
+      "The Americas": "A Sapa Inca rules from Cusco again, and the Andes are at war.",
+      "Oceania": "The maps call it blank. The people who live there could fill it in.",
+      "The Steppe and the North": "Ride for a year and never come to a fence."
+    } },
+    { "name": "What you can do", "entries": [
+      { "name": "Adventures and Hooks", "page": "games", "line": "Campaigns, each with a pitch and a handful of ways in." },
+      { "name": "The Venice Job", "page": "module-venice", "line": "Venice has a report it means to sell. See that it doesn't." },
+      { "name": "The Night the Hunt Came", "page": "module-hunt", "line": "The Wild Hunt is coming to a market town, and you're in its way." }
+    ] },
+    { "name": "About this map", "entries": [
+      { "name": "This moment", "page": "moment", "line": "Today, three and a half centuries back, by more calendars than one." },
+      { "name": "About the map", "page": "about", "line": "Where the coasts, the borders and the moon come from." },
+      { "name": "The ribbons", "page": "ribbons", "line": "The word for euphony, in the languages along the top and bottom." }
+    ] }
+  ]
+}

@@ -24,13 +24,12 @@ const sheetOver = async (page, p) => {
 };
 
 describe.each([['phone', PHONE], ['desktop', DESKTOP]])('the books and modules on a %s', (_, size) => {
-  test('Contents lists both modules and the books', async () => {
+  test('Contents lists both modules', async () => {
     const { page, close } = await open('/euphonia/#contents', size);
     try {
       await page.waitForSelector('.map-panel-contents:not([hidden])');
       const listed = await page.$$eval('.map-panel-contents button', bs => bs.map(b => b.textContent).join('\n'));
       for (const m of modules) expect(listed).toContain(m.title);
-      expect(listed).toContain('The books');
     } finally { await close(); }
   });
 

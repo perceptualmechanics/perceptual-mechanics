@@ -28,7 +28,7 @@ import { verifyEuphoniaRooftop } from './scripts/verify-euphonia-rooftop.mjs';
 import { verifyEuphoniaReading } from './scripts/verify-euphonia-reading.mjs';
 import { readingMap } from './scripts/euphonia-reading-map.mjs';
 import { verifyEuphoniaTongues, verifyTongueRibbons } from './scripts/verify-euphonia-tongues.mjs';
-import { injectEuphonia, euphoniaFooter } from './scripts/euphonia-page.js';
+import { injectEuphonia, classesHtml, euphoniaFooter } from './scripts/euphonia-page.js';
 import { pictureLinks, workshopPages, workshopPaths } from './scripts/workshop.js';
 
 const HERE = import.meta.dirname;
@@ -325,6 +325,17 @@ function euphoniaPlacesPlugin() {
       if (errors.length) this.error(`euphonia places: ${errors.join('; ')}`);
       return `export default ${JSON.stringify({ seats, regions, people })};`;
     },
+  };
+}
+
+// The classes' pages (scripts/euphonia-classes.js), as a module the books tab
+// fetches when it first opens.
+const CLASSES_ID = 'virtual:euphonia-classes';
+function euphoniaClassesPlugin() {
+  return {
+    name: 'pm-euphonia-classes',
+    resolveId: id => (id === CLASSES_ID ? `\0${CLASSES_ID}` : null),
+    load: id => (id === `\0${CLASSES_ID}` ? `export default ${JSON.stringify(classesHtml())};` : null),
   };
 }
 
@@ -654,7 +665,7 @@ function verifyStyleHash(outDir, root) {
 
 export default defineConfig({
   // The gates that run in workers come first, so they start before the rest.
-  plugins: [verifyEuphoniaMapPlugin(), verifyEuphoniaBuilderPlugin(), landingMarkupPlugin(), workMarkupPlugin(), euphoniaMarkupPlugin(), workshopPlugin(), euphoniaPlacesPlugin(), euphoniaReadingMapPlugin(), verifyEuphoniaReadingPlugin(), verifyEuphoniaRooftopPlugin(), euphoniaWheelPlugin(), euphoniaPlenumPlugin(), euphoniaThemesPlugin(), euphoniaFacesPlugin(), sceneAccentsPlugin(), essaysPlugin(), verifyLinksPlugin(), verifyResonancesPlugin(), verifyScrollMarksPlugin(), verifyLandingPlugin(), verifyAriaPlugin(), verifyCssInvariantsPlugin(), verifyCountsPlugin(), verifyQuizWheelPlugin(), euphoniaSheetsPlugin(), euphoniaReleasePlugin(), verifyEuphoniaPlugin(), verifyEuphoniaSrdPlugin(), verifyEuphoniaTonguesPlugin(), verifyEuphoniaThemesPlugin(), prerenderTextPages()],
+  plugins: [verifyEuphoniaMapPlugin(), verifyEuphoniaBuilderPlugin(), landingMarkupPlugin(), workMarkupPlugin(), euphoniaMarkupPlugin(), workshopPlugin(), euphoniaPlacesPlugin(), euphoniaClassesPlugin(), euphoniaReadingMapPlugin(), verifyEuphoniaReadingPlugin(), verifyEuphoniaRooftopPlugin(), euphoniaWheelPlugin(), euphoniaPlenumPlugin(), euphoniaThemesPlugin(), euphoniaFacesPlugin(), sceneAccentsPlugin(), essaysPlugin(), verifyLinksPlugin(), verifyResonancesPlugin(), verifyScrollMarksPlugin(), verifyLandingPlugin(), verifyAriaPlugin(), verifyCssInvariantsPlugin(), verifyCountsPlugin(), verifyQuizWheelPlugin(), euphoniaSheetsPlugin(), euphoniaReleasePlugin(), verifyEuphoniaPlugin(), verifyEuphoniaSrdPlugin(), verifyEuphoniaTonguesPlugin(), verifyEuphoniaThemesPlugin(), prerenderTextPages()],
   build: {
     assetsInlineLimit: inlineUnderPolicy,
     cssMinify: 'esbuild',

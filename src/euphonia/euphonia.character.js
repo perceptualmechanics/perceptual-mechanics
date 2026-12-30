@@ -309,7 +309,7 @@ export function rulebook(srd, euphonia, setting, added, goods) {
     const inline = f => f.text.search(/^\*\*From .+? level \d+\*\*$/m);
     const features = c.features.map(f => (f.name === choices?.feature && inline(f) >= 0 ? { ...f, text: f.text.slice(0, inline(f)).trim() } : f));
     return {
-      ...c, features, die, saves, skills: choice, subclassLevel: grants[0].level, subclassFeature: grants[0].name, spellList: spells,
+      ...c, line: setting.data.class_lines[c.name], features, die, saves, skills: choice, subclassLevel: grants[0].level, subclassFeature: grants[0].name, spellList: spells,
       // Its subclasses, the setting's first: an SRD class takes the books'
       // beside its own, found after the feature that grants them, whose text
       // names only the SRD's. Each says where it's from.

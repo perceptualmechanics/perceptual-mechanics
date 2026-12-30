@@ -1,7 +1,7 @@
 {
-  "commit": "06065cf83a2e03c2ebdb222afe2c15db46a90d84",
+  "commit": "21b728ab1384883c53a4562e251fc36cdeebd468",
   "sha256": "f61a04850a84ff200b733c374cdb7915ac7ce9b381ae3730e4ff1b2bd2282da8",
   "tag": "release-2026-12-29d",
   "released": "2026-12-29T19:07:51-05:00",
-  "from": "build-stamps.json at 06065cf83a2e"
+  "from": "build-stamps.json at 21b728ab1384"
 }

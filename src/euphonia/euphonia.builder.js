@@ -4,7 +4,7 @@
 // so a link is the character, and this browser remembers the last one.
 import { loadBook } from './euphonia.book.js';
 import { h, present } from './euphonia.dom.js';
-import { PARAM, blank, encode, decode, builderLink, choiceOptions, placeGroups, dropChoices, classChoices, subclassChoices, firstFights } from './euphonia.build.js';
+import { PARAM, blank, encode, decode, builderLink, choiceOptions, placeGroups, dropChoices, classChoices, subclassChoices, firstFights, classFacts, counted } from './euphonia.build.js';
 import { chosenIn, classLine, languages as spoken, speciesLine } from './euphonia.chosen.js';
 import { openSaves } from './euphonia.saves.js';
 import { brought } from './euphonia.address.js';
@@ -79,7 +79,9 @@ export async function initBuilder(panel) {
   // screen when the player left.
   const saved = openSaves();
   let state = (await personBuild(brought.get('person'))) ?? decode(brought.get(PARAM) ?? '') ?? decode(saved.shown() ?? '') ?? decode(saved.current()?.code ?? '') ?? blank();
-  let savedCode = encode(state), savedId = saved.list().find(c => c.code === savedCode)?.id ?? null, edited = false;
+  // Kept in an older shape (a field since added, a subclass since renamed), it
+  // is still the one kept.
+  let savedCode = encode(state), savedId = saved.list().find(c => { const kept = decode(c.code); return kept && encode(kept) === savedCode; })?.id ?? null, edited = false;
   if (savedId) saved.select(savedId);
 
   // ---------- the controls, built once; the parts whose shape depends on
@@ -238,9 +240,8 @@ export async function initBuilder(panel) {
     ['The SRD’s classes, with Euphonia’s subclasses', book.classes.filter(c => c.source === 'SRD 5.2.1' && withOurs(c))],
     ['The SRD’s classes', book.classes.filter(c => c.source === 'SRD 5.2.1' && !withOurs(c))],
   ].filter(([, list]) => list.length);
-  // A class's card: the line the book gives it (the SRD's classes have
-  // none), its primary ability, its Hit Point Die and how many subclasses.
-  const classCard = c => ({ line: c.blurb, facts: `${c.traits.find(t => t.trait === 'Primary Ability').value} · d${c.die} · ${c.subclasses.length} subclass${c.subclasses.length === 1 ? '' : 'es'}` });
+  // A class's card: the line the book gives it, and its facts.
+  const classCard = c => ({ line: c.line, facts: classFacts(c, counted(c.subclasses.length, 'subclass')) });
   // The class rows: a class, its level, its subclass once it has one.
   let classShape = null;
   function renderClasses(result) {
@@ -1030,8 +1031,8 @@ export async function initBuilder(panel) {
   // besides (the creature type the setting calls Fae).
   const renames = srd.adapted.changes.filter(c => c.path.endsWith('/name'));
   const renamed = [...new Set(renames.map(c => c.to))], passages = srd.adapted.changes.length - renames.length;
-  const counted = `${passages} passage${passages === 1 ? '' : 's'}`;
-  const adaptedNote = renamed.length ? `Adapted to the setting's names: ${renamed.join(', ')}${passages ? `, and ${counted}` : ''}.` : passages ? `Adapted in ${counted}.` : '';
+  const inPassages = `${passages} passage${passages === 1 ? '' : 's'}`;
+  const adaptedNote = renamed.length ? `Adapted to the setting's names: ${renamed.join(', ')}${passages ? `, and ${inPassages}` : ''}.` : passages ? `Adapted in ${inPassages}.` : '';
   const open = new Set();
   // What each part of the sheet said when last drawn, by its heading's id:
   // a part a choice changed is marked as the choice lands, and euphonia.css

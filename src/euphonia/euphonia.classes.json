@@ -3,9 +3,9 @@
   "source": "Euphonia.md",
   "sha256": "f61a04850a84ff200b733c374cdb7915ac7ce9b381ae3730e4ff1b2bd2282da8",
   "tag": "release-2026-12-29d",
-  "commit": "06065cf83a2e03c2ebdb222afe2c15db46a90d84",
+  "commit": "21b728ab1384883c53a4562e251fc36cdeebd468",
   "exporter": "class-kit/site_export.py",
-  "exporter_version": 52,
+  "exporter_version": 53,
   "rules": {
    "banned": [
     "eladrin",
@@ -35,7 +35,6 @@
   {
    "name": "Counsellor",
    "place": "chapter",
-   "blurb": "Int. A brilliant mind, and the court officer it becomes.",
    "first_fight": {
     "level": 1,
     "title": "Your First Fight, at Level 1",
@@ -717,7 +716,6 @@
   {
    "name": "Courtier",
    "place": "chapter",
-   "blurb": "Cha half caster. The accomplished person every court imagines.",
    "first_fight": {
     "level": 1,
     "title": "Your First Fight, at Level 1",
@@ -1734,7 +1732,6 @@
   {
    "name": "Mhizha",
    "place": "chapter",
-   "blurb": "Int half caster. Mutapa’s artificer: magic through tools.",
    "first_fight": {
     "level": 1,
     "title": "Your First Fight, at Level 1",
@@ -2898,7 +2895,6 @@
   {
    "name": "Natural Philosopher",
    "place": "chapter",
-   "blurb": "Int. No magic: the laws the world already obeys.",
    "first_fight": {
     "level": 1,
     "title": "Your First Fight, at Level 1",
@@ -3462,7 +3458,6 @@
   {
    "name": "Physician",
    "place": "chapter",
-   "blurb": "Int full caster. The arcane healer.",
    "first_fight": {
     "level": 1,
     "title": "Your First Fight, at Level 1",
@@ -5162,7 +5157,6 @@
   {
    "name": "Revelator",
    "place": "chapter",
-   "blurb": "Wis half caster. The planes of the Plenum.",
    "first_fight": {
     "level": 1,
     "title": "Your First Fight, at Level 1",
@@ -7397,7 +7391,6 @@
   {
    "name": "Danae",
    "place": "border",
-   "blurb": "Cha full caster. The Hidden’s vessels, and its courts.",
    "first_fight": {
     "level": 1,
     "title": "Your First Fight, at Level 1",

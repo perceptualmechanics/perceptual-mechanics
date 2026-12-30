@@ -1,7 +1,8 @@
 // The tabs over /euphonia/: the rooftop first, then the Reading, once the book
 // exports it, the map, the character builder and the books' shelf. The address
 // says which is open (#builder; #books; #reading and #rooftop and their steps;
-// any other address is the map's, a region's chapter included),
+// the books tab has the classes too, #classes and a page for each; any other
+// address is the map's, a region's chapter included),
 // so a link to any of them opens it. /euphonia/ alone opens on the rooftop, or
 // where a return left off (euphonia.door.js). Their code loads when the tab
 // first opens.
@@ -16,6 +17,7 @@ import { openSaves } from './euphonia.saves.js';
 import { brought } from './euphonia.address.js';
 import { saw } from './euphonia.seer.js';
 import { showDrawing } from './euphonia.drawing.js';
+import { initBooks, isBooks } from './euphonia.classes.js';
 
 // The Reading's file, fetched beside its code rather than after it: one after
 // the other, they were most of a first visit's wait for the crossroads. The
@@ -32,7 +34,7 @@ function initTabs(list) {
   // The Reading and the rooftop have steps, each with an address of its own
   // (#reading-s1, #rooftop-3).
   const names = tabs.map(t => t.id.replace('tab-', ''));
-  const [mapTab, readingTab, rooftopTab, builderTab] = ['map', 'reading', 'rooftop', 'builder'].map(n => names.indexOf(n));
+  const [mapTab, readingTab, rooftopTab, builderTab, booksTab] = ['map', 'reading', 'rooftop', 'builder', 'books'].map(n => names.indexOf(n));
   // With the tabs running, the map's stage is a tab's panel, not a region of
   // its own.
   const map = panels[mapTab];
@@ -41,18 +43,23 @@ function initTabs(list) {
   map.setAttribute('aria-labelledby', tabs[mapTab].id);
 
   const fromAddress = () => {
-    const name = location.hash.slice(1), i = names.findIndex(n => n !== 'map' && (name === n || name.startsWith(`${n}-`)));
+    const name = location.hash.slice(1);
+    if (isBooks(name)) return booksTab;
+    const i = names.findIndex(n => n !== 'map' && (name === n || name.startsWith(`${n}-`)));
     return i < 0 ? mapTab : i;
   };
   let builder = null, reading = null, rooftop = null, globe = null, open = -1;
   // The address each tab was left at, which is where it comes back to: the
-  // step the Reading or the rooftop had reached. The map's chapters close
+  // step the Reading or the rooftop had reached, the class being read. The
+  // map's chapters close
   // behind it, so it comes back to the globe.
   const leftAt = names.map(n => (n === 'map' ? '#globe' : `#${n}`));
+  const showBooks = initBooks(panels[booksTab]);
   const startGlobe = () => { globe ??= initMap(map); };
   // The character the builder holds.
   const built = () => { const code = openSaves().shown(); return code ? decode(code) : null; };
-  function select(i, { focus = false, record = true } = {}) {
+  function select(i, { focus = false, record = true, followed = false } = {}) {
+    const within = open === i;
     // Leaving the builder, the map learns whether a Revelator stands in it.
     if (open === builderTab && i !== builderTab) saw('builder', built());
     open = i;
@@ -69,6 +76,7 @@ function initTabs(list) {
     if (record) history.replaceState(history.state, '', `${location.pathname}${leftAt[i]}`);
     if (i !== mapTab) leftAt[i] = location.hash;
     if (i === mapTab) startGlobe();
+    if (i === booksTab) showBooks(location.hash.slice(1), { followed, within });
     if (isBuilder && !builder) builder = import('./euphonia.builder.js').then(m => m.initBuilder(panels[i]));
     if (isReading && !reading) {
       // Before the panel's first paint, so no one sees the other opening first.
@@ -103,7 +111,7 @@ function initTabs(list) {
     select((to + tabs.length) % tabs.length, { focus: true });
   });
   // A link within the page to the builder, or back to the map's chapters.
-  addEventListener('hashchange', () => select(fromAddress(), { record: false }));
+  addEventListener('hashchange', () => select(fromAddress(), { record: false, followed: true }));
 
   list.hidden = false;
   let last = null;

@@ -1,7 +1,7 @@
 import { existsSync, readFileSync } from 'node:fs';
 import { euphoniaFiles } from './verify-euphonia.mjs';
 import { avifSize, coverFile, coverSizes, coverWidths } from './euphonia-covers.mjs';
-import { inline, blocks } from '../src/euphonia/euphonia.markdown.js';
+import { inline, blocks, fill } from '../src/euphonia/euphonia.markdown.js';
 import { slug } from '../src/euphonia/euphonia.places.js';
 import { worldData, fixturesData, calendarsData, reliefData, rosesData, bordersData } from './verify-euphonia-map.mjs';
 import { capitalOf, ribbonLine, tonguesData } from './verify-euphonia-tongues.mjs';
@@ -9,6 +9,7 @@ import { THEMES, THEME_KEY, THEME_PARAM } from '../src/euphonia/euphonia.themes.
 import { DRAFT_NOTE_HTML } from './euphonia-draft-note.mjs';
 import { OPENING } from '../src/euphonia/euphonia.steps.js';
 import { rooftop, rooftopPlain } from './rooftop.js';
+import { classCounts, classViews } from './euphonia-classes.js';
 
 const esc = s => String(s)
   .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
@@ -52,8 +53,8 @@ function catalog(items) {
 // globe is out of sight until the globe has the keyboard's focus, and always
 // there for a screen reader. Everything to read is in
 // its panel: the contents, each region's chapter, the moment shown, how the
-// map is made, the classes and the games.
-function mapStage({ classes, regions, adventures, hidden, people, sheets, welcome, modules, links }, world, fixtures, calendars, tongues) {
+// map is made and the games.
+function mapStage(d, world, fixtures, calendars, tongues) {
   const globe = `<div class="map-cell"><div class="map-disc" tabindex="0" role="group" aria-label="The globe" aria-describedby="map-help map-plenum-about">
 <canvas class="map-ambient" aria-hidden="true"></canvas>
 <canvas class="map-ambient map-plenum" aria-hidden="true"></canvas>
@@ -70,7 +71,7 @@ ${globe}
 <button type="button" class="map-panel-close" aria-label="Close panel">&#215;</button>
 </div>
 <h2 id="map-panel-title" class="map-panel-title" tabindex="-1"></h2>
-${panelSections({ classes, regions, adventures, hidden, people, sheets, welcome, modules, links }, world, fixtures, calendars, tongues)}
+${panelSections(d, world, fixtures, calendars, tongues)}
 <section class="map-panel-pick" aria-labelledby="map-panel-pick-title" hidden>
 <h3 id="map-panel-pick-title">The place you picked</h3>
 <dl class="map-panel-facts"></dl>
@@ -83,7 +84,7 @@ ${panelSections({ classes, regions, adventures, hidden, people, sheets, welcome,
 <details class="map-chapter-more map-panel-placed"><summary><h3 id="map-panel-places-title">Places on the map</h3></summary>
 <ul class="map-panel-places" aria-labelledby="map-panel-places-title"></ul>
 </details>
-${regions.status === 'draft' ? `${DRAFT_NOTE_HTML}\n` : ''}</div>
+${d.regions.status === 'draft' ? `${DRAFT_NOTE_HTML}\n` : ''}</div>
 </div>
 <p class="map-status" aria-live="polite"></p>
 <div class="map-peek" hidden><p class="map-peek-label"></p><button type="button" class="map-peek-back">Back to entry</button></div>
@@ -108,7 +109,7 @@ const CROSS_REFERENCE = /\([A-Z][^)]*,[^)]*\)/;
 const LEAD = /^\*\*[^*]+\*\*\s*/;
 // The doors' names, as the Reading's frame words them; without the Reading
 // the Welcome is the front door, under the names it has always had.
-const doorNames = () => (hasReading() ? JSON.parse(readFileSync(READING, 'utf8')).data.frame.doors : { play: 'Play tonight', explore: 'Explore the world' });
+const doorNames = () => (hasReading() ? readingFrame().doors : { play: 'Play tonight', explore: 'Explore the world' });
 // The quiet line for those who build on the setting, on either front door.
 const forBuilders = welcome => `<p class="welcome-open">${inline(sentences(welcome.building.replace(LEAD, ''))[0])} <a href="#orc-notice">The ORC Notice</a></p>`;
 function welcomePage(welcome, games) {
@@ -132,7 +133,7 @@ ${[...welcome.opening, ...welcome.world].map(p => `<p>${inline(p)}</p>`).join('\
 ${door(esc(doorNames().play), `${tonight.map(g => `<p>${inline(g.ready.replace(LEAD, ''))}</p>`).join('\n')}
 ${ways([page('games', 'Adventures and Hooks')])}`)}
 ${door('Make a character', ways([...(hasReading() ? ['<a href="#reading" data-leave="tab-reading">The Reading</a>'] : []), '<a href="#builder" data-leave="tab-builder">The character builder</a>']))}
-${door(esc(doorNames().explore), ways(['<button type="button" data-leave>The globe</button>', page('contents', 'The State of the World'), page('people', 'People')]))}
+${door(esc(doorNames().explore), ways(['<button type="button" data-leave>The globe</button>', '<a href="#regions">The State of the World</a>', page('people', 'People')]))}
 ${forBuilders(welcome)}
 </section>`;
 }
@@ -178,7 +179,8 @@ export function themePick() {
 const READING = new URL('../src/euphonia/euphonia.reading.json', import.meta.url);
 const hasReading = () => existsSync(READING);
 export const readingPictures = () => JSON.parse(readFileSync(new URL('../src/euphonia/euphonia.reading.pictures.json', import.meta.url), 'utf8'));
-const readingFrame = () => (hasReading() ? JSON.parse(readFileSync(READING, 'utf8')).data.frame : null);
+const readingFile = () => (hasReading() ? JSON.parse(readFileSync(READING, 'utf8')) : null);
+const readingFrame = () => readingFile()?.data.frame ?? null;
 function reading(welcome, firstLook) {
   const frame = readingFrame();
   if (!frame) return '';
@@ -279,7 +281,7 @@ ${catalog(tongues.unfound.map(u => `<li><span class="t">${esc(u.language)}</span
 // their full level.
 let levelThree = null;
 function sheetLink(sheets, name) {
-  levelThree ??= new Map(hasReading() ? JSON.parse(readFileSync(READING, 'utf8')).data.roster.filter(p => p.build).map(p => [p.name, p.id]) : []);
+  levelThree ??= new Map((readingFile()?.data.roster ?? []).filter(p => p.build).map(p => [p.name, p.id]));
   const sh = sheets.find(x => x.name === name), id = levelThree.get(name);
   const full = sh ? `<a class="sheet-link" href="/euphonia/sheets/${esc(sh.file)}">${id ? 'At full strength' : 'Character sheet'}</a> (${esc(sh.line)})` : '';
   return id ? `<a href="/euphonia/?person=${esc(id)}#builder">Character sheet</a>${full ? ` · ${full}` : ''}` : full;
@@ -427,7 +429,7 @@ function builder() {
 
 // The panel's pages, each shown on its own: the contents; the moment the
 // map shows (its readouts, filled as time runs); how the map is made; the
-// classes; the games; and each region's chapter, as a template the panel
+// games; and each region's chapter, as a template the panel
 // copies when the region opens.
 // The states of 1668: whose they are, under what licence, how they're drawn,
 // and every change from the record, from the vendored provenance.
@@ -442,10 +444,11 @@ function bordersNote({ provenance: b, polities, fronts }) {
 // page (euphonia.covers.json, drawn by scripts/euphonia-covers.mjs), over the
 // book's page count and size, read from the PDF on Google Drive
 // (euphonia.links.json) that it opens, and, where the site holds the book,
-// the part that holds it: the globe's chapters, the classes, a module's page.
+// the part that holds it: the globe's chapters, the classes on this tab, a
+// module's page.
 const drive = (links, pdf) => `https://drive.google.com/file/d/${links.drive[pdf]}/view`;
 const moduleAddress = m => `module-${m.key}`;
-const HELD = { setting: ['#contents', 'See it on the globe'], classes: ['#classes', 'Browse the classes'] };
+const HELD = { setting: ['#regions', 'See it on the globe'], classes: ['#classes', 'Browse the classes'] };
 function heldAt(b, modules) {
   const m = modules.find(x => x.pdf === b.pdf);
   return m ? [`#${moduleAddress(m)}`, 'Get the sheets'] : HELD[b.key];
@@ -470,11 +473,15 @@ function cover(b, line, modules, links, covers) {
 </div>
 </li>`;
 }
-// The shelf, the books tab's panel: what Euphonia is, then each row's books
-// under its name, then the books linked in words.
-function shelf({ books, modules }, { rows, below }, links, covers, welcome) {
+// The books tab's panel: the shelf (what Euphonia is, then each row's books
+// under its name, then the books linked in words). The classes, which take its
+// place, come when the tab first opens (classesHtml, euphonia.classes.js):
+// they'd be a fifth more page for everyone who never asks for them.
+function booksPanel(d) {
+  const { links, covers, shelf: { rows, below }, welcome: { data: welcome }, modules: { data: { books, modules } } } = d;
   const titled = title => books.find(b => b.title === title);
-  return `<section class="shelf" id="the-books" role="tabpanel" aria-labelledby="tab-books" tabindex="-1" hidden>
+  return `<section id="the-books" role="tabpanel" aria-labelledby="tab-books" tabindex="-1" hidden>
+<div class="shelf" data-view="books">
 <p class="shelf-opening">${opening(welcome)}</p>
 ${rows.map(r => `<section class="shelf-row" aria-labelledby="shelf-${slug(r.name)}">
 <h2 id="shelf-${slug(r.name)}" class="shelf-heading">${esc(r.name)}</h2>
@@ -483,7 +490,17 @@ ${r.books.map(({ book, line }) => cover(titled(book), line, modules, links, cove
 </ul>
 </section>`).join('\n')}
 ${below.map(({ book, line }) => `<p class="shelf-below"><a href="${drive(links, titled(book).pdf)}">${esc(book)}</a> ${inline(line)}</p>`).join('\n')}
+</div>
 </section>`;
+}
+export function classesHtml(d = euphoniaFiles()) {
+  return classViews({ ...d, reading: readingFile() }, {
+    sheet: name => sheetLink(d.sheets.data, name),
+    bookOf: place => {
+      const { title, pdf } = d.modules.data.books.find(b => b.key === (place === 'border' ? 'border' : 'classes'));
+      return { title, pdf: drive(d.links, pdf) };
+    },
+  });
 }
 // A module's page: what a table needs, as the book says it; its
 // pregenerated characters' sheets, each opened over the page; its Roll20
@@ -504,7 +521,24 @@ ${catalog(m.pregens.map(p => `<li><span class="t"><a class="sheet-link" href="/e
 // How many of a chapter's sections stand open under its opening: Playing
 // Here, the first in every region's chapter (the globe-people test holds it).
 const OPEN_SECTIONS = 1;
-function panelSections({ classes, regions, adventures, hidden, people, sheets, welcome, modules, links }, world, fixtures, calendars, tongues, relief = reliefData()) {
+// The panel's Contents: the site's groups (euphonia.contents.json), each entry
+// its name with a line under it, the whole of it the entry's to press. A
+// group's address isn't its heading's id, or the browser would jump the window
+// to it as well.
+function contentsPage({ contents, regions, openings }) {
+  const lines = contents.groups.find(g => g.regions).regions, names = regions.data.map(r => r.name);
+  const odd = [...names.filter(n => !lines[n]).map(n => `the region ${n} has no line`), ...Object.keys(lines).filter(n => !names.includes(n)).map(n => `"${n}" is no region`)];
+  if (odd.length) throw new Error(`euphonia.contents.json: ${odd.join('; ')}`);
+  const entry = (name, line, way) => `<li>${way(esc(name))}<p>${esc(fill(line, classCounts(openings.data)))}</p></li>`;
+  const button = attr => name => `<button type="button" ${attr}>${name}</button>`;
+  const listed = g => (g.regions
+    ? names.map(n => entry(n, lines[n], button(`data-region="${slug(n)}"`)))
+    : g.entries.filter(e => e.tab !== 'reading' || hasReading()).map(e => entry(e.name, e.line, e.page ? button(`data-page="${e.page}"`) : name => `<a href="${e.go}" data-leave="tab-${e.tab}">${name}</a>`)));
+  return `<nav class="map-panel-page map-panel-contents" aria-label="Contents" data-title="Contents" data-address hidden>
+${contents.groups.map(g => `<h3${g.id ? ` data-group="${g.id}" tabindex="-1"` : ''}>${esc(g.name)}</h3>\n<ul>\n${listed(g).join('\n')}\n</ul>`).join('\n')}
+${regions.status === 'draft' ? `${DRAFT_NOTE_HTML}\n` : ''}</nav>`;
+}
+function panelSections({ regions, adventures, hidden, people, sheets, welcome, modules, links, contents, openings }, world, fixtures, calendars, tongues, relief = reliefData()) {
   const cited = Object.values(calendars.sources).map(s => `<a href="${esc(s.url)}">${esc(s.title)}</a>`).join(', ');
   const lakes = world.historic.map(l => `${esc(l.name)} (${esc(l.date)})`).join(', ');
   const versions = [...new Set(world.provenance.files.map(f => f.version))].join(' and ');
@@ -512,19 +546,7 @@ function panelSections({ classes, regions, adventures, hidden, people, sheets, w
   // A game whose "Ready to run" one-shot is a module ("*Euphonia: The Venice
   // Job*, …") leads to that module's page.
   const moduleOf = g => modules.data.modules.find(m => g.ready?.includes(`*Euphonia: ${m.title}*`));
-  const pages = [['welcome', 'Welcome'], ['moment', 'This moment'], ['about', 'About the map'], ['classes', 'The classes'], ['people', 'People'], ['games', 'Adventures and Hooks'], ...modules.data.modules.map(m => [moduleAddress(m), m.title]), ['ribbons', 'The ribbons']];
-  return `<nav class="map-panel-page map-panel-contents" aria-label="Contents" data-title="Contents" data-address hidden>
-<h3>The State of the World</h3>
-<ul>
-${regions.data.map(r => `<li><button type="button" data-region="${slug(r.name)}">${esc(r.name)}</button></li>`).join('\n')}
-</ul>
-<h3>The book</h3>
-<ul>
-<li><button type="button" data-go="#rooftop">The rooftop</button></li>
-${hasReading() ? '<li><button type="button" data-go="#reading">The Reading</button></li>\n' : ''}<li><button type="button" data-go="#books">The books</button></li>
-${pages.map(([id, name]) => `<li><button type="button" data-page="${id}">${name}</button></li>`).join('\n')}
-</ul>
-${regions.status === 'draft' ? `${DRAFT_NOTE_HTML}\n` : ''}</nav>
+  return `${contentsPage({ contents, regions, openings })}
 ${welcomePage(welcome.data, adventures.data)}
 <section class="map-panel-page map-panel-moment" data-page="moment" data-title="This moment" hidden>
 <p class="map-readout">The world between 1 November 1668 and 31 October 1669, on one globe.</p>
@@ -547,9 +569,6 @@ ${hidden.data.tide.map(p => `<p>${inline(p)}</p>`).join('\n')}
 ${bordersNote(bordersData())}
 <p class="note">The sun's place is NOAA's, checked against JPL Horizons; the moon's phases are checked against Espenak's catalogue. ${esc(fixtures.moon.acknowledgment)} The moon is drawn as it looked from north of the tropics; south of them it is mirrored.</p>
 <p class="note">Each date is the one its seat's sundials gave at that moment, and the Hijri day begins at the seat's sunset. The Hijri dates are tabular (the 30-year cycle, from the civil epoch); months begun by sighting the new moon could differ by a day. Which calendar each polity kept: ${cited} (Wikipedia). The Safavids' and the Mughals' are not shown yet: no source in hand says which calendar their governments kept in 1668.</p>
-</section>
-<section class="map-panel-page" data-page="classes" data-title="The classes" data-address hidden>
-${catalog(classes.data.map(c => `<li><span class="t">${esc(c.name)}</span><span class="n">${inline(c.blurb)}</span></li>`))}
 </section>
 ${tonightPage(modules.data.books, links)}
 <section class="map-panel-page" data-page="games" data-title="Adventures and Hooks" data-address hidden>
@@ -619,7 +638,7 @@ export function injectEuphonia(html, d = euphoniaFiles(), world = worldData(), f
     .replace('<!--euphonia-ribbon-bottom-->', bottom)
     .replace('<!--euphonia-tabs-->', tabs())
     .replace('<!--euphonia-map-->', mapStage(d, world, fixtures, calendars, tongues))
-    .replace('<!--euphonia-builder-->', `${builder()}\n${shelf(d.modules.data, d.shelf, d.links, d.covers, d.welcome.data)}`)
+    .replace('<!--euphonia-builder-->', `${builder()}\n${booksPanel(d)}`)
     .replace('<!--euphonia-reading-->', `${rooftop(roof, roofBook, readingFrame())}\n${reading(d.welcome.data, firstLook)}`)
     .replace('<!--euphonia-rooftop-plain-->', rooftopPlain(roof, roofBook))
     .replace('<!--euphonia-colophon-->', colophon(d.welcome.data))

@@ -4807,3 +4807,13 @@ In Chrome and Firefox it holds 60 fps turning, zoomed, with a road held and a re
 - **The newer subclasses are named where they belong:** in the Wizard's and other entries of Classes in 1668, in the regions' Natural fits and in the powers' own people. Each background says who comes out of it, in the book and in the builder.
 - **The Reading follows the sheets,** with a new class, play line and turns for everyone in it whose class changed. A move borrowed from one of them is said to you: seven new lines on your card.
 - **Of the nine PDFs' 846 pages, 165 read differently,** most of them only because the text above them moved. *The World* is 212 pages, two more, and *The Player's Book* 110.
+
+### 7.24.0 — A new Contents, and classes that open
+
+**Contents says what each thing is.** Five groups, from Start here to About this map, and every entry has a line under its name. Each region has its own, in the book's order, and the build stops if one is missing. `#regions` opens the list at the regions, and Back returns to the entry you left by.
+
+**Every class opens.** The classes are on the books tab now: 20 cards, the seven new ones first, each with a line and its facts in words. A new class's page has its opening scene, At a Glance, the chapter's table for choosing a subclass as cards that open, a first fight, people who do it with their sheets, and a way into the builder with the class chosen. A class you know has its place in 1668, what Euphonia adds to it and the book that holds it.
+- **They load with the tab that shows them.** In the page itself they had made it 41 KB heavier, compressed, for everyone; it is 1.4 KB heavier.
+- **A test follows every entry and every card** to what it opens, on a phone and a desktop, and checks that there's more there than the card said and that Back lands on it.
+
+**A character saved before a subclass was renamed keeps it.** Nine have new names since the builder opened, and a Courtier of Art came back with the subclass empty; it opens as Sight, and still as the one saved.

@@ -466,6 +466,8 @@ export async function initMap(stage) {
   const pages = [...panel.querySelectorAll('.map-panel-page')], back = panel.querySelector('.map-panel-back');
   const contentsOpen = document.querySelector('.map-contents-open');
   let opener = null, pick = null, nearest = null;
+  // The entry of Contents the reader left by, which a way back lands on.
+  let leftBy = null;
   // What a name in the panel turned the glass to (a person, a place, a
   // ruler), ringed where it stands with its label.
   let marked = null;
@@ -475,7 +477,7 @@ export async function initMap(stage) {
     returnToOrigin: false,
     // Closed, the glass draws back to the whole mount as the panel slides
     // away, the globe still turned where the reader left it.
-    onClose: () => { unpeek(); chosen = null; pick = null; marked = null; status.textContent = ''; light(); zoomTo({ lon: g.lon0, lat: viewOf(g).lat0 }, 1); },
+    onClose: () => { unpeek(); chosen = null; pick = null; marked = null; leftBy = null; status.textContent = ''; light(); zoomTo({ lon: g.lon0, lat: viewOf(g).lat0 }, 1); },
   });
   panel.querySelector('.map-panel-zoom').addEventListener('click', () => zoomToRegion(chosen));
   // A region whose power has a theme offers it; the page never changes on its
@@ -509,7 +511,14 @@ export async function initMap(stage) {
     openPanel(contentsOpen);
     requestAnimationFrame(() => panelTitle.focus());
   });
-  back.querySelector('button').addEventListener('click', () => { showPage('contents'); panelTitle.focus(); });
+  back.querySelector('button').addEventListener('click', () => { showPage('contents'); backToEntry(); });
+  function backToEntry() {
+    const entry = leftBy;
+    leftBy = null;
+    if (!entry) { panelTitle.focus(); return; }
+    entry.focus({ preventScroll: true });
+    placeAndKeep(() => { panel.scrollTop += entry.getBoundingClientRect().top - panel.getBoundingClientRect().top - panel.clientHeight / 3; });
+  }
   // The front door's ways in: another page of the book, or out of the panel to
   // the globe, or by its link to the builder, whose tab then has the focus.
   for (const door of panel.querySelectorAll('.map-panel-welcome, .map-panel-tonight')) door.addEventListener('click', e => {
@@ -521,11 +530,19 @@ export async function initMap(stage) {
     closer.close();
   });
   panel.querySelector('.map-panel-contents').addEventListener('click', e => {
-    const b = e.target.closest('button');
+    const b = e.target.closest('button, [data-leave]');
     if (!b) return;
+    if (b.dataset.leave) {
+      // Its link leaves for another tab, which then has the focus. Back comes
+      // back to Contents, wherever Contents was opened from.
+      history.replaceState(history.state, '', '#contents');
+      opener = document.getElementById(b.dataset.leave);
+      closer.close();
+      leftBy = b;
+      return;
+    }
+    leftBy = b;
     if (b.dataset.page) { showPage(b.dataset.page); panelTitle.focus(); return; }
-    // A tab's address (#reading, #books): the focus goes back to its tab.
-    if (b.dataset.go) { opener = document.getElementById(`tab-${b.dataset.go.slice(1)}`); closer.close(); location.hash = b.dataset.go; return; }
     const r = regions.find(x => x.id === b.dataset.region);
     showRegion(r);
     clearMention();
@@ -1467,8 +1484,9 @@ export async function initMap(stage) {
   // A link to a region (#europe) opens its chapter; one to a place in it
   // (#place-europe-venice, from the People page), the chapter at that
   // place's fold, open; one to a page of the panel the page marks as having
-  // an address (data-address: #welcome, #contents, #classes, #games, a
-  // module's #module-venice), that; one to the People page (#people), or to
+  // an address (data-address: #welcome, #contents, #games, a
+  // module's #module-venice), that; one to a group of Contents (#regions),
+  // Contents at that group; one to the People page (#people), or to
   // its Notable People (#notable-people), that.
   const addressed = new Set(pages.filter(p => 'address' in p.dataset).map(pageName));
   const chapterOf = id => id && regions.find(x => panel.querySelector(`template[data-region="${x.id}"]`).content.getElementById(id));
@@ -1483,7 +1501,17 @@ export async function initMap(stage) {
     if (r) { openChapter(r, g.cell); return; }
     const holder = chapterOf(id);
     if (holder) { openFold(holder, id); return; }
-    if (addressed.has(id)) { openPage(id); requestAnimationFrame(() => panelTitle.focus()); return; }
+    if (addressed.has(id)) {
+      openPage(id);
+      requestAnimationFrame(() => { if (id === 'contents') backToEntry(); else panelTitle.focus(); });
+      return;
+    }
+    const group = id && panel.querySelector(`.map-panel-contents [data-group="${CSS.escape(id)}"]`);
+    if (group) {
+      openPage('contents');
+      requestAnimationFrame(() => { group.focus({ preventScroll: true }); placeAndKeep(() => scrollUnderBar(group)); });
+      return;
+    }
     const people = panel.querySelector('.map-panel-people');
     if (id !== 'people' && !(id && people.querySelector(`#${CSS.escape(id)}`))) return;
     showPage('people');

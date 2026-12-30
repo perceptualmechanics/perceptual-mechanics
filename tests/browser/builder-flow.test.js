@@ -5,6 +5,7 @@
 import { describe, test, expect, beforeAll, afterAll } from 'vitest';
 import { open, axe, PHONE, DESKTOP } from './page.js';
 import { data, rules, link, shownIn } from './rules.js';
+import { RENAMED, blank, encode } from '../../src/euphonia/euphonia.build.js';
 
 // The names of the builder's sections that are showing, in order.
 const shownSections = page => page.$$eval('.b-section', fs => fs.filter(f => !f.hidden).map(f => f.querySelector('legend').textContent.trim()));
@@ -326,4 +327,21 @@ describe.each([['phone', PHONE], ['desktop', DESKTOP]])('the builder\'s flow on 
     test('axe finds no problems', async () => expect(await axe(page, 'body')).toEqual([]));
     test('no script errors', () => expect(errors).toEqual([]));
   });
+});
+
+// The book renames a subclass now and then (RENAMED in euphonia.build.js):
+// one kept before then opens under the name it has now, still the one saved.
+test('a character saved with a subclass since renamed opens with it, still saved', async () => {
+  const [was, now] = Object.entries(RENAMED.Courtier)[0];
+  const code = encode({ ...blank(), name: 'Kept', classes: [{ class: 'Courtier', level: 3, subclass: was }] });
+  const { page, errors, close } = await open('/euphonia/#books', DESKTOP);
+  try {
+    await page.evaluate(c => localStorage.setItem('pm-euphonia-saved', JSON.stringify({ list: [{ id: 'kept', name: 'Kept', code: c }], open: 'kept', shown: c })), code);
+    await page.click('#tab-builder');
+    await page.waitForSelector('.b-saved-pick select');
+    expect(await page.$eval('.b-saved-pick select', s => s.value)).toBe('kept');
+    expect((await shownIn(page)).classes[0].subclass).toBe(now);
+    expect(await page.$eval('#character-builder .sheet', s => s.textContent)).toContain(now);
+    expect(errors).toEqual([]);
+  } finally { await close(); }
 });

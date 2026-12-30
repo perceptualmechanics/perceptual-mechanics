@@ -2,13 +2,23 @@
 export const PARAM = 'c';
 export const blank = () => ({ name: '', species: '', option: '', size: '', background: '', increases: {}, method: 'standard', base: {}, classes: [{ class: '', level: 1, subclass: '' }], skills: {}, improvements: {}, originFeats: {}, featLists: {}, spells: {}, homeland: '', market: '', styles: {}, expertise: {}, options: {}, optionArts: {}, languages: {} });
 
+// Subclasses the book has renamed since the builder opened, by class: a
+// character kept or shared before then names the old one.
+export const RENAMED = {
+  Courtier: { Arms: 'Honor', Art: 'Sight' },
+  Mhizha: { Armorer: 'Lionskin' },
+  Physician: { Neurologist: 'Anatomist' },
+  Revelator: { 'The Path of Judgment': 'The Bridge', 'The Oceanus': 'The River of Life', 'Mount Olympus': 'The Mountain', 'The Styx': 'The River of Death', Yggdrasil: 'The Tree' },
+};
+const current = c => ({ ...c, subclass: RENAMED[c.class]?.[c.subclass] ?? c.subclass });
+
 // Its choices as JSON, base64url.
 export const encode = state => btoa(String.fromCharCode(...new TextEncoder().encode(JSON.stringify(state)))).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
 export function decode(code) {
   try {
     const bin = atob(code.replace(/-/g, '+').replace(/_/g, '/'));
     const state = JSON.parse(new TextDecoder().decode(Uint8Array.from(bin, c => c.charCodeAt(0))));
-    return state && typeof state === 'object' && Array.isArray(state.classes) ? { ...blank(), ...state } : null;
+    return state && typeof state === 'object' && Array.isArray(state.classes) ? { ...blank(), ...state, classes: state.classes.map(current) } : null;
   } catch { return null; }
 }
 // The character without the choices something it left made. Each choice is
@@ -45,6 +55,12 @@ export const PLACES = [
 export const placeGroups = (list, noun) => (list.every(x => PLACES.some(([p]) => p === x.place))
   ? PLACES.map(([p, label]) => [label(noun), list.filter(x => x.place === p)]).filter(([, l]) => l.length)
   : list.length ? [[`Euphonia’s ${noun}`, list]] : []);
+// A class's facts, on its card in the builder and on the books tab: its
+// primary ability, its Hit Point Die ("D8 per Mhizha level") and what's said
+// of its subclasses, where anything is.
+const traitOf = (c, name) => c.traits.find(t => t.trait === name).value;
+export const classFacts = (c, subclasses) => [traitOf(c, 'Primary Ability'), traitOf(c, 'Hit Point Die').split(' ')[0].toLowerCase(), subclasses].filter(Boolean).join(' · ');
+export const counted = (n, noun) => `${n} ${noun}${n === 1 ? '' : 'es'}`;
 // The book's "Your First Fight" boxes a finished character is shown: its
 // classes', and a subclass's own for that subclass, each from the level it's
 // written at. One stands open through the SRD's first tier of play (levels 1

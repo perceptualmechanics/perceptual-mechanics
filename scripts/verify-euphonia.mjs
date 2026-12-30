@@ -12,7 +12,7 @@ import { avifSize, builtPdf, coverFile, coverWidths, pdfPages, sha256 } from './
 const ROOT = new URL('../', import.meta.url);
 const read = rel => readFileSync(new URL(rel, ROOT), 'utf8');
 // The Reading joins them once the book exports it.
-const FILES = ['classes', 'subclasses', 'items', 'people', 'sheets', 'regions', 'adventures', 'legal', 'hidden', 'characters', 'wheel', 'welcome', 'rooftop', 'languages', 'modules', ...(existsSync(new URL('../src/euphonia/euphonia.reading.json', import.meta.url)) ? ['reading'] : [])];
+const FILES = ['classes', 'subclasses', 'items', 'people', 'sheets', 'regions', 'adventures', 'legal', 'hidden', 'characters', 'wheel', 'welcome', 'rooftop', 'languages', 'modules', 'openings', ...(existsSync(new URL('../src/euphonia/euphonia.reading.json', import.meta.url)) ? ['reading'] : [])];
 
 // What may never reach a Euphonia page, besides draft brackets and braced names
 // awaiting replacement: other people's names, and "Fey" outside the creature
@@ -25,6 +25,8 @@ export function euphoniaFiles() {
   d.links = JSON.parse(read('src/euphonia/euphonia.links.json'));
   d.shelf = JSON.parse(read('src/euphonia/euphonia.shelf.json'));
   d.covers = JSON.parse(read('src/euphonia/euphonia.covers.json'));
+  d.contents = JSON.parse(read('src/euphonia/euphonia.contents.json'));
+  d.srd = JSON.parse(read('src/euphonia/euphonia.srd.json'));
   d.release = existsSync(RELEASE) ? JSON.parse(readFileSync(RELEASE, 'utf8')) : null;
   return d;
 }
@@ -164,7 +166,7 @@ export function verifyEuphonia(d = euphoniaData()) {
   // named as none of its own is, beginning at the level the class takes its
   // subclass (the builder offers it beside the SRD's there), from a book the
   // page can cite, with features to show.
-  const srdClasses = JSON.parse(read('src/euphonia/euphonia.srd.json')).classes;
+  const srdClasses = d.srd.classes;
   const BOOKS = d.modules.data.books.map(b => `Euphonia: ${b.title}`);
   for (const sub of d.subclasses.data) {
     const core = srdClasses.find(c => c.name === sub.class_name);

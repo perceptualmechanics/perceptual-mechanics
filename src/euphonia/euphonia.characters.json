@@ -3,9 +3,9 @@
   "source": "Euphonia.md",
   "sha256": "f61a04850a84ff200b733c374cdb7915ac7ce9b381ae3730e4ff1b2bd2282da8",
   "tag": "release-2026-12-29d",
-  "commit": "06065cf83a2e03c2ebdb222afe2c15db46a90d84",
+  "commit": "21b728ab1384883c53a4562e251fc36cdeebd468",
   "exporter": "class-kit/site_export.py",
-  "exporter_version": 52,
+  "exporter_version": 53,
   "rules": {
    "banned": [
     "eladrin",
@@ -930,6 +930,28 @@
     "Patolli",
     "Lafo"
    ]
+  },
+  "class_lines": {
+   "Artificer": "Works magic through tools, in the older craft Mutapa's art grew from.",
+   "Barbarian": "Fights in a fury that is a state of mind, and is hard to put down.",
+   "Bard": "Carries the words: song, story and memory that change a room.",
+   "Cleric": "Carries a holiness that works, and answers for it to a temple, a church or a god.",
+   "Druid": "Reads the land like a book and borrows its shapes and strength.",
+   "Fighter": "The trained professional, in the century that made war a trade.",
+   "Monk": "A body trained until it's a discipline, and the discipline works.",
+   "Paladin": "Keeps an oath so hard it becomes a power.",
+   "Ranger": "Knows the ground, and what comes over it.",
+   "Rogue": "Gets in where the doors are locked.",
+   "Sorcerer": "Has a raw force coming through them that builds until it's let out.",
+   "Warlock": "Made a deal, and the other side keeps it.",
+   "Wizard": "The licensed scholar of magic, most likely to hold a post.",
+   "Counsellor": "A brilliant mind without magic, right more often than anyone likes.",
+   "Courtier": "The accomplished person every court holds up, who makes it all look easy.",
+   "Danae": "Fae-touched, folding space and season, with a piece of the Hidden inside.",
+   "Mhizha": "Mutapa's artificer, whose devices are built to a standard and work.",
+   "Natural Philosopher": "Uses the laws the world already obeys, with no magic at all.",
+   "Physician": "The scholar-healer, doing by study what the churches did by grace.",
+   "Revelator": "Has seen the real shape of the worlds beyond, and opens small gates to it."
   }
  }
 }

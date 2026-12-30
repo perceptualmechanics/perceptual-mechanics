@@ -515,16 +515,22 @@ mark.map-mention:focus { outline: 1px solid var(--accent); outline-offset: 1px; 
 /* The panel's pages: one shown at a time, the contents leading to the rest. */
 .map-panel-page[hidden], .map-panel-back[hidden] { display: none; }
 .map-panel-back { margin: 0; }
-.map-panel-back button, .map-panel-contents button {
+.map-panel-back button, .map-panel-contents li :is(button, a) {
   font: inherit; color: var(--accent); background: none; border: 0; padding: 0.15rem 0; cursor: pointer; text-align: left;
 }
 .map-panel-back button { font-size: 0.85rem; letter-spacing: 0.08em; text-transform: uppercase; }
 .map-panel-back button::before { content: '← '; }
-.map-panel-back button:hover, .map-panel-back button:focus-visible, .map-panel-contents button:hover, .map-panel-contents button:focus-visible { color: var(--accent-bright); text-decoration: underline; }
-.map-panel-back button:focus-visible, .map-panel-contents button:focus-visible { outline: 1px solid var(--accent); outline-offset: 2px; }
+.map-panel-back button:hover, .map-panel-back button:focus-visible, .map-panel-contents li:hover :is(button, a), .map-panel-contents li :is(button, a):focus-visible { color: var(--accent-bright); text-decoration: underline; }
+.map-panel-back button:focus-visible, .map-panel-contents li:has(:focus-visible) { outline: 1px solid var(--accent); outline-offset: 2px; }
+.map-panel-contents h3:focus { outline: none; }
 .map-panel-contents h3 { font-size: 0.85rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--text-muted); margin: 1.2rem 0 0.4rem; font-weight: 600; }
 .map-panel-contents ul { list-style: none; margin: 0; padding: 0; }
-.map-panel-contents li { border-bottom: 1px solid var(--rule-faint); padding: 0.35rem 0; }
+.map-panel-contents ul:last-of-type { margin-bottom: 1.4rem; }
+/* The whole entry is its button's to press, its line included. */
+.map-panel-contents li { position: relative; border-bottom: 1px solid var(--rule-faint); padding: 0.5rem 0; }
+.map-panel-contents li :is(button, a) { display: inline-block; text-decoration: none; font-size: 1.05rem; line-height: 1.35; padding: 0; outline: none; }
+.map-panel-contents li :is(button, a)::after, a.b-card-name::after { content: ''; position: absolute; inset: 0; }
+.map-panel-contents li p { margin: 0.1rem 0 0; color: var(--text-soft); font-size: 0.92rem; line-height: 1.45; }
 .map-panel-page .note { font-size: 0.85rem; }
 /* The front door: the book's first sentences, one moment of it, then the ways
    in, each door a heading as Contents has them and its ways buttons a thumb
@@ -1072,10 +1078,10 @@ fieldset[data-touched] .b-problem, .b-problem.is-broken { color: var(--signal-te
    own width and height, shows the book's paper (data-own-theme). */
 .shelf { --book-cover: 13rem; --book-gap: 1.6rem; --row: 4; width: calc(var(--row) * var(--book-cover) + (var(--row) - 1) * var(--book-gap)); max-width: 100%; margin: 0 auto; padding: 0.7rem 0 3rem; display: grid; gap: 2.4rem; }
 .shelf[hidden] { display: none; }
-.shelf:focus { outline: none; }
+#the-books:focus { outline: none; }
 .shelf-opening { margin: 0; color: var(--text-soft); }
 /* The shelf opens with what the foot of the other tabs says. */
-main:has(.shelf:not([hidden]), .map-stage:not([hidden]) > .map-panel.open > .map-panel-welcome:not([hidden])) ~ .euphonia-foot .colophon { display: none; }
+main:has(#the-books:not([hidden]) > .shelf:not([hidden]), .map-stage:not([hidden]) > .map-panel.open > .map-panel-welcome:not([hidden])) ~ .euphonia-foot .colophon { display: none; }
 .shelf-row { margin: 0; }
 .shelf-heading { margin: 0 0 0.7rem; color: var(--accent); font-size: 0.9rem; font-weight: 400; letter-spacing: 0.07em; font-variant-caps: small-caps; }
 .shelf-books { display: grid; grid-template-columns: repeat(var(--row), var(--book-cover)); gap: 1.8rem var(--book-gap); margin: 0; padding: 0; list-style: none; }
@@ -1092,6 +1098,47 @@ main:has(.shelf:not([hidden]), .map-stage:not([hidden]) > .map-panel.open > .map
 .book-go { display: flex; flex-direction: column; align-items: flex-start; gap: 0.3rem; margin: 0; padding-top: 0.35rem; font-size: 0.95rem; }
 .shelf-below { margin: 0; color: var(--text-soft); }
 .book-go a:focus-visible, .shelf-below a:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+/* The classes, which take the shelf's place: the list of cards, the builder's
+   own, and a page for each at a reading measure. A subclass is a card that
+   opens, its three answers side by side while there's room. */
+.class-view { max-width: 60rem; margin: 0 auto; padding: 0.7rem 0 3rem; }
+.class-view:not([data-view=classes]) { max-width: 44rem; }
+.class-view[hidden] { display: none; }
+.class-view h2 { margin: 0 0 0.5rem; color: var(--accent); font-size: 1.7rem; font-weight: 600; line-height: 1.25; }
+.class-view h2:focus { outline: none; }
+.class-view h3 { margin: 2rem 0 0.7rem; color: var(--accent); font-size: 1.05rem; font-weight: 400; letter-spacing: 0.07em; font-variant-caps: small-caps; }
+.class-view blockquote { margin: 0.8rem 0; padding-left: 1rem; border-left: 2px solid var(--line); color: var(--text-quiet); }
+ul.b-deck-cards, .class-ways { list-style: none; padding: 0; }
+.class-status:empty { display: none; }
+.class-back { margin: 0 0 0.8rem; font-size: 0.95rem; }
+.class-back a::before { content: '← '; }
+.class-line { margin: 0 0 0.2rem; font-size: 1.2rem; line-height: 1.4; }
+.class-line + .b-card-facts { margin: 0 0 1.4rem; font-size: 0.92rem; }
+a.b-card-name { text-decoration: none; }
+a.b-card-name:focus-visible { outline: none; }
+.class-ways { display: grid; gap: 0.7rem; margin: 0; }
+.class-ways > li { min-width: 0; }
+.class-way { background: var(--surface-deep); border: 1px solid var(--frame-edge); }
+.class-way:hover { border-color: var(--frame); }
+.class-way > summary { padding: 0.7rem 1rem; cursor: pointer; }
+.class-way > :not(summary) { margin-inline: 1rem; }
+.class-way h4 { display: inline; margin: 0; color: var(--paper); font-size: 1.1rem; font-weight: 600; letter-spacing: 0.04em; font-variant-caps: small-caps; }
+.class-start { margin-left: 0.5rem; color: var(--accent); font-size: 0.85rem; }
+.class-when { display: grid; grid-template-columns: 1fr 1fr 5.5rem; gap: 0.3rem 1.2rem; margin-top: 0.35rem; color: var(--text-soft); font-size: 0.92rem; line-height: 1.45; }
+.class-when b { display: block; color: var(--text-muted); font-size: 0.82rem; font-weight: 400; }
+.class-fight { margin-top: 2rem; border-block: 1px solid var(--rule-faint); }
+.class-fight > summary { padding: 0.6rem 0; cursor: pointer; }
+.class-fight h3 { display: inline; margin: 0; }
+:is(.class-way, .class-fight) > summary:focus-visible, .class-view a:focus-visible:not(.b-card-name) { outline: 2px solid var(--focus); outline-offset: 2px; }
+.class-on { display: flex; flex-wrap: wrap; gap: 0.7rem 1rem; margin: 2.2rem 0 0; }
+.class-on a { padding: 0.5rem 1.1rem; background: var(--surface); border: 1px solid var(--line-accent); text-decoration: none; }
+.class-on a:hover { border-color: var(--accent); }
+@media (max-width: 700px) {
+  .class-view .b-deck-cards, .class-when { grid-template-columns: 1fr; }
+  .class-when b { display: inline; }
+  .class-when b::after { content: ':'; }
+  .class-back a { display: inline-block; padding-block: 0.4rem; }
+}
 /* Two to a board where four covers and their gaps (56.8rem), the page's
    gutters (2.5rem) and a classic scrollbar don't fit across. */
 @media (max-width: 970px) {

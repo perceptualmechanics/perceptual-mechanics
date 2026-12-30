@@ -1,0 +1,443 @@
+{
+ "provenance": {
+  "source": "Euphonia.md",
+  "sha256": "f61a04850a84ff200b733c374cdb7915ac7ce9b381ae3730e4ff1b2bd2282da8",
+  "tag": "release-2026-12-29d",
+  "commit": "21b728ab1384883c53a4562e251fc36cdeebd468",
+  "exporter": "class-kit/site_export.py",
+  "exporter_version": 53,
+  "rules": {
+   "banned": [
+    "eladrin",
+    "Feywild",
+    "Shadowfell",
+    "changeling",
+    "genasi",
+    "Seelie",
+    "Unseelie",
+    "Imbas",
+    "Dungeons & Dragons",
+    "D&D"
+   ],
+   "banned_because": "Someone else's names, kept out of everything Euphonia publishes (Appendix E; setting/ip-review.md).",
+   "fey_type": "\\bFey(?=\\s+(?:creatures?\\b|among the creature types))|(?<=\\*)Fey(?=\\.\\*)|(?<=\\bis )Fey\\b|(?<=\\bare )Fey\\b|\\bFey(?= (?:Ancestry|Touched|Wanderer)\\b)|(?<=\\bSummon )Fey\\b|(?<=\\bConjure )Fey\\b|\\b(?:Aberrations?|Beasts?|Celestials?|Constructs?|Dragons?|Elementals?|Fiends?|Giants?|Humanoids?|Monstrosit(?:y|ies)|Oozes?|Plants?|Undead), Fey\\b|\\bFey(?=,? (?:and|or) (?:Aberrations?|Beasts?|Celestials?|Constructs?|Dragons?|Elementals?|Fiends?|Giants?|Humanoids?|Monstrosit(?:y|ies)|Oozes?|Plants?|Undead)\\b)",
+   "fey_type_because": "\"Fey\" survives only as the creature type; the setting's prose says \"fae\" (Book Two, What's Different). The 2024 rules' own names keep it too: Fey Ancestry, Fey Touched, Fey Wanderer, Summon Fey and the SRD's Conjure Fey (Chat, 15 November). So does a list of creature types: \"any Undead, Fey, or Elemental\".",
+   "renames": {
+    "Feywild": "Hidden",
+    "Shadowfell": "Ghostlands"
+   },
+   "renames_because": "The setting's own names for those planes, the first two of the Revelator's Cosmography: the Feywild is the Hidden, the Shadowfell the Ghostlands (setting/whats-out.md, wheel-and-plenum.md). The SRD's \"the Feywild\" reads \"the Hidden\".",
+   "from": "euphonia/names.json, the book's, written here by class-kit/site_export.py: edit that, not this"
+  }
+ },
+ "withheld": [],
+ "data": {
+  "new": [
+   {
+    "name": "Counsellor",
+    "opening": "The Ottoman lines before Candia, in the twenty-first year of the siege. A man in a plain gray kaftan sits on a camp stool under a parasol his servant holds steady, and the Venetian sharpshooters on the bastion stopped wasting powder on him a week ago: nothing they send arrives where he is. \"The third embrasure,\" he tells the archer kneeling beside him. \"He reloads to his right, and he looks before he fires. Count four.\" The archer counts four.\n\nA Counsellor is a mind trained to compute. There's no magic in it that anyone can find, only someone who noticed more and remembered it longer, standing a little behind whoever is in charge. You Observe a creature, you say what you see out loud and a friend's blow lands exactly there.",
+    "glance": "**On your turn.** With your Bonus Action, Observe the creature that matters most, from within 10 feet if you can stand to be that close. With your action, attack, Help a friend beside it or Dodge when they're coming for you. Most of your damage arrives on other people's turns, as Exploit on a friend's hit, so say out loud where to aim.\n\n**Later on.** From level 7, you can spend your action thinking for a friend: when to strike, what's behind them or how to shake something off.\n\n**Off the field.** You ask questions and get true answers: who is lying, which of three doors is trapped, what the ledger hides.",
+    "choosing": [
+     {
+      "name": "Gamester",
+      "start": true,
+      "fight": "Call a hit before the roll for more Exploit dice",
+      "field": "The tables, a plan's chances, a seat where the powerful play",
+      "learn": "Light"
+     },
+     {
+      "name": "Factor",
+      "start": false,
+      "fight": "Buy a foe out of the fight; pay an ally on the spot",
+      "field": "Credit in any town, the worth of anything, debts called in",
+      "learn": "Moderate"
+     },
+     {
+      "name": "Majordomo",
+      "start": false,
+      "fight": "Dirty tricks; preparations revealed",
+      "field": "A fence and a hideout in any town, a family and a crew",
+      "learn": "Heavy"
+     },
+     {
+      "name": "Marshal",
+      "start": false,
+      "fight": "The next attack called; foes you can't lose",
+      "field": "An army read at a glance, the road, the siege",
+      "learn": "Moderate"
+     },
+     {
+      "name": "Spymaster",
+      "start": false,
+      "fight": "Warnings shouted in time; what a creature can do before it does it",
+      "field": "An asset in every town, what a face is hiding",
+      "learn": "Moderate"
+     }
+    ]
+   },
+   {
+    "name": "Courtier",
+    "opening": "Versailles, with the court out from Saint-Germain for the evening. The gardens aren't finished, the palace is half scaffolding and the court is already the finest in the world. A woman crosses the parterre at dusk in a borrowed gown. By the time she reaches the fountain, three dukes have asked who she is, a cardinal has decided she's dangerous and the king has noticed that nobody is looking at him. She bows to him precisely as low as her rank allows, and no lower. He laughs, for the first time that week.\n\nA Courtier fences, writes, speaks five languages and never takes the wrong seat, and does all of it as if it cost nothing. A room can't stop watching someone like that, and you spend its attention as Ease, to turn a failure into a success. Your magic comes from study, a little from every tradition that would teach it.",
+    "glance": "**On your turn.** Close with a light blade, swung on Charisma, and from level 3 land a cut that stings more than it wounds. Keep your Ease for the moment it goes wrong: a slip turned into a graceful recovery, a blow that slides off. The class rewards the leap across the banquet table, and the toast to the enemy's face.\n\n**Off the field.** You are at home in any room with a hierarchy in it, from a king's chamber to a smugglers' crew, and you read it the way a fencer reads a guard: who matters, who is pretending, what will give offense.",
+    "choosing": [
+     {
+      "name": "Grace",
+      "start": false,
+      "fight": "Steady your friends and turn their failed rolls",
+      "field": "A minute's talk changes how someone feels about you; you arrange the evening",
+      "learn": "Heavy"
+     },
+     {
+      "name": "Honor",
+      "start": false,
+      "fight": "Challenge one creature and duel it",
+      "field": "Every salle opens to you, and quarrels come to you to settle",
+      "learn": "Moderate"
+     },
+     {
+      "name": "Psyche",
+      "start": true,
+      "fight": "Stir an enemy's passion, or settle a friend's, by Ease or by spell",
+      "field": "You know a felt passion from a performed one; any hospital lets you work",
+      "learn": "Light"
+     },
+     {
+      "name": "Sight",
+      "start": false,
+      "fight": "Light one creature for your friends, shadow another",
+      "field": "A likeness that keeps watch on its sitter; any house that owns your work receives you",
+      "learn": "Moderate"
+     },
+     {
+      "name": "Verse",
+      "start": false,
+      "fight": "Put on a mask and play its part",
+      "field": "You can perform anything you've seen; a company takes you on for a season",
+      "learn": "Moderate"
+     }
+    ]
+   },
+   {
+    "name": "Mhizha",
+    "opening": "A Viennese drawing room has a Mutapan arc lamp on the mantel, lit day and night, because no one there will admit they don't know how to turn it off. You do.\n\nA Mhizha works magic through tools and devices. Artificers all over the world make pieces that are nobody's but their own; Mutapa's tradition builds to a standard, with parts that fit any other Mhizha's work, devices that come out the same every time and platinum at the heart of anything meant to last. Take the tools away and you're diminished. Lend you a guest room for a week, and it comes back a workshop.\n\nYou're easy to pick out: the work coat with too many pockets and the Arc Gun slung low. In a fight, people learn to watch which way you turn the coil. At first it only means lightning.",
+    "glance": "**On your turn.** Your action fires the Arc Gun, a lightning shot at anything within 120 feet, or casts a spell. Your Bonus Action throws a Preparation from your satchel: smoke to hide behind, a slick that knocks enemies Prone or a flash that blinds. From level 3 your subclass joins in; the Gunner's turret fires whenever you do.\n\n**Later on.** The gun learns other settings. At level 9 it carries your healing across the room, at 11 it fires a pinch of glamour and at 13 it can put an enemy's magic out of tune.\n\n**Off the field.** Each morning you build the day's devices (boots for the climber, a gauntlet for whoever stands in front) and hand them out, so ask the table what tomorrow holds. Between scenes, you mend, retune and take apart whatever nobody else will touch.",
+    "choosing": [
+     {
+      "name": "Chemist",
+      "start": false,
+      "fight": "Elixirs for your friends; an acid shot; Vitriol strips armor",
+      "field": "Assays metal, dresses fields, names poisons by taste",
+      "learn": "Moderate"
+     },
+     {
+      "name": "Constructor",
+      "start": false,
+      "fight": "A built companion holds the doorway and strikes when you shoot",
+      "field": "It hauls, keeps watch and runs errands",
+      "learn": "Heavy"
+     },
+     {
+      "name": "Gunner",
+      "start": true,
+      "fight": "A turret fires whenever you do; later, shells over a crowd",
+      "field": "Ranges and surveys ground, sets a watch, signals for miles",
+      "learn": "Light"
+     },
+     {
+      "name": "Lionskin",
+      "start": false,
+      "fight": "A powered suit with the gun built in: quiet Lioness or gate-holding Lion",
+      "field": "The suit passes for clothes and carries a curiosity",
+      "learn": "Moderate"
+     },
+     {
+      "name": "Mapmaker",
+      "start": false,
+      "fight": "Folds the map to move friends and throw enemies Prone",
+      "field": "Copies maps, finds secret doors, never gets lost",
+      "learn": "Moderate"
+     }
+    ]
+   },
+   {
+    "name": "Natural Philosopher",
+    "opening": "You measure. Where everyone around you points to a spell, a saint or an old story, you take out a rule and a notebook and ask how much, how often and whether it would have happened anyway. You cast nothing. The world already obeys its laws (a beam carries so much and no more, and a ball falls along the curve Galileo worked out thirty years ago), and you know them well enough to make them work for you.\n\nIn a fight, you study a target until you know where to put the shot, and then you put it there. From level 3 you study the room as well, and bring it down on the people in it.",
+    "glance": "**On your turn.** As a Bonus Action, study a creature: you learn a fact about it, and your next crossbow or firearm shot at it this turn has Advantage and deals extra damage. Then shoot it. From level 3, you can study the room instead: drop the chandelier, collapse the scaffold, fire the powder store.\n\n**Later on.** One thing starts to lead to another. At level 9 what you bring down leaves something else to set off, and you see a blow coming in time to shout. By level 15 a chain can end in an explosion, and at the last one kick sets off all of it.\n\n**Off the field.** You're the party's answer to \"why\": why the bridge failed, why the well went bad, why the ward keeps flickering. Yours is the notebook they'll want to borrow.",
+    "choosing": [
+     {
+      "name": "Ballistician",
+      "start": true,
+      "fight": "Your shots ignore partial cover and long range; you aim a battery's guns, and later place shots that blunt, stop or disarm",
+      "field": "Judge any gun or wall; paid work as a master gunner; fireworks and signal rockets",
+      "learn": "Light"
+     },
+     {
+      "name": "Crowner",
+      "start": false,
+      "fight": "Each study also finds a flaw: lower Armor Class or one lost Resistance",
+      "field": "Read a scene and a body for what happened; a court hears you out",
+      "learn": "Light"
+     },
+     {
+      "name": "Experimentalist",
+      "start": false,
+      "fight": "Two experiments prepared at each Long Rest: blasts of fire, lightning, thunder, cold or acid that need no feature of the place, at a small risk to yourself",
+      "field": "Demonstrations that raise money; assaying metals and powders",
+      "learn": "Moderate"
+     },
+     {
+      "name": "Naturalist",
+      "start": false,
+      "fight": "Study tells you a creature's best attack or what it fears, and makes it worse at resisting your Mechanism",
+      "field": "Safe food and water anywhere; remedies and specimens from what you've studied",
+      "learn": "Light"
+     },
+     {
+      "name": "Navigator",
+      "start": false,
+      "fight": "Call out paths that move your allies, and halve the blows aimed at them",
+      "field": "The party is never lost; tides, weather, charts and passage as a ship's pilot",
+      "learn": "Moderate"
+     }
+    ]
+   },
+   {
+    "name": "Physician",
+    "opening": "Lille, last August, in the French trenches before the walls. The surgeon holds a wand in one hand and a tourniquet in the other, and the five men along the trench in front of her are tied to her and to each other by something nobody else can see. When the Spanish shell bursts among them, the first man down is on his feet again before the dust settles, and the second is already getting up.\n\nA priest heals by grace. You heal by study, because you know what's wrong: which wound will kill, which fever will turn, what is in the cup. The knowledge that closes a wound can open one, so your magic mends, wards and, when it has to, harms. When someone drops, you run toward them.",
+    "glance": "**On your turn.** Fight or cast a spell with your action. With your Bonus Action, a touch of Healing Prowess brings a friend back up, or Diagnosis tells the table how hurt an enemy is and where it's weakest. From level 3 your specialty decides how the healing travels: on an arrow, down a chain of linked friends, ripped out of an enemy, on a cloud or through a cut made from across the room.\n\n**Off the field.** You have a case to solve: why the village is sick, what the poisoner used, who stitched this wound before you did.",
+    "choosing": [
+     {
+      "name": "Combat Medic",
+      "start": false,
+      "fight": "Your Prowess Die travels on an arrow, or in place of one; armor, Martial weapons and Extra Attack",
+      "field": "Sites the camp, reads an army's food, sickness and temper, carries the wounded off any field",
+      "learn": "Moderate"
+     },
+     {
+      "name": "Doctor",
+      "start": true,
+      "fight": "Down a chain of linked allies; heal or bolster them anywhere on it, and step to one in trouble",
+      "field": "Doors open for \"the doctor\"; a practice in town tells you who is sick and who is hiding it",
+      "learn": "Light"
+     },
+     {
+      "name": "Hedge Witch",
+      "start": false,
+      "fight": "Ripped out of an enemy, into a friend; curses and shared pain",
+      "field": "The village comes to your door at night; you read any charm or hex and the hand that made it",
+      "learn": "Heavy"
+     },
+     {
+      "name": "Plague Doctor",
+      "start": false,
+      "fight": "On a cloud that mends friends and, from level 6, can turn noxious on enemies",
+      "field": "Quarantine law, bills of health, tracing an outbreak, walking through any cordon",
+      "learn": "Moderate"
+     },
+     {
+      "name": "Surgeon",
+      "start": false,
+      "fight": "Through your instrument's cut, from 60 feet (from level 6, hovering where you send it)",
+      "field": "Public operations bring you the cases nobody else will take; the Field Service, Lanternhall's medics for hire, owes you favors",
+      "learn": "Light"
+     }
+    ]
+   },
+   {
+    "name": "Revelator",
+    "opening": "Ask a Revelator about the hells and she will tell you what she saw there, and she doesn't mean it as a figure of speech. The learned draw the planes as a diagram called the Wheel, with the world at the center, the heavens above and the hells below. She went in spirit to the places behind the names, most often young and seldom by choice, and has spent every year since catching up with what she saw.\n\nIn play, you open a door onto another plane for a moment and let something through: weather from one, a spirit from another, the power of a third behind your strike. Your pathway is the road you were called to walk, one of six, and sooner or later you'll walk it in the body.",
+    "glance": "**On your turn.** Attack or cast, and with your Bonus Action spend a Favor to open a vista: a door to a plane you know, beside a friend or a foe, that lets the plane's Influence through. The plane you opened sets the damage type of your *Planar Strike*, and from level 3 a vista can call a spirit instead. Your Favors come back on a Short Rest, so ask for one when you need it.\n\n**Off the field.** You talk with ghosts, find the waymarks between places and, when the party wonders what lives behind a door, have often been on the other side of it. Your spirit has a manner of its own, and the DM speaks for it.",
+    "choosing": [
+     {
+      "name": "The Bridge",
+      "start": false,
+      "fight": "Weigh the foe that worries you, take the blows meant for your friends and make the Weighed pay",
+      "field": "Read every seal and form, and know which clerk to see",
+      "learn": "Heavy"
+     },
+     {
+      "name": "The River of Life",
+      "start": false,
+      "fight": "Set down a Wellspring and move it around the fight; it lifts the fallen before they roll",
+      "field": "Know whether a well is safe, clean a town's water, find what a river took",
+      "learn": "Heavy"
+     },
+     {
+      "name": "The Mountain",
+      "start": false,
+      "fight": "An extra Favor, and your spirit turns aside blows meant for your friends",
+      "field": "Climb something high and read the country; know the customs of any house",
+      "learn": "Moderate"
+     },
+     {
+      "name": "The River of Death",
+      "start": false,
+      "fight": "Two spirits at a time, then a crowd of the Unpaid let into the fight",
+      "field": "Read a corpse at a glance; the dead take you seriously",
+      "learn": "Moderate"
+     },
+     {
+      "name": "The Tree",
+      "start": true,
+      "fight": "A fighter in the front rank with Martial weapons, who swaps places with their spirit",
+      "field": "A seat at any company's table the night before a battle",
+      "learn": "Light"
+     },
+     {
+      "name": "The Forge",
+      "start": false,
+      "fight": "Temper an ally against the next blow, then send them in burning",
+      "field": "Know who made a thing, borrow any workshop's bench, raise a bridge, forge a thing into what it was meant to be",
+      "learn": "Moderate"
+     }
+    ]
+   },
+   {
+    "name": "Danae",
+    "opening": "Bhaktapur, below the snows, in a valley where three kings live a morning's walk from one another and are seldom all on speaking terms. Four soldiers have come for a woodcarver who agreed to make a window for the wrong king. There he is, across the courtyard, finishing his rice beer with a woman they don't know. She calls to them to come in. The way in is a low doorway, one step deep, and they have been walking through it for some time. Their captain can see the carver pour a second cup. He starts to run, and it begins to snow, on him and nowhere else in the courtyard. When they reach the bench there are two cups on it, and nobody. Across the lane a neighbor has let the carver in, under the iron over her door and past the line of salt. He is halfway up the stairs before he notices he's alone. The woman is standing on the step, looking at the salt. \"Oh,\" he says. \"Please. Come in.\"\n\nYou carry a piece of the Hidden in your soul, and it works through you as nature works through a druid. Space gives where you ask it to: a doorway grows three steps long, two rooftops come within a stride of each other, and later a patch of floor decides that down is somewhere else. A season can ride in each of those shapes, and whoever walks into one feels its weather. Your moment is the chase across the rooftops, with your friends running on ground you made.\n\nThe gift has a price that any border village could name. You are a Hidden creature, so the iron over the door and the salt across the step are meant for you, and at a shuttered house you wait on the step until someone inside asks you in.\n\n*Danae* (DAN-ah-ee; one Danae or many) is this book's word, from the Irish *dán*, a gift, a craft and a fate.",
+    "glance": "**On your turn.** Cast a spell with your action and set a warp with your Bonus Action, in an empty space or right where an enemy stands: a doorway that takes three steps to cross, or two linked spaces that let a friend step from one roof to the next. From level 2 a warp can carry a season (spring flings, summer burns, autumn charms, winter stills), and when you're badly hurt you step half out of the world and keep casting. From level 11, what the Hidden made of you can reach through a warp and take hold.\n\n**Off the field.** You see what others miss: the doors into the Hidden Realm, illusions and shape-changers, and the Hidden among ordinary folk. Later you open the way into the Hidden Realm itself.",
+    "choosing": [
+     {
+      "name": "Binding",
+      "start": false,
+      "fight": "You tie a foe to a friend, a post or another foe with a knot and a geis (a binding prohibition) it pays to break, and your words charm or frighten it.",
+      "field": "You bind promises that each party feels across any distance.",
+      "learn": "Moderate"
+     },
+     {
+      "name": "Changing",
+      "start": false,
+      "fight": "You ready lots with your Bonus Action, then with your Reaction make a creature reroll a D20 Test and take the higher (fair) or the lower (foul).",
+      "field": "You find the ordinary thing you need, spot a rigged game and keep the road kind.",
+      "learn": "Moderate"
+     },
+     {
+      "name": "Crossing",
+      "start": false,
+      "fight": "You open linked Doors through walls, floors and roofs, and take your friends through with you.",
+      "field": "You climb, and know every back way in a town and every way into a building.",
+      "learn": "Heavy"
+     },
+     {
+      "name": "Naming",
+      "start": false,
+      "fight": "You cut a creature's Name on a stave to learn its weak points, then call it into your warps.",
+      "field": "You ask a Name a question, hear a false name and later rename doors, locks and places.",
+      "learn": "Heavy"
+     },
+     {
+      "name": "Shaping",
+      "start": true,
+      "fight": "Your warps become stone: a wall, a bridge or a pit where there was open ground.",
+      "field": "You weave a ladder or a prop on the spot, read a building's age and weak point and make your stones last.",
+      "learn": "Light"
+     }
+    ]
+   }
+  ],
+  "core": [
+   {
+    "name": "Artificer",
+    "source": "*Eberron: Forge of the Artificer*",
+    "entry": "An Artificer works magic through tools, and the craft is older than any empire that claims it. A court keeps one to build its marvels and mend them; an army keeps one beside the guns. In Europe most belong to the House of Verdigris, the Children of the Emerald Tablet's artificers. The class plays as written. Mutapa's art is a branch of the same craft and is fast becoming its own: the **Mhizha** (*The Classes*)."
+   },
+   {
+    "name": "Barbarian",
+    "source": null,
+    "entry": "The Greeks coined the name as a slur, but what makes the class is the rage. On the Bordermarches the rage is the *ríastrad*, the battle-distortion of the Gaelic heroes, and it rides with the Hunt (the **Bordermarch**, *Life on the Border*). In the villages it is a grip that won't let go of the taken (the **Faebreaker**). Elsewhere a Barbarian is an Ottoman *deli* scout in a leopard skin or a Kazakh *batyr* in the Dzungar wars. Empires hire the borderers they call barbarians, as shock troops and scouts."
+   },
+   {
+    "name": "Bard",
+    "source": null,
+    "entry": "A Bard carries the words that change a room: song, story and memory. In West Africa the Bard is the griot, a court's memory and its envoy, who knows every family's debts. In Anatolia an *âşık* sings Köroğlu, the bandit who stood up to the pashas, in villages the pashas tax. At the hospital in Edirne, musicians play the mode the physicians prescribed. A Bard who also fences, paints and argues law is a **Courtier** (*The Classes*). One who plays a tune they were never taught is a **Hidden Bard** (*Life on the Border*), and owes for it. Courts hire Bards as memory and as envoys, and half-believe what they remember."
+   },
+   {
+    "name": "Cleric",
+    "source": null,
+    "entry": "The holy of any faith call on their god and are answered, which is the most inconvenient fact of the age (A Player's Primer, What Everyone Takes for Granted). A Kongolese *mestre* teaches the faith without ordination, and it answers him anyway. A Sufi's *baraka* works at his shrine, which the preachers in Istanbul like even less. In the border villages the go-between bargains with the Hidden for her people (the **Hidden Domain**, *Life on the Border*). A Shona *n'anga* or a Mapuche *machi* serves spirit powers of their own, which are not the Hidden, with one exception: the *njuzu*, the water spirits who take people under and send some back, are among the Hidden. A *n'anga* the *njuzu* called is a healer of the Hidden Domain, and others they send back return as Revelators of the River of Life (*The Classes*). Churches, crowns, armies and ships all keep Clerics, and a Cleric without a faculty to heal is a problem for the minister of magic."
+   },
+   {
+    "name": "Druid",
+    "source": null,
+    "entry": "A Druid reads the land like a book, and in 1668 the land is somebody's home. Dakota and Anishinaabe Druids know their country as managed ground; \"wilderness\" is the colonists' word. In Mutapa the readers of plants are the crown's by custom, and a mine isn't sunk until one has walked the ground. On Pohnpei, Nan Madol's basalt still answers its keepers, the **Circle of Shapers**, who ask the world for its shape. Where a people tells of a tree at the world's center, the **Circle of Branches** has been up it, and brings back what grows there (both in *The Classes*). At home, a Druid answers to the land."
+   },
+   {
+    "name": "Fighter",
+    "source": null,
+    "entry": "This is the century that made war a trade, and the Fighter is its trained professional. A veteran of the German wars drills by numbers (a **Battle Master**, *Player's Handbook*). The youngest of a minor noble house, with one good fire spell, is an **Eldritch Knight** (*Player's Handbook*). A janissary has been in the corps since the levy took him as a boy, and a samurai with fifty years of peace behind him teaches fencing to men who will never draw. Any crown or company with a war pays Fighters by the month."
+   },
+   {
+    "name": "Monk",
+    "source": null,
+    "entry": "A Monk's body is trained until it is a discipline, and most learned the discipline in a house that keeps it. Shaolin's fighting monks wait to see what the Qing want with armed monasteries. In India the armed orders of ascetics fight for their shrines and bathing places. A Mevlevi turns in his lodge in secret while the preachers have the sultan's ear. Monks are joined more often than hired. When one is hired, it is by a temple guarding its pilgrim road, a lodge sending a message no courier could carry or an abbot lending a disciple to a magistrate who asked politely."
+   },
+   {
+    "name": "Paladin",
+    "source": null,
+    "entry": "A Paladin keeps an oath so hard it becomes a power, and the oath is to someone. The Knights of Malta send galleys to Candia. In Kongo, nobles knighted in the Order of Christ swear to a crown that changes hands every few years. In Palmares, the oath is to the people who got free. A few Templars keep an oath that outlived their order. The Hidden have paladins too: a **Dreamwarden** walks the Bordermarches and remembers what it is by its oath (*Life on the Border*). The employer is whoever the oath is to: an order like the Knights of Malta, a king or a people."
+   },
+   {
+    "name": "Ranger",
+    "source": null,
+    "entry": "A Ranger knows the ground, and what comes over it. The villages on every border keep a **Hidden Killer**, and every raid of the Wild Hunt has a **Mortal Hunter** riding ahead (both in *Life on the Border*). Haudenosaunee runners carry council news down trails older than any colony. In Siberia an Evenki hunter knows the taiga the tribute collectors get lost in. Companies hire Rangers as guides, and crowns hire them as scouts."
+   },
+   {
+    "name": "Rogue",
+    "source": null,
+    "entry": "A century full of locked doors needs people who get in. Licensed magic made the biggest black market in the world, and the underworld organized early to supply it: a smuggler moves Mutapan curiosities without a stamp, a crew answers to its family's majordomo (a Counsellor) and an **Arcane Trickster** (*Player's Handbook*) works with no license at all. In Venice everyone informs on someone. Some Rogues were taken by the Hidden and came back with quick hands and no account of the years. A Rogue works for the family that supplies the black market, a spymaster, a company that needs a ledger lost or nobody but themselves."
+   },
+   {
+    "name": "Sorcerer",
+    "source": null,
+    "entry": "A Sorcerer is chosen by a plane, often in public, and every release shows. Euphonia's origins name the plane's force coming through: Allure, Earth, Fire, Frost, Kinetic, Light and Storm (all in *The Classes*). Witch hunters follow every origin but the **Bureaucrat**, whose power is the state's own order coming through (the *Player's Handbook*'s Clockwork Sorcery). The Sorcerers who make a living sell the force. A Frost sorcerer in Istanbul sells ice for sherbet, a mining town pays its Earth sorcerer to hear the rock settle, a port pays its Storm sorcerer to say when the weather will turn and a crown that owns one pays it a salary to be seen.",
+    "choosing": [
+     {
+      "name": "Allure Origin",
+      "start": false,
+      "fight": "Your Release leaves a creature open to your next charm or fright; your stance makes an attacker hesitate",
+      "field": "Draws a room's eyes or lets them slide off you, fills any host's table, gathers a following",
+      "learn": "Moderate"
+     },
+     {
+      "name": "Earth Origin",
+      "start": true,
+      "fight": "Your Release slows; your stance holds you in place behind a +1 to AC",
+      "field": "Finds ore, reads stone, says when the mountain will move",
+      "learn": "Light"
+     },
+     {
+      "name": "Fire Origin",
+      "start": false,
+      "fight": "Your Release sets a creature burning on its own turn; your stance burns whoever touches you",
+      "field": "Lights and snuffs fires, works a forge with bare hands, reads ash",
+      "learn": "Moderate"
+     },
+     {
+      "name": "Light Origin",
+      "start": false,
+      "fight": "Your Release lights a creature up for the next attack; your stance dazzles whoever hits you up close",
+      "field": "Sheds light at will, reads scraped writing, sways the devout",
+      "learn": "Light"
+     },
+     {
+      "name": "Storm Origin",
+      "start": false,
+      "fight": "Lightning or thunder; your stance makes you fast and slippery, and from level 6 a blow against you is answered with thunder",
+      "field": "Knows the weather, ties wind into knots for sailors, feels current",
+      "learn": "Moderate"
+     }
+    ]
+   },
+   {
+    "name": "Warlock",
+    "source": null,
+    "entry": "The Warlock is the dealmaker, in the age when a deal is exactly what every witch is accused of. Most of the people the witch-finder burns never made a pact, and the Warlock who did is hard to catch. An **Envoy**'s angel (*The Classes*) answers a Kabbalist in Salonica or a scryer in Dee's English line. The **Dreamlord** (*Life on the Border*) is the Hidden Realm itself, met as a child taken and returned, or as a fox in a scholar's robe. In Jiangnan the Wutong make a husband rich, and the price is his wife. Warlocks are hired by people who don't ask."
+   },
+   {
+    "name": "Wizard",
+    "source": null,
+    "entry": "The Wizard is the licensed scholar of magic, and the caster most likely to hold a post. Europe's wizards are the Children of the Emerald Tablet, salaried at court and at war with the natural philosophers they trained. The Islamic world's learned magic is Hermetic too, and older at it: the science of letters in Timbuktu's libraries and Bukhara's madrasas. In China, Daoist talisman-writing is its own school. Five kinds of Wizard are Euphonia's own (all in *The Classes*). The **Conjurer** calls things by the old copied words, and has never seen where they come from. The **Enchanter** works the bonds between people, and is hired everywhere and admitted to nowhere. The **Geomancer** draws the Hidden's geometry without the Hidden. The **Necromancer** keeps the register of the dead, and sees that they're left where they belong. The **Transmuter** carries things across: fire into frost, one tongue into another and, now and then, lead into gold. Courts keep Wizards on salary, and companies put them on contract."
+   }
+  ]
+ }
+}
