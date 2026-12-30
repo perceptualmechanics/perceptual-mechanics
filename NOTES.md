@@ -4833,3 +4833,8 @@ In Chrome and Firefox it holds 60 fps turning, zoomed, with a road held and a re
 
 **Euphonia 0.6.12 (release-2026-12-30b).** *The Classes* is set in two columns, and is 188 pages, from 286. Not a word changed, and the other eight PDFs are the same files.
 - **Core Traits and each class table stay whole.** A table too wide for a column runs across the page, with its heading and introduction.
+
+### 7.24.4 — Euphonia 0.6.13
+
+**Euphonia 0.6.13 (release-2026-12-30c).** *The Classes* keeps its tables with the text around them, and is 189 pages, from 188. Not a word changed, and the other eight PDFs are the same files.
+- **A section that opens with a wide table crosses the page with it.** A small table stays whole, with the paragraph that introduces it, and all but three of the roll tables stay whole.
