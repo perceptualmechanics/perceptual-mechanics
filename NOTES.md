@@ -4828,3 +4828,8 @@ In Chrome and Firefox it holds 60 fps turning, zoomed, with a road held and a re
 ### 7.24.2 — Subclasses, A to Z
 
 **Every list of subclasses runs A to Z,** past a leading "The": on the class pages and in the builder's menu. The class pages had put the one to start with first, so the Sorcerer opened with Earth and then Allure; it is still marked *Start here*, where it falls. The Counsellor's, the Revelator's and the Warlock's were in the book's order.
+
+### 7.24.3 — Euphonia 0.6.12
+
+**Euphonia 0.6.12 (release-2026-12-30b).** *The Classes* is set in two columns, and is 188 pages, from 286. Not a word changed, and the other eight PDFs are the same files.
+- **Core Traits and each class table stay whole.** A table too wide for a column runs across the page, with its heading and introduction.
