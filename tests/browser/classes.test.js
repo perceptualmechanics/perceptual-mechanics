@@ -67,12 +67,23 @@ describe.each([['phone', NARROW], ['desktop', DESKTOP]])('the classes on a %s', 
     expect(await inSight(page)).toBe(true);
   });
 
-  test('a new class asks which one you are, the one to start with first, and the rest after', async () => {
+  test('a class lists its subclasses A to Z, past a leading "The", with the one to start with marked where it falls', async () => {
+    const listed = async name => {
+      await page.evaluate(h => { location.hash = h; }, classAddress(name));
+      await at(page, classAddress(name));
+      return page.$$eval('.class-view:not([hidden]) .class-ways', ls => ls.map(l => [...l.querySelectorAll('.class-way')].map(w => w.querySelector('h4').textContent + (w.querySelector('.class-start') ? ' *' : ''))));
+    };
+    expect(await listed('Sorcerer')).toEqual([['Allure Origin', 'Earth Origin *', 'Fire Origin', 'Light Origin', 'Storm Origin'], ['Frost Origin', 'Kinetic Origin']]);
+    expect(await listed('Revelator')).toEqual([['The Bridge', 'The Forge', 'The Mountain', 'The River of Death', 'The River of Life', 'The Tree *']]);
+    expect(await listed('Counsellor')).toEqual([['Factor', 'Gamester *', 'Majordomo', 'Marshal', 'Spymaster'], ['Hollowed']]);
+    expect(await listed('Warlock')).toEqual([['Dreamlord Patron', 'Envoy Patron']]);
+  });
+
+  test('a new class asks which one you are, and shows every subclass and some people', async () => {
     for (const c of openings.new) {
       await page.evaluate(h => { location.hash = h; }, classAddress(c.name));
       await at(page, classAddress(c.name));
       const names = await page.$$eval('.class-view:not([hidden]) .class-way h4', hs => hs.map(h => h.textContent));
-      expect(names[0]).toBe(c.choosing.find(x => x.start).name);
       expect([...names].sort()).toEqual(book.classNamed(c.name).subclasses.map(s => s.name).sort());
       const people = await page.$$eval('.class-view:not([hidden]) .people-list li', ls => ls.length);
       expect([c.name, people]).toEqual([c.name, Math.min(3, regionsOf(c.name))]);

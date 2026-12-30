@@ -55,6 +55,10 @@ export const PLACES = [
 export const placeGroups = (list, noun) => (list.every(x => PLACES.some(([p]) => p === x.place))
   ? PLACES.map(([p, label]) => [label(noun), list.filter(x => x.place === p)]).filter(([, l]) => l.length)
   : list.length ? [[`Euphonia’s ${noun}`, list]] : []);
+// Subclasses as a reader looks one up, by name and past a leading "The". The
+// books' tables keep orders of their own, so every list on the site sorts here.
+const filed = x => x.name.replace(/^The /, '');
+export const alphabetical = list => [...list].sort((a, b) => filed(a).localeCompare(filed(b), 'en'));
 // A class's facts, on its card in the builder and on the books tab: its
 // primary ability, its Hit Point Die ("D8 per Mhizha level") and what's said
 // of its subclasses, where anything is.

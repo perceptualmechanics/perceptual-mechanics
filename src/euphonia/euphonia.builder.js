@@ -4,7 +4,7 @@
 // so a link is the character, and this browser remembers the last one.
 import { loadBook } from './euphonia.book.js';
 import { h, present } from './euphonia.dom.js';
-import { PARAM, blank, encode, decode, builderLink, choiceOptions, placeGroups, dropChoices, classChoices, subclassChoices, firstFights, classFacts, counted } from './euphonia.build.js';
+import { PARAM, blank, encode, decode, builderLink, choiceOptions, placeGroups, alphabetical, dropChoices, classChoices, subclassChoices, firstFights, classFacts, counted } from './euphonia.build.js';
 import { chosenIn, classLine, languages as spoken, speciesLine } from './euphonia.chosen.js';
 import { openSaves } from './euphonia.saves.js';
 import { brought } from './euphonia.address.js';
@@ -227,10 +227,10 @@ export async function initBuilder(panel) {
 
   // A class's subclasses, the setting's first, grouped by where its books
   // place them, and each named with its book where a book adds it to an SRD
-  // class; a group with none isn't shown.
+  // class; a group with none isn't shown. Each group runs A to Z.
   const subclassGroups = (list, chosen) => [...placeGroups(list.filter(x => x.source === 'Euphonia'), 'subclasses'), ['The SRD’s subclasses', list.filter(x => x.source === 'SRD 5.2.1')]]
     .filter(([, l]) => l.length).map(([label, l]) => h('optgroup', { label },
-      l.map(x => h('option', { value: x.name, selected: x.name === chosen || null }, x.book ? `${x.name} (${x.book.replace(/^Euphonia: /, '')})` : x.name))));
+      alphabetical(l).map(x => h('option', { value: x.name, selected: x.name === chosen || null }, x.book ? `${x.name} (${x.book.replace(/^Euphonia: /, '')})` : x.name))));
   // The classes, the setting's own first, grouped by where its books place
   // them; then the SRD's it adds subclasses to, apart from those it leaves as
   // they are.

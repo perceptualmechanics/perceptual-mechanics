@@ -4824,3 +4824,7 @@ In Chrome and Firefox it holds 60 fps turning, zoomed, with a road held and a re
 - **Players hear of the market** in one paragraph of Life in 1668, and a seventh case joins those a caster's license leaves open, the keyhole spell. A Revelator's blazes can lead to the market, in the book and in the builder.
 - **The DM's sections stay in the DM's book.** The site has none of their text.
 - **Wide tables have the same space beneath them as the others.** Every table of four or more columns in the books had 2 px where the rest have 12.
+
+### 7.24.2 — Subclasses, A to Z
+
+**Every list of subclasses runs A to Z,** past a leading "The": on the class pages and in the builder's menu. The class pages had put the one to start with first, so the Sorcerer opened with Earth and then Allure; it is still marked *Start here*, where it falls. The Counsellor's, the Revelator's and the Warlock's were in the book's order.

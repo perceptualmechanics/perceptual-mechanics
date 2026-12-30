@@ -91,6 +91,15 @@ describe.each([['phone', PHONE], ['desktop', DESKTOP]])('the builder\'s flow on 
     test('no script errors', () => expect(errors).toEqual([]));
   });
 
+  test('the subclass menu runs A to Z in each group, past a leading "The"', async () => {
+    const { page, close } = await open(link({ species: 'Human', size: 'Medium', background: 'Sage', classes: [{ class: 'Revelator', level: 3, subclass: 'The Tree' }] }), size);
+    try {
+      await page.waitForSelector('[data-key=subclass-0]');
+      expect(await page.$$eval('[data-key=subclass-0] option', os => os.map(o => o.value).filter(Boolean))).toEqual(['The Bridge', 'The Forge', 'The Mountain', 'The River of Death', 'The River of Life', 'The Tree']);
+      expect(await page.$eval('[data-key=subclass-0]', s => s.value)).toBe('The Tree');
+    } finally { await close(); }
+  });
+
   describe('leaving a subclass', () => {
     // A College of Lore Bard with its Bonus Proficiencies picked, then made a
     // Hidden Bard: the Lore feature's skills may not stay behind, in the

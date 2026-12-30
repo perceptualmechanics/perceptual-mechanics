@@ -6,7 +6,7 @@
 // a class does, level by level, is the builder's and the book's to say.
 import { inline, blocks, fill } from '../src/euphonia/euphonia.markdown.js';
 import { slug } from '../src/euphonia/euphonia.places.js';
-import { blank, builderLink, classFacts, counted } from '../src/euphonia/euphonia.build.js';
+import { alphabetical, blank, builderLink, classFacts, counted } from '../src/euphonia/euphonia.build.js';
 
 const WORDS = ['no', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten', 'eleven', 'twelve', 'thirteen', 'fourteen', 'fifteen', 'sixteen', 'seventeen', 'eighteen', 'nineteen', 'twenty'];
 const word = n => WORDS[n] ?? String(n);
@@ -55,8 +55,8 @@ const ways = list => `<ul class="class-ways">\n${list.join('\n')}\n</ul>`;
 function waysIn(c) {
   if (!c.subclasses.length) return '';
   const named = name => c.subclasses.find(s => s.name === name);
-  if (!c.choosing) return `<h3>New in Euphonia</h3>\n${ways(c.subclasses.map(s => way(s)))}`;
-  const rows = [...c.choosing].sort((a, b) => b.start - a.start), rest = c.subclasses.filter(s => !rows.some(r => r.name === s.name));
+  if (!c.choosing) return `<h3>New in Euphonia</h3>\n${ways(alphabetical(c.subclasses).map(s => way(s)))}`;
+  const rows = alphabetical(c.choosing), rest = alphabetical(c.subclasses.filter(s => !rows.some(r => r.name === s.name)));
   return `<h3>Which one are you?</h3>
 ${ways(rows.map(r => way(named(r.name), r)))}${rest.length ? `\n<h3>And more</h3>\n${ways(rest.map(s => way(s)))}` : ''}`;
 }
