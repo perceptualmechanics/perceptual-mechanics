@@ -1,9 +1,9 @@
 {
  "provenance": {
   "source": "Euphonia.md",
-  "sha256": "a48ebad22cdd2f8cfb93f7f6764b8a58d7eb33e9b4f6244bb901b8b2a7ae15ce",
-  "tag": "release-2026-12-29c",
-  "commit": "472ab2433e26a0170f079814a04d0481cbff8766",
+  "sha256": "f61a04850a84ff200b733c374cdb7915ac7ce9b381ae3730e4ff1b2bd2282da8",
+  "tag": "release-2026-12-29d",
+  "commit": "06065cf83a2e03c2ebdb222afe2c15db46a90d84",
   "exporter": "class-kit/site_export.py",
   "exporter_version": 52,
   "rules": {
@@ -3938,7 +3938,7 @@
      "class": "Ranger",
      "subclass": "Hidden Killer",
      "species": "Human",
-     "background": "Guide"
+     "background": "Border-Born"
     },
     "scores": {
      "Strength": 10,
@@ -3952,7 +3952,7 @@
      "name": "Akosua Nyarko",
      "species": "Human",
      "size": "Medium",
-     "background": "Guide",
+     "background": "Border-Born",
      "homeland": "West and Central Africa",
      "method": "standard",
      "base": {
@@ -3978,7 +3978,7 @@
       "Ranger": [
        "Animal Handling",
        "Nature",
-       "Perception"
+       "Stealth"
       ],
       "Human Skillful": [
        "Religion"
@@ -3988,7 +3988,7 @@
       "Ranger 2 Fighting Style": "Archery"
      },
      "originFeats": {
-      "Human Versatile": "Alert"
+      "Human Versatile": "Magic Initiate"
      },
      "mastery": {
       "Ranger 1 Weapon Mastery": [
@@ -4009,8 +4009,11 @@
        "Portuguese"
       ]
      },
+     "featLists": {
+      "Versatile (Human)": "Druid"
+     },
      "spellAbilities": {
-      "feat Guide": "Wisdom"
+      "feat Versatile (Human)": "Wisdom"
      },
      "expertise": {
       "Ranger 2 Deft Explorer": [
@@ -4024,7 +4027,7 @@
        "Cure Wounds",
        "Speak with Animals"
       ],
-      "feat Guide": [
+      "feat Versatile (Human)": [
        "Druidcraft",
        "Guidance",
        "Animal Friendship"
@@ -4147,8 +4150,8 @@
     "region": "West and Central Africa",
     "class": "Wizard",
     "line": "Keeper of a Timbuktu family library that has outlasted conquest, and a master of the science of letters.",
-    "scene": "A family library near the Sankore mosque, in the cool before noon. A very old man in white lies on a mat with a manuscript propped on his chest, eyes shut. A student in the corner reads a line aloud. \"Accusative,\" says the old man, without opening his eyes, and the student reads it again. The door behind you has a line of letters painted over it. You notice, a moment too late, that you can't read them, and that you can't move your foot across them either.",
-    "play": "Your craft is the sixteen figures: one ruled in light under a foe sends it sprawling, and the rest of the work is letters.",
+    "scene": "A family library near the Sankore mosque, in the cool before noon. A very old man in white lies on a mat with a manuscript propped on his chest, eyes shut. A student in the corner reads a line aloud. \"Accusative,\" says the old man, without opening his eyes, and the student reads it again. You take a step toward the shelves, and find that the clay floor has closed over the toes of your shoes, quite gently, and set. \"And you,\" says the old man, \"may say good morning.\"",
+    "play": "Your craft is letters, and the world is written in them: change one, and your fire arrives as frost.",
     "class_note": "The licensed scholar of magic, most likely to hold a post.",
     "traits": [
      "lore",
@@ -4158,20 +4161,20 @@
     ],
     "sheet": "/euphonia/sheets/people_alfa_mahmud_gurdu.html",
     "signature": {
-     "name": "Figures",
-     "line": "A sand-diviner's figure ruled in light on any surface he can see, affecting only whom he chooses.",
-     "uses": "Intelligence modifier",
-     "per": "short rest"
+     "name": "The Four Qualities",
+     "line": "He changes one letter of his own spell, and it lands as the thing they weren't ready for.",
+     "uses": 1,
+     "per": "turn"
     },
     "turn": [
-     "Bonus Action: a Figure, the Square, ruled in light under a foe (it falls sideways, Prone) or a friend (it walks the wall)",
      "Action: Fire Bolt, or Sleep on the thing that came for the books",
+     "With it: Exchange (The Four Qualities), so the fire bites as cold, or whatever they are least ready for",
      "Reaction: Shield",
-     "Out of a fight: Alarm and Arcane Lock on the walled room; Shop Talk and The Plumb Line"
+     "Out of a fight: The Translators' Table, for any page in any hand; Alarm and Arcane Lock on the walled room"
     ],
     "level3": {
      "class": "Wizard",
-     "subclass": "Geomancer",
+     "subclass": "Transmuter",
      "species": "Human",
      "background": "Sage"
     },
@@ -4206,7 +4209,7 @@
       {
        "class": "Wizard",
        "level": 3,
-       "subclass": "Geomancer"
+       "subclass": "Transmuter"
       }
      ],
      "skills": {
@@ -4238,6 +4241,10 @@
        "Sleep",
        "Arcane Lock",
        "Locate Object"
+      ],
+      "book Wizard Transmutation Savant": [
+       "Enlarge/Reduce",
+       "Knock"
       ]
      },
      "languages": {
@@ -4252,11 +4259,6 @@
      "spellAbilities": {
       "feat Sage": "Intelligence"
      },
-     "tools": {
-      "tools Wizard 3 Shop Talk": [
-       "Mason’s Tools"
-      ]
-     },
      "expertise": {
       "Wizard 2 Scholar": [
        "Religion"
@@ -4265,14 +4267,14 @@
      "spells": {
       "Wizard": [
        "Mage Hand",
-       "Message",
+       "Fire Bolt",
        "Prestidigitation",
        "Alarm",
-       "Comprehend Languages",
+       "Sleep",
        "Detect Magic",
        "Shield",
        "Arcane Lock",
-       "Locate Object"
+       "Enlarge/Reduce"
       ],
       "feat Sage": [
        "Light",
@@ -5246,11 +5248,11 @@
     "id": "people_avdotya_shchukina",
     "name": "Avdotya Shchukina",
     "region": "The Steppe and the North",
-    "class": "Counsellor",
-    "line": "A Cossack widow who runs a sable-smuggling family from a tavern in Tobolsk, and decides which runner knows what.",
-    "scene": "A tavern below the Tobolsk kremlin, smoke and kvass. A Cossack widow pours a cup for a governor's clerk with one hand, and slides a sable pelt to him under the table with her foot, and asks after his mother. He drinks. The pelt is gone. So is the inspection of her cellar he was going to make tomorrow.",
-    "play": "You keep your people fed and their mouths shut; when trouble comes, the sledge was already waiting.",
-    "class_note": "A brilliant mind without magic, right more often than anyone likes.",
+    "class": "Rogue",
+    "line": "A dwarf and a Cossack's widow who runs a sable-smuggling family from a tavern in Tobolsk, and pours with one hand while the other is busy.",
+    "scene": "A tavern below the Tobolsk kremlin, smoke and kvass. A dwarf in a widow's kerchief, standing on the box she keeps behind the bar, pours a cup for a governor's clerk with one hand, and slides a sable pelt to him under the table with her foot, and asks after his mother. He drinks. The pelt is gone. So is the inspection of her cellar he was going to make tomorrow.",
+    "play": "You do two things at once, and they only ever see one of them; when it comes to blades, you strike where they aren't looking.",
+    "class_note": "Gets in where the doors are locked.",
     "traits": [
      "cunning",
      "craft",
@@ -5259,88 +5261,68 @@
     ],
     "sheet": "/euphonia/sheets/people_avdotya_shchukina.html",
     "signature": {
-     "name": "About That",
-     "line": "The sledge was already waiting, the clerk already paid: a preparation she made earlier, revealed now.",
-     "uses": "Intelligence modifier",
-     "per": "long rest"
+     "name": "Sneak Attack",
+     "line": "One blow a turn, from the hand nobody was watching.",
+     "uses": 1,
+     "per": "turn"
     },
     "turn": [
-     "Bonus Action: Observe a creature, and Direct an ally against it",
-     "Action: the saber, or the pocket pistol",
-     "No action: About That, the preparation already made; Exploit, or a Street Fighting trick in place of a die",
-     "Reaction: Sidestep (Anticipate needs none: it rides Observe)"
+     "Initiative: Alert",
+     "Bonus Action: Cunning Action, or Fast Hands: the lamp, the trapdoor, the clerk's own keys",
+     "Action: Attack with the saber (Nick), or the pocket pistol (Vex), with Sneak Attack once a turn",
+     "Out of a fight: Second-Story Work, out by the roof"
     ],
     "level3": {
-     "class": "Counsellor",
-     "subclass": "Majordomo",
-     "species": "Human",
+     "class": "Rogue",
+     "subclass": "Thief",
+     "species": "Dwarf",
      "background": "Criminal"
     },
     "scores": {
      "Strength": 8,
-     "Dexterity": 13,
-     "Constitution": 15,
-     "Intelligence": 17,
-     "Wisdom": 10,
-     "Charisma": 12
+     "Dexterity": 17,
+     "Constitution": 14,
+     "Intelligence": 10,
+     "Wisdom": 12,
+     "Charisma": 14
     },
     "build": {
      "name": "Avdotya Shchukina",
-     "species": "Human",
-     "size": "Medium",
+     "species": "Dwarf",
      "background": "Criminal",
      "homeland": "The Steppe and the North",
      "method": "standard",
      "base": {
       "Strength": 8,
-      "Dexterity": 13,
-      "Constitution": 14,
-      "Intelligence": 15,
-      "Wisdom": 10,
-      "Charisma": 12
+      "Dexterity": 15,
+      "Constitution": 13,
+      "Intelligence": 10,
+      "Wisdom": 12,
+      "Charisma": 14
      },
      "increases": {
-      "Intelligence": 2,
+      "Dexterity": 2,
       "Constitution": 1
      },
      "classes": [
       {
-       "class": "Counsellor",
+       "class": "Rogue",
        "level": 3,
-       "subclass": "Majordomo"
+       "subclass": "Thief"
       }
      ],
      "skills": {
-      "Counsellor 1 Encyclopedic": [
-       "History",
-       "Nature"
-      ],
-      "Counsellor 3 Underworld": [
-       "Deception"
-      ],
-      "Counsellor": [
+      "Rogue": [
+       "Deception",
        "Insight",
        "Perception",
-       "Survival"
-      ],
-      "Human Skillful": [
-       "Medicine"
-      ],
-      "feat Versatile (Human)": [
-       "Intimidation",
-       "Persuasion",
-       "Athletics"
+       "Persuasion"
       ]
      },
-     "originFeats": {
-      "Human Versatile": "Skilled"
-     },
-     "tools": {
-      "Counsellor": [
-       "Forgery Kit"
-      ],
-      "tools Counsellor 3 Underworld instead of Thieves’ Tools": [
-       "Brewer’s Supplies"
+     "mastery": {
+      "Rogue 1 Weapon Mastery": [
+       "Scimitar",
+       "Hand Crossbow"
       ]
      },
      "languages": {
@@ -5350,12 +5332,15 @@
       "standard": [
        "Tatar",
        "Khanty"
+      ],
+      "Rogue 1 Thieves’ Cant": [
+       "Evenki"
       ]
      },
      "expertise": {
-      "Counsellor 2 Mental Index": [
-       "Insight",
-       "Persuasion"
+      "Rogue 1 Expertise": [
+       "Sleight of Hand",
+       "Deception"
       ]
      }
     }
@@ -5365,8 +5350,8 @@
     "name": "Avetik of Julfa",
     "region": "The Steppe and the North",
     "class": "Counsellor",
-    "line": "A New Julfa merchant's younger son sent to Astrakhan to learn silk, who learned nard instead and wins from Kalmyk princes.",
-    "scene": "The Armenian caravanserai in Astrakhan, a nard table, a Kalmyk prince across it with a falcon on his wrist. A young merchant rolls double sixes, apologizes, and rolls them again. The prince looks at the dice. The young man offers him the dice to inspect. They are honest. That is the worst part.",
+    "line": "A halfling, a New Julfa merchant's younger son sent to Astrakhan to learn silk, who learned nard instead and wins from Kalmyk princes.",
+    "scene": "The Armenian caravanserai in Astrakhan, a nard table, a Kalmyk prince across it with a falcon on his wrist. A young halfling, on two cushions, rolls double sixes, apologizes, and rolls them again. The prince looks at the dice. The young man offers him the dice to inspect. They are honest. That is the worst part.",
     "play": "You read the table, call the odds and win; your friends' blows land where you said they would.",
     "class_note": "A brilliant mind without magic, right more often than anyone likes.",
     "traits": [
@@ -5391,7 +5376,7 @@
     "level3": {
      "class": "Counsellor",
      "subclass": "Gamester",
-     "species": "Human",
+     "species": "Halfling",
      "background": "Company Factor"
     },
     "scores": {
@@ -5404,8 +5389,7 @@
     },
     "build": {
      "name": "Avetik of Julfa",
-     "species": "Human",
-     "size": "Medium",
+     "species": "Halfling",
      "background": "Company Factor",
      "homeland": "The Steppe and the North",
      "method": "standard",
@@ -5438,21 +5422,10 @@
        "Perception",
        "Stealth"
       ],
-      "Human Skillful": [
-       "Survival"
-      ],
       "feat Company Factor": [
        "Animal Handling",
        "Acrobatics"
-      ],
-      "feat Versatile (Human)": [
-       "Medicine",
-       "Athletics",
-       "Investigation"
       ]
-     },
-     "originFeats": {
-      "Human Versatile": "Skilled"
      },
      "tools": {
       "Counsellor": [
@@ -5728,6 +5701,119 @@
        "Command",
        "Misty Step",
        "Invisibility"
+      ]
+     }
+    }
+   },
+   {
+    "id": "people_baltasara_ruiz",
+    "name": "Baltasara Ruiz",
+    "region": "Europe",
+    "class": "Revelator",
+    "line": "A boatwoman of Triana who finds Seville's drowned and talks to them on the way home, and this spring two of them answered.",
+    "scene": "First light on the Guadalquivir, below the Torre del Oro, the water the color of slate. A woman in a man's jerkin lets her boat drift, one hand on the pole, and tells somebody about the price of oil. There's a long shape under a sail in the bottom of the boat. She stops to ask it whether it's comfortable. Then she goes very still, because it has said yes, thank you, señora, and that it was more comfortable where it was.",
+    "play": "You keep company with the dead, two at a time, and they go where you can't; what you spend of yourself comes down on whoever put them there.",
+    "class_note": "Has seen the real shape of the worlds beyond, and opens small gates to it.",
+    "traits": [
+     "mercy",
+     "nature",
+     "care",
+     "hidden"
+    ],
+    "sheet": "/euphonia/sheets/people_baltasara_ruiz.html",
+    "signature": {
+     "name": "Favors",
+     "line": "The river answering: the drowned, called up to walk beside her for a while.",
+     "uses": 6,
+     "per": "short rest"
+    },
+    "turn": [
+     "Bonus Action: a vista on the Source Mists, or call the Passenger, and keep the spirit she has (Visiting Spirit, The Fare)",
+     "Action: a Planar Strike, with a Hit Point Die behind it (Blood in the Pit)",
+     "Out of a fight: Fog Cloud on the river, and Veilsight for whoever is waiting on the bank"
+    ],
+    "level3": {
+     "class": "Revelator",
+     "subclass": "River of Death",
+     "species": "Human",
+     "background": "Guide"
+    },
+    "scores": {
+     "Strength": 12,
+     "Dexterity": 13,
+     "Constitution": 15,
+     "Intelligence": 8,
+     "Wisdom": 17,
+     "Charisma": 10
+    },
+    "build": {
+     "name": "Baltasara Ruiz",
+     "species": "Human",
+     "size": "Medium",
+     "background": "Guide",
+     "homeland": "Europe",
+     "method": "standard",
+     "base": {
+      "Strength": 12,
+      "Dexterity": 13,
+      "Constitution": 14,
+      "Intelligence": 8,
+      "Wisdom": 15,
+      "Charisma": 10
+     },
+     "increases": {
+      "Wisdom": 2,
+      "Constitution": 1
+     },
+     "classes": [
+      {
+       "class": "Revelator",
+       "level": 3,
+       "subclass": "The River of Death"
+      }
+     ],
+     "skills": {
+      "Revelator": [
+       "Insight",
+       "Perception"
+      ],
+      "Human Skillful": [
+       "Athletics"
+      ],
+      "feat Versatile (Human)": [
+       "Medicine",
+       "Religion",
+       "Investigation"
+      ]
+     },
+     "originFeats": {
+      "Human Versatile": "Skilled"
+     },
+     "languages": {
+      "Common": [
+       "Castilian"
+      ],
+      "standard": [
+       "Caló",
+       "Portuguese"
+      ]
+     },
+     "spellAbilities": {
+      "feat Guide": "Wisdom"
+     },
+     "spells": {
+      "Revelator": [
+       "Light",
+       "Spare the Dying",
+       "Fog Cloud",
+       "Healing Word",
+       "Sanctuary",
+       "Protection from Evil and Good"
+      ],
+      "feat Guide": [
+       "Guidance",
+       "Druidcraft",
+       "Speak with Animals"
       ]
      }
     }
@@ -6033,8 +6119,8 @@
     "name": "Brother Joris Vanhove",
     "region": "East and Southeast Asia",
     "class": "Natural Philosopher",
-    "line": "A Flemish Jesuit lay brother in Beijing who casts cannon, mends clocks and checks every figure before the court's noon shadow, which may clear five executed men's names.",
-    "scene": "The courtyard behind the Jesuit chapel, a quarter-hour before noon. A lay brother in a dusty cassock kneels on the flagstones with a plumb line, a chalk mark and a slate covered in figures, and when the Bureau's clerk starts to speak he holds up one hand without looking round. The shadow of the gnomon crawls toward the chalk. It stops a hair short. He says something in Flemish that a lay brother shouldn't, wipes the slate, and starts again.",
+    "line": "A Flemish dwarf and Jesuit lay brother in Beijing who casts cannon, mends clocks and checks every figure before the court's noon shadow, which may clear five executed men's names.",
+    "scene": "The courtyard behind the Jesuit chapel, a quarter-hour before noon. A dwarf in a lay brother's dusty cassock kneels on the flagstones with a plumb line, a chalk mark and a slate covered in figures, and when the Bureau's clerk starts to speak he holds up one hand without looking round. The shadow of the gnomon crawls toward the chalk. It stops a hair short. He says something in Flemish that a lay brother shouldn't, wipes the slate, and starts again.",
     "play": "You study the gunner across the ditch and take the shot that costs him most, round any cover and at any range.",
     "class_note": "Uses the laws the world already obeys, with no magic at all.",
     "traits": [
@@ -6058,7 +6144,7 @@
     "level3": {
      "class": "Natural Philosopher",
      "subclass": "Ballistician",
-     "species": "Human",
+     "species": "Dwarf",
      "background": "Artisan"
     },
     "scores": {
@@ -6071,8 +6157,7 @@
     },
     "build": {
      "name": "Brother Joris Vanhove",
-     "species": "Human",
-     "size": "Medium",
+     "species": "Dwarf",
      "background": "Artisan",
      "homeland": "East and Southeast Asia",
      "method": "standard",
@@ -6100,14 +6185,6 @@
        "History",
        "Nature",
        "Perception"
-      ],
-      "Human Skillful": [
-       "Insight"
-      ],
-      "feat Versatile (Human)": [
-       "Arcana",
-       "Medicine",
-       "Religion"
       ]
      },
      "tools": {
@@ -6130,9 +6207,6 @@
      },
      "notes": {
       "Natural Philosopher 3 Mechanism": "Heat, Mechanics"
-     },
-     "originFeats": {
-      "Human Versatile": "Skilled"
      },
      "mastery": {
       "Natural Philosopher 1 Ballistics": [
@@ -6646,8 +6720,8 @@
     "name": "Chuqui Ocllo",
     "region": "The Americas",
     "class": "Counsellor",
-    "line": "A brewer of Cusco who keeps the valley's debts of work, and the oldest debt of all: the first jar of every brewing, carried up to the people of the old age.",
-    "scene": "A courtyard in Cusco in the afternoon, a great jar of aqha working in the shade. A broad woman with her sleeves tied back stirs it with a paddle and keeps track, out loud, of who owes whom a day's work, back three harvests, while the runners' widows on the bench correct her and are wrong. A Spanish muleteer, a prisoner, sits among them with a cup. Nobody is angry. Nobody is hungry. She hands you a cup and asks what your family can do.",
+    "line": "A dwarf brewer of Cusco who keeps the valley's debts of work, and the oldest debt of all: the first jar of every brewing, carried up to the people of the old age.",
+    "scene": "A courtyard in Cusco in the afternoon, a great jar of aqha working in the shade. A broad dwarf with her sleeves tied back stands on a step and stirs it with a paddle and keeps track, out loud, of who owes whom a day's work, back three harvests, while the runners' widows on the bench correct her and are wrong. A Spanish muleteer, a prisoner, sits among them with a cup. Nobody is angry. Nobody is hungry. She hands you a cup and asks what your family can do.",
     "play": "You know what every household owes and is owed, and you call in the debt when it matters.",
     "class_note": "A brilliant mind without magic, right more often than anyone likes.",
     "traits": [
@@ -6672,7 +6746,7 @@
     "level3": {
      "class": "Counsellor",
      "subclass": "Factor",
-     "species": "Human",
+     "species": "Dwarf",
      "background": "Artisan"
     },
     "scores": {
@@ -6685,8 +6759,7 @@
     },
     "build": {
      "name": "Chuqui Ocllo",
-     "species": "Human",
-     "size": "Medium",
+     "species": "Dwarf",
      "background": "Artisan",
      "homeland": "The Americas",
      "method": "standard",
@@ -6722,15 +6795,8 @@
        "Perception",
        "Medicine"
       ],
-      "Human Skillful": [
-       "Acrobatics"
-      ],
       "feat Artisan": [
        "Stealth"
-      ],
-      "feat Versatile (Human)": [
-       "Sleight of Hand",
-       "Survival"
       ]
      },
      "tools": {
@@ -6743,16 +6809,10 @@
       "feat Artisan": [
        "Potter’s Tools",
        "Weaver’s Tools"
-      ],
-      "feat Versatile (Human)": [
-       "Musical Instrument (Drum)"
       ]
      },
      "notes": {
       "Counsellor 3 Letters of Credit": "her brewing house in Cusco, and every family in the valley that owes or is owed a day's work"
-     },
-     "originFeats": {
-      "Human Versatile": "Skilled"
      },
      "languages": {
       "Common": [
@@ -7607,8 +7667,8 @@
     "name": "Dona Catarina de Sá",
     "region": "Mutapa and the Indian Ocean",
     "class": "Counsellor",
-    "line": "An Afro-Portuguese heiress who lost her family's land when Mutapa kept its mines, and now runs Sofala's platinum runners.",
-    "scene": "A cook-shop by the Sofala fish market at the hottest hour, the awning flapping. A comfortable woman of forty is shelling prawns into a bowl and asks how your mother's knee is. You have never met her. Your mother's knee is bad. Across the market a tollkeeper's man is searching a porter's basket, and finds only fish, and the porter honestly cannot tell him anything else.",
+    "line": "A halfling heiress of an Afro-Portuguese house who lost her family's land when Mutapa kept its mines, and now runs Sofala's platinum runners.",
+    "scene": "A cook-shop by the Sofala fish market at the hottest hour, the awning flapping. A comfortable halfling of forty is shelling prawns into a bowl and asks how your mother's knee is. You have never met her. Your mother's knee is bad. Across the market a tollkeeper's man is searching a porter's basket, and finds only fish, and the porter honestly cannot tell him anything else.",
     "play": "You never plan out loud: when trouble comes, the boat was already waiting and the guard already paid.",
     "class_note": "A brilliant mind without magic, right more often than anyone likes.",
     "traits": [
@@ -7633,7 +7693,7 @@
     "level3": {
      "class": "Counsellor",
      "subclass": "Majordomo",
-     "species": "Human",
+     "species": "Halfling",
      "background": "Criminal"
     },
     "scores": {
@@ -7646,8 +7706,7 @@
     },
     "build": {
      "name": "Dona Catarina de Sá",
-     "species": "Human",
-     "size": "Medium",
+     "species": "Halfling",
      "background": "Criminal",
      "homeland": "Mutapa and the Indian Ocean",
      "method": "standard",
@@ -7682,18 +7741,7 @@
        "Insight",
        "Medicine",
        "Perception"
-      ],
-      "Human Skillful": [
-       "Survival"
-      ],
-      "feat Versatile (Human)": [
-       "Intimidation",
-       "Persuasion",
-       "Athletics"
       ]
-     },
-     "originFeats": {
-      "Human Versatile": "Skilled"
      },
      "tools": {
       "Counsellor": [
@@ -7715,7 +7763,7 @@
      "expertise": {
       "Counsellor 2 Mental Index": [
        "Insight",
-       "Persuasion"
+       "Deception"
       ]
      }
     }
@@ -13524,11 +13572,11 @@
     "id": "people_khodadad_the_dyer",
     "name": "Khodadad the Dyer",
     "region": "The Ottomans, Persia and the Horn",
-    "class": "Counsellor",
+    "class": "Sorcerer",
     "line": "A Zoroastrian dyer of Isfahan who was set on the throne to take the bad stars off the shah, and still has them, and wants the court to pay his quarter what it promised.",
-    "scene": "A dye yard in Isfahan's Zoroastrian quarter, vats of indigo and madder steaming. A heavy, cheerful man stands knee-deep in a blue vat, arms blue to the elbow, and waves at you, hoping you're a customer. When you tell him who sent you, he sits down in the dye. A pigeon lands on the rim of the vat, looks at him, and falls in.",
-    "play": "You carry the shah's bad luck and somehow keep winning; you call your friends' swings before the dice land.",
-    "class_note": "A brilliant mind without magic, right more often than anyone likes.",
+    "scene": "A dye yard in Isfahan's Zoroastrian quarter, vats of indigo and madder steaming. A heavy, cheerful man stands knee-deep in a blue vat, arms blue to the elbow, and waves at you, hoping you're a customer. When you tell him who sent you, he sits down in the dye. It turns yellow. A pigeon lands on the rim of the vat, looks at him, and falls in.",
+    "play": "You carry the shah's bad stars: things rattle, drift and fall when you're near, and you've begun to choose which way.",
+    "class_note": "Has a raw force coming through them that builds until it's let out.",
     "traits": [
      "craft",
      "cunning",
@@ -13537,30 +13585,30 @@
     ],
     "sheet": "/euphonia/sheets/people_khodadad_the_dyer.html",
     "signature": {
-     "name": "The Count",
-     "line": "He calls a friend's swing before the dice land; if it hits, it bites deeper.",
+     "name": "Release",
+     "line": "The bad stars, let go for a moment, and something nearby is thrown across the yard.",
      "uses": 1,
-     "per": "round"
+     "per": "turn"
     },
     "turn": [
-     "Bonus Action: Observe a creature, and Direct an ally against it",
-     "Action: the paddle, though he would rather duck",
-     "No action: Exploit, or the Count: call the next swing before the roll",
-     "Reaction: Sidestep (Anticipate needs none: it rides Observe)"
+     "Bonus Action: Braced, the stance: what hits him seems to lose heart",
+     "Action: Chromatic Orb, or Sorcerous Burst; he finds out which color",
+     "Release: whoever it hit is pushed away from him (Impressed Force)",
+     "Reaction: Shield, though he would rather duck"
     ],
     "level3": {
-     "class": "Counsellor",
-     "subclass": "Gamester",
+     "class": "Sorcerer",
+     "subclass": "Kinetic",
      "species": "Human",
      "background": "Artisan"
     },
     "scores": {
-     "Strength": 9,
-     "Dexterity": 12,
+     "Strength": 8,
+     "Dexterity": 14,
      "Constitution": 14,
-     "Intelligence": 17,
-     "Wisdom": 13,
-     "Charisma": 10
+     "Intelligence": 14,
+     "Wisdom": 10,
+     "Charisma": 15
     },
     "build": {
      "name": "Khodadad the Dyer",
@@ -13571,53 +13619,40 @@
      "method": "standard",
      "base": {
       "Strength": 8,
-      "Dexterity": 12,
+      "Dexterity": 13,
       "Constitution": 14,
-      "Intelligence": 15,
-      "Wisdom": 13,
-      "Charisma": 10
+      "Intelligence": 12,
+      "Wisdom": 10,
+      "Charisma": 15
      },
      "increases": {
       "Intelligence": 2,
-      "Strength": 1
+      "Dexterity": 1
      },
      "classes": [
       {
-       "class": "Counsellor",
+       "class": "Sorcerer",
        "level": 3,
-       "subclass": "Gamester"
+       "subclass": "Kinetic Origin"
       }
      ],
      "skills": {
-      "Counsellor 1 Encyclopedic": [
-       "History",
-       "Religion"
-      ],
-      "Counsellor": [
-       "Deception",
+      "Sorcerer": [
        "Insight",
-       "Perception"
+       "Religion"
       ],
       "Human Skillful": [
        "Medicine"
       ],
       "feat Artisan": [
-       "Stealth"
+       "Sleight of Hand",
+       "Perception",
+       "Animal Handling"
       ]
      },
      "tools": {
       "Artisan tools": [
        "Weaver’s Tools"
-      ],
-      "Counsellor": [
-       "Gaming Set (nard)"
-      ],
-      "tools Counsellor 3 Card Sharp": [
-       "Gaming Set (Dice)"
-      ],
-      "feat Artisan": [
-       "Potter’s Tools",
-       "Glassblower’s Tools"
       ]
      },
      "originFeats": {
@@ -13632,10 +13667,28 @@
        "Armenian"
       ]
      },
-     "expertise": {
-      "Counsellor 2 Mental Index": [
-       "Insight",
-       "Investigation"
+     "options": {
+      "Sorcerer": [
+       {
+        "name": "Careful Spell"
+       },
+       {
+        "name": "Subtle Spell"
+       }
+      ]
+     },
+     "spells": {
+      "Sorcerer": [
+       "Sorcerous Burst",
+       "Prestidigitation",
+       "Elementalism",
+       "Mending",
+       "Shield",
+       "Mage Armor",
+       "Color Spray",
+       "Chromatic Orb",
+       "Misty Step",
+       "Enlarge/Reduce"
       ]
      }
     }
@@ -14374,8 +14427,8 @@
     "name": "Kunhi Ayesha",
     "region": "India",
     "class": "Counsellor",
-    "line": "A Mappila pepper broker on the Calicut beach who sells the Zamorin's officers news of every ship, and the ships news of them.",
-    "scene": "The pepper weighing on the Calicut beach, under a palm-leaf awning. A woman of forty sorts peppercorns between finger and thumb without looking at them, and repeats, word for word, what a Dutch captain said three tables away a minute ago. Nobody on the beach has ever seen her write anything down.",
+    "line": "A gnome, a Mappila pepper broker on the Calicut beach who sells the Zamorin's officers news of every ship, and the ships news of them.",
+    "scene": "The pepper weighing on the Calicut beach, under a palm-leaf awning. A gnome of forty, on an upturned pepper basket, sorts peppercorns between finger and thumb without looking at them, and repeats, word for word, what a Dutch captain said three tables away a minute ago. Nobody on the beach has ever seen her write anything down.",
     "play": "You know what everyone wants and whom they answer to, and you sell it to the person who needs it most.",
     "class_note": "A brilliant mind without magic, right more often than anyone likes.",
     "traits": [
@@ -14400,7 +14453,7 @@
     "level3": {
      "class": "Counsellor",
      "subclass": "Spymaster",
-     "species": "Human",
+     "species": "Gnome (forest gnome lineage)",
      "background": "Merchant"
     },
     "scores": {
@@ -14413,8 +14466,8 @@
     },
     "build": {
      "name": "Kunhi Ayesha",
-     "species": "Human",
-     "size": "Medium",
+     "species": "Gnome",
+     "option": "Forest Gnome",
      "background": "Merchant",
      "homeland": "India",
      "method": "standard",
@@ -14445,30 +14498,20 @@
       "Counsellor": [
        "Deception",
        "Insight",
-       "Sleight of Hand"
-      ],
-      "Human Skillful": [
-       "Survival"
+       "Perception"
       ],
       "feat Merchant": [
-       "Perception",
        "Investigation",
-       "Stealth"
-      ],
-      "feat Versatile (Human)": [
-       "Medicine",
-       "Athletics"
+       "Stealth",
+       "Sleight of Hand"
       ]
      },
-     "originFeats": {
-      "Human Versatile": "Skilled"
+     "spellAbilities": {
+      "Gnome Gnomish Lineage": "Intelligence"
      },
      "tools": {
       "Counsellor": [
        "Forgery Kit"
-      ],
-      "feat Versatile (Human)": [
-       "Disguise Kit"
       ]
      },
      "languages": {
@@ -15260,8 +15303,8 @@
     "region": "Oceania",
     "class": "Druid",
     "line": "Sehpin's elder sister on Pohnpei, who grows the family's prize yams for the chiefs' feasts and calls that the real work.",
-    "scene": "Red earth above the lagoon, a terraced yam garden. A broad woman with mud to the elbows straightens up, wipes her face with the back of her wrist, and looks you over. \"You're here for my sister,\" she says. \"Everyone is. Sit. Eat first.\" Behind her a yam vine as thick as your arm climbs a pole twice your height.",
-    "play": "You grow things and feed people, and the land you tend lends you its strength when it's needed.",
+    "scene": "Red earth above the lagoon, a terraced yam garden. A broad woman with mud to the elbows straightens up, wipes her face with the back of her wrist, and looks you over. \"You're here for Sehpin,\" she says. \"Everyone is. Sit. Eat first.\" Behind her a yam vine as thick as your arm climbs a pole twice your height.",
+    "play": "You grow things and feed people: a fruit from your own great tree heals a friend, steadies a hand or puts heart in a blow.",
     "class_note": "Reads the land like a book and borrows its shapes and strength.",
     "traits": [
      "nature",
@@ -15271,20 +15314,21 @@
     ],
     "sheet": "/euphonia/sheets/people_lihpahnu.html",
     "signature": {
-     "name": "Land's Aid",
-     "line": "The land's own strength, hurting foes and healing a friend in one breath.",
+     "name": "Seeds of the Tree",
+     "line": "A fruit from the breadfruit behind her kitchen, tossed to whoever needs it.",
      "uses": 2,
      "per": "long rest",
      "back": "one on a Short Rest"
     },
     "turn": [
-     "Action: Land's Aid (Wild Shape), harm to those she chooses and healing to one friend; or the digging stick",
-     "Bonus Action: Healing Word, or Wild Shape",
-     "Out of a fight: Goodberry, and dinner for everyone"
+     "Before trouble: Seeds of the Tree (Wild Shape), a fruit already in the basket",
+     "Bonus Action: toss it to a friend; or Healing Word",
+     "Action: the digging stick, or Entangle",
+     "Out of a fight: The Trees Talk, Goodberry, and dinner for everyone"
     ],
     "level3": {
      "class": "Druid",
-     "subclass": "Land",
+     "subclass": "Branches",
      "species": "Human",
      "background": "Farmer"
     },
@@ -15319,7 +15363,7 @@
       {
        "class": "Druid",
        "level": 3,
-       "subclass": "Circle of the Land"
+       "subclass": "Circle of Branches"
       }
      ],
      "skills": {
@@ -15345,9 +15389,6 @@
      "originFeats": {
       "Human Versatile": "Skilled"
      },
-     "spellSets": {
-      "Druid 3 Circle of the Land Spells": "Tropical Land"
-     },
      "languages": {
       "Common": [
        "Pohnpeian"
@@ -15368,12 +15409,12 @@
       "Druid": [
        "Druidcraft",
        "Guidance",
-       "Goodberry",
        "Cure Wounds",
        "Healing Word",
        "Entangle",
-       "Barkskin",
-       "Locate Animals or Plants"
+       "Purify Food and Drink",
+       "Locate Animals or Plants",
+       "Lesser Restoration"
       ]
      }
     }
@@ -15879,6 +15920,138 @@
        "Druidcraft",
        "Message",
        "Goodberry"
+      ]
+     }
+    }
+   },
+   {
+    "id": "people_mahliqa",
+    "name": "Mahliqa of Ayutthaya",
+    "region": "East and Southeast Asia",
+    "class": "Wizard",
+    "line": "The Persian horse-merchant's granddaughter who seats the foreigners at King Narai's ministers' dinners in Ayutthaya, and sees who leans toward whom.",
+    "scene": "A pavilion over the river at Ayutthaya, forty lamps, forty places. A woman in a robe of Siamese silk cut the Persian way walks the length of the mats before anyone comes in, and moves one cushion a hand's breadth to the left. By the second dish the Dutch factor and the Portuguese captain are arguing about how to eat a mangosteen. By the fruit they are sharing one. She counts the guests again, as she has three times this evening. She seated forty. There are forty-one, and the one at the end is smiling at nobody, and nobody has leaned an inch toward him.",
+    "play": "You see what ties each person in the room to the next, and with a finger's pressure you hold a charm in place or lay a fear.",
+    "class_note": "The licensed scholar of magic, most likely to hold a post.",
+    "traits": [
+     "words",
+     "cunning",
+     "wonder",
+     "truth"
+    ],
+    "sheet": "/euphonia/sheets/people_mahliqa.html",
+    "signature": {
+     "name": "The Bonds of Venus",
+     "line": "She sees every charm and fear in the room, and tightens one or lays a new one, and nobody sees her do it.",
+     "uses": "Intelligence modifier",
+     "per": "long rest"
+    },
+    "turn": [
+     "Initiative: Alert",
+     "Action: Charm Person or Suggestion",
+     "Bonus Action: Work a bond (The Bonds of Venus): lay a charm or a fear, or tighten one a friend has made",
+     "Reaction: Shield"
+    ],
+    "level3": {
+     "class": "Wizard",
+     "subclass": "Enchanter",
+     "species": "Human",
+     "background": "Court Creature"
+    },
+    "scores": {
+     "Strength": 8,
+     "Dexterity": 14,
+     "Constitution": 12,
+     "Intelligence": 17,
+     "Wisdom": 10,
+     "Charisma": 14
+    },
+    "build": {
+     "name": "Mahliqa of Ayutthaya",
+     "species": "Human",
+     "size": "Medium",
+     "background": "Court Creature",
+     "homeland": "East and Southeast Asia",
+     "method": "standard",
+     "base": {
+      "Strength": 8,
+      "Dexterity": 13,
+      "Constitution": 12,
+      "Intelligence": 15,
+      "Wisdom": 10,
+      "Charisma": 14
+     },
+     "increases": {
+      "Intelligence": 2,
+      "Dexterity": 1
+     },
+     "classes": [
+      {
+       "class": "Wizard",
+       "level": 3,
+       "subclass": "Enchanter"
+      }
+     ],
+     "skills": {
+      "Wizard": [
+       "History",
+       "Investigation"
+      ],
+      "Human Skillful": [
+       "Perception"
+      ],
+      "feat Versatile (Human)": [
+       "Arcana",
+       "Religion",
+       "Sleight of Hand"
+      ]
+     },
+     "originFeats": {
+      "Human Versatile": "Skilled"
+     },
+     "spellbooks": {
+      "Wizard": [
+       "Shield",
+       "Mage Armor",
+       "Sleep",
+       "Detect Magic",
+       "Comprehend Languages",
+       "Unseen Servant",
+       "Identify",
+       "Illusory Script",
+       "Detect Thoughts",
+       "Misty Step"
+      ],
+      "book Wizard Enchantment Savant": [
+       "Charm Person",
+       "Suggestion"
+      ]
+     },
+     "languages": {
+      "Common": [
+       "Persian"
+      ],
+      "standard": [
+       "Siamese",
+       "Malay"
+      ]
+     },
+     "expertise": {
+      "Wizard 2 Scholar": [
+       "History"
+      ]
+     },
+     "spells": {
+      "Wizard": [
+       "Message",
+       "Minor Illusion",
+       "Prestidigitation",
+       "Shield",
+       "Mage Armor",
+       "Charm Person",
+       "Sleep",
+       "Detect Thoughts",
+       "Suggestion"
       ]
      }
     }
@@ -16869,7 +17042,7 @@
      "class": "Ranger",
      "subclass": "Hidden Killer",
      "species": "Dwarf",
-     "background": "Guide"
+     "background": "Border-Born"
     },
     "scores": {
      "Strength": 10,
@@ -16882,7 +17055,7 @@
     "build": {
      "name": "Morfudd Prys",
      "species": "Dwarf",
-     "background": "Guide",
+     "background": "Border-Born",
      "homeland": "Europe",
      "method": "standard",
      "base": {
@@ -16908,7 +17081,7 @@
       "Ranger": [
        "Animal Handling",
        "Investigation",
-       "Perception"
+       "Stealth"
       ]
      },
      "styles": {
@@ -16933,9 +17106,6 @@
        "Irish"
       ]
      },
-     "spellAbilities": {
-      "feat Guide": "Wisdom"
-     },
      "expertise": {
       "Ranger 2 Deft Explorer": [
        "Survival"
@@ -16947,11 +17117,6 @@
        "Cure Wounds",
        "Ensnaring Strike",
        "Speak with Animals"
-      ],
-      "feat Guide": [
-       "Druidcraft",
-       "Guidance",
-       "Faerie Fire"
       ]
      }
     }
@@ -17719,8 +17884,8 @@
     "name": "Ndona Mvita",
     "region": "West and Central Africa",
     "class": "Courtier",
-    "line": "A palm-wine seller of Mbanza Soyo whose bench is neutral ground, because the simbi of the spring under the tree keeps her father's terms.",
-    "scene": "Sundown under the great tree in the plaza at Mbanza Soyo. A woman with a gourd pours palm wine for a Capuchin, a nganga, a Dutch factor and two of the count's shield-bearers, all on one bench. The factor says something about the count. The shield-bearers stiffen. She tops up the factor's cup, says one word in Kikongo, and the bench laughs, the shield-bearers loudest. Nobody remembers afterward what the word was.",
+    "line": "A halfling palm-wine seller of Mbanza Soyo whose bench is neutral ground, because the simbi of the spring under the tree keeps her father's terms.",
+    "scene": "Sundown under the great tree in the plaza at Mbanza Soyo. A halfling with a gourd stands on the end of a bench and pours palm wine for a Capuchin, a nganga, a Dutch factor and two of the count's shield-bearers, all on one bench. The factor says something about the count. The shield-bearers stiffen. She tops up the factor's cup, says one word in Kikongo, and the bench laughs, the shield-bearers loudest. Nobody remembers afterward what the word was.",
     "play": "Everyone talks at your bench and you hear all of it; in a fight you talk the whole time and slip every blow.",
     "class_note": "The accomplished person every court holds up, who makes it all look easy.",
     "traits": [
@@ -17745,7 +17910,7 @@
     "level3": {
      "class": "Courtier",
      "subclass": "Verse",
-     "species": "Human",
+     "species": "Halfling",
      "background": "Merchant"
     },
     "scores": {
@@ -17758,8 +17923,7 @@
     },
     "build": {
      "name": "Ndona Mvita",
-     "species": "Human",
-     "size": "Medium",
+     "species": "Halfling",
      "background": "Merchant",
      "homeland": "West and Central Africa",
      "method": "standard",
@@ -17786,34 +17950,21 @@
       "Courtier": [
        "Perception",
        "Sleight of Hand",
-       "History"
+       "Religion"
       ],
       "Courtier accomplishment 0": [
        "Insight",
        "Deception"
       ],
-      "Human Skillful": [
-       "Medicine"
-      ],
       "feat Merchant": [
-       "Religion",
-       "Survival",
-       "Stealth"
-      ],
-      "feat Versatile (Human)": [
-       "Intimidation",
-       "Nature"
+       "History",
+       "Medicine",
+       "Survival"
       ]
-     },
-     "originFeats": {
-      "Human Versatile": "Skilled"
      },
      "tools": {
       "Courtier": [
        "Brewer’s Supplies"
-      ],
-      "feat Versatile (Human)": [
-       "Cook’s Utensils"
       ],
       "tools Courtier accomplishment 2": [
        "Potter’s Tools"
@@ -18175,11 +18326,11 @@
     "id": "people_neeltje_claesdochter",
     "name": "Neeltje Claesdochter",
     "region": "Europe",
-    "class": "Druid",
+    "class": "Sorcerer",
     "line": "Leiden's licensed ice-reader, who says which ice will bear, and can make it bear or break.",
     "scene": "Dawn on the Rhine at Leiden, the ice still gray. A small, broad woman in three skirts walks ahead of the first skaters, tapping with a pole, drilling a hole with an auger, muttering over a knot of red wool. Behind her the town waits on the bank. She stops, listens, and points: that way bears, that way doesn't. By noon she is frying pancakes at her stall and refusing hot zopie to a student who skated the wrong way anyway.",
-    "play": "You read the ice and the weather and say which will hold; the land lends you its strength when it doesn't.",
-    "class_note": "Reads the land like a book and borrows its shapes and strength.",
+    "play": "You read the ice and say which will hold; when someone runs, your cold takes the speed out of their legs.",
+    "class_note": "Has a raw force coming through them that builds until it's let out.",
     "traits": [
      "nature",
      "power",
@@ -18188,30 +18339,30 @@
     ],
     "sheet": "/euphonia/sheets/people_neeltje_claesdochter.html",
     "signature": {
-     "name": "Land's Aid",
-     "line": "The land's own strength, hurting foes and healing a friend in one breath.",
-     "uses": 2,
-     "per": "long rest",
-     "back": "one on a Short Rest"
+     "name": "Release",
+     "line": "Forty winters of cold, let out on one foe: whatever it touches slows.",
+     "uses": 1,
+     "per": "turn"
     },
     "turn": [
-     "Action: Land's Aid (Wild Shape), harm to those she chooses and healing to one friend; or Starry Wisp",
-     "Bonus Action: Wild Shape, for the hole in the ice",
-     "Out of a fight: Fog Cloud on the canal, and Cure Wounds for the skater who didn't listen"
+     "Bonus Action: Rime, the stance; or the Mark, and the water in front of her is a floor",
+     "Action: Ray of Frost",
+     "Release: on whoever is about to run (Freeze)",
+     "Reaction: Shield"
     ],
     "level3": {
-     "class": "Druid",
-     "subclass": "Land",
+     "class": "Sorcerer",
+     "subclass": "Frost",
      "species": "Human",
      "background": "Guide"
     },
     "scores": {
-     "Strength": 12,
+     "Strength": 10,
      "Dexterity": 13,
      "Constitution": 15,
      "Intelligence": 8,
-     "Wisdom": 17,
-     "Charisma": 10
+     "Wisdom": 14,
+     "Charisma": 15
     },
     "build": {
      "name": "Neeltje Claesdochter",
@@ -18221,12 +18372,12 @@
      "homeland": "Europe",
      "method": "standard",
      "base": {
-      "Strength": 12,
+      "Strength": 10,
       "Dexterity": 13,
       "Constitution": 14,
       "Intelligence": 8,
-      "Wisdom": 15,
-      "Charisma": 10
+      "Wisdom": 12,
+      "Charisma": 15
      },
      "increases": {
       "Wisdom": 2,
@@ -18234,36 +18385,22 @@
      },
      "classes": [
       {
-       "class": "Druid",
+       "class": "Sorcerer",
        "level": 3,
-       "subclass": "Circle of the Land"
+       "subclass": "Frost Origin"
       }
      ],
      "skills": {
-      "Druid": [
-       "Nature",
-       "Perception"
+      "Sorcerer": [
+       "Insight",
+       "Persuasion"
       ],
       "Human Skillful": [
-       "Persuasion"
-      ]
-     },
-     "picks": {
-      "Druid 1 Primal Order": "Magician"
-     },
-     "forms": {
-      "Druid 2 Wild Shape": [
-       "Wolf",
-       "Mastiff",
-       "Giant Weasel",
-       "Frog"
+       "Perception"
       ]
      },
      "originFeats": {
-      "Human Versatile": "Magic Initiate"
-     },
-     "spellSets": {
-      "Druid 3 Circle of the Land Spells": "Polar Land"
+      "Human Versatile": "Alert"
      },
      "languages": {
       "Common": [
@@ -18275,33 +18412,35 @@
       ]
      },
      "spellAbilities": {
-      "feat Guide": "Wisdom",
-      "feat Versatile (Human)": "Wisdom"
+      "feat Guide": "Charisma"
      },
-     "featLists": {
-      "Versatile (Human)": "Cleric"
+     "options": {
+      "Sorcerer": [
+       {
+        "name": "Careful Spell"
+       },
+       {
+        "name": "Distant Spell"
+       }
+      ]
      },
      "spells": {
-      "Druid": [
-       "Druidcraft",
-       "Guidance",
+      "Sorcerer": [
+       "Ray of Frost",
        "Elementalism",
-       "Cure Wounds",
-       "Goodberry",
-       "Speak with Animals",
+       "Light",
+       "Message",
+       "Shield",
+       "Mage Armor",
+       "Fog Cloud",
        "Detect Magic",
-       "Lesser Restoration",
-       "Locate Animals or Plants"
+       "Grease",
+       "Shatter"
       ],
       "feat Guide": [
        "Mending",
        "Produce Flame",
-       "Animal Friendship"
-      ],
-      "feat Versatile (Human)": [
-       "Sacred Flame",
-       "Spare the Dying",
-       "Healing Word"
+       "Purify Food and Drink"
       ]
      }
     }
@@ -19315,11 +19454,11 @@
     "id": "people_perundevi",
     "name": "Perundevi",
     "region": "India",
-    "class": "Counsellor",
+    "class": "Cleric",
     "line": "Keeper of a pilgrim rest house on the Alagar road outside Madurai, who once walked to Kashi and back between one festival and the next.",
-    "scene": "Before dawn at a chatram on the Alagar road, forty pots on forty fires. A woman of sixty with a ladle in each hand stirs two at once and asks every pilgrim who comes in where they walked from. When you tell her, she names the next village on your road, the well that's gone bad and the temple cook who will feed you there. Then she hands you rice, and remembers your answer for the rest of her life.",
-    "play": "You feed and house whoever comes, and when trouble walks in you already know who it is.",
-    "class_note": "A brilliant mind without magic, right more often than anyone likes.",
+    "scene": "Before dawn at a chatram on the Alagar road, forty pots on forty fires. A woman of sixty with a ladle in each hand stirs two at once and asks every pilgrim who comes in where they walked from. When you tell her, she looks at your feet, says a word over them that you don't catch, and hands you rice. You're halfway down the road before you notice that nothing hurts.",
+    "play": "You feed and house whoever comes, close what the road has opened, and send them on; your healing goes further than anyone's.",
+    "class_note": "Carries a holiness that works, and answers for it to a temple, a church or a god.",
     "traits": [
      "care",
      "words",
@@ -19328,30 +19467,30 @@
     ],
     "sheet": "/euphonia/sheets/people_perundevi.html",
     "signature": {
-     "name": "About That",
-     "line": "The bed was already made, the gate already shut: a preparation she made earlier, revealed now.",
-     "uses": "Intelligence modifier",
-     "per": "long rest"
+     "name": "Preserve Life",
+     "line": "A word over the whole row of them, and the worst hurt get up.",
+     "uses": 2,
+     "per": "long rest",
+     "back": "one on a Short Rest"
     },
     "turn": [
-     "Bonus Action: Observe a creature, and Direct an ally against it",
-     "Action: the stick",
-     "No action: About That, the preparation already made; Exploit, or a Street Fighting trick in place of a die",
-     "Reaction: Sidestep (Anticipate needs none: it rides Observe)"
+     "Action: Cure Wounds, or Command (\"Sit.\"); Preserve Life (Channel Divinity) for the Bloodied around her",
+     "Bonus Action: Healing Word, stronger for Disciple of Life",
+     "Out of a fight: Prayer of Healing over a row of pilgrims' feet"
     ],
     "level3": {
-     "class": "Counsellor",
-     "subclass": "Majordomo",
+     "class": "Cleric",
+     "subclass": "Life",
      "species": "Human",
      "background": "Acolyte"
     },
     "scores": {
-     "Strength": 8,
-     "Dexterity": 10,
+     "Strength": 12,
+     "Dexterity": 8,
      "Constitution": 14,
-     "Intelligence": 17,
-     "Wisdom": 14,
-     "Charisma": 12
+     "Intelligence": 10,
+     "Wisdom": 17,
+     "Charisma": 14
     },
     "build": {
      "name": "Perundevi",
@@ -19361,48 +19500,38 @@
      "homeland": "India",
      "method": "standard",
      "base": {
-      "Strength": 8,
-      "Dexterity": 10,
+      "Strength": 12,
+      "Dexterity": 8,
       "Constitution": 14,
-      "Intelligence": 15,
-      "Wisdom": 13,
-      "Charisma": 12
+      "Intelligence": 10,
+      "Wisdom": 15,
+      "Charisma": 13
      },
      "increases": {
-      "Intelligence": 2,
-      "Wisdom": 1
+      "Wisdom": 2,
+      "Charisma": 1
      },
      "classes": [
       {
-       "class": "Counsellor",
+       "class": "Cleric",
        "level": 3,
-       "subclass": "Majordomo"
+       "subclass": "Life Domain"
       }
      ],
      "skills": {
-      "Counsellor 1 Encyclopedic": [
-       "History",
-       "Arcana"
-      ],
-      "Counsellor 3 Underworld": [
-       "Deception"
-      ],
-      "Counsellor": [
-       "Investigation",
-       "Perception",
-       "Medicine"
+      "Cleric": [
+       "Medicine",
+       "Persuasion"
       ],
       "Human Skillful": [
-       "Persuasion"
+       "Perception"
       ]
+     },
+     "picks": {
+      "Cleric 1 Divine Order": "Thaumaturge"
      },
      "originFeats": {
       "Human Versatile": "Magic Initiate"
-     },
-     "tools": {
-      "Counsellor": [
-       "Forgery Kit"
-      ]
      },
      "languages": {
       "Common": [
@@ -19414,23 +19543,29 @@
       ]
      },
      "spellAbilities": {
-      "feat Acolyte": "Intelligence",
-      "feat Versatile (Human)": "Intelligence"
+      "feat Acolyte": "Wisdom",
+      "feat Versatile (Human)": "Wisdom"
      },
      "featLists": {
       "Versatile (Human)": "Druid"
      },
-     "expertise": {
-      "Counsellor 2 Mental Index": [
-       "Insight",
-       "Perception"
-      ]
-     },
      "spells": {
+      "Cleric": [
+       "Light",
+       "Mending",
+       "Thaumaturgy",
+       "Sacred Flame",
+       "Healing Word",
+       "Sanctuary",
+       "Command",
+       "Detect Poison and Disease",
+       "Prayer of Healing",
+       "Augury"
+      ],
       "feat Acolyte": [
        "Guidance",
        "Spare the Dying",
-       "Healing Word"
+       "Purify Food and Drink"
       ],
       "feat Versatile (Human)": [
        "Druidcraft",
@@ -19587,12 +19722,12 @@
      "class": "Ranger",
      "subclass": "Hidden Killer",
      "species": "Human",
-     "background": "Artisan"
+     "background": "Border-Born"
     },
     "scores": {
-     "Strength": 13,
+     "Strength": 12,
      "Dexterity": 17,
-     "Constitution": 13,
+     "Constitution": 14,
      "Intelligence": 10,
      "Wisdom": 14,
      "Charisma": 8
@@ -19601,7 +19736,7 @@
      "name": "Ponni",
      "species": "Human",
      "size": "Medium",
-     "background": "Artisan",
+     "background": "Border-Born",
      "homeland": "India",
      "method": "standard",
      "base": {
@@ -19614,7 +19749,7 @@
      },
      "increases": {
       "Dexterity": 2,
-      "Strength": 1
+      "Constitution": 1
      },
      "classes": [
       {
@@ -19626,28 +19761,25 @@
      "skills": {
       "Ranger": [
        "Animal Handling",
-       "Perception",
+       "Investigation",
        "Stealth"
       ],
       "Human Skillful": [
-       "Survival"
+       "Persuasion"
       ]
      },
      "tools": {
-      "Artisan tools": [
-       "Potter’s Tools"
-      ],
-      "feat Artisan": [
+      "feat Versatile (Human)": [
+       "Potter’s Tools",
        "Mason’s Tools",
-       "Carpenter’s Tools",
-       "Painter’s Supplies"
+       "Carpenter’s Tools"
       ]
      },
      "styles": {
       "Ranger 2 Fighting Style": "Archery"
      },
      "originFeats": {
-      "Human Versatile": "Alert"
+      "Human Versatile": "Skilled"
      },
      "mastery": {
       "Ranger 1 Weapon Mastery": [
@@ -20288,11 +20420,11 @@
     "id": "people_saliha_hatun",
     "name": "Saliha Hatun",
     "region": "The Ottomans, Persia and the Horn",
-    "class": "Counsellor",
+    "class": "Courtier",
     "line": "A widow of Üsküdar whose charitable endowment dresses poor brides, and who has met thieves at its door with a palace knife.",
-    "scene": "A bench by a marble fountain in Üsküdar, its water cold even in August. An old woman in a fine plain cloak goes through a wedding dress with a young man in a trustee's turban, pricing the lace aloud, and the young man winces at each figure. She turns to you and asks, quite pleasantly, whether you know anything about ledgers. The young man winces harder.",
-    "play": "You know what everything costs and who is paying, and you spend it where it does the most good.",
-    "class_note": "A brilliant mind without magic, right more often than anyone likes.",
+    "scene": "After the afternoon prayer, a quiet house in Üsküdar. Behind a carved screen an old woman in a fine plain cloak sits very straight, with a deed in a velvet case on the cushion beside her. A young man in a trustee's turban is reading her the month's accounts. At one figure she says, \"Again,\" quite pleasantly. He reads it again, and it has changed. Through the screen you can just make out the small dagger in her sash, and that her hand has come to rest on it.",
+    "play": "You choose the one who means harm, tell them where to stand, and make the first cut the last one.",
+    "class_note": "The accomplished person every court holds up, who makes it all look easy.",
     "traits": [
      "steel",
      "craft",
@@ -20301,108 +20433,144 @@
     ],
     "sheet": "/euphonia/sheets/people_saliha_hatun.html",
     "signature": {
-     "name": "Everyone Has a Price",
-     "line": "An offer, made in the moment, that a hired hand has to think hard about refusing.",
-     "uses": 2,
-     "per": "long rest"
+     "name": "Ease",
+     "line": "A doorkeeper's calm: the blow that misses her, and the answer to it.",
+     "uses": 5,
+     "per": "short rest"
     },
     "turn": [
-     "Bonus Action: Observe a creature, or Assay whose coin it spends, and Direct an ally against it",
-     "Action: Everyone Has a Price, an offer to an Observed creature; Hazard Pay when she Exploits a hired ally's hit; or the hançer, when the fight won't be paid to go away",
-     "No action: Exploit, on anyone's hit against an Observed creature",
-     "Reaction: Sidestep (Anticipate needs none: it rides Observe)"
+     "Initiative: Alert, or First Through the Door (Ease)",
+     "Bonus Action: The Challenge, to the one who came for the chest",
+     "Action: the hançer, with her Telling Cut on a hit; or Command (\"Out.\")",
+     "Reaction: The Riposte, or Not a Hair Out of Place (Ease)"
     ],
     "level3": {
-     "class": "Counsellor",
-     "subclass": "Factor",
+     "class": "Courtier",
+     "subclass": "Honor",
      "species": "Human",
-     "background": "Noble"
+     "background": "Court Creature"
     },
     "scores": {
      "Strength": 8,
-     "Dexterity": 10,
+     "Dexterity": 14,
      "Constitution": 12,
-     "Intelligence": 17,
+     "Intelligence": 10,
      "Wisdom": 14,
-     "Charisma": 14
+     "Charisma": 17
     },
     "build": {
      "name": "Saliha Hatun",
      "species": "Human",
      "size": "Medium",
-     "background": "Noble",
+     "background": "Court Creature",
      "homeland": "The Ottomans, Persia and the Horn",
      "method": "standard",
      "base": {
       "Strength": 8,
-      "Dexterity": 10,
+      "Dexterity": 13,
       "Constitution": 12,
-      "Intelligence": 15,
+      "Intelligence": 10,
       "Wisdom": 14,
-      "Charisma": 13
+      "Charisma": 15
      },
      "increases": {
-      "Intelligence": 2,
-      "Charisma": 1
+      "Charisma": 2,
+      "Dexterity": 1
      },
      "classes": [
       {
-       "class": "Counsellor",
+       "class": "Courtier",
        "level": 3,
-       "subclass": "Factor"
+       "subclass": "Honor"
       }
      ],
      "skills": {
-      "Counsellor 1 Encyclopedic": [
-       "Religion",
-       "Arcana"
+      "Courtier": [
+       "Perception",
+       "Medicine",
+       "Sleight of Hand"
       ],
-      "Counsellor 3 Letters of Credit instead of Persuasion": [
-       "Deception"
-      ],
-      "Counsellor": [
-       "Insight",
-       "Investigation",
-       "Perception"
+      "Courtier accomplishment 0": [
+       "Intimidation",
+       "Persuasion"
       ],
       "Human Skillful": [
-       "Animal Handling"
+       "History"
       ],
-      "feat Noble": [
-       "Medicine",
-       "Performance"
+      "feat Versatile (Human)": [
+       "Religion",
+       "Investigation",
+       "Animal Handling"
       ]
      },
      "tools": {
-      "Noble tools": [
-       "Gaming Set (Backgammon)"
+      "Courtier": [
+       "Calligrapher’s Supplies"
       ],
-      "Counsellor": [
-       "Forgery Kit"
-      ],
-      "feat Noble": [
+      "tools Courtier accomplishment 1": [
        "Weaver’s Tools"
       ]
      },
-     "notes": {
-      "Counsellor 3 Letters of Credit": "her waqf in Üsküdar, which dresses poor brides, keeps a fountain cold and takes orphans to the meadows"
-     },
      "originFeats": {
-      "Human Versatile": "Alert"
+      "Human Versatile": "Skilled"
+     },
+     "mastery": {
+      "Courtier 2 Weapon Mastery": [
+       "Dagger",
+       "Shortsword"
+      ]
      },
      "languages": {
       "Common": [
        "Ottoman Turkish"
       ],
       "standard": [
+       "Greek",
+       "Armenian"
+      ],
+      "Courtier accomplishment 2": [
        "Arabic",
        "Persian"
       ]
      },
+     "styles": {
+      "Courtier accomplishment 3": "Defense"
+     },
      "expertise": {
-      "Counsellor 2 Mental Index": [
+      "Courtier 2 Expertise": [
        "Insight",
-       "Investigation"
+       "Persuasion"
+      ]
+     },
+     "optionArts": {
+      "Courtier The Code": "Arms"
+     },
+     "options": {
+      "Courtier": [
+       {
+        "name": "Every Table",
+        "art": "Society"
+       },
+       {
+        "name": "An Instrument of Your Art"
+       },
+       {
+        "name": "Tongues",
+        "art": "Letters"
+       },
+       {
+        "name": "Fencing Style"
+       }
+      ]
+     },
+     "spells": {
+      "Courtier": [
+       "True Strike",
+       "Resistance",
+       "Command",
+       "Heroism",
+       "Healing Word",
+       "Sanctuary"
       ]
      }
     }
@@ -20555,11 +20723,11 @@
     "id": "people_sardaana",
     "name": "Sardaana",
     "region": "The Steppe and the North",
-    "class": "Druid",
+    "class": "Bard",
     "line": "A Sakha singer who leads the round dance at the midsummer festival on the Lena meadows and puts the fort's overcharging into her verses.",
     "scene": "Midsummer on the meadow above the Lena, and the sun won't set. A young woman in a beaded headdress with a horsehair whisk in one hand has pulled a Cossack's Sakha wife, a Russian clerk and you into the circle by the elbow, and is singing a verse about each of you. The circle answers. She makes a verse about the clerk's boots. The whole meadow laughs, and the clerk, to his own surprise, keeps dancing.",
-    "play": "You lead the dance and the songs, and the land lends you its strength when your people need it.",
-    "class_note": "Reads the land like a book and borrows its shapes and strength.",
+    "play": "You sing a verse about everyone, make it up as you go, and the right line lifts a friend or takes the wind out of a foe.",
+    "class_note": "Carries the words: song, story and memory that change a room.",
     "traits": [
      "nature",
      "words",
@@ -20568,30 +20736,29 @@
     ],
     "sheet": "/euphonia/sheets/people_sardaana.html",
     "signature": {
-     "name": "Land's Aid",
-     "line": "The land's own strength, hurting foes and healing a friend in one breath.",
-     "uses": 2,
-     "per": "long rest",
-     "back": "one on a Short Rest"
+     "name": "Bardic Inspiration",
+     "line": "A verse made up about you on the spot, and for a while you're as good as it says.",
+     "uses": "Charisma modifier",
+     "per": "long rest"
     },
     "turn": [
-     "Action: Land's Aid (Wild Shape), harm to those she chooses and healing to one friend; or Elementalism for the river",
-     "Bonus Action: Healing Word, or Wild Shape into a horse, which she says is cheating",
-     "Out of a fight: Message across the meadow"
+     "Bonus Action: Bardic Inspiration, a verse about a friend; or Healing Word",
+     "Action: Vicious Mockery, a verse about a foe; or Faerie Fire over the lot of them",
+     "Reaction: Cutting Words, a line that makes the blow fall short"
     ],
     "level3": {
-     "class": "Druid",
-     "subclass": "Land",
+     "class": "Bard",
+     "subclass": "Lore",
      "species": "Human",
      "background": "Entertainer"
     },
     "scores": {
      "Strength": 10,
-     "Dexterity": 13,
+     "Dexterity": 15,
      "Constitution": 13,
      "Intelligence": 8,
-     "Wisdom": 15,
-     "Charisma": 16
+     "Wisdom": 12,
+     "Charisma": 17
     },
     "build": {
      "name": "Sardaana",
@@ -20602,11 +20769,11 @@
      "method": "standard",
      "base": {
       "Strength": 10,
-      "Dexterity": 12,
+      "Dexterity": 14,
       "Constitution": 13,
       "Intelligence": 8,
-      "Wisdom": 15,
-      "Charisma": 14
+      "Wisdom": 12,
+      "Charisma": 15
      },
      "increases": {
       "Charisma": 2,
@@ -20614,48 +20781,43 @@
      },
      "classes": [
       {
-       "class": "Druid",
+       "class": "Bard",
        "level": 3,
-       "subclass": "Circle of the Land"
+       "subclass": "College of Lore"
       }
      ],
      "skills": {
-      "Druid": [
+      "Bard": [
+       "Nature",
        "Animal Handling",
-       "Nature"
+       "Persuasion"
       ],
       "Human Skillful": [
        "Insight"
       ],
+      "Bard 3 Bonus Proficiencies": [
+       "History",
+       "Perception",
+       "Medicine"
+      ],
       "feat Entertainer": [
        "Survival",
-       "Medicine"
+       "Athletics",
+       "Stealth"
       ]
      },
      "tools": {
       "Entertainer tools": [
        "Musical Instrument (Lyre)"
       ],
-      "feat Entertainer": [
-       "Musical Instrument (Drum)"
-      ]
-     },
-     "picks": {
-      "Druid 1 Primal Order": "Magician"
-     },
-     "forms": {
-      "Druid 2 Wild Shape": [
-       "Riding Horse",
-       "Wolf",
-       "Elk",
-       "Giant Badger"
+      "Bard": [
+       "Musical Instrument (Drum)",
+       "Musical Instrument (Horn)",
+       "Musical Instrument (Flute)"
       ]
      },
      "originFeats": {
-      "Human Versatile": "Magic Initiate"
-     },
-     "spellSets": {
-      "Druid 3 Circle of the Land Spells": "Polar Land"
+      "Human Versatile": "Alert"
      },
      "languages": {
       "Common": [
@@ -20666,28 +20828,22 @@
        "Russian"
       ]
      },
-     "featLists": {
-      "Versatile (Human)": "Cleric"
-     },
-     "spellAbilities": {
-      "feat Versatile (Human)": "Wisdom"
+     "expertise": {
+      "Bard 2 Expertise": [
+       "Performance",
+       "Acrobatics"
+      ]
      },
      "spells": {
-      "Druid": [
-       "Druidcraft",
-       "Guidance",
+      "Bard": [
+       "Vicious Mockery",
        "Message",
-       "Goodberry",
        "Healing Word",
+       "Heroism",
+       "Faerie Fire",
+       "Longstrider",
        "Animal Friendship",
-       "Speak with Animals",
-       "Enhance Ability",
-       "Lesser Restoration"
-      ],
-      "feat Versatile (Human)": [
-       "Sacred Flame",
-       "Spare the Dying",
-       "Bless"
+       "Enhance Ability"
       ]
      }
     }
@@ -23837,21 +23993,21 @@
      "class": "Counsellor",
      "subclass": "Spymaster",
      "species": "Human",
-     "background": "Retainer"
+     "background": "Mutapan Agent"
     },
     "scores": {
      "Strength": 8,
-     "Dexterity": 14,
+     "Dexterity": 15,
      "Constitution": 13,
      "Intelligence": 17,
-     "Wisdom": 13,
+     "Wisdom": 12,
      "Charisma": 10
     },
     "build": {
      "name": "Tsitsi",
      "species": "Human",
      "size": "Medium",
-     "background": "Retainer",
+     "background": "Mutapan Agent",
      "homeland": "Mutapa and the Indian Ocean",
      "method": "standard",
      "base": {
@@ -23864,7 +24020,7 @@
      },
      "increases": {
       "Intelligence": 2,
-      "Wisdom": 1
+      "Dexterity": 1
      },
      "classes": [
       {
@@ -23884,9 +24040,9 @@
        "Survival"
       ],
       "Human Skillful": [
-       "Stealth"
+       "Perception"
       ],
-      "feat Retainer": [
+      "feat Mutapan Agent": [
        "Animal Handling",
        "Persuasion",
        "Sleight of Hand"
@@ -24183,11 +24339,11 @@
     "id": "people_wang_yuezhen",
     "name": "Wang Yuezhen",
     "region": "East and Southeast Asia",
-    "class": "Bard",
-    "line": "A tanci singer at Suzhou's Chang Gate, who sings the long stories with a pipa.",
-    "scene": "Afternoon in a teahouse by the Chang Gate, every table full. A woman in a plain blue gown plays the pipa on a little stage and sings the young scholar's letter to his love, and half the room is servants who should be on errands. She reaches the line where the letter is found by the wrong person, and stops. The room groans. She smiles, sips her cold tea, and says, \"Tomorrow.\"",
-    "play": "You sing the long stories, and a well-placed line of one can make a foe falter.",
-    "class_note": "Carries the words: song, story and memory that change a room.",
+    "class": "Sorcerer",
+    "line": "A tanci singer at Suzhou's Chang Gate, whose teahouse is full every afternoon, and who thinks it's the story.",
+    "scene": "Afternoon in a teahouse by the Chang Gate, every table full. A woman in a plain blue gown plays the pipa on a little stage and sings the young scholar's letter to his love, and half the room is servants who should be on errands. She reaches the line where the letter is found by the wrong person, and stops. The room groans. The lamp beside her has gone out, and her eyes hold its light a moment longer. She smiles, sips her cold tea, and says, \"Tomorrow.\"",
+    "play": "You sing, and people stop what they're doing; a line meant for one listener goes straight through, and they can't look away.",
+    "class_note": "Has a raw force coming through them that builds until it's let out.",
     "traits": [
      "words",
      "cunning",
@@ -24196,27 +24352,28 @@
     ],
     "sheet": "/euphonia/sheets/people_wang_yuezhen.html",
     "signature": {
-     "name": "Cutting Words",
-     "line": "A line from a story that makes a foe's blow or boast fall short.",
-     "uses": "Charisma modifier",
-     "per": "long rest"
+     "name": "Release",
+     "line": "The line goes home, and for a moment the listener can refuse her nothing.",
+     "uses": 1,
+     "per": "turn"
     },
     "turn": [
-     "Bonus Action: Bardic Inspiration, the line you needed to hear",
+     "Bonus Action: Adored, the stance: whoever aims at her finds it hard to",
      "Action: Suggestion, or Dissonant Whispers",
-     "Reaction: Cutting Words"
+     "Release: on whoever the whisper reached (Rapt)",
+     "Reaction: Shield"
     ],
     "level3": {
-     "class": "Bard",
-     "subclass": "Lore",
+     "class": "Sorcerer",
+     "subclass": "Allure",
      "species": "Human",
      "background": "Entertainer"
     },
     "scores": {
      "Strength": 8,
      "Dexterity": 15,
-     "Constitution": 10,
-     "Intelligence": 13,
+     "Constitution": 13,
+     "Intelligence": 10,
      "Wisdom": 12,
      "Charisma": 17
     },
@@ -24230,8 +24387,8 @@
      "base": {
       "Strength": 8,
       "Dexterity": 14,
-      "Constitution": 10,
-      "Intelligence": 13,
+      "Constitution": 13,
+      "Intelligence": 10,
       "Wisdom": 12,
       "Charisma": 15
      },
@@ -24241,44 +24398,33 @@
      },
      "classes": [
       {
-       "class": "Bard",
+       "class": "Sorcerer",
        "level": 3,
-       "subclass": "College of Lore"
+       "subclass": "Allure Origin"
       }
      ],
      "skills": {
-      "Bard": [
-       "History",
+      "Sorcerer": [
        "Insight",
        "Persuasion"
       ],
       "Human Skillful": [
-       "Stealth"
-      ],
-      "Bard 3 Bonus Proficiencies": [
-       "Deception",
-       "Investigation",
        "Perception"
       ],
       "feat Entertainer": [
-       "Religion",
-       "Arcana",
-       "Survival"
+       "History",
+       "Deception",
+       "Stealth"
       ],
       "feat Versatile (Human)": [
        "Medicine",
-       "Athletics",
-       "Nature"
+       "Investigation",
+       "Religion"
       ]
      },
      "tools": {
       "Entertainer tools": [
        "Musical Instrument (Lute)"
-      ],
-      "Bard": [
-       "Musical Instrument (Drum)",
-       "Musical Instrument (Flute)",
-       "Musical Instrument (Pan flute)"
       ]
      },
      "originFeats": {
@@ -24293,22 +24439,28 @@
        "Cantonese"
       ]
      },
-     "expertise": {
-      "Bard 2 Expertise": [
-       "Performance",
-       "Insight"
+     "options": {
+      "Sorcerer": [
+       {
+        "name": "Subtle Spell"
+       },
+       {
+        "name": "Careful Spell"
+       }
       ]
      },
      "spells": {
-      "Bard": [
-       "Dancing Lights",
+      "Sorcerer": [
+       "Sorcerous Burst",
        "Message",
+       "Minor Illusion",
+       "Dancing Lights",
        "Charm Person",
-       "Comprehend Languages",
-       "Dissonant Whispers",
-       "Heroism",
        "Silent Image",
-       "Detect Thoughts"
+       "Mage Armor",
+       "Shield",
+       "Detect Thoughts",
+       "Suggestion"
       ]
      }
     }
@@ -25002,13 +25154,13 @@
      "class": "Counsellor",
      "subclass": "Factor",
      "species": "Human",
-     "background": "Merchant"
+     "background": "Buccaneer"
     },
     "scores": {
      "Strength": 8,
-     "Dexterity": 14,
+     "Dexterity": 16,
      "Constitution": 14,
-     "Intelligence": 17,
+     "Intelligence": 15,
      "Wisdom": 10,
      "Charisma": 12
     },
@@ -25016,7 +25168,7 @@
      "name": "Yusuf Rais",
      "species": "Human",
      "size": "Medium",
-     "background": "Merchant",
+     "background": "Buccaneer",
      "homeland": "The Ottomans, Persia and the Horn",
      "method": "standard",
      "base": {
@@ -25028,7 +25180,7 @@
       "Charisma": 12
      },
      "increases": {
-      "Intelligence": 2,
+      "Dexterity": 2,
       "Constitution": 1
      },
      "classes": [
@@ -25043,9 +25195,6 @@
        "History",
        "Religion"
       ],
-      "Counsellor 3 Letters of Credit instead of Persuasion": [
-       "Intimidation"
-      ],
       "Counsellor": [
        "Deception",
        "Insight",
@@ -25053,11 +25202,6 @@
       ],
       "Human Skillful": [
        "Athletics"
-      ],
-      "feat Merchant": [
-       "Investigation",
-       "Stealth",
-       "Sleight of Hand"
       ]
      },
      "notes": {
@@ -26309,8 +26453,8 @@
     "name": "Đào Thị Lựu",
     "region": "East and Southeast Asia",
     "class": "Courtier",
-    "line": "The head of a water-puppet guild in Thang Long.",
-    "scene": "Evening at a village pond outside Thang Long, the whole village eating on the bank. Behind a split-bamboo screen a dragon rises out of the water, spits a jet of spray, and chases a fisherman across the pond while the children scream with delight. When the show ends a woman wades out from behind the screen, soaked to the chest, and two girls follow her with poles. The elders on the bank don't look at the girls. Everyone else does.",
+    "line": "A gnome, and the head of a water-puppet guild in a village outside Thang Long.",
+    "scene": "Evening at a village pond outside Thang Long, the whole village eating on the bank. Behind a split-bamboo screen a dragon rises out of the water, spits a jet of spray, and chases a fisherman across the pond while the children scream with delight. When the show ends a gnome wades out from behind the screen, soaked to the chin, and two girls follow her with poles. The elders on the bank don't look at the girls. Everyone else does.",
     "play": "You make figures dance on water and fool any eye; in a fight you paint walls and doors where there are none.",
     "class_note": "The accomplished person every court holds up, who makes it all look easy.",
     "traits": [
@@ -26335,7 +26479,7 @@
     "level3": {
      "class": "Courtier",
      "subclass": "Sight",
-     "species": "Human",
+     "species": "Gnome (forest gnome lineage)",
      "background": "Artisan"
     },
     "scores": {
@@ -26348,8 +26492,8 @@
     },
     "build": {
      "name": "Đào Thị Lựu",
-     "species": "Human",
-     "size": "Medium",
+     "species": "Gnome",
+     "option": "Forest Gnome",
      "background": "Artisan",
      "homeland": "East and Southeast Asia",
      "method": "standard",
@@ -26378,9 +26522,6 @@
        "Perception",
        "Sleight of Hand"
       ],
-      "Human Skillful": [
-       "Athletics"
-      ],
       "feat Artisan": [
        "History",
        "Deception",
@@ -26399,15 +26540,7 @@
       ],
       "tools Courtier accomplishment 0": [
        "Woodcarver’s Tools"
-      ],
-      "feat Versatile (Human)": [
-       "Musical Instrument (Lute)",
-       "Musical Instrument (Drum)",
-       "Musical Instrument (Flute)"
       ]
-     },
-     "originFeats": {
-      "Human Versatile": "Skilled"
      },
      "mastery": {
       "Courtier 2 Weapon Mastery": [
@@ -26455,10 +26588,13 @@
        }
       ]
      },
+     "spellAbilities": {
+      "Gnome Gnomish Lineage": "Charisma"
+     },
      "spells": {
       "Courtier": [
        "Vicious Mockery",
-       "Minor Illusion",
+       "Resistance",
        "Silent Image",
        "Disguise Self",
        "Charm Person",

@@ -1,9 +1,9 @@
 {
  "provenance": {
   "source": "Euphonia.md",
-  "sha256": "a48ebad22cdd2f8cfb93f7f6764b8a58d7eb33e9b4f6244bb901b8b2a7ae15ce",
-  "tag": "release-2026-12-29c",
-  "commit": "472ab2433e26a0170f079814a04d0481cbff8766",
+  "sha256": "f61a04850a84ff200b733c374cdb7915ac7ce9b381ae3730e4ff1b2bd2282da8",
+  "tag": "release-2026-12-29d",
+  "commit": "06065cf83a2e03c2ebdb222afe2c15db46a90d84",
   "exporter": "class-kit/site_export.py",
   "exporter_version": 52,
   "rules": {
@@ -66,7 +66,7 @@
     ],
     "tool": "Navigator's Tools",
     "equipment": "Choose A or B: (A) Navigator's Tools, Traveler's Clothes, Ink, Ink Pen, 10 sheets of Parchment, Lamp, Pouch, 10 GP; or (B) 50 GP",
-    "about": "You kept a company's books at a factory, as a trading post is called, and learned that a company is a state that happens to float: it makes treaties, builds forts and keeps an army. You've dealt with kings, sultans and pirates and dropped each when the books said so, and you know what a Mutapan lamp fetches in three currencies. The house may as easily have been a Gujarati one in Surat or a Swahili one in Mombasa as the VOC, because a factory's books read the same in any script. Counsellors (the Factor above all), Rogues and Wizards on company contracts come from here.",
+    "about": "You kept a company's books at a factory, as a trading post is called, and learned that a company is a state that happens to float: it makes treaties, builds forts and keeps an army. You've dealt with kings, sultans and pirates and dropped each when the books said so, and you know what a Mutapan lamp fetches in three currencies. The house may as easily have been a Gujarati one in Surat or a Swahili one in Mombasa as the VOC, because a factory's books read the same in any script. Counsellors (the Factor above all), Rogues and Wizards on company contracts come from here, and so do Natural Philosophers who kept a company's charts.",
     "door": "Any company's factory or counting house in a port opens its books to you and finds you a bed.",
     "debt": "Your old employers want you back, and a rival company's factor keeps a file on you."
    },
@@ -84,7 +84,7 @@
     ],
     "tool": "Gaming Set (playing cards)",
     "equipment": "Choose A or B: (A) Fine Clothes, Gaming Set (playing cards), Perfume, Signet Ring (5 GP), Dagger, Sealing Wax (5 SP), Ink, Ink Pen, 5 sheets of Parchment, 11 GP; or (B) 50 GP",
-    "about": "You grew up in a household that lived by a license: a court wizard's royal patent, or a minor noble's place at court. You carried the letters, sat at the gaming tables where posts are won and lost, and learned who was about to fall before they did. You can read a room, forge a seal in a pinch and tell last year's lace from this year's, and the Children of the Emerald Tablet know your face. Counsellors, Wizards and Eldritch Knights (*Player's Handbook*) come out of these houses.",
+    "about": "You grew up in a household that lived by a license: a court wizard's royal patent, or a minor noble's place at court. You carried the letters, sat at the gaming tables where posts are won and lost, and learned who was about to fall before they did. You can read a room, forge a seal in a pinch and tell last year's lace from this year's, and the Children of the Emerald Tablet know your face. Courtiers come out of these houses above all, those of the Colleges of Grace and Psyche in particular. So do Counsellors, Wizards (the Enchanter most of all, who works a room for a living), Eldritch Knights (*Player's Handbook*) and the Allure Sorcerer nobody could stop inviting to dinner.",
     "door": "The house that raised you gets you into its court, and its servants still talk to you.",
     "debt": "Whoever holds that house's license now owns a piece of you, and a younger cousin who wanted your place keeps count of what you owe."
    },
@@ -102,7 +102,7 @@
     ],
     "tool": "Herbalism Kit",
     "equipment": "Choose A or B: (A) Herbalism Kit, Healer's Kit, Quarterstaff, Book (charms and receipts), Traveler's Clothes, 10 Candles, Pouch, 12 GP; or (B) 50 GP",
-    "about": "From the back room of a family business you healed, found lost things and charmed warts and cattle, because somebody had to. England calls your kind cunning folk, New Spain says *curandero* and Kongo says *nganga*, its word for priests as well as healers. Many of your kind read, and you do. Your magic is Lanternhall's, without its protection. In England the law has let unlicensed herb-knowers treat external complaints since 1542, but when a healer tells a court her skill came from the fairies, the court writes down the Devil. Your clients live at the edge, so you know the border too (the Hidden Domain, in *Life on the Border*). Druids, Clerics and Physicians who skipped the hospital come from here, and the Physician's Hedge Witch is the model.",
+    "about": "From the back room of a family business you healed, found lost things and charmed warts and cattle, because somebody had to. England calls your kind cunning folk, New Spain says *curandero* and Kongo says *nganga*, its word for priests as well as healers. Many of your kind read, and you do. Your magic is Lanternhall's, without its protection. In England the law has let unlicensed herb-knowers treat external complaints since 1542, but when a healer tells a court her skill came from the fairies, the court writes down the Devil. Your clients live at the edge, so you know the border too (the Hidden Domain, in *Life on the Border*). Druids, Clerics, Physicians who skipped the hospital, Revelators no scholar has examined and Warlocks who'd rather not say where they learned it come from here, and the Physician's Hedge Witch is the model.",
     "door": "Your network knows who's safe and who's informing in any district, and hides its own.",
     "debt": "You practiced for years without a license, and someone can prove it."
    },
@@ -126,7 +126,7 @@
     },
     "tool": "Calligrapher's Supplies",
     "equipment": "Choose A or B: (A) Calligrapher's Supplies, Book (your school's), 8 sheets of Parchment, Robe, Lamp, Oil, Quarterstaff, 12 GP; or (B) 50 GP",
-    "about": "Choose the institution. The Society of Jesus runs hundreds of colleges on one printed curriculum, the *Ratio Studiorum* of 1599. A seminary made you a priest's assistant who can argue a point. A madrasa in Bukhara, Cairo or Timbuktu taught you the science of letters alongside the law. A university or an academy made you a natural philosopher's apprentice, and the Children of the Emerald Tablet who taught you now count you an enemy. Whichever it was, you read three languages and dispute in one, and the Republic of Letters wants your correspondence. Wizards, Clerics, Natural Philosophers, Counsellors and Physicians come from the schools.",
+    "about": "Choose the institution. The Society of Jesus runs hundreds of colleges on one printed curriculum, the *Ratio Studiorum* of 1599. A seminary made you a priest's assistant who can argue a point. A madrasa in Bukhara, Cairo or Timbuktu taught you the science of letters alongside the law. A university or an academy made you a natural philosopher's apprentice, and the Children of the Emerald Tablet who taught you now count you an enemy. Whichever it was, you read three languages and dispute in one, and the Republic of Letters wants your correspondence. Wizards, Clerics, Natural Philosophers, Counsellors and Physicians come from the schools, and so do Envoy Warlocks who found an angel's name in the library.",
     "door": "Your letters get answered across a war, and any college of your order gives you a room and a library.",
     "debt": "Your school's masters (the Society of Jesus, a bishop, a madrasa's teachers or a university's chair) want your loyalty, and expect to read your letters before you send them."
    },
@@ -162,7 +162,7 @@
     ],
     "tool": "Cook's Utensils",
     "equipment": "Choose A or B: (A) Light Crossbow, 20 Bolts, Handaxe, Dagger, Cook's Utensils, Traveler's Clothes, Rope, 13 GP; or (B) 50 GP",
-    "about": "You signed articles. Before every cruise the Brethren of the Coast at Port Royal and Tortuga write the terms: the captain's share, the surgeon's, a payment set down for each limb or eye lost, and no prey, no pay. You voted on the captain and smoked beef over a boucan, which is where the name comes from. No license sails with the Brethren, and the witch who can raise a wind draws a full share. Fighters, Rogues, Rangers and Storm Sorcerers come off these ships, and the odd Cleric who found the Brethren more honest than the bishop.",
+    "about": "You signed articles. Before every cruise the Brethren of the Coast at Port Royal and Tortuga write the terms: the captain's share, the surgeon's, a payment set down for each limb or eye lost, and no prey, no pay. You voted on the captain and smoked beef over a boucan, which is where the name comes from. No license sails with the Brethren, and the witch who can raise a wind draws a full share. Fighters, Rogues, Rangers and Storm Sorcerers come off these ships, and so do the Physician who signed on as surgeon and the odd Cleric who found the Brethren more honest than the bishop.",
     "door": "Any free port's taverns know the articles you signed, and a crew there will take you on.",
     "debt": "Spain wants you hanged, and every governor who used you will eventually agree."
    },
@@ -180,7 +180,7 @@
     ],
     "tool": "Carpenter's Tools",
     "equipment": "Choose A or B: (A) Spear, Shortsword, Carpenter's Tools, Leather Armor, Shovel, Healer's Kit, Traveler's Clothes, Bedroll, 11 GP; or (B) 50 GP",
-    "about": "You were in the Empire's war of 1618 to 1648, when every crown in Europe fought over German ground and the war fed on the villages it crossed. You fought at Breitenfeld or Lützen, or you were a child the army took along, and the peace sent you home to find no home. Your trade is the one the war taught: drill by numbers, dig in, build the palisade, keep the men fed. If you're young for it, you learned the same trade in Portugal's war, on Candia's walls or on the Andean front, on either side of it. Fighters come from here above all, Battle Masters (*Player's Handbook*) in particular, and so do Barbarians who found the rage in a breach, Clerics who buried too many and the Natural Philosopher who learned ballistics from a gunner.",
+    "about": "You were in the Empire's war of 1618 to 1648, when every crown in Europe fought over German ground and the war fed on the villages it crossed. You fought at Breitenfeld or Lützen, or you were a child the army took along, and the peace sent you home to find no home. Your trade is the one the war taught: drill by numbers, dig in, build the palisade, keep the men fed. If you're young for it, you learned the same trade in Portugal's war, on Candia's walls or on the Andean front, on either side of it. Fighters come from here above all, Battle Masters (*Player's Handbook*) in particular, and so do Barbarians who found the rage in a breach, Clerics who buried too many and Paladins who swore an oath over what they saw. The Physician's Combat Medic and the Counsellor's Marshal learned their work here, and so, beside the guns, did Fire Sorcerers and the Natural Philosopher who learned ballistics from a gunner.",
     "door": "Any mercenary colonel's camp feeds you, and most will hire you.",
     "debt": "The Agitators, freethinkers sworn to break every crown, think you owe the villages the war ate, and they've come to collect."
    },
@@ -198,7 +198,7 @@
     ],
     "tool": "Smith's Tools",
     "equipment": "Choose A or B: (A) Smith's Tools, Sling, 20 Sling Bullets, Dagger, Hunting Trap, 10 Iron Spikes, Hooded Lantern, Oil, Traveler's Clothes, Pouch of salt (1 CP), 14 GP; or (B) 50 GP",
-    "about": "You grew up where the Hidden come over. The village ironed and salted its doors every night of the dark half, the smith was the most important person in it and you were her hand. You know the tide by the moon, which fields nobody plows and why the fiddler who came home last spring is a hundred years out of date. You sleep light: you were indoors before the last open night because you heard it coming. You may have grown up on the world's side of the border or, rarely, on the Hidden's (*Life on the Border*), and your country's name for the Hidden is in *The World*, The State of the World. In the courts, you're the first to notice that the iron is missing from the doorframe. Rangers come from these villages, the Hidden Killer above all, and so do the Faebreaker Barbarian and the Cleric of the Hidden Domain (all in *Life on the Border*).",
+    "about": "You grew up where the Hidden come over. The village ironed and salted its doors every night of the dark half, the smith was the most important person in it and you were her hand. You know the tide by the moon, which fields nobody plows and why the fiddler who came home last spring is a hundred years out of date. You sleep light: you were indoors before the last open night because you heard it coming. You may have grown up on the world's side of the border or, rarely, on the Hidden's (*Life on the Border*), and your country's name for the Hidden is in *The World*, The State of the World. In the courts, you're the first to notice that the iron is missing from the doorframe. Rangers come from these villages, the Hidden Killer above all, and so do the Faebreaker Barbarian and the Cleric of the Hidden Domain (all in *Life on the Border*). Revelators who saw what was on the other side of the door began here too, and now and then a Danae, who had to be asked in.",
     "door": "Any border village takes you in and asks you to look at its doors.",
     "debt": "Somebody you knew was taken, and nobody has brought them back."
    },
@@ -234,7 +234,7 @@
     ],
     "tool": "Choose one kind of Gaming Set",
     "equipment": "Choose A or B: (A) Gaming Set (same as above), Fine Clothes, Perfume, Mirror, Dagger, Chest, Lock, 7 GP; or (B) 50 GP",
-    "about": "You were born into a house that holds rank. It may be a Castilian grandee's or a Rajput chief's, one of the titled houses of Benin City, a chiefly line on Tongatapu or a Haudenosaunee lineage that holds one of the League's titles, and whose clan mother chooses who carries it. Rank in 1668 is a set of duties as much as a privilege: you were raised to host, to judge, to give the gift that binds and to remember what every other house owes yours. Courtiers, Paladins, Fighters and Counsellors come from these houses, and so do the Clerics a family gives to its church, mosque or temple.",
+    "about": "You were born into a house that holds rank. It may be a Castilian grandee's or a Rajput chief's, one of the titled houses of Benin City, a chiefly line on Tongatapu or a Haudenosaunee lineage that holds one of the League's titles, and whose clan mother chooses who carries it. Rank in 1668 is a set of duties as much as a privilege: you were raised to host, to judge, to give the gift that binds and to remember what every other house owes yours. Courtiers, Paladins, Fighters and Counsellors come from these houses, and so do the Clerics a family gives to its church, mosque or temple and the Sorcerer it doesn't mention.",
     "door": "Any house of your rank receives you as a guest, and its head will hear what you came to say.",
     "debt": "Your family expects you to win back what it has lost, and a rival house is waiting for you to fail."
    },
@@ -288,7 +288,7 @@
     ],
     "tool": "Choose one kind of Musical Instrument",
     "equipment": "Choose A or B: (A) Musical Instrument (same as above), Costume, Mirror, Traveler's Clothes, Bedroll, Tinderbox, Pouch, 24 GP; or (B) 50 GP",
-    "about": "You perform for a living, at weddings, in coffeehouses, for chiefs or for whoever is standing in the square. In Venice the mountebanks of the Piazza San Marco sell cures between their acts, and gave Europe the word *charlatan*. Music is also the oldest road to the Hidden: the best players get asked to play for them, and some come back. From here come Bards, Courtiers of the College of Verse, Warlocks whose patron heard them play, Danae who learned to cross roofs in front of a crowd and Barbarians who dance before they fight.",
+    "about": "You perform for a living, at weddings, in coffeehouses, for chiefs or for whoever is standing in the square. In Venice the mountebanks of the Piazza San Marco sell cures between their acts, and gave Europe the word *charlatan*. Music is also the oldest road to the Hidden: the best players get asked to play for them, and some come back. From here come Bards, Courtiers of the College of Verse, Allure Sorcerers, Rogues who learned to climb on a tightrope, Warlocks whose patron heard them play, Danae who learned to cross roofs in front of a crowd and Barbarians who dance before they fight.",
     "door": "Any fair, festival or great hall makes room for you, and the other performers there share their news and their supper.",
     "debt": "The troupe, the patron or the teacher who made you wants a share of everything you earn."
    },
@@ -306,7 +306,7 @@
     ],
     "tool": "Calligrapher's Supplies",
     "equipment": "Choose A or B: (A) Calligrapher's Supplies, Fine Clothes (your house's livery), Lock, Dagger, 10 sheets of Paper, Lamp, Pouch, 10 GP; or (B) 50 GP",
-    "about": "You served a house as its secretary, its steward or the guard at its gate. The powers of 1668 run on people like you: the Ottoman chancery's scribes, a Chinese magistrate's clerks, the palace servants who carry the Alaafin's word through Oyo. You know where a house keeps its papers and who reads its post before it does. A license is a paper too, and you know which drawer it's in. More Counsellors come from here than from anywhere else (the Spymaster, the Majordomo and the Marshal above all), and so do Wizards who began as copyists and Revelators who served a court of justice.",
+    "about": "You served a house as its secretary, its steward or the guard at its gate. The powers of 1668 run on people like you: the Ottoman chancery's scribes, a Chinese magistrate's clerks, the palace servants who carry the Alaafin's word through Oyo. You know where a house keeps its papers and who reads its post before it does. A license is a paper too, and you know which drawer it's in. More Counsellors come from here than from anywhere else (the Spymaster, the Majordomo and the Marshal above all), and so do Fighters who kept the gate, Wizards who began as copyists and Revelators who served a court of justice.",
     "door": "Any great household lets you in by the servants' door, and its people tell you who is rising and who is falling.",
     "debt": "The house you served expects your silence, and someone else will pay well to break it."
    },
@@ -324,7 +324,7 @@
     ],
     "tool": "Navigator's Tools",
     "equipment": "Choose A or B: (A) Navigator's Tools, Spear, Traveler's Clothes, Bedroll, Tent, Rope, Tinderbox, Pouch, 4 days of Rations, 15 GP; or (B) 50 GP",
-    "about": "You know a stretch of the world well enough to take other people through it: the passes of the Hindu Kush, the wells of a desert road or the star paths between Polowat and Pohnpei, held in the head with no instrument at all. The maps travelers carry home are mostly what you told them, with your name left off. You know which ground the people who live there leave alone, because the Hidden walk on it, and you have the hedge-magic every guide picks up: a word for the weather, a ward around the camp. Rangers and Druids come from here, and so do Revelators who walk roads nobody else can see and the Natural Philosopher who learned the stars from a navigator.",
+    "about": "You know a stretch of the world well enough to take other people through it: the passes of the Hindu Kush, the wells of a desert road or the star paths between Polowat and Pohnpei, held in the head with no instrument at all. The maps travelers carry home are mostly what you told them, with your name left off. You know which ground the people who live there leave alone, because the Hidden walk on it, and you have the hedge-magic every guide picks up: a word for the weather, a ward around the camp. Rangers and Druids come from here, and so do Revelators who walk roads nobody else can see, Frost Sorcerers who know what the ice will bear and the Natural Philosopher who learned the stars from a navigator.",
     "door": "Any village, camp or harbor on the routes you know takes your word on the way ahead, and feeds you for news of it.",
     "debt": "Someone you once led didn't come back, and their family holds you to it."
    },
@@ -342,7 +342,7 @@
     ],
     "tool": "Carpenter's Tools",
     "equipment": "Choose A or B: (A) Carpenter's Tools, Sickle, Shovel, Iron Pot, Traveler's Clothes, Blanket, Rope, Pouch, 33 GP; or (B) 50 GP",
-    "about": "Most people in 1668 farm, herd or fish, and you are one of them. You may have grown rice on Formosa's east coast, maize and beans in a Haudenosaunee town, where the fields belong to the women, or wheat on the Dnieper for a lord who never saw it. Your day starts before light, which is why nothing in a camp gets past you, and you know which field the village leaves for the Hidden and what to set on the step on the open nights. A bad harvest is a war, a tax or a curse, and you've lived through all three. Druids and Clerics of the harvest come from here, and so do the Counsellor who runs a household's granary as if it were a kingdom and the Barbarians and Fighters who left the farm for a war.",
+    "about": "Most people in 1668 farm, herd or fish, and you are one of them. You may have grown rice on Formosa's east coast, maize and beans in a Haudenosaunee town, where the fields belong to the women, or wheat on the Dnieper for a lord who never saw it. Your day starts before light, which is why nothing in a camp gets past you, and you know which field the village leaves for the Hidden and what to set on the step on the open nights. A bad harvest is a war, a tax or a curse, and you've lived through all three. Druids and Clerics of the harvest come from here, and so do the Earth Sorcerer the village asks before it digs a well, the Counsellor who runs a household's granary as if it were a kingdom and the Barbarians and Fighters who left the farm for a war.",
     "door": "Any farming village takes you in for a day's work, and tells you what the landlord and the Hidden have been doing.",
     "debt": "Your family's land is owed to someone (a landlord, a lord, a temple or a moneylender), and the rent is due."
    }

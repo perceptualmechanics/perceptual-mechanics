@@ -1,9 +1,9 @@
 {
  "provenance": {
   "source": "Euphonia.md",
-  "sha256": "a48ebad22cdd2f8cfb93f7f6764b8a58d7eb33e9b4f6244bb901b8b2a7ae15ce",
-  "tag": "release-2026-12-29c",
-  "commit": "472ab2433e26a0170f079814a04d0481cbff8766",
+  "sha256": "f61a04850a84ff200b733c374cdb7915ac7ce9b381ae3730e4ff1b2bd2282da8",
+  "tag": "release-2026-12-29d",
+  "commit": "06065cf83a2e03c2ebdb222afe2c15db46a90d84",
   "exporter": "class-kit/site_export.py",
   "exporter_version": 52,
   "rules": {
@@ -116,7 +116,7 @@
      },
      {
       "name": "Baltasara Ruiz",
-      "text": "A boatwoman of Triana, who finds the drowned. The Santa Caridad gives them a coffin and a sung Mass, and gives her six reales and a glass of wine. She has done it since her husband was one of them, knows every eddy from the Torre del Oro to the bar and talks to them on the way back, since nobody else will. This spring two of them have answered. They were very polite. They said they'd been comfortable where they were, and that something had pushed them out.",
+      "text": "A boatwoman of Triana, who finds the drowned. The Santa Caridad gives them a coffin and a sung Mass, and gives her six reales and a glass of wine. She has done it since her husband was one of them, knows every eddy from the Torre del Oro to the bar and talks to them on the way back, since nobody else will. This spring two of them have answered, which is how a Revelator of the River of Death finds out that she is one. They were very polite. They said they'd been comfortable where they were, and that something had pushed them out.",
       "at": {
        "name": "Seville",
        "modern": "Seville",
@@ -215,7 +215,7 @@
      },
      {
       "name": "Neeltje Claesdochter",
-      "text": "Leiden's ice-reader, who walks the frozen canals at dawn with a pole, an auger and a hedge charm her mother taught her, and says which ice will bear; the city licenses her through the fishmongers' guild. She runs her own *koek-en-zopie* stall on the Rhine, can't read and has never been wrong about ice. She is a Druid (Circle of the Land) on her sheet; she can make a canal freeze hard overnight or break the ice under a thief, and on still nights she goes out alone to find what sings under it. She wants her granddaughter to have the license before the guild gives it to a man with a book.",
+      "text": "Leiden's ice-reader, who walks the frozen canals at dawn with a pole, an auger and a hedge charm her mother taught her, and says which ice will bear; the city licenses her through the fishmongers' guild. She runs her own *koek-en-zopie* stall on the Rhine, can't read and has never been wrong about ice. She is a Frost Sorcerer on her sheet, though Leiden only says she has the knack; she can make a canal freeze hard overnight or break the ice under a thief, and on still nights she goes out alone to find what sings under it. She wants her granddaughter to have the license before the guild gives it to a man with a book.",
       "at": {
        "name": "Leiden",
        "modern": "The Hague",
@@ -707,7 +707,7 @@
      },
      {
       "name": "Dona Catarina de Sá",
-      "text": "An Afro-Portuguese prazo heiress who lost her land below Tete when Mutapa kept its mines. She spends the hottest hour at a cook-shop by the fish market, shelling prawns and asking after your family by name, though she has never met them. A Lisbon lawyer says a European court might honor her deed, and she hasn't decided whether she wants it back.",
+      "text": "A halfling of an Afro-Portuguese house, and a prazo heiress who lost her land below Tete when Mutapa kept its mines. She spends the hottest hour at a cook-shop by the fish market, shelling prawns and asking after your family by name, though she has never met them. A Lisbon lawyer says a European court might honor her deed, and she hasn't decided whether she wants it back.",
       "at": {
        "name": "Sofala",
        "modern": "Beira",
@@ -1013,7 +1013,7 @@
      },
      {
       "name": "Khodadad the Dyer",
-      "text": "The Zoroastrian dyer who was set on the throne before the second coronation to take the bad stars off the shah. It worked, and as far as anyone can tell he still has them. He's knee-deep in a dye vat in Isfahan's Zoroastrian quarter, arms blue to the elbow, hoping you're a customer; when he hears who sent you, he sits down in the dye. He wants to be forgotten or, failing that, for his family to be left out of whatever comes next. He also wants the court to pay what it promised him for the afternoon: his quarter's poll tax remitted for a year, which he has asked for in writing three times.",
+      "text": "The Zoroastrian dyer who was set on the throne before the second coronation to take the bad stars off the shah. It worked, and as far as anyone can tell he still has them: on his sheet he's a Sorcerer (Wild Magic, from the *Player's Handbook*), and no two of his vats behave alike. He's knee-deep in a dye vat in Isfahan's Zoroastrian quarter, arms blue to the elbow, hoping you're a customer; when he hears who sent you, he sits down in the dye. He wants to be forgotten or, failing that, for his family to be left out of whatever comes next. He also wants the court to pay what it promised him for the afternoon: his quarter's poll tax remitted for a year, which he has asked for in writing three times.",
       "at": {
        "name": "Isfahan",
        "modern": "Isfahan",
@@ -1450,7 +1450,7 @@
      },
      {
       "name": "Ndona Mvita",
-      "text": "A palm-wine seller of Mbanza Soyo. Her bench under the plaza's great tree is the one place in the province where the Capuchin, the nganga, the Dutch factor and the count's shield-bearers drink together, and she repeats nothing she hears. She is a peacemaker, and the person who knows who is quarreling with whom. The tree stands over a spring whose simbi keeps the terms her father made, which is why nobody starts a fight at her bench twice. Her son is a mestre who teaches the faith in the villages, and she wants him ordained a priest, which the bishop in Luanda won't do for a Kongolese.",
+      "text": "A halfling who sells palm wine in Mbanza Soyo. Her bench under the plaza's great tree is the one place in the province where the Capuchin, the nganga, the Dutch factor and the count's shield-bearers drink together, and she repeats nothing she hears. She is a peacemaker, and the person who knows who is quarreling with whom. The tree stands over a spring whose simbi keeps the terms her father made, which is why nobody starts a fight at her bench twice. Her son is a mestre who teaches the faith in the villages, and she wants him ordained a priest, which the bishop in Luanda won't do for a Kongolese.",
       "at": {
        "name": "Mbanza Soyo",
        "modern": "Soyo",
@@ -1743,7 +1743,7 @@
      },
      {
       "name": "Kunhi Ayesha",
-      "text": "A Mappila pepper broker on the Calicut beach, who sells the Zamorin's officers news of every ship and every ship news of the Zamorin's officers. She can repeat word for word what a Dutch captain said three tables away. She wants a pepper boat of her own, sailing under the Zamorin's pass and nobody else's. She names her price for news after she has heard why you ask.",
+      "text": "A gnome, a Mappila pepper broker on the Calicut beach, who sells the Zamorin's officers news of every ship and every ship news of the Zamorin's officers. She can repeat word for word what a Dutch captain said three tables away. She wants a pepper boat of her own, sailing under the Zamorin's pass and nobody else's. She names her price for news after she has heard why you ask.",
       "at": {
        "name": "Calicut",
        "modern": "Kozhikode",
@@ -1896,7 +1896,7 @@
      },
      {
       "name": "Brother Joris Vanhove",
-      "text": "A Flemish Jesuit lay brother in Beijing who can cast a cannon, mend a clock and compute a noon shadow, and is going over his own sums before December. He likes the Bureau's Chinese astronomers better than the Portuguese fathers, thinks the gnomon trial the most honest test he'll ever see, and is terrified. He hopes it will clear the names of the five Chinese Christian astronomers of the Bureau executed in the Calendar Case.",
+      "text": "A Flemish dwarf and a Jesuit lay brother in Beijing, who can cast a cannon, mend a clock and compute a noon shadow, and is going over his own sums before December. He likes the Bureau's Chinese astronomers better than the Portuguese fathers, thinks the gnomon trial the most honest test he'll ever see, and is terrified. He hopes it will clear the names of the five Chinese Christian astronomers of the Bureau executed in the Calendar Case.",
       "at": {
        "name": "Beijing",
        "modern": "Beijing",
@@ -1918,7 +1918,7 @@
      },
      {
       "name": "Wang Yuezhen",
-      "text": "A Suzhou *tanci* singer who has told the same love story in a teahouse by the Chang Gate every afternoon for eleven weeks, stopping each day on the best line. Everyone talks under the music, so she knows the city's business. She has been asked to stand in for the last song on Tiger Hill, if the fox allows it, and wants it for herself more than she lets anyone see.",
+      "text": "A Suzhou *tanci* singer who has told the same love story in a teahouse by the Chang Gate every afternoon for eleven weeks, stopping each day on the best line. She is an Allure Sorcerer, and thinks it's the story. Everyone talks under the music, so she knows the city's business. She has been asked to stand in for the last song on Tiger Hill, if the fox allows it, and wants it for herself more than she lets anyone see.",
       "at": {
        "name": "the Chang Gate",
        "modern": "Suzhou",
@@ -2018,7 +2018,7 @@
      },
      {
       "name": "Đào Thị Lựu",
-      "text": "The head of a water-puppet guild in a village outside Thang Long, the first woman to keep the guild's book and swear its oath, which forbids teaching the tricks to anyone who might marry out of the village. She taught them to her daughters anyway and dared the elders to say so. If she can manage it, her troupe plays for the Trịnh lord's court at New Year, and a party that helps goes in with the puppets.",
+      "text": "A gnome, the head of a water-puppet guild in a village outside Thang Long and the first woman to keep the guild's book and swear its oath, which forbids teaching the tricks to anyone who might marry out of the village. She taught them to her daughters anyway and dared the elders to say so. If she can manage it, her troupe plays for the Trịnh lord's court at New Year, and a party that helps goes in with the puppets.",
       "at": {
        "name": "Thang Long",
        "modern": "Hanoi",
@@ -2030,6 +2030,17 @@
      {
       "name": "Nang Bua",
       "text": "A river pilot of Ayutthaya, who takes foreign ships from the bar up the Chao Phraya to the city in a narrow boat with a red awning, and tells each captain which of King Narai's ministers to visit first, and with what gift. The captains pay her, and so do two of the ministers and the Japanese quarter. Ask her which minister she'd visit herself and she asks whether you've seen the crocodiles. Arrive by sea and she is the first person you meet, and through her, the court.",
+      "at": {
+       "name": "Ayutthaya",
+       "modern": "Ayutthaya",
+       "country": "Thailand"
+      },
+      "place": "Ayutthaya",
+      "anchor": "place-east-and-southeast-asia-ayutthaya"
+     },
+     {
+      "name": "Mahliqa of Ayutthaya",
+      "text": "Her grandfather came from Persia with a shipload of horses, and an uncle taught her the science of letters under the impression that she was dusting his library. When King Narai's ministers give a dinner for the foreigners, she decides who sits beside whom. She's an Enchanter, which nobody at court has been rude enough to mention: she can see who leans toward whom, and by the time the fruit comes in, men who arrived as enemies are sharing a dish. The Dutch and the Portuguese each pay her to seat the other badly. She takes both fees and does as she likes. Lately there has been a guest at every dinner whom nobody leans toward at all, and nobody else remembers inviting him.",
       "at": {
        "name": "Ayutthaya",
        "modern": "Ayutthaya",
@@ -2208,7 +2219,8 @@
       "anchor": "place-east-and-southeast-asia-ayutthaya",
       "text": "An island city where three rivers meet, with half its people living on the water in raft houses and boats. King Narai keeps Persian ministers and French bishops at court, listens to them all with great interest and hasn't converted to anything. Come for the twelfth month's full moon, when the river falls and the whole of it is covered in little lamps.\n\n**Getting in.** By river, with a pilot. The Portuguese, Dutch and Japanese quarters stand outside the walls.  \n**Work.** The king hires foreigners for his guard, his ships and his treasury.  \n**The neighbors.** Pye Min rules Burma from Ava, where the royal gunners are the Bayingyi, Catholic descendants of a Portuguese adventurer's men, still sending for a priest more than fifty years on. Sourigna Vongsa has ruled Lan Xang from Vientiane since 1638, in peace, and nobody in this book has a rarer boast.",
       "people": [
-       "Nang Bua"
+       "Nang Bua",
+       "Mahliqa of Ayutthaya"
       ]
      },
      {
@@ -2468,7 +2480,7 @@
      },
      {
       "name": "Chuqui Ocllo",
-      "text": "A brewer of Cusco whose house's *aqha* is poured at Situa and at half the *mink'a* gatherings in the valley. She keeps track out loud of who owes whom a day's work, back three harvests. By her grandmother's terms, the first jar of every brewing goes up to the cave above the valley where the people of the old age sit, and their sickness passes her valley by. A stranger who drinks her *aqha* wakes owing her a day's work, and she names the day.",
+      "text": "A dwarf and a brewer of Cusco, whose house's *aqha* is poured at Situa and at half the *mink'a* gatherings in the valley. She keeps track out loud of who owes whom a day's work, back three harvests. By her grandmother's terms, the first jar of every brewing goes up to the cave above the valley where the people of the old age sit, and their sickness passes her valley by. A stranger who drinks her *aqha* wakes owing her a day's work, and she names the day.",
       "at": {
        "name": "Cusco",
        "modern": "Cusco",
@@ -3111,7 +3123,7 @@
      },
      {
       "name": "Avetik of Julfa",
-      "text": "A New Julfa merchant's younger son sent to Astrakhan to learn the silk trade, who learned nard, the Persian backgammon, instead and wins more from Kalmyk princes than his father makes on silk. He keeps a board in the Armenian merchants' yard and plays in the Kalmyk camps across the Volga in summer, and he wants enough winnings to buy a ship of his own before his father stops writing. His father's letters get shorter every season.",
+      "text": "A halfling, a New Julfa merchant's younger son, sent to Astrakhan to learn the silk trade. He learned nard, the Persian backgammon, instead, and wins more from Kalmyk princes than his father makes on silk. He keeps a board in the Armenian merchants' yard and plays in the Kalmyk camps across the Volga in summer, and he wants enough winnings to buy a ship of his own before his father stops writing. His father's letters get shorter every season.",
       "at": {
        "name": "Astrakhan",
        "modern": "Astrakhan",
@@ -3122,7 +3134,7 @@
      },
      {
       "name": "Avdotya Shchukina",
-      "text": "A Cossack widow who runs a sable-smuggling family from the back room of her late husband's tavern below the Tobolsk kremlin, pouring kvass for a governor's clerk with one hand and sliding him a pelt with her foot. She buys furs from both sides and lights a candle for every runner she has lost. She wants her youngest son out of the trade and a long way from Tobolsk, and she will pay a party to take him.",
+      "text": "A dwarf and a Cossack's widow, who runs a sable-smuggling family from the back room of her late husband's tavern below the Tobolsk kremlin, pouring kvass for a governor's clerk with one hand and sliding him a pelt with her foot. She buys furs from both sides and lights a candle for every runner she has lost. She wants her youngest son out of the trade and a long way from Tobolsk, and she will pay a party to take him.",
       "at": {
        "name": "Tobolsk",
        "modern": "Tobolsk",
@@ -3745,7 +3757,7 @@
    },
    {
     "name": "Dona Catarina de Sá",
-    "line": "An Afro-Portuguese prazo heiress who lost her land below Tete when Mutapa kept its mines.",
+    "line": "A halfling of an Afro-Portuguese house, and a prazo heiress who lost her land below Tete when Mutapa kept its mines.",
     "region": "Mutapa and the Indian Ocean",
     "place": "Sofala",
     "anchor": "place-mutapa-and-the-indian-ocean-sofala",
@@ -4285,7 +4297,7 @@
    },
    {
     "name": "Ndona Mvita",
-    "line": "A palm-wine seller of Mbanza Soyo.",
+    "line": "A halfling who sells palm wine in Mbanza Soyo.",
     "region": "West and Central Africa",
     "place": "Soyo",
     "anchor": "place-west-and-central-africa-soyo",
@@ -4478,7 +4490,7 @@
    },
    {
     "name": "Kunhi Ayesha",
-    "line": "A Mappila pepper broker on the Calicut beach, who sells the Zamorin's officers news of every ship and every ship news of the Zamorin's officers.",
+    "line": "A gnome, a Mappila pepper broker on the Calicut beach, who sells the Zamorin's officers news of every ship and every ship news of the Zamorin's officers.",
     "region": "India",
     "place": "Kerala",
     "anchor": "place-india-kerala",
@@ -4526,7 +4538,7 @@
    },
    {
     "name": "Brother Joris Vanhove",
-    "line": "A Flemish Jesuit lay brother in Beijing who can cast a cannon, mend a clock and compute a noon shadow, and is going over his own sums before December.",
+    "line": "A Flemish dwarf and a Jesuit lay brother in Beijing, who can cast a cannon, mend a clock and compute a noon shadow, and is going over his own sums before December.",
     "region": "East and Southeast Asia",
     "place": "Beijing",
     "anchor": "place-east-and-southeast-asia-beijing",
@@ -4659,7 +4671,7 @@
    },
    {
     "name": "Đào Thị Lựu",
-    "line": "The head of a water-puppet guild in a village outside Thang Long, the first woman to keep the guild's book and swear its oath, which forbids teaching the tricks to anyone who might marry out of the village.",
+    "line": "A gnome, the head of a water-puppet guild in a village outside Thang Long and the first woman to keep the guild's book and swear its oath, which forbids teaching the tricks to anyone who might marry out of the village.",
     "region": "East and Southeast Asia",
     "place": "Đại Việt",
     "anchor": "place-east-and-southeast-asia-ai-viet",
@@ -4672,6 +4684,18 @@
    {
     "name": "Nang Bua",
     "line": "A river pilot of Ayutthaya, who takes foreign ships from the bar up the Chao Phraya to the city in a narrow boat with a red awning, and tells each captain which of King Narai's ministers to visit first, and with what gift.",
+    "region": "East and Southeast Asia",
+    "place": "Ayutthaya",
+    "anchor": "place-east-and-southeast-asia-ayutthaya",
+    "at": {
+     "name": "Ayutthaya",
+     "modern": "Ayutthaya",
+     "country": "Thailand"
+    }
+   },
+   {
+    "name": "Mahliqa of Ayutthaya",
+    "line": "Her grandfather came from Persia with a shipload of horses, and an uncle taught her the science of letters under the impression that she was dusting his library.",
     "region": "East and Southeast Asia",
     "place": "Ayutthaya",
     "anchor": "place-east-and-southeast-asia-ayutthaya",
@@ -4936,7 +4960,7 @@
    },
    {
     "name": "Chuqui Ocllo",
-    "line": "A brewer of Cusco whose house's *aqha* is poured at Situa and at half the *mink'a* gatherings in the valley.",
+    "line": "A dwarf and a brewer of Cusco, whose house's *aqha* is poured at Situa and at half the *mink'a* gatherings in the valley.",
     "region": "The Americas",
     "place": "The Sapa Inca's Country",
     "anchor": "place-the-americas-the-sapa-inca-s-country",
@@ -5308,7 +5332,7 @@
    },
    {
     "name": "Avetik of Julfa",
-    "line": "A New Julfa merchant's younger son sent to Astrakhan to learn the silk trade, who learned nard, the Persian backgammon, instead and wins more from Kalmyk princes than his father makes on silk.",
+    "line": "A halfling, a New Julfa merchant's younger son, sent to Astrakhan to learn the silk trade.",
     "region": "The Steppe and the North",
     "place": "Astrakhan and the Kalmyks",
     "anchor": "place-the-steppe-and-the-north-astrakhan-and-the-kalmyks",
@@ -5320,7 +5344,7 @@
    },
    {
     "name": "Avdotya Shchukina",
-    "line": "A Cossack widow who runs a sable-smuggling family from the back room of her late husband's tavern below the Tobolsk kremlin, pouring kvass for a governor's clerk with one hand and sliding him a pelt with her foot.",
+    "line": "A dwarf and a Cossack's widow, who runs a sable-smuggling family from the back room of her late husband's tavern below the Tobolsk kremlin, pouring kvass for a governor's clerk with one hand and sliding him a pelt with her foot.",
     "region": "The Steppe and the North",
     "place": "Siberia",
     "anchor": "place-the-steppe-and-the-north-siberia",

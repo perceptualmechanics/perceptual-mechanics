@@ -1,9 +1,9 @@
 {
  "provenance": {
   "source": "Euphonia.md",
-  "sha256": "a48ebad22cdd2f8cfb93f7f6764b8a58d7eb33e9b4f6244bb901b8b2a7ae15ce",
-  "tag": "release-2026-12-29c",
-  "commit": "472ab2433e26a0170f079814a04d0481cbff8766",
+  "sha256": "f61a04850a84ff200b733c374cdb7915ac7ce9b381ae3730e4ff1b2bd2282da8",
+  "tag": "release-2026-12-29d",
+  "commit": "06065cf83a2e03c2ebdb222afe2c15db46a90d84",
   "exporter": "class-kit/site_export.py",
   "exporter_version": 52,
   "rules": {
@@ -196,8 +196,8 @@
   },
   {
    "name": "Lu Qingxu",
-   "title": "Lu Qingxu (Qiu Xian Zhe, 9th)",
-   "line": "Qiu Xian Zhe, 9th",
+   "title": "Lu Qingxu (Geomancer, 9th)",
+   "line": "Geomancer, 9th",
    "file": "cover_qiuxianzhe.html"
   },
   {
@@ -496,8 +496,8 @@
   },
   {
    "name": "Alfa Mahmud Gurdu",
-   "title": "Alfa Mahmud Gurdu (Wizard 15, Abjurer)",
-   "line": "Wizard 15, Abjurer",
+   "title": "Alfa Mahmud Gurdu (Wizard 15, Transmuter)",
+   "line": "Wizard 15, Transmuter",
    "file": "people_alfa_mahmud_gurdu.html"
   },
   {
@@ -538,8 +538,8 @@
   },
   {
    "name": "Avdotya Shchukina",
-   "title": "Avdotya Shchukina (Counsellor 9, Majordomo)",
-   "line": "Counsellor 9, Majordomo",
+   "title": "Avdotya Shchukina (Rogue 9, Thief)",
+   "line": "Rogue 9, Thief",
    "file": "people_avdotya_shchukina.html"
   },
   {
@@ -567,6 +567,12 @@
    "file": "people_bakari_shee.html"
   },
   {
+   "name": "Baltasara Ruiz",
+   "title": "Baltasara Ruiz (Revelator 4, the River of Death)",
+   "line": "Revelator 4, the River of Death",
+   "file": "people_baltasara_ruiz.html"
+  },
+  {
    "name": "Bibi Oysha",
    "title": "Bibi Oysha (Wizard 8, Abjurer)",
    "line": "Wizard 8, Abjurer",
@@ -574,8 +580,8 @@
   },
   {
    "name": "Brás Furtado",
-   "title": "Brás Furtado (Counsellor 9, Hollowed)",
-   "line": "Counsellor 9, Hollowed",
+   "title": "Brás Furtado (Ranger 9, Hunter)",
+   "line": "Ranger 9, Hunter",
    "file": "people_bras_furtado.html"
   },
   {
@@ -814,8 +820,8 @@
   },
   {
    "name": "Khodadad the Dyer",
-   "title": "Khodadad the Dyer (Counsellor 3, Gamester)",
-   "line": "Counsellor 3, Gamester",
+   "title": "Khodadad the Dyer (Sorcerer 3, Wild Magic)",
+   "line": "Sorcerer 3, Wild Magic",
    "file": "people_khodadad_the_dyer.html"
   },
   {
@@ -892,8 +898,8 @@
   },
   {
    "name": "Lihpahnu",
-   "title": "Lihpahnu (Druid 6, Circle of the Land)",
-   "line": "Druid 6, Circle of the Land",
+   "title": "Lihpahnu (Druid 6, Circle of Branches)",
+   "line": "Druid 6, Circle of Branches",
    "file": "people_lihpahnu.html"
   },
   {
@@ -907,6 +913,12 @@
    "title": "Mahin Banu (Revelator 9, the Mountain)",
    "line": "Revelator 9, the Mountain",
    "file": "people_mahin_banu.html"
+  },
+  {
+   "name": "Mahliqa of Ayutthaya",
+   "title": "Mahliqa of Ayutthaya (Wizard 7, Enchanter)",
+   "line": "Wizard 7, Enchanter",
+   "file": "people_mahliqa.html"
   },
   {
    "name": "Mai Raji",
@@ -964,8 +976,8 @@
   },
   {
    "name": "Neeltje Claesdochter",
-   "title": "Neeltje Claesdochter (Druid 4, Circle of the Land)",
-   "line": "Druid 4, Circle of the Land",
+   "title": "Neeltje Claesdochter (Sorcerer 4, Frost Origin)",
+   "line": "Sorcerer 4, Frost Origin",
    "file": "people_neeltje_claesdochter.html"
   },
   {
@@ -1006,8 +1018,8 @@
   },
   {
    "name": "Perundevi",
-   "title": "Perundevi (Counsellor 6, Majordomo)",
-   "line": "Counsellor 6, Majordomo",
+   "title": "Perundevi (Cleric 6, Life)",
+   "line": "Cleric 6, Life",
    "file": "people_perundevi.html"
   },
   {
@@ -1036,14 +1048,14 @@
   },
   {
    "name": "Saliha Hatun",
-   "title": "Saliha Hatun (Counsellor 7, Factor)",
-   "line": "Counsellor 7, Factor",
+   "title": "Saliha Hatun (Courtier 7, Honor)",
+   "line": "Courtier 7, Honor",
    "file": "people_saliha_hatun.html"
   },
   {
    "name": "Sardaana",
-   "title": "Sardaana (Druid 6, Circle of the Land)",
-   "line": "Druid 6, Circle of the Land",
+   "title": "Sardaana (Bard 6, College of Dance)",
+   "line": "Bard 6, College of Dance",
    "file": "people_sardaana.html"
   },
   {
@@ -1144,8 +1156,8 @@
   },
   {
    "name": "Wang Yuezhen",
-   "title": "Wang Yuezhen (Bard 6, College of Lore)",
-   "line": "Bard 6, College of Lore",
+   "title": "Wang Yuezhen (Sorcerer 6, Allure Origin)",
+   "line": "Sorcerer 6, Allure Origin",
    "file": "people_wang_yuezhen.html"
   },
   {

@@ -4800,3 +4800,10 @@ In Chrome and Firefox it holds 60 fps turning, zoomed, with a road held and a re
 
 **Euphonia 0.6.9 (release-2026-12-29c).** One new section in *The Player's Book*, Where Science Is: what the natural philosophers of 1668 know and don't, what can be done without magic, with a spell and in Mutapa, and a default for a player who asks whether a thing exists. No rules changed.
 - **It takes pages 60 and 61,** with the table whole on one, so the book is 109 pages. *The Classes* gains one sentence that points to it; the other seven PDFs are the same files.
+
+### 7.23.8 — Euphonia 0.6.10
+
+**Euphonia 0.6.10 (release-2026-12-29d).** The people of the regions are spread across more of the classes, species and backgrounds: 26 sheets are rebuilt, and two people are new, Baltasara Ruiz of Seville and Mahliqa of Ayutthaya. No rules changed.
+- **The newer subclasses are named where they belong:** in the Wizard's and other entries of Classes in 1668, in the regions' Natural fits and in the powers' own people. Each background says who comes out of it, in the book and in the builder.
+- **The Reading follows the sheets,** with a new class, play line and turns for everyone in it whose class changed. A move borrowed from one of them is said to you: seven new lines on your card.
+- **Of the nine PDFs' 846 pages, 165 read differently,** most of them only because the text above them moved. *The World* is 212 pages, two more, and *The Player's Book* 110.
