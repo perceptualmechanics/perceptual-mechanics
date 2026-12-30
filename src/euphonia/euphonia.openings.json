@@ -1,9 +1,9 @@
 {
  "provenance": {
   "source": "Euphonia.md",
-  "sha256": "f61a04850a84ff200b733c374cdb7915ac7ce9b381ae3730e4ff1b2bd2282da8",
-  "tag": "release-2026-12-29d",
-  "commit": "21b728ab1384883c53a4562e251fc36cdeebd468",
+  "sha256": "3c530d25e640c651a9f00226839fdd56005c9616023482b8366a8ac6b8426269",
+  "tag": "release-2026-12-30",
+  "commit": "8797808ad7a3744634b90a5b99ca7d7e94795053",
   "exporter": "class-kit/site_export.py",
   "exporter_version": 53,
   "rules": {
@@ -389,7 +389,7 @@
    {
     "name": "Sorcerer",
     "source": null,
-    "entry": "A Sorcerer is chosen by a plane, often in public, and every release shows. Euphonia's origins name the plane's force coming through: Allure, Earth, Fire, Frost, Kinetic, Light and Storm (all in *The Classes*). Witch hunters follow every origin but the **Bureaucrat**, whose power is the state's own order coming through (the *Player's Handbook*'s Clockwork Sorcery). The Sorcerers who make a living sell the force. A Frost sorcerer in Istanbul sells ice for sherbet, a mining town pays its Earth sorcerer to hear the rock settle, a port pays its Storm sorcerer to say when the weather will turn and a crown that owns one pays it a salary to be seen.",
+    "entry": "A Sorcerer is chosen by a plane, often in public, and every release shows. Euphonia's origins name the plane's force coming through: Allure, Earth, Fire, Frost, Kinetic, Light and Storm (all in *The Classes*). Witch hunters follow every origin but the **Bureaucrat**, whose power is the state's own order coming through (the *Player's Handbook*'s Clockwork Sorcery). The Sorcerers who make a living sell the force. A Frost sorcerer in Istanbul sells ice for sherbet, a mining town pays its Earth sorcerer to hear the rock settle, a port pays its Storm sorcerer to say when the weather will turn and a crown that has one pays them a salary to be seen.",
     "choosing": [
      {
       "name": "Allure Origin",

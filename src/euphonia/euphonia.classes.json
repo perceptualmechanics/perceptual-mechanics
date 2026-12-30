@@ -1,9 +1,9 @@
 {
  "provenance": {
   "source": "Euphonia.md",
-  "sha256": "f61a04850a84ff200b733c374cdb7915ac7ce9b381ae3730e4ff1b2bd2282da8",
-  "tag": "release-2026-12-29d",
-  "commit": "21b728ab1384883c53a4562e251fc36cdeebd468",
+  "sha256": "3c530d25e640c651a9f00226839fdd56005c9616023482b8366a8ac6b8426269",
+  "tag": "release-2026-12-30",
+  "commit": "8797808ad7a3744634b90a5b99ca7d7e94795053",
   "exporter": "class-kit/site_export.py",
   "exporter_version": 53,
   "rules": {
@@ -5518,7 +5518,7 @@
     {
      "level": 1,
      "name": "Friends on the Road",
-     "text": "Revelators keep no guild, but they keep **waymarks**: houses on the road, each marked by a small wheel, cut or chalked beside the door, that only a Revelator reads as more than a scratch. In any town on a pilgrim, trade or caravan road you can find one within a day. Its keeper puts you up and feeds you, tells you what they know of the road and the planes near it and asks for news of where you've been. Keepers are retired Revelators, ferrymen and innkeepers a spirit once visited, the widowed of Revelators who didn't come back and the odd scholar who wants to hear about Elysium from someone who has stood in it.\n\n**Blazes.** From level 2, your Veilsight shows you the rest of the road. On the far side of the Veil, each waymark's wheel burns pale and steady, visible from the end of the street. Between waymarks, Revelators leave blazes in the Border Ethereal: a small wheel on a milestone, a bridge post or a tree at a fork, seen only from the Ethereal. You can follow the blazes from one house to the next. The waymarks are described in *The World*, Powers and Factions, The Waymarks."
+     "text": "Revelators keep no guild, but they keep **waymarks**: houses on the road, each marked by a small wheel, cut or chalked beside the door, that only a Revelator reads as more than a scratch. In any town on a pilgrim, trade or caravan road you can find one within a day. Its keeper puts you up and feeds you, tells you what they know of the road and the planes near it and asks for news of where you've been. Keepers are retired Revelators, ferrymen and innkeepers a spirit once visited, the widowed of Revelators who didn't come back and the odd scholar who wants to hear about Elysium from someone who has stood in it.\n\n**Blazes.** From level 2, your Veilsight shows you the rest of the road. On the far side of the Veil, each waymark's wheel burns pale and steady, visible from the end of the street. Between waymarks, Revelators leave blazes in the Border Ethereal: a small wheel on a milestone, a bridge post or a tree at a fork, seen only from the Ethereal. You can follow the blazes from one house to the next, and in an old city one of them marks the way into the Night Market (*The DM's Book*, Running Euphonia, The Night Market). The waymarks are described in *The World*, Powers and Factions, The Waymarks."
     },
     {
      "level": 2,

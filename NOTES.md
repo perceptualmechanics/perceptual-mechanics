@@ -4817,3 +4817,10 @@ In Chrome and Firefox it holds 60 fps turning, zoomed, with a road held and a re
 - **A test follows every entry and every card** to what it opens, on a phone and a desktop, and checks that there's more there than the card said and that Back lands on it.
 
 **A character saved before a subclass was renamed keeps it.** Nine have new names since the builder opened, and a Courtier of Art came back with the subclass empty; it opens as Sight, and still as the one saved.
+
+### 7.24.1 — Euphonia 0.6.11
+
+**Euphonia 0.6.11 (release-2026-12-30).** Most of it is in *The DM's Book*, 55 pages now from 45: The Night Before, for a DM with an hour and nothing written; cities nobody had dug up by 1668, and what became of the Seven Wonders; and the Night Market. No class rules changed.
+- **Players hear of the market** in one paragraph of Life in 1668, and a seventh case joins those a caster's license leaves open, the keyhole spell. A Revelator's blazes can lead to the market, in the book and in the builder.
+- **The DM's sections stay in the DM's book.** The site has none of their text.
+- **Wide tables have the same space beneath them as the others.** Every table of four or more columns in the books had 2 px where the rest have 12.
