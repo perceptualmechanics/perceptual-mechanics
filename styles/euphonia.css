@@ -1359,6 +1359,8 @@ a.b-card-name:focus-visible { outline: none; }
   .roll-row { cursor: pointer; }
   .roll-row:hover { background: var(--sheet-rule); }
   .sheet tr.roll-row > * { vertical-align: middle; }
+  /* The mark of a proficient save hangs in the margin, so the names line up. */
+  .sheet-abilities .prof { display: inline-block; width: 0.9rem; margin-left: -0.9rem; }
   .sheet-attacks li.roll-row { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-content: center; align-items: center; column-gap: 0.8rem; min-height: 2.75rem; padding: 0.45rem 0.15rem; }
   .roll-row > .sheet-attack { display: contents; }
   /* A bonus stands beside the whole row; a save's words, wider, beside its name. */
@@ -1372,8 +1374,6 @@ a.b-card-name:focus-visible { outline: none; }
     .sheet-skills li.roll-row { height: auto; }
     .sheet-abilities :is(th, td) { padding-right: 0.4rem; }
   }
-  /* The narrowest phones, where the widest of the themes' faces ran off it. */
-  @media (max-width: 380px) { .sheet .sheet-abilities { font-size: 0.8rem; } .sheet-abilities :is(th, td) { padding-right: 0.25rem; } }
 }
 
 /* A die (euphonia.die.js): painted its `fill`, its number and edges its
@@ -1458,8 +1458,11 @@ a.b-card-name:focus-visible { outline: none; }
   .die-row:has([data-sides="20"] + .die) { --d: 3rem; gap: 0.1rem; }
   .tray-line:has([data-dice=several]) { flex-wrap: wrap; row-gap: 0.1rem; }
   .die-row[data-dice=several] { --d: 1.9rem; gap: 0.3rem; flex-basis: 100%; max-width: none; }
-  .roll-foot { column-gap: 0.5rem; }
-  .roll-way { padding-inline: 0.55rem; }
+  /* On one line with Copy where the theme's face allows it: the buttons take
+     the room there is, and what is left over is their padding. */
+  .roll-foot { column-gap: 0.5rem; font-size: 0.85rem; }
+  .roll-ways { flex: 1 1 auto; max-width: 13rem; }
+  .roll-way { flex: 1 1 auto; padding-inline: 0.2rem; }
   .tray-line { gap: 0.6rem; }
   .tray-total { font-size: 2.7rem; }
 }
@@ -1504,7 +1507,7 @@ a.b-card-name:focus-visible { outline: none; }
 .sheet-person .cls { font-variant-caps: small-caps; letter-spacing: 0.06em; color: var(--case); margin: 0.8rem 0 0.3rem; }
 .sheet-person ul { margin: 0.3rem 0 0; padding-left: 1.1rem; }
 .sheet-person li { margin: 0 0 0.3rem; }
-.sheet-person .prof { color: var(--sheet-mark); font-weight: 700; }
+.sheet .prof { color: var(--sheet-mark); font-weight: 700; }
 .sheet-person .small, .sheet-person .note { font-size: 0.85rem; color: var(--sheet-muted); }
 .sheet-person p { margin: 0 0 0.4rem; }
 @media (max-width: 760px) { .sheet-person .cols { grid-template-columns: 1fr; } }

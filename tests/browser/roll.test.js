@@ -357,6 +357,22 @@ describe('the dice in the tray', () => {
     }
   });
 
+  // A proficient save is marked before its ability's name, and adds no line to
+  // its row. Hindustan's and Qing's faces are too wide for the buttons at 360.
+  test.each(themes)('in %s, at 360 px, every ability\'s row is one height, and Copy stands beside the buttons where it fits', async theme => {
+    const { page, close } = await open(link(champion), { ...PHONE, width: 360, height: 740 }, { storage: { 'pm-euphonia-theme': theme }, media: [{ name: 'prefers-reduced-motion', value: 'reduce' }] });
+    try {
+      await page.waitForSelector('.sheet:not([hidden]) .roll');
+      await page.evaluate(async () => { await document.fonts.ready; document.querySelector('.sheet .roll').click(); });
+      const got = await page.evaluate(() => {
+        const rows = [...document.querySelectorAll('.sheet-abilities tbody tr')], top = s => document.querySelector(s).getBoundingClientRect().top;
+        return { heights: new Set(rows.map(r => Math.round(r.getBoundingClientRect().height))).size, marked: rows.map(r => r.cells[0].textContent).filter(t => t.startsWith('●')), beside: Math.abs(top('.roll-ways') - top('.tray-copy')) < 4 };
+      });
+      expect(got).toEqual({ heights: 1, marked: rules(champion).saves.filter(s => s.proficient).map(s => `● ${s.ability} proficient`), beside: !['hindustan', 'qing'].includes(theme) });
+      expect(got.marked.length).toBeGreaterThan(0);
+    } finally { await close(); }
+  });
+
   // What is beside the dice is hidden from a screen reader, which hears the
   // same in words, so axe doesn't measure it: this does.
   test.each(themes)('every word on it holds 4.5 to 1 in %s, the faded ones too', async theme => {

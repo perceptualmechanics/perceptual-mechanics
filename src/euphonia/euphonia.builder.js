@@ -1096,8 +1096,8 @@ export async function initBuilder(panel) {
         h('table', { class: 'sheet-abilities' },
           h('thead', {}, h('tr', {}, h('th', { scope: 'col' }, 'Ability'), h('th', { scope: 'col' }, 'Score'), h('th', { scope: 'col' }, 'Modifier'), h('th', { scope: 'col' }, 'Saving throw'))),
           h('tbody', {}, result.saves.map(s => h('tr', {},
-            h('th', { scope: 'row' }, s.ability), h('td', {}, known(result.scores[s.ability])),
-            h('td', {}, rolls(result.mod[s.ability], `a ${s.ability} check`, s.ability)), h('td', {}, rolls(s.bonus, `a ${s.ability} saving throw`, `${s.ability} save`), s.proficient ? ' (proficient)' : null))))),
+            h('th', { scope: 'row' }, s.proficient ? h('span', { class: 'prof', 'aria-hidden': 'true' }, '● ') : null, s.ability, s.proficient ? h('span', { class: 'visually-hidden' }, ' proficient') : null), h('td', {}, known(result.scores[s.ability])),
+            h('td', {}, rolls(result.mod[s.ability], `a ${s.ability} check`, s.ability)), h('td', {}, rolls(s.bonus, `a ${s.ability} saving throw`, `${s.ability} save`)))))),
         // The scores again as a khipu, where the theme has one: the table says it to a screen reader.
         h('div', { class: 'sheet-khipu', 'aria-hidden': 'true', html: khipu(result.saves.map(s => result.scores[s.ability])) })),
       h('section', { class: 'sheet-block', 'aria-labelledby': 'sheet-combat' },
