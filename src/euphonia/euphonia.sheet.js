@@ -58,8 +58,8 @@ async function sheetOf(href) {
 }
 
 // The sheet's numbers, made to roll where they are plainly numbers: the
-// abilities' modifiers and saves, Initiative, the skills, and an attack's Hit
-// and Damage cells (euphonia.roll.js says which cells those are). Everything
+// abilities' modifiers and saves, Initiative, the skills, a "Weapon attack"
+// box (to hit alone: it gives no damage), and an attack's Hit and Damage cells (euphonia.roll.js says which cells those are). Everything
 // else stays as the book wrote it.
 const NUMBER = /[+−]\d+/;
 // The first number in a piece of text, put in a button of its own.
@@ -78,6 +78,10 @@ function makeRollable(sheet) {
     press(card.querySelector('.save').firstChild, `${ability} save`, `a ${ability} saving throw`);
   }
   for (const sub of sheet.querySelectorAll('.grid .sub')) if (/^Initiative [+−]\d+$/.test(sub.textContent)) press(sub.firstChild, 'Initiative', 'Initiative');
+  for (const box of sheet.querySelectorAll('.grid .stat')) {
+    const [label, number, sub] = [...box.children].map(c => c.textContent), bonus = label === 'Weapon attack' ? bonusCell(number) : null;
+    if (bonus !== null) box.children[1].replaceChildren(rollable(number, `Roll ${label} to hit, ${number}`, dice.attack({ name: label, bonus, damage: null, criticalFrom: 20, basis: sub })));
+  }
   const skills = [...sheet.querySelectorAll('section')].find(s => s.querySelector('h3')?.textContent === 'Skills');
   for (const row of skills.querySelectorAll('tr')) {
     const skill = row.cells[0].firstChild.data.replace(/^[●○]/, '').trim();

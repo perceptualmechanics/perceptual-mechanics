@@ -4,6 +4,7 @@
 // keeps it all in view. What a roll comes to is roll.test.js's in tests/unit;
 // here the die is fixed and the page is held to the same words.
 import { describe, test, expect, beforeAll, afterAll } from 'vitest';
+import { readFileSync } from 'node:fs';
 import { open, axe, PHONE, DESKTOP } from './page.js';
 import { data, link, rules } from './rules.js';
 import { projectFiles } from '../../scripts/project-files.mjs';
@@ -208,7 +209,7 @@ describe.each([['phone', PHONE], ['desktop', DESKTOP]])('a ready-made character\
     expect(names.filter(n => /saving throw, [+−]\d+$/.test(n))).toHaveLength(6);
     expect(names.some(n => /^Roll Stealth, [+−]\d+$/.test(n))).toBe(true);
     expect(names.some(n => /^Roll Initiative, [+−]\d+$/.test(n))).toBe(true);
-    const attack = names.find(n => / to hit, /.test(n)), words = attack.match(/^Roll (.*) to hit/)[1];
+    const attack = await page.$eval('.sheet-dialog table.ref .roll', b => b.ariaLabel), words = attack.match(/^Roll (.*) to hit/)[1];
     await fix(page, [20, 20]);
     await press(page, attack);
     expect((await said(page))[0]).toMatch(/ \d+ to hit: 20 on the die, .*Critical Hit: \d+d/);
@@ -236,8 +237,9 @@ describe.each([['phone', PHONE], ['desktop', DESKTOP]])('a ready-made character\
     expect(files.length).toBeGreaterThan(150);
     // Walked in the page: a call to Chrome for each would take a full run's
     // machine a minute.
-    const short = await page.evaluate(async files => {
-      const out = [];
+    const { short, boxes } = await page.evaluate(async files => {
+      const short = [];
+      let boxes = 0;
       for (const file of files) {
         const a = Object.assign(document.createElement('a'), { className: 'sheet-link', href: `/euphonia/sheets/${file}` });
         document.body.append(a);
@@ -249,12 +251,30 @@ describe.each([['phone', PHONE], ['desktop', DESKTOP]])('a ready-made character\
           await new Promise(done => setTimeout(done, 10));
         }
         const rolls = [...dialog.querySelectorAll('.roll')].filter(b => !/ to hit, | damage, /.test(b.ariaLabel)).length;
-        if (rolls !== 6 + 6 + 18 + 1) out.push(`${file}: ${rolls}`);
+        if (rolls !== 6 + 6 + 18 + 1) short.push(`${file}: ${rolls}`);
+        boxes += [...dialog.querySelectorAll('.grid .roll')].filter(b => b.ariaLabel.startsWith('Roll Weapon attack to hit, ')).length;
         dialog.close();
       }
-      return out;
+      return { short, boxes };
     }, files);
     expect(short).toEqual([]);
+    expect(boxes).toBe(files.filter(f => readFileSync(new URL(`public/euphonia/sheets/${f}`, root), 'utf8').includes('<span>Weapon attack</span>')).length);
+    expect(boxes).toBeGreaterThan(0);
+  });
+
+  // The box gives a bonus and what it counts, and no damage to offer.
+  test('a "Weapon attack" box rolls to hit, and offers no damage', async () => {
+    await openSheet('cover_cape_gobetween.html');
+    const [button, basis] = await page.$$eval('.sheet-dialog .grid .stat', boxes => { const b = boxes.find(x => x.firstElementChild.textContent === 'Weapon attack'); return [b.querySelector('.roll').ariaLabel, b.lastElementChild.textContent]; });
+    const bonus = Number(button.match(/^Roll Weapon attack to hit, \+(\d+)$/)[1]);
+    for (const [face, comes] of [[20, ' Critical Hit.'], [12, ''], [1, ' It misses.']]) {
+      await fix(page, [face, 20]);
+      await press(page, button);
+      expect(await said(page)).toEqual([`Weapon attack ${face + bonus} to hit: ${face} on the die, +${bonus}.${comes}`, basis]);
+      expect(await offered(page)).toEqual([]);
+    }
+    expect(await copied(page)).toBe(forRoll20('Weapon attack to hit', [d20(bonus)]));
+    expect(await axe(page, 'dialog.sheet-dialog')).toEqual([]);
   });
 
   test('another sheet starts afresh', async () => {

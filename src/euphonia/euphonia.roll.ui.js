@@ -96,7 +96,8 @@ export function rollStrip() {
       };
     },
     // An attack: its d20 first, one for each beam, then its damage. One that
-    // forces a save rolls no d20, and its damage is never critical.
+    // forces a save rolls no d20, and its damage is never critical. `basis` is
+    // the sheet's note on what the bonus already counts.
     attack(a) {
       return button => {
         from = button;
@@ -109,7 +110,7 @@ export function rollStrip() {
         const { way: rolled, why } = spend(a.disadvantage);
         const beams = Array.from({ length: a.beams ?? 1 }, (_, i) => ({ r: toHit(a, { way: rolled }), which: a.beams ? `, beam ${i + 1}` : '' }));
         const lines = beams.map(({ r, which }) => said(`${a.name}${which}`, r.total, r.text));
-        show(...lines, why, beams.every(b => b.r.misses) ? null : reminders(a.riders));
+        show(...lines, a.basis ? note(a.basis) : null, why, beams.every(b => b.r.misses) ? null : reminders(a.riders));
         keep(...lines);
         setLine(forRoll20(`${a.name} to hit`, beams.map(b => b.r.formula)));
         offer(beams.map(({ r, which }) => (r.misses ? [] : damages(a, `${a.name}${which}`, r.critical, which))));
