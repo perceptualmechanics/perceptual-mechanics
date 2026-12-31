@@ -153,7 +153,7 @@ body { background: var(--ground); font-family: var(--type); padding-inline: env(
 .euphonia-aside button[hidden] { display: none; }
 /* Set closer on a laptop, where the bar's words and the tabs share one line only
    just: with Contents on every tab, at the full spacing they took two. */
-@media (min-width: 701px) and (max-width: 1850px) {
+@media (min-width: 701px) and (max-width: 1750px) {
   .euphonia-aside { column-gap: 0.6rem; }
   .euphonia-aside :is(.home, .elsewhere, button), .theme-pick { letter-spacing: 0.12em; }
 }
@@ -208,7 +208,7 @@ body { background: var(--ground); font-family: var(--type); padding-inline: env(
 .euphonia-menu-open[hidden] { display: none; }
 /* The map's own buttons have nothing to do over another tab; Contents, the
    whole page's, is on every one. */
-.euphonia-top.is-builder :is(.map-reset, .map-plenum-toggle, .map-sound) { display: none; }
+.euphonia-top.is-builder :is(.map-reset, .map-sound) { display: none; }
 
 /* The ribbons: capitals between two rules, in the theme's paper, across the
    window and fading at its edges, the words drifting left along the top and

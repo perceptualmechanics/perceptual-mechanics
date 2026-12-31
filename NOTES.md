@@ -4893,3 +4893,8 @@ In Chrome and Firefox it holds 60 fps turning, zoomed, with a road held and a re
 - **Put away with nothing chosen, it goes back** to the tab it was opened over, as far down as it was. A Rooftop fight stands as it stood.
 - **The bar still takes one line on a laptop.** Its small capitals are set closer between 701 and 1850 px, so with the extra word the line holds in windows as narrow as before, in all six themes.
 - **On a phone, closing Contents gives the keyboard back to Menu,** where it had been lost.
+
+### 7.28.0 — The Plenum, from under the globe
+
+**The Plenum's button is gone from the bar.** The line under the globe turns the Wheel to the Plenum and back, and a screen reader hears which way its button turns.
+- **The globe's bar is about 100 px shorter,** so it takes one line in narrower windows: from 1404 to 1612 px by theme, where it was 1490 to 1707. The closer spacing now stops at 1750 px.

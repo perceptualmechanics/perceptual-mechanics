@@ -22,7 +22,7 @@ const globe = async (size, options) => {
 };
 const line = page => page.$eval('.map-line', p => p.textContent.replace(/\s+/g, ' ').trim());
 const said = page => page.$eval('.map-said', p => p.textContent);
-const pressed = page => page.$eval('.map-plenum-toggle', b => b.getAttribute('aria-pressed'));
+const turns = page => page.$eval('.map-line button', b => b.getAttribute('aria-description'));
 const press = (page, list, name) => page.evaluate((list, name) => [...document.querySelectorAll(`${list} button`)].find(b => b.textContent === name).click(), list, name);
 const inPlenum = page => page.waitForFunction(() => document.querySelector('canvas.map-plenum').style.opacity === '1');
 const WHEEL = 'This is the map everyone knows. It\'s wrong.', PLENUM = 'This is what\'s really there. Put the Wheel back.';
@@ -41,13 +41,13 @@ describe.each([['phone', PHONE], ['desktop', DESKTOP]])('the line under the glob
   beforeAll(async () => { ({ page, errors, close } = await globe(size)); });
   afterAll(() => close());
 
-  test('turns the Wheel to the Plenum and back, in step with the bar', { timeout: 60_000 }, async () => {
-    expect([await line(page), await pressed(page)]).toEqual([WHEEL, 'false']);
+  test('turns the Wheel to the Plenum and back, and says so to a screen reader', { timeout: 60_000 }, async () => {
+    expect([await line(page), await turns(page)]).toEqual([WHEEL, 'Turns the Wheel to the Plenum']);
     await page.click('.map-line button');
-    expect([await line(page), await pressed(page)]).toEqual([PLENUM, 'true']);
+    expect([await line(page), await turns(page)]).toEqual([PLENUM, 'Turns the Plenum back to the Wheel']);
     await inPlenum(page);
-    await page.$eval('.map-plenum-toggle', b => b.click());
-    expect([await line(page), await pressed(page)]).toEqual([WHEEL, 'false']);
+    await page.click('.map-line button');
+    expect([await line(page), await turns(page)]).toEqual([WHEEL, 'Turns the Wheel to the Plenum']);
     expect((await heard(page)).started).toBe(0);
   });
   test('is big enough to touch, and the globe\'s names stand clear above it', async () => {
@@ -84,8 +84,8 @@ describe('the roads and realms', () => {
   });
   test('in the Plenum it says the deeper line, and the turn there makes no sound', { timeout: 60_000 }, async () => {
     const before = (await heard(page)).started;
-    // The bar's button: the realm's line stands where the line's own was.
-    await page.click('.map-plenum-toggle');
+    // Pressed by script: the realm's line may still stand where the line's own was.
+    await page.$eval('.map-line button', b => b.click());
     await inPlenum(page);
     expect(await said(page)).toBe('');
     expect((await heard(page)).started).toBe(before);

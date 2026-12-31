@@ -275,7 +275,7 @@ export async function initMap(stage) {
     foot.before(list);
     return { list, buttons };
   }
-  const soundButton = document.querySelector('.map-sound'), plenumToggle = document.querySelector('.map-plenum-toggle');
+  const soundButton = document.querySelector('.map-sound');
   const sounds = createSound({
     button: soundButton, stage,
     onSound: voice => { sounding = voice?.name ?? null; plenum.sound(voice?.plenum ? voice : null); speak(); },
@@ -316,10 +316,11 @@ export async function initMap(stage) {
     inPlenum = on;
     const { says, turn } = TURN[on ? 'plenum' : 'wheel'];
     lineSays.textContent = says; lineTurn.textContent = turn;
+    // Heard alone, the button's words don't say what it does.
+    lineTurn.setAttribute('aria-description', on ? 'Turns the Plenum back to the Wheel' : 'Turns the Wheel to the Plenum');
     roads.list.hidden = !on;
     sounds.ahead(on);
   }
-  lineTurn.addEventListener('click', () => plenumToggle.click());
   foot.hidden = false;
 
   // The labels: one button per region, at its places' mean while the globe
@@ -1453,8 +1454,8 @@ export async function initMap(stage) {
   // The Plenum or the Wheel, as the reader chose this visit; until they
   // choose, the Plenum while a Revelator is in view (the character last
   // built, or the person last drawn in the Reading), whose own road it
-  // marks. The bar's button says which shows, for everyone; the page opens
-  // on whichever was showing, without the turn.
+  // marks. The line under the globe says which shows and turns it, for
+  // everyone; the page opens on whichever was showing, without the turn.
   const plenumAbout = stage.querySelector('#map-plenum-about');
   const about = plenum.describe(), listed = items => (items.length > 1 ? `${items.slice(0, -1).join(', ')} and ${items.at(-1)}` : items[0]);
   const plenumText = `Behind the globe, the Plenum as a Revelator sees it, with the Wheel's realms on it and the world as its axis. On the world's surface lie ${listed(about.layers.map(g => `${g.name} (${listed(g.planes)})`))}. The Revelator's roads leave the world at their earth ends: ${listed(about.roads.map(r => `${r.name} from ${r.earthEnd}, by ${r.inner}`))}.`;
@@ -1468,20 +1469,18 @@ export async function initMap(stage) {
   };
   function seer(seen, instant = false) {
     const revelator = Boolean(seen?.revelator), chose = choice(), on = chose ? chose === 'plenum' : revelator;
-    plenumToggle.setAttribute('aria-pressed', String(on));
     plenum.setOwn(revelator ? seen : null);
     plenumAbout.textContent = on ? [plenumText, revelator && ownWords(seen)].filter(Boolean).join(' ') : '';
     plenum.show(on, { instant });
     showing(on);
   }
-  plenumToggle.addEventListener('click', () => {
-    const on = plenumToggle.getAttribute('aria-pressed') !== 'true';
-    try { sessionStorage.setItem(PLENUM_CHOICE, on ? 'plenum' : 'wheel'); } catch { /* it lasts as long as the page */ }
+  lineTurn.addEventListener('click', () => {
+    try { sessionStorage.setItem(PLENUM_CHOICE, inPlenum ? 'wheel' : 'plenum'); } catch { /* it lasts as long as the page */ }
     seer(lastSeen());
   });
   document.addEventListener('euphonia:seer', e => seer(e.detail));
   seer(lastSeen(), true);
-  plenumToggle.hidden = soundButton.hidden = false;
+  soundButton.hidden = false;
   moonLine.hidden = false;
   datesTable.hidden = false;
   tideLine.hidden = false;

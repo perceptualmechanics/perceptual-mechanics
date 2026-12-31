@@ -88,8 +88,7 @@ describe.each([['phone', PHONE], ['desktop', DESKTOP]])('the Plenum through the 
     // them: on CI, without a GPU, they outlasted a 30 s wait. The frames are
     // the bound; the time allowed only keeps a hung page from running on.
     test('flattened into the Wheel, nothing lies before the world', { timeout: 300_000 }, async () => {
-      // Pressed as a keyboard or screen reader presses it: on a phone it sits in a sheet.
-      await page.$eval('.map-plenum-toggle', b => b.click());
+      await page.$eval('.map-line button', b => b.click());
       await page.evaluate(flattened, FLAT_FRAMES);
       await page.evaluate(() => new Promise(r => requestAnimationFrame(() => requestAnimationFrame(r))));
       expect((await page.evaluate(over)).inked).toBe(0);
@@ -98,18 +97,16 @@ describe.each([['phone', PHONE], ['desktop', DESKTOP]])('the Plenum through the 
   });
 });
 
-// The Plenum is for everyone: with no Revelator in view the bar offers it,
-// the page opens on the Wheel, and pressing the button turns the globe to it.
+// The Plenum is for everyone: with no Revelator in view the page opens
+// on the Wheel, the line under it offers the Plenum, and pressing that turns the globe to it.
 test('a visitor with no Revelator is offered the Plenum, and it opens', { timeout: 60_000 }, async () => {
   const { page, errors, close } = await open('/euphonia/?theme=letters', DESKTOP);
   try {
     await page.click('#tab-map');
     await page.waitForFunction(() => document.querySelector('.map-stage.is-drawn'));
-    const before = await page.$eval('.map-plenum-toggle', b => ({ shown: b.checkVisibility(), pressed: b.getAttribute('aria-pressed') }));
-    expect(before).toEqual({ shown: true, pressed: 'false' });
-    await page.click('.map-plenum-toggle');
+    expect(await page.$eval('#map-plenum-about', p => p.textContent)).toBe('');
+    await page.click('.map-line button');
     await page.waitForFunction(() => document.querySelector('canvas.map-plenum')?.style.opacity === '1');
-    expect(await page.$eval('.map-plenum-toggle', b => b.getAttribute('aria-pressed'))).toBe('true');
     expect(await page.$eval('#map-plenum-about', p => p.textContent)).toMatch(/^Behind the globe, the Plenum/);
     expect(errors).toEqual([]);
   } finally { await close(); }
