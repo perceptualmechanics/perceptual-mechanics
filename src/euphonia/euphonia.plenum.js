@@ -11,8 +11,8 @@
 // height nor bearing, which the Wheel sees as its centre. N is the number of
 // the Revelator's roads, one for each pathway: the structures behind the Wheel.
 //
-// Pure, so the map gate can hold it and the build can search the roads.
-import { plain } from './euphonia.markdown.js';
+// Pure, so the map gate can hold it and the build can search the roads
+// (scripts/euphonia-plenum.mjs).
 import { MERIDIAN } from './euphonia.mount.js';
 
 const RAD = Math.PI / 180;
@@ -33,6 +33,7 @@ export const flat = ([z1, z2]) => [z1[0], z1[1], z2[0], z2[1]];
 // and paths on it.
 export function surface(n) {
   const root = k => [Math.cos(2 * Math.PI * k / n), Math.sin(2 * Math.PI * k / n)];
+  const roots = Array.from({ length: n }, (_, k) => root(k));
   const point = (k1, k2, a, b) => { const z = [a, b]; return [cmul(root(k1), cpow(ccos(z), 2 / n)), cmul(root(k2), cpow(csin(z), 2 / n))]; };
   // On its patch's real core, at the a whose shadow falls at bearing `at`:
   // there tan(a)^(2/n) = |cos at| / |sin at|.
@@ -55,9 +56,10 @@ export function surface(n) {
     let v = v0, len = 0, prev = null;
     const take = (s, depth) => {
       const u = [0, 1].map(j => (1 - s) ** 2 * u0[j] + 2 * s * (1 - s) * c[j] + s * s * u1[j]);
+      // The n roots lie evenly round a circle, so the nearest the last point is
+      // the one nearest its bearing.
       const un = cpow(u, n), w = cpow([1 - un[0], -un[1]], 1 / n);
-      let best = null, bd = Infinity;
-      for (let k = 0; k < n; k++) { const cand = cmul(root(k), w), d = Math.hypot(cand[0] - v[0], cand[1] - v[1]); if (d < bd) { bd = d; best = cand; } }
+      const best = cmul(roots[(Math.round((Math.atan2(v[1], v[0]) - Math.atan2(w[1], w[0])) * n / (2 * Math.PI)) + n) % n], w);
       const f = flat(swap ? [best, u] : [u, best]), step = prev ? Math.hypot(f[0] - prev[0], f[1] - prev[1], f[2] - prev[2], f[3] - prev[3]) : 0;
       if (fine && step > fine && depth < FINE_DEPTH) { const mid = s - 0.5 ** (depth + 1) / LIFT_STEPS; take(mid, depth + 1); take(s, depth + 1); return; }
       v = best; len += step; prev = f; pts.push(f);
@@ -67,13 +69,14 @@ export function surface(n) {
     for (let i = 0; i <= LIFT_STEPS; i++) { take(i / LIFT_STEPS, 0); even.push(pts.length - 1); }
     return { pts, even, len, miss: Math.hypot(v[0] - v1[0], v[1] - v1[1]) };
   };
-  // Of the curves whose control points lie on a grid about the midpoint, the
-  // shortest that arrives as it is drawn; the grid widens only where the near
-  // one finds none. The even steps judge first, being cheap, but near a branch
-  // point one of them can cross the bend as a chord and land on the right
-  // sheet by luck, where the drawn path goes round the other side: at degree 6
-  // a leg of the Tree arrived by even steps and fell 1.0 short as drawn (0.2.4).
-  const search = (p, q) => {
+  // The curves that arrive as they are drawn, shortest first, of those whose
+  // control points lie on a grid about the midpoint; the grid widens only
+  // where the near one finds none. The even steps judge first, being cheap,
+  // but near a branch point one of them can cross the bend as a chord and land
+  // on the right sheet by luck, where the drawn path goes round the other
+  // side: at degree 6 a leg of the Tree arrived by even steps and fell 1.0
+  // short as drawn (0.2.4).
+  function* arrivals(p, q) {
     for (const reach of SEARCH_REACH) {
       const arrive = [];
       for (const swap of [false, true]) {
@@ -83,12 +86,13 @@ export function surface(n) {
           if (miss < ARRIVES) arrive.push({ len, c, swap });
         }
       }
-      const best = arrive.sort((x, y) => x.len - y.len).find(r => lift(p, q, r.c, r.swap, ROAD_STEP).miss < ARRIVES);
-      if (best) return best;
+      let any = false;
+      for (const r of arrive.sort((x, y) => x.len - y.len)) if (lift(p, q, r.c, r.swap, ROAD_STEP).miss < ARRIVES) { any = true; yield r; }
+      if (any) return;
     }
-    return null;
-  };
-  return { n, point, realm, middle, lift, search };
+  }
+  const search = (p, q) => arrivals(p, q).next().value ?? null;
+  return { n, point, realm, middle, lift, arrivals, search };
 }
 // Steps along a path, the grid of control points (its step and how far out,
 // first near, then wide), and how near its end a path must come to arrive.
@@ -99,90 +103,40 @@ const LIFT_STEPS = 120, SEARCH_STEP = 0.25, SEARCH_REACH = [5, 12], ARRIVES = 1e
 // step at a branch point down by 2^(1/n), so it needs some 30 at degree 5).
 export const ROAD_STEP = 0.01;
 const FINE_DEPTH = 48;
-// The Middle World's midpoint, where the world stands, and the points along
-// it a road may cross.
-const MIDDLE = Math.PI / 4, CROSSINGS = Array.from({ length: 9 }, (_, i) => (Math.PI / 2) * (i + 0.5) / 9);
-
-// A road's course in its pathway's order: round the ring from where it rises,
-// and through the Middle World where it passes it.
-export function courseOf(road, at) {
-  const ring = road.through.filter(n => at.get(n) !== 'centre').sort((a, b) => ((at.get(a) - road.from + 360) % 360) - ((at.get(b) - road.from + 360) % 360));
-  const middleWorld = road.through.find(n => at.get(n) === 'centre');
-  if (!road.centre) return ring.indexOf(road.rises) === ring.length - 1 ? ring.reverse() : ring;
-  if (road.rises === middleWorld) return [middleWorld, ...ring];
-  return [road.rises, middleWorld, ...ring.filter(n => n !== road.rises)];
-}
-
-// What the build works out, so the page needn't search: the degree, the
-// boundary's layers, and each road as the curves its legs were found on.
-// Each road crosses the Middle World where its whole course is shortest. Its
-// way in runs from the world to its Inner Circuit plane: down the axis from
-// where its course meets it and along that leg, where the course runs on to
-// the Middle World; otherwise a spur from the world, found the same way.
-// The Cosmography's groups learned before the Inner Circuit are the
-// boundary: the planes the Wheel leaves off, which lie in, under, beside or
-// above the world.
-export function plenumOf(wheel, classes) {
-  const revelator = classes.find(c => c.name === 'Revelator');
-  const groups = revelator.cosmography.groups.map(g => ({ name: plain(g.name), level: Number(/Level (\d+)/.exec(g.note)?.[1]), planes: g.revelations.map(r => plain(r.name)) }));
-  const inner = groups.find(g => g.name === 'The Inner Circuit'), ends = groups.find(g => g.name === 'The Earth Ends');
-  const boundary = groups.filter(g => g.level < inner.level);
-  const n = wheel.roads.length, S = surface(n), at = new Map(wheel.realms.map(r => [r.name, r.at]));
-  const middleWorld = wheel.realms.find(r => r.at === 'centre').name;
-  const roads = wheel.roads.map(road => {
-    const sub = revelator.subclasses.find(s => s.name === road.name);
-    const innerPlane = sub?.features.find(f => f.level === inner.level && inner.planes.includes(f.name))?.name ?? null;
-    const earthEnd = sub?.features.find(f => f.level === ends.level && ends.planes.includes(f.name))?.name ?? null;
-    const names = courseOf(road, at);
-    let best = null;
-    for (const a of road.centre ? CROSSINGS : [MIDDLE]) {
-      const place = name => (name === middleWorld ? S.middle(a) : S.realm(at.get(name)));
-      const legs = [];
-      let len = 0;
-      for (let i = 0; i + 1 < names.length; i++) {
-        const leg = S.search(place(names[i]), place(names[i + 1]));
-        if (!leg) { len = Infinity; break; }
-        legs.push({ c: leg.c, swap: leg.swap }); len += leg.len;
-      }
-      if (len < (best?.len ?? Infinity)) best = { legs, len, a };
-    }
-    const innerAt = names.indexOf(innerPlane), mwAt = names.indexOf(middleWorld);
-    let inward = null;
-    if (mwAt >= 0 && Math.abs(innerAt - mwAt) <= 1) {
-      // Its Inner Circuit is the Middle World (the Mountain, which then comes
-      // in by the leg it rises by) or next to it on the course.
-      const other = innerAt === mwAt ? names.indexOf(road.rises) : innerAt;
-      inward = { leg: Math.min(other, mwAt), reversed: other < mwAt };
-    } else if (innerPlane) {
-      const spur = S.search(S.middle(MIDDLE), S.realm(at.get(innerPlane)));
-      if (spur) inward = { spur: { c: spur.c, swap: spur.swap } };
-    }
-    return { name: road.name, names, inner: innerPlane, earthEnd, crosses: best?.a ?? null, legs: best?.legs ?? null, inward };
-  });
-  return { degree: n, middleWorld, innerLevel: inner.level, boundary, roads };
-}
+// The Middle World's midpoint, where the world stands.
+export const MIDDLE = Math.PI / 4;
 
 // The page's half: the geometry rebuilt from what the build found, every path
 // lifted again on the curve it was found on.
 export function plenumGeometry(wheel, found) {
-  const S = surface(found.degree), at = new Map(wheel.realms.map(r => [r.name, r.at]));
-  const M0 = flat(S.middle(MIDDLE)), rel = f => f.map((x, i) => x - M0[i]);
-  const realms = wheel.realms.filter(r => r.at !== 'centre').map(r => ({ name: r.name, at: r.at, point: S.realm(r.at), p: rel(flat(S.realm(r.at))) }));
+  const S = surface(found.degree);
+  const realms = wheel.realms.filter(r => r.at !== 'centre').map(r => ({ name: r.name, at: r.at, point: S.realm(r.at), p: rel(S)(flat(S.realm(r.at))) }));
   const patches = [];
   for (let k1 = 0; k1 < found.degree; k1++) for (let k2 = 0; k2 < found.degree; k2++) {
     const out = new Float32Array((MESH + 1) ** 2 * 4);
-    for (let i = 0; i <= MESH; i++) for (let j = 0; j <= MESH; j++) out.set(rel(flat(S.point(k1, k2, (Math.PI / 2) * i / MESH, -MESH_B + 2 * MESH_B * j / MESH))), (i * (MESH + 1) + j) * 4);
+    for (let i = 0; i <= MESH; i++) for (let j = 0; j <= MESH; j++) out.set(rel(S)(flat(S.point(k1, k2, (Math.PI / 2) * i / MESH, -MESH_B + 2 * MESH_B * j / MESH))), (i * (MESH + 1) + j) * 4);
     patches.push(out);
   }
-  const pack = list => { const out = new Float32Array(list.length * 4); list.forEach((f, i) => out.set(rel(f), i * 4)); return out; };
-  const along = (from, to) => Array.from({ length: AXIS_STEPS + 1 }, (_, i) => flat(S.middle(from + (to - from) * i / AXIS_STEPS)));
-  const axis = pack(along(0, Math.PI / 2));
+  const axis = pack(S, along(S, 0, Math.PI / 2));
   // The axis ends at branch points, z2 = 0 and then z1 = 0, where the real
   // cores of the patches beside it in the table begin: (0, ±1) at one end,
   // (±1, 0) at the other.
-  const n = found.degree, core = (k1, k2) => pack(Array.from({ length: AXIS_STEPS + 1 }, (_, i) => flat(S.point(k1, k2, (Math.PI / 2) * i / AXIS_STEPS, 0))));
+  const n = found.degree, core = (k1, k2) => pack(S, Array.from({ length: AXIS_STEPS + 1 }, (_, i) => flat(S.point(k1, k2, (Math.PI / 2) * i / AXIS_STEPS, 0))));
   const cores = [[0, 1], [0, n - 1], [1, 0], [n - 1, 0]].map(([k1, k2]) => core(k1, k2));
-  const roads = found.roads.map(road => {
+  const lift = roadLifter(wheel, found);
+  return { degree: found.degree, realms, patches, mesh: MESH, axis, cores, roads: found.roads.map(lift) };
+}
+// Points of the surface as the page holds them, from the Middle World's
+// midpoint, packed in fours; and the Middle World from one point of it to
+// another.
+const rel = S => { const M0 = flat(S.middle(MIDDLE)); return f => f.map((x, i) => x - M0[i]); };
+export const pack = (S, list) => { const from = rel(S), out = new Float32Array(list.length * 4); list.forEach((f, i) => out.set(from(f), i * 4)); return out; };
+const along = (S, from, to) => Array.from({ length: AXIS_STEPS + 1 }, (_, i) => flat(S.middle(from + (to - from) * i / AXIS_STEPS)));
+// Lifts a road the build found: its course, and its way in from the world, by
+// a leg of the course or by a spur from its own point of the Middle World.
+export function roadLifter(wheel, found) {
+  const S = surface(found.degree), at = new Map(wheel.realms.map(r => [r.name, r.at]));
+  return road => {
     const place = name => (name === found.middleWorld ? S.middle(road.crosses) : S.realm(at.get(name)));
     const legs = road.legs.map((leg, i) => S.lift(place(road.names[i]), place(road.names[i + 1]), leg.c, leg.swap, ROAD_STEP));
     const pts = legs.flatMap((leg, i) => (i ? leg.pts.slice(1) : leg.pts));
@@ -195,15 +149,12 @@ export function plenumGeometry(wheel, found) {
       spans.push([i ? from - 1 : from, even.length - 1]);
       return start + leg.pts.length - (i ? 1 : 0);
     }, 0);
+    const { spur, leg, reversed } = road.inward;
     let inward;
-    if (road.inward.spur) inward = S.lift(S.middle(MIDDLE), S.realm(at.get(road.inner)), road.inward.spur.c, road.inward.spur.swap, ROAD_STEP).pts;
-    else {
-      const leg = legs[road.inward.leg].pts;
-      inward = [...along(MIDDLE, road.crosses), ...(road.inward.reversed ? leg.toReversed() : leg).slice(1)];
-    }
-    return { ...road, pts: pack(pts), inward: pack(inward), spur: Boolean(road.inward.spur), misses: [...legs.map(l => l.miss)], middle: middleOf(even, spans) };
-  });
-  return { degree: found.degree, realms, patches, mesh: MESH, axis, cores, roads };
+    if (spur) inward = S.lift(S.middle(spur.from), S.realm(at.get(road.inner)), spur.c, spur.swap, ROAD_STEP).pts;
+    else inward = [...along(S, MIDDLE, road.crosses), ...(reversed ? legs[leg].pts.toReversed() : legs[leg].pts).slice(1)];
+    return { ...road, pts: pack(S, pts), inward: pack(S, inward), spur: Boolean(spur), misses: legs.map(l => l.miss), middle: middleOf(even, spans) };
+  };
 }
 // Where a road's name stands: the middle of its longest leg, between two of
 // the realms it joins, whose own names stand by them (the middle of the whole
@@ -267,15 +218,17 @@ export function flattening(turn, eye, s) {
 export const TURN_SAMPLES = 24;
 export const turnAt = i => 2 * Math.PI * i / TURN_SAMPLES;
 
-// How far the named things reach from the world: their distance from it in
-// the three directions the Plenum is seen in, which no turn or eye can carry
-// farther. The farthest is set at the Wheel's ring of realms.
-export function reachOf(geo) {
-  const named = [Float32Array.from(geo.realms.flatMap(r => r.p)), geo.axis, ...geo.roads.flatMap(r => [r.pts, r.inward])];
+// How far packed points reach from the world: their distance from it in the
+// three directions the Plenum is seen in, which no turn or eye can carry
+// farther.
+export function reachOfPoints(p) {
   let m = 0;
-  for (const p of named) for (let i = 0; i < p.length; i += 4) m = Math.max(m, Math.hypot(p[i + 1], p[i + 3], dot(UP, [p[i], p[i + 1], p[i + 2], p[i + 3]])));
+  for (let i = 0; i < p.length; i += 4) m = Math.max(m, Math.hypot(p[i + 1], p[i + 3], UP[0] * p[i] + UP[2] * p[i + 2]));
   return m;
 }
+// How far the realms, the Middle World and the roads' courses reach. The
+// farthest is set at the Wheel's ring of realms.
+export const reachOf = geo => Math.max(...[Float32Array.from(geo.realms.flatMap(r => r.p)), geo.axis, ...geo.roads.map(r => r.pts)].map(reachOfPoints));
 // The boundary's layers: a group learned at level L stands L/7 of the way
 // from the world's edge to the nearest an Inner Circuit plane comes over a
 // turn, the Inner Circuit being where the planes on the Wheel begin: each
@@ -372,8 +325,10 @@ export function plenumNames(geo, found, rows, frame, reach, ring, filing) {
 }
 // Where each road leaves the world: the first point of its way in that lies
 // as deep as the Earth Ends' layer, `endsAt` (endsDepth), or its last. Its
-// name stands just beyond the mark drawn there, `mark` its radius on the page
-// (END_MARK in CSS pixels).
+// name stands beside the mark drawn there, `mark` its radius on the page
+// (END_MARK in CSS pixels), on the side the build chose for it, `aside`: left
+// (-1) or right (1) of it, or 0, out from the world. It keeps that side
+// however the globe turns, so it never jumps across.
 export const END_MARK = 3;
 export const endsDepth = ({ nearest, layers }, geo, frame, reach, ring) => depthOf(nearest, frame.ball, reach, ring) * (layers.find(L => geo.roads.some(r => L.planes.includes(r.earthEnd)))?.share ?? 0);
 export function earthEnds(geo, rows, frame, reach, ring, endsAt, mark) {
@@ -383,7 +338,7 @@ export function earthEnds(geo, rows, frame, reach, ring, endsAt, mark) {
     const p = r.inward, last = p.length - 4;
     let i = -4;
     do { i += 4; toPage(seen(rows[0], p, i), seen(rows[1], p, i), frame, reach, ring, spot); } while (i < last && spot[2] < endsAt);
-    return { text: r.earthEnd, kind: 'end', road: r, from: i / 4, mark, where: BEFORE, near: seen(rows[3], p, i), anchors: Float64Array.of(spot[0], spot[1]) };
+    return { text: r.earthEnd, kind: 'end', road: r, from: i / 4, mark, aside: r.aside, where: BEFORE, near: seen(rows[3], p, i), anchors: Float64Array.of(spot[0], spot[1]) };
   });
 }
 // Each boundary layer in the colour of what it is, by its palette name: the
@@ -398,8 +353,8 @@ export const LAYER_COLOUR = { 'The Echoes': 'paper', 'The Border Ethereal': 'wat
 // every name rides its point and none steps from place to place. One beside
 // the world keeps clear of the mount, standing farther out where its point is
 // close in (a leader joins them, euphonia.plenum.ambient.js); one before the
-// world, and a road's earth end, stands by its point. Each is held inside the
-// window, and where that brings it in over the mount (a long name on a narrow
+// world, and a road's earth end, stands by its point, the earth end's on its
+// own side of it (`aside`). Each is held inside the window, and where that brings it in over the mount (a long name on a narrow
 // phone) it fades as it goes, gone two gaps in; so does one whose point has
 // itself left the window, under the glass. Where names meet, the farther from
 // the reader fades by how much of it the nearer cover: a name a quarter
@@ -433,7 +388,7 @@ export function setNames(names, frame, size, taken = []) {
   for (const n of names.filter(n => !Number.isNaN(n.anchors[0])).sort(nearest)) {
     const [ax, ay] = n.anchors;
     // Along a unit u, a box w × h reaches (w|ux| + h|uy|) / 2 from its centre.
-    const { w, h } = size(n), d = Math.hypot(ax - cx, ay - cy) || 1, ux = (ax - cx) / d, uy = (ay - cy) / d;
+    const { w, h } = size(n), d = Math.hypot(ax - cx, ay - cy) || 1, ux = n.aside || (ax - cx) / d, uy = n.aside ? 0 : (ay - cy) / d;
     const far = (n.where === BEFORE ? gap + (n.mark ?? 0) : Math.max(gap, clear - d)) + (w * Math.abs(ux) + h * Math.abs(uy)) / 2;
     const x = between(ax + ux * far, edge + w / 2, W - edge - w / 2), y = between(ay + uy * far, edge + h / 2, H - edge - h / 2);
     const box = { l: x - w / 2, t: y - h / 2, r: x + w / 2, b: y + h / 2, ax, ay };

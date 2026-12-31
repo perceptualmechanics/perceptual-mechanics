@@ -18,7 +18,6 @@ import { ESSAYS, essayFile, readEssay } from './scripts/essays.js';
 import { verifyQuizWheel } from './scripts/quiz-wheel.mjs';
 import { euphoniaFiles, verifyEuphonia, verifyEuphoniaPages } from './scripts/verify-euphonia.mjs';
 import { wheelOf } from './src/euphonia/euphonia.wheel.js';
-import { plenumOf } from './src/euphonia/euphonia.plenum.js';
 import { themeCss } from './src/euphonia/euphonia.themes.js';
 import { accentProperties } from './src/scenes/accents.js';
 import { verifyEuphoniaThemes } from './scripts/verify-euphonia-themes.mjs';
@@ -425,22 +424,6 @@ function euphoniaWheelPlugin() {
   };
 }
 
-// The Plenum behind the globe when a Revelator is in view, its roads searched
-// for here (a second's work) so the page only lifts each again on the curve
-// it was found on.
-const PLENUM_ID = 'virtual:euphonia-plenum';
-function euphoniaPlenumPlugin() {
-  return {
-    name: 'pm-euphonia-plenum',
-    resolveId: id => (id === PLENUM_ID ? `\0${PLENUM_ID}` : null),
-    load(id) {
-      if (id !== `\0${PLENUM_ID}`) return null;
-      const d = euphoniaFiles();
-      return `export default ${JSON.stringify(plenumOf(wheelOf(d.wheel.data, d.classes.data), d.classes.data))};`;
-    },
-  };
-}
-
 // Gate exports, each call in a worker thread of its own. Rolldown calls
 // buildStart hooks one at a time, so the longest gates start there and are
 // awaited at buildEnd, running beside the other gates and the bundling; a
@@ -457,6 +440,20 @@ function inWorkers(file, calls) {
   return done;
 }
 
+// The Plenum behind the globe when a Revelator is in view, its roads searched
+// for here (some seconds' work, in a worker) so the page only lifts each again
+// on the curve it was found on. What the page gets is what the gate checks.
+const PLENUM_ID = 'virtual:euphonia-plenum';
+let searching;
+const plenumFound = () => (searching ??= inWorkers('scripts/euphonia-plenum.mjs', [['plenumFound']]).then(([found]) => found));
+function euphoniaPlenumPlugin() {
+  return {
+    name: 'pm-euphonia-plenum',
+    resolveId: id => (id === PLENUM_ID ? `\0${PLENUM_ID}` : null),
+    load: async id => (id === `\0${PLENUM_ID}` ? `export default ${JSON.stringify(await plenumFound())};` : null),
+  };
+}
+
 function verifyEuphoniaMapPlugin() {
   let parts;
   return {
@@ -465,7 +462,9 @@ function verifyEuphoniaMapPlugin() {
     // The Plenum's names, framed at every window size, take longer than the
     // rest of the map, so each size has a worker of its own.
     buildStart() {
-      parts = inWorkers('scripts/verify-euphonia-map.mjs', [['verifyMapGeometry'], ...SIZES.map((_, i) => ['verifyPlenum', i, i + 1])]);
+      const gate = 'scripts/verify-euphonia-map.mjs', geometry = inWorkers(gate, [['verifyMapGeometry']]), plenum = plenumFound().then(found => inWorkers(gate, SIZES.map((_, i) => ['verifyPlenum', i, i + 1, found])));
+      parts = Promise.all([geometry, plenum]).then(both => both.flat());
+      parts.catch(() => {});
     },
     // Where another gate has failed the build, its error is the one to see.
     async buildEnd(error) {

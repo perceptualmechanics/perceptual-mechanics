@@ -4904,3 +4904,12 @@ In Chrome and Firefox it holds 60 fps turning, zoomed, with a road held and a re
 **The die shows its two ends on any roll,** a check, a save or Initiative as well as an attack. A 1 goes gray and slumps, and a 20 flashes the tray once. The total keeps its color and nothing more is said: a check doesn't fail on a 1 or succeed on a 20.
 - **Of two dice, only the one that counts moves.** The other stays small and still, but a 20 there keeps its full color with a bright edge, and a 1 goes gray, so neither is missed.
 - **The Reading's die does the same,** and its gray is lighter: the number on it fell short of 4.5 to 1 against the sheet's own gray, and now holds it in all six themes.
+
+### 7.30.0 — The earth ends, each in its own place
+
+**The Plenum's six earth ends no longer pile up.** Every road set out from the same point of the Middle World, so the Maelstrom's mark and the Hearth's stood on each other in 99% of views. Now each road leaves from a point of its own, still on the Middle World inside the globe, and the worst pair crowds in 49%.
+- **The build chooses them** (`scripts/euphonia-plenum.mjs`): of every way each road could take on the surface, the six that bend most gently in the opening view while keeping the marks apart. The sharpest turns 77° to 83° in 12 px, a round sweep and not a hook.
+- **The opening view reads.** All six names stand whole there, on a computer and a phone, where two or three of them were hidden; Elysium's does too. Each earth end's name keeps one side of its mark, outward, left or right, however the globe turns. On a phone Acheron's name gives way: every set that kept it put a hook in a road.
+- **The Wells and the Source Mists come out low,** as the book has them: at the Tree's roots and at the Lower World's edge. The mark by Elysium is the Foot of the Mountain's; no way in the build tries brings the Maelstrom's up there.
+- **The realms stand about 4% farther out,** the drawing now being fitted to the roads' own courses.
+- **The build fails if any two crowd in more than half the views,** or the opening view loses a name, has two marks touching or lets a low end rise. It sets the names by widths measured from the six themes' faces (`scripts/plenum-widths.mjs`), and a browser test holds those to the page.
