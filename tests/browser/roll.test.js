@@ -1,7 +1,7 @@
 // The numbers that roll, on the builder's sheet and on a ready-made
 // character's opened over the page: what a press says, the damage it then
-// offers, the line for Roll20, the keyboard's way through, and the strip that
-// keeps it all in view. What a roll comes to is roll.test.js's in tests/unit;
+// offers, the line for Roll20, the keyboard's way through, and the tray the
+// dice fall in, which keeps it all in view. What a roll comes to is roll.test.js's in tests/unit;
 // here the die is fixed and the page is held to the same words.
 import { describe, test, expect, beforeAll, afterAll } from 'vitest';
 import { readFileSync } from 'node:fs';
@@ -14,6 +14,7 @@ const roster = data('reading').data.roster;
 const champion = roster.find(p => p.build.classes[0].subclass === 'Champion').build;
 const warlock = roster.find(p => p.build.classes[0].class === 'Warlock').build;
 const saver = roster.map(p => p.build).find(b => rules(b).attacks.some(a => a.save && damageOf(a.damage).dice));
+const themes = data('themes').themes.map(t => t.id);
 const deep = { ...warlock, classes: [{ ...warlock.classes[0], level: 5 }] };
 
 // The next dice, as the faces they show: the page's chance, fixed.
@@ -22,15 +23,20 @@ const fix = (page, ...dice) => page.evaluate(dice => {
   Math.random = () => { const [face, sides] = dice.shift() ?? [1, 20]; return (face - 0.5) / sides; };
 }, dice);
 const free = page => page.evaluate(() => { Math.random = window.chance; });
-const press = (page, name) => page.evaluate(name => [...document.querySelectorAll('.roll')].find(b => b.getAttribute('aria-label') === name).click(), name);
+// The dice down, and what they came to said.
+const landed = page => page.waitForFunction(() => !document.querySelector('.is-tumbling'));
+const press = (page, name) => page.evaluate(name => [...document.querySelectorAll('.roll')].find(b => b.getAttribute('aria-label') === name).click(), name).then(() => landed(page));
 const said = page => page.$$eval('.roll-result p', ps => ps.map(p => p.textContent));
-const offered = page => page.$$eval('.roll-offers button', bs => bs.map(b => b.textContent));
-const choose = (page, words) => page.evaluate(words => [...document.querySelectorAll('.roll-strip button')].find(b => b.textContent === words).click(), words);
+const offered = page => page.$$eval('.roll-offers button span', bs => bs.map(b => b.textContent));
+const choose = (page, words) => page.evaluate(words => [...document.querySelectorAll('.roll-tray button')].find(b => (b.querySelector('span') ?? b).textContent === words).click(), words).then(() => landed(page));
+// The rolls the tray shows as pictures: each die's face, with those that don't
+// count in brackets, the words beside them, and the total.
+const pictured = page => page.$$eval('.tray-line', ls => ls.map(l => ({ dice: [...l.querySelectorAll('.die')].map(d => (d.classList.contains('is-out') ? `(${d.textContent})` : d.textContent)).join(' '), says: [...l.querySelectorAll('.tray-says > span')].map(x => x.textContent), total: l.querySelector('.tray-total').textContent })));
 // What Copy for Roll20 puts on the clipboard.
 const copied = page => page.evaluate(async () => {
   let line = null;
   Object.defineProperty(navigator, 'clipboard', { configurable: true, value: { writeText: async t => { line = t; } } });
-  [...document.querySelectorAll('.roll-strip button')].find(b => b.textContent === 'Copy for Roll20').click();
+  [...document.querySelectorAll('.roll-tray button')].find(b => b.textContent === 'Copy for Roll20').click();
   await Promise.resolve();
   return line;
 });
@@ -67,11 +73,12 @@ describe.each([['phone', PHONE], ['desktop', DESKTOP]])('the builder\'s sheet on
   test('Advantage lasts one roll, and shows both dice', async () => {
     const skill = r.skills[0], b = signed(skill.bonus);
     await choose(page, 'Advantage');
-    expect(await page.$$eval('.roll-way', ws => ws.map(w => w.ariaPressed))).toEqual(['true', 'false']);
+    expect(await page.$$eval('.roll-way', ws => ws.map(w => w.ariaPressed))).toEqual(['false', 'true']);
     await fix(page, [4, 20], [13, 20]);
     await press(page, `Roll ${skill.name}, ${b}`);
     expect(await said(page)).toEqual([`${skill.name} ${13 + skill.bonus} 13 on the die (Advantage: 4 and 13), ${b}.`]);
     expect(await page.$$eval('.roll-way', ws => ws.map(w => w.ariaPressed))).toEqual(['false', 'false']);
+    expect(await pictured(page)).toEqual([{ dice: '(4) 13', says: [skill.name, `13 + ${skill.bonus}, with Advantage`], total: String(13 + skill.bonus) }]);
     expect(await copied(page)).toBe(forRoll20(skill.name, [d20(skill.bonus, 'advantage')]));
   });
 
@@ -80,6 +87,8 @@ describe.each([['phone', PHONE], ['desktop', DESKTOP]])('the builder\'s sheet on
     await press(page, name(sword));
     const roll = toHit(sword, { throwDie: () => face });
     expect((await said(page))[0]).toBe(plain(`${sword.name} ${roll.total} ${roll.text}`));
+    const [{ says, total }] = await pictured(page);
+    expect([says[1], total]).toEqual([{ 20: 'Critical Hit', 19: 'Critical Hit if it lands', 1: 'It misses' }[face] ?? `10 + ${sword.bonus}`, String(face + sword.bonus)]);
     const hands = sword.versatile ? ['one-handed ', 'two-handed '] : [''];
     expect(await offered(page)).toEqual(misses ? [] : hands.map(x => `Roll ${x}${face >= 19 ? 'critical ' : ''}damage`));
     if (!misses) for (const rider of sword.riders) expect((await said(page)).join(' ')).toContain(rider);
@@ -90,33 +99,43 @@ describe.each([['phone', PHONE], ['desktop', DESKTOP]])('the builder\'s sheet on
     await fix(page, [20, 20]);
     await page.evaluate(n => [...document.querySelectorAll('.roll')].find(b => b.getAttribute('aria-label') === n).focus(), name(sword));
     await page.keyboard.press('Enter');
+    await landed(page);
     expect(await page.evaluate(() => document.activeElement.closest('.roll-offers') !== null)).toBe(true);
     await page.keyboard.press('Enter');
+    await landed(page);
+    expect(await page.$eval('.tray-was', p => p.textContent)).toBe(`${sword.name}, ${20 + sword.bonus} to hit. Critical Hit`);
     expect(await page.evaluate(() => document.activeElement.getAttribute('aria-label'))).toBe(name(sword));
     expect(await offered(page)).toEqual([]);
     expect((await said(page)).at(-1)).toContain('from a Critical Hit');
     expect(await copied(page)).toMatch(/critical damage: \[\[\d+d\d+([+-]\d+)?\]\] \w/);
   });
 
-  test('keeps the last five rolls', async () => {
+  test('keeps the last five rolls: the one in the tray, and four along its foot', async () => {
     await free(page);
     for (let i = 0; i < 7; i++) await press(page, `Roll Initiative, ${signed(r.initiative)}`);
-    await page.click('.roll-log summary');
-    expect(await page.$$eval('.roll-log li', ls => ls.map(l => l.textContent.split(' ')[0]))).toEqual(Array(5).fill('Initiative'));
-    await page.click('.roll-log summary');
+    expect(await page.$$eval('.tray-past li', ls => ls.map(l => l.textContent.replace(/^\d+ /, '')))).toEqual(Array(4).fill('Initiative'));
+  });
+
+  test('a skill\'s or an attack\'s whole row is its button, and its number stays marked', async () => {
+    for (const row of ['.sheet-skills li', '.sheet-attacks li']) {
+      const { name, tall } = await page.$eval(row, li => { li.scrollIntoView({ block: 'center' }); li.querySelector('span:not(.roll-unit), strong').click(); return { name: li.querySelector('.roll').ariaLabel, tall: li.offsetHeight }; });
+      await landed(page);
+      expect(await page.$$eval('.is-rolled', bs => bs.map(b => b.ariaLabel))).toEqual([name]);
+      if (size === PHONE) expect(tall).toBeGreaterThanOrEqual(44);
+    }
   });
 
   // In view wherever the sheet is, above a phone's tabs, and never over the
   // number that has the keyboard.
-  test('the strip stays in view, clear of the tabs', async () => {
+  test('the tray stays in view, clear of the tabs', async () => {
     const seen = await page.evaluate(async () => {
       const out = [];
       for (const b of document.querySelectorAll('.sheet .roll')) {
         b.focus();
         await new Promise(requestAnimationFrame);
-        const strip = document.querySelector('.roll-strip').getBoundingClientRect(), at = b.getBoundingClientRect(), tabs = document.querySelector('.euphonia-tabs');
+        const tray = document.querySelector('.roll-tray').getBoundingClientRect(), at = b.getBoundingClientRect(), tabs = document.querySelector('.euphonia-tabs');
         const floor = getComputedStyle(tabs).position === 'fixed' ? tabs.getBoundingClientRect().top : innerHeight;
-        out.push({ name: b.getAttribute('aria-label'), inView: strip.top >= 0 && strip.bottom <= floor + 1, clear: at.bottom <= strip.top + 1, room: Math.min(at.width, at.height) });
+        out.push({ name: b.getAttribute('aria-label'), inView: tray.top >= 0 && tray.bottom <= floor + 1, clear: at.bottom <= tray.top + 1, room: Math.min(at.width, at.height) });
       }
       return out;
     });
@@ -124,19 +143,20 @@ describe.each([['phone', PHONE], ['desktop', DESKTOP]])('the builder\'s sheet on
   });
 
   // At the top of the page a computer's sheet runs past the window's foot, and
-  // its strip with it, though its first numbers can be pressed.
+  // its tray with it, though its first numbers can be pressed.
   test('a number pressed where it stands brings its result into view', async () => {
     await page.evaluate(() => { document.activeElement.blur(); scrollTo(0, 0); document.querySelector('.sheet').scrollTop = 0; });
     if (size === PHONE) await page.evaluate(() => document.querySelector('.sheet .roll').scrollIntoView({ block: 'end' }));
     const at = await page.evaluate(() => { const b = [...document.querySelectorAll('.sheet .roll')].map(b => b.getBoundingClientRect()).find(b => b.top >= 0 && b.bottom <= innerHeight); return [b.x + b.width / 2, b.y + b.height / 2]; });
     await page.mouse.click(...at);
-    const seen = await page.evaluate(() => { const s = document.querySelector('.roll-strip').getBoundingClientRect(); return { top: s.top >= 0, foot: s.bottom <= innerHeight + 1, inner: document.querySelector('.sheet').scrollTop, said: document.querySelector('.roll-result').textContent }; });
+    await landed(page);
+    const seen = await page.evaluate(() => { const s = document.querySelector('.roll-tray').getBoundingClientRect(); return { top: s.top >= 0, foot: s.bottom <= innerHeight + 1, inner: document.querySelector('.sheet').scrollTop, said: document.querySelector('.roll-result').textContent }; });
     expect(seen).toEqual({ top: true, foot: true, inner: 0, said: expect.stringContaining('on the die') });
   });
 
   test('prints none of it', async () => {
     await page.emulateMediaType('print');
-    expect(await page.evaluate(() => [getComputedStyle(document.querySelector('.roll-strip')).display, getComputedStyle(document.querySelector('.roll')).textDecorationLine])).toEqual(['none', 'none']);
+    expect(await page.evaluate(() => [getComputedStyle(document.querySelector('.roll-tray')).display, getComputedStyle(document.querySelector('.roll')).borderTopStyle, document.querySelector('.sheet-attacks .roll').innerText])).toEqual(['none', 'none', name(r.attacks[0]).split(', ').at(-1)]);
     await page.emulateMediaType('screen');
     expect(errors).toEqual([]);
   });
@@ -196,7 +216,7 @@ describe.each([['phone', PHONE], ['desktop', DESKTOP]])('a ready-made character\
     document.body.append(a);
     a.click();
     a.remove();
-  }, file).then(() => page.waitForFunction(() => document.querySelector('.sheet-dialog[open] .roll-strip:not([hidden])')));
+  }, file).then(() => page.waitForFunction(() => document.querySelector('.sheet-dialog[open] .roll-tray:not([hidden])')));
   beforeAll(async () => {
     ({ page, errors, close } = await open('/euphonia/#reading', size));
     await openSheet(FILE);
@@ -220,10 +240,10 @@ describe.each([['phone', PHONE], ['desktop', DESKTOP]])('a ready-made character\
     expect(await axe(page, 'dialog.sheet-dialog')).toEqual([]);
   });
 
-  test('the strip is at its foot, and nothing runs off the side', async () => {
+  test('the tray is at its foot, and nothing runs off the side', async () => {
     const got = await page.evaluate(() => {
-      const sheet = document.querySelector('.sheet-dialog .sheet'), strip = sheet.querySelector('.roll-strip').getBoundingClientRect(), box = sheet.getBoundingClientRect();
-      return { gap: box.bottom - strip.bottom, wide: sheet.scrollWidth - sheet.clientWidth, on: strip.bottom <= innerHeight };
+      const sheet = document.querySelector('.sheet-dialog .sheet'), tray = sheet.querySelector('.roll-tray').getBoundingClientRect(), box = sheet.getBoundingClientRect();
+      return { gap: box.bottom - tray.bottom, wide: sheet.scrollWidth - sheet.clientWidth, on: tray.bottom <= innerHeight };
     });
     expect(got.on).toBe(true);
     expect(got.gap).toBeLessThan(12);
@@ -246,7 +266,7 @@ describe.each([['phone', PHONE], ['desktop', DESKTOP]])('a ready-made character\
         a.click();
         a.remove();
         const dialog = document.querySelector('.sheet-dialog');
-        for (let n = 0; dialog.querySelector('.roll-strip').hidden; n++) {
+        for (let n = 0; dialog.querySelector('.roll-tray').hidden; n++) {
           if (n > 500) throw new Error(`${file} never opened`);
           await new Promise(done => setTimeout(done, 10));
         }
@@ -279,8 +299,91 @@ describe.each([['phone', PHONE], ['desktop', DESKTOP]])('a ready-made character\
 
   test('another sheet starts afresh', async () => {
     await openSheet('hunt_pregen_danae.html');
-    expect(await said(page)).toEqual(['Press a number to roll it.']);
-    expect(await page.$eval('.roll-log', d => d.hidden)).toBe(true);
+    expect(await said(page)).toEqual(['Press any boxed number to roll it.']);
+    expect(await page.$eval('.tray-past', d => d.hidden)).toBe(true);
     expect(errors).toEqual([]);
+  });
+});
+
+describe('the dice in the tray', () => {
+  // Every face the first die shows from the press on.
+  const thrown = async page => {
+    await page.evaluate(() => { window.faces = []; new MutationObserver(() => { const f = document.querySelector('.roll-tray .die-face')?.textContent; if (f) faces.push(f); }).observe(document.querySelector('.tray-shown'), { childList: true, characterData: true, subtree: true }); document.querySelector('.sheet .roll').click(); });
+    await landed(page);
+    return page.evaluate(() => ({ faces: faces.length, running: document.querySelector('.roll-tray').getAnimations({ subtree: true }).length }));
+  };
+  test('turn over nine times and land, and are down at once for a reader who wants no movement', async () => {
+    for (const still of [false, true]) {
+      const { page, close } = await open(link(champion), DESKTOP, still ? { media: [{ name: 'prefers-reduced-motion', value: 'reduce' }] } : {});
+      try {
+        await page.waitForSelector('.sheet:not([hidden]) .roll');
+        const { faces, running } = await thrown(page);
+        expect(faces).toBe(still ? 1 : 10);
+        expect(running > 0).toBe(!still);
+      } finally { await close(); }
+    }
+  });
+
+  // Pressed again before they are down, the first throw is not lost.
+  test('a throw cut short by the next is still kept', async () => {
+    const { page, close } = await open(link(champion), DESKTOP);
+    try {
+      await page.waitForSelector('.sheet:not([hidden]) .roll');
+      await page.evaluate(() => { const [a, b] = document.querySelectorAll('.sheet .roll'); a.click(); b.click(); });
+      await landed(page);
+      expect(await page.$$eval('.tray-past li', ls => ls.length)).toBe(1);
+    } finally { await close(); }
+  });
+
+  // Fireball's eight, and a Critical Hit's fourteen, on the narrowest phone.
+  test.each(themes)('in %s, many fit two rows, more are one and a count, and the tray keeps under half the screen', async theme => {
+    const at = (id, level) => { const { build } = roster.find(p => p.id === id); return { ...build, classes: [{ ...build.classes[0], level }] }; };
+    for (const [build, attack, dice, drawn] of [[at('show_earth_origin', 5), 'Fireball', 8, 8], [at('people_aj_kin_kuch', 17), 'Planar Strike', 14, 1]]) {
+      const { page, close } = await open(link(build), { ...PHONE, width: 360, height: 740 }, { storage: { 'pm-euphonia-theme': theme } });
+      try {
+        await page.waitForSelector('.sheet:not([hidden]) .roll');
+        const a = rules(build).attacks.find(x => x.name === attack);
+        await fix(page, [20, 20]);
+        await press(page, `Roll ${a.name}, ${a.save ? `DC ${a.save.dc} ${a.save.ability} save` : `${signed(a.bonus)} to hit`}`);
+        await page.evaluate(() => document.querySelector('.tray-throw').click());
+        await landed(page);
+        const got = await page.evaluate(() => {
+          const dice = [...document.querySelectorAll('.tray-line .die')], sheet = document.querySelector('.sheet');
+          return { drawn: dice.length, rows: new Set(dice.map(d => Math.round(d.getBoundingClientRect().top))).size, count: document.querySelector('.die-count')?.textContent ?? null, half: document.querySelector('.roll-tray').offsetHeight < innerHeight / 2, wide: Math.max(document.documentElement.scrollWidth - innerWidth, sheet.scrollWidth - sheet.clientWidth) };
+        });
+        expect(got).toEqual({ drawn, rows: expect.any(Number), count: drawn === 1 ? `× ${dice}` : null, half: true, wide: 0 });
+        expect(got.rows).toBeLessThanOrEqual(2);
+      } finally { await close(); }
+    }
+  });
+
+  // What is beside the dice is hidden from a screen reader, which hears the
+  // same in words, so axe doesn't measure it: this does.
+  test.each(themes)('every word on it holds 4.5 to 1 in %s, the faded ones too', async theme => {
+    const { page, close } = await open(link(champion), DESKTOP, { storage: { 'pm-euphonia-theme': theme }, media: [{ name: 'prefers-reduced-motion', value: 'reduce' }] });
+    try {
+      await page.waitForSelector('.sheet:not([hidden]) .roll');
+      const a = rules(champion).attacks.find(x => damageOf(x.damage)?.dice), least = [];
+      for (const faces of [[20, 5], [1, 1], [12, 5]]) {
+        await choose(page, 'Disadvantage');
+        await fix(page, ...faces.map(f => [f, 20]));
+        await press(page, `Roll ${a.name}, ${signed(a.bonus)} to hit`);
+        least.push(...await page.evaluate(() => {
+          const ink = document.createElement('canvas').getContext('2d', { willReadFrequently: true });
+          const light = colour => { ink.clearRect(0, 0, 1, 1); ink.fillStyle = colour; ink.fillRect(0, 0, 1, 1); return [...ink.getImageData(0, 0, 1, 1).data].slice(0, 3).map(v => v / 255).map(v => (v <= 0.04045 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4)).reduce((sum, v, i) => sum + v * [0.2126, 0.7152, 0.0722][i], 0); };
+          const tray = document.querySelector('.roll-tray'), walk = document.createTreeWalker(tray, NodeFilter.SHOW_TEXT), out = [];
+          while (walk.nextNode()) {
+            const el = walk.currentNode.parentElement;
+            if (!walk.currentNode.data.trim() || el.closest('.visually-hidden') || !el.checkVisibility()) continue;
+            const die = el.closest('.die'), button = el.closest('.tray-throw, [aria-pressed=true]'), under = die ? getComputedStyle(die).fill : getComputedStyle(button ?? tray).backgroundColor;
+            const [hi, lo] = [light(getComputedStyle(el).color), light(under)].sort((x, y) => y - x);
+            out.push([walk.currentNode.data, Math.round((hi + 0.05) / (lo + 0.05) * 100) / 100]);
+          }
+          return out;
+        }));
+      }
+      expect(least.length).toBeGreaterThan(20);
+      expect(least.filter(([, ratio]) => ratio < 4.5)).toEqual([]);
+    } finally { await close(); }
   });
 });

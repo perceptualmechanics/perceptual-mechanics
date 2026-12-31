@@ -4867,3 +4867,17 @@ In Chrome and Firefox it holds 60 fps turning, zoomed, with a road held and a re
 ### 7.25.1 — A roll in view
 
 **A number pressed at the top of the builder shows its result.** On a computer the sheet runs past the foot of the window until the page is scrolled, and the strip with it, so a roll at 1280 by 900 landed 131 px out of sight. The page now comes up by what is hidden.
+
+### 7.26.0 — The dice tray
+
+**A roll is a picture now.** The strip at a sheet's foot is a tray in the theme's own wood. The die falls in it, turns over nine times in half a second and lands, with what it was and how it adds up beside it, and the total large at the right. The words a screen reader hears are the ones it heard before, and so are the lines for Roll20.
+- **Each die has its shape,** d4 to d20, drawn with a lit side, a shaded side and its edges. With Advantage both show, the one that doesn't count small and faded. A Critical Hit turns the total gold; a 1 turns the die gray and tips it over. More than ten dice are one die and a count.
+- **Damage is one wide button** with its dice on it. The hit shrinks to a line above what it rolls.
+- **A number that rolls sits in a thin box,** filled while its roll is in the tray. A skill's or an attack's whole row can be pressed, 44 px tall on a phone.
+- **The Rooftop's die and the Reading's are the same die.** The Reading's buttons no longer move 6 px on a phone when a roll lands.
+- **A ready-made sheet's "Weapon attack" box rolls to hit,** on the 32 that have one, with its note beside the result.
+- **Every word on the tray holds 4.5 to 1 in all six themes,** the faded ones too. For a reader who wants no movement the dice are down at once.
+
+**Back from another tab always returns to your place.** The Books page scrolled itself to the top, and the browser gave a place back while the shorter tab still showed, so which won was a race.
+
+**The builder's sheet fits a phone 360 px wide.** Its abilities ran 12 to 38 px off the side in three themes.

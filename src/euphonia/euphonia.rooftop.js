@@ -3,14 +3,13 @@
 // this shows the one the address names (#rooftop, #rooftop-3, #rooftop-next),
 // so a choice is a link and the Back button takes it back, and it rolls the
 // die, does the sum and says what came of it.
+import { TURNS, TURN_MS } from './euphonia.die.js';
 import { fill, inline } from './euphonia.markdown.js';
 import words from './euphonia.rooftop.words.json';
 
 const roll = sides => 1 + Math.floor(Math.random() * sides);
 // A line, or several each on its own, with its {names} filled in.
 const say = (el, line, values = {}) => { el.innerHTML = [line].flat().map(l => inline(fill(l, values))).join('<br>'); };
-// The die turns over this many times, this far apart, before it lands.
-const TURNS = 9, TURN_MS = 55;
 // How long she hangs across the moon once the die has landed, before she does:
 // at least this, and until her leap has brought her there.
 const HANG_MS = 650;
@@ -48,7 +47,7 @@ export function initRooftop(panel) {
   // with nothing to roll for keeps its place in the tab order, so whoever
   // pressed it isn't dropped at the top of the page.
   function dieOf(screen, pressed = () => {}) {
-    const die = screen.querySelector('.roof-die'), face = die.querySelector('span');
+    const die = screen.querySelector('.roof-die'), face = die.querySelector('.die-face');
     let next = null;
     const ready = then => { next = then; die.setAttribute('aria-disabled', String(!then)); if (then) face.textContent = words.die.face; };
     die.onclick = () => {

@@ -583,7 +583,7 @@ mark.map-mention:focus { outline: 1px solid var(--accent); outline-offset: 1px; 
 @media (min-width: 900px) {
   .builder { grid-template-columns: minmax(0, 3fr) minmax(22rem, 2fr); gap: 2rem 3rem; align-items: start; }
   :is(.sheet, .b-rail) { position: sticky; top: 1rem; max-height: calc(100svh - 2rem); overflow-y: auto; scrollbar-width: thin; }
-  .sheet { --strip-rest: calc(-1 * var(--sheet-foot)); }
+  .sheet { --tray-rest: calc(-1 * var(--sheet-foot)); }
 }
 .b-rail { display: none; }
 @media (min-width: 1200px) {
@@ -1028,15 +1028,15 @@ fieldset[data-touched] .b-problem, .b-problem.is-broken { color: var(--signal-te
 /* A twenty-sided die, seen point up; the button keeps its corners, so its
    focus ring isn't cut to the die's shape. */
 .roof-die { flex: none; padding: 0; font: inherit; background: none; border: 0; cursor: pointer; }
-.roof-die span { display: block; width: 5.2rem; height: 5.7rem; line-height: 5.7rem; font-size: 1.9rem; font-weight: 600; font-variant-numeric: tabular-nums; text-align: center; color: var(--ground); background: var(--skip); clip-path: polygon(50% 0, 100% 25%, 100% 75%, 50% 100%, 0 75%, 0 25%); }
-.roof-die:hover span { background: var(--accent-bright); }
+.roof-die .die { --d: 5.2rem; height: 5.7rem; fill: var(--skip); }
+.roof-die:hover .die { fill: var(--accent-bright); }
 .roof-die[aria-disabled=true] { cursor: default; }
-.roof-die[aria-disabled=true] span { color: var(--paper); background: var(--case); }
+.roof-die[aria-disabled=true] .die { color: var(--paper); fill: var(--case); }
 /* A roll at either end of the die shows on it for a moment; the words say it. */
-@keyframes roof-end { 0%, 55% { color: var(--ground); background: var(--end); } }
+@keyframes roof-end { 0%, 55% { color: var(--ground); fill: var(--end); } }
 .roof-die[data-end=Best] { --end: var(--accent-bright); }
 .roof-die[data-end=Worst] { --end: var(--paper); }
-@media (prefers-reduced-motion: no-preference) { .euphonia-top:not(.motion-paused) .roof-die[data-end] span { animation: roof-end 1.4s ease-out; } }
+@media (prefers-reduced-motion: no-preference) { .euphonia-top:not(.motion-paused) .roof-die[data-end] .die { animation: roof-end 1.4s ease-out; } }
 .roof-hp { display: flex; flex-wrap: wrap; gap: 0 1.3rem; color: var(--accent); }
 .roof-said:empty { margin: 0; }
 /* It holds its last choice's margin, so one scrolled to stands off the edge. */
@@ -1250,7 +1250,10 @@ a.b-card-name:focus-visible { outline: none; }
 .r-acts button:disabled { opacity: 0.6; cursor: default; }
 .r-acts small { display: block; font-size: 0.86rem; }
 .r-result { min-height: 5rem; padding-top: 0.65rem; border-top: 1px solid var(--sheet-rule); }
-.r-result p > strong { color: var(--case); font-size: 1.65rem; font-weight: 600; }
+.r-result .tray-line { --on: var(--paper); --says: var(--ink); --bright: var(--sheet-mark); min-height: 0; }
+.r-result .tray-line + p { margin-top: 0.4rem; }
+.r-result .die-row { --d: 3.4rem; }
+.r-result .tray-total { font-size: 2.5rem; color: var(--case); }
 .r-sheet details { padding-top: 0.5rem; border-top: 1px solid var(--sheet-rule); }
 @media (prefers-reduced-motion: no-preference) { .r-stage:not(.is-still) > * { animation: r-in 0.26s ease-out both; } @keyframes r-in { from { opacity: 0; transform: translateY(0.3rem); } } }
 @media (max-width: 900px) { .r-cards, .r-sheet { grid-template-columns: minmax(0, 1fr); } }
@@ -1340,36 +1343,137 @@ a.b-card-name:focus-visible { outline: none; }
 .sheet-credit { margin-top: 1.8rem; border-top: 1px solid var(--frame-edge); padding-top: 0.6rem; color: var(--sheet-muted); font-size: 0.8rem; }
 .sheet-credit p { margin: 0 0 0.3rem; overflow-wrap: anywhere; }
 
-/* A number that rolls (euphonia.roll.ui.js): the sheet's own figures, marked
-   by a dotted line, with a finger's room round them that moves nothing. */
-.roll { font: inherit; font-variant-numeric: tabular-nums; color: inherit; background: none; border: 0; border-radius: 2px; margin: -0.2rem -0.35rem; padding: 0.2rem 0.35rem; min-width: 1.75rem; min-height: 1.5rem; text-align: inherit; text-decoration: underline dotted var(--sheet-mark); text-underline-offset: 0.2em; cursor: pointer; scroll-margin-bottom: 10rem; }
-.roll:hover { background: var(--sheet-rule); }
-.roll:focus-visible { outline: 2px solid var(--case); outline-offset: -4px; }
-.sheet summary { scroll-margin-bottom: 10rem; }
-/* The strip at the sheet's foot: in view as long as the sheet is, above a
-   phone's tabs, and an iPhone's home line where there are none. Where the
-   sheet scrolls by itself it would stop at the sheet's padding, so it is let
-   down through it. */
-.roll-strip { position: sticky; bottom: var(--strip-rest, var(--tab-bar)); z-index: 1; box-sizing: border-box; max-height: 55svh; overflow-y: auto; margin: 1.2rem -1.4rem calc(-1 * var(--sheet-foot)); padding: 0.5rem 1.4rem max(0.6rem, env(safe-area-inset-bottom) - var(--tab-bar)); background: var(--paper); border-top: 2px solid var(--frame-edge); font-size: 0.95rem; }
-.roll-strip[hidden] { display: none; }
-.roll-result p { margin: 0 0 0.25rem; }
-.roll-result strong { color: var(--case); }
-.roll-result p > strong { font-size: 1.5rem; line-height: 1.1; font-weight: 600; }
-.roll-label { font-variant-caps: small-caps; letter-spacing: 0.04em; color: var(--case); }
-.roll-label::after { content: ' ·'; }
-.roll-strip :is(.roll-hint, .roll-note) { color: var(--sheet-muted); font-size: 0.88rem; }
-.roll-offers:not(:empty) { display: flex; flex-wrap: wrap; gap: 0.4rem 0.6rem; margin: 0.35rem 0 0.5rem; }
-.roll-offers > span { display: inline-flex; flex-wrap: wrap; gap: 0.4rem 0.6rem; }
-.roll-foot { display: flex; flex-wrap: wrap; align-items: center; gap: 0.4rem 0.9rem; font-size: 0.88rem; }
-.roll-foot [hidden] { display: none; }
+/* A number that rolls (euphonia.roll.ui.js): the sheet's own figures in a thin
+   box, filled while their roll is the one in the tray. On paper it is a number
+   again. Focus and scrolling stop clear of the tray, as tall as it says it is. */
+.roll { font: inherit; font-variant-numeric: tabular-nums; color: inherit; background: none; border: 0; margin: 0; padding: 0; text-align: inherit; }
+.sheet :is(a, button, summary, .roll-row) { scroll-margin-bottom: calc(var(--tray, 0px) + var(--tab-bar) + 0.5rem); }
+@media screen {
+  .roll { position: relative; min-width: 2.3rem; padding: 0.05rem 0.4rem; text-align: center; border: 1px solid var(--frame-edge); border-radius: 2px; cursor: pointer; }
+  /* A finger's room round it, that moves nothing. */
+  .roll::after { content: ''; position: absolute; inset: -0.3rem -0.4rem; }
+  .roll:hover { background: var(--sheet-rule); }
+  .roll.is-rolled { color: var(--paper); background: var(--case); border-color: var(--case); }
+  .roll:focus-visible { outline: 2px solid var(--case); outline-offset: 2px; }
+  .roll-unit { display: none; }
+  .roll-row { cursor: pointer; }
+  .roll-row:hover { background: var(--sheet-rule); }
+  .sheet tr.roll-row > * { vertical-align: middle; }
+  .sheet-attacks li.roll-row { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-content: center; align-items: center; column-gap: 0.8rem; min-height: 2.75rem; padding: 0.45rem 0.15rem; }
+  .roll-row > .sheet-attack { display: contents; }
+  /* A bonus stands beside the whole row; a save's words, wider, beside its name. */
+  .roll-row > .sheet-sub { grid-column: 1 / -1; margin-left: 0; }
+  .roll-row:has(.roll-unit) > .sheet-sub { grid-column: 1; }
+  .roll-row:has(.roll-unit) .sheet-bonus { grid-area: 1 / 2 / span 3; }
+  .sheet-skills li.roll-row { display: flex; flex-wrap: wrap; align-items: center; gap: 0 0.35rem; min-height: 2.1rem; padding: 0.2rem 2.9rem 0.2rem 0.15rem; border-bottom: 1px solid var(--sheet-rule); position: relative; }
+  .sheet-skills .roll { position: absolute; right: 0.15rem; top: 50%; translate: 0 -50%; font-weight: 400; }
+  @media (max-width: 700px) {
+    .sheet-skills li.roll-row, .sheet tr.roll-row { min-height: 2.75rem; height: 2.75rem; }
+    .sheet-skills li.roll-row { height: auto; }
+    .sheet-abilities :is(th, td) { padding-right: 0.4rem; }
+  }
+  /* The narrowest phones, where the widest of the themes' faces ran off it. */
+  @media (max-width: 380px) { .sheet .sheet-abilities { font-size: 0.8rem; } .sheet-abilities :is(th, td) { padding-right: 0.25rem; } }
+}
+
+/* A die (euphonia.die.js): painted its `fill`, its number and edges its
+   `color`. Each shape's number sits on the face turned to the reader, --n the
+   share of the die it stands, --drop and --left what moves it to that face. */
+.die { position: relative; flex: none; display: block; width: var(--d); height: calc(var(--d) * 1.08); fill: var(--accent); color: var(--ground); }
+.die svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+.die-lit { fill: var(--text); opacity: 0.2; }
+.die-shaded { fill: var(--ground); opacity: 0.17; }
+.die-edges { fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linejoin: round; opacity: 0.45; }
+.die-face { position: absolute; inset: 0; display: grid; place-items: center; box-sizing: border-box; padding: var(--drop, 0) var(--left, 0) 0 0; font-size: calc(var(--d) * var(--n)); line-height: 1; font-weight: 700; font-variant-numeric: lining-nums tabular-nums; }
+.die[data-sides="4"] { --n: 0.34; --drop: 30%; --left: 16%; }
+.die[data-sides="6"] { --n: 0.46; }
+.die[data-sides="8"] { --n: 0.34; }
+.die[data-sides="10"] { --n: 0.32; --drop: 2%; }
+.die[data-sides="12"] { --n: 0.34; --drop: 4%; }
+.die[data-sides="20"] { --n: 0.31; --drop: 14%; }
+
+/* One roll: its dice, what it was, what it comes to. --on is what it lies on,
+   --says its words; the quieter of those keep 4.5 to 1 in every theme. */
+.tray-line { --quiet: color-mix(in srgb, var(--says) 85%, var(--on)); display: flex; align-items: center; gap: 0.8rem; min-height: 4.4rem; color: var(--says); }
+.die-row { --d: 2.9rem; flex: none; display: flex; flex-wrap: wrap; align-items: center; gap: 0.35rem; }
+.die-row:has([data-sides="20"]) { --d: 3.9rem; }
+.die-row[data-dice=few] { --d: 2.4rem; }
+.die-row[data-dice=several] { --d: 2rem; flex: 0 1 auto; max-width: 11.4rem; }
+.die-count { margin-left: 0.2rem; font-size: 1.2rem; font-variant-numeric: lining-nums; }
+/* Of two, the one that doesn't count. */
+.die.is-out { fill: color-mix(in srgb, var(--accent) 66%, var(--on)); scale: 0.8; }
+.tray-says { flex: 1; min-width: 0; line-height: 1.3; }
+.tray-says > span { display: block; }
+.is-tumbling > .tray-total, .is-tumbling > .tray-says > :not(.tray-what) { color: transparent; }
+.tray-what { font-variant-caps: small-caps; letter-spacing: 0.05em; font-size: 1.05rem; }
+.tray-how { color: var(--quiet); font-size: 0.93rem; font-variant-numeric: lining-nums; }
+.tray-verdict { font-size: 1.1rem; font-weight: 600; }
+.tray-total { flex: none; font-size: 3.1rem; line-height: 1; font-weight: 600; font-variant-numeric: lining-nums tabular-nums; }
+.is-dc > .tray-total { font-size: 2.2rem; }
+.is-critical :is(.tray-total, .tray-verdict) { color: var(--bright); }
+.is-miss > .tray-total { color: var(--quiet); }
+.is-miss .die:not(.is-out) { fill: color-mix(in srgb, var(--says) 70%, var(--on)); rotate: 9deg; translate: 0 2px; }
+
+/* The tray at the sheet's foot, the case's own wood: in view as long as the
+   sheet is, above a phone's tabs, and an iPhone's home line where there are
+   none. Where the sheet scrolls by itself it would stop at the sheet's padding,
+   so it is let down through it. */
+.roll-tray { --on: var(--case); --says: var(--paper); --bright: var(--accent-bright); --quiet: color-mix(in srgb, var(--says) 85%, var(--on)); position: sticky; bottom: var(--tray-rest, var(--tab-bar)); z-index: 1; box-sizing: border-box; max-height: 49svh; overflow-y: auto; scrollbar-width: thin; scrollbar-color: var(--frame) var(--case); margin: 1.2rem -1.4rem calc(-1 * var(--sheet-foot)); padding: 0.6rem 1.4rem max(0.6rem, env(safe-area-inset-bottom) - var(--tab-bar)); color: var(--paper); background: var(--case); border-top: 1px solid var(--case-edge); box-shadow: inset 0 1px 0 var(--frame), inset 0 14px 18px -12px var(--case-edge); font-size: 0.95rem; }
+.roll-tray[hidden], .roll-tray [hidden] { display: none; }
+.roll-tray :is(p, ul) { margin: 0; }
+.roll-tray :focus-visible { outline: 2px solid var(--paper); outline-offset: 2px; }
+.is-idle > .tray-says > .tray-how { color: var(--paper); font-size: 1rem; }
+/* It reaches the tray's own edges, so a die that comes in from outside it isn't
+   cut off, and is sealed while it holds its height (thrower). */
+.tray-shown { box-sizing: border-box; margin: -0.6rem -1.4rem 0; padding: 0.6rem 1.4rem 0; }
+.tray-shown[style*=height] { contain: strict; }
+/* Several beams share the room of one. */
+.tray-shown:has(.tray-line + .tray-line) :is(.tray-line, .die-row) { --d: 2.6rem; min-height: 3rem; }
+.tray-shown:has(.tray-line + .tray-line) .tray-total { font-size: 2.1rem; }
+.tray-shown:has(.tray-line + .tray-line) :is(.tray-verdict, .tray-how) { display: inline; margin-right: 0.5rem; }
+.tray-line + :is(.tray-line, .tray-was) { border-top: 1px solid color-mix(in srgb, var(--frame) 55%, transparent); }
+.tray-was { padding: 0.1rem 0 0.3rem; color: var(--quiet); font-size: 0.93rem; border-bottom: 1px solid color-mix(in srgb, var(--frame) 55%, transparent); }
+.roll-offers:not(:empty) { display: grid; gap: 0.45rem; margin: 0.35rem 0 0.45rem; }
+.roll-offer { display: flex; flex-wrap: wrap; gap: 0.45rem; }
+.tray-throw { flex: 1 1 14rem; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0 1rem; min-height: 3rem; padding: 0.35rem 0.9rem; font: inherit; font-size: 1.02rem; font-weight: 600; text-align: left; color: var(--ground); background: var(--accent); border: 0; border-radius: 2px; cursor: pointer; }
+.tray-throw:hover { background: var(--accent-bright); }
+.tray-throw small { font-size: 0.95rem; font-weight: 400; font-variant-numeric: lining-nums; }
+.tray-notes { color: var(--quiet); font-size: 0.9rem; }
+.tray-notes > p { margin: 0.15rem 0; }
+.roll-foot { display: flex; flex-wrap: wrap; align-items: center; gap: 0.4rem 0.9rem; margin-top: 0.4rem; font-size: 0.93rem; }
 .roll-ways { display: inline-flex; }
-.roll-way { font: inherit; color: var(--ink); background: none; border: 1px solid var(--frame-edge); padding: 0.25rem 0.6rem; cursor: pointer; }
-.roll-way + .roll-way { border-left: 0; }
-.roll-way[aria-pressed=true] { color: var(--paper); background: var(--case); }
-.roll-way:focus-visible { outline: 2px solid var(--case); outline-offset: 1px; }
-.sheet .roll-log { border: 0; padding: 0.2rem 0 0; font-size: 0.88rem; }
-.roll-log[hidden] { display: none; }
-.roll-log ol { margin: 0.2rem 0 0; padding-left: 1.4rem; }
+.roll-way { min-height: 2.3rem; padding: 0.2rem 0.75rem; font: inherit; color: var(--quiet); background: none; border: 1px solid var(--frame); cursor: pointer; }
+.roll-way + .roll-way { margin-left: -1px; }
+.roll-way:hover { color: var(--paper); }
+.roll-way[aria-pressed=true] { color: var(--case); background: var(--paper); border-color: var(--paper); }
+.roll-way:focus-visible { position: relative; }
+.tray-status { flex-basis: 100%; color: var(--quiet); overflow-wrap: anywhere; }
+.tray-status:empty { position: absolute; }
+.tray-copy { margin-left: auto; min-height: 2.3rem; padding: 0; font: inherit; color: var(--paper); background: none; border: 0; text-decoration: underline; text-underline-offset: 0.15em; cursor: pointer; }
+.roll-tray .tray-past { contain: strict; box-sizing: border-box; height: 1.85rem; line-height: 1.5rem; list-style: none; margin-top: 0.5rem; padding: 0.3rem 0 0; overflow: hidden; white-space: nowrap; color: var(--quiet); font-size: 0.9rem; border-top: 1px solid color-mix(in srgb, var(--frame) 55%, transparent); }
+.tray-past li { display: inline; margin: 0 1.1rem 0 0; }
+.tray-past b { font-variant-numeric: lining-nums; color: var(--paper); }
+@media (max-width: 420px) {
+  .die-row:has([data-sides="20"]) { --d: 3.4rem; }
+  .die-row:has([data-sides="20"] + .die) { --d: 3rem; gap: 0.1rem; }
+  .tray-line:has([data-dice=several]) { flex-wrap: wrap; row-gap: 0.1rem; }
+  .die-row[data-dice=several] { --d: 1.9rem; gap: 0.3rem; flex-basis: 100%; max-width: none; }
+  .roll-foot { column-gap: 0.5rem; }
+  .roll-way { padding-inline: 0.55rem; }
+  .tray-line { gap: 0.6rem; }
+  .tray-total { font-size: 2.7rem; }
+}
+
+/* The dice fall, turn over and land; the script sets neither class for a
+   reader who wants no movement. */
+@keyframes die-tumble { 0% { transform: translate(-18px, -10px) rotate(-150deg) scale(0.8); } 60% { transform: translate(3px, 2px) rotate(14deg) scale(1.06); } }
+@keyframes total-land { 0% { transform: scale(0.5); opacity: 0; } 65% { transform: scale(1.14); } }
+@keyframes die-slump { 0% { rotate: 0deg; translate: 0 0; } 35% { rotate: 16deg; translate: 0 3px; } }
+@keyframes tray-shine { 0% { box-shadow: 0 0 0 0 var(--accent); } 30% { box-shadow: 0 0 0 3px var(--accent); } 100% { box-shadow: 0 0 0 14px transparent; } }
+.is-tumbling .die { animation: die-tumble 0.52s cubic-bezier(0.3, 0.7, 0.4, 1); }
+.is-landed > .tray-total { animation: total-land 0.28s ease-out; }
+.is-landed.is-miss .die:not(.is-out) { animation: die-slump 0.4s ease-out; }
+.roll-tray:has(.is-landed.is-critical) { animation: tray-shine 0.9s ease-out; }
 
 /* A person's character sheet (euphonia.sheet.js), over the page in the
    builder's sheet: the book's sheet generator writes its structure (a header
@@ -1377,7 +1481,7 @@ a.b-card-name:focus-visible { outline: none; }
    these class names, and the site dresses them from its own themes. */
 .sheet-dialog { width: min(64rem, calc(100% - 2rem)); max-width: none; max-height: calc(100svh - 2rem); padding: 0; border: 0; background: transparent; overflow: visible; }
 .sheet-dialog::backdrop { background: var(--veil); }
-.sheet-person { --strip-rest: calc(-1 * var(--sheet-foot)); max-height: calc(100svh - 2rem); overflow-y: auto; scrollbar-width: thin; }
+.sheet-person { --tray-rest: calc(-1 * var(--sheet-foot)); max-height: calc(100svh - 2rem); overflow-y: auto; scrollbar-width: thin; }
 .sheet-dialog-bar { position: sticky; top: -1.2rem; display: flex; justify-content: flex-end; align-items: center; gap: 1.2rem; margin: -0.4rem 0 0; padding: 0.4rem 0; background: var(--paper); z-index: 1; }
 .sheet-person h2:focus { outline: none; }
 .sheet-person header .sub { color: var(--sheet-muted); font-style: italic; margin: 0 0 0.5rem; }
@@ -1422,8 +1526,7 @@ a.b-card-name:focus-visible { outline: none; }
   .map-stage, .euphonia-top { height: auto; min-height: 0; }
   .euphonia-top { display: block; }
   .euphonia-tabs { display: none; }
-  .roll-strip { display: none; }
-  .roll { text-decoration: none; min-width: 0; min-height: 0; margin: 0; padding: 0; }
+  .roll-tray { display: none; }
   /* With the builder open, the sheet is the page: its details open, its
      ink dark. */
   [data-tab=builder] .skip-link, [data-tab=builder] header.masthead, [data-tab=builder] .builder-form,

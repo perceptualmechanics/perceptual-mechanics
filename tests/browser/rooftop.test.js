@@ -392,7 +392,7 @@ describe.each([['phone', PHONE], ['desktop', DESKTOP]])('the rooftop on a %s', (
         await at(page, 'rooftop-1');
         await page.waitForSelector('.roof-you');
         // Every face the die shows from the press on.
-        await page.evaluate(sel => { const face = document.querySelector(`${sel} .roof-die span`); window.faces = []; new MutationObserver(() => faces.push(face.textContent)).observe(face, { childList: true, characterData: true, subtree: true }); }, HERE);
+        await page.evaluate(sel => { const face = document.querySelector(`${sel} .die-face`); window.faces = []; new MutationObserver(() => faces.push(face.textContent)).observe(face, { childList: true, characterData: true, subtree: true }); }, HERE);
         await press(page);
         await page.waitForSelector(`${HERE} .roof-choice`);
         expect(await page.evaluate(() => faces.length)).toBe(still ? 1 : 10);

@@ -10,6 +10,7 @@
 // reader got there, that is in the address too (#rooftop-3-ambush), so Back, a
 // reload and a shared link all find the same scene.
 import { readFileSync } from 'node:fs';
+import { dieHtml } from '../src/euphonia/euphonia.die.js';
 import { fill, inline, blocks } from '../src/euphonia/euphonia.markdown.js';
 
 const file = name => readFileSync(new URL(`../src/euphonia/${name}`, import.meta.url), 'utf8');
@@ -123,7 +124,7 @@ function stories(r, rules) {
 const paragraphs = list => blocks(list.join('\n\n'));
 const choices = (list = {}) => Object.entries(list).map(([to, says]) => `<a class="roof-choice" href="#${to}">${inline(says)}</a>`).join('\n');
 const turn = (name, says, list) => `<template data-on="${name}">${says ? `<p>${inline(says)}</p>` : ''}${choices(list)}</template>`;
-const die = (words, rule, live) => `<div class="roof-roll"><button type="button" class="roof-die" aria-label="${words.die.label}"><span aria-hidden="true">${words.die.face}</span></button>
+const die = (words, rule, live) => `<div class="roof-roll"><button type="button" class="roof-die" aria-label="${words.die.label}"><span aria-hidden="true">${dieHtml(20, words.die.face)}</span></button>
 <p class="roof-rule"${live ? ' aria-live="polite"' : ''}>${rule}</p></div>`;
 
 // A roll is told in its own line, which a screen reader hears as it lands;

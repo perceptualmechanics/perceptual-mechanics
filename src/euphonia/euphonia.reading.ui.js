@@ -9,6 +9,7 @@ import { openSaves } from './euphonia.saves.js';
 import { saw } from './euphonia.seer.js';
 import { inline } from './euphonia.markdown.js';
 import { check, signed, toHit } from './euphonia.roll.js';
+import { d20Picture, thrower } from './euphonia.roll.ui.js';
 import { checkReading, steps, asked, draw as drawDilemmas, ranked, pages, why, deeds, pictureFor, goesBy, borrowed, fnv1a, usesOf, paceOf, freshPlay, act, tonight } from './euphonia.reading.js';
 import { ownCharacter, ownChoice } from './euphonia.own.js';
 import { KEPT } from './euphonia.door.js';
@@ -181,10 +182,13 @@ export async function initReading(panel, file) {
     // At this level only a 19 joins the 20, and only for a Champion.
     const widened = n.attack.criticalFrom < 20, lessons = { ...d.teach, attack: `${d.teach.attack}${widened ? ` A ${n.attack.criticalFrom} is a Critical Hit too, if it hits.` : ''}` };
     // A result, with the book's line about it the first time it comes up.
-    const tell = (text, lesson, strong) => { result.replaceChildren(...[h('p', {}, strong ? h('strong', {}, strong) : null, strong ? ' ' : null, h('span', { html: inline(text) })), lesson && !taught.has(lesson) ? md('p', { class: 'r-from' }, lessons[lesson]) : null].filter(Boolean)); if (lesson) taught.add(lesson); };
+    const dice = thrower(result);
+    const tell = (text, lesson, roll) => { dice.drop(); dice.release(); result.replaceChildren(...[h('p', { class: roll ? 'visually-hidden' : null }, roll ? [h('strong', {}, String(roll.total)), ' '] : null, h('span', { html: inline(text) })), roll?.picture.el, lesson && !taught.has(lesson) ? md('p', { class: 'r-from' }, lessons[lesson]) : null].filter(Boolean)); if (lesson) taught.add(lesson); };
     const { bonus, damage, criticalFrom } = n.attack;
-    const attack = () => { const r = toHit({ bonus, damage, criticalFrom }); tell(r.text, 'attack', String(r.total)); };
-    const attempt = t => { const r = check(t.bonus); tell(r.text, 'try', String(r.total)); };
+    // A roll falls as it does on the builder's sheet, and is told as it lands.
+    const cast = (what, r, lesson) => { dice.drop(); const picture = d20Picture(what, r, { comes: r.comes }); result.replaceChildren(picture.el); dice.toss([picture], () => tell(r.text, lesson, { total: r.total, picture })); };
+    const attack = () => cast(`${n.attack.name} to hit`, toHit({ bonus, damage, criticalFrom }), 'attack');
+    const attempt = t => cast(t.ability, check(t.bonus), 'try');
     const sent = h('span', { role: 'status' });
     const small = (text, onclick, name) => h('button', { type: 'button', class: 'b-button', 'aria-label': name, onclick }, text);
     stage.replaceChildren(h('article', { class: 'r-sheet' }, h('div', { class: 'r-side' },

@@ -29,10 +29,10 @@ export function thrown(formula, throwDie = die) {
   const m = formula.match(/^(\d+)(?:d(\d+)(k[hl]1)?)?([+-]\d+)?$/);
   if (!m) throw new Error(`"${formula}" isn't a roll`);
   const plus = Number(m[4] ?? 0);
-  if (!m[2]) return { formula, dice: [], counted: [], plus, total: Number(m[1]) + plus };
+  if (!m[2]) return { formula, sides: null, dice: [], counted: [], plus, total: Number(m[1]) + plus };
   const dice = Array.from({ length: Number(m[1]) }, () => throwDie(Number(m[2])));
   const counted = m[3] ? [Math[m[3] === 'kh1' ? 'max' : 'min'](...dice)] : dice;
-  return { formula, dice, counted, plus, total: counted.reduce((n, x) => n + x, plus) };
+  return { formula, sides: Number(m[2]), dice, counted, plus, total: counted.reduce((n, x) => n + x, plus) };
 }
 
 // A d20 and what is added to it, thrown, and in words: "13 on the die, +5", or
@@ -51,14 +51,14 @@ export function toHit({ bonus, damage, versatile = null, criticalFrom }, options
     : r.natural === 20 ? (deals ? `**Critical Hit:** ${deals}.` : '**Critical Hit.**')
       : isCritical ? `**Critical Hit** if it lands${deals ? `: ${deals}` : ''}.`
         : deals ? `${deals} if it lands.` : '';
-  return { ...r, misses, critical: isCritical, text: `to hit: ${r.text} ${comes}`.trimEnd() };
+  return { ...r, misses, critical: isCritical, comes, text: `to hit: ${r.text} ${comes}`.trimEnd() };
 }
 // Damage thrown, doubled for a Critical Hit, and in words: "Piercing damage: 4
 // on the die, +3." It can come to nothing, never to less.
 export function harm(damage, { critical: isCritical = false, throwDie } = {}) {
   const { formula, kind, dice } = damageOf(isCritical ? critical(damage) : damage), r = thrown(formula, throwDie);
-  const what = `${kind.startsWith('of ') ? `damage ${kind}` : kind.replace(/^[^,]+/, '$& damage')}${isCritical ? ' from a Critical Hit' : ''}`;
-  return { ...r, kind, total: Math.max(0, r.total), text: dice ? `${what}: ${listed(r.dice)} on the ${r.dice.length > 1 ? 'dice' : 'die'}${r.plus ? `, ${signed(r.plus)}` : ''}.` : `${what}.` };
+  const what = kind.startsWith('of ') ? `damage ${kind}` : kind.replace(/^[^,]+/, '$& damage'), told = `${what}${isCritical ? ' from a Critical Hit' : ''}`;
+  return { ...r, kind, what, critical: isCritical, total: Math.max(0, r.total), text: dice ? `${told}: ${listed(r.dice)} on the ${r.dice.length > 1 ? 'dice' : 'die'}${r.plus ? `, ${signed(r.plus)}` : ''}.` : `${told}.` };
 }
 
 // The line Roll20's chat box rolls: "Stealth: [[1d20+5]]".

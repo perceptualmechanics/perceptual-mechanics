@@ -23,11 +23,11 @@ async function read(file, gap) {
     await new Promise(done => setTimeout(done, 10));
   }
   await document.fonts.ready;
-  // Where a cell's words are, and not its box, nor the room round a number
-  // that rolls.
+  // Where a cell's words are, and not the cell's own box; a number that rolls
+  // is the box it is drawn in.
   const words = cell => {
     const r = document.createRange(), texts = document.createTreeWalker(cell, NodeFilter.SHOW_TEXT), boxes = [];
-    while (texts.nextNode()) { r.selectNodeContents(texts.currentNode); boxes.push(...r.getClientRects()); }
+    while (texts.nextNode()) { r.selectNodeContents(texts.currentNode); boxes.push(...(texts.currentNode.parentElement.closest('.roll') ?? r).getClientRects()); }
     return { left: Math.min(...boxes.map(b => b.left)), right: Math.max(...boxes.map(b => b.right)) };
   };
   const wrong = [], sheet = dialog.querySelector('.sheet-person');

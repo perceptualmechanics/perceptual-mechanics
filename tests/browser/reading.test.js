@@ -21,11 +21,12 @@ const ANSWERS = reading.symbols.length + asked(reading) + 1;
 
 // What the Attack button says when the die shows n: the roll, and any line of
 // help under it.
-const attackOn = (page, n) => page.evaluate(n => {
+const attackOn = (page, n) => page.evaluate(async n => {
   const { random } = Math;
   Math.random = () => (n - 0.5) / 20;
   document.querySelector('.r-acts button').click();
   Math.random = random;
+  while (document.querySelector('.r-result .is-tumbling')) await new Promise(requestAnimationFrame);
   return [...document.querySelectorAll('.r-result p')].map(p => p.textContent);
 }, n);
 const toHit = (n, { bonus }) => `${n + bonus} to hit: ${n} on the die, ${bonus < 0 ? '−' : '+'}${Math.abs(bonus)}.`;

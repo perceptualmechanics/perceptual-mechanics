@@ -1,79 +1,206 @@
 // The dice on a sheet (the builder's, and a ready-made character's opened over
-// the page): numbers that are buttons, and a strip at the sheet's foot that
-// says what came up, offers an attack's damage, and keeps the last few rolls.
-// What a roll comes to and how it reads is euphonia.roll.js's.
+// the page): numbers that are buttons, and a tray at the sheet's foot where the
+// dice fall. It shows what came up, offers an attack's damage, and keeps the
+// last few rolls. What a roll comes to and how it reads is euphonia.roll.js's;
+// the dice's shapes are euphonia.die.js's.
+import { prefersReducedMotion } from '../utils/sceneKit.js';
 import { h } from './euphonia.dom.js';
 import { inline } from './euphonia.markdown.js';
-import { check, damageOf, forRoll20, harm, toHit } from './euphonia.roll.js';
+import { TURNS, TURN_MS, dieHtml } from './euphonia.die.js';
+import { check, critical as twice, damageOf, forRoll20, harm, toHit } from './euphonia.roll.js';
 
+// The rolls kept: the one in the tray, and those before it along its foot.
 const KEPT = 5;
+// As many dice as two rows hold on a phone; more are one die and their count.
+const DRAWN = 10;
+const still = () => prefersReducedMotion() || Boolean(document.querySelector('.euphonia-top.motion-paused'));
+const hidden = { 'aria-hidden': 'true' };
 
 // A number on the sheet that rolls: `name` is what a screen reader calls it,
 // and has the words on the button in it.
 export const rollable = (words, name, onpress) => h('button', { type: 'button', class: 'roll', 'aria-label': name, onclick: e => onpress(e.currentTarget) }, words);
+// A row whose number rolls is pressed anywhere, but for what else it holds to
+// press, and a drag across it that picks out its words.
+export function wholeRow(row) {
+  const button = row.querySelector('.roll');
+  if (!button) return row;
+  row.classList.add('roll-row');
+  row.addEventListener('click', e => { if (!e.target.closest('a, button, summary, details') && getSelection().isCollapsed) button.click(); });
+  return row;
+}
 
-export function rollStrip() {
+// One roll as a picture: its dice, what it was and how it adds up, and what it
+// comes to. `counts` is the one of two d20s that does. Its words are all there
+// from the start, kept back by the styles until the dice land. A screen reader
+// is told the same in a sentence, so the picture is hidden from it.
+const added = plus => (plus ? ` ${plus < 0 ? '−' : '+'} ${Math.abs(plus)}` : '');
+export function rollPicture({ what, verdict = null, how, comes = null, sides, dice, counts = null, total, state = null }) {
+  const many = dice.length > DRAWN, drawn = many ? [''] : dice;
+  const box = h('div', { class: 'die-row', 'data-dice': many ? 'many' : dice.length > 4 ? 'several' : dice.length > 2 ? 'few' : null, html: drawn.map(() => dieHtml(sides)).join('') }, many ? h('span', { class: 'die-count' }, `× ${dice.length}`) : null);
+  const says = h('div', { class: 'tray-says' }, what && h('span', { class: 'tray-what' }, what), verdict && h('span', { class: 'tray-verdict' }, verdict), h('span', { class: 'tray-how' }, how), comes && h('span', { class: 'tray-how', html: inline(comes) }));
+  const el = h('div', { class: 'tray-line', ...hidden }, box, says, h('div', { class: 'tray-total' }, String(total))), faces = [...box.querySelectorAll('.die-face')];
+  return {
+    el,
+    turn() { if (!many) for (const f of faces) f.textContent = 1 + Math.floor(Math.random() * sides); },
+    land() {
+      faces.forEach((f, i) => { f.textContent = drawn[i]; f.parentElement.classList.toggle('is-out', counts !== null && i !== counts); });
+      if (state) el.classList.add(`is-${state}`);
+    },
+  };
+}
+// A d20's picture. `comes` is what it leads to, where nothing else will say so.
+export const d20Picture = (what, r, { way = null, comes = null } = {}) => rollPicture({
+  what, sides: 20, dice: r.dice, counts: way ? r.dice.indexOf(r.natural) : null, total: r.total, comes,
+  verdict: comes ? null : r.misses ? 'It misses' : r.critical ? `Critical Hit${r.natural === 20 ? '' : ' if it lands'}` : null, state: r.misses ? 'miss' : r.critical ? 'critical' : null,
+  how: `${r.natural} ${r.plus < 0 ? '−' : '+'} ${Math.abs(r.plus)}${way ? `, with ${way === 'advantage' ? 'Advantage' : 'Disadvantage'}` : ''}`,
+});
+
+// Dice thrown into `el`: they tumble, their faces turning, and then `landed`
+// says what they came to. A throw before the last has landed lands it first, so
+// none is lost. For a reader who wants no movement they are down at once.
+// From the throw on, `el` holds the height it was laid out at, and the styles
+// seal it off: Safari drops a frame whenever the page is laid out or a movement
+// starts in it, and did three times a throw. A new width, or the next press,
+// lets it go. `around` is all that moves as they land.
+export function thrower(el, around = el) {
+  let timer = 0, falling = null;
+  const release = () => { el.style.height = ''; removeEventListener('resize', release); };
+  const drop = () => { clearTimeout(timer); const down = falling; falling = null; down?.(); };
+  return {
+    drop,
+    release,
+    forget() { clearTimeout(timer); falling = null; release(); },
+    toss(pictures, landed) {
+      const moves = !still();
+      const mark = (name, on) => { for (const p of pictures) p.el.classList.toggle(name, on); };
+      mark('is-tumbling', moves);
+      release();
+      if (moves) {
+        el.style.height = `${el.getBoundingClientRect().height}px`;
+        addEventListener('resize', release);
+      }
+      falling = () => {
+        mark('is-tumbling', false);
+        for (const p of pictures) p.land();
+        landed();
+        if (!moves) return;
+        // Off again once it has played: a sheet drawn afresh would replay it.
+        mark('is-landed', true);
+        Promise.allSettled(around.getAnimations({ subtree: true }).map(a => a.finished)).then(() => mark('is-landed', false));
+      };
+      if (!moves) { drop(); return; }
+      let turns = TURNS;
+      const turn = () => {
+        if (!turns--) { drop(); return; }
+        for (const p of pictures) p.turn();
+        timer = setTimeout(turn, TURN_MS);
+      };
+      turn();
+    },
+  };
+}
+
+export function rollTray() {
   // `way` is the next d20's, "advantage" or "disadvantage"; `from` the number
   // last pressed, which takes the keyboard back; `line` what Copy copies.
   let way = null, from = null, line = '', log = [];
-  const hint = () => h('p', { class: 'roll-hint' }, 'Press a number to roll it.');
-  const result = h('div', { class: 'roll-result', 'aria-live': 'polite' }, hint());
-  const offers = h('div', { class: 'roll-offers' });
-  const toggles = ['Advantage', 'Disadvantage'].map(name => h('button', { type: 'button', class: 'roll-way', 'aria-pressed': 'false', onclick: () => setWay(way === name.toLowerCase() ? null : name.toLowerCase()) }, name));
-  const status = h('span', { role: 'status' });
-  const copy = h('button', { type: 'button', class: 'b-link', hidden: true, onclick: async () => {
+  const HINT = 'Press any boxed number to roll it.';
+  // What is read out, in full, as each roll lands; the rest is its picture.
+  const result = h('div', { class: 'roll-result visually-hidden', 'aria-live': 'polite' }), shown = h('div', { class: 'tray-shown' });
+  const offers = h('div', { class: 'roll-offers' }), notes = h('div', { class: 'tray-notes', ...hidden });
+  const toggles = ['Disadvantage', 'Advantage'].map(name => h('button', { type: 'button', class: 'roll-way', 'aria-pressed': 'false', onclick: () => setWay(way === name.toLowerCase() ? null : name.toLowerCase()) }, name));
+  const status = h('span', { class: 'tray-status', role: 'status' });
+  const copy = h('button', { type: 'button', class: 'tray-copy', hidden: true, onclick: async () => {
     try { await navigator.clipboard.writeText(line); status.textContent = 'Copied.'; } catch { status.textContent = `Copy this line: ${line}`; }
   } }, 'Copy for Roll20');
-  const last = h('ol'), kept = h('details', { class: 'roll-log', hidden: true }, h('summary', {}, 'Last rolls'), last);
-  const el = h('div', { class: 'roll-strip', role: 'group', 'aria-label': 'Dice' }, result, offers,
-    h('div', { class: 'roll-foot' }, h('span', { class: 'roll-ways', role: 'group', 'aria-label': 'The next d20' }, toggles), copy, status), kept);
+  const past = h('ul', { class: 'tray-past', 'aria-label': 'Last rolls', hidden: true });
+  const el = h('div', { class: 'roll-tray', role: 'group', 'aria-label': 'Dice' }, result, shown, offers, notes,
+    h('div', { class: 'roll-foot' }, h('span', { class: 'roll-ways', role: 'group', 'aria-label': 'The next d20' }, toggles), copy, status), past);
+  const { toss, drop, release, forget } = thrower(shown, el);
+  // The sheet knows how tall its tray stands, so what is scrolled to or focused
+  // stops clear of it (euphonia.css). It is told only of a change: each telling
+  // restyles the whole sheet.
+  let tall = '';
+  const measure = () => { const now = `${el.offsetHeight}px`; if (now !== tall && el.parentElement) el.parentElement.style.setProperty('--tray', tall = now); };
+  new ResizeObserver(measure).observe(el);
 
   function setWay(to) {
     way = to;
     for (const t of toggles) t.setAttribute('aria-pressed', String(t.textContent.toLowerCase() === way));
   }
   const said = (label, total, text) => h('p', {}, h('span', { class: 'roll-label' }, label), ' ', total === null ? null : [h('strong', {}, String(total)), ' '], h('span', { html: inline(text) }));
-  const note = text => h('p', { class: 'roll-note', html: inline(text) });
   // What the sheet knows may add to an attack, for the player to judge.
-  const reminders = riders => (riders?.length ? note(`Not added: ${riders.join('; ')}.`) : null);
-  // At the top of the page a computer's sheet runs past the window's foot, its
-  // strip with it, so the page comes up by what is hidden.
-  const show = (...nodes) => {
-    result.replaceChildren(...nodes.filter(Boolean));
-    scrollBy(0, Math.max(0, el.getBoundingClientRect().bottom - innerHeight));
-  };
+  const reminders = riders => (riders?.length ? `Not added: ${riders.join('; ')}.` : null);
   const setLine = to => { line = to; copy.hidden = false; status.textContent = ''; };
-  function keep(...lines) {
-    log = [lines.map(p => p.textContent).join(' '), ...log].slice(0, KEPT);
-    last.replaceChildren(...log.map(text => h('li', {}, text)));
-    kept.hidden = false;
+  function rest() {
+    const idle = rollPicture({ what: null, how: HINT, sides: 20, dice: [''], total: '' });
+    idle.land();
+    idle.el.classList.add('is-idle');
+    shown.replaceChildren(idle.el);
+    result.replaceChildren(h('p', {}, HINT));
   }
+  rest();
+  // The number pressed, marked while its roll is in the tray.
+  function press(button) {
+    drop();
+    release();
+    from?.classList.remove('is-rolled');
+    from = button;
+    from.classList.add('is-rolled');
+    offers.replaceChildren(); notes.replaceChildren();
+  }
+  // At the top of the page a computer's sheet runs past the window's foot, its
+  // tray with it, so the page comes up by what is hidden; then the number
+  // pressed comes clear of a tray that has grown.
+  function inView() {
+    scrollBy(0, Math.max(0, el.getBoundingClientRect().bottom - innerHeight));
+    if (!from?.isConnected) return;
+    measure();
+    (from.closest('.roll-row') ?? from).scrollIntoView({ block: 'nearest' });
+  }
+  function keep(totals, label) {
+    log = [{ totals, label }, ...log].slice(0, KEPT);
+    const before = log.slice(1);
+    past.replaceChildren(...before.map(r => h('li', {}, h('b', {}, r.totals.join(', ')), ` ${r.label}`)));
+    past.hidden = !before.length;
+  }
+  const speak = (...lines) => result.replaceChildren(...lines.flat().filter(Boolean).map(x => (typeof x === 'string' ? h('p', { html: inline(x) }) : x)));
+  const remind = list => notes.replaceChildren(...list.filter(Boolean).map(text => h('p', { html: inline(text) })));
+
   // The next d20's way, spent by the roll. Where the sheet knows of a
   // Disadvantage the roll has it, and Advantage cancels it, as the rules say.
   function spend(disadvantage) {
     const chosen = way;
     setWay(null);
     if (!disadvantage) return { way: chosen };
-    return chosen === 'advantage' ? { way: null, why: note(`Advantage and Disadvantage cancel. Disadvantage: ${disadvantage}.`) } : { way: 'disadvantage', why: note(`Disadvantage: ${disadvantage}. Advantage would cancel it.`) };
+    return chosen === 'advantage' ? { way: null, why: `Advantage and Disadvantage cancel. Disadvantage: ${disadvantage}.` } : { way: 'disadvantage', why: `Disadvantage: ${disadvantage}. Advantage would cancel it.` };
   }
-  // The buttons that roll an attack's damage. Each set is used once; then the
-  // keyboard goes to the next, or back to the number it came from.
-  function offer(sets) {
-    offers.replaceChildren(...sets.filter(s => s.length).map(set => {
-      const box = h('span', {}, set.map(({ words, label, damage, critical }) => h('button', { type: 'button', class: 'b-button', onclick: () => {
-        const r = harm(damage, { critical }), p = said(label, r.total, r.text);
-        result.append(p);
-        keep(p);
-        setLine(forRoll20(`${label}${critical ? ' critical' : ''} damage`, [r.formula], r.kind));
-        box.remove();
-        (offers.querySelector('button') ?? (from?.isConnected ? from : copy)).focus({ preventScroll: true });
-        p.scrollIntoView({ block: 'nearest' });
-      } }, words)));
-      return box;
+  const harmPicture = r => rollPicture({ what: r.what, how: `${r.dice.length > DRAWN ? r.total - r.plus : r.dice.join(' + ')}${added(r.plus)}`, sides: r.sides, dice: r.dice, total: r.total, state: r.critical ? 'critical' : null });
+  // The buttons that roll an attack's damage, a set for each blow that may
+  // land. Each is used once: its dice take the blow's place in the tray, which
+  // shrinks to a line over them, and the keyboard goes to the next set, or back
+  // to the number it came from.
+  function offer(blows) {
+    offers.replaceChildren(...blows.filter(b => b.damages.length).map(({ damages, was, picture }) => {
+      const set = h('div', { class: 'roll-offer' }, damages.map(({ words, label, damage, critical }) => h('button', { type: 'button', class: 'tray-throw', onclick: () => {
+        drop();
+        const r = harm(damage, { critical }), p = said(label, r.total, r.text), thrownPicture = harmPicture(r);
+        picture.el.replaceWith(h('p', { class: 'tray-was', ...hidden }, was), thrownPicture.el);
+        set.remove();
+        (offers.querySelector('button') ?? (from?.isConnected ? from : toggles[0])).focus({ preventScroll: true });
+        toss([thrownPicture], () => {
+          result.append(p);
+          keep([r.total], `${label} damage`);
+          setLine(forRoll20(`${label}${critical ? ' critical' : ''} damage`, [r.formula], r.kind));
+          inView();
+          thrownPicture.el.scrollIntoView({ block: 'nearest' });
+        });
+      } }, h('span', {}, words), ' ', h('small', {}, critical ? twice(damage) : damage))));
+      return set;
     }));
     offers.querySelector('button')?.focus({ preventScroll: true });
   }
-  const damages = ({ damage, versatile = null }, label, critical, which = '') => {
+  const damagesOf = ({ damage, versatile = null }, label, critical, which = '') => {
     if (!damage || !damageOf(damage)?.dice) return [];
     const words = hands => `Roll ${hands}${critical ? 'critical ' : ''}damage${which}`;
     return versatile ? [{ words: words('one-handed '), label, damage, critical }, { words: words('two-handed '), label: `${label}, two-handed`, damage: versatile, critical }] : [{ words: words(''), label, damage, critical }];
@@ -83,16 +210,20 @@ export function rollStrip() {
     el,
     // A sheet just opened has rolled nothing.
     clear() {
-      setWay(null); from = null; log = []; line = '';
-      result.replaceChildren(hint()); offers.replaceChildren(); last.replaceChildren(); status.textContent = '';
-      copy.hidden = kept.hidden = true; kept.open = false;
+      forget(); setWay(null); from = null; log = []; line = '';
+      rest(); offers.replaceChildren(); notes.replaceChildren(); past.replaceChildren(); status.textContent = '';
+      copy.hidden = past.hidden = true;
     },
     // A check, a saving throw or Initiative.
     check(label, bonus, { disadvantage } = {}) {
       return button => {
-        from = button;
-        const { way: rolled, why } = spend(disadvantage), r = check(bonus, { way: rolled }), p = said(label, r.total, r.text);
-        show(p, why); offers.replaceChildren(); keep(p); setLine(forRoll20(label, [r.formula]));
+        press(button);
+        const { way: rolled, why } = spend(disadvantage), r = check(bonus, { way: rolled }), picture = d20Picture(label, r, { way: rolled });
+        shown.replaceChildren(picture.el);
+        toss([picture], () => {
+          speak(said(label, r.total, r.text), why); remind([why]);
+          keep([r.total], label); setLine(forRoll20(label, [r.formula])); inView();
+        });
       };
     },
     // An attack: its d20 first, one for each beam, then its damage. One that
@@ -100,28 +231,47 @@ export function rollStrip() {
     // the sheet's note on what the bonus already counts.
     attack(a) {
       return button => {
-        from = button;
+        press(button);
+        const riders = reminders(a.riders);
         if (a.save) {
-          show(said(a.name, null, `DC ${a.save.dc} ${a.save.ability} save. ${a.damage}.`), reminders(a.riders));
-          setLine(forRoll20(`${a.name} damage`, [damageOf(a.damage).formula], damageOf(a.damage).kind));
-          offer([damages(a, a.name, false)]);
+          const { formula, kind, dice } = damageOf(a.damage), save = `${a.save.ability} save`;
+          const picture = rollPicture({ what: a.name, how: dice ? save : `${save}. ${a.damage}`, sides: dice ? Number(formula.match(/d(\d+)/)[1]) : 20, dice: [''], total: `DC ${a.save.dc}`, state: 'dc' });
+          picture.land();
+          shown.replaceChildren(picture.el);
+          speak(said(a.name, null, `DC ${a.save.dc} ${save}. ${a.damage}.`), riders); remind([riders]);
+          setLine(forRoll20(`${a.name} damage`, [formula], kind));
+          offer([{ damages: damagesOf(a, a.name, false), was: `${a.name}, DC ${a.save.dc} ${save}`, picture }]);
+          inView();
           return;
         }
         const { way: rolled, why } = spend(a.disadvantage);
-        const beams = Array.from({ length: a.beams ?? 1 }, (_, i) => ({ r: toHit(a, { way: rolled }), which: a.beams ? `, beam ${i + 1}` : '' }));
-        const lines = beams.map(({ r, which }) => said(`${a.name}${which}`, r.total, r.text));
-        show(...lines, a.basis ? note(a.basis) : null, why, beams.every(b => b.r.misses) ? null : reminders(a.riders));
-        keep(...lines);
-        setLine(forRoll20(`${a.name} to hit`, beams.map(b => b.r.formula)));
-        offer(beams.map(({ r, which }) => (r.misses ? [] : damages(a, `${a.name}${which}`, r.critical, which))));
+        const blows = Array.from({ length: a.beams ?? 1 }, (_, i) => {
+          const r = toHit(a, { way: rolled }), which = a.beams ? `, beam ${i + 1}` : '', picture = d20Picture(a.beams ? `Beam ${i + 1}` : `${a.name} to hit`, r, { way: rolled });
+          return { r, which, picture, was: `${a.name}${which}, ${r.total} to hit${r.critical ? `. Critical Hit${r.natural === 20 ? '' : ' if it lands'}` : ''}`, damages: r.misses ? [] : damagesOf(a, `${a.name}${which}`, r.critical, which) };
+        });
+        shown.replaceChildren(...(a.beams ? [h('p', { class: 'tray-was', ...hidden }, `${a.name} to hit`)] : []), ...blows.map(b => b.picture.el));
+        toss(blows.map(b => b.picture), () => {
+          const lands = blows.some(b => !b.r.misses), told = [a.basis || null, why, lands ? riders : null];
+          speak(blows.map(({ r, which }) => said(`${a.name}${which}`, r.total, r.text)), ...told);
+          // Damage with no dice has nothing to throw, so it is said.
+          remind([lands && damageOf(a.damage)?.dice === false ? `${a.damage}${blows[0].r.natural === 20 ? '' : ' if it lands'}.` : null, ...told]);
+          keep(blows.map(b => b.r.total), a.name);
+          setLine(forRoll20(`${a.name} to hit`, blows.map(b => b.r.formula)));
+          offer(blows);
+          inView();
+        });
       };
     },
     // Damage by itself, where a sheet gives it a cell of its own.
     damage(label, damage, riders) {
       return button => {
-        from = button;
-        const r = harm(damage), p = said(label, r.total, r.text);
-        show(p, reminders(riders)); offers.replaceChildren(); keep(p); setLine(forRoll20(`${label} damage`, [r.formula], r.kind));
+        press(button);
+        const r = harm(damage), picture = harmPicture(r), told = reminders(riders);
+        shown.replaceChildren(h('p', { class: 'tray-was', ...hidden }, label), picture.el);
+        toss([picture], () => {
+          speak(said(label, r.total, r.text), told); remind([told]);
+          keep([r.total], `${label} damage`); setLine(forRoll20(`${label} damage`, [r.formula], r.kind)); inView();
+        });
       };
     },
   };

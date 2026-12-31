@@ -7,7 +7,7 @@
 // (stat, abil, feat …) are styled by euphonia.css from the site's themes.
 // Without script, the link opens the page itself.
 import { bonusCell, damageCell } from './euphonia.roll.js';
-import { rollable, rollStrip } from './euphonia.roll.ui.js';
+import { rollable, rollTray, wholeRow } from './euphonia.roll.ui.js';
 
 const dialog = document.createElement('dialog');
 dialog.className = 'sheet-dialog';
@@ -17,7 +17,7 @@ dialog.innerHTML = `<article class="sheet sheet-person">
 <div class="sheet-dialog-body" aria-live="polite"></div>
 </article>`;
 const body = dialog.querySelector('.sheet-dialog-body');
-const dice = rollStrip();
+const dice = rollTray();
 const article = dialog.querySelector('.sheet-person');
 article.append(dice.el);
 dialog.querySelector('.sheet-dialog-close').addEventListener('click', () => dialog.close());
@@ -86,6 +86,7 @@ function makeRollable(sheet) {
   for (const row of skills.querySelectorAll('tr')) {
     const skill = row.cells[0].firstChild.data.replace(/^[●○]/, '').trim();
     press(row.cells[1].firstChild, skill, skill);
+    wholeRow(row);
   }
   for (const table of sheet.querySelectorAll('table.ref')) {
     const heads = [...table.rows[0].cells].map(c => c.textContent), hit = heads.indexOf('Hit / DC'), damage = heads.indexOf('Damage');
@@ -93,6 +94,7 @@ function makeRollable(sheet) {
     for (const row of [...table.rows].slice(1).filter(r => r.cells.length === heads.length)) {
       const name = row.cells[0].textContent, bonus = bonusCell(row.cells[hit].textContent), deals = damageCell(row.cells[damage].textContent);
       if (bonus !== null) row.cells[hit].replaceChildren(rollable(row.cells[hit].textContent, `Roll ${name} to hit, ${row.cells[hit].textContent}`, dice.attack({ name, bonus, damage: deals?.damage ?? null, criticalFrom: 20, riders: deals?.riders })));
+      if (bonus !== null) wholeRow(row);
       if (deals && /d\d/.test(deals.damage)) {
         const words = row.cells[damage].firstChild;
         words.splitText(deals.damage.length);

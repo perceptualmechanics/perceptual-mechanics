@@ -13,7 +13,7 @@ import { ABILITIES, MAX_LEVEL, languageNotes, character, speciesOptions, featsAl
 import { inline, blocks } from './euphonia.markdown.js';
 import { khipu } from './euphonia.ornament.js';
 import { signed } from './euphonia.roll.js';
-import { rollable, rollStrip } from './euphonia.roll.ui.js';
+import { rollable, rollTray, wholeRow } from './euphonia.roll.ui.js';
 import { OPENING } from './euphonia.steps.js';
 
 // A number the sheet can't know yet (no scores chosen, say) shows as a dash.
@@ -1041,7 +1041,7 @@ export async function initBuilder(panel) {
   // marks nothing.
   let said = null;
   // The sheet's numbers roll (a number not worked out yet is only a dash).
-  const dice = rollStrip();
+  const dice = rollTray();
   const rolls = (bonus, name, label, options) => (Number.isFinite(bonus) ? rollable(signed(bonus), `Roll ${name}, ${signed(bonus)}`, dice.check(label, bonus, options)) : signed(bonus));
   function renderSheet(result) {
     for (const d of sheet.querySelectorAll('details[data-key]')) if (d.open) open.add(d.dataset.key); else open.delete(d.dataset.key);
@@ -1128,10 +1128,12 @@ export async function initBuilder(panel) {
         h('ul', { class: 'sheet-attacks', 'aria-labelledby': 'sheet-attacks' }, result.attacks.map(a => {
           const notes = [a.disadvantage && `Disadvantage: ${a.disadvantage}`, a.mastery && `Mastery: ${a.mastery}`, ...a.riders, !a.proficient && 'not proficient', a.kind === 'spell' && (a.level ? `level ${a.level} ${a.class} spell` : `${a.class} cantrip`)].filter(Boolean);
           const words = a.save ? `DC ${known(a.save.dc)} ${a.save.ability} save` : `${signed(a.bonus)} to hit`;
-          return h('li', {},
-            h('p', { class: 'sheet-attack' }, h('strong', {}, a.name), ' ', h('span', { class: 'sheet-bonus' }, !Number.isFinite(a.save ? a.save.dc : a.bonus) ? words : rollable(words, `Roll ${a.name}, ${words}`, dice.attack(a)))),
+          // The box holds the number alone; paper has the words with it.
+          const boxed = a.save ? words : [signed(a.bonus), h('span', { class: 'roll-unit' }, ' to hit')];
+          return wholeRow(h('li', {},
+            h('p', { class: 'sheet-attack' }, h('strong', {}, a.name), ' ', h('span', { class: 'sheet-bonus' }, !Number.isFinite(a.save ? a.save.dc : a.bonus) ? words : rollable(boxed, `Roll ${a.name}, ${words}`, dice.attack(a)))),
             h('p', { class: 'sheet-sub' }, `${a.damage}${a.beams ? `, ${a.beams} beams` : ''}${a.versatile ? `; two-handed ${a.versatile}` : ''} · ${a.reach}`),
-            notes.length ? h('p', { class: 'sheet-sub sheet-quiet' }, capital(notes.join('; '))) : null);
+            notes.length ? h('p', { class: 'sheet-sub sheet-quiet' }, capital(notes.join('; '))) : null));
         }))),
       // The gear the builder sets the character up with: the kits, what its
       // features hand it, the armour it chose, the money left, and the magic
@@ -1161,10 +1163,10 @@ export async function initBuilder(panel) {
           h('ul', { class: 'sheet-gear' }, gear.forSale.map(x => h('li', {}, `${x.name}${x.of ? ` (${x.of})` : ''}${x.countsAs ? `, counts as ${x.countsAs.join(' or ')}` : ''}, ${x.cost === null ? x.note : `${x.cost.toLocaleString('en')} GP${x.note ? ` (${x.note})` : ''}`}`)))) : null),
       h('section', { class: 'sheet-block', 'aria-labelledby': 'sheet-skills' },
         h('h3', { id: 'sheet-skills' }, 'Skills'),
-        h('ul', { class: 'sheet-skills' }, result.skills.map(s => h('li', { class: s.proficient ? 'is-proficient' : null },
+        h('ul', { class: 'sheet-skills' }, result.skills.map(s => wholeRow(h('li', { class: s.proficient ? 'is-proficient' : null },
           h('span', {}, `${s.name}`), h('span', { class: 'sheet-ability' }, ` (${s.ability.slice(0, 3)})`), h('span', { class: 'sheet-bonus' }, ' ', rolls(s.bonus, s.name, s.name, { disadvantage: s.name === 'Stealth' && result.stealthDisadvantage ? 'the armor you wear' : null })), s.proficient ? h('span', { class: 'sheet-mark' }, s.expertise ? ' expertise' : ' proficient') : null,
           s.extra.length ? h('span', { class: 'sheet-mark' }, ` with ${s.extra.map(x => `${signed(x.value)} from ${x.from}`).join(' and ')}`) : null,
-          s.name === 'Stealth' && result.stealthDisadvantage ? h('span', { class: 'sheet-mark' }, ' with Disadvantage, in this armor') : null)))),
+          s.name === 'Stealth' && result.stealthDisadvantage ? h('span', { class: 'sheet-mark' }, ' with Disadvantage, in this armor') : null))))),
       result.tools.length ? h('section', { class: 'sheet-block', 'aria-labelledby': 'sheet-tools' }, h('h3', { id: 'sheet-tools' }, 'Tools'),
         h('ul', { class: 'sheet-plain' }, result.tools.map(t => h('li', {}, `${t.name}${t.expertise ? ', with Expertise' : ''}`, h('span', { class: 'sheet-quiet' }, ` (${listed(t.from)})`))))) : null,
       casting.length || chosenSpells.length ? h('section', { class: 'sheet-block', 'aria-labelledby': 'sheet-spells' }, h('h3', { id: 'sheet-spells' }, 'Spells'), casting, chosenSpells) : null,
