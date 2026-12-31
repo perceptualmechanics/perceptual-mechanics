@@ -60,7 +60,7 @@ function initTabs(list) {
   const startGlobe = () => { globe ??= initMap(map); };
   // The character the builder holds.
   const built = () => { const code = openSaves().shown(); return code ? decode(code) : null; };
-  function select(i, { focus = false, record = true, followed = false } = {}) {
+  function select(i, { focus = false, record = true, followed = false, returned = false } = {}) {
     const within = open === i;
     // Leaving the builder, the map learns whether a Revelator stands in it.
     if (open === builderTab && i !== builderTab) saw('builder', built());
@@ -78,7 +78,7 @@ function initTabs(list) {
     if (record) history.replaceState(history.state, '', `${location.pathname}${leftAt[i]}`);
     if (i !== mapTab) leftAt[i] = location.hash;
     if (i === mapTab) startGlobe();
-    if (i === booksTab) showBooks(location.hash.slice(1), { followed, within });
+    if (i === booksTab) showBooks(location.hash.slice(1), { followed, within, returned });
     if (isBuilder && !builder) builder = import('./euphonia.builder.js').then(m => m.initBuilder(panels[i]));
     if (isReading && !reading) {
       // Before the panel's first paint, so no one sees the other opening first.
@@ -113,19 +113,30 @@ function initTabs(list) {
     select((to + tabs.length) % tabs.length, { focus: true });
   });
   // Every place in the history the page has shown is marked, so one without the
-  // mark was come to by a link, and one with it by Back or Forward.
+  // mark was come to by a link, and one with it by Back or Forward. The mark is
+  // its key in `places`, how far down the reader left each. The browser keeps
+  // that too, but gives it back while the tab they are leaving still shows, and
+  // no further down than that one goes; it is all there is after a reload.
+  const places = new Map();
+  let shown = null, down = scrollY;
+  addEventListener('scroll', () => { down = scrollY; }, { passive: true });
   const isNew = () => {
-    if (history.state?.shown) return false;
-    history.replaceState({ ...history.state, shown: true }, '');
-    return true;
+    const known = history.state?.shown;
+    if (!known) history.replaceState({ ...history.state, shown: crypto.randomUUID() }, '');
+    shown = history.state.shown;
+    return !known;
   };
   // A link within the page to the builder, or back to the map's chapters. One
   // that opens another tab opens it at the top, not as far down as the last
-  // was scrolled; Back keeps the reader's place, which the browser gives back.
+  // was scrolled; Back returns to the reader's place.
   addEventListener('hashchange', () => {
+    // The browser may have scrolled already, but says so only with the next frame.
+    places.set(shown, down);
     const left = open, linked = isNew();
-    select(fromAddress(), { record: false, followed: true });
-    if (linked && open !== left && !inFoot()) scrollTo(0, 0);
+    select(fromAddress(), { record: false, followed: true, returned: !linked });
+    if (open === left) return;
+    if (!linked && places.has(shown)) scrollTo(0, places.get(shown));
+    else if (linked && !inFoot()) scrollTo(0, 0);
   });
 
   list.hidden = false;

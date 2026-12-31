@@ -78,7 +78,9 @@ describe.each([['phone', PHONE], ['desktop', DESKTOP]])('the tabs on a %s', (_, 
   });
 
   // A link from one tab into another, each followed from as far down as its
-  // page then stands, by a reader who hasn't opened the other yet: [from, link, the tab it opens, what shows it is there].
+  // page then stands, by a reader who hasn't opened the other yet; and again
+  // from the page's foot, further down than the other goes, with no help from
+  // the browser, which gives a place back only if it wins a race: [from, link, the tab it opens, what shows it is there].
   test.each([
     ['rooftop', '.roof-screen:not([hidden]) .ways-in a[href="#builder"]', 'builder', '.sheet .sheet-abilities'],
     ['rooftop', '.roof-screen:not([hidden]) .ways-in a[href="#tonight"]', 'map', '.map-panel.open'],
@@ -89,15 +91,18 @@ describe.each([['phone', PHONE], ['desktop', DESKTOP]])('the tabs on a %s', (_, 
     await page.waitForSelector(link);
     if (from === 'reading') await page.waitForSelector('.r-stage .r-go');
     await page.$eval(link, a => a.scrollIntoView({ block: 'center' }));
-    const left = await page.evaluate(async () => { if (scrollY < 60) scrollTo(0, 60); await new Promise(requestAnimationFrame); return scrollY; });
-    expect(left).toBeGreaterThan(0);
-    await page.$eval(link, a => a.click());
-    await page.waitForSelector(there, { visible: true });
-    expect((await tabState(page)).selected).toBe(`tab-${tab}`);
-    expect(await page.evaluate(() => scrollY)).toBe(0);
-    await page.goBack();
-    await page.waitForFunction(t => document.getElementById(t).getAttribute('aria-selected') === 'true', {}, `tab-${from}`);
-    await page.waitForFunction(y => Math.abs(scrollY - y) <= 1, { timeout: 5000 }, left);
+    for (const least of [60, 1e5]) {
+      const left = await page.evaluate(async least => { if (scrollY < least) scrollTo(0, least); await new Promise(requestAnimationFrame); return scrollY; }, least);
+      expect(left).toBeGreaterThan(0);
+      if (least > 60) await page.evaluate(() => { history.scrollRestoration = 'manual'; });
+      await page.$eval(link, a => a.click());
+      await page.waitForSelector(there, { visible: true });
+      expect((await tabState(page)).selected).toBe(`tab-${tab}`);
+      expect(await page.evaluate(() => scrollY)).toBe(0);
+      await page.goBack();
+      await page.waitForFunction(t => document.getElementById(t).getAttribute('aria-selected') === 'true', {}, `tab-${from}`);
+      await page.waitForFunction(y => Math.abs(scrollY - y) <= 1, { timeout: 5000 }, left);
+    }
   });
 
   test('the Reading, coming to a tab opened from the keyboard, leaves the focus on it', async () => {

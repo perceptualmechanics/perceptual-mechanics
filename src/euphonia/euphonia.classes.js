@@ -23,8 +23,9 @@ export function initBooks(panel) {
 
   // `followed`: a link or Back brought the reader here, and not the tab.
   // `within`: from another of these views. A step back out lands on the card
-  // it left by; any other lands on the title, at the top.
-  return async (name, { followed, within }) => {
+  // it left by; any other lands on the title, at the top. `returned`: by Back
+  // or Forward, when from another tab the reader's place comes back with it.
+  return async (name, { followed, within, returned }) => {
     wanted = name;
     const classes = fetchClasses();
     status.textContent = '';
@@ -38,7 +39,7 @@ export function initBooks(panel) {
     const from = at;
     at = named(name) ?? named(LIST);
     showOnly(at);
-    if (!followed || (within && from === at)) return;
+    if (!followed || (within ? from === at : returned)) return;
     const card = within && at.querySelector(`:not(.class-back) > a[href="#${from.dataset.view}"]`);
     if (card) {
       card.focus({ preventScroll: true });
