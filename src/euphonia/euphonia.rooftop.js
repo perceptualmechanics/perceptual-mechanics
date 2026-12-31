@@ -11,7 +11,8 @@ const roll = sides => 1 + Math.floor(Math.random() * sides);
 const say = (el, line, values = {}) => { el.innerHTML = [line].flat().map(l => inline(fill(l, values))).join('<br>'); };
 // The die turns over this many times, this far apart, before it lands.
 const TURNS = 9, TURN_MS = 55;
-// How long she hangs across the moon once the die has landed, before she does.
+// How long she hangs across the moon once the die has landed, before she does:
+// at least this, and until her leap has brought her there.
 const HANG_MS = 650;
 // The scenes that have her in the air.
 const FLYING = ['chase', 'leap', 'run'];
@@ -88,7 +89,10 @@ export function initRooftop(panel) {
       if (!leaps) return;
       // She lands where the next choice finds her, or hangs where she fell short.
       const next = parts(screen).after.querySelector('.roof-choice').hash.slice(1), land = () => scene(made ? screens.find(s => s.dataset.at === next).dataset.scene : screen.dataset.leap);
-      if (still()) land(); else waiting = setTimeout(land, HANG_MS);
+      // On a machine slow to draw, the leap can still be under way by then.
+      const you = picture.querySelector('.roof-you'), leapLeft = () => Math.max(0, ...you.getAnimations().map(a => a.effect.getComputedTiming().endTime - a.currentTime));
+      const arrive = () => { const left = leapLeft(); if (left) waiting = setTimeout(arrive, left); else land(); };
+      if (still()) land(); else waiting = setTimeout(arrive, HANG_MS);
     });
   }
 

@@ -314,31 +314,35 @@ describe.each([['phone', PHONE], ['desktop', DESKTOP]])('the rooftop on a %s', (
     try {
       await at(page, 'rooftop-1');
       await page.waitForSelector('.roof-you');
-      // Every frame from the press until she stands: the scene, the poses that
-      // show, and how far the runner is from the moon's middle, in its radii.
-      const frames = await page.evaluate(sel => new Promise(done => {
+      // Every frame from the press until she stands, the scene and the poses
+      // that show; and at the moment she turns to land, how long since the roll
+      // was told and how far she is from the moon's middle, in its radii. That
+      // is asked at the moment itself: a slow machine draws few frames of it.
+      const { frames, turn } = await page.evaluate(sel => new Promise(done => {
         const seen = [], picture = document.querySelector('.roof-picture'), you = picture.querySelector('.roof-you'), disc = picture.querySelector('.roof-moon circle');
         const middle = e => { const b = e.getBoundingClientRect(); return [b.x + b.width / 2, b.y + b.height / 2, b.width / 2]; };
         Math.random = () => 0.62;
         document.querySelector(`${sel} .roof-die`).click();
-        const start = performance.now();
+        let told = null, turn = null;
+        new MutationObserver(() => { told ??= performance.now(); }).observe(document.querySelector(`${sel} .roof-said`), { childList: true });
+        new MutationObserver(() => {
+          const [x, y] = middle(you.querySelector('.as-leap')), [mx, my, r] = middle(disc);
+          if (picture.dataset.scene !== 'leap') turn ??= { hung: performance.now() - told, off: Math.hypot(x - mx, y - my) / r };
+        }).observe(picture, { attributeFilter: ['data-scene'] });
         const look = () => {
           const poses = [...you.querySelectorAll('.roof-pose > *')].filter(p => getComputedStyle(p).visibility === 'visible').map(p => [...p.classList].find(c => c.startsWith('as-')));
-          const [x, y] = middle(you.querySelector(`.${poses[0]}`)), [mx, my, r] = middle(disc);
-          seen.push({ t: performance.now() - start, scene: picture.dataset.scene, poses, off: Math.hypot(x - mx, y - my) / r, told: document.querySelector(`${sel} .roof-said`).textContent !== '' });
-          if (seen.at(-1).t < 2600) requestAnimationFrame(look); else done(seen);
+          seen.push({ scene: picture.dataset.scene, poses });
+          if (turn && !you.getAnimations({ subtree: true }).length) done({ frames: seen, turn }); else requestAnimationFrame(look);
         };
         requestAnimationFrame(look);
       }), HERE);
-      expect(frames.length).toBeGreaterThan(20);
       expect(frames.every(f => f.poses.length === 1)).toBe(true);
       // One leap, then standing: never a stride dropped in the air.
       expect(frames.map(f => f.poses[0]).filter((p, i, all) => p !== all[i - 1])).toEqual(['as-leap', 'as-stand']);
       expect([...new Set(frames.map(f => f.scene))]).toEqual(['leap', 'terrace']);
-      // Before the moon's face, with the die settled and the roll already told.
-      const across = frames.filter(f => f.off < 0.4);
-      expect(across.at(-1).t - across[0].t).toBeGreaterThan(300);
-      expect(across.some(f => f.told)).toBe(true);
+      // Before the moon's face, with the roll already told and time to read it.
+      expect(turn.off).toBeLessThan(0.4);
+      expect(turn.hung).toBeGreaterThan(300);
       expect(errors).toEqual([]);
     } finally { await close(); }
   });
