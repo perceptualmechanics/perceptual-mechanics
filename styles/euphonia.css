@@ -941,10 +941,11 @@ fieldset[data-touched] .b-problem, .b-problem.is-broken { color: var(--signal-te
    past it, so they all stay on a laptop's screen. */
 .is-question > .r-picture { max-width: min(100%, var(--answers)); }
 .r-picture ~ h2 { max-width: none; }
-.r-door[hidden], .r-doors[hidden] { display: none; }
-.r-doors { margin-top: 1.1rem; padding-top: 0.7rem; border-top: 1px solid var(--line); }
-.r-doors ul { display: flex; flex-wrap: wrap; gap: 0.3rem 1.5rem; margin: 0; padding: 0; list-style: none; }
-.r-doors .welcome-open { margin: 0.5rem 0 0; padding: 0; border: 0; }
+.r-door[hidden], .ways-in[hidden] { display: none; }
+/* The other ways in, under the Reading's first screen and the rooftop's. */
+.ways-in { margin-top: 1.1rem; padding-top: 0.7rem; border-top: 1px solid var(--line); }
+.ways-in ul { display: flex; flex-wrap: wrap; gap: 0.3rem 1.5rem; margin: 0; padding: 0; list-style: none; }
+.ways-in .welcome-open { margin: 0.5rem 0 0; padding: 0; border: 0; }
 /* The rooftop: A First Look's opening game (scripts/rooftop.js). The picture
    runs the window's width over the screen's words. */
 .rooftop { min-height: calc(100svh - var(--tab-bar)); box-sizing: border-box; padding-bottom: 3rem; }
@@ -955,16 +956,18 @@ fieldset[data-touched] .b-problem, .b-problem.is-broken { color: var(--signal-te
    middle (--mid, in the drawing's 1200 units) is the picture's, as far as its
    edges let it. Where it is higher than the picture it loses as much above as
    below (--above is the share), but never more above than --sky, which leaves
-   20 units over the moon (98 round, 150 down); on a very wide window the
-   picture grows, so that the moon and the roofs under it still fit. */
-.roof-picture { --sky: 32; --above: 0.5; --high: max(var(--least, 11rem), min(var(--screen, 42svh), 25rem), 20vw); position: relative; height: var(--high); margin: -0.7rem calc(-1 * var(--gutter)) 0; container-type: inline-size; overflow: hidden; background: var(--pic-ground); }
+   20 units over the moon (98 round, 150 down). Its height is what the bar, the
+   opening, its first choice and the ways past it leave of the window: 28rem
+   is all of those in the faces that keep the bar and the words to their usual
+   lines. On a wide window it is never less than 19.25vw, the 231 units from
+   there to under his feet. */
+.roof-picture { --sky: 32; --above: 0.5; --high: max(var(--least, 11rem), min(var(--screen, calc(100svh - 28rem)), 25rem), 19.25vw); position: relative; height: var(--high); margin: -0.7rem calc(-1 * var(--gutter)) 0; container-type: inline-size; overflow: hidden; background: var(--pic-ground); }
 .roof-picture svg { --wide: max(3 * var(--high), 100cqw); position: absolute; top: 0; left: 0; width: var(--wide); height: calc(var(--wide) / 3); translate: calc(-1 * clamp(0px, var(--mid) / 1200 * var(--wide) - 50cqw, var(--wide) - 100cqw)) calc(-1 * min((var(--wide) / 3 - var(--high)) * var(--above), var(--sky) / 1200 * var(--wide))); will-change: translate; }
-/* On a phone the picture has what the bar and the opening leave it, so its
-   first choice and the way past it show without scrolling: 32.25rem is the
-   header, the words and both of those in the theme whose face runs longest at
-   390px. On a shorter screen it stops at --least, and the choice still shows
-   at 676px, an iPhone with Firefox's own bars up. */
-@media (max-width: 700px) { .roof-picture { --screen: calc(100svh - var(--tab-bar) - 32.25rem); --least: 8.6rem; } }
+/* On a phone the picture has what the bars and the opening leave it, so its
+   first choice shows without scrolling: 31.5rem is the header, the words and
+   the choice in the themes whose faces run longest at 390px. It stops at
+   --least, which it has at 664px, an iPhone with Safari's own bars up. */
+@media (max-width: 700px) { .roof-picture { --screen: calc(100svh - var(--tab-bar) - 31.5rem); --least: 6.25rem; } }
 /* Where the view and the two of you are in each scene, in the drawing's units,
    each by the figure's middle; --face -1 turns one round. The moon hangs over
    the gap, and goes behind the elf because the story has it there. */
@@ -1005,17 +1008,20 @@ fieldset[data-touched] .b-problem, .b-problem.is-broken { color: var(--signal-te
   /* A runner in the air keeps her stride until she is all but down. */
   .euphonia-top:not(.motion-paused) .roof-picture.is-landing .roof-you :is(.roof-pose, .roof-pose > *) { transition: visibility 0s 0.78s, transform 0s 0.78s; }
 }
-.roof-screen { max-width: 40rem; margin: 0 auto; padding-top: 1rem; }
+.roof-screen { max-width: 40rem; margin: 0 auto; padding-top: 0.5rem; }
 .roof-screen h2 { margin: 0 0 0.5rem; color: var(--text); font-size: clamp(1.65rem, 4.4vw, 2.6rem); line-height: 1.1; font-weight: 400; text-wrap: balance; }
 .roof-screen :is(p, li) { font-size: 1.12rem; line-height: 1.5; }
-.roof-screen p { margin: 0 0 0.8rem; }
+.roof-screen p { margin: 0 0 0.7rem; }
+.roof-screen .ways-in { margin-top: 0; padding-top: 0; border-top: 0; }
+.roof-screen .ways-in li { font-size: inherit; line-height: inherit; }
+/* What all this is, over the first title: a label, not a line of the story. */
+.roof-screen .roof-kind { margin: 0 0 0.15rem; font-size: 0.95rem; line-height: 1.3; color: var(--text-soft); }
 /* A choice says what you do, and is big enough for a thumb. */
-.roof-choice { display: block; margin: 1.2rem 0; padding: 0.65rem 1rem; font-size: 1.12rem; line-height: 1.5; color: var(--paper); background: var(--case); border: 1px solid var(--frame); text-decoration: none; }
+.roof-choice { display: block; margin: 0.8rem 0; padding: 0.65rem 1rem; font-size: 1.12rem; line-height: 1.5; color: var(--paper); background: var(--case); border: 1px solid var(--frame); text-decoration: none; }
 .roof-choice:hover { border-color: var(--accent); }
 :is(.roof-choice, .roof-die, .roof-book a, .roof-friend summary):focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
 .roof-choice.is-onward { color: var(--ground); background: var(--skip); border-color: var(--skip); font-weight: 600; }
 .roof-choice.is-onward:hover { background: var(--accent-bright); }
-.roof-else { margin-top: 1.1rem; }
 .roof-roll { display: flex; align-items: center; gap: 1.1rem; margin: 0.8rem 0; padding: 0.8rem 1rem; background: var(--surface-deep); border: 1px solid var(--frame); }
 .roof-roll .roof-rule { margin: 0; color: var(--text-soft); }
 /* A twenty-sided die, seen point up; the button keeps its corners, so its
@@ -1243,7 +1249,7 @@ a.b-card-name:focus-visible { outline: none; }
 .r-acts button:disabled { opacity: 0.6; cursor: default; }
 .r-acts small { display: block; font-size: 0.86rem; }
 .r-result { min-height: 5rem; padding-top: 0.65rem; border-top: 1px solid var(--sheet-rule); }
-.r-result strong { color: var(--case); font-size: 1.65rem; font-weight: 600; }
+.r-result p > strong { color: var(--case); font-size: 1.65rem; font-weight: 600; }
 .r-sheet details { padding-top: 0.5rem; border-top: 1px solid var(--sheet-rule); }
 @media (prefers-reduced-motion: no-preference) { .r-stage:not(.is-still) > * { animation: r-in 0.26s ease-out both; } @keyframes r-in { from { opacity: 0; transform: translateY(0.3rem); } } }
 @media (max-width: 900px) { .r-cards, .r-sheet { grid-template-columns: minmax(0, 1fr); } }
@@ -1352,7 +1358,9 @@ a.b-card-name:focus-visible { outline: none; }
 .sheet-person .cols { display: grid; grid-template-columns: 1fr 1.6fr; gap: 0 1.4rem; }
 .sheet-person section { margin: 1.2rem 0 0; }
 .sheet-person table { width: 100%; }
-.sheet-person td.n { text-align: right; font-weight: 600; white-space: nowrap; padding-right: 0; }
+/* A number stands under its heading; one that ends its row, at the edge. */
+.sheet-person td.n { font-weight: 600; white-space: nowrap; }
+.sheet-person td.n:last-child { text-align: right; }
 .sheet-person td.k { font-weight: 600; }
 .sheet-person .feat { margin: 0 0 0.6rem; }
 .sheet-person .feat .lv { font-size: 0.78rem; color: var(--sheet-muted); margin-right: 0.4rem; }
@@ -1363,7 +1371,13 @@ a.b-card-name:focus-visible { outline: none; }
 .sheet-person .small, .sheet-person .note { font-size: 0.85rem; color: var(--sheet-muted); }
 .sheet-person p { margin: 0 0 0.4rem; }
 @media (max-width: 760px) { .sheet-person .cols { grid-template-columns: 1fr; } }
-@media (max-width: 620px) { .sheet-person .abil { grid-template-columns: repeat(3, 1fr); } }
+@media (max-width: 620px) {
+  .sheet-person .abil { grid-template-columns: repeat(3, 1fr); }
+  /* Four columns fit a phone in every theme's face, "DC 15 DEX" on two lines
+     where it has to be. */
+  .sheet-person :is(th, td):not(:last-child) { padding-right: 0.5rem; }
+  .sheet-person td.n { white-space: normal; }
+}
 
 /* Printed, it's a document: dark ink on the page, nothing to navigate. */
 @media print {

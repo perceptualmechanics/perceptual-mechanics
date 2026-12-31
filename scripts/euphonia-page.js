@@ -108,8 +108,15 @@ const CROSS_REFERENCE = /\([A-Z][^)]*,[^)]*\)/;
 // A paragraph's bold lead ("**Ready to run.**"), which names it rather than says it.
 const LEAD = /^\*\*[^*]+\*\*\s*/;
 // The doors' names, as the Reading's frame words them; without the Reading
-// the Welcome is the front door, under the names it has always had.
-const doorNames = () => (hasReading() ? readingFrame().doors : { play: 'Play tonight', explore: 'Explore the world' });
+// the Welcome is the front door, under the names it has always had. The
+// builder's is the page's own, for a reader who hasn't been before.
+const doorNames = () => ({ make: 'Make a character', ...(hasReading() ? readingFrame().doors : { play: 'Play tonight', explore: 'Explore the world' }) });
+// The ways in under a front door's first choice: [address, name].
+const waysIn = (list, more = '') => `<nav class="ways-in" aria-label="Other ways in">
+<ul>
+${list.map(([to, name]) => `<li><a href="#${to}">${esc(name)}</a></li>`).join('\n')}
+</ul>${more}
+</nav>`;
 // The quiet line for those who build on the setting, on either front door.
 const forBuilders = welcome => `<p class="welcome-open">${inline(sentences(welcome.building.replace(LEAD, ''))[0])} <a href="#orc-notice">The ORC Notice</a></p>`;
 function welcomePage(welcome, games) {
@@ -132,7 +139,7 @@ ${[...welcome.opening, ...welcome.world].map(p => `<p>${inline(p)}</p>`).join('\
 </details>
 ${door(esc(doorNames().play), `${tonight.map(g => `<p>${inline(g.ready.replace(LEAD, ''))}</p>`).join('\n')}
 ${ways([page('games', 'Adventures and Hooks')])}`)}
-${door('Make a character', ways([...(hasReading() ? ['<a href="#reading" data-leave="tab-reading">The Reading</a>'] : []), '<a href="#builder" data-leave="tab-builder">The character builder</a>']))}
+${door(esc(doorNames().make), ways([...(hasReading() ? ['<a href="#reading" data-leave="tab-reading">The Reading</a>'] : []), '<a href="#builder" data-leave="tab-builder">The character builder</a>']))}
 ${door(esc(doorNames().explore), ways(['<button type="button" data-leave>The globe</button>', '<a href="#regions">The State of the World</a>', page('people', 'People')]))}
 ${forBuilders(welcome)}
 </section>`;
@@ -188,14 +195,7 @@ function reading(welcome, firstLook) {
   return `<section class="reading is-door" id="the-reading" role="tabpanel" aria-labelledby="tab-reading" tabindex="-1" data-first-look="${firstLook}" hidden>
 <div class="r-bar"><span class="r-act"></span><ol class="r-road" aria-hidden="true"></ol><a class="r-door" href="#builder" hidden>${esc(doors.know)}</a></div>
 <div class="r-stage is-still"><div class="r-picture" data-frame="intro" data-drawing="reading/${opening.file}" role="img" aria-label="${esc(opening.alt)}"></div><h2 data-frame="intro">${esc(intro.title)}</h2><p class="r-lede" data-frame="intro">${inline(intro.text)}</p><h2 data-frame="plain" hidden>${esc(plain.title)}</h2><p class="r-lede" data-frame="plain" hidden>${inline(plain.text)}</p><p role="status">Opening the reading…</p></div>
-<nav class="r-doors" aria-label="Other ways in">
-<ul>
-<li><a href="#tonight">${esc(doors.play)}</a></li>
-<li><a href="#globe">${esc(doors.explore)}</a></li>
-<li><a href="#builder">${esc(doors.know)}</a></li>
-</ul>
-${forBuilders(welcome)}
-</nav>
+${waysIn([['tonight', doors.play], ['globe', doors.explore], ['builder', doors.know]], `\n${forBuilders(welcome)}`)}
 </section>`;
 }
 
@@ -639,7 +639,7 @@ export function injectEuphonia(html, d = euphoniaFiles(), world = worldData(), f
     .replace('<!--euphonia-tabs-->', tabs())
     .replace('<!--euphonia-map-->', mapStage(d, world, fixtures, calendars, tongues))
     .replace('<!--euphonia-builder-->', `${builder()}\n${booksPanel(d)}`)
-    .replace('<!--euphonia-reading-->', `${rooftop(roof, roofBook, readingFrame())}\n${reading(d.welcome.data, firstLook)}`)
+    .replace('<!--euphonia-reading-->', `${rooftop(roof, roofBook, { ways: waysIn([['tonight', doorNames().play], ['builder', doorNames().make], ['globe', doorNames().explore]]), reading: hasReading() })}\n${reading(d.welcome.data, firstLook)}`)
     .replace('<!--euphonia-rooftop-plain-->', rooftopPlain(roof, roofBook))
     .replace('<!--euphonia-colophon-->', colophon(d.welcome.data))
     .replace('<!--euphonia-footer-->', euphoniaFooter(d.legal.data, { folded: true }));

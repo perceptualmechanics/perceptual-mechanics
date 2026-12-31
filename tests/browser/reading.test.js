@@ -4,7 +4,7 @@
 // what it builds; this checks the page shows the same.
 import { readFileSync } from 'node:fs';
 import { describe, test, expect, beforeAll, afterAll } from 'vitest';
-import { pages, ranked, asked, deeds, pictureFor, goesBy } from '../../src/euphonia/euphonia.reading.js';
+import { pages, ranked, asked, critical, deeds, pictureFor, goesBy, tonight } from '../../src/euphonia/euphonia.reading.js';
 import { ownCharacter, ownChoice } from '../../src/euphonia/euphonia.own.js';
 import { rulebook, character, speciesOptions } from '../../src/euphonia/euphonia.character.js';
 import { blank, decode, PARAM } from '../../src/euphonia/euphonia.build.js';
@@ -141,6 +141,19 @@ describe.each([['phone', PHONE], ['desktop', DESKTOP]])('the Reading on a %s', (
     expect(await axe(page, '.r-sheet')).toEqual([]);
     await page.reload();
     expect(await sheet()).toEqual(first);
+  });
+  test('an attack says what a 20 and a 1 come to, and what any other roll does if it lands', async () => {
+    const { answers } = await answered(), { attack } = tonight(character(book, ownCharacter(reading, answers, [], { book, character, speciesOptions, blank }).state));
+    const add = `${attack.bonus < 0 ? '−' : '+'}${Math.abs(attack.bonus)}`;
+    const rolled = n => page.evaluate(n => {
+      const { random } = Math;
+      Math.random = () => (n - 0.5) / 20;
+      document.querySelector('.r-acts button').click();
+      Math.random = random;
+      return document.querySelector('.r-result p').textContent;
+    }, n);
+    for (const [n, comes] of [[20, `Critical Hit: ${critical(attack.damage)}.`], [1, 'It misses.'], [19, `${attack.damage} if it lands.`], [2, `${attack.damage} if it lands.`]])
+      expect(await rolled(n)).toBe(`${n + attack.bonus} to hit: ${n} on the die, ${add}. ${comes}`);
   });
   test('"Send this to a friend" shares the words and the Reading\'s address, or copies them', async () => {
     const send = async share => page.evaluate(async share => {
@@ -289,10 +302,16 @@ test('on a laptop, every question shows its picture and both answers at once', a
       await page.reload();
       await page.waitForSelector('.r-stage .r-picture svg');
       for (const theme of THEMES) {
-        const seen = await page.evaluate(id => {
+        const seen = await page.evaluate(async id => {
           const pick = document.getElementById('theme-pick');
           pick.value = id;
           pick.dispatchEvent(new Event('change', { bubbles: true }));
+          // Laid out once in the theme's face, the page asks for it; it is
+          // measured in that face and not in the one that stands in, and from
+          // where a step brings itself, which a reload can put back to the top.
+          document.body.getBoundingClientRect();
+          await document.fonts.ready;
+          document.getElementById('the-reading').scrollIntoView({ block: 'start' });
           const [art, answers] = ['.r-stage .r-picture', '.r-picks'].map(s => document.querySelector(s).getBoundingClientRect());
           return { left: art.left - answers.left, wide: art.width - answers.width, below: Math.max(0, answers.bottom - innerHeight) };
         }, theme.id);

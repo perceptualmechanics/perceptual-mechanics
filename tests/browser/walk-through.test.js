@@ -13,7 +13,7 @@ const visit = async (path, size = PHONE, options) => {
   return p;
 };
 const PANEL = '.map-panel.open';
-const door = (page, name) => page.waitForSelector(`.r-doors a[href="#${name}"]`).then(() => page.click(`.r-doors a[href="#${name}"]`));
+const door = (page, name) => page.waitForSelector(`.reading .ways-in a[href="#${name}"]`).then(() => page.click(`.reading .ways-in a[href="#${name}"]`));
 // Where the globe's names stand, which move as it turns.
 const names = page => page.$$eval('.map-region', bs => bs.map(b => b.style.transform).join());
 const turns = async (page, ms = 700) => {

@@ -10,7 +10,7 @@
 // code or the data on purpose) before you trust it to catch anything.
 import { describe, test, expect } from 'vitest';
 import { readFileSync } from 'node:fs';
-import { fnv1a, answerKey, asked, ranked, pages, checkReading, usesOf, paceOf, deeds, pictureFor, goesBy, moveKey, borrowed, saidOfSomebody } from '../../src/euphonia/euphonia.reading.js';
+import { critical, fnv1a, answerKey, asked, ranked, pages, checkReading, usesOf, paceOf, deeds, pictureFor, goesBy, moveKey, borrowed, saidOfSomebody } from '../../src/euphonia/euphonia.reading.js';
 import { SYMBOLS } from '../../src/euphonia/euphonia.reading.symbols.js';
 import { checkPictures, checkYou } from '../../scripts/verify-euphonia-reading.mjs';
 
@@ -183,4 +183,14 @@ describe('the player\'s own card', () => {
     delete broken.classes.Bard; broken.classes.Artificer = 'x'; delete broken.moves[moveKey(rage)]; broken.moves['Nobody: Nothing'] = 'x';
     expect(checkYou(broken, reading)).toEqual(['no line for the Bard', 'a line for "Artificer", which the Reading doesn\'t build', `"${moveKey(rage)}" is said of its owner, not of the player`, 'nobody has "Nobody: Nothing" to lend']);
   });
+});
+
+describe('a Critical Hit', () => {
+  test('doubles the dice and not what is added to them', () => {
+    expect(critical('1d8 + 3 Piercing')).toBe('2d8 + 3 Piercing');
+    expect(critical('2d6 − 1 Slashing')).toBe('4d6 − 1 Slashing');
+    expect(critical('1d10 Fire')).toBe('2d10 Fire');
+    expect(critical('1d10 + 3 Force, or as the spell gives')).toBe('2d10 + 3 Force, or as the spell gives');
+  });
+  test('damage with no dice is dealt as it is', () => expect(critical('1 Bludgeoning')).toBe('1 Bludgeoning'));
 });

@@ -79,8 +79,10 @@ export function verifyEuphoniaReading({ data = SITE, exported = existsSync(file(
     // there: a candidate's roster meets the page it will build, not this one.
     if (!candidate) {
       const page = injectEuphonia(readFileSync(new URL('../euphonia/index.html', import.meta.url), 'utf8'));
-      const ways = [...(page.match(/<nav class="r-doors"[\s\S]*?<\/nav>/)?.[0] ?? '').matchAll(/<li><a href="#([\w-]+)">/g)].map(m => m[1]);
-      if (ways.join() !== 'tonight,globe,builder') fail(`the front door's ways in are ${ways.join() || 'missing'}`);
+      for (const [door, want] of [['the-rooftop', 'tonight,builder,globe'], ['the-reading', 'tonight,globe,builder']]) {
+        const ways = [...(page.match(new RegExp(`id="${door}"[\\s\\S]*?<nav class="ways-in"[\\s\\S]*?</nav>`))?.[0].split('<nav class="ways-in"')[1] ?? '').matchAll(/<li><a href="#([\w-]+)">/g)].map(m => m[1]);
+        if (ways.join() !== want) fail(`${door}: its ways in are ${ways.join() || 'missing'}, not ${want}`);
+      }
       if (!page.includes('data-page="games"') || !page.includes('data-page="tonight"') || !page.includes('href="#reading" data-leave="tab-reading"')) fail('the Reading or the adventures can\'t be reached from the panel');
       // People open each person's level 3 build by its id.
       const linked = [...new Set([...page.matchAll(/\?person=([\w-]+)#builder/g)].map(m => m[1]))];

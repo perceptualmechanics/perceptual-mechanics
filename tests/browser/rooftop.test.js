@@ -358,12 +358,15 @@ describe.each([['phone', PHONE], ['desktop', DESKTOP]])('the rooftop on a %s', (
     } finally { await close(); }
   });
 
-  test('it hands over to the Reading, with a way past it for someone who has been before', async () => {
+  test('it hands over to the Reading, with the other ways in under its first choice', async () => {
     const { page, errors, close } = await open('/euphonia/', size, STILL);
     const opened = () => page.evaluate(() => [location.hash, document.querySelector('[role=tab][aria-selected=true]').id]);
     try {
       await at(page, 'rooftop');
-      await page.click(`${HERE} .roof-else a`);
+      expect(await page.$$eval(`${HERE} .ways-in a`, as => as.map(a => [a.textContent, a.hash]))).toEqual([['Play tonight', '#tonight'], ['Make a character', '#builder'], ['Explore the world', '#globe']]);
+      // What all this is, over the title and on no later screen, and not a heading.
+      expect(await page.$$eval('.roof-kind', ks => ks.map(k => [k.closest('.roof-screen').dataset.at, k.tagName, k.nextElementSibling.tagName, k.textContent]))).toEqual([['rooftop', 'P', 'H2', words.screens.rooftop.kind]]);
+      await page.click(`${HERE} .ways-in a[href="#builder"]`);
       await page.waitForFunction(() => !document.getElementById('character-builder').hidden);
       expect(await opened()).toEqual(['#builder', 'tab-builder']);
       await page.evaluate(() => { location.hash = 'rooftop-7-ask'; });
@@ -398,10 +401,8 @@ describe.each([['phone', PHONE], ['desktop', DESKTOP]])('the rooftop on a %s', (
   });
 });
 
-// The front door on a phone, in every theme's face: the first choice shows
-// without scrolling, above the tabs' bar, and so does the runner.
 // The moon's disc is 98 units round, 150 down a drawing 1200 wide.
-test.each([[1512, 799], [1920, 1080], [2560, 1440], [2560, 1080], [1024, 768], [390, 844]])('the whole moon shows at %i by %i, with sky over it', async (width, height) => {
+test.each([[1512, 739], [1512, 799], [1920, 1080], [2560, 1440], [2560, 1080], [1024, 768], [390, 844]])('the whole moon shows at %i by %i, with sky over it', async (width, height) => {
   const { page, close } = await open('/euphonia/#rooftop', { width, height }, STILL);
   try {
     await page.waitForSelector('.roof-picture svg');
@@ -414,16 +415,20 @@ test.each([[1512, 799], [1920, 1080], [2560, 1440], [2560, 1080], [1024, 768], [
   } finally { await close(); }
 });
 
-// 676 is an iPhone's 844 less Firefox's own bars.
-test.each(THEMES.flatMap(t => [[t.id, 844], [t.id, 676]]))('in %s, a phone %i tall opens on the runner, the words and "Run"', async (theme, height) => {
-  const { page, close } = await open('/euphonia/', { ...PHONE, width: 390, height }, { storage: { [THEME_KEY]: theme } });
+// The front door in every theme's face: the first choice shows whole without
+// scrolling, above a phone's tabs, and so does the runner. 402 by 684 and 390
+// by 664 are iPhones less Safari's own bars, 676 less Firefox's, and 1512 by
+// 739 a laptop's window.
+const FIRST = [[390, 844], [390, 676], [390, 664], [402, 684], [1512, 739]];
+test.each(THEMES.flatMap(t => FIRST.map(size => [t.id, ...size])))('in %s, a window %i by %i opens on the runner, the words and "Run"', async (theme, width, height) => {
+  const { page, close } = await open('/euphonia/', width > 700 ? { width, height } : { ...PHONE, width, height }, { storage: { [THEME_KEY]: theme } });
   try {
     await at(page, 'rooftop');
     await page.waitForSelector('.roof-you');
     await page.evaluate(() => document.fonts.ready);
     const seen = await page.evaluate(sel => {
-      const box = s => document.querySelector(s).getBoundingClientRect(), picture = box('.roof-picture'), you = box('.roof-you .as-leap');
-      return { runner: you.top > picture.top && you.bottom < picture.bottom && you.left > picture.left && you.right < picture.right, spare: box('.euphonia-tabs').top - box(`${sel} .roof-choice`).bottom, scrolled: scrollY };
+      const box = s => document.querySelector(s).getBoundingClientRect(), picture = box('.roof-picture'), you = box('.roof-you .as-leap'), bar = box('.euphonia-tabs');
+      return { runner: you.top > picture.top && you.bottom < picture.bottom && you.left > picture.left && you.right < picture.right, spare: (bar.top > innerHeight / 2 ? bar.top : innerHeight) - box(`${sel} .roof-choice`).bottom, scrolled: scrollY };
     }, HERE);
     expect(seen).toMatchObject({ runner: true, scrolled: 0 });
     expect(seen.spare).toBeGreaterThan(0);

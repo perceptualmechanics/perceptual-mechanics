@@ -140,6 +140,7 @@ export function initRooftop(panel) {
 
   function show(screen, { focus = false } = {}) {
     clearTimeout(waiting);
+    const back = !screen.hidden;
     for (const s of screens) s.hidden = s !== screen;
     scene(screen.dataset.scene);
     if (screen.querySelector('.roof-die')) {
@@ -150,6 +151,8 @@ export function initRooftop(panel) {
     }
     if (!focus) return;
     screen.querySelector('h2').focus({ preventScroll: true });
+    // Back from another tab finds the screen it left, and its place on it.
+    if (back) return;
     if (panel.getBoundingClientRect().top < 0) panel.scrollIntoView({ block: 'start' });
   }
   addEventListener('hashchange', () => { const screen = find(); if (screen) show(screen, { focus: true }); });

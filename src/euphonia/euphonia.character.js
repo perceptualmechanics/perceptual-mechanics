@@ -210,10 +210,11 @@ const ALWAYS_PREPARED = /always have the listed spells? prepared|you have the sp
 
 // A starting equipment's packages, each a choice ("Choose A or B: (A)
 // Leather Armor, 2 Daggers, …, and 19 GP; or (B) 90 GP"): its items, and its
-// gold apart from them.
+// gold apart from them. What an item says of itself in brackets stays with it
+// ("Book (charms and receipts)").
 function packagesOf(text, where) {
   const found = [...text.replace(/\*/g, '').matchAll(/\(([A-C])\) (.+?)(?=;? (?:or )?\([A-C]\)|\.?$)/g)].map(m => {
-    const parts = m[2].split(/,\s*(?:and\s+)?|\s+and\s+/).map(x => x.trim());
+    const parts = m[2].split(/(?:,\s*(?:and\s+)?|\s+and\s+)(?![^()]*\))/).map(x => x.trim());
     const gold = parts.filter(x => /^[\d,]+ GP$/i.test(x));
     return { label: m[1], items: parts.filter(x => !gold.includes(x)), gold: gold.reduce((n, x) => n + number(x.split(' ')[0]), 0) };
   });

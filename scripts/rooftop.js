@@ -154,10 +154,9 @@ function friend({ name, text }) {
 }
 
 // The game, a tab's panel. `book` is the line that sends a reader to the book,
-// and `reading`, where there is one, the Reading's opening: the elf hands over
-// to it, and its door for someone who has been before stands under the first
-// choice here too.
-export function rooftop(r, book, reading) {
+// `ways` the list of the other ways in, under the first choice, and `reading`
+// whether there is a Reading for the elf to hand over to.
+export function rooftop(r, book, { ways, reading }) {
   const words = rooftopWords(), { rules, errors } = rooftopRules(r);
   if (errors.length) throw new Error(`the rooftop's numbers: ${errors.join('; ')}`);
   const told = stories(r, rules);
@@ -166,11 +165,11 @@ export function rooftop(r, book, reading) {
     const title = own.title ?? (n ? r.steps.find(s => String(s.n) === n).title : at === 'rooftop' ? r.title : r.after.title);
     const said = own.line ? [`${told[at].join(' ')} ${own.line}`] : told[at];
     const onward = own.onward && reading ? `<a class="roof-choice is-onward" href="#reading">${inline(own.onward)}</a>\n` : '';
-    const known = at === 'rooftop' && reading ? `\n<p class="roof-else"><a href="#builder">${inline(reading.doors.know)}</a></p>` : '';
+    const kind = own.kind ? `<p class="roof-kind">${inline(own.kind)}</p>\n` : '', others = at === 'rooftop' ? `\n${ways}` : '';
     return `<section class="roof-screen" data-at="${at}" data-scene="${scene}"${at === LEAP ? ` data-leap="${SHORT}"` : ''} aria-labelledby="${at}-title"${at === 'rooftop' ? '' : ' hidden'}>
-<h2 id="${at}-title" tabindex="-1">${inline(title)}</h2>
+${kind}<h2 id="${at}-title" tabindex="-1">${inline(title)}</h2>
 ${paragraphs(said)}
-${isFight(at) ? fight(r, words) : own.rule ? check(at, r, words, rules) : at === 'rooftop-next' ? `${r.cast.map(friend).join('\n')}\n${choices(own.choices)}\n${book}` : `${onward}${choices(own.choices)}${known}`}
+${isFight(at) ? fight(r, words) : own.rule ? check(at, r, words, rules) : at === 'rooftop-next' ? `${r.cast.map(friend).join('\n')}\n${choices(own.choices)}\n${book}` : `${onward}${choices(own.choices)}${others}`}
 </section>`;
   };
   return `<section class="rooftop" id="the-rooftop" role="tabpanel" aria-labelledby="tab-rooftop" tabindex="-1" data-rules="${JSON.stringify(rules).replace(/"/g, '&quot;')}" hidden>

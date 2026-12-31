@@ -8,7 +8,7 @@ import { blank, builderLink, encode } from './euphonia.build.js';
 import { openSaves } from './euphonia.saves.js';
 import { saw } from './euphonia.seer.js';
 import { inline } from './euphonia.markdown.js';
-import { checkReading, steps, asked, draw as drawDilemmas, ranked, pages, why, deeds, pictureFor, goesBy, borrowed, fnv1a, usesOf, paceOf, freshPlay, act, tonight } from './euphonia.reading.js';
+import { checkReading, critical, steps, asked, draw as drawDilemmas, ranked, pages, why, deeds, pictureFor, goesBy, borrowed, fnv1a, usesOf, paceOf, freshPlay, act, tonight } from './euphonia.reading.js';
 import { ownCharacter, ownChoice } from './euphonia.own.js';
 import { KEPT } from './euphonia.door.js';
 import { SYMBOLS, symbolSvg, sigilSvg } from './euphonia.reading.symbols.js';
@@ -35,7 +35,7 @@ const md = (tag, attrs, text) => h(tag, { ...attrs, html: inline(text) });
 
 // `file`: the promise of euphonia.reading.json, parsed.
 export async function initReading(panel, file) {
-  const stage = panel.querySelector('.r-stage'), door = panel.querySelector('.r-door'), doors = panel.querySelector('.r-doors'), label = panel.querySelector('.r-act'), road = panel.querySelector('.r-road');
+  const stage = panel.querySelector('.r-stage'), door = panel.querySelector('.r-door'), doors = panel.querySelector('.ways-in'), label = panel.querySelector('.r-act'), road = panel.querySelector('.r-road');
   // The crossroads came in the page (euphonia-page.js), and stays the same
   // element, so it is never fetched or drawn twice.
   const crossroads = stage.querySelector('.r-picture');
@@ -181,7 +181,11 @@ export async function initReading(panel, file) {
     const update = what => { play = act(play, ctx, what); saves.setPlay(id, play); paint(); };
     // A result, with the book's line about it the first time it comes up.
     const tell = (text, lesson, strong) => { result.replaceChildren(...[h('p', {}, strong ? h('strong', {}, strong) : null, strong ? ' ' : null, h('span', { html: inline(text) })), lesson && !taught.has(lesson) ? md('p', { class: 'r-from' }, d.teach[lesson]) : null].filter(Boolean)); if (lesson) taught.add(lesson); };
-    const attack = () => { const r = roll(20); tell(`to hit: ${r} on the die, ${signed(n.attack.bonus)}. ${n.attack.damage} if it lands.`, 'attack', String(r + n.attack.bonus)); };
+    // The die's two ends settle an attack themselves, whatever is added.
+    const attack = () => {
+      const r = roll(20), comes = { 20: `**Critical Hit:** ${critical(n.attack.damage)}.`, 1: 'It misses.' }[r] ?? `${n.attack.damage} if it lands.`;
+      tell(`to hit: ${r} on the die, ${signed(n.attack.bonus)}. ${comes}`, 'attack', String(r + n.attack.bonus));
+    };
     const attempt = t => { const r = roll(20); tell(`${r} on the die, ${signed(t.bonus)}.`, 'try', String(r + t.bonus)); };
     const sent = h('span', { role: 'status' });
     const small = (text, onclick, name) => h('button', { type: 'button', class: 'b-button', 'aria-label': name, onclick }, text);

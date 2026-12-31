@@ -48,6 +48,8 @@ function initTabs(list) {
     const i = names.findIndex(n => n !== 'map' && (name === n || name.startsWith(`${n}-`)));
     return i < 0 ? mapTab : i;
   };
+  // Whether the address is of something in the colophon, under every tab.
+  const inFoot = () => Boolean(document.getElementById(location.hash.slice(1))?.closest('.euphonia-foot'));
   let builder = null, reading = null, rooftop = null, globe = null, open = -1;
   // The address each tab was left at, which is where it comes back to: the
   // step the Reading or the rooftop had reached, the class being read. The
@@ -96,7 +98,7 @@ function initTabs(list) {
       rooftop = import('./euphonia.rooftop.js').then(m => { m.initRooftop(panels[i]); return drawn; });
     }
     // Where to come back to; the colophon, down the page, is no place to open.
-    try { if (!document.getElementById(location.hash.slice(1))?.closest('.euphonia-foot')) localStorage.setItem(LAST, location.hash); } catch { /* no storage: every visit is a first */ }
+    try { if (!inFoot()) localStorage.setItem(LAST, location.hash); } catch { /* no storage: every visit is a first */ }
   }
 
   list.addEventListener('click', e => {
@@ -110,14 +112,28 @@ function initTabs(list) {
     e.preventDefault();
     select((to + tabs.length) % tabs.length, { focus: true });
   });
-  // A link within the page to the builder, or back to the map's chapters.
-  addEventListener('hashchange', () => select(fromAddress(), { record: false, followed: true }));
+  // Every place in the history the page has shown is marked, so one without the
+  // mark was come to by a link, and one with it by Back or Forward.
+  const isNew = () => {
+    if (history.state?.shown) return false;
+    history.replaceState({ ...history.state, shown: true }, '');
+    return true;
+  };
+  // A link within the page to the builder, or back to the map's chapters. One
+  // that opens another tab opens it at the top, not as far down as the last
+  // was scrolled; Back keeps the reader's place, which the browser gives back.
+  addEventListener('hashchange', () => {
+    const left = open, linked = isNew();
+    select(fromAddress(), { record: false, followed: true });
+    if (linked && open !== left && !inFoot()) scrollTo(0, 0);
+  });
 
   list.hidden = false;
   let last = null;
   try { last = localStorage.getItem(LAST); } catch { /* as above */ }
   const door = landing({ hash: location.hash, search: brought.toString(), last });
   if (door) history.replaceState(history.state, '', `${location.pathname}${door}`);
+  isNew();
   select(fromAddress(), { record: false });
   const first = { [readingTab]: reading, [rooftopTab]: rooftop }[open];
   if (first) first.then(startGlobe, startGlobe);

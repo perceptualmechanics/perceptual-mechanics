@@ -170,6 +170,10 @@ export function act(play, { maxHp, uses, signature: s }, what) {
   if (what === 'short') return uses === null ? play : { ...play, uses: s.per === 'short rest' ? uses : s.back ? Math.min(uses, play.uses + 1) : play.uses };
   throw new Error(`no such action: ${what}`);
 }
+// An attack's damage as a Critical Hit deals it: its dice twice, and what is
+// added to them once ("1d8 + 3 Piercing" is "2d8 + 3 Piercing"). Damage with no
+// dice is dealt as it is.
+export const critical = damage => damage.replace(/\b(\d+)d(?=\d)/g, (_, dice) => `${2 * dice}d`);
 // The sheet's numbers the tracker shows, from what the engine built.
 export function tonight(r) {
   // Their own attack first (the Arc Gun, a Planar Strike), then their best.

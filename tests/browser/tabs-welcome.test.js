@@ -77,6 +77,29 @@ describe.each([['phone', PHONE], ['desktop', DESKTOP]])('the tabs on a %s', (_, 
     expect(moves.every(([focus, selected]) => focus === selected)).toBe(true);
   });
 
+  // A link from one tab into another, each followed from as far down as its
+  // page then stands, by a reader who hasn't opened the other yet: [from, link, the tab it opens, what shows it is there].
+  test.each([
+    ['rooftop', '.roof-screen:not([hidden]) .ways-in a[href="#builder"]', 'builder', '.sheet .sheet-abilities'],
+    ['rooftop', '.roof-screen:not([hidden]) .ways-in a[href="#tonight"]', 'map', '.map-panel.open'],
+    ['reading', '.reading .ways-in a[href="#builder"]', 'builder', '.sheet .sheet-abilities'],
+    ['books', '.colophon a[href="#welcome"]', 'map', '.map-panel.open'],
+  ])('from %s, %s opens its tab at the top, and Back goes back to the place it was left', async (from, link, tab, there) => {
+    const { page } = await at(`#${from}`);
+    await page.waitForSelector(link);
+    if (from === 'reading') await page.waitForSelector('.r-stage .r-go');
+    await page.$eval(link, a => a.scrollIntoView({ block: 'center' }));
+    const left = await page.evaluate(async () => { if (scrollY < 60) scrollTo(0, 60); await new Promise(requestAnimationFrame); return scrollY; });
+    expect(left).toBeGreaterThan(0);
+    await page.$eval(link, a => a.click());
+    await page.waitForSelector(there, { visible: true });
+    expect((await tabState(page)).selected).toBe(`tab-${tab}`);
+    expect(await page.evaluate(() => scrollY)).toBe(0);
+    await page.goBack();
+    await page.waitForFunction(t => document.getElementById(t).getAttribute('aria-selected') === 'true', {}, `tab-${from}`);
+    await page.waitForFunction(y => Math.abs(scrollY - y) <= 1, { timeout: 5000 }, left);
+  });
+
   test('the Reading, coming to a tab opened from the keyboard, leaves the focus on it', async () => {
     const { page } = await at('#rooftop');
     await page.focus('#tab-rooftop');
