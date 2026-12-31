@@ -1,9 +1,9 @@
 {
  "provenance": {
   "source": "Euphonia.md",
-  "sha256": "3c530d25e640c651a9f00226839fdd56005c9616023482b8366a8ac6b8426269",
-  "tag": "release-2026-12-30c",
-  "commit": "df7773e00842a8a98ae361416a38c5fabf377a5c",
+  "sha256": "4c884212a10792249acc865aab2ab7142a2e91db3d940b748504669612c8aeb2",
+  "tag": "release-2026-12-31",
+  "commit": "6b3722bcbb8575c97b2a0179b0142f7c507dfe9c",
   "exporter": "class-kit/site_export.py",
   "exporter_version": 53,
   "rules": {
@@ -34,7 +34,7 @@
  "data": {
   "title": "You Are on a Roof in Venice",
   "book": "A First Look",
-  "lead": "**Get a twenty-sided die (a d20), a six-sided die (a d6) and a pencil.** You don't need anyone else yet. Read until something asks you to choose or roll.\n\n**You tonight:** Hit Points **10** · Armor Class **14** · Acrobatics **+5** · Dexterity saving throw **+5** · Initiative **+3** · Shortsword **+5** to hit, **1d6 + 3** damage\n\nIt's a May night in 1668, the fair is on, and the whole city is wearing a mask. You were paid a ducat to carry a letter across Venice. A ducat is too much for a letter. You noticed that at the time.\n\nYou noticed it again when the man in the plague doctor's beak got up from his table as you did. And again on the second bridge, when there were two of him.\n\nSo now you're on a roof. Below you is a canal, black and a long way down. Ahead is a gap the width of a cart, and on the other side of it a wooden terrace where some lady dries her hair in the sun. Behind you, tiles are breaking under somebody's boots.\n\n- **To jump,** go to **1.**\n- **To turn and face him,** go to **3.**",
+  "lead": "**Get a twenty-sided die (a d20), a six-sided die (a d6) and a pencil.** You don't need anyone else yet. Read until something asks you to choose or roll.\n\n**You tonight:** Hit Points **10** · Armor Class **14** · Acrobatics **+5** · Dexterity saving throw **+5** · Initiative **+3** · Shortsword **+5** to hit, **1d6 + 3** damage\n\nIt's a May night in 1668, the fair is on, and the whole city is wearing a mask. You were paid a ducat to carry a letter across Venice. A ducat is too much for a letter. You noticed that at the time.\n\nYou noticed it again when the man in the plague doctor's beak got up from his table as you did. And again on the second bridge, when there were two of him.\n\nSo now you're on a roof. Below you is a canal, black and a long way down. Ahead is a gap the width of a cart, and on the other side of it a wooden terrace where some lady dries her hair by day. Behind you, tiles are breaking under somebody's boots.\n\n- **To jump,** go to **1.**\n- **To turn and face him,** go to **3.**",
   "steps": [
    {
     "n": 1,

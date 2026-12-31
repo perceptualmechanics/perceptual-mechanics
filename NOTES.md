@@ -4838,3 +4838,12 @@ In Chrome and Firefox it holds 60 fps turning, zoomed, with a road held and a re
 
 **Euphonia 0.6.13 (release-2026-12-30c).** *The Classes* keeps its tables with the text around them, and is 189 pages, from 188. Not a word changed, and the other eight PDFs are the same files.
 - **A section that opens with a wide table crosses the page with it.** A small table stays whole, with the paragraph that introduces it, and all but three of the roll tables stay whole.
+
+### 7.24.5 — Euphonia 0.6.14, and the Rooftop says what this is
+
+**Euphonia 0.6.14 (release-2026-12-31).** One line of *A First Look*: the lady on the terrace dries her hair by day, since it's near midnight. The Rooftop has it too, and the other eight PDFs are the same files.
+- **The first screen says "A fantasy roleplaying setting for fifth edition"** over its title, and offers Play tonight, Make a character and Explore the world under "Run". The picture gives up the room, so "Run" is whole at 402 by 684, 390 by 664 and 1512 by 739 in every theme.
+- **A sheet's attack table stands clear.** The number had no room on its right, and ran into the damage in the sheet that opens over the page ("+41d4 + 2"). It is under its heading now. In Hindustan's face two sheets ran 12 px off a phone; none does.
+- **The Reading's Attack button knows a 20 and a 1:** a Critical Hit, with its dice doubled, and a miss.
+- **"Book (charms and receipts)" is one item** in the builder's gear, not two.
+- **A link into another tab opens it at the top.** On a computer the builder had opened 2,500 px down. Back returns to your place on the Rooftop; it had gone to the top of the panel.
