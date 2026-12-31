@@ -18,6 +18,17 @@ const book = rulebook(data('srd'), data('classes'), data('characters'), data('su
 // drawn, then the map.
 const ANSWERS = reading.symbols.length + asked(reading) + 1;
 
+// What the Attack button says when the die shows n: the roll, and any line of
+// help under it.
+const attackOn = (page, n) => page.evaluate(n => {
+  const { random } = Math;
+  Math.random = () => (n - 0.5) / 20;
+  document.querySelector('.r-acts button').click();
+  Math.random = random;
+  return [...document.querySelectorAll('.r-result p')].map(p => p.textContent);
+}, n);
+const toHit = (n, { bonus }) => `${n + bonus} to hit: ${n} on the die, ${bonus < 0 ? '−' : '+'}${Math.abs(bonus)}.`;
+
 // The page draws its dilemmas at random. The phone's Reading takes what comes;
 // the desktop's draws the same ones every time (Park and Miller's generator).
 const sameDraw = () => { let n = 2; Math.random = () => (n = n * 16807 % 2147483647) / 2147483647; };
@@ -144,16 +155,8 @@ describe.each([['phone', PHONE], ['desktop', DESKTOP]])('the Reading on a %s', (
   });
   test('an attack says what a 20 and a 1 come to, and what any other roll does if it lands', async () => {
     const { answers } = await answered(), { attack } = tonight(character(book, ownCharacter(reading, answers, [], { book, character, speciesOptions, blank }).state));
-    const add = `${attack.bonus < 0 ? '−' : '+'}${Math.abs(attack.bonus)}`;
-    const rolled = n => page.evaluate(n => {
-      const { random } = Math;
-      Math.random = () => (n - 0.5) / 20;
-      document.querySelector('.r-acts button').click();
-      Math.random = random;
-      return document.querySelector('.r-result p').textContent;
-    }, n);
     for (const [n, comes] of [[20, `Critical Hit: ${critical(attack.damage)}.`], [1, 'It misses.'], [19, `${attack.damage} if it lands.`], [2, `${attack.damage} if it lands.`]])
-      expect(await rolled(n)).toBe(`${n + attack.bonus} to hit: ${n} on the die, ${add}. ${comes}`);
+      expect((await attackOn(page, n))[0]).toBe(`${toHit(n, attack)} ${comes}`);
   });
   test('"Send this to a friend" shares the words and the Reading\'s address, or copies them', async () => {
     const send = async share => page.evaluate(async share => {
@@ -430,5 +433,24 @@ test('nobody is cropped out of their own picture on a phone', async () => {
       return !y.width || y.left < f.left || y.right > f.right || y.top < f.top || y.bottom > f.bottom;
     }).map(([file]) => file), drawings);
     expect(outside).toEqual([]);
+  } finally { await close(); }
+});
+
+// Improved Critical, which a Champion has from level 3.
+test('a Champion\'s 19 is a Critical Hit if it lands, and the help says so to nobody else', async () => {
+  const champions = reading.roster.filter(p => p.level3.subclass === 'Champion'), other = reading.roster.find(p => p.level3.class === 'Fighter' && !champions.includes(p)) ?? reading.roster.find(p => !champions.includes(p));
+  expect(champions.length).toBeGreaterThan(0);
+  const answers = { ...Object.fromEntries(reading.symbols.map((r, i) => [`s${i + 1}`, { index: 0, weights: r.options[0].weights }])), ...Object.fromEntries(Array.from({ length: asked(reading) }, (_, i) => [`d${i + 1}`, { index: 0, weights: {} }])), map: { index: 0, weights: {} } };
+  const { page, close } = await open('/euphonia/', PHONE);
+  try {
+    for (const p of [...champions, other]) {
+      await page.evaluate(s => { localStorage.setItem('pm-euphonia-reading', s); location.hash = 'reading-tonight'; }, JSON.stringify({ answers, framed: true, page: 0, chosen: p.id, reached: 'tonight', drawn: [...Array(asked(reading)).keys()] }));
+      await page.reload();
+      await page.waitForSelector('.r-sheet');
+      const { attack } = tonight(character(book, p.build)), wide = champions.includes(p), twice = critical(attack.damage), lands = `${attack.damage} if it lands.`;
+      expect(await attackOn(page, 19), p.name).toEqual([`${toHit(19, attack)} ${wide ? `Critical Hit if it lands: ${twice}.` : lands}`, `${reading.teach.attack}${wide ? ' A 19 is a Critical Hit too, if it hits.' : ''}`]);
+      expect(await attackOn(page, 18), p.name).toEqual([`${toHit(18, attack)} ${lands}`]);
+      expect(await attackOn(page, 20), p.name).toEqual([`${toHit(20, attack)} Critical Hit: ${twice}.`]);
+    }
   } finally { await close(); }
 });

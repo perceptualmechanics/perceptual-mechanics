@@ -2108,6 +2108,10 @@ export function character(book, state) {
     const thrown = w.properties.find(p => p.startsWith('Thrown'))?.match(/Range ([\d/]+)/)?.[1], ammo = w.properties.find(p => p.startsWith('Ammunition'))?.match(/Range ([\d/]+)/)?.[1];
     return w.range === 'Ranged' ? `${ammo ?? thrown} feet` : `reach ${hasProperty(w, 'Reach') ? 10 : 5} feet${thrown ? `, or thrown ${thrown} feet` : ''}`;
   };
+  // The lowest number on the die that scores a Critical Hit with a weapon or
+  // an Unarmed Strike ("can score a Critical Hit on a roll of 19 or 20",
+  // Improved Critical; "18–20", Superior Critical).
+  const criticalFrom = Math.min(20, ...features.map(f => +(f.text.match(/^Your attack rolls with weapons and Unarmed Strikes can (?:now )?score a Critical Hit on a roll of (\d+)(?: or |–)20 on the d20/)?.[1] ?? 20)));
   // What adds to an attack only now and then, noted on the attacks it can
   // add to, not added in, each as its sentence bounds it: a state ("When you
   // make an attack using Strength—with either a weapon or an Unarmed
@@ -2163,7 +2167,7 @@ export function character(book, state) {
       name: magic ? `${magic.name} (${w.name})` : w.name, kind: w === UNARMED ? 'unarmed' : 'weapon', ability, bonus: mod[ability] + (proficient ? bonus : 0) + featBonus(w.range) + (magic?.n ?? 0), proficient,
       damage: flat !== null ? `${Number.isFinite(flat) ? Math.max(flat, 0) : '—'} ${type}` : `${roll}${signedMod((/^\d+d\d+$/.test(roll) ? mod[ability] : 0) + (magic?.n ?? 0))} ${type}`,
       versatile: versatile && !bigger ? `${versatile}${signedMod(mod[ability] + (magic?.n ?? 0))} ${type}` : null, reach: w === UNARMED ? 'reach 5 feet' : reach(w),
-      mastery: mastered.includes(w.name) ? w.mastery : null, disadvantage: heavy ? `Heavy, with ${heavy.ability} under ${heavy.score}` : null,
+      criticalFrom, mastery: mastered.includes(w.name) ? w.mastery : null, disadvantage: heavy ? `Heavy, with ${heavy.ability} under ${heavy.score}` : null,
       riders: riders.filter(r => r.test?.(w, ability)).map(r => r.note),
     };
   };
@@ -2243,7 +2247,7 @@ export function character(book, state) {
       damage: `${roll} ${optionRow?.['Damage Type'] ?? 'of your ancestry'}`, beams: null, versatile: null, reach: `${m[1]}-foot Cone or ${m[2]}-foot Line`, mastery: null }];
   });
   const attacks = [...magicWeapons.map(x => strike(x.w, x)), ...carriedWeapons.map(w => strike(w)), strike(UNARMED), ...ownAttacks, ...spellAttacks, ...innateAttacks, ...breaths]
-    .map(a => ({ ...a, riders: [...(a.riders ?? []), ...riders.filter(r => r.any && a.bonus !== null && a.bonus !== undefined).map(r => r.note)] }));
+    .map(a => ({ criticalFrom: 20, ...a, riders: [...(a.riders ?? []), ...riders.filter(r => r.any && a.bonus !== null && a.bonus !== undefined).map(r => r.note)] }));
   // The Monster's card, for one who carries it, as Monster Form writes it:
   // the scores it swaps ("Your Strength and Intelligence scores swap, and
   // your Dexterity and Wisdom scores swap"), and with them the Armor Class

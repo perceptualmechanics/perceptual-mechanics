@@ -179,11 +179,15 @@ export async function initReading(panel, file) {
     const hp = h('output', {}), uses = h('small', {}), trick = h('button', { type: 'button', onclick: () => { update('signature'); tell(sig.line, 'signature'); } }, sig.name, uses);
     const paint = () => { hp.textContent = `${play.hp} / ${n.hp}`; uses.textContent = most === null ? paceOf(sig) : `${'●'.repeat(play.uses)}${'○'.repeat(most - play.uses)} ${sig.back ? `${sig.back.replace('one', 'one back')}` : `until a ${sig.per}`}`; trick.disabled = most !== null && !play.uses; };
     const update = what => { play = act(play, ctx, what); saves.setPlay(id, play); paint(); };
+    // At this level only a 19 joins the 20, and only for a Champion.
+    const widened = n.attack.criticalFrom < 20, lessons = { ...d.teach, attack: `${d.teach.attack}${widened ? ` A ${n.attack.criticalFrom} is a Critical Hit too, if it hits.` : ''}` };
     // A result, with the book's line about it the first time it comes up.
-    const tell = (text, lesson, strong) => { result.replaceChildren(...[h('p', {}, strong ? h('strong', {}, strong) : null, strong ? ' ' : null, h('span', { html: inline(text) })), lesson && !taught.has(lesson) ? md('p', { class: 'r-from' }, d.teach[lesson]) : null].filter(Boolean)); if (lesson) taught.add(lesson); };
-    // The die's two ends settle an attack themselves, whatever is added.
+    const tell = (text, lesson, strong) => { result.replaceChildren(...[h('p', {}, strong ? h('strong', {}, strong) : null, strong ? ' ' : null, h('span', { html: inline(text) })), lesson && !taught.has(lesson) ? md('p', { class: 'r-from' }, lessons[lesson]) : null].filter(Boolean)); if (lesson) taught.add(lesson); };
+    // The die's two ends settle an attack themselves, whatever is added. A
+    // Critical Hit on less than a 20 still has to land.
     const attack = () => {
-      const r = roll(20), comes = { 20: `**Critical Hit:** ${critical(n.attack.damage)}.`, 1: 'It misses.' }[r] ?? `${n.attack.damage} if it lands.`;
+      const r = roll(20), twice = critical(n.attack.damage);
+      const comes = { 20: `**Critical Hit:** ${twice}.`, 1: 'It misses.' }[r] ?? (r >= n.attack.criticalFrom ? `**Critical Hit** if it lands: ${twice}.` : `${n.attack.damage} if it lands.`);
       tell(`to hit: ${r} on the die, ${signed(n.attack.bonus)}. ${comes}`, 'attack', String(r + n.attack.bonus));
     };
     const attempt = t => { const r = roll(20); tell(`${r} on the die, ${signed(t.bonus)}.`, 'try', String(r + t.bonus)); };
