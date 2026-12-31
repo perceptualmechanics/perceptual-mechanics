@@ -4847,3 +4847,7 @@ In Chrome and Firefox it holds 60 fps turning, zoomed, with a road held and a re
 - **The Reading's Attack button knows a 20 and a 1:** a Critical Hit, with its dice doubled, and a miss.
 - **"Book (charms and receipts)" is one item** in the builder's gear, not two.
 - **A link into another tab opens it at the top.** On a computer the builder had opened 2,500 px down. Back returns to your place on the Rooftop; it had gone to the top of the panel.
+
+### 7.24.6 — A Champion's 19
+
+**In the Reading, a Champion's 19 is a Critical Hit if it lands,** with its dice doubled, and the help under the roll says so. The range is read from the rule's own words (Improved Critical's 19 at level 3, Superior Critical's 18 at 15) for weapons and Unarmed Strikes. Four of the Reading's people are Champions; everyone else's 19 is as it was.

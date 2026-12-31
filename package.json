@@ -1,6 +1,6 @@
 {
   "name": "perceptual-mechanics",
-  "version": "7.24.5",
+  "version": "7.24.6",
   "type": "module",
   "engines": {
     "node": ">=22.0.0"
