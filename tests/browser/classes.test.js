@@ -225,3 +225,62 @@ describe.each([['phone', NARROW], ['desktop', DESKTOP]])('Contents on a %s', (_,
 
   test('no script errors', () => expect(errors).toEqual([]));
 });
+
+describe.each([['phone', NARROW], ['desktop', DESKTOP]])('Contents from every tab on a %s', (_, size) => {
+  const LIST = '.map-panel.open .map-panel-contents:not([hidden])';
+  const opened = async name => {
+    const o = await open(`/euphonia/#${name}`, size);
+    await o.page.waitForSelector('.map-contents-open:not([hidden])');
+    const folded = await o.page.$eval('.euphonia-menu-open', m => m.checkVisibility());
+    const contentsOpened = async () => {
+      if (folded) await o.page.click('.euphonia-menu-open');
+      await o.page.click('.map-contents-open');
+      await o.page.waitForSelector(LIST, { visible: true });
+      await o.page.waitForFunction(() => document.activeElement.matches('.map-panel-title'));
+      await still(o.page, '.map-panel');
+    };
+    return { ...o, folded, contentsOpened };
+  };
+  const tab = page => page.$eval('[role=tab][aria-selected=true]', t => t.id);
+
+  test.each([['rooftop', 'tab-rooftop'], ['reading', 'tab-reading'], ['globe', 'tab-map'], ['builder', 'tab-builder'], ['books', 'tab-books']])('from #%s it opens, and put away it leaves the reader there', async (name, id) => {
+    const { page, errors, close, folded, contentsOpened } = await opened(name);
+    try {
+      for (const away of [() => page.keyboard.press('Escape'), () => page.click('.map-panel-close')]) {
+        await contentsOpened();
+        await away();
+        await page.waitForFunction(i => !document.querySelector('.map-panel.open') && document.getElementById(i).ariaSelected === 'true', {}, id);
+        expect(await page.evaluate(() => document.activeElement.className)).toBe(folded ? 'euphonia-menu-open' : 'map-contents-open');
+      }
+      expect(errors).toEqual([]);
+    } finally { await close(); }
+  });
+
+  test('put away in the middle of a Rooftop fight, it leaves the fight as it stood', async () => {
+    const { page, close, contentsOpened } = await opened('rooftop');
+    try {
+      const fight = await page.$eval('.roof-screen:has(.roof-hp)', s => s.dataset.at);
+      await page.evaluate(h => { location.hash = h; }, fight);
+      const hp = `.roof-screen[data-at=${fight}]:not([hidden]) .roof-hp`;
+      await page.waitForSelector(hp);
+      await page.$eval(hp, x => { x.textContent = 'as it stood'; });
+      await contentsOpened();
+      await page.keyboard.press('Escape');
+      await page.waitForSelector('#tab-rooftop[aria-selected=true]');
+      expect(await page.$eval(hp, x => x.textContent)).toBe('as it stood');
+      expect(await page.evaluate(() => location.hash)).toBe(`#${fight}`);
+    } finally { await close(); }
+  });
+
+  test('a page opened from it over the builder closes onto the globe', async () => {
+    const { page, close, contentsOpened } = await opened('builder');
+    try {
+      await contentsOpened();
+      await page.click('.map-panel-contents [data-page=welcome]');
+      await page.click('.map-panel-close');
+      // A way back would have been taken by the second hashchange or frame.
+      await page.evaluate(() => new Promise(r => requestAnimationFrame(() => requestAnimationFrame(r))));
+      expect(await tab(page)).toBe('tab-map');
+    } finally { await close(); }
+  });
+});

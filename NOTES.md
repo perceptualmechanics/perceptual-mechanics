@@ -4886,3 +4886,10 @@ In Chrome and Firefox it holds 60 fps turning, zoomed, with a road held and a re
 
 **In the builder, a proficient save is marked by a ● before its ability,** as on the ready-made sheets, and a screen reader hears "proficient". The word had wrapped under the save's box on a phone and made its row 58 px tall; every row is 36 px now, in all six themes at 360 px.
 - **Copy for Roll20 stays on the line of the Advantage buttons** at 390 px in every theme, and at 360 in four. Qing's and Hindustan's wider faces still wrap there.
+
+### 7.27.0 — Contents on every tab
+
+**Contents is in the bar on every tab,** not only over the globe: in the bar on a computer, under Menu on a phone. It opens in the globe's panel, where its pages are.
+- **Put away with nothing chosen, it goes back** to the tab it was opened over, as far down as it was. A Rooftop fight stands as it stood.
+- **The bar still takes one line on a laptop.** Its small capitals are set closer between 701 and 1850 px, so with the extra word the line holds in windows as narrow as before, in all six themes.
+- **On a phone, closing Contents gives the keyboard back to Menu,** where it had been lost.

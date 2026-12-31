@@ -58,6 +58,28 @@ function initTabs(list) {
   const leftAt = names.map(n => (n === 'map' ? '#globe' : `#${n}`));
   const showBooks = initBooks(panels[booksTab]);
   const startGlobe = () => { globe ??= initMap(map); };
+  // Contents is a page of the globe's panel. Pressed over another tab it turns
+  // to the globe, whose own code then opens it, by the press or, still loading,
+  // by the address. Put away with nothing chosen, it goes back to that tab as
+  // it stood: neither is a step in the history, so nothing there starts again.
+  const contents = top.querySelector('.map-contents-open'), menu = top.querySelector('.euphonia-menu-open');
+  let over = null;
+  contents.addEventListener('click', () => {
+    if (open === mapTab) { over = null; return; }
+    const from = { tab: open, down: scrollY };
+    select(mapTab);
+    history.replaceState(history.state, '', '#contents');
+    over = from;
+  });
+  document.addEventListener('euphonia:contents-closed', e => {
+    if (over && e.detail.unused) {
+      const { tab, down } = over;
+      select(tab, { returned: true });
+      scrollTo(0, down);
+    }
+    // On a phone the button is folded into Menu.
+    (contents.checkVisibility() ? contents : menu).focus({ preventScroll: true });
+  });
   // The character the builder holds.
   const built = () => { const code = openSaves().shown(); return code ? decode(code) : null; };
   function select(i, { focus = false, record = true, followed = false, returned = false } = {}) {
@@ -65,6 +87,7 @@ function initTabs(list) {
     // Leaving the builder, the map learns whether a Revelator stands in it.
     if (open === builderTab && i !== builderTab) saw('builder', built());
     open = i;
+    over = null;
     tabs.forEach((t, k) => {
       t.setAttribute('aria-selected', String(k === i));
       t.tabIndex = k === i ? 0 : -1;
@@ -72,6 +95,8 @@ function initTabs(list) {
     });
     const isBuilder = i === builderTab, isReading = i === readingTab;
     top.classList.toggle('is-builder', i !== mapTab);
+    // Over the globe it waits for the globe to be drawn.
+    contents.hidden = i === mapTab && !map.classList.contains('is-drawn');
     // The sheet is what prints while the builder is open.
     document.documentElement.dataset.tab = names[i];
     if (focus) tabs[i].focus();

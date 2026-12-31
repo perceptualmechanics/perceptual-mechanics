@@ -471,7 +471,13 @@ export async function initMap(stage) {
   // What a name in the panel turned the glass to (a person, a place, a
   // ruler), ringed where it stands with its label.
   let marked = null;
-  const closer = createPanelCloser(panel, { focus: () => opener?.focus() }, {
+  // What Contents opened gives the focus back to its button, or, with nothing
+  // chosen from it, the reader to the tab it was opened over (euphonia.tabs.js).
+  const giveBack = () => {
+    if (opener !== contentsOpen) opener?.focus();
+    else if (!stage.hidden) document.dispatchEvent(new CustomEvent('euphonia:contents-closed', { detail: { unused: !panel.querySelector('.map-panel-contents').hidden } }));
+  };
+  const closer = createPanelCloser(panel, { focus: giveBack }, {
     closeBtn: panel.querySelector('.map-panel-close'),
     // Where the focus goes on closing is this page's to say (opener, above).
     returnToOrigin: false,
