@@ -36,7 +36,12 @@ export function rollStrip() {
   const note = text => h('p', { class: 'roll-note', html: inline(text) });
   // What the sheet knows may add to an attack, for the player to judge.
   const reminders = riders => (riders?.length ? note(`Not added: ${riders.join('; ')}.`) : null);
-  const show = (...nodes) => result.replaceChildren(...nodes.filter(Boolean));
+  // At the top of the page a computer's sheet runs past the window's foot, its
+  // strip with it, so the page comes up by what is hidden.
+  const show = (...nodes) => {
+    result.replaceChildren(...nodes.filter(Boolean));
+    scrollBy(0, Math.max(0, el.getBoundingClientRect().bottom - innerHeight));
+  };
   const setLine = to => { line = to; copy.hidden = false; status.textContent = ''; };
   function keep(...lines) {
     log = [lines.map(p => p.textContent).join(' '), ...log].slice(0, KEPT);
@@ -79,7 +84,7 @@ export function rollStrip() {
     // A sheet just opened has rolled nothing.
     clear() {
       setWay(null); from = null; log = []; line = '';
-      show(hint()); offers.replaceChildren(); last.replaceChildren(); status.textContent = '';
+      result.replaceChildren(hint()); offers.replaceChildren(); last.replaceChildren(); status.textContent = '';
       copy.hidden = kept.hidden = true; kept.open = false;
     },
     // A check, a saving throw or Initiative.

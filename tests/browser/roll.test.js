@@ -122,6 +122,17 @@ describe.each([['phone', PHONE], ['desktop', DESKTOP]])('the builder\'s sheet on
     expect(seen.filter(s => !s.inView || !s.clear || s.room < 24)).toEqual([]);
   });
 
+  // At the top of the page a computer's sheet runs past the window's foot, and
+  // its strip with it, though its first numbers can be pressed.
+  test('a number pressed where it stands brings its result into view', async () => {
+    await page.evaluate(() => { document.activeElement.blur(); scrollTo(0, 0); document.querySelector('.sheet').scrollTop = 0; });
+    if (size === PHONE) await page.evaluate(() => document.querySelector('.sheet .roll').scrollIntoView({ block: 'end' }));
+    const at = await page.evaluate(() => { const b = [...document.querySelectorAll('.sheet .roll')].map(b => b.getBoundingClientRect()).find(b => b.top >= 0 && b.bottom <= innerHeight); return [b.x + b.width / 2, b.y + b.height / 2]; });
+    await page.mouse.click(...at);
+    const seen = await page.evaluate(() => { const s = document.querySelector('.roll-strip').getBoundingClientRect(); return { top: s.top >= 0, foot: s.bottom <= innerHeight + 1, inner: document.querySelector('.sheet').scrollTop, said: document.querySelector('.roll-result').textContent }; });
+    expect(seen).toEqual({ top: true, foot: true, inner: 0, said: expect.stringContaining('on the die') });
+  });
+
   test('prints none of it', async () => {
     await page.emulateMediaType('print');
     expect(await page.evaluate(() => [getComputedStyle(document.querySelector('.roll-strip')).display, getComputedStyle(document.querySelector('.roll')).textDecorationLine])).toEqual(['none', 'none']);

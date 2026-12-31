@@ -4863,3 +4863,7 @@ In Chrome and Firefox it holds 60 fps turning, zoomed, with a road held and a re
 **A new character starts with as many magic items as the rules' table gives, and no more:** 1 at level 3, 2 at level 5, 6 at level 11, 10 at level 17. The class's own gear had come on top, so a level 3 Revelator had four. It has the first of the table's places now, the rest is listed for the DM to give, and nobody starts with an item they can't attune to. A saved character shows the new count when it is opened.
 
 **On the Rooftop, the leap always reaches the moon.** She turned to land on a timer, 650 ms after the die, so a phone that stalled for a second as she jumped never showed her cross it. She lands once she has arrived. On a computer she is before the moon for 800 ms, as she was; slowed twenty times, 567 ms, from none.
+
+### 7.25.1 — A roll in view
+
+**A number pressed at the top of the builder shows its result.** On a computer the sheet runs past the foot of the window until the page is scrolled, and the strip with it, so a roll at 1280 by 900 landed 131 px out of sight. The page now comes up by what is hidden.
