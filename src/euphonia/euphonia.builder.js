@@ -1150,7 +1150,8 @@ export async function initBuilder(panel) {
           h('ul', { class: 'sheet-items' }, gear.magicItems.filter(m => m.item).map((m, i) => h('li', {},
             det(`item-${i}`, `${m.rarity}: ${m.item.name}${m.item.member ? ` (${m.item.member})` : ''}${m.item.bonus ? `, ${m.item.bonus}` : ''}${m.item.attunement ? `, requires Attunement${m.item.attunement.by ? ` by ${m.item.attunement.by}` : ''}${result.unattuned.includes(m.item.name) ? `; carried, not attuned (${result.attunementMax} at a time)` : '; attuned'}` : ''}${m.item.living ? ', a living tradition of your homeland' : ''}`, h('div', { html: blocks(m.item.text) }))))),
           // The table's slots none of the books' items is of use in, by rarity, in one line.
-          (left => (left.length ? h('p', { class: 'sheet-note' }, `Left for the DM: ${listed([...new Set(left)].map(r => `${left.filter(x => x === r).length} ${r}`))}.`) : null))(gear.magicItems.filter(m => !m.item).map(m => m.rarity))] : null,
+          (left => (left.length ? h('p', { class: 'sheet-note' }, `Left for the DM: ${listed([...new Set(left)].map(r => `${left.filter(x => x === r).length} ${r}`))}.`) : null))(gear.magicItems.filter(m => !m.item).map(m => m.rarity)),
+          gear.gearLeft.length ? h('p', { class: 'sheet-note' }, `More of your class’s gear, for the DM to give: ${listed(gear.gearLeft)}.`) : null] : null,
         gear.forSale.length ? det('gear-for-sale', `The books’ gear you could buy (${gear.forSale.length})`,
           h('ul', { class: 'sheet-gear' }, gear.forSale.map(x => h('li', {}, `${x.name}${x.of ? ` (${x.of})` : ''}${x.countsAs ? `, counts as ${x.countsAs.join(' or ')}` : ''}, ${x.cost === null ? x.note : `${x.cost.toLocaleString('en')} GP${x.note ? ` (${x.note})` : ''}`}`)))) : null),
       h('section', { class: 'sheet-block', 'aria-labelledby': 'sheet-skills' },

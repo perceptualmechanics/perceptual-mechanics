@@ -415,16 +415,13 @@ export function verifyEuphoniaBuilder({ engine = defaultEngine, srd = read('srd'
   const magic = (cls, level, subclass) => geared([{ class: cls, level, subclass }])?.equipment.magicItems ?? [];
   const named = list => list.map(m => (m.item ? `${m.rarity} ${m.item.name}${m.item.member ? ` (${m.item.member})` : ''}${m.item.bonus ?? ''}` : `${m.rarity} —`));
   const factor = magic('Counsellor', 5, 'Factor'), gunner = magic('Mhizha', 11, 'Gunner'), chemist = magic('Mhizha', 17, 'Chemist');
-  if (named(factor.filter(m => m.classGear)).join() !== 'Common Cipher Wheel,Common Lead-Lined Writing Box,Uncommon Special Commission,Uncommon Back Stair Spyglass,Uncommon Sympathetic Miniature,Uncommon Keepsakes of the Disciplines (House Ledger)') fail(`a level 5 Factor Counsellor's magic items: ${named(factor).join(', ')}`);
+  if (named(factor.filter(m => m.classGear)).join() !== 'Uncommon Keepsakes of the Disciplines (House Ledger),Uncommon Special Commission') fail(`a level 5 Factor Counsellor's magic items: ${named(factor).join(', ')}`);
   if (!named(gunner).includes("Rare Master's Piece (Spare Barrel)") || named(gunner).some(n => /^Uncommon Master's Piece/.test(n))) fail(`a level 11 Gunner's Master's Piece should be the Rare Spare Barrel: ${named(gunner).join(', ')}`);
   if (!named(chemist).includes("Uncommon Master's Piece (Athanor)") || !named(chemist).includes('Very Rare Tuned Arc Gun+3')) fail(`a level 17 Chemist should have the Athanor and the Tuned Arc Gun at +3: ${named(chemist).join(', ')}`);
   for (const c of book.classes) {
     const sub = c.subclasses.find(x => x.source === 'Euphonia') ?? c.subclasses[0];
     const got = geared([{ class: c.name, level: 17, subclass: sub.name }]);
     if (!got) continue;
-    const table = book.higherLevelEquipment.find(r => r.lo <= 17 && r.hi >= 17).magic;
-    // The table's slots, and the class's own gear beside them.
-    if (got.equipment.magicItems.filter(m => !m.classGear).length !== table.reduce((n, r) => n + r.count, 0)) fail(`${c.name} 17: ${got.equipment.magicItems.length} magic item slots, not the table's`);
     const picked = got.equipment.magicItems.filter(m => m.item).map(m => ({ ...book.items.find(i => i.name === m.item.name), classGear: m.classGear }));
     if (new Set(picked.map(i => i.name)).size !== picked.length) fail(`${c.name} 17: an item given twice`);
     for (const i of picked) {
@@ -432,6 +429,20 @@ export function verifyEuphoniaBuilder({ engine = defaultEngine, srd = read('srd'
       if (i.who && !(i.who.class === c.name && (!i.who.subclasses || i.who.subclasses.includes(sub.name)))) fail(`${c.name} (${sub.name}) 17: given ${i.name}, which requires Attunement by ${i.attunement.by}`);
     }
   }
+  // As many items as the table gives and no more, at every row, the class's
+  // own gear among them: each has a place of its rarity, or for class gear
+  // one a step below it. At level 3 that's one: a Revelator's Atlas, and the
+  // rest of its gear named for the DM to give.
+  const RANKS = ['Common', 'Uncommon', 'Rare', 'Very Rare', 'Legendary'];
+  for (const row of book.higherLevelEquipment) for (const c of book.classes) for (const sub of c.subclasses) {
+    const items = magic(c.name, row.lo, sub.name), places = row.magic.flatMap(m => Array(m.count).fill(RANKS.indexOf(m.rarity))).sort((a, b) => b - a);
+    const least = items.map(m => Math.max(0, RANKS.indexOf(m.rarity) - (m.classGear ? book.classGear.ahead : 0))).sort((a, b) => b - a);
+    if (items.length !== places.length || least.some((n, i) => n > places[i])) fail(`a level ${row.lo} ${c.name} (${sub.name}) has more than the table gives: ${named(items).join(', ')}`);
+  }
+  const newWalker = geared([{ class: 'Revelator', level: 3, subclass: 'The Bridge' }])?.equipment;
+  if (named(newWalker?.magicItems ?? []).join() !== 'Uncommon Atlas of Roads+1' || newWalker.gearLeft.join() !== "Repeating Crossbow,Wayfarer's Cloak") fail(`a level 3 Revelator's magic items: ${named(newWalker?.magicItems ?? []).join(', ')}; left ${newWalker?.gearLeft.join(', ')}`);
+  // A weapon only to one who fights with them.
+  if (magic('Wizard', 11, 'Evoker').some(m => m.item?.kind === 'Weapon')) fail(`a level 11 Wizard is given a weapon: ${named(magic('Wizard', 11, 'Evoker')).join(', ')}`);
   // Where the items come from, as the books close them: each homeland and
   // priced place a region of the State of the World. A living tradition goes
   // only to a character of its homeland; the homeland's items come first; a
@@ -473,13 +484,10 @@ export function verifyEuphoniaBuilder({ engine = defaultEngine, srd = read('srd'
   // family member for the character's subclass or pathway ("a Danae of the
   // Token's Subclass").
   const holds = (classes, item) => (geared(classes)?.equipment.magicItems ?? []).some(m => `${m.item?.name}${m.item?.member ? ` (${m.item.member})` : ''}` === item);
-  // The table's items never need more Attunements than the class gear
-  // leaves: at level 20 nothing it gives is carried unattuned (Scott, 28
-  // November), save what the class gear alone is past the SRD's three.
+  // Nothing it gives is carried unattuned (Scott, 28 November).
   for (const c of book.classes) {
     const sub = c.subclasses.find(x => x.source === 'Euphonia') ?? c.subclasses[0], got = geared([{ class: c.name, level: 20, subclass: sub.name }]);
-    const gearNeeds = got?.equipment.magicItems.filter(m => m.classGear && m.item.attunement).length ?? 0;
-    if (got && got.unattuned.length !== Math.max(0, gearNeeds - srd.attunement_max)) fail(`a level 20 ${c.name} (${sub.name}) carries ${got.unattuned.join(', ')} unattuned; its class gear needs ${gearNeeds} of the ${srd.attunement_max} Attunements`);
+    if (got?.unattuned.length) fail(`a level 20 ${c.name} (${sub.name}) carries ${got.unattuned.join(', ')} unattuned`);
   }
   const ATTUNED = [
     ['by a class', [{ class: 'Revelator', level: 11, subclass: 'The Bridge' }], 'Atlas of Roads', [{ class: 'Fighter', level: 11, subclass: 'Champion' }]],
@@ -937,7 +945,10 @@ export function verifyEuphoniaBuilder({ engine = defaultEngine, srd = read('srd'
   // Tuned Arc Gun's to the Arc Gun and the Mhizha's spells; a shirt's +1 to
   // every save; a coat's defenses and its Armor Class without armor.
   const rated = (name, rarity) => Number(items.items.find(i => i.name === name).rarities.find(r => r.rarity === rarity)?.bonus?.match(/\d+/)?.[0] ?? 0);
-  const revelator17 = run(someone([{ class: 'Revelator', level: 17, subclass: 'The Tree' }]), 'Revelator 17');
+  // Its own Strides, and from the DM two foci; then a Crossbow and an Atlas
+  // more, past what it can attune to.
+  const walker = add => run(someone([{ class: 'Revelator', level: 17, subclass: 'The Bridge' }], { inventory: { add: add.map(name => ({ name, how: 'given' })) } }), 'Revelator 17');
+  const revelator17 = walker(['The Inked Wheel', "Walker's Spear"]), burdened = walker(['The Inked Wheel', "Walker's Spear", 'Atlas of Roads', 'Repeating Crossbow']);
   const seer = revelator17?.spellcasting.find(x => x.class === 'Revelator');
   const needing = revelator17?.equipment.magicItems.filter(m => m.item?.attunement).length ?? 0;
   // The Atlas, the Inked Wheel and the Walker's Spear each say their bonus
@@ -958,7 +969,7 @@ export function verifyEuphoniaBuilder({ engine = defaultEngine, srd = read('srd'
   const plainBow = hitOf(crossbowman, 'Shortbow');
   if (!(repeating?.bonus === plainBow?.bonus + rated('Repeating Crossbow', crossbowRarity) && repeating.damage === `1d8 + ${crossbowman.mod.Dexterity + rated('Repeating Crossbow', crossbowRarity)} Piercing`)) fail(`the Repeating Crossbow: ${JSON.stringify(repeating)} beside ${JSON.stringify(plainBow)}`);
   // A carried crossbow, not attuned, adds nothing.
-  if (revelator17?.unattuned.includes('Repeating Crossbow') && revelator17.attacks.some(a => a.name.startsWith('Repeating Crossbow'))) fail('a Repeating Crossbow not attuned still adds its bonus');
+  if (!burdened?.unattuned.includes('Repeating Crossbow') || burdened.attacks.some(a => a.name.startsWith('Repeating Crossbow'))) fail('a Repeating Crossbow not attuned still adds its bonus');
   const gunner11 = run(someone([{ class: 'Mhizha', level: 11, subclass: 'Gunner' }]), 'Mhizha 11');
   const tunedAt = gunner11?.equipment.magicItems.find(m => m.item?.name === 'Tuned Arc Gun')?.rarity, tunedN = tunedAt ? rated('Tuned Arc Gun', tunedAt) : NaN;
   if (!(hitOf(gunner11, 'Arc Gun')?.bonus === gunner11.mod.Intelligence + gunner11.bonus + tunedN && gunner11.spellcasting[0].dc === srd.attacks.spell_save_dc_base + gunner11.mod.Intelligence + gunner11.bonus + tunedN)) fail(`the Tuned Arc Gun: ${JSON.stringify({ tunedAt, arc: hitOf(gunner11, 'Arc Gun')?.bonus, dc: gunner11?.spellcasting[0].dc })}`);
@@ -972,11 +983,13 @@ export function verifyEuphoniaBuilder({ engine = defaultEngine, srd = read('srd'
   const gearOf = (cls, sub, lv) => run(someone([{ class: cls, level: lv, subclass: sub }]), `${sub} ${lv}`);
   const firstRare = book.higherLevelEquipment.find(r => r.magic.some(m => m.rarity === 'Rare')).lo;
   const gearNames = r => r?.equipment.magicItems.filter(m => m.classGear).map(m => m.item.name) ?? [];
+  // What it has, and what its class has over for the DM to give.
+  const offeredTo = r => [...gearNames(r), ...(r?.equipment.gearLeft ?? [])];
   if (!(gearNames(gearOf('Physician', 'Chirurgeon', firstRare)).includes('Bonesaw') && !gearNames(gearOf('Physician', 'Chirurgeon', firstRare - 1)).includes('Bonesaw'))) fail(`the Bonesaw: ${gearNames(gearOf('Physician', 'Chirurgeon', firstRare))} at ${firstRare}, ${gearNames(gearOf('Physician', 'Chirurgeon', firstRare - 1))} at ${firstRare - 1}`);
   const shieldTrained = book.classes.find(c => c.name === 'Physician').subclasses.map(x => x.name).filter(sub => gearOf('Physician', sub, firstRare)?.training.includes('Shield'));
-  for (const sub of book.classes.find(c => c.name === 'Physician').subclasses.map(x => x.name)) if (gearNames(gearOf('Physician', sub, firstRare)).includes('The Ward') !== ['Combat Medic', 'Chirurgeon'].includes(sub)) fail(`the Ward and the ${sub}: only one with Shield training has it (${shieldTrained.join(', ')})`);
+  for (const sub of book.classes.find(c => c.name === 'Physician').subclasses.map(x => x.name)) if (offeredTo(gearOf('Physician', sub, firstRare)).includes('The Ward') !== ['Combat Medic', 'Chirurgeon'].includes(sub)) fail(`the Ward and the ${sub}: only one with Shield training has it (${shieldTrained.join(', ')})`);
   for (const w of items.class_gear.without) if (!book.items.some(i => i.name === w.without) || !book.items.some(i => i.name === w.has) || !book.classes.some(c => c.subclasses.some(x => x.name === w.subclass))) fail(`class gear: ${w.subclass}, ${w.has} or ${w.without} isn't in the books`);
-  if (gearNames(gearOf('Physician', 'Chirurgeon', book.higherLevelEquipment.at(-1).lo)).includes('Rod of the Doctor')) fail('a Chirurgeon is given the Rod of the Doctor, which the class gear rules keep from it');
+  if (offeredTo(gearOf('Physician', 'Chirurgeon', book.higherLevelEquipment.at(-1).lo)).includes('Rod of the Doctor')) fail('a Chirurgeon is given the Rod of the Doctor, which the class gear rules keep from it');
   const last = book.higherLevelEquipment.at(-1).lo, doctor17 = gearOf('Physician', 'Doctor', last), bare17 = gearOf('Physician', 'Doctor', last - 1);
   const coatAc = 15 + doctor17?.mod.Dexterity;
   if (!(gearNames(doctor17).includes("Doctor's Coat") && !gearNames(bare17).includes("Doctor's Coat") && doctor17.armorClass.ac === coatAc && doctor17.defenses.saveAdvantages.includes('saves against spells and other magical effects')

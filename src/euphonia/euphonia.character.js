@@ -534,6 +534,7 @@ const ITEM_WEAPON_TYPE = /made with this magic weapon, and its damage is (\w+) d
 const ITEM_CASTING = /(?:a \+(\d+) bonus|a bonus(?:, determined by the item[’']s rarity,)?) to (?:spell attack rolls and to the saving throw DCs|the attack rolls and saving throw DCs|attack rolls with [^.]+?, and to the spell attack rolls and spell save DCs) of your (\w+) spells/;
 const ITEM_CASTING_ANY = /a \+(\d+) bonus to spell attack rolls\b(?! and)/;
 const ITEM_CASTING_BOTH = /Your spell save DC and spell attack (?:bonus|modifier) each increase by (\d+)/;
+const ITEM_ALONE = /\bdoesn[’']t stack with\b/;
 const ITEM_FEATURE_ATTACK = /to attack rolls with the ([\w ]+?), /;
 
 // A character, worked out. `state` is the choices, as the builder saves them;
@@ -1709,8 +1710,8 @@ export function character(book, state) {
     ...features.flatMap(f => [...f.text.matchAll(/training with ([^,.;]*(?:armor|Shields?)\b)|\b((?:Light|Medium|Heavy) armor) training\b/g)].flatMap(m => trainedIn(m[1] ?? m[2])))])];
   const higher = book.higherLevelEquipment.find(r => total >= r.lo && total <= r.hi) ?? null;
   // Magic items, as many of each rarity as the table gives past level 1,
-  // from the books' own, none of the character's own classes' chapters
-  // (that's its class gear, below) and none that comes only in the story.
+  // from the books' own, its class gear first (below), and none that comes
+  // only in the story.
   // The builder chooses, as with armour: first what another chapter makes
   // for one of its classes, then the setting's own, then other classes'
   // chapters, each the homeland's first, then in the books' order; the
@@ -1729,26 +1730,23 @@ export function character(book, state) {
   const athome = item => Number(item.from.includes(homeland) || Boolean(item.living));
   const taken = new Set();
   const RARITIES = ['Common', 'Uncommon', 'Rare', 'Very Rare', 'Legendary', 'Artifact'];
-  // A character also has its class's own gear, the magic items its chapter
-  // carries (The Classes, Introduction, Class gear): a subclass's only for
-  // that subclass, a family's only for a subclass it has a member for. Each
-  // comes a rarity ahead of the table, as The Classes rules (a Very Rare
-  // Bonesaw at 11–16, where the table first gives Rare; the Legendary coat at
-  // 17–20), in the rarest it comes in by then; a Shield only for one with
-  // Shield training, and none a subclass goes without. No row gives an
-  // Artifact a step early, so a class's Artifact (the Danae's Orna's Sister)
-  // is the DM's to give.
-  const gearArrives = r => higher && RARITIES.indexOf(r) <= RARITIES.indexOf(higher.magic.at(-1)?.rarity) + book.classGear.ahead;
+  // Its class's own gear, the magic items its chapter carries (The Classes,
+  // Introduction, Class gear): a subclass's only for that subclass, a
+  // family's only for a subclass it has a member for, a Shield only for one
+  // with Shield training, and none a subclass goes without. Each comes a
+  // rarity ahead of the table, as The Classes rules (a Very Rare Bonesaw at
+  // 11–16, where the table first gives Rare). No row gives an Artifact a step
+  // early, so a class's Artifact (the Danae's Orna's Sister) is the DM's to
+  // give.
+  const rank = rarity => RARITIES.indexOf(rarity);
   const ownGear = i => i.place.class_name && has(i.place.class_name);
-  const classGear = () => book.items.filter(i => i.magical && !i.story && ownGear(i) && usable(i) && !taken.has(i.name)
+  const classGear = !higher ? [] : book.items.filter(i => i.magical && !i.story && ownGear(i) && usable(i)
     && (!i.place.subclass || i.place.subclass === subclassOf(i.place.class_name)) && (!i.members.length || memberFor(i))
-    && !(i.kind === 'Armor' && i.base === 'Shield' && !ownTraining.includes('Shield')) && !book.classGear.without.some(w => w.without === i.name && w.subclass === subclassOf(i.place.class_name)))
-    .flatMap(i => {
-      const at = ratedAt(i, memberFor(i)).filter(r => gearArrives(r.rarity)).at(-1);
-      if (!at) return [];
-      taken.add(i.name);
-      return [{ rarity: at.rarity, classGear: true, item: { name: i.name, kind: i.kind, base: i.base, member: memberFor(i) && (memberFor(i).name ?? memberFor(i).subclass), bonus: at.bonus, attunement: i.attunement, living: Boolean(i.living), text: i.text } }];
-    });
+    && !(i.kind === 'Armor' && i.base === 'Shield' && !ownTraining.includes('Shield')) && !book.classGear.without.some(w => w.without === i.name && w.subclass === subclassOf(i.place.class_name)));
+  // An item in the best rarity it comes in, as far ahead of `slot` as class
+  // gear comes.
+  const gearAt = (item, slot) => ratedAt(item, memberFor(item)).filter(r => rank(r.rarity) <= rank(slot) + book.classGear.ahead).at(-1);
+  const pieceOf = (item, at, member) => ({ name: item.name, kind: item.kind, base: item.base, member: member && (member.name ?? member.subclass), bonus: at.bonus, attunement: item.attunement, living: Boolean(item.living), text: item.text });
   // The inventory the player keeps (a tracker; Scott, 17 November): what
   // it takes out, what it adds, bought or given (a magic item only given,
   // as the DM gives one), and the armor it wears.
@@ -1756,38 +1754,60 @@ export function character(book, state) {
   const givenMagic = (inventory.add ?? []).map((a, index) => ({ a, index, item: a.how === 'given' ? book.items.find(i => i.magical && i.name === a.name) : null })).filter(x => x.item).map(({ a, index, item }) => {
     taken.add(item.name);
     const at = item.rarities.find(r => r.rarity === a.rarity) ?? item.rarities.at(-1);
-    return { rarity: at.rarity, given: true, index, item: { name: item.name, kind: item.kind, base: item.base, member: null, bonus: at.bonus, attunement: item.attunement, living: Boolean(item.living), text: item.text } };
+    return { rarity: at.rarity, given: true, index, item: pieceOf(item, at, null) };
   });
   // The table's slots take only what's of use to this character (Scott,
   // 28 November): an item made for one of its classes or its subclass, or
   // one whose sentences the sheet's numbers read (its Armor Class, its saves,
-  // a weapon's bonus, its spells' attack and DC, a feature's attack), and
+  // a weapon's bonus for one who fights with weapons, its spells' attack and DC, a feature's attack), and
   // none needing Attunement past the three the class gear and the DM's
   // items leave. A slot nothing fits is the DM's.
   const castsSpells = known.some(k => k.rules.slotLevels.length || k.rules.pact);
+  const armed = !castsSpells || features.some(f => ['Extra Attack', 'Weapon Mastery'].includes(f.name));
   const useful = item => nearness(item) <= 1 || [ITEM_AC, ITEM_BARE, ITEM_SAVES].some(re => re.test(item.text))
-    || ((item.kind === 'Weapon' || ITEM_WIELDED.test(item.text)) && (ITEM_WEAPON.test(item.text) || ITEM_WEAPON_RATED.test(item.text)))
+    || (armed && (item.kind === 'Weapon' || ITEM_WIELDED.test(item.text)) && (ITEM_WEAPON.test(item.text) || ITEM_WEAPON_RATED.test(item.text)))
     || (ITEM_CASTING.test(item.text) && has(item.text.match(ITEM_CASTING)[2])) || (castsSpells && (ITEM_CASTING_ANY.test(item.text) || ITEM_CASTING_BOTH.test(item.text)));
-  // What the player took out frees its Attunement for the table's.
-  const notTakenOut = m => !m.item || !(inventory.remove ?? []).includes(m.item.name);
-  const gearGiven = [...classGear(), ...givenMagic].filter(notTakenOut);
-  let attuneLeft = Math.max(0, book.attunementMax - gearGiven.filter(m => m.item?.attunement).length);
+  // What the player took out keeps its place and frees its Attunement.
+  const stays = name => !(inventory.remove ?? []).includes(name);
+  const fromDm = givenMagic.filter(m => stays(m.item.name));
+  let attuneLeft = Math.max(0, book.attunementMax - fromDm.filter(m => m.item.attunement).length);
+  const open = new Map((higher?.magic ?? []).map(({ count, rarity }) => [rarity, count]));
+  const picks = [];
+  const take = (slot, item, at, member, classGear) => {
+    open.set(slot, open.get(slot) - 1);
+    taken.add(item.name);
+    if (!stays(item.name)) return;
+    if (item.attunement) attuneLeft--;
+    picks.push({ rarity: at.rarity, classGear, item: pieceOf(item, at, member) });
+  };
+  // The class gear has the first of the table's places, and no more than
+  // the table has (Scott, 31 December: a level 3 Revelator had three
+  // Uncommon items beside the Common one). The rarest place first, each to
+  // an item of its rarity or as far ahead as class gear comes: what raises
+  // its spells first (one item of those that say their bonus "doesn't stack
+  // with" another's), then its subclass's own, then the rest, and a weapon
+  // last in the hands of one who doesn't fight with them. What's over is the
+  // DM's to give.
+  const raises = item => ITEM_CASTING.test(item.text) || ITEM_CASTING_BOTH.test(item.text);
+  const wanted = item => 2 * (raises(item) ? 0 : item.place.subclass || item.members.length ? 1 : 2) + Number(item.kind === 'Weapon' && !armed);
+  for (const slot of (higher?.magic ?? []).toSorted((a, b) => rank(b.rarity) - rank(a.rarity)).flatMap(({ count, rarity }) => Array(count).fill(rarity))) {
+    const alone = [...picks, ...fromDm].some(m => ITEM_ALONE.test(m.item.text));
+    const best = classGear.filter(i => !taken.has(i.name) && (!i.attunement || attuneLeft) && !(alone && ITEM_ALONE.test(i.text)))
+      .map(i => ({ i, at: gearAt(i, slot) })).filter(x => x.at && rank(x.at.rarity) >= rank(slot))
+      .toSorted((a, b) => rank(b.at.rarity) - rank(a.at.rarity) || wanted(a.i) - wanted(b.i))[0];
+    if (best) take(slot, best.i, best.at, memberFor(best.i), true);
+  }
+  const gearLeft = classGear.filter(i => !taken.has(i.name) && gearAt(i, higher.magic.at(-1).rarity)).map(i => i.name);
   // The items of use, nearest the character first, each in the rarest of
   // the table's slots still open that it comes in, so the Attunements left
   // go to the most its own (a Chemist's Athanor before any crossbow).
-  const open = new Map((higher?.magic ?? []).map(({ count, rarity }) => [rarity, count]));
-  const picks = [];
   for (const item of book.items.filter(i => i.magical && !i.story && !ownGear(i) && !taken.has(i.name) && usable(i) && useful(i)).toSorted((a, b) => nearness(a) - nearness(b) || athome(b) - athome(a))) {
     if (item.attunement && !attuneLeft) continue;
-    const member = memberFor(item), at = ratedAt(item, member).filter(r => open.get(r.rarity) > 0).toSorted((x, y) => RARITIES.indexOf(y.rarity) - RARITIES.indexOf(x.rarity))[0];
-    if (!at) continue;
-    open.set(at.rarity, open.get(at.rarity) - 1);
-    taken.add(item.name);
-    if (item.attunement) attuneLeft--;
-    picks.push({ rarity: at.rarity, item: { name: item.name, kind: item.kind, base: item.base, member: member && (member.name ?? member.subclass), bonus: at.bonus, attunement: item.attunement, living: Boolean(item.living), text: item.text } });
+    const member = memberFor(item), at = ratedAt(item, member).filter(r => open.get(r.rarity) > 0).toSorted((x, y) => rank(y.rarity) - rank(x.rarity))[0];
+    if (at) take(at.rarity, item, at, member, false);
   }
-  const magicItems = [...picks, ...[...open].flatMap(([rarity, n]) => Array.from({ length: n }, () => ({ rarity, item: null }))), ...gearGiven]
-    .filter(notTakenOut).toSorted((a, b) => RARITIES.indexOf(a.rarity) - RARITIES.indexOf(b.rarity));
+  const magicItems = [...picks, ...[...open].flatMap(([rarity, n]) => Array.from({ length: n }, () => ({ rarity, item: null }))), ...fromDm]
+    .toSorted((a, b) => rank(a.rarity) - rank(b.rarity));
   // What the magic items do to the numbers, each as its sentence says, the
   // character wearing or holding them and attuned to as many as the SRD
   // allows ("You can be attuned to no more than three magic items at a
@@ -1799,7 +1819,7 @@ export function character(book, state) {
   // attack rolls and to the saving throw DCs of your Revelator spells", the
   // highest of those that "doesn't stack with another Danae focus's bonus";
   // and the Tuned Arc Gun's bonus to "attack rolls with the Arc Gun".
-  const attuned = magicItems.filter(m => m.item?.attunement).toSorted((a, b) => RARITIES.indexOf(b.rarity) - RARITIES.indexOf(a.rarity)).slice(0, book.attunementMax).map(m => m.item.name);
+  const attuned = magicItems.filter(m => m.item?.attunement).toSorted((a, b) => rank(b.rarity) - rank(a.rarity)).slice(0, book.attunementMax).map(m => m.item.name);
   const inUse = magicItems.filter(m => m.item && (!m.item.attunement || attuned.includes(m.item.name))).map(m => ({ ...m.item, rated: Number(m.item.bonus?.match(/^\+(\d+)$/)?.[1] ?? 0) }));
   const unattuned = magicItems.filter(m => m.item?.attunement && !inUse.some(x => x.name === m.item.name)).map(m => m.item.name);
   const said = (item, re) => item.text.match(re);
@@ -1990,7 +2010,7 @@ export function character(book, state) {
   // is left; the rest, a high level's fortune, travels as a bill of exchange
   // or a letter of credit, and weighs nothing.
   const coin = Math.min(left, kits.reduce((n, k) => n + k.gold, 0));
-  const equipment = { carried, buying: { place: market, places, chosen: places.includes(state.market) }, kits: kits.map(k => ({ from: k.from, items: k.items })), bought: gear.spent ? { name: worn.madeFrom ?? worn.name, cost: gear.spent } : null, gold: left, coin, paper: left - coin, levelGold: higher?.gold ?? 0, roll: higher?.roll ?? null, magicItems, forSale };
+  const equipment = { carried, buying: { place: market, places, chosen: places.includes(state.market) }, kits: kits.map(k => ({ from: k.from, items: k.items })), bought: gear.spent ? { name: worn.madeFrom ?? worn.name, cost: gear.spent } : null, gold: left, coin, paper: left - coin, levelGold: higher?.gold ?? 0, roll: higher?.roll ?? null, magicItems, gearLeft, forSale };
   // What it all weighs, by the SRD's tables: the gear (and its inverted
   // names, "Clothes, Traveler's" for "Traveler's Clothes"), armor, weapons,
   // tools, ammunition by its bundle ("20 Arrows" from "Arrows | 20 | … |
