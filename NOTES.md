@@ -4881,3 +4881,8 @@ In Chrome and Firefox it holds 60 fps turning, zoomed, with a road held and a re
 **Back from another tab always returns to your place.** The Books page scrolled itself to the top, and the browser gave a place back while the shorter tab still showed, so which won was a race.
 
 **The builder's sheet fits a phone 360 px wide.** Its abilities ran 12 to 38 px off the side in three themes.
+
+### 7.26.1 — A proficient save's mark
+
+**In the builder, a proficient save is marked by a ● before its ability,** as on the ready-made sheets, and a screen reader hears "proficient". The word had wrapped under the save's box on a phone and made its row 58 px tall; every row is 36 px now, in all six themes at 360 px.
+- **Copy for Roll20 stays on the line of the Advantage buttons** at 390 px in every theme, and at 360 in four. Qing's and Hindustan's wider faces still wrap there.
