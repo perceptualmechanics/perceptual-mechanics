@@ -43,15 +43,24 @@ export function rollPicture({ what, verdict = null, how, comes = null, sides, di
     el,
     turn() { if (!many) for (const f of faces) f.textContent = 1 + Math.floor(Math.random() * sides); },
     land() {
-      faces.forEach((f, i) => { f.textContent = drawn[i]; f.parentElement.classList.toggle('is-out', counts !== null && i !== counts); });
+      faces.forEach((f, i) => {
+        const { classList } = f.parentElement;
+        f.textContent = drawn[i];
+        classList.toggle('is-out', counts !== null && i !== counts);
+        // A d20's two ends show, whatever the roll was for and whether or not
+        // that die counts.
+        if (sides === 20) { classList.toggle('is-one', drawn[i] === 1); classList.toggle('is-twenty', drawn[i] === 20); }
+      });
       if (state) el.classList.add(`is-${state}`);
     },
   };
 }
 // A d20's picture. `comes` is what it leads to, where nothing else will say so.
+// A check's 20 flashes as a Critical Hit does and is nothing more: only an
+// attack is settled by the die.
 export const d20Picture = (what, r, { way = null, comes = null } = {}) => rollPicture({
   what, sides: 20, dice: r.dice, counts: way ? r.dice.indexOf(r.natural) : null, total: r.total, comes,
-  verdict: comes ? null : r.misses ? 'It misses' : r.critical ? `Critical Hit${r.natural === 20 ? '' : ' if it lands'}` : null, state: r.misses ? 'miss' : r.critical ? 'critical' : null,
+  verdict: comes ? null : r.misses ? 'It misses' : r.critical ? `Critical Hit${r.natural === 20 ? '' : ' if it lands'}` : null, state: r.misses ? 'miss' : r.critical ? 'critical' : r.natural === 20 ? 'twenty' : null,
   how: `${r.natural} ${r.plus < 0 ? '−' : '+'} ${Math.abs(r.plus)}${way ? `, with ${way === 'advantage' ? 'Advantage' : 'Disadvantage'}` : ''}`,
 });
 

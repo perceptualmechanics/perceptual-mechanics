@@ -1257,7 +1257,7 @@ a.b-card-name:focus-visible { outline: none; }
 .r-acts button:disabled { opacity: 0.6; cursor: default; }
 .r-acts small { display: block; font-size: 0.86rem; }
 .r-result { min-height: 5rem; padding-top: 0.65rem; border-top: 1px solid var(--sheet-rule); }
-.r-result .tray-line { --on: var(--paper); --says: var(--ink); --bright: var(--sheet-mark); min-height: 0; }
+.r-result .tray-line { --on: var(--paper); --says: var(--ink); --bright: var(--sheet-mark); --gray: color-mix(in srgb, var(--says) 35%, var(--on)); min-height: 0; }
 .r-result .tray-line + p { margin-top: 0.4rem; }
 .r-result .die-row { --d: 3.4rem; }
 .r-result .tray-total { font-size: 2.5rem; color: var(--case); }
@@ -1401,14 +1401,21 @@ a.b-card-name:focus-visible { outline: none; }
 
 /* One roll: its dice, what it was, what it comes to. --on is what it lies on,
    --says its words; the quieter of those keep 4.5 to 1 in every theme. */
-.tray-line { --quiet: color-mix(in srgb, var(--says) 85%, var(--on)); display: flex; align-items: center; gap: 0.8rem; min-height: 4.4rem; color: var(--says); }
+.tray-line { --quiet: color-mix(in srgb, var(--says) 85%, var(--on)); --gray: color-mix(in srgb, var(--says) 70%, var(--on)); display: flex; align-items: center; gap: 0.8rem; min-height: 4.4rem; color: var(--says); }
 .die-row { --d: 2.9rem; flex: none; display: flex; flex-wrap: wrap; align-items: center; gap: 0.35rem; }
 .die-row:has([data-sides="20"]) { --d: 3.9rem; }
 .die-row[data-dice=few] { --d: 2.4rem; }
 .die-row[data-dice=several] { --d: 2rem; flex: 0 1 auto; max-width: 11.4rem; }
 .die-count { margin-left: 0.2rem; font-size: 1.2rem; font-variant-numeric: lining-nums; }
-/* Of two, the one that doesn't count. */
+/* Of two, the one that doesn't count: small and faded, but for a 20, which
+   keeps its colour and has a bright edge, so a lost one is seen. */
 .die.is-out { fill: color-mix(in srgb, var(--accent) 66%, var(--on)); scale: 0.8; }
+.die.is-out.is-twenty { fill: var(--accent); }
+.die.is-out.is-twenty svg { overflow: visible; }
+.die.is-out.is-twenty polygon:first-child { stroke: var(--text); stroke-width: 7; stroke-linejoin: round; paint-order: stroke; }
+/* A 1 on a d20 goes gray, and slumps if it counts. */
+.die.is-one { fill: var(--gray); }
+.die.is-one:not(.is-out) { rotate: 9deg; translate: 0 2px; }
 .tray-says { flex: 1; min-width: 0; line-height: 1.3; }
 .tray-says > span { display: block; }
 .is-tumbling > .tray-total, .is-tumbling > .tray-says > :not(.tray-what) { color: transparent; }
@@ -1419,7 +1426,6 @@ a.b-card-name:focus-visible { outline: none; }
 .is-dc > .tray-total { font-size: 2.2rem; }
 .is-critical :is(.tray-total, .tray-verdict) { color: var(--bright); }
 .is-miss > .tray-total { color: var(--quiet); }
-.is-miss .die:not(.is-out) { fill: color-mix(in srgb, var(--says) 70%, var(--on)); rotate: 9deg; translate: 0 2px; }
 
 /* The tray at the sheet's foot, the case's own wood: in view as long as the
    sheet is, above a phone's tabs, and an iPhone's home line where there are
@@ -1482,8 +1488,8 @@ a.b-card-name:focus-visible { outline: none; }
 @keyframes tray-shine { 0% { box-shadow: 0 0 0 0 var(--accent); } 30% { box-shadow: 0 0 0 3px var(--accent); } 100% { box-shadow: 0 0 0 14px transparent; } }
 .is-tumbling .die { animation: die-tumble 0.52s cubic-bezier(0.3, 0.7, 0.4, 1); }
 .is-landed > .tray-total { animation: total-land 0.28s ease-out; }
-.is-landed.is-miss .die:not(.is-out) { animation: die-slump 0.4s ease-out; }
-.roll-tray:has(.is-landed.is-critical) { animation: tray-shine 0.9s ease-out; }
+.is-landed .die.is-one:not(.is-out) { animation: die-slump 0.4s ease-out; }
+:is(.roll-tray, .r-result):has(.is-landed:is(.is-critical, .is-twenty)) { animation: tray-shine 0.9s ease-out; }
 
 /* A person's character sheet (euphonia.sheet.js), over the page in the
    builder's sheet: the book's sheet generator writes its structure (a header

@@ -4898,3 +4898,9 @@ In Chrome and Firefox it holds 60 fps turning, zoomed, with a road held and a re
 
 **The Plenum's button is gone from the bar.** The line under the globe turns the Wheel to the Plenum and back, and a screen reader hears which way its button turns.
 - **The globe's bar is about 100 px shorter,** so it takes one line in narrower windows: from 1404 to 1612 px by theme, where it was 1490 to 1707. The closer spacing now stops at 1750 px.
+
+### 7.29.0 — A natural 1, a natural 20
+
+**The die shows its two ends on any roll,** a check, a save or Initiative as well as an attack. A 1 goes gray and slumps, and a 20 flashes the tray once. The total keeps its color and nothing more is said: a check doesn't fail on a 1 or succeed on a 20.
+- **Of two dice, only the one that counts moves.** The other stays small and still, but a 20 there keeps its full color with a bright edge, and a 1 goes gray, so neither is missed.
+- **The Reading's die does the same,** and its gray is lighter: the number on it fell short of 4.5 to 1 against the sheet's own gray, and now holds it in all six themes.

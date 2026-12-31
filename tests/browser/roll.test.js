@@ -324,6 +324,53 @@ describe('the dice in the tray', () => {
     }
   });
 
+  // What each die is painted and how it lies, the total's colour, and what
+  // moves as it lands, beside an ordinary roll's.
+  const reaction = page => page.evaluate(async () => {
+    const tray = document.querySelector('.roll-tray'), css = (el, p) => getComputedStyle(el).getPropertyValue(p);
+    const swatch = document.body.appendChild(document.createElement('i'));
+    const gold = (swatch.style.color = css(document.documentElement, '--accent'), css(swatch, 'color'));
+    swatch.remove();
+    return {
+      dice: [...tray.querySelectorAll('.die')].map(d => ({ gold: css(d, 'fill') === gold, fill: css(d, 'fill'), slumped: css(d, 'rotate') !== 'none', small: css(d, 'scale') !== 'none', edged: css(d.querySelector('polygon'), 'stroke') !== 'none' })),
+      total: css(tray.querySelector('.tray-total'), 'color'), verdict: tray.querySelector('.tray-verdict')?.textContent ?? null,
+      moves: [...new Set(tray.getAnimations({ subtree: true }).map(a => a.animationName))].filter(n => n !== 'total-land'),
+    };
+  });
+  const HOW = [['a reader', {}], ['one who wants no movement', { media: [{ name: 'prefers-reduced-motion', value: 'reduce' }] }]];
+  test.each(HOW)('a check\'s 1 slumps gray and its 20 flashes the tray, in no other words or colour, for %s', async (who, how) => {
+    const { page, close } = await open(link(champion), DESKTOP, how), moving = who === 'a reader';
+    try {
+      await page.waitForSelector('.sheet:not([hidden]) .roll');
+      for (const name of [`Roll Initiative, ${signed(rules(champion).initiative)}`, await page.$eval('.sheet-abilities tbody td:nth-child(3) .roll', b => b.ariaLabel), await page.$eval('.sheet-abilities tbody td:nth-child(4) .roll', b => b.ariaLabel)]) {
+        const roll = async (...faces) => { await fix(page, ...faces.map(f => [f, 20])); await press(page, name); return reaction(page); };
+        const plain = await roll(12), one = await roll(1), twenty = await roll(20);
+        expect(plain).toMatchObject({ dice: [{ gold: true, slumped: false, small: false, edged: false }], verdict: null, moves: [] });
+        expect(one).toMatchObject({ dice: [{ gold: false, slumped: true, small: false }], total: plain.total, verdict: null, moves: moving ? ['die-slump'] : [] });
+        expect(twenty).toMatchObject({ dice: [plain.dice[0]], total: plain.total, verdict: null, moves: moving ? ['tray-shine'] : [] });
+        expect(await said(page)).toEqual([expect.stringMatching(/ 20 on the die, [+−]\d+\.$/)]);
+      }
+    } finally { await close(); }
+  });
+
+  // Of two, only the die that counts moves anything; a 20 or a 1 on the other
+  // is seen all the same.
+  test('the die that doesn\'t count keeps a 20\'s gold, with an edge, and a 1\'s gray, and lies still', async () => {
+    const { page, close } = await open(link(champion), DESKTOP);
+    try {
+      await page.waitForSelector('.sheet:not([hidden]) .roll');
+      const roll = async (way, ...faces) => { await choose(page, way); await fix(page, ...faces.map(f => [f, 20])); await press(page, `Roll Initiative, ${signed(rules(champion).initiative)}`); return reaction(page); };
+      const faded = await roll('Advantage', 12, 5), lost = await roll('Disadvantage', 12, 20), dodged = await roll('Advantage', 12, 1), both = await roll('Disadvantage', 1, 20), twice = await roll('Advantage', 1, 1);
+      expect(faded).toMatchObject({ dice: [{ gold: true, small: false }, { gold: false, small: true, slumped: false, edged: false }], moves: [] });
+      expect(lost).toMatchObject({ dice: [{ gold: true }, { gold: true, small: true, slumped: false, edged: true }], moves: [] });
+      expect(dodged).toMatchObject({ dice: [{ gold: true }, { gold: false, small: true, slumped: false, edged: false }], moves: [] });
+      expect(dodged.dice[1].fill).not.toBe(faded.dice[1].fill);
+      expect(both).toMatchObject({ dice: [{ gold: false, slumped: true, small: false }, { gold: true, small: true, slumped: false, edged: true }], moves: ['die-slump'] });
+      expect(both.dice[0].fill).toBe(dodged.dice[1].fill);
+      expect(twice).toMatchObject({ dice: [{ slumped: true }, { slumped: false, small: true, fill: both.dice[0].fill }] });
+    } finally { await close(); }
+  });
+
   // Pressed again before they are down, the first throw is not lost.
   test('a throw cut short by the next is still kept', async () => {
     const { page, close } = await open(link(champion), DESKTOP);
@@ -380,7 +427,7 @@ describe('the dice in the tray', () => {
     try {
       await page.waitForSelector('.sheet:not([hidden]) .roll');
       const a = rules(champion).attacks.find(x => damageOf(x.damage)?.dice), least = [];
-      for (const faces of [[20, 5], [1, 1], [12, 5]]) {
+      for (const faces of [[20, 5], [1, 1], [12, 5], [12, 20], [1, 20]]) {
         await choose(page, 'Disadvantage');
         await fix(page, ...faces.map(f => [f, 20]));
         await press(page, `Roll ${a.name}, ${signed(a.bonus)} to hit`);

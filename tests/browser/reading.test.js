@@ -160,6 +160,38 @@ describe.each([['phone', PHONE], ['desktop', DESKTOP]])('the Reading on a %s', (
     for (const [n, comes] of [[20, `Critical Hit: ${critical(attack.damage)}.`], [1, 'It misses.'], [19, `${attack.damage} if it lands.`], [2, `${attack.damage} if it lands.`]])
       expect((await attackOn(page, n))[0]).toBe(`${toHit(n, attack)} ${comes}`);
   });
+  // The tray's die, so the tray's reactions: what you try can't fail on a 1.
+  test('something you try goes gray and slumps on a 1, and flashes on a 20, and says no more than the sum', async () => {
+    for (const [n, gray, moves] of [[12, false, []], [1, true, ['die-slump']], [20, false, ['tray-shine']]]) {
+      const got = await page.evaluate(async n => {
+        const { random } = Math;
+        Math.random = () => (n - 0.5) / 20;
+        document.querySelectorAll('.r-acts')[1].querySelector('button').click();
+        Math.random = random;
+        const box = document.querySelector('.r-result');
+        while (box.querySelector('.is-tumbling')) await new Promise(requestAnimationFrame);
+        return { gray: box.querySelector('.die').matches('.is-one'), verdict: box.querySelector('.tray-verdict') !== null, said: box.querySelector('p').textContent, moves: box.getAnimations({ subtree: true }).map(a => a.animationName).filter(x => x !== 'total-land') };
+      }, n);
+      expect(got).toEqual({ gray, verdict: false, said: expect.stringMatching(new RegExp(` ${n} on the die, [+−]\\d+\\.$`)), moves });
+    }
+  });
+  test('the number on a gray die holds 4.5 to 1 in every theme', async () => {
+    expect((await attackOn(page, 1))[0]).toContain('It misses.');
+    const least = await page.evaluate(ids => {
+      const ink = document.createElement('canvas').getContext('2d', { willReadFrequently: true }), root = document.documentElement, pick = document.querySelector('.theme-pick select'), was = pick.value;
+      const light = colour => { ink.fillStyle = colour; ink.fillRect(0, 0, 1, 1); return [...ink.getImageData(0, 0, 1, 1).data].slice(0, 3).map(v => v / 255).map(v => (v <= 0.04045 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4)).reduce((sum, v, i) => sum + v * [0.2126, 0.7152, 0.0722][i], 0); };
+      const wear = id => { pick.value = id; pick.dispatchEvent(new Event('change', { bubbles: true })); return root.dataset.theme; };
+      const out = ids.map(id => {
+        wear(id);
+        const { fill, color } = getComputedStyle(document.querySelector('.r-result .die')), [hi, lo] = [light(fill), light(color)].sort((x, y) => y - x);
+        return [fill, Math.round((hi + 0.05) / (lo + 0.05) * 100) / 100];
+      });
+      wear(was);
+      return out;
+    }, THEMES.map(t => t.id));
+    expect(new Set(least.map(([fill]) => fill)).size).toBe(THEMES.length);
+    expect(least.filter(([, ratio]) => ratio < 4.5)).toEqual([]);
+  });
   test('"Send this to a friend" shares the words and the Reading\'s address, or copies them', async () => {
     const send = async share => page.evaluate(async share => {
       const got = [];
