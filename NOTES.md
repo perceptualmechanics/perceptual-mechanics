@@ -4851,3 +4851,13 @@ In Chrome and Firefox it holds 60 fps turning, zoomed, with a road held and a re
 ### 7.24.6 — A Champion's 19
 
 **In the Reading, a Champion's 19 is a Critical Hit if it lands,** with its dice doubled, and the help under the roll says so. The range is read from the rule's own words (Improved Critical's 19 at level 3, Superior Critical's 18 at 15) for weapons and Unarmed Strikes. Four of the Reading's people are Champions; everyone else's 19 is as it was.
+
+### 7.25.0 — Sheets that roll
+
+**The numbers on a sheet roll,** in the builder and on the 203 ready-made characters: ability modifiers, saves, skills, Initiative and attacks. An attack rolls to hit, then offers its damage, doubled for a Critical Hit; each beam of a cantrip rolls by itself, and a spell that forces a save shows its DC.
+- **Advantage and Disadvantage last one roll,** with both dice shown. Where the sheet knows of a Disadvantage it is rolled, with its reason, and Advantage cancels it.
+- **The result stays in view** at the foot of the sheet, with the last five rolls and what may add to the damage, named and not added. None of it prints.
+- **Copy for Roll20** copies the roll as a line for its chat, "Stealth: [[1d20+5]]". The page throws the same formula it copies, and the Reading's dice are the same ones.
+- **Nine ready-made sheets have an attacks table,** and theirs roll. The others give their attacks in prose, which is left as written.
+
+**A new character starts with as many magic items as the rules' table gives, and no more:** 1 at level 3, 2 at level 5, 6 at level 11, 10 at level 17. The class's own gear had come on top, so a level 3 Revelator had four. It has the first of the table's places now, the rest is listed for the DM to give, and nobody starts with an item they can't attune to. A saved character shows the new count when it is opened.
