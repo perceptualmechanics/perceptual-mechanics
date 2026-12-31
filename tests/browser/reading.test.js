@@ -4,7 +4,8 @@
 // what it builds; this checks the page shows the same.
 import { readFileSync } from 'node:fs';
 import { describe, test, expect, beforeAll, afterAll } from 'vitest';
-import { pages, ranked, asked, critical, deeds, pictureFor, goesBy, tonight } from '../../src/euphonia/euphonia.reading.js';
+import { pages, ranked, asked, deeds, pictureFor, goesBy, tonight } from '../../src/euphonia/euphonia.reading.js';
+import { critical } from '../../src/euphonia/euphonia.roll.js';
 import { ownCharacter, ownChoice } from '../../src/euphonia/euphonia.own.js';
 import { rulebook, character, speciesOptions } from '../../src/euphonia/euphonia.character.js';
 import { blank, decode, PARAM } from '../../src/euphonia/euphonia.build.js';

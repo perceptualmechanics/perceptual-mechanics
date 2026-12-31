@@ -8,7 +8,8 @@ import { blank, builderLink, encode } from './euphonia.build.js';
 import { openSaves } from './euphonia.saves.js';
 import { saw } from './euphonia.seer.js';
 import { inline } from './euphonia.markdown.js';
-import { checkReading, critical, steps, asked, draw as drawDilemmas, ranked, pages, why, deeds, pictureFor, goesBy, borrowed, fnv1a, usesOf, paceOf, freshPlay, act, tonight } from './euphonia.reading.js';
+import { check, signed, toHit } from './euphonia.roll.js';
+import { checkReading, steps, asked, draw as drawDilemmas, ranked, pages, why, deeds, pictureFor, goesBy, borrowed, fnv1a, usesOf, paceOf, freshPlay, act, tonight } from './euphonia.reading.js';
 import { ownCharacter, ownChoice } from './euphonia.own.js';
 import { KEPT } from './euphonia.door.js';
 import { SYMBOLS, symbolSvg, sigilSvg } from './euphonia.reading.symbols.js';
@@ -28,8 +29,6 @@ const ROUTE = '#reading';
 // the book's people, who go by their ids.
 const OWN = 'own';
 const sentence = said => `${said[0].toUpperCase()}${said.slice(1)}.`;
-const signed = n => (n < 0 ? `−${-n}` : `+${n}`);
-const roll = sides => 1 + Math.floor(Math.random() * sides);
 // The book's words, which carry its emphasis.
 const md = (tag, attrs, text) => h(tag, { ...attrs, html: inline(text) });
 
@@ -183,14 +182,9 @@ export async function initReading(panel, file) {
     const widened = n.attack.criticalFrom < 20, lessons = { ...d.teach, attack: `${d.teach.attack}${widened ? ` A ${n.attack.criticalFrom} is a Critical Hit too, if it hits.` : ''}` };
     // A result, with the book's line about it the first time it comes up.
     const tell = (text, lesson, strong) => { result.replaceChildren(...[h('p', {}, strong ? h('strong', {}, strong) : null, strong ? ' ' : null, h('span', { html: inline(text) })), lesson && !taught.has(lesson) ? md('p', { class: 'r-from' }, lessons[lesson]) : null].filter(Boolean)); if (lesson) taught.add(lesson); };
-    // The die's two ends settle an attack themselves, whatever is added. A
-    // Critical Hit on less than a 20 still has to land.
-    const attack = () => {
-      const r = roll(20), twice = critical(n.attack.damage);
-      const comes = { 20: `**Critical Hit:** ${twice}.`, 1: 'It misses.' }[r] ?? (r >= n.attack.criticalFrom ? `**Critical Hit** if it lands: ${twice}.` : `${n.attack.damage} if it lands.`);
-      tell(`to hit: ${r} on the die, ${signed(n.attack.bonus)}. ${comes}`, 'attack', String(r + n.attack.bonus));
-    };
-    const attempt = t => { const r = roll(20); tell(`${r} on the die, ${signed(t.bonus)}.`, 'try', String(r + t.bonus)); };
+    const { bonus, damage, criticalFrom } = n.attack;
+    const attack = () => { const r = toHit({ bonus, damage, criticalFrom }); tell(r.text, 'attack', String(r.total)); };
+    const attempt = t => { const r = check(t.bonus); tell(r.text, 'try', String(r.total)); };
     const sent = h('span', { role: 'status' });
     const small = (text, onclick, name) => h('button', { type: 'button', class: 'b-button', 'aria-label': name, onclick }, text);
     stage.replaceChildren(h('article', { class: 'r-sheet' }, h('div', { class: 'r-side' },

@@ -23,8 +23,13 @@ async function read(file, gap) {
     await new Promise(done => setTimeout(done, 10));
   }
   await document.fonts.ready;
-  // Where a cell's words are, and not its box.
-  const words = cell => { const r = document.createRange(); r.selectNodeContents(cell); return r.getBoundingClientRect(); };
+  // Where a cell's words are, and not its box, nor the room round a number
+  // that rolls.
+  const words = cell => {
+    const r = document.createRange(), texts = document.createTreeWalker(cell, NodeFilter.SHOW_TEXT), boxes = [];
+    while (texts.nextNode()) { r.selectNodeContents(texts.currentNode); boxes.push(...r.getClientRects()); }
+    return { left: Math.min(...boxes.map(b => b.left)), right: Math.max(...boxes.map(b => b.right)) };
+  };
   const wrong = [], sheet = dialog.querySelector('.sheet-person');
   let headed = 0;
   for (const table of dialog.querySelectorAll('table')) {

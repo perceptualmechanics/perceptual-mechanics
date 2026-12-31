@@ -6,6 +6,8 @@
 // that page and set in the builder's sheet, the generator's styles left behind: its classes
 // (stat, abil, feat …) are styled by euphonia.css from the site's themes.
 // Without script, the link opens the page itself.
+import { bonusCell, damageCell } from './euphonia.roll.js';
+import { rollable, rollStrip } from './euphonia.roll.ui.js';
 
 const dialog = document.createElement('dialog');
 dialog.className = 'sheet-dialog';
@@ -15,7 +17,9 @@ dialog.innerHTML = `<article class="sheet sheet-person">
 <div class="sheet-dialog-body" aria-live="polite"></div>
 </article>`;
 const body = dialog.querySelector('.sheet-dialog-body');
+const dice = rollStrip();
 const article = dialog.querySelector('.sheet-person');
+article.append(dice.el);
 dialog.querySelector('.sheet-dialog-close').addEventListener('click', () => dialog.close());
 // A click on the backdrop, outside the sheet, closes it as Escape does.
 dialog.addEventListener('click', e => { if (e.target === dialog) dialog.close(); });
@@ -53,16 +57,61 @@ async function sheetOf(href) {
   return [...wrap.childNodes].map(n => document.importNode(n, true));
 }
 
+// The sheet's numbers, made to roll where they are plainly numbers: the
+// abilities' modifiers and saves, Initiative, the skills, and an attack's Hit
+// and Damage cells (euphonia.roll.js says which cells those are). Everything
+// else stays as the book wrote it.
+const NUMBER = /[+−]\d+/;
+// The first number in a piece of text, put in a button of its own.
+function press(text, label, name) {
+  const at = text?.data.match(NUMBER);
+  if (!at) return;
+  const number = text.splitText(at.index);
+  number.splitText(at[0].length);
+  number.replaceWith(rollable(at[0], `Roll ${name}, ${at[0]}`, dice.check(label, bonusCell(at[0]))));
+}
+const ABILITY = { Str: 'Strength', Dex: 'Dexterity', Con: 'Constitution', Int: 'Intelligence', Wis: 'Wisdom', Cha: 'Charisma' };
+function makeRollable(sheet) {
+  for (const card of sheet.querySelectorAll('.abil .stat')) {
+    const ability = ABILITY[card.firstElementChild.textContent];
+    press(card.lastElementChild.firstChild, ability, `a ${ability} check`);
+    press(card.querySelector('.save').firstChild, `${ability} save`, `a ${ability} saving throw`);
+  }
+  for (const sub of sheet.querySelectorAll('.grid .sub')) if (/^Initiative [+−]\d+$/.test(sub.textContent)) press(sub.firstChild, 'Initiative', 'Initiative');
+  const skills = [...sheet.querySelectorAll('section')].find(s => s.querySelector('h3')?.textContent === 'Skills');
+  for (const row of skills.querySelectorAll('tr')) {
+    const skill = row.cells[0].firstChild.data.replace(/^[●○]/, '').trim();
+    press(row.cells[1].firstChild, skill, skill);
+  }
+  for (const table of sheet.querySelectorAll('table.ref')) {
+    const heads = [...table.rows[0].cells].map(c => c.textContent), hit = heads.indexOf('Hit / DC'), damage = heads.indexOf('Damage');
+    if (hit < 0 || damage < 0) continue;
+    for (const row of [...table.rows].slice(1).filter(r => r.cells.length === heads.length)) {
+      const name = row.cells[0].textContent, bonus = bonusCell(row.cells[hit].textContent), deals = damageCell(row.cells[damage].textContent);
+      if (bonus !== null) row.cells[hit].replaceChildren(rollable(row.cells[hit].textContent, `Roll ${name} to hit, ${row.cells[hit].textContent}`, dice.attack({ name, bonus, damage: deals?.damage ?? null, criticalFrom: 20, riders: deals?.riders })));
+      if (deals && /d\d/.test(deals.damage)) {
+        const words = row.cells[damage].firstChild;
+        words.splitText(deals.damage.length);
+        words.replaceWith(rollable(deals.damage, `Roll ${name} damage, ${deals.damage}`, dice.damage(name, deals.damage, deals.riders)));
+      }
+    }
+  }
+}
+
 async function open(link) {
   opener = link;
   // Until the sheet's own title arrives, the line saying it's coming names
   // the dialog.
   body.replaceChildren(Object.assign(document.createElement('p'), { className: 'sheet-level', id: 'sheet-dialog-title', textContent: 'Opening the sheet…' }));
+  dice.clear();
+  dice.el.hidden = true;
   if (!dialog.isConnected) document.body.append(dialog);
   dialog.showModal();
   article.scrollTop = 0;
   try {
     body.replaceChildren(...await sheetOf(link.href));
+    makeRollable(body);
+    dice.el.hidden = false;
     dialog.querySelector('#sheet-dialog-title')?.setAttribute('tabindex', '-1');
     dialog.querySelector('#sheet-dialog-title')?.focus();
   } catch {
