@@ -14,12 +14,27 @@ const visit = async (path, size = PHONE, options) => {
 };
 const PANEL = '.map-panel.open';
 const door = (page, name) => page.waitForSelector(`.reading .ways-in a[href="#${name}"]`).then(() => page.click(`.reading .ways-in a[href="#${name}"]`));
-// Where the globe's names stand, which move as it turns.
-const names = page => page.$$eval('.map-region', bs => bs.map(b => b.style.transform).join());
-const turns = async (page, ms = 700) => {
+// Where the globe's names stand, which move as it turns; nothing until its first
+// drawing has placed them, which on a slow machine is well after they're made.
+const moved = async (page, from) => (await page.waitForFunction(from => {
+  const now = [...document.querySelectorAll('.map-region')].map(b => b.style.transform).join('');
+  return now !== from && now;
+}, {}, from)).jsonValue();
+const names = page => moved(page, '');
+// Turning is the names moving again and again, however long a frame takes (a
+// slow machine can be seconds over one); a late font moves them once.
+const turning = async page => {
+  let at = await names(page);
+  for (let moves = 0; moves < 3; moves++) at = await moved(page, at);
+};
+const unturning = async page => {
   const before = await names(page);
-  await new Promise(r => setTimeout(r, ms));
-  return before !== await names(page);
+  // Long enough to see it, and frames enough to have drawn it.
+  await page.evaluate(async () => {
+    const from = performance.now();
+    for (let frames = 0; frames < 5 || performance.now() - from < 700; frames++) await new Promise(requestAnimationFrame);
+  });
+  expect(await names(page)).toBe(before);
 };
 
 test('"Play tonight" offers three ways to play, and the whole list after them', async () => {
@@ -48,10 +63,10 @@ describe('"Explore the world"', () => {
     await door(page, 'globe');
     await page.waitForSelector('.map-region');
     expect(await page.$(PANEL)).toBeNull();
-    expect(await turns(page)).toBe(true);
+    await turning(page);
     const { x, y } = await (await page.$('.map-globe')).boundingBox();
     await page.touchscreen.tap(x + 20, y + 20);
-    expect(await turns(page)).toBe(false);
+    await unturning(page);
     expect(errors).toEqual([]);
   });
 
@@ -70,20 +85,20 @@ describe('"Explore the world"', () => {
     followed = true;
     for (const q of held) q.continue();
     await page.waitForSelector('.map-region');
-    expect(await turns(page)).toBe(true);
+    await turning(page);
     expect(errors).toEqual([]);
   });
 
   test('leaves it still when the page opens on it', async () => {
     const { page } = await visit('/euphonia/#globe');
     await page.waitForSelector('.map-region');
-    expect(await turns(page)).toBe(false);
+    await unturning(page);
   });
 
   test('leaves it still for a reader who asked for less motion', async () => {
     const { page } = await visit('/euphonia/#globe', PHONE, { media: [{ name: 'prefers-reduced-motion', value: 'reduce' }] });
     await page.waitForSelector('.map-region');
-    expect(await turns(page)).toBe(false);
+    await unturning(page);
   });
 });
 
