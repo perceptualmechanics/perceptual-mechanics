@@ -150,6 +150,7 @@ jobs:
           path: |
             dist/
             dist.sha256
+            scripts/keep-assets.mjs
           include-hidden-files: true
           if-no-files-found: error
           # Long enough for a branch to wait a few days for its merge.
@@ -297,6 +298,21 @@ jobs:
           # re-check the new key and replace this line.
           echo "pdx1-shared-a1-46.dreamhost.com ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIHvz1WV+dN2kbTqFTIgQI8YSVeYA9ZLLnRK69CT/1hW5" >> ~/.ssh/known_hosts
 
+      # A tab open since before this deploy goes on asking for the last
+      # build's files, which --delete would take away (2027-01-01: the
+      # builder wouldn't open). To take something off the server at once,
+      # set KEEP_DAYS to 0 for a deploy.
+      - name: Keep the last builds' files for open tabs
+        if: steps.later.outputs.live != 'true'
+        env:
+          KEEP_DAYS: 7
+        run: |
+          rsync -rtz \
+            -e "ssh -i ~/.ssh/deploy_key -o IdentitiesOnly=yes -o IdentityAgent=none -o StrictHostKeyChecking=yes -o BatchMode=yes" \
+            copper_prism@pdx1-shared-a1-46.dreamhost.com:/home/copper_prism/perceptualmechanics.com/assets/ \
+            served/
+          node scripts/keep-assets.mjs served dist/assets "$KEEP_DAYS"
+
       - name: Deploy via rsync
         if: steps.later.outputs.live != 'true'
         run: |
@@ -377,6 +393,13 @@ jobs:
             fail=1
           elif ! printf '%s' "$redir" | grep -qi '^strict-transport-security:'; then
             echo "::error::the redirect carries no HSTS — mod_headers is dropping it on non-2xx, which is what always is supposed to prevent"
+            fail=1
+          fi
+          # And a file kept for open tabs, if there are any: still there, and
+          # still what it was.
+          kept=$(jq -r 'keys[0] // empty' dist/assets/kept.json)
+          if [ -n "$kept" ] && ! curl -sSf "https://perceptualmechanics.com/assets/$kept" | cmp - "dist/assets/$kept"; then
+            echo "::error::assets/$kept, kept from an earlier build, is not being served"
             fail=1
           fi
           exit $fail

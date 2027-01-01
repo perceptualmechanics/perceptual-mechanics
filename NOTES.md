@@ -4929,3 +4929,9 @@ In Chrome and Firefox it holds 60 fps turning, zoomed, with a road held and a re
 ### 7.31.1 — The Bridge's loose end
 
 **A road never ends where there's no mark.** When the Bridgehead's crossing went and its mark came in at another, the Bridge's line ran there after it, off past the window's edge and back, with its tip loose for nearly two seconds (about 15 seconds in). Now the stretch between the two crossings fades in or out whole, in the 0.3 s the mark takes. A test holds every point of every road to that pace over forty stretches of an hour.
+
+### 7.31.2 — A tab left open over a deploy
+
+**The builder wouldn't open in a page loaded before 7.31.1 went out.** A tab's code loads when it's first opened, by a name only its own build has, and each deploy deleted the last build's files. Nothing on the page said so.
+- **The deploy keeps them a week,** counted from when a build first leaves a file out, not from the file's age: after a quiet month the last build's files are still the ones open pages want. From 7.31.0 to 7.31.1 that is four files of 107 (`scripts/keep-assets.mjs`). Each deploy checks that one of them is still served.
+- **After that the page loads itself again,** once, on the tab that was asked for, with the character that was on the builder's screen (`euphonia.newer.js`). It asks first whether the site has been replaced; a dropped line loads nothing again.

@@ -10,6 +10,7 @@
 // Reading: then it waits for that one's first screen, or for its own tab,
 // whichever comes first. Its world, borders and relief, and the parsing of
 // them, took a slow phone's line and thread from what the visitor came for.
+import './euphonia.newer.js';
 import { LAST, landing, framed } from './euphonia.door.js';
 import { initMap } from './euphonia.map.js';
 import { decode } from './euphonia.build.js';
