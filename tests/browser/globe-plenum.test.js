@@ -3,7 +3,7 @@
 // world has no size, nothing is. Read from the canvases themselves: the
 // globe's centre as the map gives it, the world's disc out to the mount's
 // outer edge as the mount is drawn, and the ink over it.
-import { describe, test, expect, beforeAll, afterAll } from 'vitest';
+import { describe, test, expect, beforeAll, afterAll, onTestFinished } from 'vitest';
 import { open, PHONE, DESKTOP } from './page.js';
 import { FLAT_STAGES, FLAT_STAGE_S } from '../../src/euphonia/euphonia.plenum.js';
 import { HOLD_S, EASE_S, PACE_S } from '../../src/euphonia/euphonia.plenum.motion.js';
@@ -98,19 +98,22 @@ describe.each([['phone', PHONE], ['desktop', DESKTOP]])('the Plenum through the 
   });
 });
 
+// From here each page closes as its test finishes (onTestFinished), not at the
+// end of its body: a test that has timed out never gets there, and its page,
+// still moving, would starve the tests after it.
+
 // The Plenum is for everyone: with no Revelator in view the page opens
 // on the Wheel, the line under it offers the Plenum, and pressing that turns the globe to it.
 test('a visitor with no Revelator is offered the Plenum, and it opens', { timeout: 60_000 }, async () => {
   const { page, errors, close } = await open('/euphonia/?theme=letters', DESKTOP);
-  try {
-    await page.click('#tab-map');
-    await page.waitForFunction(() => document.querySelector('.map-stage.is-drawn'));
-    expect(await page.$eval('#map-plenum-about', p => p.textContent)).toBe('');
-    await page.click('.map-line button');
-    await page.waitForFunction(() => document.querySelector('canvas.map-plenum')?.style.opacity === '1');
-    expect(await page.$eval('#map-plenum-about', p => p.textContent)).toMatch(/^Behind the globe, the Plenum/);
-    expect(errors).toEqual([]);
-  } finally { await close(); }
+  onTestFinished(close);
+  await page.click('#tab-map');
+  await page.waitForFunction(() => document.querySelector('.map-stage.is-drawn'));
+  expect(await page.$eval('#map-plenum-about', p => p.textContent)).toBe('');
+  await page.click('.map-line button');
+  await page.waitForFunction(() => document.querySelector('canvas.map-plenum')?.style.opacity === '1');
+  expect(await page.$eval('#map-plenum-about', p => p.textContent)).toMatch(/^Behind the globe, the Plenum/);
+  expect(errors).toEqual([]);
 });
 
 // The page's clock stopped as the Plenum first shows: whatever moves stays as
@@ -136,44 +139,45 @@ test.each([['as it opens', 'no-preference'], ['held still', 'reduce']])('the sur
     before: `(${readable})(); (${stopped})();`,
     media: [{ name: 'prefers-reduced-motion', value: motion }],
   });
-  try {
-    await page.click('#tab-map');
-    await page.waitForFunction(() => document.querySelector('canvas.map-plenum')?.style.opacity === '1');
-    await page.evaluate(() => new Promise(r => requestAnimationFrame(() => requestAnimationFrame(r))));
-    const { share, off, away } = await page.evaluate(() => {
-      const c = document.querySelector('canvas.map-plenum').previousElementSibling, d = window.pixels(c, 0, 0, c.width, c.height);
-      const flat = document.createElement('canvas').getContext('2d', { willReadFrequently: true });
-      flat.fillStyle = getComputedStyle(document.querySelector('.map-stage')).getPropertyValue('--map-rim').trim(); flat.fillRect(0, 0, 1, 1);
-      const rim = flat.getImageData(0, 0, 1, 1).data;
-      const sum = [0, 0, 0];
-      let inked = 0, away = 0;
-      for (let i = 0; i < d.length; i += 4) if (d[i + 3] > 20) { inked++; away += d[i + 2] > 1.5 * d[i]; for (let k = 0; k < 3; k++) sum[k] += d[i + k]; }
-      return { share: inked / (d.length / 4), off: Math.max(...sum.map((v, k) => Math.abs(v / inked - rim[k]))), away: away / inked };
-    });
-    // Whole, its lines ink 4.25% of the layer, on the GPU and in software
-    // alike; with 200 of its lines gone, 4.18%.
-    if (motion === 'no-preference') {
-      expect(share).toBeGreaterThan(0.042);
-      expect(off).toBeLessThan(2);
-    } else expect(away).toBeGreaterThan(0.8);
-    expect(errors).toEqual([]);
-  } finally { await close(); }
+  onTestFinished(close);
+  await page.click('#tab-map');
+  await page.waitForFunction(() => document.querySelector('canvas.map-plenum')?.style.opacity === '1');
+  await page.evaluate(() => new Promise(r => requestAnimationFrame(() => requestAnimationFrame(r))));
+  const { share, off, away } = await page.evaluate(() => {
+    const c = document.querySelector('canvas.map-plenum').previousElementSibling, d = window.pixels(c, 0, 0, c.width, c.height);
+    const flat = document.createElement('canvas').getContext('2d', { willReadFrequently: true });
+    flat.fillStyle = getComputedStyle(document.querySelector('.map-stage')).getPropertyValue('--map-rim').trim(); flat.fillRect(0, 0, 1, 1);
+    const rim = flat.getImageData(0, 0, 1, 1).data;
+    const sum = [0, 0, 0];
+    let inked = 0, away = 0;
+    for (let i = 0; i < d.length; i += 4) if (d[i + 3] > 20) { inked++; away += d[i + 2] > 1.5 * d[i]; for (let k = 0; k < 3; k++) sum[k] += d[i + k]; }
+    return { share: inked / (d.length / 4), off: Math.max(...sum.map((v, k) => Math.abs(v / inked - rim[k]))), away: away / inked };
+  });
+  // Whole, its lines ink 4.25% of the layer, on the GPU and in software
+  // alike; with 200 of its lines gone, 4.18%.
+  if (motion === 'no-preference') {
+    expect(share).toBeGreaterThan(0.042);
+    expect(off).toBeLessThan(2);
+  } else expect(away).toBeGreaterThan(0.8);
+  expect(errors).toEqual([]);
 });
 
 // In motion: it holds its opening, moves, slows while the reader has a panel
 // open, and stops where it is under Pause. Told by where each name is lettered,
-// frame by frame.
-test('the Plenum moves, slows while a panel is open, and stops where it is when paused', { timeout: 120_000 }, async () => {
+// frame by frame: some two hundred frames, which a machine without a GPU can
+// take a second each over, so its time allows for them as the flattening's does.
+test('the Plenum moves, slows while a panel is open, and stops where it is when paused', { timeout: 300_000 }, async () => {
   const { page, errors, close } = await open('/euphonia/?theme=letters', DESKTOP, {
     storage: { 'pm-euphonia-seer': JSON.stringify({ from: 'reading', revelator: true }) },
     before: `(${readable})(); (${() => {
       const own = CanvasRenderingContext2D.prototype.fillText, clear = CanvasRenderingContext2D.prototype.clearRect;
       // Each drawing of the Plenum's names, as { name: [x, y] }.
       window.drawings = [];
-      CanvasRenderingContext2D.prototype.clearRect = function (...at) { if (this.canvas.classList.contains('map-plenum')) window.drawings.push({}); return clear.call(this, ...at); };
+      CanvasRenderingContext2D.prototype.clearRect = function (...at) { if (this.canvas.classList.contains('map-plenum')) { window.opened ??= performance.now(); window.drawings.push({}); } return clear.call(this, ...at); };
       CanvasRenderingContext2D.prototype.fillText = function (text, x, y) { if (window.drawings.length && text.length > 1 && /map-(plenum|ambient|layer)/.test(this.canvas.className)) window.drawings.at(-1)[text] = [x, y]; return own.call(this, text, x, y); };
     }})();`,
   });
+  onTestFinished(close);
   // The surface's light, its strength of ink over its whole layer, and over the
   // outermost pixels of it.
   const surface = () => page.evaluate(() => {
@@ -189,50 +193,54 @@ test('the Plenum moves, slows while a panel is open, and stops where it is when 
     const went = Object.keys(a).filter(k => b[k]).map(k => Math.hypot(b[k][0] - a[k][0], b[k][1] - a[k][1]) / n).sort((x, y) => x - y);
     return went[went.length >> 1];
   }, frames);
-  try {
-    await page.click('#tab-map');
-    await page.waitForFunction(() => document.querySelector('canvas.map-plenum')?.style.opacity === '1');
-    const opening = await surface();
-    // The hold, read from its own first drawings: at the clock's longest step,
-    // 0.05 s a frame, it is no fewer than these.
-    const held = await page.evaluate(async n => {
-      const named = () => window.drawings.filter(d => Object.keys(d).length);
-      while (named().length <= n) await new Promise(r => requestAnimationFrame(r));
-      const [a, b] = [named()[0], named()[n - 1]];
-      return Math.max(...Object.keys(a).filter(k => b[k]).map(k => Math.hypot(b[k][0] - a[k][0], b[k][1] - a[k][1])));
-    }, HOLD_S / 0.05 - 1);
-    // Then HOLD_S and EASE_S over, in such frames, or as long as they take
-    // where frames are quick.
-    await page.waitForFunction((n, ms) => { window.since ??= performance.now(); return window.drawings.length > n && performance.now() - window.since > ms; }, { polling: 'raf', timeout: 60_000 }, Math.ceil((HOLD_S + EASE_S) / 0.05), (HOLD_S + EASE_S) * 1000);
-    const free = await pace(20), moving = await surface();
-    // Brighter than it opened, and gone by the window's edges.
-    expect(moving.all).toBeGreaterThan(1.3 * opening.all);
-    expect(moving.edge).toBeLessThan(0.1);
-    await page.click('.map-contents-open');
-    await page.waitForFunction(() => document.querySelector('.map-panel').classList.contains('open'));
-    await pace(Math.ceil(5 * PACE_S * 60));
-    const slowed = await pace(20);
-    expect(held).toBeLessThan(0.01);
-    expect(free).toBeGreaterThan(0.1);
-    expect(slowed / free).toBeLessThan(0.5);
-    expect(slowed).toBeGreaterThan(0);
+  // So many seconds of the Plenum's clock, from now or from its first drawing:
+  // as long as they take where frames are quick, and where they're slow as many
+  // frames as they are at its longest step, 0.05 s.
+  const passed = (seconds, opening) => page.evaluate(async (frames, ms, opening) => {
+    const from = opening ? 0 : window.drawings.length, since = opening ? window.opened : performance.now();
+    while (window.drawings.length < from + frames || performance.now() - since < ms) await new Promise(r => requestAnimationFrame(r));
+  }, Math.ceil(seconds / 0.05), seconds * 1000, opening);
+  await page.click('#tab-map');
+  await page.waitForFunction(() => document.querySelector('canvas.map-plenum')?.style.opacity === '1');
+  const opening = await surface();
+  // The hold: at the clock's longest step, 0.05 s a frame, it is no fewer
+  // drawings than these. Read over its second half: as the theme's faces come
+  // in, just after the Plenum first shows, the page is laid out again for them
+  // and the globe moves with it.
+  const held = await page.evaluate(async n => {
+    while (window.drawings.length <= n) await new Promise(r => requestAnimationFrame(r));
+    const [a, b] = window.drawings.slice(n >> 1, n).filter(d => Object.keys(d).length).filter((d, i, all) => i === 0 || i === all.length - 1);
+    return Math.max(...Object.keys(a).filter(k => b[k]).map(k => Math.hypot(b[k][0] - a[k][0], b[k][1] - a[k][1])));
+  }, HOLD_S / 0.05 - 1);
+  await passed(HOLD_S + EASE_S, true);
+  const free = await pace(10), moving = await surface();
+  // Brighter than it opened, and gone by the window's edges.
+  expect(moving.all).toBeGreaterThan(1.3 * opening.all);
+  expect(moving.edge).toBeLessThan(0.1);
+  await page.click('.map-contents-open');
+  await page.waitForFunction(() => document.querySelector('.map-panel').classList.contains('open'));
+  await passed(5 * PACE_S);
+  const slowed = await pace(10);
+  expect(held).toBeLessThan(0.01);
+  expect(free).toBeGreaterThan(0.1);
+  expect(slowed / free).toBeLessThan(0.5);
+  expect(slowed).toBeGreaterThan(0);
 
-    await page.click('.map-panel-close');
-    await pace(20);
-    await page.evaluate(() => [...document.querySelectorAll('button')].find(b => /^Pause motion$/i.test(b.textContent.trim())).click());
-    const at = await page.evaluate(() => new Promise(r => requestAnimationFrame(() => requestAnimationFrame(() => r(window.drawings.length)))));
-    await new Promise(r => setTimeout(r, 500));
-    expect(await page.evaluate(() => window.drawings.length)).toBe(at);
-    // Where it stopped is where it had got to, a frame's step or so on, and
-    // not its opening.
-    const { step, home } = await page.evaluate(() => {
-      const far = (a, b) => Math.max(...Object.keys(a).filter(k => b[k]).map(k => Math.hypot(a[k][0] - b[k][0], a[k][1] - b[k][1]))), all = window.drawings;
-      return { step: far(all.at(-1), all.at(-3)), home: far(all.at(-1), all.find(d => Object.keys(d).length)) };
-    });
-    expect(step).toBeLessThan(20);
-    expect(home).toBeGreaterThan(50);
-    expect(errors).toEqual([]);
-  } finally { await close(); }
+  await page.click('.map-panel-close');
+  await pace(10);
+  await page.evaluate(() => [...document.querySelectorAll('button')].find(b => /^Pause motion$/i.test(b.textContent.trim())).click());
+  const at = await page.evaluate(() => new Promise(r => requestAnimationFrame(() => requestAnimationFrame(() => r(window.drawings.length)))));
+  await new Promise(r => setTimeout(r, 500));
+  expect(await page.evaluate(() => window.drawings.length)).toBe(at);
+  // Where it stopped is where it had got to, a frame's step or so on, and
+  // not its opening.
+  const { step, home } = await page.evaluate(() => {
+    const far = (a, b) => Math.max(...Object.keys(a).filter(k => b[k]).map(k => Math.hypot(a[k][0] - b[k][0], a[k][1] - b[k][1]))), all = window.drawings;
+    return { step: far(all.at(-1), all.at(-3)), home: far(all.at(-1), all.find(d => Object.keys(d).length)) };
+  });
+  expect(step).toBeLessThan(20);
+  expect(home).toBeGreaterThan(50);
+  expect(errors).toEqual([]);
 });
 
 // The boundary's rings are lettered glyph by glyph, and only under the glass:
@@ -247,20 +255,19 @@ test('the rings are lettered under the glass, not about the whole globe', { time
       CanvasRenderingContext2D.prototype.fillText = function (text, ...at) { if (this.canvas.classList.contains('map-plenum') && text.length === 1) window.glyphs += text; return own.call(this, text, ...at); };
     },
   });
-  try {
-    await page.click('#tab-map');
-    await page.waitForFunction(() => document.querySelector('canvas.map-plenum')?.style.opacity === '1');
-    // Turned a little, so it's drawn again with everything in place.
-    const drawnAgain = async key => {
-      await page.evaluate(() => { window.glyphs = ''; });
-      await page.focus('.map-disc');
-      await page.keyboard.press(key);
-      await page.evaluate(() => new Promise(r => requestAnimationFrame(() => requestAnimationFrame(r))));
-      return page.evaluate(() => window.glyphs);
-    };
-    expect(await drawnAgain('ArrowLeft')).toBe('');
-    await drawnAgain('+');
-    expect(await drawnAgain('+')).toContain('The Border Ethereal');
-    expect(errors).toEqual([]);
-  } finally { await close(); }
+  onTestFinished(close);
+  await page.click('#tab-map');
+  await page.waitForFunction(() => document.querySelector('canvas.map-plenum')?.style.opacity === '1');
+  // Turned a little, so it's drawn again with everything in place.
+  const drawnAgain = async key => {
+    await page.evaluate(() => { window.glyphs = ''; });
+    await page.focus('.map-disc');
+    await page.keyboard.press(key);
+    await page.evaluate(() => new Promise(r => requestAnimationFrame(() => requestAnimationFrame(r))));
+    return page.evaluate(() => window.glyphs);
+  };
+  expect(await drawnAgain('ArrowLeft')).toBe('');
+  await drawnAgain('+');
+  expect(await drawnAgain('+')).toContain('The Border Ethereal');
+  expect(errors).toEqual([]);
 });

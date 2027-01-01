@@ -5,13 +5,13 @@
 import { basename } from 'node:path';
 import { BaseSequencer } from 'vitest/node';
 
-// The files over half a minute on GitHub, in seconds (28 December 2026), and
-// a typical one of the rest. A number gone stale only evens the work less:
+// The files over forty seconds on GitHub, in seconds (1 January 2027), and a
+// typical one of the rest. A number gone stale only evens the work less:
 // every file still runs, on one machine and no other.
 const SECONDS = {
-  'globe-plenum': 190, 'globe-late-faces': 152, 'globe-names': 123, 'tabs-welcome': 97, modules: 84,
-  'globe-cosmos': 75, rooftop: 73, sheets: 56, 'globe-people': 51, 'walk-through': 51, reading: 51,
-  scenes: 49, 'globe-panel-axe': 46, 'globe-touch': 44,
+  'globe-plenum': 400, classes: 242, 'tabs-welcome': 219, 'globe-late-faces': 216, rooftop: 189,
+  'sheet-tables': 124, 'globe-names': 108, 'globe-cosmos': 94, modules: 89, roll: 89, 'globe-panel-axe': 73,
+  scenes: 70, sheets: 61, 'globe-people': 61, reading: 60, 'walk-through': 52, 'globe-touch': 43,
 };
 const TYPICAL = 8;
 
