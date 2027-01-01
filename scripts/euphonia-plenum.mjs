@@ -26,7 +26,7 @@ export function windowFrame(W, H, dpr, ball) {
   return { view: { cx: W / 2 * dpr, cy: H / 2 * dpr, k: f * dpr }, rim: { x: (W / 2 - m) / f, y: (H / 2 - m) / f }, origin: MERIDIAN.outer, ball };
 }
 export const nameSize = dpr => ({ text, kind }) => {
-  const em = (kind === 'road' || kind === 'end' ? WHEEL_SMALL_REM : WHEEL_REALM_REM) * REM * dpr;
+  const em = (kind === 'road' || kind === 'end' || kind === 'ring' ? WHEEL_SMALL_REM : WHEEL_REALM_REM) * REM * dpr;
   return { w: (WIDTHS[text] ?? text.length * NAME_EM) * em, h: em * NAME_LINE };
 };
 
@@ -55,6 +55,9 @@ export function plenumOf(wheel, classes) {
   const groups = revelator.cosmography.groups.map(g => ({ name: plain(g.name), level: Number(/Level (\d+)/.exec(g.note)?.[1]), planes: g.revelations.map(r => plain(r.name)) }));
   const inner = groups.find(g => g.name === 'The Inner Circuit'), ends = groups.find(g => g.name === 'The Earth Ends');
   const boundary = groups.filter(g => g.level < inner.level);
+  // The four elements, as the Elemental Planes' entry offers them.
+  const offered = revelator.cosmography.groups.flatMap(g => g.revelations).find(r => plain(r.name) === 'The Elemental Planes')?.parts.find(p => p.label === 'The Elements')?.text ?? '';
+  const elements = [...(/choose an element: ([^.]*)/.exec(offered)?.[1] ?? '').matchAll(/(\w+) \(/g)].map(m => m[1]);
   const n = wheel.roads.length, S = surface(n), at = new Map(wheel.realms.map(r => [r.name, r.at]));
   const middleWorld = wheel.realms.find(r => r.at === 'centre').name;
   const roads = wheel.roads.map(road => {
@@ -88,7 +91,7 @@ export function plenumOf(wheel, classes) {
     }
     return { name: road.name, names, inner: innerPlane, earthEnd, crosses: best?.a ?? null, legs: best?.legs ?? null, inward };
   });
-  const found = { degree: n, middleWorld, innerLevel: inner.level, boundary, roads };
+  const found = { degree: n, middleWorld, innerLevel: inner.level, boundary, elements, roads };
   // A road with no course or no plane to come in by is the gate's to name.
   return roads.every(r => r.legs && r.inward && r.earthEnd) ? { ...found, roads: waysIn(S, at, wheel, found) } : found;
 }

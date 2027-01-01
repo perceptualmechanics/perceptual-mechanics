@@ -16,6 +16,7 @@ import { moonAt } from './euphonia.moon.js';
 import { createAmbient, REALM_REACH_REM } from './euphonia.ambient.js';
 import { createPlenum, SETTLE_MS } from './euphonia.plenum.ambient.js';
 import { PLENUM_GLOBE, FLAT_STAGES } from './euphonia.plenum.js';
+import { inWords } from './euphonia.armillary.js';
 import { createSound } from './euphonia.sound.js';
 import { REALMS } from './euphonia.tones.js';
 import { TURN, ROADS } from './euphonia.lines.js';
@@ -1466,7 +1467,7 @@ export async function initMap(stage) {
   // everyone; the page opens on whichever was showing, without the turn.
   const plenumAbout = stage.querySelector('#map-plenum-about');
   const about = plenum.describe(), listed = items => (items.length > 1 ? `${items.slice(0, -1).join(', ')} and ${items.at(-1)}` : items[0]);
-  const plenumText = `Behind the globe, the Plenum as a Revelator sees it, with the Wheel's realms on it and the world as its axis. On the world's surface lie ${listed(about.layers.map(g => `${g.name} (${listed(g.planes)})`))}. The Revelator's roads leave the world at their earth ends: ${listed(about.roads.map(r => `${r.name} from ${r.earthEnd}, by ${r.inner}`))}.`;
+  const plenumText = `Behind the globe, the Plenum as a Revelator sees it, with the Wheel's realms on it and the world as its axis. On the world's surface lie ${listed(about.layers.map(g => `${g.name} (${listed(g.planes)})`))}. ${inWords()} The Revelator's roads leave the world at their earth ends: ${listed(about.roads.map(r => `${r.name} from ${r.earthEnd}, by ${r.inner}`))}.`;
   const choice = () => { try { return sessionStorage.getItem(PLENUM_CHOICE); } catch { return null; } };
   // The character's own road and the plane its first voyage walked, brighter
   // in the Plenum and said in its words; a road or plane the Plenum doesn't

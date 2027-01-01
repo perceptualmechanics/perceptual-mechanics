@@ -4945,3 +4945,14 @@ In Chrome and Firefox it holds 60 fps turning, zoomed, with a road held and a re
 - **The earth ends' marks stay lit as it starts.** Each hopped from point to point along its road as the motion came up, and was taken for one that had leapt: on a 240 Hz display one mark in nine was out. Now each slides to its crossing, and 1 in 600 is.
 - **Turning to the Wheel and back is smooth in Safari.** Every step of the way remade each name's halo and each realm's light, and drew the whole Plenum twice. In the iPhone simulator it took 50 to 78 ms a frame for 0.7 s; now it holds 17. The halos are made one a frame during the hold, where making them together cost a 65 ms frame as the motion began.
 - **60 frames a second held** through the jump and dragging, in Chrome, Firefox and the simulator's Safari.
+
+### 7.33.0 — The inner planes
+
+**Zoom in on the Plenum and the inner planes stand about the world as an armillary sphere, each opposite the plane that answers it.** The Hidden faces the Ghostlands on the nearest ring, Fire, Air, Water and Earth go round the next in that order, and Positive Energy faces Negative on the widest. Each ring leans and turns in its own way, passing before the world and behind it.
+- **Opposite by construction.** A ring's planes are spaced evenly round it and turn with it, so no moment of the motion can part a pair. The build holds the table (`euphonia.armillary.js`) to the book's planes.
+- **Each ring's color runs from plane to plane,** the same in every theme: Fire is red-orange and Water blue in all six. Negative Energy is a dark disc with a thin violet rim. Every name is 4.6 to 1 or better on the ground, the sea and the land.
+- **The planes that answer none keep a flat, quiet ring each:** the Border Ethereal, the Deep Ethereal and the Astral, with one name apiece. These replace the names that ran along the rings.
+- **Said as well as shown.** The page's description of the Plenum names the three rings and who faces whom, from the same table.
+- **They come in with the zoom,** from the whole globe to one and a half times it, and the mesh drops to about half its strength. The whole globe is as it was, pixel for pixel, and so is the Wheel, turned to from mid-motion or zoomed in. Flattening lays the rings flat and puts them away first. Pause stops them, and under reduced motion they stand leaning and still.
+- **60 frames a second held** zoomed in and dragging, in Chrome, Firefox and the iPhone simulator's Safari. A gradient that goes round (`createConicGradient`) took Firefox from 3 ms of script a frame to 11; the same colors laid straight along each arc take 3.
+- **A failed build says why.** The prerender step ran after a failure and covered the real error with its own.

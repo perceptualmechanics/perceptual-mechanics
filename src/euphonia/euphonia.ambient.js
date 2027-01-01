@@ -31,20 +31,20 @@ const PLANET_REM = 0.9, PLANET_ALPHA = 0.5;
 
 // A soft round light in a colour ([r, g, b]), drawn once to reuse every
 // frame. It fades to its own colour at no opacity: "transparent" is black's,
-// and a gradient toward it greys on the way. Kept by its radius and colour,
-// the only things it depends on: a frame is set every frame of a phone's
+// and a gradient toward it greys on the way. `stops` gives one of several
+// colours, each [how far out, its colour, its opacity]. Kept by its radius and
+// its stops, the only things it depends on: a frame is set every frame of a phone's
 // sheet rising, and drawing every light again each time cost 68 ms of a
 // half-second opening at a phone's speed. The type, the pixel ratio and the
 // themes' colours keep the kinds few.
 const sprites = new Map();
-export function sprite(radius, [r, g, b]) {
-  const key = `${radius}|${r},${g},${b}`;
+export function sprite(radius, colour, stops = [[0, colour, 1], [1, colour, 0]]) {
+  const key = `${radius}|${stops.join('|')}`;
   if (sprites.has(key)) return sprites.get(key);
   const c = document.createElement('canvas');
   c.width = c.height = Math.max(2, Math.ceil(2 * radius));
   const ctx = c.getContext('2d'), grad = ctx.createRadialGradient(radius, radius, 0, radius, radius, radius);
-  grad.addColorStop(0, `rgba(${r},${g},${b},1)`);
-  grad.addColorStop(1, `rgba(${r},${g},${b},0)`);
+  for (const [at, [r, g, b], opacity] of stops) grad.addColorStop(at, `rgba(${r},${g},${b},${opacity})`);
   ctx.fillStyle = grad;
   ctx.fillRect(0, 0, c.width, c.height);
   sprites.set(key, c);

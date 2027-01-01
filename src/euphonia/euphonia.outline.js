@@ -52,9 +52,15 @@ export function strokeRuns(c, r) {
 let normals = new Float64Array(4096);
 const whole = () => 1;
 export function fillOutline(c, r, wide = whole) {
-  const hw = c.lineWidth / 2, fill = c.fillStyle, xy = r.xy;
+  const fill = c.fillStyle;
+  c.fillStyle = c.strokeStyle; traceOutline(c, r, c.lineWidth / 2, wide);
+  c.fill(); c.fillStyle = fill;
+}
+// That outline as the canvas's path, `hw` half its width, for its caller to fill.
+export function traceOutline(c, r, hw, wide = whole) {
+  const xy = r.xy;
   if (normals.length < 2 * r.n) normals = new Float64Array(2 * r.n);
-  c.fillStyle = c.strokeStyle; c.beginPath();
+  c.beginPath();
   for (let k = 0; k < r.count; k++) {
     const a = r.starts[k], b = k + 1 < r.count ? r.starts[k + 1] : r.n;
     if (b - a < 2) continue;
@@ -65,7 +71,6 @@ export function fillOutline(c, r, wide = whole) {
     side(c, r, a, b, hw, wide); side(c, r, a, b, -hw, wide);
     c.closePath();
   }
-  c.fill(); c.fillStyle = fill;
 }
 
 // One side of a run's outline, walked forward for half > 0 and back for

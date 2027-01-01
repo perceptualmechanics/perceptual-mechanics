@@ -9,23 +9,26 @@ import { pathToFileURL } from 'node:url';
 import puppeteer from 'puppeteer-core';
 import { serve } from '../tests/serve.js';
 import { wheelOf } from '../src/euphonia/euphonia.wheel.js';
+import { LETTERED } from '../src/euphonia/euphonia.armillary.js';
 import { plain } from '../src/euphonia/euphonia.markdown.js';
 
 const CHROME = process.env.CHROME ?? '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome';
 const read = name => JSON.parse(readFileSync(new URL(`../src/euphonia/euphonia.${name}.json`, import.meta.url), 'utf8'));
 export const themes = read('themes').themes;
 
-// The realms' names, and the ones set in italic: the roads' and their earth
+// The realms' names and the planes' about the world, in their capitals; the
+// flat rings', plain; and the ones set in italic: the roads' and their earth
 // ends' (euphonia.plenum.ambient.js, setTypes).
 export function plenumLettering() {
   const classes = read('classes').data, wheel = wheelOf(read('wheel').data, classes);
   const ends = classes.find(c => c.name === 'Revelator').cosmography.groups.find(g => plain(g.name) === 'The Earth Ends');
-  return { upright: wheel.realms.map(r => r.name), italic: [...wheel.roads.map(r => r.name), ...ends.revelations.map(r => plain(r.name))] };
+  const lettered = kind => LETTERED.filter(n => n.kind === kind).map(n => n.text);
+  return { upright: [...wheel.realms.map(r => r.name), ...lettered('plane')], flat: lettered('ring'), italic: [...wheel.roads.map(r => r.name), ...ends.revelations.map(r => plain(r.name))] };
 }
 // Each name's width in a page's own faces, in ems. Run in the page.
-export const measure = async ({ upright, italic }, smallCaps) => {
+export const measure = async ({ upright, flat, italic }, smallCaps) => {
   const EM = 100, ctx = document.createElement('canvas').getContext('2d'), family = getComputedStyle(document.querySelector('.map-stage')).fontFamily, out = {};
-  for (const [names, font, caps] of [[upright, `${EM}px ${family}`, smallCaps ? 'small-caps' : 'normal'], [italic, `italic ${EM}px ${family}`, 'normal']]) {
+  for (const [names, font, caps] of [[upright, `${EM}px ${family}`, smallCaps ? 'small-caps' : 'normal'], [flat, `${EM}px ${family}`, 'normal'], [italic, `italic ${EM}px ${family}`, 'normal']]) {
     await document.fonts.load(font, names.join(''));
     ctx.font = font; ctx.fontVariantCaps = caps;
     for (const name of names) out[name] = ctx.measureText(name).width / EM;

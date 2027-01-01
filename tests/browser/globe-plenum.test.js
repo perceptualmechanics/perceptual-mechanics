@@ -6,6 +6,7 @@
 import { describe, test, expect, beforeAll, afterAll, onTestFinished } from 'vitest';
 import { open, PHONE, DESKTOP } from './page.js';
 import { FLAT_STAGES, FLAT_STAGE_S } from '../../src/euphonia/euphonia.plenum.js';
+import { LEANING, LETTERED } from '../../src/euphonia/euphonia.armillary.js';
 import { HOLD_S, WIND_S, SURGE_S, PACE_S } from '../../src/euphonia/euphonia.plenum.motion.js';
 
 // The surface has canvases of its own, drawn by WebGL, which a browser clears
@@ -112,7 +113,7 @@ test('a visitor with no Revelator is offered the Plenum, and it opens', { timeou
   expect(await page.$eval('#map-plenum-about', p => p.textContent)).toBe('');
   await page.click('.map-line button');
   await page.waitForFunction(() => document.querySelector('canvas.map-plenum')?.style.opacity === '1');
-  expect(await page.$eval('#map-plenum-about', p => p.textContent)).toMatch(/^Behind the globe, the Plenum/);
+  expect(await page.$eval('#map-plenum-about', p => p.textContent)).toMatch(/^Behind the globe, the Plenum.* On the world's surface lie [^.]*\. Three leaning rings about the world [^.]*\. The Revelator's roads leave/);
   expect(errors).toEqual([]);
 });
 
@@ -265,31 +266,56 @@ test('the Plenum moves, slows while a panel is open, and stops where it is when 
   expect(errors).toEqual([]);
 });
 
-// The boundary's rings are lettered glyph by glyph, and only under the glass:
-// about the whole globe they crowd together.
-test('the rings are lettered under the glass, not about the whole globe', { timeout: 60_000 }, async () => {
+// The planes about the world (euphonia.armillary.js) are there only under the
+// glass: each lettered, the two of a pair across the world from each other, and
+// none left about the Wheel. A press on one's name goes to what's under it.
+test('the inner planes stand about the world under the glass, opposite their pairs, and not about the whole globe or the Wheel', { timeout: 60_000 }, async () => {
   const { page, errors, close } = await open('/euphonia/?theme=letters', DESKTOP, {
     storage: { 'pm-euphonia-seer': JSON.stringify({ from: 'reading', revelator: true }) },
     media: [{ name: 'prefers-reduced-motion', value: 'reduce' }],
     before: () => {
       const own = CanvasRenderingContext2D.prototype.fillText;
-      window.glyphs = '';
-      CanvasRenderingContext2D.prototype.fillText = function (text, ...at) { if (this.canvas.classList.contains('map-plenum') && text.length === 1) window.glyphs += text; return own.call(this, text, ...at); };
+      // Each name the Plenum letters, at its middle and in CSS pixels.
+      window.lettered = {};
+      CanvasRenderingContext2D.prototype.fillText = function (text, x, y) {
+        const c = this.canvas, s = c.width / c.clientWidth;
+        if (/map-(plenum|layer)/.test(c.className) && this.globalAlpha > 0.3) window.lettered[text] = [(x + this.measureText(text).width / 2) / s, y / s];
+        return own.call(this, text, x, y);
+      };
     },
   });
   onTestFinished(close);
+  const PLANES = LETTERED.filter(n => n.kind === 'plane').map(n => n.text), lettered = () => page.evaluate(() => window.lettered);
+  const drawnAgain = async act => {
+    await page.evaluate(() => { window.lettered = {}; });
+    await act();
+    await page.evaluate(() => new Promise(r => requestAnimationFrame(() => requestAnimationFrame(r))));
+    return lettered();
+  };
   await page.click('#tab-map');
   await page.waitForFunction(() => document.querySelector('canvas.map-plenum')?.style.opacity === '1');
-  // Turned a little, so it's drawn again with everything in place.
-  const drawnAgain = async key => {
-    await page.evaluate(() => { window.glyphs = ''; });
-    await page.focus('.map-disc');
-    await page.keyboard.press(key);
-    await page.evaluate(() => new Promise(r => requestAnimationFrame(() => requestAnimationFrame(r))));
-    return page.evaluate(() => window.glyphs);
-  };
-  expect(await drawnAgain('ArrowLeft')).toBe('');
-  await drawnAgain('+');
-  expect(await drawnAgain('+')).toContain('The Border Ethereal');
+  await page.focus('.map-disc');
+  const whole = await drawnAgain(() => page.keyboard.press('ArrowLeft'));
+  expect(Object.keys(whole)).toContain('The Bridgehead');
+  expect(LETTERED.filter(n => n.text in whole)).toEqual([]);
+  const close1 = await drawnAgain(() => page.keyboard.press('+'));
+  expect(Object.keys(close1)).toEqual(expect.arrayContaining(PLANES));
+  const [gx, gy] = await page.$eval('.map-disc', d => ['--globe-x', '--globe-y'].map(v => parseFloat(d.style.getPropertyValue(v))));
+  for (const { pairs } of LEANING) for (const [a, b] of pairs) {
+    const [p, q] = [a, b].map(n => [close1[n][0] - gx, close1[n][1] - gy]);
+    // Each name stands out from the world by its light, so the two are as good
+    // as straight across: within 15 degrees of it.
+    expect((p[0] * q[0] + p[1] * q[1]) / Math.hypot(...p) / Math.hypot(...q), `${a} and ${b}`).toBeLessThan(-Math.cos(15 * Math.PI / 180));
+  }
+  // A press on a name does what it did before there was one: no road is held,
+  // no realm sounds and no error is thrown.
+  const disc = await page.$eval('.map-disc', d => { const r = d.getBoundingClientRect(); return [r.left, r.top]; }), said = () => page.$eval('.map-said', s => s.textContent);
+  for (const name of ['Fire', 'The Hidden']) await page.mouse.click(disc[0] + close1[name][0], disc[1] + close1[name][1]);
+  expect(await said()).toBe('');
+  await page.$eval('.map-line button', b => b.click());
+  await page.waitForFunction(() => document.querySelector('canvas.map-plenum').style.opacity === '0');
+  await page.focus('.map-disc');
+  const wheel = await drawnAgain(() => page.keyboard.press('ArrowLeft'));
+  expect(LETTERED.filter(n => n.text in wheel)).toEqual([]);
   expect(errors).toEqual([]);
 });

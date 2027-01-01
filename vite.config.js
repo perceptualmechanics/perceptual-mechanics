@@ -584,7 +584,7 @@ function verifyResonancesPlugin() {
 
 function prerenderTextPages() {
   let outDir = resolve(HERE, 'dist');
-  let root = HERE;
+  let root = HERE, failed = false;
   return {
     name: 'pm-prerender-text',
     apply: 'build',
@@ -592,7 +592,12 @@ function prerenderTextPages() {
       root = config.root;
       outDir = resolve(config.root, config.build.outDir);
     },
+    // A build that has failed is closed too, and what it wrote is not whole:
+    // its own error is the one to show.
+    buildEnd(error) { failed = Boolean(error); },
+    renderError() { failed = true; },
     closeBundle() {
+      if (failed) return;
       const n = prerender(outDir);
       console.log(`\n  ✓ prerendered ${n} text pages + sitemap.xml`);
       verifyStyleHash.call(this, outDir, root);

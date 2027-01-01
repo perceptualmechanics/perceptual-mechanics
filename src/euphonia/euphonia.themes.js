@@ -28,6 +28,7 @@ export const CONTRAST = [
     ['accent-bright', 'ground'], ['accent-bright', 'surface-deep'], ['accent-bright', 'surface-tab'], ['paper', 'case'], ['paper', 'ground'],
     ['ink', 'paper'], ['sheet-muted', 'paper'], ['sheet-mark', 'paper'], ['case', 'paper'], ['signal-text', 'ground'], ['signal-text', 'surface-deep'],
     ['mention-text', 'mention'], ['ground', 'skip'], ['text', 'map-sea'], ['text', 'map-land'], ['text', 'map-relief-lit'],
-    ['accent-bright', 'map-sea'], ['map-lettering', 'map-sea'], ['map-sun', 'map-sea'], ['print-ink', 'print-paper']].map(([fg, bg]) => ({ fg, bg, need: 4.5 })),
+    ['accent-bright', 'map-sea'], ['map-lettering', 'map-sea'], ['map-sun', 'map-sea'], ['print-ink', 'print-paper'],
+    ...['hidden', 'ghostlands', 'fire', 'air', 'water', 'earth', 'positive', 'negative', 'quiet'].flatMap(plane => ['ground', 'map-sea', 'map-land'].map(bg => [`map-plane-${plane}`, bg]))].map(([fg, bg]) => ({ fg, bg, need: 4.5 })),
   ...[['focus', 'ground'], ['focus', 'surface-deep'], ['focus', 'surface'], ['signal', 'ground'], ['frame', 'surface'], ['frame', 'ground']].map(([fg, bg]) => ({ fg, bg, need: 3 })),
 ];

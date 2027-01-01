@@ -74,6 +74,18 @@
         "map-fire": "#24130d",
         "map-air": "#141d26",
         "map-wheel-low": "#b4472c",
+        "map-plane-hidden": "#7ee0a0",
+        "map-plane-ghostlands": "#b0c4f0",
+        "map-plane-fire": "#ff7034",
+        "map-plane-air": "#e2f0ff",
+        "map-plane-water": "#4696ff",
+        "map-plane-earth": "#be8e4a",
+        "map-plane-positive": "#fff0be",
+        "map-plane-negative": "#c3a9ea",
+        "map-plane-rim": "#9670cd",
+        "map-plane-dark": "#000000",
+        "map-plane-core": "#ffffff",
+        "map-plane-quiet": "#aeb9d6",
         "pic-ground": "#0a0a0a", "pic-line": "#d8c79a", "pic-far": "#7d6231", "pic-light": "#f0b43c"
       },
       "type": "'EB Garamond', 'Euphonia Arabic', 'Euphonia Armenian', 'Euphonia Georgian', 'Euphonia Hebrew', 'Euphonia Devanagari', 'Euphonia Bengali', 'Euphonia Tamil', 'Euphonia Sinhala', 'Euphonia Han', 'Euphonia Hangul', 'Euphonia Khmer', 'Euphonia Lao', 'Euphonia Myanmar', 'Euphonia Ethiopic', 'Euphonia Tibetan', 'Euphonia Thai', 'Euphonia Japanese', 'Euphonia Symbols', serif",
@@ -127,6 +139,11 @@
           "what": "ground, surfaces, text and lines",
           "from": "the dark ground and warm greys of perceptualmechanics.com's reading pages, which this page grew out of",
           "authored": "Scott Cohen, the parent site's palette"
+        },
+        {
+          "what": "map-plane-hidden to map-plane-quiet: the inner planes, their rings and their names",
+          "from": "Chat's mock-up of the inner planes as an armillary sphere, kept brighter than the rest of the sky on purpose; no object of the period stands behind them",
+          "authored": "Chat for Scott Cohen, 1 January 2027"
         }
       ],
       "ornament": {
@@ -215,6 +232,18 @@
         "map-fire": "#251510",
         "map-air": "#131c2a",
         "map-wheel-low": "#b0582c",
+        "map-plane-hidden": "#7ee0a0",
+        "map-plane-ghostlands": "#b0c4f0",
+        "map-plane-fire": "#ff7034",
+        "map-plane-air": "#e2f0ff",
+        "map-plane-water": "#4696ff",
+        "map-plane-earth": "#be8e4a",
+        "map-plane-positive": "#fff0be",
+        "map-plane-negative": "#c3a9ea",
+        "map-plane-rim": "#9670cd",
+        "map-plane-dark": "#000000",
+        "map-plane-core": "#ffffff",
+        "map-plane-quiet": "#aeb9d6",
         "pic-ground": "#0b0e15", "pic-line": "#d3c9b4", "pic-far": "#a0633a", "pic-light": "#f4c45c"
       },
       "type": "'Alegreya', 'EB Garamond', 'Euphonia Arabic', 'Euphonia Armenian', 'Euphonia Georgian', 'Euphonia Hebrew', 'Euphonia Devanagari', 'Euphonia Bengali', 'Euphonia Tamil', 'Euphonia Sinhala', 'Euphonia Han', 'Euphonia Hangul', 'Euphonia Khmer', 'Euphonia Lao', 'Euphonia Myanmar', 'Euphonia Ethiopic', 'Euphonia Tibetan', 'Euphonia Thai', 'Euphonia Japanese', 'Euphonia Symbols', serif",
@@ -326,6 +355,11 @@
             "title": "ZIMBABWE SOAPSTONE BIRD, South African Heritage Resources Agency",
             "url": "https://www.sahra.org.za/?p=14782"
           }
+        },
+        {
+          "what": "map-plane-hidden to map-plane-quiet: the inner planes, their rings and their names",
+          "from": "Chat's mock-up of the inner planes as an armillary sphere, kept brighter than the rest of the sky on purpose; no object of the period stands behind them",
+          "authored": "Chat for Scott Cohen, 1 January 2027"
         }
       ],
       "smallCaps": true
@@ -403,6 +437,18 @@
         "map-fire": "#2c1214",
         "map-air": "#131c2b",
         "map-wheel-low": "#c42a3c",
+        "map-plane-hidden": "#7ee0a0",
+        "map-plane-ghostlands": "#b0c4f0",
+        "map-plane-fire": "#ff7034",
+        "map-plane-air": "#e2f0ff",
+        "map-plane-water": "#4696ff",
+        "map-plane-earth": "#be8e4a",
+        "map-plane-positive": "#fff0be",
+        "map-plane-negative": "#c3a9ea",
+        "map-plane-rim": "#9670cd",
+        "map-plane-dark": "#000000",
+        "map-plane-core": "#ffffff",
+        "map-plane-quiet": "#aeb9d6",
         "pic-ground": "#0f1011", "pic-line": "#e6dfce", "pic-far": "#5a6fc0", "pic-light": "#f6cf5e"
       },
       "type": "'Gentium Book Plus', 'EB Garamond', 'Euphonia Arabic', 'Euphonia Armenian', 'Euphonia Georgian', 'Euphonia Hebrew', 'Euphonia Devanagari', 'Euphonia Bengali', 'Euphonia Tamil', 'Euphonia Sinhala', 'Euphonia Han', 'Euphonia Hangul', 'Euphonia Khmer', 'Euphonia Lao', 'Euphonia Myanmar', 'Euphonia Ethiopic', 'Euphonia Tibetan', 'Euphonia Thai', 'Euphonia Japanese', 'Euphonia Symbols', serif",
@@ -478,6 +524,11 @@
             "title": "Ancient Andean Metalworking, The Metropolitan Museum of Art",
             "url": "https://www.metmuseum.org/essays/ancient-andean-metalworking"
           }
+        },
+        {
+          "what": "map-plane-hidden to map-plane-quiet: the inner planes, their rings and their names",
+          "from": "Chat's mock-up of the inner planes as an armillary sphere, kept brighter than the rest of the sky on purpose; no object of the period stands behind them",
+          "authored": "Chat for Scott Cohen, 1 January 2027"
         }
       ]
     },
@@ -554,6 +605,18 @@
         "map-fire": "#2a1410",
         "map-air": "#12202e",
         "map-wheel-low": "#c8352b",
+        "map-plane-hidden": "#7ee0a0",
+        "map-plane-ghostlands": "#b0c4f0",
+        "map-plane-fire": "#ff7034",
+        "map-plane-air": "#e2f0ff",
+        "map-plane-water": "#4696ff",
+        "map-plane-earth": "#be8e4a",
+        "map-plane-positive": "#fff0be",
+        "map-plane-negative": "#c3a9ea",
+        "map-plane-rim": "#9670cd",
+        "map-plane-dark": "#000000",
+        "map-plane-core": "#ffffff",
+        "map-plane-quiet": "#aeb9d6",
         "pic-ground": "#0a0f1a", "pic-line": "#a9d0cb", "pic-far": "#2f76a3", "pic-light": "#f4c45c"
       },
       "type": "'Amiri', 'EB Garamond', 'Euphonia Arabic', 'Euphonia Armenian', 'Euphonia Georgian', 'Euphonia Hebrew', 'Euphonia Devanagari', 'Euphonia Bengali', 'Euphonia Tamil', 'Euphonia Sinhala', 'Euphonia Han', 'Euphonia Hangul', 'Euphonia Khmer', 'Euphonia Lao', 'Euphonia Myanmar', 'Euphonia Ethiopic', 'Euphonia Tibetan', 'Euphonia Thai', 'Euphonia Japanese', 'Euphonia Symbols', serif",
@@ -620,6 +683,11 @@
             "title": "Tugra (Calligraphic Monogram) of Sulayman the Magnificent, c. 1550–65, Los Angeles County Museum of Art",
             "url": "https://collections.lacma.org/object/52256"
           }
+        },
+        {
+          "what": "map-plane-hidden to map-plane-quiet: the inner planes, their rings and their names",
+          "from": "Chat's mock-up of the inner planes as an armillary sphere, kept brighter than the rest of the sky on purpose; no object of the period stands behind them",
+          "authored": "Chat for Scott Cohen, 1 January 2027"
         }
       ]
     },
@@ -696,6 +764,18 @@
         "map-fire": "#2c140e",
         "map-air": "#141d2c",
         "map-wheel-low": "#b5553a",
+        "map-plane-hidden": "#7ee0a0",
+        "map-plane-ghostlands": "#b0c4f0",
+        "map-plane-fire": "#ff7034",
+        "map-plane-air": "#e2f0ff",
+        "map-plane-water": "#4696ff",
+        "map-plane-earth": "#be8e4a",
+        "map-plane-positive": "#fff0be",
+        "map-plane-negative": "#c3a9ea",
+        "map-plane-rim": "#9670cd",
+        "map-plane-dark": "#000000",
+        "map-plane-core": "#ffffff",
+        "map-plane-quiet": "#aeb9d6",
         "pic-ground": "#120c0a", "pic-line": "#d6ab84", "pic-far": "#a94e32", "pic-light": "#f5cb63"
       },
       "type": "'Noto Serif', 'EB Garamond', 'Euphonia Nastaliq', 'Euphonia Arabic', 'Euphonia Armenian', 'Euphonia Georgian', 'Euphonia Hebrew', 'Euphonia Devanagari', 'Euphonia Bengali', 'Euphonia Tamil', 'Euphonia Sinhala', 'Euphonia Han', 'Euphonia Hangul', 'Euphonia Khmer', 'Euphonia Lao', 'Euphonia Myanmar', 'Euphonia Ethiopic', 'Euphonia Tibetan', 'Euphonia Thai', 'Euphonia Japanese', 'Euphonia Symbols', serif",
@@ -768,6 +848,11 @@
           "what": "ornament: the rings in the jali; mention: the ember",
           "from": "the Naths, the book's Sandhyānāthāha: itinerant yogis with ash, the sacred fire and the split-ear ring (Powers and Factions, Seekers of Immortality)",
           "authored": "Euphonia (Scott Cohen), a gentle reference"
+        },
+        {
+          "what": "map-plane-hidden to map-plane-quiet: the inner planes, their rings and their names",
+          "from": "Chat's mock-up of the inner planes as an armillary sphere, kept brighter than the rest of the sky on purpose; no object of the period stands behind them",
+          "authored": "Chat for Scott Cohen, 1 January 2027"
         }
       ]
     },
@@ -844,6 +929,18 @@
         "map-fire": "#2a120f",
         "map-air": "#121c2c",
         "map-wheel-low": "#c8322a",
+        "map-plane-hidden": "#7ee0a0",
+        "map-plane-ghostlands": "#b0c4f0",
+        "map-plane-fire": "#ff7034",
+        "map-plane-air": "#e2f0ff",
+        "map-plane-water": "#4696ff",
+        "map-plane-earth": "#be8e4a",
+        "map-plane-positive": "#fff0be",
+        "map-plane-negative": "#c3a9ea",
+        "map-plane-rim": "#9670cd",
+        "map-plane-dark": "#000000",
+        "map-plane-core": "#ffffff",
+        "map-plane-quiet": "#aeb9d6",
         "pic-ground": "#0b0d12", "pic-line": "#b9c8e4", "pic-far": "#3f6cbc", "pic-light": "#f4c45c"
       },
       "type": "'Source Serif 4', 'EB Garamond', 'Euphonia Arabic', 'Euphonia Armenian', 'Euphonia Georgian', 'Euphonia Hebrew', 'Euphonia Devanagari', 'Euphonia Bengali', 'Euphonia Tamil', 'Euphonia Sinhala', 'Euphonia Han', 'Euphonia Hangul', 'Euphonia Khmer', 'Euphonia Lao', 'Euphonia Myanmar', 'Euphonia Ethiopic', 'Euphonia Tibetan', 'Euphonia Thai', 'Euphonia Japanese', 'Euphonia Symbols', serif",
@@ -902,6 +999,11 @@
             "title": "Source Serif 4, google/fonts (ofl/sourceserif4)",
             "url": "https://github.com/google/fonts/tree/main/ofl/sourceserif4"
           }
+        },
+        {
+          "what": "map-plane-hidden to map-plane-quiet: the inner planes, their rings and their names",
+          "from": "Chat's mock-up of the inner planes as an armillary sphere, kept brighter than the rest of the sky on purpose; no object of the period stands behind them",
+          "authored": "Chat for Scott Cohen, 1 January 2027"
         }
       ]
     }

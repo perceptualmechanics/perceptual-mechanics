@@ -37,7 +37,9 @@ function coastPath(view, world) {
 // own (--map-…) and the materials and signal it shares with the page.
 const MAP_COLORS = ['sea', 'graticule', 'circles', 'land', 'coast', 'river', 'historic', 'glow', 'glow-lit', 'sun', 'rim',
   'waterline', 'relief-shelf', 'relief-abyss', 'relief-land', 'relief-lit', 'relief-shade', 'rhumb', 'rose', 'wheel-low',
-  'empyrean', 'heaven-far', 'heaven-near', 'fire', 'air'];
+  'empyrean', 'heaven-far', 'heaven-near', 'fire', 'air',
+  'plane-hidden', 'plane-ghostlands', 'plane-fire', 'plane-air', 'plane-water', 'plane-earth', 'plane-positive', 'plane-negative',
+  'plane-rim', 'plane-dark', 'plane-core', 'plane-quiet'];
 const SHARED_COLORS = ['ground', 'frame', 'frame-edge', 'paper', 'ink', 'signal', 'signal-text', 'accent-bright'];
 export function palette(el) {
   const css = getComputedStyle(el), v = name => css.getPropertyValue(`--${name}`).trim();

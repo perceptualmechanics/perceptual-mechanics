@@ -16,6 +16,7 @@ import { wheelNames, WHEEL_REALMS, WHEEL_REALM_REM, WHEEL_SMALL_REM, NAME_LINE }
 import { wheelOf } from '../src/euphonia/euphonia.wheel.js';
 import * as plenumMath from '../src/euphonia/euphonia.plenum.js';
 import { plenumFound, windowFrame, nameSize, homeClashes, HOME_WINDOWS, CROWDED_MOST, crowd, REM, NAME_EM } from './euphonia-plenum.mjs';
+import { LEANING, FLAT, PLANE_COLOUR, comeIn, pose, planeAt, behind, nameAngle } from '../src/euphonia/euphonia.armillary.js';
 import { plain } from '../src/euphonia/euphonia.markdown.js';
 import { REALM_REACH_REM } from '../src/euphonia/euphonia.ambient.js';
 
@@ -736,6 +737,13 @@ function plenumShape({ wheelData, found, geo, reach, ball }, fail) {
   const boundaryPlanes = found.boundary.flatMap(g => g.planes);
   for (const plane of boundaryPlanes) if (!offWheel.some(o => o.includes(plane.replace(/^The /, '').toLowerCase()))) fail(`the Plenum: ${plane} lies on the boundary, but the Wheel's planes list doesn't leave it off`);
   for (const o of offWheel) if (!boundaryPlanes.some(plane => o.includes(plane.replace(/^The /, '').toLowerCase()))) fail(`the Plenum: the Wheel leaves off "${o}", but no boundary layer holds it`);
+  // Under the glass each of them but the earth ends has its place about the
+  // world, the Elemental Planes as the elements their entry names.
+  const due = found.boundary.filter(g => g.name !== 'The Earth Ends').flatMap(g => g.planes).flatMap(plane => (plane === 'The Elemental Planes' ? found.elements : plane)).sort();
+  const held = [...LEANING.flatMap(ring => ring.planes), ...FLAT].map(plane => plane.name).sort();
+  if (found.elements.length !== 4 || due.join() !== held.join()) fail(`the Plenum: the book's planes about the world are ${due.join(', ')}, but the rings hold ${held.join(', ')}`);
+  for (const { planes } of LEANING) for (const { name } of planes) if (!PLANE_COLOUR[name]) fail(`the Plenum: ${name} has no colour`);
+  for (const { name, layer } of FLAT) if (!found.boundary.some(g => g.name === layer)) fail(`the Plenum: ${name}'s ring lies on ${layer}, which the boundary doesn't have`);
   for (const g of found.boundary) if (!P.LAYER_COLOUR[g.name]) fail(`the Plenum: the boundary's layer ${g.name} has no colour`);
   const depth = r => P.depthOf(r, ball, reach, WHEEL_REALMS);
   const { nearest, layers } = P.layersOf(geo, found), outermost = layers.at(-1).share * depth(nearest);
@@ -803,54 +811,41 @@ function plenumShape({ wheelData, found, geo, reach, ball }, fail) {
 // under the mount, and where two meet, the farther fades, so no two are ever
 // both legible over each other. A turning shape sometimes brings two names into line, and
 // then one fades: how many at once, and in how many frames, is reported.
-// Under the glass the boundary's layers are lettered along their rings: each in
-// the rings' upper left, reading left to right, within the window and off the
-// mount, giving way to every name above; and on a desktop's window the reader comes
-// to a zoom of these where all of them are (a small phone's window has no
-// room for some at any).
-const RING_ZOOMS = [2, 2.5, 3, 3.5, 4], RINGS_FROM = 1280;
+// Under the glass the planes about the world are lettered by the same rules, at
+// their lights (euphonia.armillary.js): none leaves the window and none is
+// legible over another, at these zooms, at rest and through an hour's motion.
+// They outrank every name there, so they're set alone; and at rest, as the
+// reader opens on them, a desktop's window shows all eight.
+const ABOUT_ZOOMS = [1.5, 2, 3], ABOUT_TIMES = [0, ...Array.from({ length: 60 }, (_, i) => 61 * (i + 1))], ALL_FROM = 1280;
 function plenumNames({ found, geo, reach, ball }, sizes, fail) {
   const P = plenumMath, LEGIBLE = 0.5;
   // How often each two marks crowd.
   const pairs = found.roads.flatMap((a, i) => found.roads.slice(i + 1).map((b, j) => ({ i, j: i + 1 + j, name: `${a.earthEnd} and ${b.earthEnd}`, crowded: 0 })));
   let markFrames = 0;
-  let plenumFrames = 0, unsighted = 0, ringsLettered = 0, ringsSeen = 0, ringsAsked = 0, fadedMost = 0, fadedFrames = 0, uprightWorst = 0, centreWorst = 0;
-  // The rings at the glass's zooms, the globe facing home, as the Plenum turns
-  // in its own hidden plane.
-  function ringsUnderGlass(W, H, dpr, { view: whole, ...about }) {
-    const rings = P.ringNames(found), { nearest, layers } = P.layersOf(geo, found), inner = P.depthOf(nearest, ball, reach, WHEEL_REALMS), em = WHEEL_SMALL_REM * REM * dpr;
-    let most = 0;
-    for (const zoom of RING_ZOOMS) {
-      const view = { ...whole, k: whole.k * zoom }, frame = { ...about, view }, span = e => i => view.k * (frame.origin + (frame.rim[e] - frame.origin) * inner * (layers[i]?.share ?? 1));
-      // One past the last ring is the nearest Inner Circuit plane's depth.
-      const places = P.ringPlaces(rings, { w: W * dpr, h: H * dpr, cx: view.cx, cy: view.cy }, i => [span('x')(i), span('y')(i)], text => [...text].map(() => em * NAME_EM), em, dpr);
-      most = Math.max(most, places.length);
-      const at = `the Plenum at ${W}x${H} under the glass at ${zoom}`;
-      for (const { group, places: all } of places) for (const { run } of all) {
-        if (run.some(({ box: b }) => b.l < 0 || b.t < 0 || b.r > W * dpr || b.b > H * dpr)) fail(`${at}: ${group} leaves the window along its ring`);
-        if (run.some(({ x, y }) => Math.hypot(x - view.cx, y - view.cy) < mounting.MERIDIAN.outer * view.k)) fail(`${at}: ${group} runs under the mount`);
-        if (run.some((g, i) => i && (g.x < run[i - 1].x - 1e-6 || Math.abs(g.turn) > Math.PI / 2 + 0.1))) fail(`${at}: ${group} doesn't read left to right`);
-      }
-      const stood = new Map(), endsAt = P.endsDepth({ nearest, layers }, geo, frame, reach, WHEEL_REALMS);
-      for (let i = 0; i < OWN_TURNS; i++) {
-        const { spin, eye } = P.withGlobe({ lon0: 0, lat0: mounting.EYE }, 0, mounting.EYE), rows = P.plenumRows(2 * Math.PI * i / OWN_TURNS + spin, eye);
-        const names = [...P.plenumNames(geo, found, rows, frame, reach, WHEEL_REALMS, 0), ...P.earthEnds(geo, rows, frame, reach, WHEEL_REALMS, endsAt, P.END_MARK * dpr)];
-        const got = P.setNames(names, P.nameFrame(W * dpr, H * dpr, view, REM, dpr), nameSize(dpr));
-        const set = P.setRings(places, got, stood);
-        ringsAsked += set.length; ringsSeen += set.filter(n => n.alpha === 1).length;
-        for (const n of set) if (n.alpha >= LEGIBLE) for (const o of got) if (o.alpha >= LEGIBLE) {
-          const letters = n.run.filter(({ box: b }) => b.l < o.box.r && o.box.l < b.r && b.t < o.box.b && o.box.t < b.b);
-          if (letters.length > n.run.length / 2) fail(`${at}, turned ${360 * i / OWN_TURNS}°: ${n.group}'s ring and ${o.text} are both legible over each other`);
-        }
+  let plenumFrames = 0, unsighted = 0, planesSeen = 0, planesAsked = 0, fadedMost = 0, fadedFrames = 0, uprightWorst = 0, centreWorst = 0;
+  function aboutUnderGlass(W, H, dpr, { view: whole, ...about }) {
+    const { nearest, layers } = P.layersOf(geo, found), inner = P.depthOf(nearest, ball, reach, WHEEL_REALMS), spot = [0, 0, 0];
+    for (const zoom of ABOUT_ZOOMS) {
+      const view = { ...whole, k: whole.k * zoom }, disc = view.k * about.origin, across = (e, t) => view.k * (about.origin + (about.rim[e] - about.origin) * t);
+      if (comeIn(zoom) !== 1) fail(`the Plenum: the planes about the world aren't whole at ${zoom}`);
+      for (const seconds of ABOUT_TIMES) {
+        const named = LEANING.flatMap(ring => { const p = pose(ring, seconds, seconds ? 1 : 0); return ring.planes.flatMap(plane => { const [x, y, z] = planeAt(p, plane, spot); return behind(spot, ring.radius) ? [] : [{ text: plane.name, kind: 'plane', where: P.BEFORE, near: 2 + z, mark: 0, anchors: [view.cx + ring.radius * disc * x, view.cy - ring.radius * disc * y] }]; }); });
+        const flat = FLAT.map(f => { const t = inner * layers.find(L => L.name === f.layer).share, a = nameAngle(f, seconds); return { text: f.name, kind: 'ring', where: P.BEFORE, near: -2, mark: 0, anchors: [view.cx + across('x', t) * Math.cos(a), view.cy - across('y', t) * Math.sin(a)] }; });
+        const got = P.setNames([...named, ...flat], P.nameFrame(W * dpr, H * dpr, view, REM, dpr), nameSize(dpr)), legible = got.filter(n => n.alpha >= LEGIBLE), at = `the Plenum at ${W}x${H} under the glass at ${zoom}, ${seconds} s in`;
+        planesAsked += LEANING.flatMap(r => r.planes).length; planesSeen += legible.filter(n => n.kind === 'plane').length;
+        if (!seconds && zoom === ABOUT_ZOOMS[0] && W >= ALL_FROM) for (const n of got) if (n.kind === 'plane' && n.alpha < LEGIBLE) fail(`${at}: ${n.text} can't be read`);
+        legible.forEach((n, i) => {
+          const { l, r, t, b } = n.box;
+          if (l < 0 || t < 0 || r > W * dpr || b > H * dpr) fail(`${at}: ${n.text} leaves the window`);
+          for (const { text, box: o } of legible.slice(i + 1)) if (Math.max(0, Math.min(r, o.r) - Math.max(l, o.l)) * Math.max(0, Math.min(b, o.b) - Math.max(t, o.t)) > P.NAME_FADE / 2 * (o.r - o.l) * (o.b - o.t)) fail(`${at}: ${n.text} and ${text} are both legible over each other`);
+        });
       }
     }
-    if (most === rings.length) ringsLettered++;
-    else if (W >= RINGS_FROM) fail(`the Plenum at ${W}x${H}: at most ${most} of the boundary's ${rings.length} rings are lettered at any zoom`);
   }
   for (const [W, H] of sizes) for (const dpr of [1, 2]) {
     const frame = windowFrame(W, H, dpr, ball), { view } = frame;
     const endsAt = P.endsDepth(P.layersOf(geo, found), geo, frame, reach, WHEEL_REALMS);
-    if (dpr === 2) ringsUnderGlass(W, H, dpr, frame);
+    if (dpr === 2) aboutUnderGlass(W, H, dpr, frame);
     // Every turn of the globe at one density; the second repeats its
     // geometry, so it takes the home view.
     for (const lon of dpr === 1 ? MERIDIANS : [0]) for (const lat0 of dpr === 1 ? EYES_SEEN : [mounting.EYE]) {
@@ -890,7 +885,7 @@ function plenumNames({ found, geo, reach, ball }, sizes, fail) {
   // From one point of the Middle World two of them did in every view.
   for (const pair of pairs) if (pair.crowded > CROWDED_MOST * markFrames) fail(`the Plenum at ${sizes.map(s => s.join('x')).join(', ')}: ${pair.name} crowd each other in ${(100 * pair.crowded / markFrames).toFixed(0)}% of views`);
   const crowdedMost = Math.max(...pairs.map(p => p.crowded)) / markFrames;
-  return { plenumFrames, crowdedMost, unsighted, ringsLettered, ringsSeen, ringsAsked, fadedMost, fadedFrames, uprightWorst, centreWorst, sized: 2 * sizes.length };
+  return { plenumFrames, crowdedMost, unsighted, planesSeen, planesAsked, fadedMost, fadedFrames, uprightWorst, centreWorst, sized: 2 * sizes.length };
 }
 
 // The Plenum's checks at the window sizes from SIZES[from] up to SIZES[to],
@@ -908,12 +903,12 @@ export function plenumReport(...parts) {
   const problems = parts.flatMap(p => p.problems), fail = m => problems.push(m);
   const most = key => Math.max(...parts.map(p => p.names[key])), total = key => parts.reduce((n, p) => n + p.names[key], 0);
   const { degree, realms, roads, boundary, nearest, surfaceWorst, bearingWorst, arrivalWorst, stepWorst, realmClosest, seamWorst, cuts, cutWorst, worldViews, axisBefore } = parts[0].shape;
-  const plenumFrames = total('plenumFrames'), ringsLettered = total('ringsLettered'), ringsSeen = total('ringsSeen'), ringsAsked = total('ringsAsked'), sized = total('sized');
+  const plenumFrames = total('plenumFrames'), planesSeen = total('planesSeen'), planesAsked = total('planesAsked'), sized = total('sized');
   const unsighted = most('unsighted'), fadedMost = most('fadedMost'), crowdedMost = most('crowdedMost'), fadedFrames = total('fadedFrames'), uprightWorst = most('uprightWorst'), centreWorst = most('centreWorst');
   if (sized !== 2 * SIZES.length) fail(`the Plenum: its names framed at ${sized} of the ${2 * SIZES.length} window sizes and densities`);
   if (uprightWorst > UPRIGHT) fail(`the Plenum: turned with the globe, the Middle World leans ${uprightWorst.toExponential(1)} of its reach off the world's axis`);
   if (centreWorst > CENTRE) fail(`the Plenum: turned with the globe, the realms' centre strays ${centreWorst.toExponential(1)} of its reach from the world`);
-  return { problems, summary: `the Plenum at degree ${degree}; ${realms} realms on the surface within ${surfaceWorst.toExponential(0)}, shadows within ${bearingWorst.toExponential(0)}° of their bearings; ${roads} roads lifted, arriving within ${arrivalWorst.toExponential(1)}, no step over ${stepWorst.toFixed(4)}; ${boundary} planes on the boundary, no realm within it (nearest ${nearest.toFixed(2)}× its depth); through a world ${plenumMath.WORLD} of its reach across (realms as near as ${realmClosest.toFixed(2)}, the map whole at its edge within ${seamWorst.toExponential(0)} px, ${cuts} cuts on it within ${cutWorst.toExponential(0)}, the surface before it in all ${worldViews} views, the Middle World in ${axisBefore}); about the world through ${plenumFrames} frames as the globe turns (the Middle World upright within ${uprightWorst.toExponential(0)}, the realms' centre within ${centreWorst.toExponential(0)}), its names riding their points (no two roads' ends crowded in more than ${(100 * crowdedMost).toFixed(0)}% of them, and all in sight at home; at most ${unsighted} out of sight, and ${fadedMost} faded at once where names met, in ${fadedFrames} of ${plenumFrames} frames), under the glass every ring lettered at ${ringsLettered} of ${sized / 2} sizes, whole and clear ${(100 * ringsSeen / ringsAsked).toFixed(0)}% of the time` };
+  return { problems, summary: `the Plenum at degree ${degree}; ${realms} realms on the surface within ${surfaceWorst.toExponential(0)}, shadows within ${bearingWorst.toExponential(0)}° of their bearings; ${roads} roads lifted, arriving within ${arrivalWorst.toExponential(1)}, no step over ${stepWorst.toFixed(4)}; ${boundary} planes on the boundary, no realm within it (nearest ${nearest.toFixed(2)}× its depth); through a world ${plenumMath.WORLD} of its reach across (realms as near as ${realmClosest.toFixed(2)}, the map whole at its edge within ${seamWorst.toExponential(0)} px, ${cuts} cuts on it within ${cutWorst.toExponential(0)}, the surface before it in all ${worldViews} views, the Middle World in ${axisBefore}); about the world through ${plenumFrames} frames as the globe turns (the Middle World upright within ${uprightWorst.toExponential(0)}, the realms' centre within ${centreWorst.toExponential(0)}), its names riding their points (no two roads' ends crowded in more than ${(100 * crowdedMost).toFixed(0)}% of them, and all in sight at home; at most ${unsighted} out of sight, and ${fadedMost} faded at once where names met, in ${fadedFrames} of ${plenumFrames} frames), under the glass the planes about the world facing their opposites, each in sight ${(100 * planesSeen / planesAsked).toFixed(0)}% of the time` };
 }
 
 // The map's report, the Plenum's after the rest's. The build runs the two in
