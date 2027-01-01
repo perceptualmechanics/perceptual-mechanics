@@ -18,7 +18,7 @@
 // - The world's surface is the boundary: the planes the Wheel leaves off lie
 //   on it in bands of light, each as deep as the level it is learned at, and
 //   each road leaves the world at its earth end. Under the glass the bands
-//   give way to the planes themselves, on rings about the world
+//   give way to the planes themselves, on orbits about the world and rings
 //   (euphonia.armillary.js).
 // - Flattening into the Wheel is the eye rising to look straight down the
 //   Middle World: the realms come to their Wheel bearings because those are
@@ -29,7 +29,7 @@
 // motion it holds one still frame, turned as the Wheel is; paused with the
 // bar's button it stops where it is; and then the flattening is a step, not
 // a turn.
-import { plenumGeometry, reachOf, layersOf, see, toPage, plenumNames, earthEnds, marksAt, awaitCrossings, roundCorners, endsDepth, setNames, nameFrame, withGlobe, against, crossing, depthOf, WORLD, END_MARK, BESIDE, BEFORE, HIDDEN, FLAT_STAGES, FLAT_STAGE_S, LAYER_COLOUR, NAME_GAP } from './euphonia.plenum.js';
+import { plenumGeometry, reachOf, layersOf, see, toPage, plenumNames, earthEnds, marksAt, awaitCrossings, roundCorners, endsDepth, setNames, nameFrame, withGlobe, against, crossing, depthOf, EDGE, smooth, within, WORLD, END_MARK, BESIDE, BEFORE, HIDDEN, FLAT_STAGES, FLAT_STAGE_S, LAYER_COLOUR, NAME_GAP } from './euphonia.plenum.js';
 import { WHEEL_REALMS, WHEEL_REALM_REM, WHEEL_SMALL_REM, WHEEL_TYPE_ALPHA, WHEEL_ROAD_ALPHA, NAME_LINE } from './euphonia.draw.js';
 import { BREATH_DEPTH, sprite, rgb, mix } from './euphonia.ambient.js';
 import { MERIDIAN } from './euphonia.mount.js';
@@ -37,7 +37,7 @@ import { createFrameClock, BREATHE_FREQ } from '../utils/sceneKit.js';
 import { createMesh } from './euphonia.mesh.js';
 import { createMotion } from './euphonia.plenum.motion.js';
 import { createArmillary } from './euphonia.armillary.ambient.js';
-import { comeIn, LETTERED } from './euphonia.armillary.js';
+import { comeIn, LETTERED, ORBIT_PACE } from './euphonia.armillary.js';
 import { newRuns, addPoint, strokeRuns, fillOutline, nearRuns } from './euphonia.outline.js';
 
 const RAD = Math.PI / 180;
@@ -76,10 +76,9 @@ const LIGHTS = 2, LIGHT_S = 22, LIGHT_APART = 0.17, LIGHT_FADE = 0.06, LIGHT_PX 
 // at another crossing, over MARK_S each way. Held still, a turn of the globe
 // counts as STILL_S.
 const MARK_SLIDE = 1.6, MARK_S = 0.3, STILL_S = 1 / 60;
-// In motion, the radius a road's corners are rounded to (roundCorners), in CSS pixels,
-// and over what share of the window's shorter side the surface, the roads and
-// the realms' lights fade out before its edge, the names staying whole.
-const CORNER_PX = 6, EDGE = 0.1, EDGE_STOPS = 8;
+// In motion, the radius a road's corners are rounded to (roundCorners), in CSS
+// pixels, and the stops in each edge's fade (EDGE, euphonia.plenum.js).
+const CORNER_PX = 6, EDGE_STOPS = 8;
 // How much of the mesh's strength the planes about the world take as they come
 // in, so they can be read; and how far the glass has closed before they thin
 // with the rest of what's before the world.
@@ -115,7 +114,7 @@ const WAVE_REM = 4 * GLOW_REM, WAVE_LINE = 1.3, WAVE_SAMPLES = 2048, WAVE_LOUD =
 // the ground about it, as far as the globe's names have theirs, in CSS pixels.
 // In motion every name stands on a bright surface, and has a soft one as far.
 const HALO = 3;
-const smooth = t => t * t * (3 - 2 * t), clamp01 = t => Math.max(0, Math.min(1, t));
+const clamp01 = t => Math.max(0, Math.min(1, t));
 // How long a turned globe stands still before the map draws it at full
 // resolution again (euphonia.map.js).
 export const SETTLE_MS = 150;
@@ -392,7 +391,7 @@ export function createPlenum(canvas, fore, under, { wheel, found, colors, top, o
     if (drawn) for (const side of [BESIDE, BEFORE]) surface[side].draw({ w: canvas.width, h: canvas.height, rows, page: paged, alphas: side === BESIDE ? alphas : alphas.map(() => over), tints, width: hair, look, fine, edge, bend: paged.bend });
     else strokeSurface(rows, alphas, over, hair, tints);
     // The boundary's bands, each from its own depth out to the next, until the
-    // planes' own rings have come in.
+    // planes themselves have come in.
     const { cx, cy } = paged.view, inner = depthOf(nearest, paged.ball, reach, WHEEL_REALMS), bands = boundary - planes;
     if (bands > 0) layers.forEach((L, i) => {
       const t = L.share * inner, out = inner * (layers[i + 1]?.share ?? 2 * L.share - layers[i - 1].share), colour = colors[LAYER_COLOUR[L.name]] ?? colors.paper;
@@ -453,8 +452,8 @@ export function createPlenum(canvas, fore, under, { wheel, found, colors, top, o
     if (planes > 0) {
       const on = layer => inner * layers.find(L => L.name === layer).share;
       about = armillary.draw(ctx, rctx, {
-        cx, cy, disc: kx(0), axes: layer => [kx(on(layer)), ky(on(layer))], dpr, reach,
-        seconds: motion.seconds, open: look, still: motion.atRest && look > 0, alpha: planes,
+        cx, cy, disc: kx(0), room: Math.min(canvas.width, canvas.height) / 2, rows: motion.rows(spin, eye, s, ORBIT_PACE), axes: layer => [kx(on(layer)), ky(on(layer))], dpr, reach,
+        seconds: motion.seconds, open: look, alpha: planes,
         dim: 1 + (FORE_LEAST - 1) * clamp01((closed - PLANES_WHOLE) / (1 - PLANES_WHOLE)),
       });
       foreInk = true;
@@ -508,7 +507,9 @@ export function createPlenum(canvas, fore, under, { wheel, found, colors, top, o
       type(c, n.kind);
       const leading = n.kind === 'realm' ? leads(n.at) : (n.kind === 'road' && n.text === lead.road?.name) || (n.always ?? false);
       const colour = leading ? colors['accent-bright'] : n.colour ? colors[n.colour] : n.kind === 'road' || n.kind === 'end' ? colors['signal-text'] : n.kind === 'middle' ? colors.historic : colors.paper;
-      if (n.kind === 'realm') { c.globalAlpha = 1 - paged.bend * (1 - within(...n.anchors)); c.fillStyle = leading ? colour : lights[n.at].color; c.beginPath(); c.arc(n.anchors[0], n.anchors[1], 2 * dpr, 0, 2 * Math.PI); c.fill(); }
+      // A realm's own point is drawn after that fade, over the names' halos, so
+      // it's faded by itself.
+      if (n.kind === 'realm') { c.globalAlpha = 1 - paged.bend * (1 - within(...n.anchors, canvas.width, canvas.height)); c.fillStyle = leading ? colour : lights[n.at].color; c.beginPath(); c.arc(n.anchors[0], n.anchors[1], 2 * dpr, 0, 2 * Math.PI); c.fill(); }
       c.globalAlpha = (n.colour ? planes * (n.kind === 'ring' ? RING_ALPHA : 1) : n.kind === 'end' ? boundary : WHEEL_TYPE_ALPHA + (1 - WHEEL_TYPE_ALPHA) * boundary) * n.alpha;
       if (c === rctx) foreInk = true;
       c.strokeStyle = c.fillStyle = colour;
@@ -549,9 +550,6 @@ export function createPlenum(canvas, fore, under, { wheel, found, colors, top, o
     for (const [fill, ...at] of edges) { c.fillStyle = fill; c.fillRect(...at); }
     c.globalCompositeOperation = 'source-over';
   }
-  // What that leaves of a point at (x, y), for a realm's own, which is drawn
-  // after, over the names' halos.
-  const within = (x, y) => [x, canvas.width - x, y, canvas.height - y].reduce((left, d) => left * smooth(clamp01(d / edge)), 1);
   // The lights on a road (projected in the scratch buffers), outward along it
   // by the motion's own clock, each larger the nearer it is.
   function lightRoad({ paces }, k, alpha) {

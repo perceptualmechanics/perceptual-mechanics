@@ -6,7 +6,7 @@
 import { describe, test, expect, beforeAll, afterAll, onTestFinished } from 'vitest';
 import { open, PHONE, DESKTOP } from './page.js';
 import { FLAT_STAGES, FLAT_STAGE_S } from '../../src/euphonia/euphonia.plenum.js';
-import { LEANING, LETTERED } from '../../src/euphonia/euphonia.armillary.js';
+import { ORBITS, LETTERED } from '../../src/euphonia/euphonia.armillary.js';
 import { HOLD_S, WIND_S, SURGE_S, PACE_S } from '../../src/euphonia/euphonia.plenum.motion.js';
 
 // The surface has canvases of its own, drawn by WebGL, which a browser clears
@@ -113,7 +113,7 @@ test('a visitor with no Revelator is offered the Plenum, and it opens', { timeou
   expect(await page.$eval('#map-plenum-about', p => p.textContent)).toBe('');
   await page.click('.map-line button');
   await page.waitForFunction(() => document.querySelector('canvas.map-plenum')?.style.opacity === '1');
-  expect(await page.$eval('#map-plenum-about', p => p.textContent)).toMatch(/^Behind the globe, the Plenum.* On the world's surface lie [^.]*\. Three leaning rings about the world [^.]*\. The Revelator's roads leave/);
+  expect(await page.$eval('#map-plenum-about', p => p.textContent)).toMatch(/^Behind the globe, the Plenum.* On the world's surface lie [^.]*\. Three tilted orbits about the world [^.]*\. The Revelator's roads leave/);
   expect(errors).toEqual([]);
 });
 
@@ -347,7 +347,7 @@ test('the inner planes stand about the world under the glass, opposite their pai
   const close1 = await drawnAgain(() => page.keyboard.press('+'));
   expect(Object.keys(close1)).toEqual(expect.arrayContaining(PLANES));
   const [gx, gy] = await page.$eval('.map-disc', d => ['--globe-x', '--globe-y'].map(v => parseFloat(d.style.getPropertyValue(v))));
-  for (const { pairs } of LEANING) for (const [a, b] of pairs) {
+  for (const { pairs } of ORBITS) for (const [a, b] of pairs) {
     const [p, q] = [a, b].map(n => [close1[n][0] - gx, close1[n][1] - gy]);
     // Each name stands out from the world by its light, so the two are as good
     // as straight across: within 15 degrees of it.

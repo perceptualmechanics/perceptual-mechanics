@@ -16,7 +16,8 @@ import { wheelNames, WHEEL_REALMS, WHEEL_REALM_REM, WHEEL_SMALL_REM, NAME_LINE }
 import { wheelOf } from '../src/euphonia/euphonia.wheel.js';
 import * as plenumMath from '../src/euphonia/euphonia.plenum.js';
 import { plenumFound, windowFrame, nameSize, homeClashes, HOME_WINDOWS, CROWDED_MOST, crowd, REM, NAME_EM } from './euphonia-plenum.mjs';
-import { LEANING, FLAT, PLANE_COLOUR, comeIn, pose, planeAt, behind, nameAngle } from '../src/euphonia/euphonia.armillary.js';
+import { createMotion } from '../src/euphonia/euphonia.plenum.motion.js';
+import { ORBITS, FLAT, PLANE_COLOUR, DEGREE, ORBIT_PACE, comeIn, framesOf, momentOf, placeOf, sideOf, fitOf, nameAngle } from '../src/euphonia/euphonia.armillary.js';
 import { plain } from '../src/euphonia/euphonia.markdown.js';
 import { REALM_REACH_REM } from '../src/euphonia/euphonia.ambient.js';
 
@@ -697,6 +698,7 @@ const UPRIGHT = 1e-12, CENTRE = 1e-6;
 function plenumShape({ wheelData, found, geo, reach, ball }, fail) {
   const P = plenumMath;
   const SURFACE_TOLERANCE = 1e-12, BEARING_TOLERANCE = 1e-9, ARRIVAL = 1e-3;
+  if (found.degree !== DEGREE) fail(`the Plenum: degree ${found.degree}, but the inner planes' orbits are laid out for ${DEGREE} (euphonia.armillary.js)`);
   if (found.degree !== wheelData.roads.length) fail(`the Plenum: degree ${found.degree}, but the Revelator has ${wheelData.roads.length} roads`);
   let surfaceWorst = 0, bearingWorst = 0;
   for (const r of geo.realms) {
@@ -740,9 +742,9 @@ function plenumShape({ wheelData, found, geo, reach, ball }, fail) {
   // Under the glass each of them but the earth ends has its place about the
   // world, the Elemental Planes as the elements their entry names.
   const due = found.boundary.filter(g => g.name !== 'The Earth Ends').flatMap(g => g.planes).flatMap(plane => (plane === 'The Elemental Planes' ? found.elements : plane)).sort();
-  const held = [...LEANING.flatMap(ring => ring.planes), ...FLAT].map(plane => plane.name).sort();
+  const held = [...ORBITS.flatMap(orbit => orbit.planes), ...FLAT].map(plane => plane.name).sort();
   if (found.elements.length !== 4 || due.join() !== held.join()) fail(`the Plenum: the book's planes about the world are ${due.join(', ')}, but the rings hold ${held.join(', ')}`);
-  for (const { planes } of LEANING) for (const { name } of planes) if (!PLANE_COLOUR[name]) fail(`the Plenum: ${name} has no colour`);
+  for (const { planes } of ORBITS) for (const { name } of planes) if (!PLANE_COLOUR[name]) fail(`the Plenum: ${name} has no colour`);
   for (const { name, layer } of FLAT) if (!found.boundary.some(g => g.name === layer)) fail(`the Plenum: ${name}'s ring lies on ${layer}, which the boundary doesn't have`);
   for (const g of found.boundary) if (!P.LAYER_COLOUR[g.name]) fail(`the Plenum: the boundary's layer ${g.name} has no colour`);
   const depth = r => P.depthOf(r, ball, reach, WHEEL_REALMS);
@@ -815,8 +817,8 @@ function plenumShape({ wheelData, found, geo, reach, ball }, fail) {
 // their lights (euphonia.armillary.js): none leaves the window and none is
 // legible over another, at these zooms, at rest and through an hour's motion.
 // They outrank every name there, so they're set alone; and at rest, as the
-// reader opens on them, a desktop's window shows all eight.
-const ABOUT_ZOOMS = [1.5, 2, 3], ABOUT_TIMES = [0, ...Array.from({ length: 60 }, (_, i) => 61 * (i + 1))], ALL_FROM = 1280;
+// reader opens on them, and held still, a desktop's window shows all eight.
+const ABOUT_ZOOMS = [1.5, 2, 3], ABOUT_STEP = 61, ABOUT_STEPS = 60, ALL_FROM = 1280;
 function plenumNames({ found, geo, reach, ball }, sizes, fail) {
   const P = plenumMath, LEGIBLE = 0.5;
   // How often each two marks crowd.
@@ -828,12 +830,16 @@ function plenumNames({ found, geo, reach, ball }, sizes, fail) {
     for (const zoom of ABOUT_ZOOMS) {
       const view = { ...whole, k: whole.k * zoom }, disc = view.k * about.origin, across = (e, t) => view.k * (about.origin + (about.rim[e] - about.origin) * t);
       if (comeIn(zoom) !== 1) fail(`the Plenum: the planes about the world aren't whole at ${zoom}`);
-      for (const seconds of ABOUT_TIMES) {
-        const named = LEANING.flatMap(ring => { const p = pose(ring, seconds, seconds ? 1 : 0); return ring.planes.flatMap(plane => { const [x, y, z] = planeAt(p, plane, spot); return behind(spot, ring.radius) ? [] : [{ text: plane.name, kind: 'plane', where: P.BEFORE, near: 2 + z, mark: 0, anchors: [view.cx + ring.radius * disc * x, view.cy - ring.radius * disc * y] }]; }); });
+      const motion = createMotion(reach), { spin, eye } = P.withGlobe({ lon0: 0, lat0: mounting.EYE }, 0, mounting.EYE), share = disc * fitOf(disc, Math.min(W, H) / 2 * dpr, dpr);
+      for (let i = -1; i <= ABOUT_STEPS; i++) {
+        // Flat as they open, then tilted as they're held still, then moving.
+        if (i > 0) motion.step(ABOUT_STEP);
+        const { seconds } = motion, frames = framesOf(motion.rows(spin, eye, 0, ORBIT_PACE), i < 0 ? 0 : 1);
+        const named = ORBITS.flatMap((orbit, o) => { const moment = momentOf(orbit, seconds); return orbit.planes.flatMap(plane => { const [x, y, z] = placeOf(orbit, frames[o], moment, plane, moment.past, spot); return sideOf(x * share / disc, y * share / disc, z) === P.HIDDEN ? [] : [{ text: plane.name, kind: 'plane', where: P.BEFORE, near: 2 + z / orbit.size, mark: 0, anchors: [view.cx + share * x, view.cy - share * y] }]; }); });
         const flat = FLAT.map(f => { const t = inner * layers.find(L => L.name === f.layer).share, a = nameAngle(f, seconds); return { text: f.name, kind: 'ring', where: P.BEFORE, near: -2, mark: 0, anchors: [view.cx + across('x', t) * Math.cos(a), view.cy - across('y', t) * Math.sin(a)] }; });
-        const got = P.setNames([...named, ...flat], P.nameFrame(W * dpr, H * dpr, view, REM, dpr), nameSize(dpr)), legible = got.filter(n => n.alpha >= LEGIBLE), at = `the Plenum at ${W}x${H} under the glass at ${zoom}, ${seconds} s in`;
-        planesAsked += LEANING.flatMap(r => r.planes).length; planesSeen += legible.filter(n => n.kind === 'plane').length;
-        if (!seconds && zoom === ABOUT_ZOOMS[0] && W >= ALL_FROM) for (const n of got) if (n.kind === 'plane' && n.alpha < LEGIBLE) fail(`${at}: ${n.text} can't be read`);
+        const got = P.setNames([...named, ...flat], P.nameFrame(W * dpr, H * dpr, view, REM, dpr), nameSize(dpr)), legible = got.filter(n => n.alpha >= LEGIBLE), at = `the Plenum at ${W}x${H} under the glass at ${zoom}, ${seconds.toFixed(0)} s in`;
+        planesAsked += ORBITS.flatMap(o => o.planes).length; planesSeen += legible.filter(n => n.kind === 'plane').length;
+        if (i < 1 && zoom === ABOUT_ZOOMS[0] && W >= ALL_FROM) for (const n of got) if (n.kind === 'plane' && n.alpha < LEGIBLE) fail(`${at}: ${n.text} can't be read`);
         legible.forEach((n, i) => {
           const { l, r, t, b } = n.box;
           if (l < 0 || t < 0 || r > W * dpr || b > H * dpr) fail(`${at}: ${n.text} leaves the window`);

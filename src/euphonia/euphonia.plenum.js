@@ -308,6 +308,12 @@ export function toPage(x, y, frame, reach, ring, out, at = 0) {
   out[at + 1] = cy - uy * k * outAlong(r, frame.rim.y, frame, reach, ring);
   out[at + 2] = r < (frame.ball ?? 0) ? 0 : depthOf(r, frame.ball ?? 0, reach, ring);
 }
+// In motion, over what share of the window's shorter side the surface, the
+// roads and the lights fade out before its edge, the names staying whole; and
+// what that leaves of a point at (x, y) in a window `w` by `h`.
+export const EDGE = 0.1;
+export const smooth = t => t * t * (3 - 2 * t);
+export const within = (x, y, w, h) => [x, w - x, y, h - y].reduce((left, d) => left * smooth(Math.max(0, Math.min(1, d / (EDGE * Math.min(w, h))))), 1);
 // Where a point (seen x, y and toward the reader z) stands against a world
 // of radius `ball`: beside it, before it, or behind or within it, where the
 // globe hides it.

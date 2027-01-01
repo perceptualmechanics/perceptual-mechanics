@@ -4960,3 +4960,14 @@ In Chrome and Firefox it holds 60 fps turning, zoomed, with a road held and a re
 ### 7.33.1 — The realms' lights at the edge
 
 **A realm's glow was cut off in a straight line where it met the edge of the globe's area.** The surface, the roads and the planes fade out over the last tenth of the window, but the glows were drawn after that fade. Now they're drawn before it, and each realm's own point fades with them. The names stay whole. Zoomed in on a phone, the outermost pixels stood as high as 255 of 255 as a realm crossed; now they reach 3 at most. It costs no more script a frame in Chrome, Firefox or the iPhone simulator's Safari.
+
+### 7.34.0 — The inner planes in orbit
+
+**Zoomed in on the Plenum, the inner planes now ride three tilted orbits about the world, by Kepler's laws.** They had gone round three leaning rings. Who faces whom, the names, the colors, the flat rings and the coming in with the zoom are as they were.
+- **The tilts are the Plenum's own.** Put 0 for the 1 in its equation, z1^6 + z2^6 = 1, and it is six flat planes through the middle, three pairs of opposites: three orbits. Turned in four dimensions, each stands in three as an axis of its own, and the three axes are always 60 degrees apart. They turn as the surface does, at a quarter of its pace, and with the reader's drag in full.
+- **Each pair is a double star,** two bodies of equal weight, each on its own ellipse with the world at its focus: straight across from each other at every moment, near together and far together. The elements are two such pairs, square to each other.
+- **Equal areas in equal times,** and years that go as the 3/2 power of the size: 36, 45 and 51 seconds.
+- **Each plane trails its own color** back to where the next on its orbit is, in place of the rings' blended color. It's larger and brighter the nearer it comes to the world, the Hidden and the Ghostlands most.
+- **Held still, all eight are in sight,** clear of the world and of one another. The motion opens from that same moment, so nothing jumps when it starts.
+- **None leaves the window as they come in.** The orbits draw in by up to a tenth where it's small for them, to stay inside the fade at its edge, but never so far that the nearest plane touches the world. Over an hour the least any light fell to was 0.35 of its strength at 1920 x 885, and 0.29 at 1920 x 960. Closer in they pass out of view, as the world's edge does.
+- **The whole globe and the Wheel are pixel for pixel as they were,** the Wheel turned to from rest, in motion and zoomed in. Zoomed in and dragging, 60 frames a second held in Chrome, Firefox and the iPhone simulator's Safari, with no more script a frame than the rings took (2.9, 5.4 and 4 ms).

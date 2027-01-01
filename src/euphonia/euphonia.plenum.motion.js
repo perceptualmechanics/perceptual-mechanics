@@ -52,7 +52,8 @@ function turn(m, i, j, a) {
 
 // `reach` is the geometry's (reachOf): nearness is measured against it.
 export function createMotion(reach) {
-  let held = 0, clock = 0, spun = 0, fold = 0, live = 0, look = 0, pace = 1, surge = 1, homes = null;
+  let held = 0, clock = 0, spun = 0, fold = 0, live = 0, look = 0, pace = 1, surge = 1;
+  const homes = new Map();
   return {
     // On by `dt` seconds.
     step(dt, slow = false) {
@@ -65,13 +66,13 @@ export function createMotion(reach) {
       clock += on; spun += BREATHE_FREQ * on; fold += FOLD * on;
     },
     // Back to rest, as it opens; `still` if it's to stand there.
-    rest(still = false) { held = clock = spun = fold = live = 0; pace = surge = 1; homes = null; look = still ? 1 : 0; },
+    rest(still = false) { held = clock = spun = fold = live = 0; pace = surge = 1; homes.clear(); look = still ? 1 : 0; },
     // Out of sight, flattened into the Wheel. Once it has been seen to move it
     // comes back as it was, in full motion, its clock taking up again in
     // about PACE_S; till then it's at rest, to open as it does.
     away() {
       if (held === 0) { this.rest(); return; }
-      held = Infinity; live = look = surge = 1; pace = 0; homes = null;
+      held = Infinity; live = look = surge = 1; pace = 0; homes.clear();
     },
     // Whether it has never moved from rest.
     get atRest() { return held === 0; },
@@ -85,13 +86,15 @@ export function createMotion(reach) {
     // turn comes home by the short way as the eye rises to look straight down
     // the Middle World, and perspective goes with it. Which way is short is
     // settled as the flattening begins: the globe may still be turning, and
-    // half-way round the other way would be a jump.
-    rows(spin, eye, s = 0) {
-      const m = [HIDDEN_ACROSS, HIDDEN_UP, UP, DEPTH], k = live * (1 - s), t = clock;
-      if (s === 0 || !homes) homes = [wholeTurns(fold), wholeTurns(spun + spin)];
-      turn(m, 2, 3, (fold - homes[0]) * (1 - s));
+    // half-way round the other way would be a jump. `share` is how much of its
+    // own pace it has turned at; the globe's turn and the eye it takes whole.
+    rows(spin, eye, s = 0, share = 1) {
+      const m = [HIDDEN_ACROSS, HIDDEN_UP, UP, DEPTH], k = live * (1 - s), t = share * clock, folded = share * fold, turned = share * spun + spin;
+      if (s === 0 || !homes.has(share)) homes.set(share, [wholeTurns(folded), wholeTurns(turned)]);
+      const [foldHome, turnHome] = homes.get(share);
+      turn(m, 2, 3, (folded - foldHome) * (1 - s));
       turn(m, 0, 3, k * SWING_ACROSS * Math.sin(t * 0.113)); turn(m, 1, 3, k * SWING_UP * Math.sin(t * 0.0791 + 1.3));
-      turn(m, 0, 1, (spun + spin - homes[1]) * (1 - s));
+      turn(m, 0, 1, (turned - turnHome) * (1 - s));
       const way = t * LEAN_ROUND, lean = k * LEAN * (1 + 0.24 * Math.sin(t * 0.37) + 0.12 * Math.sin(t * 0.611));
       turn(m, 0, 1, -way); turn(m, 0, 2, lean); turn(m, 0, 1, way);
       turn(m, 0, 2, k * ROCK_ACROSS * Math.sin(t * 0.291)); turn(m, 1, 2, k * ROCK_UP * Math.sin(t * 0.433 + 2));
