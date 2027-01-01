@@ -35,6 +35,16 @@ describe('the Plenum\'s names', () => {
     expect(Math.hypot(...centre(after).map((v, i) => v - centre(before)[i]))).toBeCloseTo(8.4, 1);
   });
 
+  test('one passing before the world\'s middle comes in over its point, and isn\'t swung round it', () => {
+    // 2 px wide of the middle, where the ray turns half round in a few px.
+    const clear = { ...FRAME, clear: 200 }, at = x => centre(set([name('Over', x, 498, BEFORE)], clear).get('Over').box);
+    let most = 0;
+    for (let x = 400; x < 600; x++) most = Math.max(most, Math.hypot(...at(x + 1).map((v, i) => v - at(x)[i])));
+    expect(most).toBeLessThan(3);
+    // Well clear of it, it stands out from its point as any other does.
+    expect(at(620)[0]).toBeGreaterThan(620 + 50);
+  });
+
   test('where two meet, the later fades by how much of it the earlier covers, and moves for neither', () => {
     const a = name('A', 800, 500);
     // The same point: wholly covered, it's gone.

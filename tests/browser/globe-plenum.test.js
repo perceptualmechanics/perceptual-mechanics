@@ -6,6 +6,7 @@
 import { describe, test, expect, beforeAll, afterAll } from 'vitest';
 import { open, PHONE, DESKTOP } from './page.js';
 import { FLAT_STAGES, FLAT_STAGE_S } from '../../src/euphonia/euphonia.plenum.js';
+import { HOLD_S, EASE_S, PACE_S } from '../../src/euphonia/euphonia.plenum.motion.js';
 
 // The surface has canvases of its own, drawn by WebGL, which a browser clears
 // once it has shown them: kept, so they can be read. And any canvas's
@@ -112,33 +113,116 @@ test('a visitor with no Revelator is offered the Plenum, and it opens', { timeou
   } finally { await close(); }
 });
 
+// The page's clock stopped as the Plenum first shows: whatever moves stays as
+// it opened, however long the page takes.
+const stopped = () => {
+  const frame = window.requestAnimationFrame.bind(window), now = performance.now.bind(performance);
+  let at = null;
+  performance.now = () => at ?? now();
+  window.requestAnimationFrame = f => frame(t => f(at ?? t));
+  const look = () => { if (document.querySelector('canvas.map-plenum')?.style.opacity === '1') at = now(); else frame(look); };
+  frame(look);
+};
+
 // The surface is drawn: its layer, right under the Plenum's own canvas, has
-// ink, in the mount's rim colour (2026-12-17: from 30 November the 2D
-// canvas's strokes of it were of empty paths, and nothing said so).
-test('the surface is drawn behind the globe', { timeout: 60_000 }, async () => {
+// ink (2026-12-17: from 30 November the 2D canvas's strokes of it were of
+// empty paths, and nothing said so). It opens in the mount's rim colour, and
+// where the reader has asked for less motion it has the fourth dimension's
+// from the start. At home the whole surface lies away from us in it, so it's
+// the waterline's blue; the gold comes round as it turns.
+test.each([['as it opens', 'no-preference'], ['held still', 'reduce']])('the surface is drawn behind the globe, %s', { timeout: 60_000 }, async (_, motion) => {
   const { page, errors, close } = await open('/euphonia/?theme=letters', DESKTOP, {
     storage: { 'pm-euphonia-seer': JSON.stringify({ from: 'reading', revelator: true }) },
-    before: readable,
-    // Held still, so it's the same picture every time.
-    media: [{ name: 'prefers-reduced-motion', value: 'reduce' }],
+    before: `(${readable})(); (${stopped})();`,
+    media: [{ name: 'prefers-reduced-motion', value: motion }],
   });
   try {
     await page.click('#tab-map');
     await page.waitForFunction(() => document.querySelector('canvas.map-plenum')?.style.opacity === '1');
     await page.evaluate(() => new Promise(r => requestAnimationFrame(() => requestAnimationFrame(r))));
-    const { share, off } = await page.evaluate(() => {
+    const { share, off, away } = await page.evaluate(() => {
       const c = document.querySelector('canvas.map-plenum').previousElementSibling, d = window.pixels(c, 0, 0, c.width, c.height);
-      const flat = document.createElement('canvas').getContext('2d');
-      flat.fillStyle = getComputedStyle(document.querySelector('.map-stage')).getPropertyValue('--map-rim').trim(); flat.fillRect(0, 0, 1, 1);
-      const rim = flat.getImageData(0, 0, 1, 1).data, sum = [0, 0, 0];
-      let inked = 0;
-      for (let i = 0; i < d.length; i += 4) if (d[i + 3] > 20) { inked++; for (let k = 0; k < 3; k++) sum[k] += d[i + k]; }
-      return { share: inked / (d.length / 4), off: Math.max(...sum.map((v, k) => Math.abs(v / inked - rim[k]))) };
+      const flat = document.createElement('canvas').getContext('2d', { willReadFrequently: true });
+      const [rim, blue] = ['rim', 'waterline'].map(name => {
+        flat.fillStyle = getComputedStyle(document.querySelector('.map-stage')).getPropertyValue(`--map-${name}`).trim(); flat.fillRect(0, 0, 1, 1);
+        return flat.getImageData(0, 0, 1, 1).data;
+      });
+      const sum = [0, 0, 0];
+      let inked = 0, away = 0;
+      for (let i = 0; i < d.length; i += 4) if (d[i + 3] > 20) { inked++; away += Math.max(...[0, 1, 2].map(k => Math.abs(d[i + k] - blue[k]))) < 30; for (let k = 0; k < 3; k++) sum[k] += d[i + k]; }
+      return { share: inked / (d.length / 4), off: Math.max(...sum.map((v, k) => Math.abs(v / inked - rim[k]))), away: away / inked };
     });
     // Whole, its lines ink 4.25% of the layer, on the GPU and in software
     // alike; with 200 of its lines gone, 4.18%.
-    expect(share).toBeGreaterThan(0.042);
-    expect(off).toBeLessThan(2);
+    if (motion === 'no-preference') {
+      expect(share).toBeGreaterThan(0.042);
+      expect(off).toBeLessThan(2);
+    } else expect(away).toBeGreaterThan(0.8);
+    expect(errors).toEqual([]);
+  } finally { await close(); }
+});
+
+// In motion: it holds its opening, moves, slows while the reader has a panel
+// open, and stops where it is under Pause. Told by where each name is lettered,
+// frame by frame.
+test('the Plenum moves, slows while a panel is open, and stops where it is when paused', { timeout: 120_000 }, async () => {
+  const { page, errors, close } = await open('/euphonia/?theme=letters', DESKTOP, {
+    storage: { 'pm-euphonia-seer': JSON.stringify({ from: 'reading', revelator: true }) },
+    before: () => {
+      const own = CanvasRenderingContext2D.prototype.fillText, clear = CanvasRenderingContext2D.prototype.clearRect;
+      // Each drawing of the Plenum's names, as { name: [x, y] }.
+      window.drawings = [];
+      CanvasRenderingContext2D.prototype.clearRect = function (...at) { if (this.canvas.classList.contains('map-plenum')) window.drawings.push({}); return clear.call(this, ...at); };
+      CanvasRenderingContext2D.prototype.fillText = function (text, x, y) { if (window.drawings.length && text.length > 1 && /map-(plenum|ambient|layer)/.test(this.canvas.className)) window.drawings.at(-1)[text] = [x, y]; return own.call(this, text, x, y); };
+    },
+  });
+  // How far a name goes a frame, over the next `frames` the Plenum draws: the
+  // middle one of them all, each name's whole way over those frames.
+  const pace = frames => page.evaluate(async n => {
+    const from = window.drawings.length;
+    while (window.drawings.length < from + n + 2) await new Promise(r => requestAnimationFrame(r));
+    const [a, b] = [window.drawings[from], window.drawings[from + n]];
+    const went = Object.keys(a).filter(k => b[k]).map(k => Math.hypot(b[k][0] - a[k][0], b[k][1] - a[k][1]) / n).sort((x, y) => x - y);
+    return went[went.length >> 1];
+  }, frames);
+  try {
+    await page.click('#tab-map');
+    await page.waitForFunction(() => document.querySelector('canvas.map-plenum')?.style.opacity === '1');
+    // The hold, read from its own first drawings: at the clock's longest step,
+    // 0.05 s a frame, it is no fewer than these.
+    const held = await page.evaluate(async n => {
+      const named = () => window.drawings.filter(d => Object.keys(d).length);
+      while (named().length <= n) await new Promise(r => requestAnimationFrame(r));
+      const [a, b] = [named()[0], named()[n - 1]];
+      return Math.max(...Object.keys(a).filter(k => b[k]).map(k => Math.hypot(b[k][0] - a[k][0], b[k][1] - a[k][1])));
+    }, HOLD_S / 0.05 - 1);
+    // Then HOLD_S and EASE_S over, in such frames, or as long as they take
+    // where frames are quick.
+    await page.waitForFunction((n, ms) => { window.since ??= performance.now(); return window.drawings.length > n && performance.now() - window.since > ms; }, { polling: 'raf', timeout: 60_000 }, Math.ceil((HOLD_S + EASE_S) / 0.05), (HOLD_S + EASE_S) * 1000);
+    const free = await pace(20);
+    await page.click('.map-contents-open');
+    await page.waitForFunction(() => document.querySelector('.map-panel').classList.contains('open'));
+    await pace(Math.ceil(5 * PACE_S * 60));
+    const slowed = await pace(20);
+    expect(held).toBeLessThan(0.01);
+    expect(free).toBeGreaterThan(0.1);
+    expect(slowed / free).toBeLessThan(0.5);
+    expect(slowed).toBeGreaterThan(0);
+
+    await page.click('.map-panel-close');
+    await pace(20);
+    await page.evaluate(() => [...document.querySelectorAll('button')].find(b => /^Pause motion$/i.test(b.textContent.trim())).click());
+    const at = await page.evaluate(() => new Promise(r => requestAnimationFrame(() => requestAnimationFrame(() => r(window.drawings.length)))));
+    await new Promise(r => setTimeout(r, 500));
+    expect(await page.evaluate(() => window.drawings.length)).toBe(at);
+    // Where it stopped is where it had got to, a frame's step or so on, and
+    // not its opening.
+    const { step, home } = await page.evaluate(() => {
+      const far = (a, b) => Math.max(...Object.keys(a).filter(k => b[k]).map(k => Math.hypot(a[k][0] - b[k][0], a[k][1] - b[k][1]))), all = window.drawings;
+      return { step: far(all.at(-1), all.at(-3)), home: far(all.at(-1), all.find(d => Object.keys(d).length)) };
+    });
+    expect(step).toBeLessThan(20);
+    expect(home).toBeGreaterThan(50);
     expect(errors).toEqual([]);
   } finally { await close(); }
 });

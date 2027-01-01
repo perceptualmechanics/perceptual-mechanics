@@ -153,9 +153,11 @@ export function roadLifter(wheel, found) {
     let inward;
     if (spur) inward = S.lift(S.middle(spur.from), S.realm(at.get(road.inner)), spur.c, spur.swap, ROAD_STEP).pts;
     else inward = [...along(S, MIDDLE, road.crosses), ...(reversed ? legs[leg].pts.toReversed() : legs[leg].pts).slice(1)];
-    return { ...road, pts: pack(S, pts), inward: pack(S, inward), spur: Boolean(spur), misses: legs.map(l => l.miss), middle: middleOf(even, spans) };
+    return { ...road, pts: pack(S, pts), paces: pacesOf(pts), inward: pack(S, inward), inwardPaces: pacesOf(inward), spur: Boolean(spur), misses: legs.map(l => l.miss), middle: middleOf(even, spans) };
   };
 }
+// How far along a path each of its points is.
+const pacesOf = pts => { let far = 0; return Float32Array.from(pts, (f, i) => (far += i ? Math.hypot(...f.map((v, k) => v - pts[i - 1][k])) : 0)); };
 // Where a road's name stands: the middle of its longest leg, between two of
 // the realms it joins, whose own names stand by them (the middle of the whole
 // course can fall on a realm it passes through), as an offset into its packed
@@ -191,28 +193,37 @@ export const FLAT_STAGES = 3, FLAT_STAGE_S = 0.7;
 export const WORLD = 0.2;
 
 // ---- Projections ----
-// As drawn, the Plenum is a body in three of its four directions, the hidden
+// At rest the Plenum is a body in three of its four directions, the hidden
 // plane (Im z1, Im z2) and UP, the real direction along the Middle World,
 // which runs through the world: a body turning about the Middle World. `turn`
 // is that spin, a rotation in 4-D that leaves the real Middle World where it
 // is; `eye` is how far above the plane it spins in the reader looks from,
 // PLENUM_EYE the real and the hidden in equal measure. Its fourth direction,
-// DEPTH, is never seen; it shades. At turn 0 Good is up and Chaos to the
+// DEPTH, is seen as colour. At turn 0 Good is up and Chaos to the
 // right, as on the Wheel, which is the Plenum seen from straight above,
-// unturned. Each projection is four rows: page x, page y, DEPTH, and the
-// seen direction toward the reader, which says what lies before the world.
-const S2 = Math.SQRT1_2, PLENUM_EYE = Math.PI / 4, WHEEL_EYE = Math.PI / 2;
-const DEPTH = [S2, 0, S2, 0], UP = [-S2, 0, S2, 0];
-export function plenumRows(turn, eye = PLENUM_EYE) {
-  const x = [0, -Math.sin(turn), 0, Math.cos(turn)], y = [0, Math.cos(turn), 0, Math.sin(turn)];
-  return [x, y.map((v, i) => Math.sin(eye) * v + Math.cos(eye) * UP[i]), DEPTH, y.map((v, i) => Math.sin(eye) * UP[i] - Math.cos(eye) * v)];
+// unturned. In motion `body` is those four directions as they're turned
+// through one another (euphonia.plenum.motion.js). Each projection is four
+// rows: page x, page y, DEPTH, and the seen direction toward the reader,
+// which says what lies before the world; and its lens, how much nearer is
+// larger for each unit in the third dimension and the fourth, none at rest.
+const S2 = Math.SQRT1_2, PLENUM_EYE = Math.PI / 4;
+export const HIDDEN_ACROSS = [0, 0, 0, 1], HIDDEN_UP = [0, 1, 0, 0], DEPTH = [S2, 0, S2, 0], UP = [-S2, 0, S2, 0];
+const AT_REST = [HIDDEN_ACROSS, HIDDEN_UP, UP, DEPTH], FLAT_LENS = [0, 0];
+export function plenumRows(turn, eye = PLENUM_EYE, [across, along, up, depth] = AT_REST, lens = FLAT_LENS) {
+  const c = Math.cos(turn), s = Math.sin(turn), x = across.map((v, i) => c * v - s * along[i]), y = across.map((v, i) => s * v + c * along[i]);
+  return [x, y.map((v, i) => Math.sin(eye) * v + Math.cos(eye) * up[i]), depth, y.map((v, i) => Math.sin(eye) * up[i] - Math.cos(eye) * v), lens];
 }
 export const dot = (a, b) => a[0] * b[0] + a[1] * b[1] + a[2] * b[2] + a[3] * b[3];
-// Flattening into the Wheel by `s` (0 to 1): the spin comes home the short
-// way as the eye rises to look straight down the Middle World.
-export function flattening(turn, eye, s) {
-  const home = ((turn + Math.PI) % (2 * Math.PI) + 2 * Math.PI) % (2 * Math.PI) - Math.PI;
-  return plenumRows(home * (1 - s), eye + (WHEEL_EYE - eye) * s);
+// Point i of packed points `p` as the reader sees it: across, up the page and
+// toward them, each larger the nearer it is, and its depth in 4-D, into `out`.
+// LENS_LEAST keeps what comes up to the eye from passing it.
+export const LENS_LEAST = 0.25;
+export function see(rows, p, i, out, at = 0) {
+  const [rx, ry, rz, rw, lens] = rows, a = p[i], b = p[i + 1], c = p[i + 2], d = p[i + 3];
+  const depth = rz[0] * a + rz[1] * b + rz[2] * c + rz[3] * d, k = 1 / Math.max(LENS_LEAST, 1 - lens[1] * depth);
+  const near = k * (rw[0] * a + rw[1] * b + rw[2] * c + rw[3] * d), f = k / Math.max(LENS_LEAST, 1 - lens[0] * near);
+  out[at] = f * (rx[0] * a + rx[1] * b + rx[2] * c + rx[3] * d); out[at + 1] = f * (ry[0] * a + ry[1] * b + ry[2] * c + ry[3] * d);
+  out[at + 2] = near; out[at + 3] = depth;
 }
 // A whole turn, sampled.
 export const TURN_SAMPLES = 24;
@@ -298,28 +309,25 @@ export function crossing(S, i, j, dims, ball) {
 }
 // The names a frame letters, each at the point it stands by: each realm at
 // its own (filed `filing` of the way out to the Wheel's ring), the Middle
-// World at its axis's lower end, which no turn moves (the axis stays upright
-// on the page), and each road at the middle of its course. A name whose
+// World at the end of its axis that is the lower at rest, and each road at
+// the middle of its course. A name whose
 // point is behind the world is hidden with it; one before it says so
 // (`where`). The point is packed x, y, NaN when out of sight; `near` is how
-// far toward the reader it lies.
+// far toward the reader it lies, and `depth` in 4-D.
 export function plenumNames(geo, found, rows, frame, reach, ring, filing) {
-  const spot = [0, 0, 0], ball = frame.ball ?? 0;
-  const seen = (row, p, i) => row[0] * p[i] + row[1] * p[i + 1] + row[2] * p[i + 2] + row[3] * p[i + 3];
+  const spot = [0, 0, 0], eyed = [0, 0, 0, 0], ball = frame.ball ?? 0;
   const at = (text, kind, pts, i) => {
-    const x = seen(rows[0], pts, i), y = seen(rows[1], pts, i), near = seen(rows[3], pts, i), where = against(x, y, near, ball);
-    if (where === HIDDEN) return { text, kind, where, near, anchors: Float64Array.of(NaN, NaN) };
+    see(rows, pts, i, eyed);
+    const [x, y, near, depth] = eyed, where = against(x, y, near, ball);
+    if (where === HIDDEN) return { text, kind, where, near, depth, anchors: Float64Array.of(NaN, NaN) };
     toPage(x, y, frame, reach, ring, spot);
-    return { text, kind, where, near, anchors: Float64Array.of(spot[0], spot[1]) };
+    return { text, kind, where, near, depth, anchors: Float64Array.of(spot[0], spot[1]) };
   };
-  // The Plenum's y runs up the page, so the lower end is the one less far up.
-  const low = seen(rows[1], geo.axis, 0) < seen(rows[1], geo.axis, geo.axis.length - 4) ? 0 : geo.axis.length - 4;
+  const low = dot(UP, geo.axis) < dot(UP, geo.axis.subarray(-4)) ? 0 : geo.axis.length - 4;
   const { cx, cy, k } = frame.view, rx = k * (frame.origin + (frame.rim.x - frame.origin) * ring), ry = k * (frame.origin + (frame.rim.y - frame.origin) * ring);
   const realms = geo.realms.map((r, i) => {
-    const sx = seen(rows[0], r.p, 0), sy = seen(rows[1], r.p, 0), near = seen(rows[3], r.p, 0), where = against(sx, sy, near, ball), fx = cx + rx * Math.cos(r.at * RAD), fy = cy - ry * Math.sin(r.at * RAD);
-    toPage(sx, sy, frame, reach, ring, spot);
-    const [x, y] = spot;
-    return { text: r.name, kind: 'realm', at: i, where, near, anchors: where === HIDDEN ? Float64Array.of(NaN, NaN) : Float64Array.of(x + (fx - x) * filing, y + (fy - y) * filing) };
+    const n = at(r.name, 'realm', r.p, 0), fx = cx + rx * Math.cos(r.at * RAD), fy = cy - ry * Math.sin(r.at * RAD), [x, y] = n.anchors;
+    return { ...n, at: i, anchors: Float64Array.of(x + (fx - x) * filing, y + (fy - y) * filing) };
   });
   return [...realms, at(found.middleWorld, 'middle', geo.axis, low), ...geo.roads.map(r => at(r.name, 'road', r.pts, r.middle))];
 }
@@ -331,15 +339,52 @@ export function plenumNames(geo, found, rows, frame, reach, ring, filing) {
 // however the globe turns, so it never jumps across.
 export const END_MARK = 3;
 export const endsDepth = ({ nearest, layers }, geo, frame, reach, ring) => depthOf(nearest, frame.ball, reach, ring) * (layers.find(L => geo.roads.some(r => L.planes.includes(r.earthEnd)))?.share ?? 0);
-export function earthEnds(geo, rows, frame, reach, ring, endsAt, mark) {
-  const spot = [0, 0, 0];
-  const seen = (row, p, i) => row[0] * p[i] + row[1] * p[i + 1] + row[2] * p[i + 2] + row[3] * p[i + 3];
-  return geo.roads.map(r => {
+export function earthEnds(geo, rows, frame, reach, ring, endsAt, mark, track = null) {
+  const spot = [0, 0, 0], eyed = [0, 0, 0, 0];
+  const set = (p, i) => { see(rows, p, i, eyed); toPage(eyed[0], eyed[1], frame, reach, ring, spot); return spot[2]; };
+  return geo.roads.map((r, k) => {
     const p = r.inward, last = p.length - 4;
     let i = -4;
-    do { i += 4; toPage(seen(rows[0], p, i), seen(rows[1], p, i), frame, reach, ring, spot); } while (i < last && spot[2] < endsAt);
-    return { text: r.earthEnd, kind: 'end', road: r, from: i / 4, mark, aside: r.aside, where: BEFORE, near: seen(rows[3], p, i), anchors: Float64Array.of(spot[0], spot[1]) };
+    if (!track?.at) { do i += 4; while (set(p, i) < endsAt && i < last); }
+    else {
+      const at = follow(r, track, k, endsAt, set, spot), on = Math.min(Math.floor(at), last / 4 - 1), part = at - on;
+      set(p, 4 * on);
+      const [x, y] = spot;
+      set(p, 4 * on + 4); spot[0] = x + (spot[0] - x) * part; spot[1] = y + (spot[1] - y) * part;
+      i = 4 * Math.ceil(at);
+    }
+    const where = track?.at && Math.hypot(eyed[0], eyed[1]) < frame.ball ? against(eyed[0], eyed[1], eyed[2], frame.ball) : BEFORE;
+    return { text: r.earthEnd, kind: 'end', road: r, from: i / 4, mark, aside: r.aside, where, near: eyed[2], anchors: where === HIDDEN ? Float64Array.of(NaN, NaN) : Float64Array.of(spot[0], spot[1]) };
   });
+}
+// In motion a road can come to cross the layer in more places than one, and
+// the first of them can come or go in a moment. So its mark keeps to the
+// crossing it's at, and where that's gone slides along the road to the
+// nearest. `track`: where each mark is (`at`, a point of its way in and a
+// share of the way to the next; null to start from the first), how far one may slide this frame (`most`, on the page),
+// and how finely it stands between two points (`fine`: 0 on the next of them,
+// as at rest, 1 on the crossing itself).
+function follow({ inward: p, inwardPaces: paces }, track, k, endsAt, set, spot) {
+  const from = track.at[k], count = p.length / 4, pace = v => { const i = Math.min(Math.floor(v), count - 2); return paces[i] + (paces[i + 1] - paces[i]) * (v - i); };
+  let to = count - 1, least = Infinity;
+  for (let i = 0, was = Infinity; i < count; i++) {
+    const t = set(p, 4 * i);
+    if (t >= endsAt && was < endsAt) {
+      const v = i - track.fine * (t - endsAt) / (t - was), far = Math.abs(pace(v) - pace(from));
+      if (far < least) { least = far; to = v; }
+    }
+    was = t;
+  }
+  // Along the road toward it, point by point, as far as the page allows.
+  const way = Math.sign(to - from);
+  let at = from, left = track.most;
+  const place = v => { const i = Math.min(Math.floor(v), count - 2); set(p, 4 * i); const [x, y] = spot; set(p, 4 * i + 4); return [x + (spot[0] - x) * (v - i), y + (spot[1] - y) * (v - i)]; };
+  for (let here = place(at); at !== to && left > 0;) {
+    const step = way > 0 ? Math.min(to, Math.floor(at) + 1) : Math.max(to, Math.ceil(at) - 1), there = place(step), far = Math.hypot(there[0] - here[0], there[1] - here[1]);
+    at = far > left ? at + (step - at) * left / far : step;
+    left -= far; here = there;
+  }
+  return (track.at[k] = at);
 }
 // Each boundary layer in the colour of what it is, by its palette name: the
 // Echoes the page's own paper, the Ethereal the sea's grey-blue waterline,
@@ -367,7 +412,10 @@ export const LAYER_COLOUR = { 'The Echoes': 'paper', 'The Border Ethereal': 'wat
 // how far names keep in from the window's edge. Gaps in rem. `size(name)` is
 // its width and height. Returns each name in sight, nearest first, its box
 // and how strongly it's drawn.
+// PASSING is how near the world's middle a name before it starts to come in
+// over its point, as a share of `clear`.
 export const NAME_GAP = 0.3, NAME_FADE = 0.25;
+const PASSING = 0.5;
 const NAME_EDGE = 0.25;
 export const nameFrame = (w, h, view, rem, dpr) => ({ w, h, cx: view.cx, cy: view.cy, clear: view.k * MERIDIAN.outer + NAME_GAP * rem * dpr, gap: NAME_GAP * rem * dpr, edge: NAME_EDGE * rem * dpr });
 const between = (v, lo, hi) => Math.max(lo, Math.min(hi, v));
@@ -384,18 +432,21 @@ export function uncovered(boxes, others) {
 }
 const nearest = (a, b) => Boolean(b.always) - Boolean(a.always) || b.near - a.near;
 export function setNames(names, frame, size, taken = []) {
-  const { w: W, h: H, cx, cy, clear, gap, edge } = frame, out = [], over = taken.map(box => ({ box, alpha: 1 }));
+  const { w: W, h: H, cx, cy, clear, gap, edge } = frame, out = [], nearer = taken.map(box => ({ box, alpha: 1 }));
   for (const n of names.filter(n => !Number.isNaN(n.anchors[0])).sort(nearest)) {
     const [ax, ay] = n.anchors;
     // Along a unit u, a box w × h reaches (w|ux| + h|uy|) / 2 from its centre.
     const { w, h } = size(n), d = Math.hypot(ax - cx, ay - cy) || 1, ux = n.aside || (ax - cx) / d, uy = n.aside ? 0 : (ay - cy) / d;
-    const far = (n.where === BEFORE ? gap + (n.mark ?? 0) : Math.max(gap, clear - d)) + (w * Math.abs(ux) + h * Math.abs(uy)) / 2;
+    // Passing before the world's middle, a name comes in over its point and
+    // out the other side, where its ray would swing it round.
+    const over = n.where === BEFORE && !n.aside ? Math.min(1, d / (PASSING * clear)) : 1;
+    const far = over * ((n.where === BEFORE ? gap + (n.mark ?? 0) : Math.max(gap, clear - d)) + (w * Math.abs(ux) + h * Math.abs(uy)) / 2);
     const x = between(ax + ux * far, edge + w / 2, W - edge - w / 2), y = between(ay + uy * far, edge + h / 2, H - edge - h / 2);
     const box = { l: x - w / 2, t: y - h / 2, r: x + w / 2, b: y + h / 2, ax, ay };
     const under = n.where === BEFORE ? 0 : clear - Math.hypot(between(cx, box.l, box.r) - cx, between(cy, box.t, box.b) - cy);
     const gone = Math.max(under, -ax, ax - W, -ay, ay - H), seen = between(1 - gone / (2 * gap), 0, 1);
-    const set = { ...n, box, alpha: n.always ? seen : Math.min(seen, uncovered([box], over)) };
-    out.push(set); over.push(set);
+    const set = { ...n, box, alpha: n.always ? seen : Math.min(seen, uncovered([box], nearer)) };
+    out.push(set); nearer.push(set);
   }
   return out;
 }

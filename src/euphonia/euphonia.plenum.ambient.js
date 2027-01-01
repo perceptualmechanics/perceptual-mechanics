@@ -4,8 +4,10 @@
 // world is drawn with the earth ends about its limb.
 //
 // - The surface, its realms, the Middle World as the axis rising from the
-//   world's poles, and the Revelator's roads, the hidden plane turning once
-//   in about 57 seconds with Outside's breath. They run through the world:
+//   world's poles, and the Revelator's roads, turning in all four of their
+//   dimensions (euphonia.plenum.motion.js): nearer is larger, heavier and
+//   brighter, the fourth dimension is colour, and lights travel the roads
+//   outward. They run through the world:
 //   what lies before it is drawn over the globe, what lies behind it the
 //   globe hides.
 // - The reader can light a road, by pointing at it or holding it, and sound a
@@ -23,15 +25,17 @@
 //   drawing comes up over them.
 //
 // It draws only while it can be seen and motion is allowed: under reduced
-// motion, or paused with the bar's button, it holds one still frame, turned
-// as the Wheel is, and the flattening is a step, not a turn.
-import { plenumGeometry, reachOf, layersOf, flattening, dot, toPage, plenumNames, earthEnds, endsDepth, setNames, nameFrame, ringNames, ringPlaces, setRings, withGlobe, against, crossing, depthOf, WORLD, END_MARK, BESIDE, BEFORE, HIDDEN, FLAT_STAGES, FLAT_STAGE_S, LAYER_COLOUR, NAME_GAP } from './euphonia.plenum.js';
+// motion it holds one still frame, turned as the Wheel is; paused with the
+// bar's button it stops where it is; and then the flattening is a step, not
+// a turn.
+import { plenumGeometry, reachOf, layersOf, see, toPage, plenumNames, earthEnds, endsDepth, setNames, nameFrame, ringNames, ringPlaces, setRings, withGlobe, against, crossing, depthOf, WORLD, END_MARK, BESIDE, BEFORE, HIDDEN, FLAT_STAGES, FLAT_STAGE_S, LAYER_COLOUR, NAME_GAP } from './euphonia.plenum.js';
 import { WHEEL_REALMS, WHEEL_REALM_REM, WHEEL_SMALL_REM, WHEEL_TYPE_ALPHA, WHEEL_ROAD_ALPHA, NAME_LINE } from './euphonia.draw.js';
-import { BREATH_DEPTH, sprite, mix } from './euphonia.ambient.js';
+import { BREATH_DEPTH, sprite, rgb, mix } from './euphonia.ambient.js';
 import { MERIDIAN } from './euphonia.mount.js';
 import { createFrameClock, BREATHE_FREQ } from '../utils/sceneKit.js';
 import { createMesh } from './euphonia.mesh.js';
-import { newRuns, addPoint, strokeRuns, fillOutline } from './euphonia.outline.js';
+import { createMotion } from './euphonia.plenum.motion.js';
+import { newRuns, addPoint, strokeRuns, fillOutline, nearRuns } from './euphonia.outline.js';
 
 const RAD = Math.PI / 180;
 // The boundary's bands: how bright, at the top of the breath, and their
@@ -41,6 +45,29 @@ const BAND_ALPHA = 0.07, BAND_EDGE_ALPHA = 0.25;
 // A realm's glow, as the Wheel's are; the mesh's four depth bands, nearer
 // brighter, the manifold leading the picture; and the rings' lettering.
 const GLOW_REM = 1, MESH_ALPHAS = [0, 1, 2, 3].map(band => 0.12 + 0.2 * band / 3), RING_ALPHA = 0.8;
+// In motion the mesh's bands are the fourth dimension, from away to toward us:
+// the sea's waterline blue, the mount's rim between, the sun's gold. Each
+// band's middle is so far to one or the other, whole by FOURTH_WHOLE of the
+// reach; and the nearest line's strength there.
+const FOURTH_WHOLE = 2 / 3, MESH_LIVE = 0.35, FOURTH = [-0.75, -0.25, 0.25, 0.75].map(w => ({ to: w < 0 ? 'waterline' : 'sun', share: Math.min(1, Math.abs(w) / FOURTH_WHOLE) }));
+// And a road's width and strength, as shares of its own, by how near it is
+// (0 the farthest, 1 the nearest), both whole about midway. A line can't
+// change strength along its length on a canvas, so it's laid in ROAD_LAYERS,
+// each over only what is at least so near, up to where it's whole.
+const nearWidth = n => 0.55 + 1.8 * n * n, nearStrength = n => Math.min(1 / 0.85, 0.37 + 1.26 * n), ROAD_LAYERS = 5, NEAR_WHOLE = (1 / 0.85 - 0.37) / 1.26;
+// And a realm's glow's width, by how near it is (-1 to 1).
+const nearGlow = n => 0.6 + 0.8 * Math.max(0, n + 0.5);
+// Lights travel the roads outward, LIGHTS to a road and evenly along it, a
+// road in LIGHT_S; each starts LIGHT_APART of a road behind the last road's,
+// comes and goes over LIGHT_FADE of the road at its ends, and is this wide in
+// CSS px, far and near.
+const LIGHTS = 2, LIGHT_S = 22, LIGHT_APART = 0.17, LIGHT_FADE = 0.06, LIGHT_PX = [5, 12];
+// A mark that must move to another crossing of its road slides there, this
+// many of the globe's radii a second.
+const MARK_SLIDE = 1.6, STILL_S = 1 / 60;
+// Where frames come slower than SLOW_S for WATCH_S on end, the mesh gives up
+// every other line, over THIN_S, before the motion gives up frames.
+const SLOW_S = 1 / 50, WATCH_S = 1, THIN_S = 0.5;
 // Under the glass, the strength the lines before the world thin to, and the
 // share kept of its lights: the map reads through, and the reader can still
 // tell it's the Plenum.
@@ -75,15 +102,17 @@ export const SETTLE_MS = 150;
 
 // `under` is the canvases the surface has to itself, beneath `canvas` and
 // beneath `fore`. `rendering()` says whether the map has a frame of its own waiting, in which
-// it will set the globe.
-export function createPlenum(canvas, fore, under, { wheel, found, colors, top, onFlat, rendering }) {
+// it will set the globe; `reading()` whether the reader is on a name or has a
+// panel open, when the motion slows to let it be caught.
+export function createPlenum(canvas, fore, under, { wheel, found, colors, top, onFlat, rendering, reading }) {
   const ctx = canvas.getContext('2d'), rctx = fore.getContext('2d');
   const geo = plenumGeometry(wheel, found), reach = reachOf(geo);
   const { nearest, layers } = layersOf(geo, found);
   const rings = ringNames(found), surface = [BESIDE, BEFORE].map(side => createMesh(under[side], side, geo, reach, WHEEL_REALMS));
   const clock = createFrameClock();
-  let frame = null, globe = null, running = 0, seen = true, flat = FLAT_STAGES, target = FLAT_STAGES, turn = 0;
-  let lights = [], scratch = new Float32Array(4), sight = new Float32Array(3), where = new Uint8Array(1);
+  let frame = null, globe = null, running = 0, seen = true, flat = FLAT_STAGES, target = FLAT_STAGES;
+  const motion = createMotion(reach), track = { at: null, most: 0, fine: 0 };
+  let roadLight = null, lights = [], scratch = new Float32Array(4), sight = new Float32Array(3), where = new Uint8Array(1);
   // The road that leads, the realms on its course, and the realm the
   // character's first voyage walked: the road the reader holds or points at,
   // or else the character's own (setOwn).
@@ -113,21 +142,21 @@ export function createPlenum(canvas, fore, under, { wheel, found, colors, top, o
   // (seen x, y and toward the reader) and `where` (against the world), grown,
   // never reallocated per frame.
   let paged = null;
+  const eyed = [0, 0, 0, 0];
   const kx = t => paged.view.k * (paged.origin + (paged.rim.x - paged.origin) * t), ky = t => paged.view.k * (paged.origin + (paged.rim.y - paged.origin) * t);
   // Into the buffers given, from point `at` on (the mesh's own), or the
   // scratch buffers.
   function project(pts, rows, P = null, S = null, W = null, at = 0) {
-    const [rx, ry, rz, rw] = rows, n = pts.length / 4;
+    const n = pts.length / 4;
     if (!P) {
       if (scratch.length < pts.length) { scratch = new Float32Array(pts.length); sight = new Float32Array(n * 3); where = new Uint8Array(n); }
       P = scratch; S = sight; W = where;
     }
     for (let i = 0, v = at; i < n; i++, v++) {
-      const a = pts[4 * i], b = pts[4 * i + 1], c = pts[4 * i + 2], d = pts[4 * i + 3];
-      const x = rx[0] * a + rx[1] * b + rx[2] * c + rx[3] * d, y = ry[0] * a + ry[1] * b + ry[2] * c + ry[3] * d, z = rw[0] * a + rw[1] * b + rw[2] * c + rw[3] * d;
-      toPage(x, y, paged, reach, WHEEL_REALMS, P, 4 * v);
-      P[4 * v + 3] = rz[0] * a + rz[1] * b + rz[2] * c + rz[3] * d;
-      S[3 * v] = x; S[3 * v + 1] = y; S[3 * v + 2] = z; W[v] = against(x, y, z, paged.ball);
+      see(rows, pts, 4 * i, eyed);
+      toPage(eyed[0], eyed[1], paged, reach, WHEEL_REALMS, P, 4 * v);
+      P[4 * v + 3] = eyed[3];
+      S[3 * v] = eyed[0]; S[3 * v + 1] = eyed[1]; S[3 * v + 2] = eyed[2]; W[v] = against(eyed[0], eyed[1], eyed[2], paged.ball);
     }
   }
   // A segment from point i to j split against the world: beside it on the
@@ -140,28 +169,32 @@ export function createPlenum(canvas, fore, under, { wheel, found, colors, top, o
   function cross(S, from, to, dims) {
     const s = crossing(S, from, to, dims, paged.ball);
     for (let k = 0; k < 3; k++) cut[k] = S[3 * from + k] + (S[3 * to + k] - S[3 * from + k]) * s;
+    const z = cut[2];
     toPage(cut[0], cut[1], paged, reach, WHEEL_REALMS, cut, 0);
+    cut[2] = z;
   }
-  function piece(side, i, x0, y0, x1, y1, j) {
+  // How near the reader a point seen `z` toward them is, 0 to 1.
+  const nearOf = z => clamp01((z / reach + 1) / 2);
+  function piece(side, i, x0, y0, z0, x1, y1, z1, j) {
     const before = side === BEFORE, pen = before ? 1 : 0;
-    if (i < 0 || pens[pen] !== i) runPoint(pen, x0, y0, true);
-    runPoint(pen, x1, y1, false); pens[pen] = j;
+    if (i < 0 || pens[pen] !== i) addPoint(runs[pen], x0, y0, true, nearOf(z0));
+    addPoint(runs[pen], x1, y1, false, nearOf(z1)); pens[pen] = j;
     if (before) foreInk = true;
   }
   function segment(P, S, W, i, j) {
-    const x0 = P[4 * i], y0 = P[4 * i + 1], x1 = P[4 * j], y1 = P[4 * j + 1], wi = W[i], wj = W[j];
-    if (wi === wj) { if (wi !== HIDDEN) piece(wi, i, x0, y0, x1, y1, j); return; }
+    const x0 = P[4 * i], y0 = P[4 * i + 1], z0 = S[3 * i + 2], x1 = P[4 * j], y1 = P[4 * j + 1], z1 = S[3 * j + 2], wi = W[i], wj = W[j];
+    if (wi === wj) { if (wi !== HIDDEN) piece(wi, i, x0, y0, z0, x1, y1, z1, j); return; }
     // From the end more in view (beside, then before) to where it meets the
     // world; a line from beside to before goes on over the globe.
     const out = wi < wj ? i : j, wo = W[out], inn = out === i ? j : i, over = wo === BESIDE && W[inn] === BEFORE;
     cross(S, out, inn, wo === BESIDE ? 2 : 3);
-    const xc = cut[0], yc = cut[1];
+    const [xc, yc, zc] = cut;
     if (out === i) {
-      piece(wo, i, x0, y0, xc, yc, -1);
-      if (over) piece(BEFORE, -1, xc, yc, x1, y1, j);
+      piece(wo, i, x0, y0, z0, xc, yc, zc, -1);
+      if (over) piece(BEFORE, -1, xc, yc, zc, x1, y1, z1, j);
     } else {
-      if (over) piece(BEFORE, i, x0, y0, xc, yc, -1);
-      piece(wo, -1, xc, yc, x1, y1, j);
+      if (over) piece(BEFORE, i, x0, y0, z0, xc, yc, zc, -1);
+      piece(wo, -1, xc, yc, zc, x1, y1, z1, j);
     }
   }
   function path(pts, from = 0) {
@@ -183,9 +216,26 @@ export function createPlenum(canvas, fore, under, { wheel, found, colors, top, o
   // world and a light's there as it does.
   let closed = 0, surfaced = true;
   const thinned = a => a + (Math.min(a, FORE_LEAST) - a) * closed, dimmed = () => 1 + (FORE_LEAST - 1) * closed;
+  // The same path, a road's, as wide and as strong as it is near (`look` how
+  // far that has come in): each layer over the last brings what is nearer up
+  // to its strength. `even` keeps its strength the same all along.
+  const layer = newRuns();
+  function strokeNear(look, even = false) {
+    if (look === 0) { stroke(); return; }
+    const wide = n => 1 + (nearWidth(n) - 1) * look, whole = ctx.globalAlpha, strong = n => (even ? whole : whole * (1 + (nearStrength(n) - 1) * look));
+    rctx.strokeStyle = ctx.strokeStyle; rctx.lineWidth = ctx.lineWidth;
+    [ctx, rctx].forEach((c, pen) => {
+      let laid = 0;
+      for (let i = 0; i < (even ? 1 : ROAD_LAYERS); i++) {
+        const least = NEAR_WHOLE * i / (ROAD_LAYERS - 1), to = Math.min(1, strong(least)), alpha = pen ? thinned(to) : to;
+        if (i) nearRuns(runs[pen], least, layer);
+        if (alpha > laid) { c.globalAlpha = (alpha - laid) / (1 - laid); fillOutline(c, i ? layer : runs[pen], wide); laid = alpha; }
+      }
+    });
+    ctx.globalAlpha = whole;
+  }
   // The runs of points path() lays out for each canvas, drawn by stroke().
   const runs = [newRuns(), newRuns()];
-  const runPoint = (pen, x, y, start) => addPoint(runs[pen], x, y, start);
 
   // Everything that depends on the window: the frame, the realms' lights.
   function setFrame(next) {
@@ -196,6 +246,7 @@ export function createPlenum(canvas, fore, under, { wheel, found, colors, top, o
       const height = Math.sin(r.at * RAD), color = height < 0 ? mix(colors['wheel-low'], colors.paper, 1 + height) : mix(colors.paper, colors.sun, height);
       return { color: `rgb(${color.join(',')})`, light: sprite(glow, color) };
     });
+    roadLight = sprite(LIGHT_PX[1] * dpr, rgb(colors.sun));
     // The canvases keep their drawing when the frame's size holds (the map
     // resizes them only when it changes): cleared here, as a resize did, so
     // nothing of the old frame stays, drawn or not again (draw() skips a
@@ -224,15 +275,16 @@ export function createPlenum(canvas, fore, under, { wheel, found, colors, top, o
   // through its general stroker, about 16× slower (95 ms against 6 for a mesh
   // this size at 2×). Each band's lines beside the world are stroked as the
   // band ends; those before it gather over every band and go over the globe
-  // at once.
-  function strokeSurface(rows, alphas, over, width) {
+  // at once. Its bands take the fourth dimension's colours as the GPU's do, but
+  // not how near each line is.
+  function strokeSurface(rows, alphas, over, width, tints) {
     let at = 0;
     for (const p of geo.patches) { project(p, rows, mesh, meshSight, meshWhere, at / 4); at += p.length; }
     ctx.lineWidth = rctx.lineWidth = width; ctx.strokeStyle = rctx.strokeStyle = colors.rim;
     const n = geo.mesh + 1, patch = n * n * 4, bands = alphas.length, bandOf = (o, q) => Math.max(0, Math.min(bands - 1, Math.floor(((mesh[o + 3] + mesh[q + 3]) / 2 / reach + 1) / 2 * bands)));
     runs[1].n = runs[1].count = 0;
     alphas.forEach((alpha, band) => {
-      ctx.globalAlpha = alpha;
+      ctx.globalAlpha = alpha; ctx.strokeStyle = tints[band];
       runs[0].n = runs[0].count = 0; pens[0] = pens[1] = -1;
       for (let base = 0; base < meshLength; base += patch) for (let i = 0; i < n; i++) for (let j = 0; j < n; j++) {
         const o = base + (i * n + j) * 4, v = o / 4;
@@ -259,7 +311,7 @@ export function createPlenum(canvas, fore, under, { wheel, found, colors, top, o
     // back to the Wheel's frame, fixed at home.
     const s = smooth(turning), lerp = (a, b) => a + (b - a) * s, home = frame.view, earth = globe ?? { ...home, lon0: 0, lat0: 0, homeLon: 0, homeLat: 0 };
     paged = { view: { cx: lerp(earth.cx, home.cx), cy: lerp(earth.cy, home.cy), k: lerp(earth.k, home.k) }, rim: frame.rim, origin: lerp(MERIDIAN.outer, 1), ball: (1 - s) * WORLD * reach };
-    const { spin, eye } = withGlobe(earth, earth.homeLon, earth.homeLat), rows = flattening(turn + spin, eye, s), { dpr, rem } = frame;
+    const { spin, eye } = withGlobe(earth, earth.homeLon, earth.homeLat), rows = motion.rows(spin, eye, s), look = motion.look * (1 - s), { dpr, rem } = frame;
     closed = 1 - (globe?.whole ?? 1);
     const breath = still ? 1 : 1 + BREATH_DEPTH * Math.sin(t * BREATHE_FREQ);
     // The surface, nearer brighter, in depth bands. Before the world it is
@@ -268,13 +320,14 @@ export function createPlenum(canvas, fore, under, { wheel, found, colors, top, o
     // over the globe (Scott, 29 November). Never wider than a device pixel,
     // the rest carried as alpha: the same ink, as a hairline.
     const width = 0.6 * dpr, ink = Math.max(1, width), hair = Math.min(1, width);
-    const alphas = MESH_ALPHAS.map(a => ink * a * (1 - turning / 2)), over = thinned(alphas.at(-1));
+    const alphas = MESH_ALPHAS.map(a => ink * (a + (MESH_LIVE - a) * look) * (1 - turning / 2)), over = thinned(alphas.at(-1));
+    const tints = look === 0 ? FOURTH.map(() => colors.rim) : FOURTH.map(({ to, share }) => `rgb(${mix(colors.rim, colors[to], share * look).join(',')})`);
     // A graphics reset can take one of its canvases and leave the other its
     // last picture, so where the 2D canvas draws it neither shows.
     const drawn = surface.every(s => s?.ready);
     if (drawn !== surfaced) { surfaced = drawn; for (const c of under) c.style.visibility = drawn ? '' : 'hidden'; }
-    if (drawn) for (const side of [BESIDE, BEFORE]) surface[side].draw({ w: canvas.width, h: canvas.height, rows, page: paged, alphas: side === BESIDE ? alphas : [over, 0, 0, 0], width: hair, colour: colors.rim });
-    else strokeSurface(rows, alphas, over, hair);
+    if (drawn) for (const side of [BESIDE, BEFORE]) surface[side].draw({ w: canvas.width, h: canvas.height, rows, page: paged, alphas: side === BESIDE ? alphas : alphas.map(() => over), tints, width: hair, look, fine });
+    else strokeSurface(rows, alphas, over, hair, tints);
     // The boundary's bands, each from its own depth out to the next.
     const { cx, cy } = paged.view, inner = depthOf(nearest, paged.ball, reach, WHEEL_REALMS);
     layers.forEach((L, i) => {
@@ -294,7 +347,8 @@ export function createPlenum(canvas, fore, under, { wheel, found, colors, top, o
     ctx.globalAlpha = 0.9; ctx.strokeStyle = colors.historic; ctx.lineWidth = 1.6 * dpr;
     path(geo.axis); stroke();
     // The roads, and where each leaves the world (earthEnds).
-    const ends = earthEnds(geo, rows, paged, reach, WHEEL_REALMS, endsDepth({ nearest, layers }, geo, paged, reach, WHEEL_REALMS), END_MARK * dpr);
+    const ends = earthEnds(geo, rows, paged, reach, WHEEL_REALMS, endsDepth({ nearest, layers }, geo, paged, reach, WHEEL_REALMS), END_MARK * dpr, motion.atRest ? null : track);
+    if (motion.atRest) track.at = null; else track.at ??= Float64Array.from(ends, e => e.from);
     ctx.strokeStyle = colors.signal;
     // The road that leads drawn last, over the rest, wider and whole: the
     // roads in turn, then (one past the last) the leading one.
@@ -310,15 +364,22 @@ export function createPlenum(canvas, fore, under, { wheel, found, colors, top, o
       }
       ctx.lineWidth = (leading ? LEAD_ROAD : ROAD) * dpr;
       ctx.globalAlpha = leading ? 1 : dim * (WHEEL_ROAD_ALPHA + (0.85 - WHEEL_ROAD_ALPHA) * boundary);
-      path(road.pts); stroke();
+      path(road.pts); strokeNear(look, leading);
+      if (motion.live > 0) lightRoad(road, i < geo.roads.length ? i : geo.roads.indexOf(road), rows, dim * boundary * motion.live);
       if (road.spur) {
         project(road.inward, rows);
-        ctx.globalAlpha = (leading ? 1 : 0.85 * dim) * boundary; path(road.inward, ends[geo.roads.indexOf(road)].from); stroke();
+        ctx.globalAlpha = (leading ? 1 : 0.85 * dim) * boundary; path(road.inward, ends[geo.roads.indexOf(road)].from); strokeNear(look, leading);
       }
       ctx.strokeStyle = colors.signal;
     }
     ctx.globalAlpha = boundary; ctx.fillStyle = colors['heaven-far']; ctx.strokeStyle = colors['signal-text']; ctx.lineWidth = 1.2 * dpr;
-    for (const { anchors: [x, y] } of ends) { ctx.beginPath(); ctx.arc(x, y, END_MARK * dpr, 0, 2 * Math.PI); ctx.fill(); ctx.stroke(); }
+    for (const { anchors: [x, y], where: w } of ends) {
+      if (Number.isNaN(x)) continue;
+      // One sliding before the world goes over the globe.
+      const c = w === BEFORE && Math.hypot(x - cx, y - cy) < kx(0) ? rctx : ctx;
+      if (c === rctx) { foreInk = true; for (const key of ['globalAlpha', 'fillStyle', 'strokeStyle', 'lineWidth']) c[key] = ctx[key]; }
+      c.beginPath(); c.arc(x, y, END_MARK * dpr, 0, 2 * Math.PI); c.fill(); c.stroke();
+    }
     // The realms at their points, then filed out to the Wheel's ring; their
     // names, the Middle World's, the roads' and the earth ends'. A realm behind the world is hidden; one before
     // it is drawn, name and all, over the globe.
@@ -327,9 +388,10 @@ export function createPlenum(canvas, fore, under, { wheel, found, colors, top, o
     geo.realms.forEach((r, i) => {
       const [x, y] = names[i].anchors;
       if (Number.isNaN(x)) return;
-      const depth = dot(rows[2], r.p) / reach, { light } = lights[i], c = on(names[i]);
-      c.globalAlpha = Math.min(1, 0.45 + 0.35 * Math.max(-1, Math.min(1, depth)) * boundary + (leads(i) ? LEAD_GLOW : 0)) * (c === rctx ? dimmed() : 1);
-      c.drawImage(light, x - light.width / 2, y - light.height / 2);
+      const { depth, near } = names[i], { light } = lights[i], c = on(names[i]), lit = (depth + (near - depth) * look) / reach;
+      const size = light.width * (1 + (nearGlow(near / reach) - 1) * look);
+      c.globalAlpha = Math.min(1, 0.45 + 0.35 * Math.max(-1, Math.min(1, lit)) * boundary + (leads(i) ? LEAD_GLOW : 0)) * (c === rctx ? dimmed() : 1);
+      c.drawImage(light, x - size / 2, y - size / 2, size, size);
       if (c === rctx) foreInk = true;
     });
     ctx.globalCompositeOperation = rctx.globalCompositeOperation = 'source-over';
@@ -348,6 +410,12 @@ export function createPlenum(canvas, fore, under, { wheel, found, colors, top, o
       const was = before.size ? before.get(n.text) ?? 0 : n.alpha;
       n.alpha = was + Math.max(-step, Math.min(step, n.alpha - was));
       strength.set(n.text, n.alpha);
+    }
+    // A name whose point has gone behind the world goes as the others do.
+    for (const n of last?.names ?? []) {
+      const was = before.get(n.text) ?? 0;
+      if (strength.has(n.text) || was <= step) continue;
+      strength.set(n.text, was - step); set.push({ ...n, alpha: was - step });
     }
     last = { rows, names: set };
     if (lettered.length) {
@@ -386,6 +454,28 @@ export function createPlenum(canvas, fore, under, { wheel, found, colors, top, o
     ctx.fontVariantCaps = rctx.fontVariantCaps = 'normal';
     ctx.globalAlpha = 1;
   }
+  // The lights on a road (projected in the scratch buffers), outward along it
+  // by the motion's own clock, each larger the nearer it is.
+  function lightRoad(road, k, rows, alpha) {
+    const { pts, paces } = road, all = paces.at(-1), { dpr } = frame;
+    for (let l = 0; l < LIGHTS; l++) {
+      const u = (motion.seconds / LIGHT_S + k * LIGHT_APART + l / LIGHTS) % 1, far = u * all;
+      // The point of the road that far along it, by halving.
+      let lo = 0, hi = paces.length - 1;
+      while (hi - lo > 1) { const mid = (lo + hi) >> 1; if (paces[mid] <= far) lo = mid; else hi = mid; }
+      const part = (far - paces[lo]) / (paces[hi] - paces[lo] || 1);
+      for (let c = 0; c < 4; c++) spot[c] = pts[4 * lo + c] + (pts[4 * hi + c] - pts[4 * lo + c]) * part;
+      see(rows, spot, 0, eyed);
+      const [x, y, z] = eyed, c = against(x, y, z, paged.ball) === BEFORE ? rctx : ctx, r = (LIGHT_PX[0] + (LIGHT_PX[1] - LIGHT_PX[0]) * nearOf(z)) * dpr, was = c.globalAlpha;
+      toPage(x, y, paged, reach, WHEEL_REALMS, spot);
+      // One behind the world is under the globe already.
+      c.globalCompositeOperation = 'lighter'; c.globalAlpha = alpha * Math.min(1, u / LIGHT_FADE, (1 - u) / LIGHT_FADE) * (c === rctx ? dimmed() : 1);
+      c.drawImage(roadLight, spot[0] - r, spot[1] - r, 2 * r, 2 * r);
+      c.globalCompositeOperation = 'source-over'; c.globalAlpha = was;
+      if (c === rctx) foreInk = true;
+    }
+  }
+  const spot = [0, 0, 0, 0];
   // The wave sounding, about its realm's point: the samples being heard, left
   // across and right up, scaled by how loud they are. Held still, the ones
   // where the wave is widest. Says whether it inked the canvas over the globe.
@@ -463,16 +553,23 @@ export function createPlenum(canvas, fore, under, { wheel, found, colors, top, o
       flat = target > flat ? Math.min(target, flat + dt / FLAT_STAGE_S) : Math.max(target, flat - dt / FLAT_STAGE_S);
       flattened();
     }
-    // The hidden plane turns only while the Plenum is whole (it comes home as
-    // it flattens), and from home again once it is the Wheel.
-    if (flat === 0) turn += BREATHE_FREQ * dt;
-    else if (flat >= 1) turn = 0;
+    // It moves only while the Plenum is whole (it comes home as it
+    // flattens), and from rest again once it is the Wheel.
+    if (flat === 0) { motion.step(dt, reading()); track.most = MARK_SLIDE * paged.view.k * dt; track.fine = motion.live; watch(dt); }
+    else if (flat >= 1) motion.rest();
     // A frame the map is still to draw (a turn of the globe, a zoom) is left
     // to it: it sets the globe after this callback, and drawing here as well
     // would draw the Plenum twice, the first time where the globe was.
     if (rendering()) owed = true;
     else draw(clock.elapsed, false);
     if (!go()) stop();
+  }
+  // The mesh's every other line, let go where the frames come slowly.
+  let slow = 0, thin = false, fine = 1;
+  function watch(dt) {
+    slow = dt > SLOW_S ? slow + dt : 0;
+    if (slow > WATCH_S) thin = true;
+    if (thin && fine > 0) fine = Math.max(0, fine - dt / THIN_S);
   }
   // Seen, as far as it has flattened: the Wheel's drawing comes up over its
   // last stage.
@@ -488,7 +585,11 @@ export function createPlenum(canvas, fore, under, { wheel, found, colors, top, o
   const stop = () => { if (running) { cancelAnimationFrame(running); running = 0; } };
   function sync() {
     if (!moving() && !settled()) { flat = target; flattened(); }
-    if (!moving()) turn = 0;
+    // Held still by the reader's settings, or never yet moved, or the Wheel
+    // again, it stands at home; paused, where it is, and a mark sliding then
+    // stops with it, to go on a frame's worth each time the globe is turned.
+    if (lessMotion.matches || (!moving() && (motion.atRest || flat >= 1))) motion.rest(true);
+    if (!moving() && paged) track.most = MARK_SLIDE * paged.view.k * STILL_S;
     if (go() && !running) { clock.resync(); running = requestAnimationFrame(tick); }
     if (!go()) { stop(); if (visible() > 0) draw(clock.elapsed); }
   }
@@ -497,6 +598,13 @@ export function createPlenum(canvas, fore, under, { wheel, found, colors, top, o
   lessMotion.addEventListener('change', sync);
   new MutationObserver(sync).observe(top, { attributes: true, attributeFilter: ['class'] });
 
+  // The name at (x, y), in CSS pixels, or a realm's whose point it is.
+  function nameAt(x, y) {
+    if (!last || flat > 0) return null;
+    const { dpr } = frame, px = x * dpr, py = y * dpr;
+    return last.names.find(({ box: b, alpha, kind }) => alpha >= 0.5 && kind !== 'middle' && px >= b.l && px <= b.r && py >= b.t && py <= b.b)
+      ?? last.names.find(n => n.kind === 'realm' && Math.hypot(n.anchors[0] - px, n.anchors[1] - py) <= ROAD_CATCH * dpr) ?? null;
+  }
   return {
     setFrame: next => { setFrame(next); sync(); },
     setGlobe,
@@ -526,14 +634,13 @@ export function createPlenum(canvas, fore, under, { wheel, found, colors, top, o
       takenKey = key; mapNames = boxes; scaleTaken();
       if (!running) draw(clock.elapsed);
     },
+    nameAt,
     // What stands at (x, y), in CSS pixels: a name, then a realm's point, then
     // the nearest road within ROAD_CATCH. Under the glass a road before the
     // world leaves the map beneath it to the reader.
     at(x, y) {
       if (!last || flat > 0) return null;
-      const { dpr } = frame, px = x * dpr, py = y * dpr, reachPx = ROAD_CATCH * dpr;
-      const name = last.names.find(({ box: b, alpha, kind }) => alpha >= 0.5 && kind !== 'middle' && px >= b.l && px <= b.r && py >= b.t && py <= b.b)
-        ?? last.names.find(n => n.kind === 'realm' && Math.hypot(n.anchors[0] - px, n.anchors[1] - py) <= reachPx);
+      const { dpr } = frame, px = x * dpr, py = y * dpr, reachPx = ROAD_CATCH * dpr, name = nameAt(x, y);
       if (name) return name.kind === 'realm' ? { realm: name.text } : { road: name.road?.name ?? name.text };
       let best = null, least = reachPx;
       for (const road of geo.roads) {
@@ -550,7 +657,7 @@ export function createPlenum(canvas, fore, under, { wheel, found, colors, top, o
     // Toward the Plenum (0) or the Wheel (FLAT_STAGES).
     show: (plenum, { instant = false } = {}) => {
       target = plenum ? 0 : FLAT_STAGES;
-      if (instant) { flat = target; turn = 0; flattened(); }
+      if (instant) { flat = target; motion.rest(!moving()); flattened(); }
       sync();
     },
     get flat() { return flat; },

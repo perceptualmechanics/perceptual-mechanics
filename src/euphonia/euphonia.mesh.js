@@ -12,11 +12,16 @@
 // channel of its own, the most any line covers, and the four are laid
 // together at the end.
 //
+// In motion the bands are the fourth dimension's colours, each line shared
+// between the two it lies nearest, and its strength goes by how near it is;
+// `look` is how far that has come in (euphonia.plenum.motion.js), and at 0
+// the picture is the one above.
+//
 // It draws on a canvas of its own that the page shows as it is, one for each
 // side of the world: copied into the 2D canvas over it, Firefox read it back
 // from the GPU every frame (p95 25 to 41 ms at 2×).
 import { linkProgram, rgba, SQUARE } from './euphonia.gl.js';
-import { BESIDE, BEFORE, HIDDEN } from './euphonia.plenum.js';
+import { BESIDE, BEFORE, HIDDEN, LENS_LEAST } from './euphonia.plenum.js';
 
 // A line's four corners, from the ends of what's left of it on the side of
 // the world asked for: beside it, or before it.
@@ -25,16 +30,21 @@ layout(location = 0) in vec4 a;
 layout(location = 1) in vec4 b;
 // The projection's rows: page x and y, depth in 4-D, and toward the reader.
 uniform vec4 rows[4];
+// How much nearer is larger, in the third dimension and the fourth (see).
+uniform vec2 lens;
 // The world's ball and the reach; the ring the reach is set at, and the
 // disc the ball fills on the page (toPage's frame.origin).
 uniform float ball, reach, ring, origin;
 uniform vec2 centre, rim, size;
-uniform float k, width;
-uniform int side, bands;
+uniform float k, width, look, fine;
+uniform int side, bands, coarse;
 flat out vec4 band;
-flat out vec2 from, to;
+flat out vec2 from, to, near;
 out vec2 at;
-vec3 seen(vec4 p) { return vec3(dot(rows[0], p), dot(rows[1], p), dot(rows[3], p)); }
+vec3 seen(vec4 p) {
+  float s = 1.0 / max(${LENS_LEAST}, 1.0 - lens.y * dot(rows[2], p)), z = s * dot(rows[3], p), f = s / max(${LENS_LEAST}, 1.0 - lens.x * z);
+  return vec3(f * dot(rows[0], p), f * dot(rows[1], p), z);
+}
 int against(vec3 p) {
   float r2 = dot(p.xy, p.xy), b2 = ball * ball;
   return r2 >= b2 ? ${BESIDE} : p.z > 0.0 && r2 + p.z * p.z >= b2 ? ${BEFORE} : ${HIDDEN};
@@ -55,7 +65,7 @@ vec3 meets(vec3 p, vec3 q, bool outline) {
 }
 void main() {
   gl_Position = vec4(2.0, 2.0, 2.0, 1.0);
-  band = vec4(0.0); from = to = at = vec2(0.0);
+  band = vec4(0.0); from = to = at = near = vec2(0.0);
   vec3 p = seen(a), q = seen(b);
   int wp = against(p), wq = against(q);
   if (wp != wq) {
@@ -69,6 +79,9 @@ void main() {
   float deep = (dot(rows[2], a) + dot(rows[2], b)) / 2.0 / reach;
   int n = clamp(int(floor((deep + 1.0) / 2.0 * float(bands))), 0, bands - 1);
   band[side == ${BEFORE} ? 0 : n] = 1.0;
+  float among = clamp((deep + 1.0) / 2.0 * float(bands) - 0.5, 0.0, float(bands - 1));
+  band = mix(band, max(vec4(0.0), 1.0 - abs(among - vec4(0.0, 1.0, 2.0, 3.0))), look) * (gl_InstanceID < coarse ? 1.0 : fine);
+  near = vec2(p.z, q.z) / reach;
   from = page(p.xy); to = page(q.xy);
   // Wide enough for the line and its soft edge, all round.
   float w = width / 2.0 + 1.0, l = length(to - from);
@@ -76,29 +89,33 @@ void main() {
   at = ((gl_VertexID & 1) == 0 ? from - u * w : to + u * w) + vec2(-u.y, u.x) * (gl_VertexID < 2 ? -w : w);
   gl_Position = vec4(at.x / size.x * 2.0 - 1.0, 1.0 - at.y / size.y * 2.0, 0.0, 1.0);
 }`;
+// How strong the farthest line is beside the nearest, in motion.
+const FAR_LIT = 0.26;
 // How much of the pixel the line covers, in its band's channel.
 const COVER = `#version 300 es
 precision highp float;
 flat in vec4 band;
-flat in vec2 from, to;
+flat in vec2 from, to, near;
 in vec2 at;
-uniform float width;
+uniform float width, look;
 out vec4 cover;
 void main() {
   vec2 d = to - from;
   float s = clamp(dot(at - from, d) / max(dot(d, d), 1e-12), 0.0, 1.0);
-  cover = band * clamp(width / 2.0 + 0.5 - length(at - from - s * d), 0.0, min(1.0, width));
+  float lit = mix(1.0, mix(${FAR_LIT}, 1.0, smoothstep(-0.9, 0.9, mix(near.x, near.y, s))), look);
+  cover = band * lit * clamp(width / 2.0 + 0.5 - length(at - from - s * d), 0.0, min(1.0, width));
 }`;
-// The bands laid one over another, each at its strength, in the one colour.
+// The bands laid one over another, each at its strength and in its colour.
 const LAY = `#version 300 es
 precision highp float;
 uniform sampler2D covers;
-uniform vec4 alphas, tint;
+uniform vec4 alphas;
+uniform vec3 tints[4];
 out vec4 colour;
 void main() {
-  vec4 clear = 1.0 - alphas * tint.a * texelFetch(covers, ivec2(gl_FragCoord.xy), 0);
-  float a = 1.0 - clear.x * clear.y * clear.z * clear.w;
-  colour = vec4(tint.rgb * a, a);
+  vec4 over = alphas * texelFetch(covers, ivec2(gl_FragCoord.xy), 0);
+  colour = vec4(0.0);
+  for (int i = 0; i < 4; i++) colour = vec4(tints[i], 1.0) * over[i] + colour * (1.0 - over[i]);
 }`;
 
 // The surface on one side of the world, BESIDE or BEFORE, drawn on `canvas`,
@@ -107,13 +124,17 @@ void main() {
 export function createMesh(canvas, side, { patches, mesh }, reach, ring) {
   const gl = canvas.getContext('webgl2', { premultipliedAlpha: true, antialias: false });
   if (!gl) return null;
-  // Every line of every patch, its two ends.
+  // Every line of every patch, its two ends: first the coarse mesh, every
+  // other line, which is what's left where a frame can't hold them all.
   const n = mesh + 1, ends = [];
-  for (const p of patches) for (let i = 0; i < n; i++) for (let j = 0; j < n; j++) {
+  const gather = odd => { for (const p of patches) for (let i = 0; i < n; i++) for (let j = 0; j < n; j++) {
     const o = (i * n + j) * 4, end = (from, to) => { for (const at of [from, to]) for (let c = 0; c < 4; c++) ends.push(p[at + c]); };
-    if (i + 1 < n) end(o, o + n * 4);
-    if (j + 1 < n) end(o, o + 4);
-  }
+    if (i + 1 < n && j % 2 === odd) end(o, o + n * 4);
+    if (j + 1 < n && i % 2 === odd) end(o, o + 4);
+  } };
+  gather(0);
+  const coarse = ends.length / 8;
+  gather(1);
   const lines = new Float32Array(ends), count = lines.length / 8;
 
   let ready = null;
@@ -149,8 +170,10 @@ export function createMesh(canvas, side, { patches, mesh }, reach, ring) {
       gl.clearColor(0, 0, 0, 0); gl.clear(gl.COLOR_BUFFER_BIT);
     },
     // `page` is toPage's frame, `alphas` each band's strength (before the
-    // world, all one band, the first), `width` a line's in device pixels.
-    draw({ w, h, rows, page, alphas, width, colour }) {
+    // world at rest, all one band, the first), `tints` its colour, `width` a
+    // line's in device pixels, `fine` the strength of the lines between the
+    // coarse mesh's.
+    draw({ w, h, rows, page, alphas, tints, width, look, fine }) {
       const { line, lay, lineVao, squareVao, covers, gather } = ready;
       if (ready.w !== w || ready.h !== h) {
         canvas.width = ready.w = w; canvas.height = ready.h = h;
@@ -164,17 +187,17 @@ export function createMesh(canvas, side, { patches, mesh }, reach, ring) {
       gl.clearColor(0, 0, 0, 0); gl.clear(gl.COLOR_BUFFER_BIT);
       gl.enable(gl.BLEND); gl.blendEquation(gl.MAX);
       gl.useProgram(line.p);
-      gl.uniform4fv(line.u('rows'), rows.flat());
-      for (const [name, value] of [['ball', page.ball], ['reach', reach], ['ring', ring], ['origin', page.origin], ['k', page.view.k], ['width', width]]) gl.uniform1f(line.u(name), value);
+      gl.uniform4fv(line.u('rows'), rows.slice(0, 4).flat()); gl.uniform2fv(line.u('lens'), rows[4]);
+      for (const [name, value] of [['ball', page.ball], ['reach', reach], ['ring', ring], ['origin', page.origin], ['k', page.view.k], ['width', width], ['look', look], ['fine', fine]]) gl.uniform1f(line.u(name), value);
       gl.uniform2f(line.u('centre'), page.view.cx, page.view.cy); gl.uniform2f(line.u('rim'), page.rim.x, page.rim.y); gl.uniform2f(line.u('size'), w, h);
-      gl.uniform1i(line.u('side'), side); gl.uniform1i(line.u('bands'), alphas.length);
+      gl.uniform1i(line.u('side'), side); gl.uniform1i(line.u('bands'), alphas.length); gl.uniform1i(line.u('coarse'), coarse);
       gl.bindVertexArray(lineVao);
-      gl.drawArraysInstanced(gl.TRIANGLE_STRIP, 0, 4, count);
+      gl.drawArraysInstanced(gl.TRIANGLE_STRIP, 0, 4, fine > 0 ? count : coarse);
       gl.disable(gl.BLEND);
       gl.bindFramebuffer(gl.FRAMEBUFFER, null);
       gl.useProgram(lay.p);
       gl.uniform1i(lay.u('covers'), 0);
-      gl.uniform4fv(lay.u('alphas'), alphas); gl.uniform4fv(lay.u('tint'), rgba(colour));
+      gl.uniform4fv(lay.u('alphas'), alphas); gl.uniform3fv(lay.u('tints'), tints.flatMap(t => rgba(t).slice(0, 3)));
       gl.bindVertexArray(squareVao);
       gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
     },

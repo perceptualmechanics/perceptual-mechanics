@@ -4913,3 +4913,13 @@ In Chrome and Firefox it holds 60 fps turning, zoomed, with a road held and a re
 - **The Wells and the Source Mists come out low,** as the book has them: at the Tree's roots and at the Lower World's edge. The mark by Elysium is the Foot of the Mountain's; no way in the build tries brings the Maelstrom's up there.
 - **The realms stand about 4% farther out,** the drawing now being fitted to the roads' own courses.
 - **The build fails if any two crowd in more than half the views,** or the opening view loses a name, has two marks touching or lets a low end rise. It sets the names by widths measured from the six themes' faces (`scripts/plenum-widths.mjs`), and a browser test holds those to the page.
+
+### 7.31.0 — The Plenum moves
+
+**The Plenum turns in all four of its dimensions,** where it used to spin in one plane. To its spin it adds a turn through the fourth dimension, all the way round in 71 seconds, so the surface passes through itself; two smaller swings beside that; and a lean of 24° that travels round as a top's does. No two share a beat, so it never visibly repeats (`euphonia.plenum.motion.js`).
+- **It opens as it did.** The opening view holds for two seconds, the same as 7.30.0's to 1 part in 255 in three themes at both sizes, and the motion eases in over four and a half.
+- **Nearer is larger, heavier and brighter, and the fourth dimension is color:** the theme's blue away from us, its gold toward us. At home the whole surface lies away, so it starts blue and the gold comes round. Two small lights travel each road outward.
+- **It always flattens into the Wheel.** Every turn comes home the short way, after any length of motion, to within rounding.
+- **It waits for the reader.** On a name, or with a panel open, it slows to a quarter of its pace. Pause stops it where it is. Under reduced motion it's the opening view, still, with the color and the weight but not the larger and smaller: that hid Elysium's name and Arcadia's on a phone.
+- **Nothing jumps.** At 1440 x 900 the fastest point goes 2.7 px a frame and a name 4. A road can come to cross the boundary in another place from one frame to the next, which threw its mark 282 px; the mark now slides there along the road.
+- **60 frames a second held,** dragging, in Chrome, Firefox and the iPhone simulator's Safari, at about 1 ms more script a frame. Where frames still come slowly for a second, the mesh gives up every other line before the motion gives up any.

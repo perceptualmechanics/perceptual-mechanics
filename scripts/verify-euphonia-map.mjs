@@ -868,9 +868,10 @@ function plenumNames({ found, geo, reach, ball }, sizes, fail) {
         const where = `the Plenum at ${W}x${H}, the globe facing ${lon}°, ${lat0}°, turned ${(own / RAD).toFixed(0)}°`;
         // A name whose point is behind the world is out of sight, not faded.
         unsighted = Math.max(unsighted, names.length - got.length);
-        // The Middle World's name stands by its axis's lower end, below the world.
-        const middle = got.find(n => n.kind === 'middle');
-        if (middle && middle.box.ay <= view.cy) fail(`${where}: the Middle World's name stands above the world`);
+        // The Middle World's name keeps to one end of its axis, the lower at
+        // home: below the world until the eye passes over the pole, then above.
+        const middle = got.find(n => n.kind === 'middle'), below = Math.cos(eye);
+        if (middle && Math.abs(below) > UPRIGHT && Math.sign(middle.box.ay - view.cy) !== Math.sign(below)) fail(`${where}: the Middle World's name has left its end of the axis`);
         const faded = got.filter(n => n.alpha < LEGIBLE).length;
         fadedMost = Math.max(fadedMost, faded); if (faded) fadedFrames++;
         got.forEach((n, j) => {

@@ -242,6 +242,7 @@ export async function initMap(stage) {
     wheel, found: plenumFound, colors, top: document.querySelector('.euphonia-top'),
     onFlat: flat => { g.step = PLENUM_GLOBE + (1 - PLENUM_GLOBE) * smoothstep(Math.min(1, flat)); if (g.cssWidth) { placeRim(); clampZoom(); } redraw(); },
     rendering: () => frame !== 0,
+    reading: () => panel.classList.contains('open') || onName(),
   });
 
   // The line under the globe (euphonia.lines.js), which turns the Wheel to
@@ -250,6 +251,12 @@ export async function initMap(stage) {
   // zooms in, and keeps its room, so the globe doesn't jump.
   const foot = cell.parentElement.querySelector('.map-foot'), line = foot.querySelector('.map-line'), said = foot.querySelector('.map-said');
   const [lineSays, lineTurn] = line.children;
+  // Where the mouse rests on the globe's canvas, for the Plenum to slow under.
+  let over = null;
+  // Whether the reader is on a name, with the keyboard or a mouse. A finger
+  // rests on nothing, though :hover stays where it last tapped.
+  const HOVERS = matchMedia('(hover: hover)');
+  const onName = () => cell.parentElement.querySelector(`:is(.map-labels, .map-keys) :is(:focus-visible${HOVERS.matches ? ', :hover' : ''})`) !== null || (over !== null && plenum.nameAt(...over) !== null);
   let inPlenum = false, heldRoad = null, sounding = null;
   function say(text = '') {
     said.replaceChildren(...text.split('*').map((part, i) => (i % 2 ? Object.assign(document.createElement('em'), { textContent: part }) : part)));
@@ -1321,6 +1328,7 @@ export async function initMap(stage) {
   g.canvas.addEventListener('pointermove', e => {
     const last = pointers.get(e.pointerId);
     if (!last) {
+      over = e.pointerType === 'mouse' ? [e.offsetX, e.offsetY] : null;
       const what = cosmosAt(e.offsetX, e.offsetY), at = what ? null : pointAt(e.offsetX, e.offsetY), hit = at && placeAt(at);
       g.canvas.classList.toggle('is-over', Boolean(what));
       point(what?.road);
@@ -1367,7 +1375,7 @@ export async function initMap(stage) {
     const onGlobe = t => t.target === g.canvas && pointAt(t.clientX - r.left, t.clientY - r.top);
     if (e.cancelable && [...e.changedTouches].some(onGlobe)) e.preventDefault();
   }, { passive: false });
-  g.canvas.addEventListener('pointerleave', () => { if (!pointers.size) { hover(null); hold(null); point(null); } });
+  g.canvas.addEventListener('pointerleave', () => { over = null; if (!pointers.size) { hover(null); hold(null); point(null); } });
   g.canvas.addEventListener('pointerup', lift);
   g.canvas.addEventListener('pointercancel', lift);
   // The wheel zooms wherever it is over the globe, a region's name included.

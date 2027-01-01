@@ -51,7 +51,7 @@ export function sprite(radius, [r, g, b]) {
   return c;
 }
 // A #rrggbb colour as [r, g, b], and the mix of two.
-const rgb = h => [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16));
+export const rgb = h => [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16));
 export const mix = (a, b, t) => rgb(a).map((v, i) => Math.round(v + (rgb(b)[i] - v) * t));
 
 export function createAmbient(canvas, { realms: wheelRealms, colors, instant, sky, top }) {
