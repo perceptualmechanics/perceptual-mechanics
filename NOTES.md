@@ -4925,3 +4925,7 @@ In Chrome and Firefox it holds 60 fps turning, zoomed, with a road held and a re
 - **Lines curve where they used to snap.** The page's scale changed three times over at the globe's edge, up and down, so the Middle World's line broke there; in motion one scale eases into the other. A road's corners are rounded as it's drawn, its ends and its realms kept where they are.
 - **It fades before it reaches the edge.** The surface and the roads go out over the last tenth of the window; the names stay whole.
 - **60 frames a second held,** dragging, in Chrome, Firefox and the iPhone simulator's Safari, at 1 to 2 ms more script a frame. Where frames still come slowly for a second, the mesh gives up every other line before the motion gives up any, and takes them back if that didn't help.
+
+### 7.31.1 — The Bridge's loose end
+
+**A road never ends where there's no mark.** When the Bridgehead's crossing went and its mark came in at another, the Bridge's line ran there after it, off past the window's edge and back, with its tip loose for nearly two seconds (about 15 seconds in). Now the stretch between the two crossings fades in or out whole, in the 0.3 s the mark takes. A test holds every point of every road to that pace over forty stretches of an hour.

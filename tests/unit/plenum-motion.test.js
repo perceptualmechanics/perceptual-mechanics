@@ -95,7 +95,7 @@ describe('at full motion', () => {
   // the road's own way under it. Its rounded corners take a road's points no
   // faster than ROUNDED (4.1; 24.8 while how round they were went by whole points).
   const POINT = 3, NAME = 5, ROUNDED = 8, SLIDE = 1.6 * frame.view.k * FRAME, TIGHT = 6;
-  const far = { point: 0, name: 0, mark: 0, astray: 0, road: 0, kept: 0 }, turned = { raw: 0, rounded: 0, all: 0 };
+  const far = { point: 0, name: 0, mark: 0, astray: 0, strength: 0, parted: 0, road: 0, kept: 0 }, turned = { raw: 0, rounded: 0, all: 0 };
   frame.bend = 1;
   // The Earth Ends' ring, half-way round, its radius found by its depth.
   const ring = (() => {
@@ -127,14 +127,24 @@ describe('at full motion', () => {
     return worst * 180 / Math.PI;
   };
   for (let s = 0; s < STRETCHES; s++) {
-    const m = createMotion(reach), track = { marks: null, most: SLIDE, run: 5 * SLIDE, step: FRAME / 0.3, fine: 1 };
+    const m = createMotion(reach), track = { marks: null, most: SLIDE, step: FRAME / 0.3, fine: 1 };
     run(m, 8); run(m, HOUR * s / STRETCHES, 0.5);
-    let was = null, roads = null;
+    let was = null, roads = null, lines = null;
     for (let f = 0; f < 90; f++) {
       m.step(FRAME);
       const rows = m.rows(0, EYE), ends = earthEnds(geo, rows, frame, reach, WHEEL_REALMS, endsAt, 3, track.marks ? track : null);
       track.marks ??= marksAt(ends);
       for (const { fade, anchors: [x, y] } of ends) if (fade === 1 && x === x) far.astray = Math.max(far.astray, Math.min(...ring.map(([u, v]) => Math.hypot(u - x, v - y))));
+      // How strongly each point of a road's way in is drawn, beside the frame
+      // before: but for what its end slid over, a mark's own fade at most.
+      const strengths = ends.map(e => Array.from({ length: e.road.inward.length / 4 }, (_, i) => (i >= e.whole ? 1 : i >= e.drawn ? e.share : 0)));
+      if (lines) ends.forEach((e, k) => {
+        far.parted += e.drawn < e.whole;
+        // (It slides only along the crossing it's at: gone out, it leaves for another.)
+        const slid = i => e.fade > 0 && [[e.drawn, lines[k].drawn], [e.whole, lines[k].whole]].some(([a, b]) => i >= Math.min(a, b) && i <= Math.max(a, b));
+        strengths[k].forEach((v, i) => { if (!slid(i)) far.strength = Math.max(far.strength, Math.abs(v - lines[k].strengths[i])); });
+      });
+      lines = ends.map((e, k) => ({ ...e, strengths: strengths[k] }));
       const now = geo.roads.map(road => drawn(road, rows, true));
       if (roads) now.forEach((page, k) => { for (let i = 0; i < page.length; i += 4) far.road = Math.max(far.road, Math.hypot(page[i] - roads[k][i], page[i + 1] - roads[k][i + 1])); });
       roads = now;
@@ -165,6 +175,10 @@ describe('at full motion', () => {
     expect(far.mark).toBeLessThan(SLIDE + 1);
     // Its ring is 29 px out from the world's edge, and it was 170 px off it.
     expect(far.astray).toBeLessThan(6);
+  });
+  test('a road comes and goes with its mark, all at once along it', () => {
+    expect(far.parted).toBeGreaterThan(20);
+    expect(far.strength).toBeLessThan(FRAME / 0.3 + 1e-9);
   });
   test('a road\'s corners are rounded, without a jump, and its realms stay', () => {
     // 16 of these 240 turned sharply, and 6 still do, at folds.

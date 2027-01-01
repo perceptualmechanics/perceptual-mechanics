@@ -362,12 +362,15 @@ export function earthEnds(geo, rows, frame, reach, ring, endsAt, mark, track = n
   const set = (p, i) => { see(rows, p, i, eyed); toPage(eyed[0], eyed[1], frame, reach, ring, spot); return spot[2]; };
   return geo.roads.map((r, k) => {
     const p = r.inward, last = p.length - 4;
-    let from = 0, fade = 1;
-    if (track) ({ from, fade } = follow(r, track, k, endsAt, set, spot));
+    let from = 0, fade = 1, left = null;
+    if (track) ({ at: from, fade, left } = follow(r, track, k, endsAt, set, spot));
     else { let i = -4; do i += 4; while (set(p, i) < endsAt && i < last); from = i / 4; }
+    // The road is drawn whole from `whole` out, and from `drawn` to there at
+    // `share` of its strength.
+    const drawn = Math.min(from, left ?? from), whole = Math.max(from, left ?? from), share = from < whole ? fade : 1 - fade;
     // Going out, a mark can be carried in over the world or behind it.
     const where = fade === 0 ? HIDDEN : Math.hypot(eyed[0], eyed[1]) < (frame.ball ?? 0) ? against(eyed[0], eyed[1], eyed[2], frame.ball) : BEFORE;
-    return { text: r.earthEnd, kind: 'end', road: r, from, fade, mark, aside: r.aside, where, near: eyed[2], anchors: where === HIDDEN ? Float64Array.of(NaN, NaN) : Float64Array.of(spot[0], spot[1]) };
+    return { text: r.earthEnd, kind: 'end', road: r, from, fade, drawn, whole, share, mark, aside: r.aside, where, near: eyed[2], anchors: where === HIDDEN ? Float64Array.of(NaN, NaN) : Float64Array.of(spot[0], spot[1]) };
   });
 }
 // In motion a road can come to cross the layer in more places than one, and a
@@ -376,12 +379,12 @@ export function earthEnds(geo, rows, frame, reach, ring, endsAt, mark, track = n
 // should, it goes out there and comes in again at the first there then is,
 // always by the world. `track.marks`: for each road, where its mark is (`at`,
 // a point of its way in and a share of the way to the next), how strong
-// (`fade`), its place on the page (x, y), and how far in toward the world the
-// road is drawn (`from`), which follows the mark along it. `track` also says
-// how far a mark may slide this frame (`most`) and the road's end run
-// (`run`), on the page; how much a mark may fade (`step`); and how finely it
-// stands between two points (`fine`: 0 on the next of them, as at rest, 1 on
-// the crossing itself).
+// (`fade`), its place on the page (x, y), and, until it is whole at a new
+// crossing, the one it left (`left`): the road between the two comes or goes
+// as the mark comes in, so it never has an end with no mark by it. `track`
+// also says how far a mark may slide this frame (`most`), on the page; how
+// much it may fade (`step`); and how finely it stands between two points
+// (`fine`: 0 on the next of them, as at rest, 1 on the crossing itself).
 function follow({ inward: p, inwardPaces: paces }, track, k, endsAt, set, spot) {
   const count = p.length / 4, pace = v => { const i = Math.min(Math.floor(v), count - 2); return paces[i] + (paces[i + 1] - paces[i]) * (v - i); };
   const place = v => { const i = Math.min(Math.floor(v), count - 2); set(p, 4 * i); const [x, y] = spot; set(p, 4 * i + 4); return [x + (spot[0] - x) * (v - i), y + (spot[1] - y) * (v - i)]; };
@@ -401,22 +404,15 @@ function follow({ inward: p, inwardPaces: paces }, track, k, endsAt, set, spot) 
   if (nearest !== null && near(place(nearest), here) <= track.most + carried) { m.at = nearest; m.fade = Math.min(1, m.fade + track.step); }
   else {
     m.fade = Math.max(0, m.fade - track.step);
-    if (m.fade === 0 && first !== null) { m.at = first; m.x = undefined; }
+    if (m.fade === 0 && first !== null) { m.left ??= m.at; m.at = first; m.x = undefined; }
   }
-  // The road's end goes to it along the road, point by point.
-  const way = Math.sign(m.at - m.from);
-  let left = track.run + carried;
-  for (let end = place(m.from); m.from !== m.at && left > 0;) {
-    const step = way > 0 ? Math.min(m.at, Math.floor(m.from) + 1) : Math.max(m.at, Math.ceil(m.from) - 1), there = place(step), far = near(there, end);
-    m.from = far > left ? m.from + (step - m.from) * left / far : step;
-    left -= far; end = there;
-  }
+  if (m.fade === 1) m.left = null;
   const at = place(m.at);
   [m.x, m.y] = at; [spot[0], spot[1]] = at;
   return m;
 }
 // Every mark where it stands, for `track` to begin from.
-export const marksAt = ends => ends.map(({ from }) => ({ at: from, from, fade: 1, x: undefined, y: undefined }));
+export const marksAt = ends => ends.map(({ from }) => ({ at: from, left: null, fade: 1, x: undefined, y: undefined }));
 
 // ---- A road's corners ----
 // A road turns sharply on the page where its legs join at a realm, and where

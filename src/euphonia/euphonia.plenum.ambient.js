@@ -69,9 +69,9 @@ const nearGlow = n => 0.6 + 0.8 * Math.max(0, n + 0.5);
 const LIGHTS = 2, LIGHT_S = 22, LIGHT_APART = 0.17, LIGHT_FADE = 0.06, LIGHT_PX = [5, 12];
 // An earth end's mark goes along its road no faster than this, in the globe's
 // radii a second over the road's own pace; past that it goes out and comes in
-// at another crossing, over MARK_S each way, and the road's end runs there at
-// ROAD_RUN. Held still, a turn of the globe counts as STILL_S.
-const MARK_SLIDE = 1.6, MARK_S = 0.3, ROAD_RUN = 8, STILL_S = 1 / 60;
+// at another crossing, over MARK_S each way. Held still, a turn of the globe
+// counts as STILL_S.
+const MARK_SLIDE = 1.6, MARK_S = 0.3, STILL_S = 1 / 60;
 // In motion, the radius a road's corners are rounded to (roundCorners), in CSS pixels,
 // and over what share of the window's shorter side the surface and the roads
 // fade out before its edge, their names and realms staying whole.
@@ -123,7 +123,7 @@ export function createPlenum(canvas, fore, under, { wheel, found, colors, top, o
   const rings = ringNames(found), surface = [BESIDE, BEFORE].map(side => createMesh(under[side], side, geo, reach, WHEEL_REALMS));
   const clock = createFrameClock();
   let frame = null, globe = null, running = 0, seen = true, flat = FLAT_STAGES, target = FLAT_STAGES;
-  const motion = createMotion(reach), track = { marks: null, most: 0, run: 0, step: 0, fine: 0 };
+  const motion = createMotion(reach), track = { marks: null, most: 0, step: 0, fine: 0 };
   const halos = new Map();
   let roadLight = null, fourth = null, edges = [], edge = 0, lights = [], scratch = new Float32Array(4), sight = new Float32Array(3), where = new Uint8Array(1);
   // The road that leads, the realms on its course, and the realm the
@@ -172,17 +172,19 @@ export function createPlenum(canvas, fore, under, { wheel, found, colors, top, o
       S[3 * v] = eyed[0]; S[3 * v + 1] = eyed[1]; S[3 * v + 2] = eyed[2]; W[v] = against(eyed[0], eyed[1], eyed[2], paged.ball);
     }
   }
-  // A road's points from `from` on (between two of them where it's part of the
-  // way), its corners rounded in motion, and the point its path starts at.
-  function projectRoad(pts, rows, places = [], from = 0) {
+  // A road's points from `from` on, its corners rounded in motion. Where it
+  // starts, or is to be parted (`part`), between two of them, the one before
+  // is moved up to there.
+  function projectRoad(pts, rows, places = [], from = 0, part = from) {
     project(pts, rows);
-    const n = pts.length / 4, i = Math.floor(from), tight = CORNER_PX * frame.dpr * paged.bend;
-    if (i < from) {
-      for (let c = 0; c < 3; c++) sight[3 * i + c] += (sight[3 * i + 3 + c] - sight[3 * i + c]) * (from - i);
+    const n = pts.length / 4, first = Math.floor(from), tight = CORNER_PX * frame.dpr * paged.bend;
+    for (const at of part === from ? [from] : [from, part]) {
+      const i = Math.floor(at);
+      if (i === at) continue;
+      for (let c = 0; c < 3; c++) sight[3 * i + c] += (sight[3 * i + 3 + c] - sight[3 * i + c]) * (at - i);
       replace(i);
     }
-    if (tight >= 1) { roundCorners(sight, scratch, i, n, places, tight); for (let v = i; v < n; v++) replace(v); }
-    return i;
+    if (tight >= 1) { roundCorners(sight, scratch, first, n, places, tight); for (let v = first; v < n; v++) replace(v); }
   }
   // A scratch point put back on the page from where it's seen.
   function replace(v) {
@@ -228,10 +230,10 @@ export function createPlenum(canvas, fore, under, { wheel, found, colors, top, o
       piece(wo, -1, xc, yc, zc, x1, y1, z1, j);
     }
   }
-  function path(pts, from = 0) {
+  function path(pts, from = 0, to = pts.length / 4 - 1) {
     pens[0] = pens[1] = -1;
     for (const r of runs) r.n = r.count = 0;
-    for (let i = from; i + 1 < pts.length / 4; i++) segment(scratch, sight, where, i, i + 1);
+    for (let i = from; i < to; i++) segment(scratch, sight, where, i, i + 1);
   }
   // Both canvases' paths in the back canvas's pen. A line wider than a
   // device pixel is filled as the outline its stroke covers
@@ -407,8 +409,11 @@ export function createPlenum(canvas, fore, under, { wheel, found, colors, top, o
       path(road.pts); strokeNear(look, leading);
       if (motion.live > 0) lightRoad(road, i < geo.roads.length ? i : geo.roads.indexOf(road), dim * boundary * motion.live);
       if (road.spur) {
-        const from = projectRoad(road.inward, rows, [], ends[geo.roads.indexOf(road)].from);
-        ctx.globalAlpha = (leading ? 1 : 0.85 * dim) * boundary; path(road.inward, from); strokeNear(look, leading);
+        const { drawn, whole, share } = ends[geo.roads.indexOf(road)], parted = Math.floor(whole), alpha = (leading ? 1 : 0.85 * dim) * boundary;
+        projectRoad(road.inward, rows, [], drawn, whole);
+        ctx.globalAlpha = alpha; path(road.inward, parted); strokeNear(look, leading);
+        // What of it comes or goes with its mark, at a new crossing.
+        if (drawn < whole && share > 0) { ctx.globalAlpha = alpha * share; path(road.inward, Math.floor(drawn), parted); strokeNear(look, leading); }
       }
       ctx.strokeStyle = colors.signal;
     }
@@ -628,7 +633,7 @@ export function createPlenum(canvas, fore, under, { wheel, found, colors, top, o
   // How far the marks may go in `dt` seconds.
   function pace(dt) {
     const { k } = paged.view;
-    Object.assign(track, { most: MARK_SLIDE * k * dt, run: ROAD_RUN * k * dt, step: dt / MARK_S, fine: motion.live });
+    Object.assign(track, { most: MARK_SLIDE * k * dt, step: dt / MARK_S, fine: motion.live });
   }
   // The mesh's every other line, let go where the frames come slowly. Where
   // they come no faster for it, it wasn't the lines (a phone saving its
