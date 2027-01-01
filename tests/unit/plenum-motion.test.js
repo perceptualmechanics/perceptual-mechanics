@@ -6,8 +6,8 @@
 // Run them with `npm test`. Each was seen failing once before it was trusted.
 import { readFileSync } from 'node:fs';
 import { describe, test, expect } from 'vitest';
-import { createMotion, HOLD_S, EASE_S, SLOW } from '../../src/euphonia/euphonia.plenum.motion.js';
-import { plenumRows, plenumGeometry, reachOf, layersOf, endsDepth, earthEnds, marksAt, roundCorners, see, toPage, plenumNames, setNames, nameFrame, WORLD, FLAT_STAGES, FLAT_STAGE_S } from '../../src/euphonia/euphonia.plenum.js';
+import { createMotion, HOLD_S, WIND_S, SURGE, SURGE_S, SLOW } from '../../src/euphonia/euphonia.plenum.motion.js';
+import { plenumRows, plenumGeometry, reachOf, layersOf, endsDepth, earthEnds, marksAt, awaitCrossings, roundCorners, see, toPage, plenumNames, setNames, nameFrame, WORLD, PLENUM_GLOBE, FLAT_STAGES, FLAT_STAGE_S } from '../../src/euphonia/euphonia.plenum.js';
 import { plenumFound, windowFrame, nameSize, HOME_WINDOWS, REM } from '../../scripts/euphonia-plenum.mjs';
 import { wheelOf } from '../../src/euphonia/euphonia.wheel.js';
 import { WHEEL_REALMS } from '../../src/euphonia/euphonia.draw.js';
@@ -20,22 +20,80 @@ const apart = (a, b) => Math.max(...a.flatMap((row, i) => row.map((v, k) => Math
 const run = (motion, seconds, dt = FRAME, slow = false) => { for (let t = 0; t < seconds; t += dt) motion.step(dt, slow); return motion; };
 
 describe('the Plenum\'s motion', () => {
-  test('it opens on the home view and holds it, then eases in', () => {
-    const m = createMotion(reach);
+  test('it opens on the home view and holds it, then jumps', () => {
+    const m = createMotion(reach), jump = [];
     expect(apart(m.rows(0, EYE), plenumRows(0, EYE))).toBeLessThan(1e-12);
     run(m, HOLD_S - 2 * FRAME);
     expect(apart(m.rows(0, EYE), plenumRows(0, EYE))).toBeLessThan(1e-12);
     expect(m.look).toBe(0);
-    // No frame of the ease is a start: each moves it little more than the last.
-    let was = m.rows(0, EYE), before = 0, most = 0;
-    for (let t = 0; t < EASE_S + 1; t += FRAME) {
-      m.step(FRAME);
-      const now = m.rows(0, EYE), moved = apart(now, was);
-      most = Math.max(most, moved - before); before = moved; was = now;
-    }
+    for (let t = 0; t < WIND_S + 6 * SURGE_S; t += FRAME) { const from = m.seconds; m.step(FRAME); jump.push({ live: m.live, pace: (m.seconds - from) / FRAME }); }
+    const at = s => jump[Math.round(s / FRAME)], most = jump.reduce((a, b) => (b.pace > a.pace ? b : a));
+    // Half-way it has barely stirred; it's there on time, at its fastest, and
+    // settles to its own pace.
+    expect(at(WIND_S / 2).live).toBeLessThan(0.06);
+    expect(at(WIND_S * 0.9).live).toBeLessThan(0.45);
+    expect(at(WIND_S + 3 * FRAME).live).toBe(1);
+    expect(most.pace).toBeGreaterThan(0.97 * (1 + SURGE));
+    expect(Math.abs(jump.indexOf(most) * FRAME - WIND_S)).toBeLessThan(3 * FRAME);
+    expect(jump.at(-1).pace).toBeCloseTo(1, 1);
     expect(m.look).toBe(1);
-    expect(before).toBeGreaterThan(1e-3);
-    expect(most).toBeLessThan(5e-4);
+  });
+
+  test('put away for the Wheel it comes back in full motion, with no second jump', () => {
+    // Left while it held, in the jump, and long after.
+    for (const left of [0.5, HOLD_S + WIND_S - 0.1, 30]) {
+      const m = run(createMotion(reach), left), frames = Math.round(FLAT_STAGE_S / FRAME), eased = t => t * t * (3 - 2 * t);
+      m.away();
+      // It goes back the way it came home, the globe turned since.
+      let was = m.rows(5, EYE, 1), most = 0;
+      expect(apart(was, WHEEL)).toBeLessThan(1e-12);
+      for (let f = frames - 1; f >= 0; f--) { const now = m.rows(5, EYE, eased(f / frames)); most = Math.max(most, apart(now, was)); was = now; }
+      expect(most).toBeLessThan(3 * Math.PI * 1.5 / frames);
+      expect(apart(was, plenumRows(5, EYE))).toBeGreaterThan(0.1);
+      // Its clock takes up again from nothing, and never past its own pace.
+      for (let pace = 0, f = 0; f < 60 * (HOLD_S + WIND_S + 1); f++) {
+        const from = m.seconds;
+        m.step(FRAME);
+        const now = (m.seconds - from) / FRAME;
+        expect(now).toBeGreaterThan(pace - 1e-6); expect(now).toBeLessThan(1 + 1e-6); expect(m.live).toBe(1);
+        if (f === 0) expect(now).toBeLessThan(0.1);
+        if (f === 90) expect(now).toBeGreaterThan(0.95);
+        pace = now;
+      }
+    }
+  });
+
+  test('put away before it has ever moved, it still opens as it does', () => {
+    const m = createMotion(reach);
+    m.rest(true); m.away();
+    expect(m.atRest).toBe(true);
+    expect(m.look).toBe(0);
+  });
+
+  test('off a name it eases in, without the jump', () => {
+    const m = run(createMotion(reach), 20);
+    run(m, 5, FRAME, true);
+    for (let was = 0, f = 0; f < 180; f++) {
+      const from = m.seconds;
+      m.step(FRAME);
+      const pace = (m.seconds - from) / FRAME;
+      expect(pace).toBeGreaterThan(was); expect(pace).toBeLessThan(1 + 1e-6); was = pace;
+    }
+  });
+
+  test('flattened in the middle of its jump it lands on the Wheel, never jumping', () => {
+    const frames = Math.round(FLAT_STAGE_S / FRAME);
+    let most = 0;
+    for (let at = HOLD_S; at < HOLD_S + WIND_S + 2; at += 0.1) {
+      const m = run(createMotion(reach), at);
+      let was = m.rows(3, EYE);
+      for (let f = 1; f <= frames; f++) {
+        const t = f / frames, now = m.rows(3 + 0.4 * t, EYE, t * t * (3 - 2 * t));
+        most = Math.max(most, apart(now, was)); was = now;
+      }
+      expect(apart(was, WHEEL)).toBeLessThan(1e-12);
+    }
+    expect(most).toBeLessThan(3 * Math.PI * 1.5 / frames);
   });
 
   test('the globe\'s own turn still turns it, at rest as it always did', () => {
@@ -91,11 +149,11 @@ describe('at full motion', () => {
   const STRETCHES = 40, HOUR = 3600, [W, H] = HOME_WINDOWS[0];
   const frame = windowFrame(W, H, 1, WORLD * reach), endsAt = endsDepth(layersOf(geo, found), geo, frame, reach, WHEEL_REALMS), names = nameFrame(W, H, frame.view, REM, 1), size = nameSize(1);
   // In CSS pixels a frame, at 1440 x 900, where the fastest point goes 2.7, a
-  // name 4.0 as its side turns about its point, and a mark 3.2, its slide and
-  // the road's own way under it. Its rounded corners take a road's points no
+  // name 4.0 as its side turns about its point. A mark goes as its road carries
+  // it, and then no farther along it than that and a slide. Its rounded corners take a road's points no
   // faster than ROUNDED (4.1; 24.8 while how round they were went by whole points).
   const POINT = 3, NAME = 5, ROUNDED = 8, SLIDE = 1.6 * frame.view.k * FRAME, TIGHT = 6;
-  const far = { point: 0, name: 0, mark: 0, astray: 0, strength: 0, parted: 0, road: 0, kept: 0 }, turned = { raw: 0, rounded: 0, all: 0 };
+  const far = { point: 0, name: 0, mark: 0, leapt: 0, astray: 0, strength: 0, parted: 0, road: 0, kept: 0 }, turned = { raw: 0, rounded: 0, all: 0 };
   frame.bend = 1;
   // The Earth Ends' ring, half-way round, its radius found by its depth.
   const ring = (() => {
@@ -110,6 +168,12 @@ describe('at full motion', () => {
     for (let i = 0; i < n; i++) { see(rows, road.pts, 4 * i, eyed); sight.set(eyed.slice(0, 3), 3 * i); toPage(eyed[0], eyed[1], frame, reach, WHEEL_REALMS, page, 4 * i); }
     if (round) { roundCorners(sight, page, 0, n, road.places, TIGHT); for (let i = 0; i < n; i++) toPage(sight[3 * i], sight[3 * i + 1], frame, reach, WHEEL_REALMS, page, 4 * i); }
     return page;
+  };
+  // Where on the page a place on a road's way in is, `at` a point of it and a
+  // share of the way to the next.
+  const placeOn = ({ inward }, at, rows) => {
+    const i = Math.min(Math.floor(at), inward.length / 4 - 2), [a, b] = [i, i + 1].map(k => { const eyed = [0, 0, 0, 0], page = [0, 0, 0]; see(rows, inward, 4 * k, eyed); toPage(eyed[0], eyed[1], frame, reach, WHEEL_REALMS, page); return page; });
+    return [a[0] + (b[0] - a[0]) * (at - i), a[1] + (b[1] - a[1]) * (at - i)];
   };
   // The sharpest a road turns, in degrees, between 4 px before a point and 4 px
   // after: clear of its places, and of folds whose sides lie together.
@@ -144,6 +208,12 @@ describe('at full motion', () => {
         const slid = i => e.fade > 0 && [[e.drawn, lines[k].drawn], [e.whole, lines[k].whole]].some(([a, b]) => i >= Math.min(a, b) && i <= Math.max(a, b));
         strengths[k].forEach((v, i) => { if (!slid(i)) far.strength = Math.max(far.strength, Math.abs(v - lines[k].strengths[i])); });
       });
+      if (lines) ends.forEach((e, k) => {
+        const p = lines[k];
+        if (Math.min(e.fade, p.fade) < 0.1) return;
+        const [x, y] = placeOn(e.road, p.from, rows), [u, v] = p.anchors;
+        far.leapt = Math.max(far.leapt, Math.hypot(e.anchors[0] - u, e.anchors[1] - v) - 2 * Math.hypot(x - u, y - v));
+      });
       lines = ends.map((e, k) => ({ ...e, strengths: strengths[k] }));
       const now = geo.roads.map(road => drawn(road, rows, true));
       if (roads) now.forEach((page, k) => { for (let i = 0; i < page.length; i += 4) far.road = Math.max(far.road, Math.hypot(page[i] - roads[k][i], page[i + 1] - roads[k][i + 1])); });
@@ -172,7 +242,7 @@ describe('at full motion', () => {
   });
   test('an earth end\'s mark never leaps, and stays by the world', () => {
     expect(far.mark).toBeGreaterThan(0.5);
-    expect(far.mark).toBeLessThan(SLIDE + 1);
+    expect(far.leapt).toBeLessThan(SLIDE + 0.01);
     // Its ring is 29 px out from the world's edge, and it was 170 px off it.
     expect(far.astray).toBeLessThan(6);
   });
@@ -187,6 +257,87 @@ describe('at full motion', () => {
     expect(far.road).toBeLessThan(ROUNDED);
     expect(far.kept).toBeLessThan(0.01);
   });
+});
+
+// Through the jump things go many times faster than that, for as long as it
+// lasts: what tells a fast thing from one that skips is that in frames a
+// quarter as long it goes a fraction as far.
+describe('through the jump', () => {
+  const [W, H] = HOME_WINDOWS[0], size = nameSize(1);
+  const jump = rate => {
+    const dt = FRAME / rate, frame = windowFrame(W, H, 1, WORLD * reach), endsAt = endsDepth(layersOf(geo, found), geo, frame, reach, WHEEL_REALMS), names = nameFrame(W, H, frame.view, REM, 1);
+    const far = { point: 0, mark: 0, name: 0, out: 0 };
+    for (let s = 0; s < 8; s++) {
+      const m = run(createMotion(reach), HOLD_S - FRAME), track = { marks: null, step: dt / 0.3 };
+      let was = null, n = 0;
+      for (let t = 0; t < WIND_S + 1; t += dt, n++) {
+        m.step(dt);
+        frame.bend = track.fine = m.live; track.most = 1.6 * frame.view.k * dt * m.surge;
+        const rows = m.rows(s * Math.PI / 4, EYE), ends = earthEnds(geo, rows, frame, reach, WHEEL_REALMS, endsAt, 3, track.marks ? track : null);
+        track.marks ??= marksAt(ends);
+        far.out += ends.reduce((a, e) => a + 1 - e.fade, 0) / ends.length * dt / (WIND_S + 1) / 8;
+        const now = new Map(setNames([...plenumNames(geo, found, rows, frame, reach, WHEEL_REALMS, 0), ...ends], names, size).map(n => [n.text, n]));
+        for (const [text, { kind, alpha, box, anchors: [x, y] }] of now) {
+          const p = was?.get(text);
+          if (!p || Math.min(alpha, p.alpha) < 0.1) continue;
+          const [u, v] = p.anchors, off = b => [(b.l + b.r) / 2, (b.t + b.b) / 2];
+          far[kind === 'end' ? 'mark' : 'point'] = Math.max(far[kind === 'end' ? 'mark' : 'point'], Math.hypot(x - u, y - v));
+          far.name = Math.max(far.name, Math.hypot(off(box)[0] - x - off(p.box)[0] + u, off(box)[1] - y - off(p.box)[1] + v));
+        }
+        was = now;
+      }
+    }
+    return far;
+  };
+  const whole = jump(1), fine = jump(4);
+  test('nothing skips, and every name keeps to its point', () => {
+    expect(whole.point).toBeGreaterThan(15);
+    for (const what of ['point', 'mark', 'name']) expect(fine[what]).toBeLessThan(whole[what] / 2);
+  });
+  // A mark that hopped along its road's points was taken for one that had
+  // leapt, and went out: the faster the display, the more of them.
+  test('the marks stay lit, however fast the display', () => {
+    for (const far of [whole, fine]) expect(far.out).toBeLessThan(0.01);
+  });
+});
+
+// Flattening closes crossings, and the one a mark has followed there isn't
+// always the first its road would be given.
+test('to the Wheel and back, every road comes back by the crossing it left by', () => {
+  const [W, H] = HOME_WINDOWS[0], open = windowFrame(W, H, 1, WORLD * reach), slide = 1.6 * open.view.k * FRAME, frames = Math.round(FLAT_STAGE_S / FRAME);
+  const m = run(createMotion(reach), 5), track = { marks: null, most: slide, step: FRAME / 0.3, fine: 1 };
+  const draw = flat => {
+    // The globe comes forward from where the Plenum has it, to fill the Wheel.
+    const s = flat * flat * (3 - 2 * flat), near = 1 + (1 / PLENUM_GLOBE - 1) * s, { view, rim } = open;
+    const frame = { view: { ...view, k: view.k * near }, rim: { x: rim.x / near, y: rim.y / near }, ball: (1 - s) * WORLD * reach, origin: open.origin + (1 - open.origin) * s, bend: 1 - s }, rows = m.rows(0, EYE, s);
+    const ends = earthEnds(geo, rows, frame, reach, WHEEL_REALMS, endsDepth(layersOf(geo, found), geo, frame, reach, WHEEL_REALMS), 3, track.marks ? track : null);
+    track.marks ??= marksAt(ends);
+    return ends.map(e => e.from);
+  };
+  let others = 0, astray = 0;
+  const apartOnPage = (a, b, i) => { const { inwardPaces: P } = geo.roads[i], pace = v => { const j = Math.min(Math.floor(v), P.length - 2); return P[j] + (P[j + 1] - P[j]) * (v - j); }; return Math.abs(pace(a) - pace(b)) / P.at(-1); };
+  for (let n = 0; n < 40; n++) {
+    for (let f = 0; f < 90; f++) { m.step(FRAME); draw(0); }
+    const marks = track.marks.map(mark => ({ ...mark })), still = track.marks.map(({ fade }) => fade === 1), left = draw(0), going = [];
+    for (const mark of track.marks) mark.lost = null;
+    for (let f = 1; f <= frames; f++) { draw(f / frames); going.push(track.marks.map(mark => mark.lost ?? mark.at)); }
+    // Flat, while the realms are filed out to the Wheel's ring and back.
+    for (let f = 0; f < 2 * (FLAT_STAGES - 1) * frames; f++) draw(1);
+    awaitCrossings(track.marks, left);
+    // And by no other on its way back: at each step it's where it was on its way there.
+    for (let f = frames; f > 0; f--) draw(f / frames).forEach((from, i) => { if (still[i]) astray = Math.max(astray, apartOnPage(from, going[f - 1][i], i)); });
+    // A mark has 0.3 s to go out and as long to come in.
+    for (let f = 0; f < 0.6 / FRAME; f++) draw(0);
+    draw(0).forEach((from, i) => { if (still[i]) expect(Math.abs(from - left[i])).toBeLessThan(0.1); });
+    // Those a road found afresh would have put elsewhere.
+    track.marks = null;
+    others += draw(0).some((from, i) => still[i] && Math.abs(from - left[i]) > 1);
+    track.marks = marks;
+  }
+  expect(others).toBeGreaterThan(0);
+  // A seventh of its way in at most, where a mark going out had stood still
+  // and its crossing run on; by another crossing, nine tenths.
+  expect(astray).toBeLessThan(0.2);
 });
 
 // The page's scale, across the world's edge.

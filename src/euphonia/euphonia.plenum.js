@@ -383,36 +383,48 @@ export function earthEnds(geo, rows, frame, reach, ring, endsAt, mark, track = n
 // crossing, the one it left (`left`): the road between the two comes or goes
 // as the mark comes in, so it never has an end with no mark by it. `track`
 // also says how far a mark may slide this frame (`most`), on the page; how
-// much it may fade (`step`); and how finely it stands between two points
-// (`fine`: 0 on the next of them, as at rest, 1 on the crossing itself).
+// much it may fade (`step`); and how far it has come to the crossing itself
+// (`fine`, 0 to 1) from where it stood at rest, on the next of the road's
+// points, `past` it. Flattening can close a mark's crossing: where that was is
+// kept (`lost`), and on the way back the mark waits there unseen (`home`,
+// where it was before the Wheel) till a crossing opens between the two.
 function follow({ inward: p, inwardPaces: paces }, track, k, endsAt, set, spot) {
   const count = p.length / 4, pace = v => { const i = Math.min(Math.floor(v), count - 2); return paces[i] + (paces[i + 1] - paces[i]) * (v - i); };
   const place = v => { const i = Math.min(Math.floor(v), count - 2); set(p, 4 * i); const [x, y] = spot; set(p, 4 * i + 4); return [x + (spot[0] - x) * (v - i), y + (spot[1] - y) * (v - i)]; };
   const near = (a, b) => Math.hypot(a[0] - b[0], a[1] - b[1]), m = track.marks[k];
+  const by = pace(m.home ?? m.at);
   let first = null, nearest = null;
   for (let i = 0, was = Infinity; i < count; i++) {
     const t = set(p, 4 * i);
     if (t >= endsAt && was < endsAt) {
-      const v = i - track.fine * (t - endsAt) / (t - was);
-      first ??= v;
-      if (nearest === null || Math.abs(pace(v) - pace(m.at)) < Math.abs(pace(nearest) - pace(m.at))) nearest = v;
+      const exact = i - (t - endsAt) / (t - was);
+      m.past ??= m.at - exact;
+      const v = Math.min(count - 1, exact + (1 - track.fine) * m.past);
+      first ??= exact;
+      if (nearest === null || Math.abs(pace(v) - by) < Math.abs(pace(nearest) - by)) nearest = v;
     }
     was = t;
   }
   // No faster than its road carries it, and a slide more.
   const here = place(m.at), carried = m.x === undefined ? 0 : near(here, [m.x, m.y]);
-  if (nearest !== null && near(place(nearest), here) <= track.most + carried) { m.at = nearest; m.fade = Math.min(1, m.fade + track.step); }
+  const opened = m.home !== null && nearest !== null && Math.abs(pace(nearest) - by) <= Math.abs(pace(m.at) - by);
+  if (opened || (nearest !== null && near(place(nearest), here) <= track.most + carried)) { m.at = nearest; m.home = null; m.fade = Math.min(1, m.fade + track.step); }
   else {
     m.fade = Math.max(0, m.fade - track.step);
-    if (m.fade === 0 && first !== null) { m.left ??= m.at; m.at = first; m.x = undefined; }
+    if (m.fade === 0 && first !== null && m.home === null) { m.lost ??= m.at; m.left ??= m.at; m.at = first; m.past = 0; m.x = undefined; }
   }
   if (m.fade === 1) m.left = null;
   const at = place(m.at);
   [m.x, m.y] = at; [spot[0], spot[1]] = at;
   return m;
 }
+// Back from the Wheel, each mark that lost its crossing on the way there waits
+// where it lost it. `homes`: where they all were before.
+export function awaitCrossings(marks, homes) {
+  marks.forEach((m, i) => { if (m.lost !== null) Object.assign(m, { at: m.lost, home: homes[i], left: null, fade: 0, x: undefined }); });
+}
 // Every mark where it stands, for `track` to begin from.
-export const marksAt = ends => ends.map(({ from }) => ({ at: from, left: null, fade: 1, x: undefined, y: undefined }));
+export const marksAt = ends => ends.map(({ from }) => ({ at: from, left: null, lost: null, home: null, past: null, fade: 1, x: undefined, y: undefined }));
 
 // ---- A road's corners ----
 // A road turns sharply on the page where its legs join at a realm, and where

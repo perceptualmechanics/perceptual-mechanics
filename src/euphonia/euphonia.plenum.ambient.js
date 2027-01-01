@@ -28,7 +28,7 @@
 // motion it holds one still frame, turned as the Wheel is; paused with the
 // bar's button it stops where it is; and then the flattening is a step, not
 // a turn.
-import { plenumGeometry, reachOf, layersOf, see, toPage, plenumNames, earthEnds, marksAt, roundCorners, endsDepth, setNames, nameFrame, ringNames, ringPlaces, setRings, withGlobe, against, crossing, depthOf, WORLD, END_MARK, BESIDE, BEFORE, HIDDEN, FLAT_STAGES, FLAT_STAGE_S, LAYER_COLOUR, NAME_GAP } from './euphonia.plenum.js';
+import { plenumGeometry, reachOf, layersOf, see, toPage, plenumNames, earthEnds, marksAt, awaitCrossings, roundCorners, endsDepth, setNames, nameFrame, ringNames, ringPlaces, setRings, withGlobe, against, crossing, depthOf, WORLD, END_MARK, BESIDE, BEFORE, HIDDEN, FLAT_STAGES, FLAT_STAGE_S, LAYER_COLOUR, NAME_GAP } from './euphonia.plenum.js';
 import { WHEEL_REALMS, WHEEL_REALM_REM, WHEEL_SMALL_REM, WHEEL_TYPE_ALPHA, WHEEL_ROAD_ALPHA, NAME_LINE } from './euphonia.draw.js';
 import { BREATH_DEPTH, sprite, rgb, mix } from './euphonia.ambient.js';
 import { MERIDIAN } from './euphonia.mount.js';
@@ -68,7 +68,8 @@ const nearGlow = n => 0.6 + 0.8 * Math.max(0, n + 0.5);
 // CSS px, far and near.
 const LIGHTS = 2, LIGHT_S = 22, LIGHT_APART = 0.17, LIGHT_FADE = 0.06, LIGHT_PX = [5, 12];
 // An earth end's mark goes along its road no faster than this, in the globe's
-// radii a second over the road's own pace; past that it goes out and comes in
+// radii a second over the road's own pace (and as many times that as the
+// motion is running at, in its jump); past that it goes out and comes in
 // at another crossing, over MARK_S each way. Held still, a turn of the globe
 // counts as STILL_S.
 const MARK_SLIDE = 1.6, MARK_S = 0.3, STILL_S = 1 / 60;
@@ -270,11 +271,17 @@ export function createPlenum(canvas, fore, under, { wheel, found, colors, top, o
   // The runs of points path() lays out for each canvas, drawn by stroke().
   const runs = [newRuns(), newRuns()];
 
-  // Everything that depends on the window: the frame, the realms' lights.
-  function setFrame(next) {
-    frame = next;
-    setTypes(); scaleTaken(); halos.clear();
-    const { dpr, rem } = frame, glow = GLOW_REM * rem * dpr;
+  // What is made once for a window's size, its type and its theme: the types
+  // and names' sizes, their halos, the realms' lights, the window's edges.
+  // Flattening sets a new frame every frame, and made anew each time these
+  // took Safari to 55 ms.
+  let fitted = '';
+  function fit() {
+    const { dpr, rem, font, typeSet, theme } = frame, key = [canvas.width, canvas.height, dpr, rem, font, typeSet, theme].join('|');
+    if (key === fitted) return;
+    fitted = key;
+    setTypes(); halos.clear();
+    const glow = GLOW_REM * rem * dpr;
     lights = geo.realms.map(r => {
       const height = Math.sin(r.at * RAD), color = height < 0 ? mix(colors['wheel-low'], colors.paper, 1 + height) : mix(colors.paper, colors.sun, height);
       return { color: `rgb(${color.join(',')})`, light: sprite(glow, color) };
@@ -289,6 +296,10 @@ export function createPlenum(canvas, fore, under, { wheel, found, colors, top, o
       return [fill, ...at];
     };
     edges = [strip(0, 0, deep, 0, 0, 0, deep, h), strip(w, 0, w - deep, 0, w - deep, 0, deep, h), strip(0, 0, 0, deep, 0, 0, w, deep), strip(0, h, 0, h - deep, 0, h - deep, w, deep)];
+  }
+  function setFrame(next) {
+    frame = next;
+    fit(); scaleTaken();
     // The canvases keep their drawing when the frame's size holds (the map
     // resizes them only when it changes): cleared here, as a resize did, so
     // nothing of the old frame stays, drawn or not again (draw() skips a
@@ -298,7 +309,8 @@ export function createPlenum(canvas, fore, under, { wheel, found, colors, top, o
     if (foreInk) { rctx.clearRect(0, 0, fore.width, fore.height); foreInk = false; }
     for (const s of surface) s?.clear();
     ringKey = '';
-    draw(clock.elapsed);
+    // Drawn by setGlobe, which the map calls next, once it knows the globe.
+    owed = true;
   }
   // The globe as it is drawn: centre and radius in device pixels, the
   // meridian and latitude it faces, and the theme's home meridian and eye,
@@ -309,7 +321,7 @@ export function createPlenum(canvas, fore, under, { wheel, found, colors, top, o
   function setGlobe(v) {
     const moved = !globe || ['cx', 'cy', 'k', 'lon0', 'lat0', 'homeLon', 'homeLat', 'whole'].some(key => v[key] !== globe[key]);
     if (moved) globe = v;
-    if (moved || owed) { owed = false; draw(clock.elapsed); }
+    if (moved || owed) draw(clock.elapsed);
   }
 
   // The surface in the 2D canvas, where WebGL2 isn't there to draw it. A
@@ -340,6 +352,7 @@ export function createPlenum(canvas, fore, under, { wheel, found, colors, top, o
   }
 
   function draw(t, still = !moving()) {
+    owed = false;
     // Nothing drawn here shows once it's the Wheel (every canvas takes
     // visible() as its opacity), and it's drawn again on the way back.
     if (!frame || !visible()) return;
@@ -474,6 +487,10 @@ export function createPlenum(canvas, fore, under, { wheel, found, colors, top, o
       }
       ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.textBaseline = 'middle'; ctx.textAlign = 'left';
     }
+    // The halos wanted once it moves are made while it holds, one a frame: all
+    // at once, as it began to move, they took Safari 50 ms.
+    const unmade = still || paged.bend > 0 ? null : set.find(n => !halos.has(n.text));
+    if (unmade) halo(unmade.text, unmade.kind, unmade.box.r - unmade.box.l, unmade.box.b - unmade.box.t);
     for (const n of set) {
       if (n.alpha === 0) continue;
       const { l, t: top, r, b, ax, ay } = n.box, w = r - l, h = b - top, y = (top + b) / 2;
@@ -619,10 +636,13 @@ export function createPlenum(canvas, fore, under, { wheel, found, colors, top, o
       flat = target > flat ? Math.min(target, flat + dt / FLAT_STAGE_S) : Math.max(target, flat - dt / FLAT_STAGE_S);
       flattened();
     }
-    // It moves only while the Plenum is whole (it comes home as it
-    // flattens), and from rest again once it is the Wheel.
-    if (flat === 0) { motion.step(dt, reading()); pace(dt); watch(dt); }
-    else if (flat >= 1) motion.rest();
+    // It moves only while the Plenum is whole: it comes home as it flattens,
+    // and goes back the same way to where it was.
+    if (flat === 0) {
+      motion.step(dt, reading()); pace(dt); watch(dt);
+      for (const m of track.marks ?? []) m.lost = m.home = null;
+    }
+    else if (flat >= 1) putAway();
     // A frame the map is still to draw (a turn of the globe, a zoom) is left
     // to it: it sets the globe after this callback, and drawing here as well
     // would draw the Plenum twice, the first time where the globe was.
@@ -630,10 +650,13 @@ export function createPlenum(canvas, fore, under, { wheel, found, colors, top, o
     else draw(clock.elapsed, false);
     if (!go()) stop();
   }
+  // Where each mark was when the Plenum was last put away.
+  let crossings = null;
+  function putAway() { motion.away(); track.fine = motion.live; }
   // How far the marks may go in `dt` seconds.
   function pace(dt) {
     const { k } = paged.view;
-    Object.assign(track, { most: MARK_SLIDE * k * dt, step: dt / MARK_S, fine: motion.live });
+    Object.assign(track, { most: MARK_SLIDE * k * dt * motion.surge, step: dt / MARK_S, fine: motion.live });
   }
   // The mesh's every other line, let go where the frames come slowly. Where
   // they come no faster for it, it wasn't the lines (a phone saving its
@@ -657,11 +680,11 @@ export function createPlenum(canvas, fore, under, { wheel, found, colors, top, o
   const go = () => seen && frame && !document.hidden && canvas.clientWidth > 0 && (!settled() || (moving() && visible() > 0));
   const stop = () => { if (running) { cancelAnimationFrame(running); running = 0; } };
   function sync() {
-    if (!moving() && !settled()) { flat = target; flattened(); }
-    // Held still by the reader's settings, or never yet moved, or the Wheel
-    // again, it stands at home; paused, where it is, and a mark sliding then
-    // stops with it, to go on a frame's worth each time the globe is turned.
-    if (lessMotion.matches || (!moving() && (motion.atRest || flat >= 1))) motion.rest(true);
+    if (!moving() && !settled()) { flat = target; if (flat >= 1) putAway(); flattened(); }
+    // Held still by the reader's settings, or never yet moved, it stands at
+    // home; paused, where it is, and a mark sliding then stops with it, to go
+    // on a frame's worth each time the globe is turned.
+    if (lessMotion.matches || (!moving() && motion.atRest)) motion.rest(true);
     if (!moving() && paged) pace(STILL_S);
     if (go() && !running) { clock.resync(); running = requestAnimationFrame(tick); }
     if (!go()) { stop(); if (visible() > 0) draw(clock.elapsed); }
@@ -729,8 +752,12 @@ export function createPlenum(canvas, fore, under, { wheel, found, colors, top, o
     },
     // Toward the Plenum (0) or the Wheel (FLAT_STAGES).
     show: (plenum, { instant = false } = {}) => {
+      // Flattening can close the crossing a mark is at. It comes back by that
+      // one: by another, its road can run clean across the globe.
+      if (!plenum && flat === 0) crossings = track.marks?.map(m => m.at);
+      else if (plenum && flat > 0 && crossings && track.marks) awaitCrossings(track.marks, crossings);
       target = plenum ? 0 : FLAT_STAGES;
-      if (instant) { flat = target; motion.rest(!moving()); flattened(); }
+      if (instant) { flat = target; putAway(); flattened(); }
       sync();
     },
     get flat() { return flat; },

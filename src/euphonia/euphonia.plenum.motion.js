@@ -8,20 +8,27 @@
 // numbers, from Chat's mock-up (31 December).
 //
 // It opens at rest, in the home view the build keeps clear (homeClashes,
-// scripts/euphonia-plenum.mjs), holds there, and eases in, and with it
-// perspective in the third dimension and, more gently, the fourth. What's
-// nearer is brighter and heavier too, and the fourth dimension is colour:
-// `look`, 0 to 1, which a Plenum held still has from the start, every point
-// where the home view has it (moved by perspective, Elysium's name was lost
-// on a phone).
+// scripts/euphonia-plenum.mjs), holds there, and jumps: it gathers as
+// something nearing the speed of light does, goes all at once, and runs fast
+// for a moment before it settles (Scott picked it from Chat's second mock-up,
+// 1 January). That's once: put away for the Wheel and brought back, it is
+// already moving. With the jump comes perspective in the third dimension and,
+// more gently, the fourth. What's nearer is brighter and heavier too, and the
+// fourth dimension is colour: `look`, 0 to 1, which a Plenum held still has
+// from the start, every point where the home view has it (moved by
+// perspective, Elysium's name was lost on a phone).
 //
 // Pure, so the tests can run it for an hour in a moment.
 import { plenumRows, HIDDEN_ACROSS, HIDDEN_UP, UP, DEPTH } from './euphonia.plenum.js';
 import { BREATHE_FREQ } from '../utils/sceneKit.js';
 
 const RAD = Math.PI / 180;
-// Seconds held at rest, and then to come to full motion.
-export const HOLD_S = 2, EASE_S = 4.5;
+// Seconds held at rest, and then to come to full motion: along the energy of
+// a thing whose speed goes evenly up to NEAR_LIGHT of light's, less what it
+// has at rest. Its pace comes up with that, and SURGE over it, which dies away
+// again by e every SURGE_S.
+export const HOLD_S = 2, WIND_S = 2.2, SURGE = 3.2, SURGE_S = 0.9;
+const NEAR_LIGHT = 0.96, energy = u => 1 / Math.sqrt(1 - u * u) - 1;
 // While the reader is on a name, or reading in the panel, everything runs at
 // SLOW of its pace, coming to it and from it in about PACE_S.
 export const SLOW = 0.25, PACE_S = 0.4;
@@ -34,7 +41,7 @@ const LEAN = 24 * RAD, LEAN_ROUND = 0.23, ROCK_ACROSS = 0.096, ROCK_UP = 0.078;
 // the reach nearer stands 1 / (1 - THIRD) as far out.
 const THIRD = 0.33, FOURTH = 0.18;
 
-const smooth = t => t * t * (3 - 2 * t), clamp01 = t => Math.max(0, Math.min(1, t));
+const clamp01 = t => Math.max(0, Math.min(1, t));
 // The whole turns nearest an angle: home from it the short way.
 const wholeTurns = a => 2 * Math.PI * Math.round(a / (2 * Math.PI));
 // Turns rows i and j of `m` into each other by `a`.
@@ -45,22 +52,33 @@ function turn(m, i, j, a) {
 
 // `reach` is the geometry's (reachOf): nearness is measured against it.
 export function createMotion(reach) {
-  let held = 0, clock = 0, spun = 0, fold = 0, live = 0, look = 0, pace = 1, homes = null;
+  let held = 0, clock = 0, spun = 0, fold = 0, live = 0, look = 0, pace = 1, surge = 1, homes = null;
   return {
     // On by `dt` seconds.
     step(dt, slow = false) {
       held += dt;
       pace += ((slow ? SLOW : 1) - pace) * (1 - Math.exp(-dt / PACE_S));
-      live = smooth(clamp01((held - HOLD_S) / EASE_S)); look = Math.max(look, live);
-      const on = dt * pace * live;
+      const t = held - HOLD_S;
+      live = energy(NEAR_LIGHT * clamp01(t / WIND_S)) / energy(NEAR_LIGHT); look = Math.max(look, live);
+      surge = 1 + SURGE * (t < WIND_S ? live * live : Math.exp((WIND_S - t) / SURGE_S));
+      const on = dt * pace * live * surge;
       clock += on; spun += BREATHE_FREQ * on; fold += FOLD * on;
     },
     // Back to rest, as it opens; `still` if it's to stand there.
-    rest(still = false) { held = clock = spun = fold = live = 0; pace = 1; homes = null; look = still ? 1 : 0; },
+    rest(still = false) { held = clock = spun = fold = live = 0; pace = surge = 1; homes = null; look = still ? 1 : 0; },
+    // Out of sight, flattened into the Wheel. Once it has been seen to move it
+    // comes back as it was, in full motion, its clock taking up again in
+    // about PACE_S; till then it's at rest, to open as it does.
+    away() {
+      if (held === 0) { this.rest(); return; }
+      held = Infinity; live = look = surge = 1; pace = 0; homes = null;
+    },
     // Whether it has never moved from rest.
     get atRest() { return held === 0; },
     get look() { return look; },
     get live() { return live; },
+    // How many times its settled pace it runs at, in the jump.
+    get surge() { return surge; },
     get seconds() { return clock; },
     // The projection (plenumRows) as it stands, with the globe's own turn
     // `spin` and the eye, flattened into the Wheel by `s` (0 to 1): every

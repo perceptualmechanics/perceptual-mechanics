@@ -785,7 +785,7 @@ export async function initMap(stage) {
       // its rise. The Plenum clears what it draws again (setFrame).
       for (const c of [plenumCanvas, foreCanvas]) if (c.width !== v.width || c.height !== v.height) { c.width = v.width; c.height = v.height; }
       const [ax, ay] = anchor(), f = fit();
-      plenum.setFrame({ view: { cx: ax * scale, cy: ay * scale, k: f * scale }, rim: g.rim, dpr: scale, rem: g.rem, foot: g.foot, font, smallCaps: currentTheme().smallCaps });
+      plenum.setFrame({ view: { cx: ax * scale, cy: ay * scale, k: f * scale }, rim: g.rim, dpr: scale, rem: g.rem, foot: g.foot, font, typeSet: g.typeSet, theme: currentTheme().id, smallCaps: currentTheme().smallCaps });
       g.plenumKey = `${framing}|${scale}`;
     }
     if (framing !== g.wheelKey && g.step === 1) {

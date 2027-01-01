@@ -6,7 +6,7 @@
 import { describe, test, expect, beforeAll, afterAll, onTestFinished } from 'vitest';
 import { open, PHONE, DESKTOP } from './page.js';
 import { FLAT_STAGES, FLAT_STAGE_S } from '../../src/euphonia/euphonia.plenum.js';
-import { HOLD_S, EASE_S, PACE_S } from '../../src/euphonia/euphonia.plenum.motion.js';
+import { HOLD_S, WIND_S, SURGE_S, PACE_S } from '../../src/euphonia/euphonia.plenum.motion.js';
 
 // The surface has canvases of its own, drawn by WebGL, which a browser clears
 // once it has shown them: kept, so they can be read. And any canvas's
@@ -162,18 +162,24 @@ test.each([['as it opens', 'no-preference'], ['held still', 'reduce']])('the sur
   expect(errors).toEqual([]);
 });
 
-// In motion: it holds its opening, moves, slows while the reader has a panel
-// open, and stops where it is under Pause. Told by where each name is lettered,
-// frame by frame: some two hundred frames, which a machine without a GPU can
-// take a second each over, so its time allows for them as the flattening's does.
-test('the Plenum moves, slows while a panel is open, and stops where it is when paused', { timeout: 300_000 }, async () => {
+// In motion: it holds its opening, jumps and moves on, slows while the reader
+// has a panel open, goes straight on after the Wheel, and stops where it is
+// under Pause. Told by where each name is lettered, frame by frame: some three
+// hundred frames, which a machine without a GPU can take a second each over, so
+// its time allows for them as the flattening's does.
+test('the Plenum moves, slows while a panel is open, and stops where it is when paused', { timeout: 420_000 }, async () => {
   const { page, errors, close } = await open('/euphonia/?theme=letters', DESKTOP, {
     storage: { 'pm-euphonia-seer': JSON.stringify({ from: 'reading', revelator: true }) },
     before: `(${readable})(); (${() => {
       const own = CanvasRenderingContext2D.prototype.fillText, clear = CanvasRenderingContext2D.prototype.clearRect;
-      // Each drawing of the Plenum's names, as { name: [x, y] }.
+      // Each drawing of the Plenum's names, as { name: [x, y] }. One cleared
+      // again before anything is lettered is the same drawing.
       window.drawings = [];
-      CanvasRenderingContext2D.prototype.clearRect = function (...at) { if (this.canvas.classList.contains('map-plenum')) { window.opened ??= performance.now(); window.drawings.push({}); } return clear.call(this, ...at); };
+      CanvasRenderingContext2D.prototype.clearRect = function (...at) { if (this.canvas.classList.contains('map-plenum')) { window.opened ??= performance.now(); if (!window.drawings.length || Object.keys(window.drawings.at(-1)).length) window.drawings.push({}); } return clear.call(this, ...at); };
+      // The names' halos, each lettered once on a canvas of its own.
+      const outline = CanvasRenderingContext2D.prototype.strokeText;
+      window.halos = 0;
+      CanvasRenderingContext2D.prototype.strokeText = function (...at) { if (!this.canvas.isConnected) window.halos++; return outline.apply(this, at); };
       CanvasRenderingContext2D.prototype.fillText = function (text, x, y) { if (window.drawings.length && text.length > 1 && /map-(plenum|ambient|layer)/.test(this.canvas.className)) window.drawings.at(-1)[text] = [x, y]; return own.call(this, text, x, y); };
     }})();`,
   });
@@ -212,7 +218,8 @@ test('the Plenum moves, slows while a panel is open, and stops where it is when 
     const [a, b] = window.drawings.slice(n >> 1, n).filter(d => Object.keys(d).length).filter((d, i, all) => i === 0 || i === all.length - 1);
     return Math.max(...Object.keys(a).filter(k => b[k]).map(k => Math.hypot(b[k][0] - a[k][0], b[k][1] - a[k][1])));
   }, HOLD_S / 0.05 - 1);
-  await passed(HOLD_S + EASE_S, true);
+  // Jumped, and as good as settled.
+  await passed(HOLD_S + WIND_S + 4 * SURGE_S, true);
   const free = await pace(10), moving = await surface();
   // Brighter than it opened, and gone by the window's edges.
   expect(moving.all).toBeGreaterThan(1.3 * opening.all);
@@ -226,8 +233,23 @@ test('the Plenum moves, slows while a panel is open, and stops where it is when 
   expect(slowed / free).toBeLessThan(0.5);
   expect(slowed).toBeGreaterThan(0);
 
+  // To the Wheel and back, it goes straight on: no hold again, nor a jump.
   await page.click('.map-panel-close');
-  await pace(10);
+  const shown = plenum => page.waitForFunction(want => document.querySelector('canvas.map-plenum').style.opacity === want, { timeout: 0 }, plenum ? '1' : '0');
+  const halos = await page.evaluate(() => window.halos);
+  await page.$eval('.map-line button', b => b.click());
+  await shown(false);
+  await page.$eval('.map-line button', b => b.click());
+  await shown(true);
+  await passed((FLAT_STAGES - 1) * FLAT_STAGE_S + 2 * PACE_S);
+  const back = await pace(10);
+  expect(back / free).toBeGreaterThan(0.5);
+  expect(back / free).toBeLessThan(2);
+  // Made once, and not again for each step of the way: that took Safari from
+  // 17 ms a frame to 55.
+  expect(halos).toBeGreaterThan(20);
+  expect(await page.evaluate(() => window.halos)).toBeLessThan(halos + 5);
+
   await page.evaluate(() => [...document.querySelectorAll('button')].find(b => /^Pause motion$/i.test(b.textContent.trim())).click());
   const at = await page.evaluate(() => new Promise(r => requestAnimationFrame(() => requestAnimationFrame(() => r(window.drawings.length)))));
   await new Promise(r => setTimeout(r, 500));
