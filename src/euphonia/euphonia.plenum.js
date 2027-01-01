@@ -117,7 +117,7 @@ export function plenumGeometry(wheel, found) {
     for (let i = 0; i <= MESH; i++) for (let j = 0; j <= MESH; j++) out.set(rel(S)(flat(S.point(k1, k2, (Math.PI / 2) * i / MESH, -MESH_B + 2 * MESH_B * j / MESH))), (i * (MESH + 1) + j) * 4);
     patches.push(out);
   }
-  const axis = pack(S, along(S, 0, Math.PI / 2));
+  const axis = pack(S, along(S, 0, Math.PI / 2, AXIS_DRAWN));
   // The axis ends at branch points, z2 = 0 and then z1 = 0, where the real
   // cores of the patches beside it in the table begin: (0, ±1) at one end,
   // (±1, 0) at the other.
@@ -131,7 +131,7 @@ export function plenumGeometry(wheel, found) {
 // another.
 const rel = S => { const M0 = flat(S.middle(MIDDLE)); return f => f.map((x, i) => x - M0[i]); };
 export const pack = (S, list) => { const from = rel(S), out = new Float32Array(list.length * 4); list.forEach((f, i) => out.set(from(f), i * 4)); return out; };
-const along = (S, from, to) => Array.from({ length: AXIS_STEPS + 1 }, (_, i) => flat(S.middle(from + (to - from) * i / AXIS_STEPS)));
+const along = (S, from, to, steps = AXIS_STEPS) => Array.from({ length: steps + 1 }, (_, i) => flat(S.middle(from + (to - from) * i / steps)));
 // Lifts a road the build found: its course, and its way in from the world, by
 // a leg of the course or by a spur from its own point of the Middle World.
 export function roadLifter(wheel, found) {
@@ -153,7 +153,9 @@ export function roadLifter(wheel, found) {
     let inward;
     if (spur) inward = S.lift(S.middle(spur.from), S.realm(at.get(road.inner)), spur.c, spur.swap, ROAD_STEP).pts;
     else inward = [...along(S, MIDDLE, road.crosses), ...(reversed ? legs[leg].pts.toReversed() : legs[leg].pts).slice(1)];
-    return { ...road, pts: pack(S, pts), paces: pacesOf(pts), inward: pack(S, inward), inwardPaces: pacesOf(inward), spur: Boolean(spur), misses: legs.map(l => l.miss), middle: middleOf(even, spans) };
+    // Where each place on its course stands among its points.
+    const places = legs.reduce((at, leg) => [...at, at.at(-1) + leg.pts.length - 1], [0]);
+    return { ...road, places, pts: pack(S, pts), paces: pacesOf(pts), inward: pack(S, inward), inwardPaces: pacesOf(inward), spur: Boolean(spur), misses: legs.map(l => l.miss), middle: middleOf(even, spans) };
   };
 }
 // How far along a path each of its points is.
@@ -171,7 +173,8 @@ const middleOf = (even, spans) => {
 // The mesh drawn of each patch, and how far its imaginary part runs: the
 // surface runs out to infinity, so the drawing is fitted to what is named and
 // the mesh runs on past the window. Steps down the axis.
-const MESH = 16, MESH_B = 1, AXIS_STEPS = 32;
+// The axis is drawn in finer steps, to curve where it crosses the limb.
+const MESH = 16, MESH_B = 1, AXIS_STEPS = 32, AXIS_DRAWN = 4 * AXIS_STEPS;
 
 // In the Plenum the world steps back, as the glass draws back from it, to
 // this share of the size it has on the Wheel, so the Plenum has room about
@@ -278,17 +281,32 @@ export const depthOf = (r, ball, reach, ring) => ring * (r - ball) / (reach - ba
 // has no size, from the globe's limb (origin 1). Over the disc, as the ball
 // is seen, at depth 0. The two meet at the world's edge. Writes page x, y and
 // depth t into `out`.
+//
+// The page's scale changes at the limb, all at once: on a wide window to a
+// third, up and down, so a line crossing it was bent at a point.
+// In motion (`frame.bend`, 0 to 1) the one scale eases into the other over
+// LIMB of the ball either side, and the line curves there instead. The limb
+// itself stays where it is.
+export const LIMB = 0.5;
+export const RISING = 2.5;
+// How far out a point at radius r lies along one of the page's axes, in
+// globe radii: `rim` is the frame's on that axis.
+function outAlong(r, rim, { ball = 0, origin, bend = 0 }, reach, ring) {
+  const beyond = (rim - origin) * ring / (reach - ball), out = r < ball ? origin * r / ball : origin + beyond * (r - ball);
+  const u = (r - ball) / (LIMB * ball);
+  if (bend === 0 || ball === 0 || u <= -1 || u >= 1) return out;
+  // A cubic either side from that side's scale to the two's mean at the limb,
+  // held to RISING
+  // of the slower, short of the 3 past which a cubic turns back.
+  const within = origin / ball, limb = Math.min((within + beyond) / 2, RISING * Math.min(within, beyond));
+  return out + bend * LIMB * ball * (limb - (u < 0 ? within : beyond)) * u * (1 - Math.abs(u)) ** 2;
+}
 export function toPage(x, y, frame, reach, ring, out, at = 0) {
   // A square root, not Math.hypot: this runs for every point each frame.
-  const { cx, cy, k } = frame.view, ball = frame.ball ?? 0, r = Math.sqrt(x * x + y * y);
-  if (r < ball) {
-    out[at] = cx + k * frame.origin * x / ball; out[at + 1] = cy - k * frame.origin * y / ball; out[at + 2] = 0;
-    return;
-  }
-  const t = depthOf(r, ball, reach, ring), ux = r > 1e-12 ? x / r : 0, uy = r > 1e-12 ? y / r : 0;
-  out[at] = cx + ux * k * (frame.origin + (frame.rim.x - frame.origin) * t);
-  out[at + 1] = cy - uy * k * (frame.origin + (frame.rim.y - frame.origin) * t);
-  out[at + 2] = t;
+  const { cx, cy, k } = frame.view, r = Math.sqrt(x * x + y * y), ux = r > 1e-12 ? x / r : 0, uy = r > 1e-12 ? y / r : 0;
+  out[at] = cx + ux * k * outAlong(r, frame.rim.x, frame, reach, ring);
+  out[at + 1] = cy - uy * k * outAlong(r, frame.rim.y, frame, reach, ring);
+  out[at + 2] = r < (frame.ball ?? 0) ? 0 : depthOf(r, frame.ball ?? 0, reach, ring);
 }
 // Where a point (seen x, y and toward the reader z) stands against a world
 // of radius `ball`: beside it, before it, or behind or within it, where the
@@ -344,48 +362,132 @@ export function earthEnds(geo, rows, frame, reach, ring, endsAt, mark, track = n
   const set = (p, i) => { see(rows, p, i, eyed); toPage(eyed[0], eyed[1], frame, reach, ring, spot); return spot[2]; };
   return geo.roads.map((r, k) => {
     const p = r.inward, last = p.length - 4;
-    let i = -4;
-    if (!track?.at) { do i += 4; while (set(p, i) < endsAt && i < last); }
-    else {
-      const at = follow(r, track, k, endsAt, set, spot), on = Math.min(Math.floor(at), last / 4 - 1), part = at - on;
-      set(p, 4 * on);
-      const [x, y] = spot;
-      set(p, 4 * on + 4); spot[0] = x + (spot[0] - x) * part; spot[1] = y + (spot[1] - y) * part;
-      i = 4 * Math.ceil(at);
-    }
-    const where = track?.at && Math.hypot(eyed[0], eyed[1]) < frame.ball ? against(eyed[0], eyed[1], eyed[2], frame.ball) : BEFORE;
-    return { text: r.earthEnd, kind: 'end', road: r, from: i / 4, mark, aside: r.aside, where, near: eyed[2], anchors: where === HIDDEN ? Float64Array.of(NaN, NaN) : Float64Array.of(spot[0], spot[1]) };
+    let from = 0, fade = 1;
+    if (track) ({ from, fade } = follow(r, track, k, endsAt, set, spot));
+    else { let i = -4; do i += 4; while (set(p, i) < endsAt && i < last); from = i / 4; }
+    // Going out, a mark can be carried in over the world or behind it.
+    const where = fade === 0 ? HIDDEN : Math.hypot(eyed[0], eyed[1]) < (frame.ball ?? 0) ? against(eyed[0], eyed[1], eyed[2], frame.ball) : BEFORE;
+    return { text: r.earthEnd, kind: 'end', road: r, from, fade, mark, aside: r.aside, where, near: eyed[2], anchors: where === HIDDEN ? Float64Array.of(NaN, NaN) : Float64Array.of(spot[0], spot[1]) };
   });
 }
-// In motion a road can come to cross the layer in more places than one, and
-// the first of them can come or go in a moment. So its mark keeps to the
-// crossing it's at, and where that's gone slides along the road to the
-// nearest. `track`: where each mark is (`at`, a point of its way in and a
-// share of the way to the next; null to start from the first), how far one may slide this frame (`most`, on the page),
-// and how finely it stands between two points (`fine`: 0 on the next of them,
-// as at rest, 1 on the crossing itself).
+// In motion a road can come to cross the layer in more places than one, and a
+// crossing can come or go in a moment. So its mark keeps to the crossing it's
+// at, and where that's gone, or runs off along the road faster than a mark
+// should, it goes out there and comes in again at the first there then is,
+// always by the world. `track.marks`: for each road, where its mark is (`at`,
+// a point of its way in and a share of the way to the next), how strong
+// (`fade`), its place on the page (x, y), and how far in toward the world the
+// road is drawn (`from`), which follows the mark along it. `track` also says
+// how far a mark may slide this frame (`most`) and the road's end run
+// (`run`), on the page; how much a mark may fade (`step`); and how finely it
+// stands between two points (`fine`: 0 on the next of them, as at rest, 1 on
+// the crossing itself).
 function follow({ inward: p, inwardPaces: paces }, track, k, endsAt, set, spot) {
-  const from = track.at[k], count = p.length / 4, pace = v => { const i = Math.min(Math.floor(v), count - 2); return paces[i] + (paces[i + 1] - paces[i]) * (v - i); };
-  let to = count - 1, least = Infinity;
+  const count = p.length / 4, pace = v => { const i = Math.min(Math.floor(v), count - 2); return paces[i] + (paces[i + 1] - paces[i]) * (v - i); };
+  const place = v => { const i = Math.min(Math.floor(v), count - 2); set(p, 4 * i); const [x, y] = spot; set(p, 4 * i + 4); return [x + (spot[0] - x) * (v - i), y + (spot[1] - y) * (v - i)]; };
+  const near = (a, b) => Math.hypot(a[0] - b[0], a[1] - b[1]), m = track.marks[k];
+  let first = null, nearest = null;
   for (let i = 0, was = Infinity; i < count; i++) {
     const t = set(p, 4 * i);
     if (t >= endsAt && was < endsAt) {
-      const v = i - track.fine * (t - endsAt) / (t - was), far = Math.abs(pace(v) - pace(from));
-      if (far < least) { least = far; to = v; }
+      const v = i - track.fine * (t - endsAt) / (t - was);
+      first ??= v;
+      if (nearest === null || Math.abs(pace(v) - pace(m.at)) < Math.abs(pace(nearest) - pace(m.at))) nearest = v;
     }
     was = t;
   }
-  // Along the road toward it, point by point, as far as the page allows.
-  const way = Math.sign(to - from);
-  let at = from, left = track.most;
-  const place = v => { const i = Math.min(Math.floor(v), count - 2); set(p, 4 * i); const [x, y] = spot; set(p, 4 * i + 4); return [x + (spot[0] - x) * (v - i), y + (spot[1] - y) * (v - i)]; };
-  for (let here = place(at); at !== to && left > 0;) {
-    const step = way > 0 ? Math.min(to, Math.floor(at) + 1) : Math.max(to, Math.ceil(at) - 1), there = place(step), far = Math.hypot(there[0] - here[0], there[1] - here[1]);
-    at = far > left ? at + (step - at) * left / far : step;
-    left -= far; here = there;
+  // No faster than its road carries it, and a slide more.
+  const here = place(m.at), carried = m.x === undefined ? 0 : near(here, [m.x, m.y]);
+  if (nearest !== null && near(place(nearest), here) <= track.most + carried) { m.at = nearest; m.fade = Math.min(1, m.fade + track.step); }
+  else {
+    m.fade = Math.max(0, m.fade - track.step);
+    if (m.fade === 0 && first !== null) { m.at = first; m.x = undefined; }
   }
-  return (track.at[k] = at);
+  // The road's end goes to it along the road, point by point.
+  const way = Math.sign(m.at - m.from);
+  let left = track.run + carried;
+  for (let end = place(m.from); m.from !== m.at && left > 0;) {
+    const step = way > 0 ? Math.min(m.at, Math.floor(m.from) + 1) : Math.max(m.at, Math.ceil(m.from) - 1), there = place(step), far = near(there, end);
+    m.from = far > left ? m.from + (step - m.from) * left / far : step;
+    left -= far; end = there;
+  }
+  const at = place(m.at);
+  [m.x, m.y] = at; [spot[0], spot[1]] = at;
+  return m;
 }
+// Every mark where it stands, for `track` to begin from.
+export const marksAt = ends => ends.map(({ from }) => ({ at: from, from, fade: 1, x: undefined, y: undefined }));
+
+// ---- A road's corners ----
+// A road turns sharply on the page where its legs join at a realm, and where
+// it comes at the reader and away. So in motion each of its points is drawn
+// at the mean of the road about it, as far as `over` along the page either
+// way, each point there weighed (1 - u²)² by how far off it is, which makes a
+// corner a curve. How round depends on how narrow the corner is: one whose
+// sides stand `a` either side of its middle comes out with a tip 8/15 over
+// sin²a / cos a in radius, so for a tip of `tight`, `over` is that turned
+// about, at most OVER_MOST of it: narrower still, the sides lie on each other
+// and show no corner. Nowhere is it less than OVER_LEAST of it. The road's
+// places on its course and its ends are then set back where they were, and the
+// road beside them with them.
+//
+// `sight` is its `n` points as seen (x, y and toward the reader, packed), from
+// point `from`, `page` where they lie on the page, four numbers a point, and
+// `places` which of them stay; written back into `sight`.
+const OVER_LEAST = 2.5, OVER_MOST = 25;
+let means = new Float64Array(0), paced = new Float64Array(0), over = new Float64Array(0);
+export function roundCorners(sight, page, from, n, places, tight) {
+  if (paced.length < n) { means = new Float64Array(3 * n); paced = new Float64Array(n); over = new Float64Array(n); }
+  const s = paced, m = means, arm = 2 * tight, least = OVER_LEAST * tight;
+  s[from] = 0; over.fill(least, from, n);
+  for (let i = from + 1; i < n; i++) { const dx = page[4 * i] - page[4 * i - 4], dy = page[4 * i + 1] - page[4 * i - 3]; s[i] = s[i - 1] + Math.sqrt(dx * dx + dy * dy); }
+  // How narrow the road turns at each point, by where it is an `arm` before
+  // and after, and how far that asks for, easing off either side.
+  for (let i = from, a = from, b = from; i < n; i++) {
+    while (a + 1 < i && s[i] - s[a + 1] >= arm) a++;
+    while (b < n - 1 && s[b] - s[i] < arm) b++;
+    const before = s[i] - s[a], after = s[b] - s[i];
+    if (before === 0 || after === 0) continue;
+    const p = Math.max(0, before - arm) / Math.max(s[a + 1] - s[a], 1e-9), q = Math.max(0, after - arm) / Math.max(s[b] - s[b - 1], 1e-9), x = page[4 * i], y = page[4 * i + 1];
+    const ux = page[4 * a] + (page[4 * a + 4] - page[4 * a]) * p - x, uy = page[4 * a + 1] + (page[4 * a + 5] - page[4 * a + 1]) * p - y;
+    const vx = page[4 * b] + (page[4 * b - 4] - page[4 * b]) * q - x, vy = page[4 * b + 1] + (page[4 * b - 3] - page[4 * b + 1]) * q - y, l = Math.sqrt((ux * ux + uy * uy) * (vx * vx + vy * vy));
+    if (l === 0) continue;
+    // The cosine of the whole corner, 2a, gives sin²a and cos a. An end
+    // nearer than an arm asks for less.
+    const sin2 = (1 - (ux * vx + uy * vy) / l) / 2, asks = tight * Math.min(OVER_MOST, 15 / 8 * Math.sqrt(Math.max(0, 1 - sin2)) / sin2) * Math.min(1, before / arm, after / arm);
+    if (asks <= least) continue;
+    for (let way = -1; way <= 1; way += 2) for (let k = way < 0 ? i : i + 1; k >= from && k < n; k += way) {
+      const u = (s[k] - s[i]) / asks;
+      if (u >= 1 || u <= -1) break;
+      over[k] = Math.max(over[k], least + (asks - least) * (1 - u * u) ** 2);
+    }
+  }
+  for (let i = from; i < n; i++) {
+    let x = 0, y = 0, z = 0, all = 0;
+    for (let way = -1; way <= 1; way += 2) for (let k = way < 0 ? i : i + 1; k >= from && k < n; k += way) {
+      const u = (s[k] - s[i]) / over[i], v = 1 - u * u;
+      if (v <= 0) break;
+      // Each point stands for the road half-way to the next either side.
+      const w = v * v * (s[Math.min(n - 1, k + 1)] - s[Math.max(from, k - 1)]);
+      x += w * sight[3 * k]; y += w * sight[3 * k + 1]; z += w * sight[3 * k + 2]; all += w;
+    }
+    if (all > 0) { m[3 * i] = x / all; m[3 * i + 1] = y / all; m[3 * i + 2] = z / all; }
+    else for (let c = 0; c < 3; c++) m[3 * i + c] = sight[3 * i + c];
+  }
+  const stay = [from, ...places.filter(p => p > from && p < n - 1), n - 1], off = stay.map(p => [0, 1, 2].map(c => sight[3 * p + c] - m[3 * p + c]));
+  for (let c = 3 * from; c < 3 * n; c++) sight[c] = m[c];
+  stay.forEach((p, k) => {
+    // No farther than the next that stays, which is its own to set.
+    const wide = Math.min(over[p], k > 0 ? s[p] - s[stay[k - 1]] : Infinity, k + 1 < stay.length ? s[stay[k + 1]] - s[p] : Infinity);
+    for (let way = -1; way <= 1; way += 2) for (let i = way < 0 ? p : p + 1; i >= from && i < n; i += way) {
+      const u = wide > 0 ? (s[i] - s[p]) / wide : i === p ? 0 : 1;
+      if (u >= 1 || u <= -1) break;
+      const share = (1 - u * u) ** 2;
+      for (let c = 0; c < 3; c++) sight[3 * i + c] += off[k][c] * share;
+    }
+  });
+}
+
 // Each boundary layer in the colour of what it is, by its palette name: the
 // Echoes the page's own paper, the Ethereal the sea's grey-blue waterline,
 // the earth ends the roads' scarlet, the near planes ember, the Astral the
@@ -445,7 +547,7 @@ export function setNames(names, frame, size, taken = []) {
     const box = { l: x - w / 2, t: y - h / 2, r: x + w / 2, b: y + h / 2, ax, ay };
     const under = n.where === BEFORE ? 0 : clear - Math.hypot(between(cx, box.l, box.r) - cx, between(cy, box.t, box.b) - cy);
     const gone = Math.max(under, -ax, ax - W, -ay, ay - H), seen = between(1 - gone / (2 * gap), 0, 1);
-    const set = { ...n, box, alpha: n.always ? seen : Math.min(seen, uncovered([box], nearer)) };
+    const set = { ...n, box, alpha: (n.always ? seen : Math.min(seen, uncovered([box], nearer))) * (n.fade ?? 1) };
     out.push(set); nearer.push(set);
   }
   return out;

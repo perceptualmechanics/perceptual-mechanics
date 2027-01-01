@@ -129,7 +129,7 @@ const stopped = () => {
 // empty paths, and nothing said so). It opens in the mount's rim colour, and
 // where the reader has asked for less motion it has the fourth dimension's
 // from the start. At home the whole surface lies away from us in it, so it's
-// the waterline's blue; the gold comes round as it turns.
+// blue, the waterline's own hue but brighter; the gold comes round as it turns.
 test.each([['as it opens', 'no-preference'], ['held still', 'reduce']])('the surface is drawn behind the globe, %s', { timeout: 60_000 }, async (_, motion) => {
   const { page, errors, close } = await open('/euphonia/?theme=letters', DESKTOP, {
     storage: { 'pm-euphonia-seer': JSON.stringify({ from: 'reading', revelator: true }) },
@@ -143,13 +143,11 @@ test.each([['as it opens', 'no-preference'], ['held still', 'reduce']])('the sur
     const { share, off, away } = await page.evaluate(() => {
       const c = document.querySelector('canvas.map-plenum').previousElementSibling, d = window.pixels(c, 0, 0, c.width, c.height);
       const flat = document.createElement('canvas').getContext('2d', { willReadFrequently: true });
-      const [rim, blue] = ['rim', 'waterline'].map(name => {
-        flat.fillStyle = getComputedStyle(document.querySelector('.map-stage')).getPropertyValue(`--map-${name}`).trim(); flat.fillRect(0, 0, 1, 1);
-        return flat.getImageData(0, 0, 1, 1).data;
-      });
+      flat.fillStyle = getComputedStyle(document.querySelector('.map-stage')).getPropertyValue('--map-rim').trim(); flat.fillRect(0, 0, 1, 1);
+      const rim = flat.getImageData(0, 0, 1, 1).data;
       const sum = [0, 0, 0];
       let inked = 0, away = 0;
-      for (let i = 0; i < d.length; i += 4) if (d[i + 3] > 20) { inked++; away += Math.max(...[0, 1, 2].map(k => Math.abs(d[i + k] - blue[k]))) < 30; for (let k = 0; k < 3; k++) sum[k] += d[i + k]; }
+      for (let i = 0; i < d.length; i += 4) if (d[i + 3] > 20) { inked++; away += d[i + 2] > 1.5 * d[i]; for (let k = 0; k < 3; k++) sum[k] += d[i + k]; }
       return { share: inked / (d.length / 4), off: Math.max(...sum.map((v, k) => Math.abs(v / inked - rim[k]))), away: away / inked };
     });
     // Whole, its lines ink 4.25% of the layer, on the GPU and in software
@@ -168,13 +166,19 @@ test.each([['as it opens', 'no-preference'], ['held still', 'reduce']])('the sur
 test('the Plenum moves, slows while a panel is open, and stops where it is when paused', { timeout: 120_000 }, async () => {
   const { page, errors, close } = await open('/euphonia/?theme=letters', DESKTOP, {
     storage: { 'pm-euphonia-seer': JSON.stringify({ from: 'reading', revelator: true }) },
-    before: () => {
+    before: `(${readable})(); (${() => {
       const own = CanvasRenderingContext2D.prototype.fillText, clear = CanvasRenderingContext2D.prototype.clearRect;
       // Each drawing of the Plenum's names, as { name: [x, y] }.
       window.drawings = [];
       CanvasRenderingContext2D.prototype.clearRect = function (...at) { if (this.canvas.classList.contains('map-plenum')) window.drawings.push({}); return clear.call(this, ...at); };
       CanvasRenderingContext2D.prototype.fillText = function (text, x, y) { if (window.drawings.length && text.length > 1 && /map-(plenum|ambient|layer)/.test(this.canvas.className)) window.drawings.at(-1)[text] = [x, y]; return own.call(this, text, x, y); };
-    },
+    }})();`,
+  });
+  // The surface's light, its strength of ink over its whole layer, and over the
+  // outermost pixels of it.
+  const surface = () => page.evaluate(() => {
+    const c = document.querySelector('canvas.map-plenum').previousElementSibling, { width: w, height: h } = c, ink = (...at) => { const d = window.pixels(c, ...at); let sum = 0; for (let i = 3; i < d.length; i += 4) sum += d[i]; return sum / (d.length / 4); };
+    return { all: ink(0, 0, w, h), edge: Math.max(ink(0, 0, w, 2), ink(0, h - 2, w, 2), ink(0, 0, 2, h), ink(w - 2, 0, 2, h)) };
   });
   // How far a name goes a frame, over the next `frames` the Plenum draws: the
   // middle one of them all, each name's whole way over those frames.
@@ -188,6 +192,7 @@ test('the Plenum moves, slows while a panel is open, and stops where it is when 
   try {
     await page.click('#tab-map');
     await page.waitForFunction(() => document.querySelector('canvas.map-plenum')?.style.opacity === '1');
+    const opening = await surface();
     // The hold, read from its own first drawings: at the clock's longest step,
     // 0.05 s a frame, it is no fewer than these.
     const held = await page.evaluate(async n => {
@@ -199,7 +204,10 @@ test('the Plenum moves, slows while a panel is open, and stops where it is when 
     // Then HOLD_S and EASE_S over, in such frames, or as long as they take
     // where frames are quick.
     await page.waitForFunction((n, ms) => { window.since ??= performance.now(); return window.drawings.length > n && performance.now() - window.since > ms; }, { polling: 'raf', timeout: 60_000 }, Math.ceil((HOLD_S + EASE_S) / 0.05), (HOLD_S + EASE_S) * 1000);
-    const free = await pace(20);
+    const free = await pace(20), moving = await surface();
+    // Brighter than it opened, and gone by the window's edges.
+    expect(moving.all).toBeGreaterThan(1.3 * opening.all);
+    expect(moving.edge).toBeLessThan(0.1);
     await page.click('.map-contents-open');
     await page.waitForFunction(() => document.querySelector('.map-panel').classList.contains('open'));
     await pace(Math.ceil(5 * PACE_S * 60));

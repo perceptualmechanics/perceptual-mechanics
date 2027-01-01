@@ -7,7 +7,7 @@
 import { readFileSync } from 'node:fs';
 import { describe, test, expect } from 'vitest';
 import { createMotion, HOLD_S, EASE_S, SLOW } from '../../src/euphonia/euphonia.plenum.motion.js';
-import { plenumRows, plenumGeometry, reachOf, layersOf, endsDepth, earthEnds, plenumNames, setNames, nameFrame, WORLD, FLAT_STAGES, FLAT_STAGE_S } from '../../src/euphonia/euphonia.plenum.js';
+import { plenumRows, plenumGeometry, reachOf, layersOf, endsDepth, earthEnds, marksAt, roundCorners, see, toPage, plenumNames, setNames, nameFrame, WORLD, FLAT_STAGES, FLAT_STAGE_S } from '../../src/euphonia/euphonia.plenum.js';
 import { plenumFound, windowFrame, nameSize, HOME_WINDOWS, REM } from '../../scripts/euphonia-plenum.mjs';
 import { wheelOf } from '../../src/euphonia/euphonia.wheel.js';
 import { WHEEL_REALMS } from '../../src/euphonia/euphonia.draw.js';
@@ -92,17 +92,57 @@ describe('at full motion', () => {
   const frame = windowFrame(W, H, 1, WORLD * reach), endsAt = endsDepth(layersOf(geo, found), geo, frame, reach, WHEEL_REALMS), names = nameFrame(W, H, frame.view, REM, 1), size = nameSize(1);
   // In CSS pixels a frame, at 1440 x 900, where the fastest point goes 2.7, a
   // name 4.0 as its side turns about its point, and a mark 3.2, its slide and
-  // the road's own way under it.
-  const POINT = 3, NAME = 5, SLIDE = 1.6 * frame.view.k * FRAME;
-  const far = { point: 0, name: 0, mark: 0 };
+  // the road's own way under it. Its rounded corners take a road's points no
+  // faster than ROUNDED (4.1; 24.8 while how round they were went by whole points).
+  const POINT = 3, NAME = 5, ROUNDED = 8, SLIDE = 1.6 * frame.view.k * FRAME, TIGHT = 6;
+  const far = { point: 0, name: 0, mark: 0, astray: 0, road: 0, kept: 0 }, turned = { raw: 0, rounded: 0, all: 0 };
+  frame.bend = 1;
+  // The Earth Ends' ring, half-way round, its radius found by its depth.
+  const ring = (() => {
+    const at = [0, 0, 0];
+    let lo = frame.ball, hi = reach;
+    for (let i = 0; i < 50; i++) { const r = (lo + hi) / 2; toPage(r, 0, frame, reach, WHEEL_REALMS, at); if (at[2] < endsAt) lo = r; else hi = r; }
+    return Array.from({ length: 720 }, (_, i) => { toPage(lo * Math.cos(i * Math.PI / 360), lo * Math.sin(i * Math.PI / 360), { ...frame, bend: 0 }, reach, WHEEL_REALMS, at); return [at[0], at[1]]; });
+  })();
+  // A road on the page, its corners rounded or not.
+  const drawn = (road, rows, round) => {
+    const n = road.pts.length / 4, sight = new Float32Array(3 * n), page = new Float32Array(4 * n), eyed = [0, 0, 0, 0];
+    for (let i = 0; i < n; i++) { see(rows, road.pts, 4 * i, eyed); sight.set(eyed.slice(0, 3), 3 * i); toPage(eyed[0], eyed[1], frame, reach, WHEEL_REALMS, page, 4 * i); }
+    if (round) { roundCorners(sight, page, 0, n, road.places, TIGHT); for (let i = 0; i < n; i++) toPage(sight[3 * i], sight[3 * i + 1], frame, reach, WHEEL_REALMS, page, 4 * i); }
+    return page;
+  };
+  // The sharpest a road turns, in degrees, between 4 px before a point and 4 px
+  // after: clear of its places, and of folds whose sides lie together.
+  const sharpest = (page, { places }) => {
+    const n = page.length / 4, s = [0], turn = (a, b) => Math.atan2(page[4 * b + 1] - page[4 * a + 1], page[4 * b] - page[4 * a]);
+    for (let i = 1; i < n; i++) s.push(s[i - 1] + Math.hypot(page[4 * i] - page[4 * i - 4], page[4 * i + 1] - page[4 * i - 3]));
+    let worst = 0;
+    for (let i = 0, a = 0, b = 0; i < n; i++) {
+      while (s[i] - s[a + 1] >= 4) a++;
+      while (b < n - 1 && s[b] - s[i] < 4) b++;
+      if (s[i] - s[a] < 4 || s[b] - s[i] < 4 || places.some(p => Math.abs(s[p] - s[i]) < 20) || Math.hypot(page[4 * a] - page[4 * b], page[4 * a + 1] - page[4 * b + 1]) < 3) continue;
+      const t = Math.abs(turn(a, i) - turn(i, b));
+      worst = Math.max(worst, Math.min(t, 2 * Math.PI - t));
+    }
+    return worst * 180 / Math.PI;
+  };
   for (let s = 0; s < STRETCHES; s++) {
-    const m = createMotion(reach), track = { at: null, most: SLIDE, fine: 1 };
+    const m = createMotion(reach), track = { marks: null, most: SLIDE, run: 5 * SLIDE, step: FRAME / 0.3, fine: 1 };
     run(m, 8); run(m, HOUR * s / STRETCHES, 0.5);
-    let was = null;
+    let was = null, roads = null;
     for (let f = 0; f < 90; f++) {
       m.step(FRAME);
-      const rows = m.rows(0, EYE), ends = earthEnds(geo, rows, frame, reach, WHEEL_REALMS, endsAt, 3, track);
-      track.at ??= Float64Array.from(ends, e => e.from);
+      const rows = m.rows(0, EYE), ends = earthEnds(geo, rows, frame, reach, WHEEL_REALMS, endsAt, 3, track.marks ? track : null);
+      track.marks ??= marksAt(ends);
+      for (const { fade, anchors: [x, y] } of ends) if (fade === 1 && x === x) far.astray = Math.max(far.astray, Math.min(...ring.map(([u, v]) => Math.hypot(u - x, v - y))));
+      const now = geo.roads.map(road => drawn(road, rows, true));
+      if (roads) now.forEach((page, k) => { for (let i = 0; i < page.length; i += 4) far.road = Math.max(far.road, Math.hypot(page[i] - roads[k][i], page[i + 1] - roads[k][i + 1])); });
+      roads = now;
+      if (f === 0) geo.roads.forEach((road, k) => {
+        const raw = drawn(road, rows, false);
+        turned.all++; turned.raw += sharpest(raw, road) > 60; turned.rounded += sharpest(now[k], road) > 60;
+        for (const p of road.places) far.kept = Math.max(far.kept, Math.hypot(raw[4 * p] - now[k][4 * p], raw[4 * p + 1] - now[k][4 * p + 1]));
+      });
       const own = plenumNames(geo, found, rows, frame, reach, WHEEL_REALMS, 0), set = new Map(setNames([...own, ...ends], names, size).map(n => [n.text, n]));
       for (const [text, n] of set) {
         const p = was?.get(text);
@@ -120,8 +160,39 @@ describe('at full motion', () => {
     expect(far.point).toBeLessThan(POINT);
     expect(far.name).toBeLessThan(NAME);
   });
-  test('an earth end\'s mark slides along its road and never leaps', () => {
+  test('an earth end\'s mark never leaps, and stays by the world', () => {
     expect(far.mark).toBeGreaterThan(0.5);
     expect(far.mark).toBeLessThan(SLIDE + 1);
+    // Its ring is 29 px out from the world's edge, and it was 170 px off it.
+    expect(far.astray).toBeLessThan(6);
+  });
+  test('a road\'s corners are rounded, without a jump, and its realms stay', () => {
+    // 16 of these 240 turned sharply, and 6 still do, at folds.
+    expect(turned.raw).toBeGreaterThan(10);
+    expect(turned.rounded).toBeLessThan(turned.raw / 2);
+    expect(far.road).toBeLessThan(ROUNDED);
+    expect(far.kept).toBeLessThan(0.01);
+  });
+});
+
+// The page's scale, across the world's edge.
+describe('the limb', () => {
+  const page = (r, turn, bend) => { const out = [0, 0, 0]; toPage(r * Math.cos(turn), r * Math.sin(turn), { ...windowFrame(...HOME_WINDOWS[0], 1, WORLD * reach), bend }, reach, WHEEL_REALMS, out); return out; };
+  const frame = windowFrame(...HOME_WINDOWS[0], 1, WORLD * reach), { ball } = frame, D = 1e-5;
+  const scale = (r, turn, bend) => { const [a, b] = [page(r - D, turn, bend), page(r + D, turn, bend)]; return Math.hypot(b[0] - a[0], b[1] - a[1]) / (2 * D); };
+  test('in motion a line crosses it without a corner, and never turns back', () => {
+    for (const turn of [0, 0.7, Math.PI / 2]) {
+      expect(scale(ball - 2 * D, turn, 0) / scale(ball + 2 * D, turn, 0)).toSatisfy(v => Math.abs(v - 1) > 0.05);
+      expect(scale(ball - 2 * D, turn, 1) / scale(ball + 2 * D, turn, 1)).toBeCloseTo(1, 2);
+      let was = -1;
+      for (let r = 0; r < reach; r += reach / 500) { const out = page(r, turn, 1), far = Math.hypot(out[0] - frame.view.cx, out[1] - frame.view.cy); expect(far).toBeGreaterThan(was); was = far; }
+    }
+  });
+  test('it stays where it is, and at rest the page is as it was', () => {
+    for (const turn of [0, 0.7, Math.PI / 2]) expect(page(ball, turn, 1)).toEqual(page(ball, turn, 0));
+    const { view: { cx, cy, k }, origin, rim } = frame, r = 1.1 * ball, t = page(r, 0, 0)[2];
+    expect(page(r, 0, 0)[0]).toBeCloseTo(cx + k * (origin + (rim.x - origin) * t), 9);
+    expect(page(r, Math.PI / 2, 0)[1]).toBeCloseTo(cy - k * (origin + (rim.y - origin) * t), 9);
+    expect(page(ball / 2, 0, 0)[0]).toBeCloseTo(cx + k * origin / 2, 9);
   });
 });

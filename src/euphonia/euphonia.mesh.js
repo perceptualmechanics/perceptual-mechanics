@@ -21,7 +21,7 @@
 // side of the world: copied into the 2D canvas over it, Firefox read it back
 // from the GPU every frame (p95 25 to 41 ms at 2×).
 import { linkProgram, rgba, SQUARE } from './euphonia.gl.js';
-import { BESIDE, BEFORE, HIDDEN, LENS_LEAST } from './euphonia.plenum.js';
+import { BESIDE, BEFORE, HIDDEN, LENS_LEAST, LIMB, RISING } from './euphonia.plenum.js';
 
 // A line's four corners, from the ends of what's left of it on the side of
 // the world asked for: beside it, or before it.
@@ -36,7 +36,7 @@ uniform vec2 lens;
 // disc the ball fills on the page (toPage's frame.origin).
 uniform float ball, reach, ring, origin;
 uniform vec2 centre, rim, size;
-uniform float k, width, look, fine;
+uniform float k, width, look, fine, bend;
 uniform int side, bands, coarse;
 flat out vec4 band;
 flat out vec2 from, to, near;
@@ -50,11 +50,14 @@ int against(vec3 p) {
   return r2 >= b2 ? ${BESIDE} : p.z > 0.0 && r2 + p.z * p.z >= b2 ? ${BEFORE} : ${HIDDEN};
 }
 vec2 page(vec2 p) {
-  float r = length(p);
-  if (r < ball) return centre + k * origin * vec2(p.x, -p.y) / ball;
-  float t = ring * (r - ball) / (reach - ball);
-  vec2 u = r > 1e-12 ? p / r : vec2(0.0);
-  return centre + k * vec2(u.x, -u.y) * (origin + (rim - origin) * t);
+  float r = length(p), u = (r - ball) / (${LIMB} * ball);
+  vec2 d = r > 1e-12 ? p / r : vec2(0.0), beyond = (rim - origin) * ring / (reach - ball), from = r < ball ? vec2(origin * r / ball) : origin + beyond * (r - ball);
+  // Across the limb one scale eases into the other (outAlong).
+  if (bend > 0.0 && ball > 0.0 && abs(u) < 1.0) {
+    vec2 within = vec2(origin / ball), limb = min((within + beyond) / 2.0, ${RISING} * min(within, beyond));
+    from += bend * ${LIMB} * ball * (limb - (u < 0.0 ? within : beyond)) * u * (1.0 - abs(u)) * (1.0 - abs(u));
+  }
+  return centre + k * vec2(d.x, -d.y) * from;
 }
 // Where the line from p, the more in view, to q first meets the world: its
 // outline, or its surface.
@@ -111,9 +114,13 @@ precision highp float;
 uniform sampler2D covers;
 uniform vec4 alphas;
 uniform vec3 tints[4];
+uniform vec2 size;
+uniform float edge, bend;
 out vec4 colour;
 void main() {
-  vec4 over = alphas * texelFetch(covers, ivec2(gl_FragCoord.xy), 0);
+  // Out toward the window's edges, in motion.
+  vec2 within = smoothstep(vec2(0.0), vec2(edge), min(gl_FragCoord.xy, size - gl_FragCoord.xy));
+  vec4 over = alphas * mix(1.0, within.x * within.y, bend) * texelFetch(covers, ivec2(gl_FragCoord.xy), 0);
   colour = vec4(0.0);
   for (int i = 0; i < 4; i++) colour = vec4(tints[i], 1.0) * over[i] + colour * (1.0 - over[i]);
 }`;
@@ -172,8 +179,9 @@ export function createMesh(canvas, side, { patches, mesh }, reach, ring) {
     // `page` is toPage's frame, `alphas` each band's strength (before the
     // world at rest, all one band, the first), `tints` its colour, `width` a
     // line's in device pixels, `fine` the strength of the lines between the
-    // coarse mesh's.
-    draw({ w, h, rows, page, alphas, tints, width, look, fine }) {
+    // coarse mesh's, `edge` how far in from the window's edges it fades out,
+    // in device pixels, as far as `bend`.
+    draw({ w, h, rows, page, alphas, tints, width, look, fine, edge, bend }) {
       const { line, lay, lineVao, squareVao, covers, gather } = ready;
       if (ready.w !== w || ready.h !== h) {
         canvas.width = ready.w = w; canvas.height = ready.h = h;
@@ -188,7 +196,7 @@ export function createMesh(canvas, side, { patches, mesh }, reach, ring) {
       gl.enable(gl.BLEND); gl.blendEquation(gl.MAX);
       gl.useProgram(line.p);
       gl.uniform4fv(line.u('rows'), rows.slice(0, 4).flat()); gl.uniform2fv(line.u('lens'), rows[4]);
-      for (const [name, value] of [['ball', page.ball], ['reach', reach], ['ring', ring], ['origin', page.origin], ['k', page.view.k], ['width', width], ['look', look], ['fine', fine]]) gl.uniform1f(line.u(name), value);
+      for (const [name, value] of [['ball', page.ball], ['reach', reach], ['ring', ring], ['origin', page.origin], ['k', page.view.k], ['width', width], ['look', look], ['fine', fine], ['bend', bend]]) gl.uniform1f(line.u(name), value);
       gl.uniform2f(line.u('centre'), page.view.cx, page.view.cy); gl.uniform2f(line.u('rim'), page.rim.x, page.rim.y); gl.uniform2f(line.u('size'), w, h);
       gl.uniform1i(line.u('side'), side); gl.uniform1i(line.u('bands'), alphas.length); gl.uniform1i(line.u('coarse'), coarse);
       gl.bindVertexArray(lineVao);
@@ -197,6 +205,7 @@ export function createMesh(canvas, side, { patches, mesh }, reach, ring) {
       gl.bindFramebuffer(gl.FRAMEBUFFER, null);
       gl.useProgram(lay.p);
       gl.uniform1i(lay.u('covers'), 0);
+      gl.uniform2f(lay.u('size'), w, h); gl.uniform1f(lay.u('edge'), edge); gl.uniform1f(lay.u('bend'), bend);
       gl.uniform4fv(lay.u('alphas'), alphas); gl.uniform3fv(lay.u('tints'), tints.flatMap(t => rgba(t).slice(0, 3)));
       gl.bindVertexArray(squareVao);
       gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
