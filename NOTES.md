@@ -4956,3 +4956,7 @@ In Chrome and Firefox it holds 60 fps turning, zoomed, with a road held and a re
 - **They come in with the zoom,** from the whole globe to one and a half times it, and the mesh drops to about half its strength. The whole globe is as it was, pixel for pixel, and so is the Wheel, turned to from mid-motion or zoomed in. Flattening lays the rings flat and puts them away first. Pause stops them, and under reduced motion they stand leaning and still.
 - **60 frames a second held** zoomed in and dragging, in Chrome, Firefox and the iPhone simulator's Safari. A gradient that goes round (`createConicGradient`) took Firefox from 3 ms of script a frame to 11; the same colors laid straight along each arc take 3.
 - **A failed build says why.** The prerender step ran after a failure and covered the real error with its own.
+
+### 7.33.1 — The realms' lights at the edge
+
+**A realm's glow was cut off in a straight line where it met the edge of the globe's area.** The surface, the roads and the planes fade out over the last tenth of the window, but the glows were drawn after that fade. Now they're drawn before it, and each realm's own point fades with them. The names stay whole. Zoomed in on a phone, the outermost pixels stood as high as 255 of 255 as a realm crossed; now they reach 3 at most. It costs no more script a frame in Chrome, Firefox or the iPhone simulator's Safari.

@@ -266,6 +266,52 @@ test('the Plenum moves, slows while a panel is open, and stops where it is when 
   expect(errors).toEqual([]);
 });
 
+// Everything but the names fades out before the edge of the globe's area, so
+// nothing is cut in a line there: a realm's light least of all, as wide as it
+// is. In the frames where a quarter of one or more lies past the edge, the
+// canvases' outermost pixels are as good as clear.
+test("the realms' lights fade out before the edge of the globe's area", { timeout: 180_000 }, async () => {
+  const { page, errors, close } = await open('/euphonia/?theme=letters', PHONE, {
+    storage: { 'pm-euphonia-seer': JSON.stringify({ from: 'reading', revelator: true }) },
+    before: () => {
+      const own = CanvasRenderingContext2D.prototype.drawImage;
+      // How many lights have been drawn that far past it since last asked.
+      window.crossing = 0;
+      CanvasRenderingContext2D.prototype.drawImage = function (image, ...at) {
+        const [x, y, w, h] = at, { width, height, className } = this.canvas, past = (from, size, end) => (from < -size / 4 && from + size > 0) || (from < end && from + 3 * size / 4 > end);
+        if (this.globalCompositeOperation === 'lighter' && /map-(plenum|layer)/.test(className) && (past(x, w, width) || past(y, h, height))) window.crossing++;
+        // The names stay whole, so they're left out: their halos here, the one
+        // thing drawn at its own size, and below the fine lines to their points.
+        if (at.length > 2) own.call(this, image, ...at);
+      };
+      const stroke = CanvasRenderingContext2D.prototype.stroke;
+      CanvasRenderingContext2D.prototype.stroke = function (...path) { if (this.lineWidth >= 1) stroke.apply(this, path); };
+    },
+  });
+  onTestFinished(close);
+  await page.click('#tab-map');
+  await page.waitForFunction(() => document.querySelector('canvas.map-plenum')?.style.opacity === '1');
+  // Under the glass the realms stand out to the edge and past it.
+  await page.focus('.map-disc');
+  await page.keyboard.press('+');
+  const rims = await page.evaluate(async () => {
+    const canvases = [...document.querySelectorAll('canvas.map-plenum, canvas.map-layer')].map(c => c.getContext('2d')).filter(Boolean), found = [];
+    while (found.length < 12) {
+      window.crossing = 0;
+      await new Promise(r => requestAnimationFrame(() => requestAnimationFrame(r)));
+      if (!window.crossing) continue;
+      found.push(Math.max(...canvases.flatMap(c => {
+        const { width: w, height: h } = c.canvas;
+        return [[0, 0, w, 1], [0, h - 1, w, 1], [0, 0, 1, h], [w - 1, 0, 1, h]].map(at => c.getImageData(...at).data.reduce((most, v, i) => (i % 4 === 3 ? Math.max(most, v) : most), 0));
+      })));
+    }
+    return found;
+  });
+  // Rounding leaves 1 to 3; cut, they stood at 40 to 255.
+  expect(Math.max(...rims), `the strongest at the edge, of 255: ${rims}`).toBeLessThan(8);
+  expect(errors).toEqual([]);
+});
+
 // The planes about the world (euphonia.armillary.js) are there only under the
 // glass: each lettered, the two of a pair across the world from each other, and
 // none left about the Wheel. A press on one's name goes to what's under it.

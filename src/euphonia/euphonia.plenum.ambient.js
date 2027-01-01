@@ -77,8 +77,8 @@ const LIGHTS = 2, LIGHT_S = 22, LIGHT_APART = 0.17, LIGHT_FADE = 0.06, LIGHT_PX 
 // counts as STILL_S.
 const MARK_SLIDE = 1.6, MARK_S = 0.3, STILL_S = 1 / 60;
 // In motion, the radius a road's corners are rounded to (roundCorners), in CSS pixels,
-// and over what share of the window's shorter side the surface and the roads
-// fade out before its edge, their names and realms staying whole.
+// and over what share of the window's shorter side the surface, the roads and
+// the realms' lights fade out before its edge, the names staying whole.
 const CORNER_PX = 6, EDGE = 0.1, EDGE_STOPS = 8;
 // How much of the mesh's strength the planes about the world take as they come
 // in, so they can be read; and how far the glass has closed before they thin
@@ -459,7 +459,6 @@ export function createPlenum(canvas, fore, under, { wheel, found, colors, top, o
       });
       foreInk = true;
     }
-    if (paged.bend > 0) { fadeEdges(ctx, paged.bend); if (foreInk) fadeEdges(rctx, paged.bend); }
     // The realms at their points, then filed out to the Wheel's ring; their
     // names, the Middle World's, the roads' and the earth ends'. A realm behind the world is hidden; one before
     // it is drawn, name and all, over the globe.
@@ -475,6 +474,8 @@ export function createPlenum(canvas, fore, under, { wheel, found, colors, top, o
       if (c === rctx) foreInk = true;
     });
     ctx.globalCompositeOperation = rctx.globalCompositeOperation = 'source-over';
+    // The lights with the rest: one reaching past the edge was cut there in a line.
+    if (paged.bend > 0) { fadeEdges(ctx, paged.bend); if (foreInk) fadeEdges(rctx, paged.bend); }
     if (wave) foreInk = drawWave(names[wave.realm], on(names[wave.realm]), still) || foreInk;
     for (const c of [ctx, rctx]) { c.textBaseline = 'middle'; c.textAlign = 'left'; }
     // Each name rides its point; one a nearer covers fades (setNames), over
@@ -507,7 +508,7 @@ export function createPlenum(canvas, fore, under, { wheel, found, colors, top, o
       type(c, n.kind);
       const leading = n.kind === 'realm' ? leads(n.at) : (n.kind === 'road' && n.text === lead.road?.name) || (n.always ?? false);
       const colour = leading ? colors['accent-bright'] : n.colour ? colors[n.colour] : n.kind === 'road' || n.kind === 'end' ? colors['signal-text'] : n.kind === 'middle' ? colors.historic : colors.paper;
-      if (n.kind === 'realm') { c.globalAlpha = 1; c.fillStyle = leading ? colour : lights[n.at].color; c.beginPath(); c.arc(n.anchors[0], n.anchors[1], 2 * dpr, 0, 2 * Math.PI); c.fill(); }
+      if (n.kind === 'realm') { c.globalAlpha = 1 - paged.bend * (1 - within(...n.anchors)); c.fillStyle = leading ? colour : lights[n.at].color; c.beginPath(); c.arc(n.anchors[0], n.anchors[1], 2 * dpr, 0, 2 * Math.PI); c.fill(); }
       c.globalAlpha = (n.colour ? planes * (n.kind === 'ring' ? RING_ALPHA : 1) : n.kind === 'end' ? boundary : WHEEL_TYPE_ALPHA + (1 - WHEEL_TYPE_ALPHA) * boundary) * n.alpha;
       if (c === rctx) foreInk = true;
       c.strokeStyle = c.fillStyle = colour;
@@ -548,6 +549,9 @@ export function createPlenum(canvas, fore, under, { wheel, found, colors, top, o
     for (const [fill, ...at] of edges) { c.fillStyle = fill; c.fillRect(...at); }
     c.globalCompositeOperation = 'source-over';
   }
+  // What that leaves of a point at (x, y), for a realm's own, which is drawn
+  // after, over the names' halos.
+  const within = (x, y) => [x, canvas.width - x, y, canvas.height - y].reduce((left, d) => left * smooth(clamp01(d / edge)), 1);
   // The lights on a road (projected in the scratch buffers), outward along it
   // by the motion's own clock, each larger the nearer it is.
   function lightRoad({ paces }, k, alpha) {
