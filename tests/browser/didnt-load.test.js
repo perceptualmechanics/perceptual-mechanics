@@ -30,8 +30,11 @@ test.each(TABS)('%s (%s) says it didn\'t load, and Try again brings it', async (
   expect(await axe(page, '[role=tabpanel]:not([hidden])')).toEqual([]);
   expect(errors).toEqual([]);
   // In the middle of the same room in every tab, and nothing drawn behind it.
+  // Turning a phone into a laptop loads the page again, so the message is
+  // waited for at each size.
+  const at = async size => { await page.setViewport(size); await page.waitForSelector('.didnt-load'); };
   for (const size of [PHONE, DESKTOP]) {
-    await page.setViewport(size);
+    await at(size);
     const { off, left, drawn } = await page.evaluate(() => {
       const box = el => el.getBoundingClientRect(), panel = document.querySelector('[role=tabpanel]:not([hidden])'), ribbon = document.querySelector('.ribbon-bottom');
       const said = box(panel.querySelector('.didnt-load')), room = box(panel), foot = ribbon.checkVisibility() ? box(ribbon).top : box(document.querySelector('.euphonia-top')).bottom;
@@ -40,7 +43,7 @@ test.each(TABS)('%s (%s) says it didn\'t load, and Try again brings it', async (
     for (const d of [...off, left]) expect(Math.abs(d)).toBeLessThan(1);
     expect(drawn).toEqual(['none', 'none']);
   }
-  await page.setViewport(PHONE);
+  await at(PHONE);
   gone = false;
   await Promise.all([page.waitForNavigation({ waitUntil: 'load' }), page.evaluate(() => [...document.querySelectorAll('[role=tabpanel]:not([hidden]) button')].find(b => b.textContent === 'Try again').click())]);
   await page.waitForSelector(there);
