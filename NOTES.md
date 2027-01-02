@@ -5007,3 +5007,10 @@ In Chrome and Firefox it holds 60 fps turning, zoomed, with a road held and a re
 - **A tab that doesn't load says so,** with a Try again button, which loads the page again on that tab. The globe had stayed blank, and the builder had waited for good. The message stands in the middle of the same room in every tab, the classes' included, with nothing drawn behind it.
 - **Saved characters that can't be read are set aside, never written over,** and every one that can be is kept, even from a list cut off in the middle. One damaged list had stopped the builder from opening.
 - **"Roll an Intelligence check",** for those who hear the page. It had said "a".
+
+### 7.35.1 — Euphonia 0.6.15, and the planes' opposites from the book
+
+**Euphonia 0.6.15 (release-2027-01-02).** Three of the nine PDFs are new: *The Classes*, *The Player's Book* and *Life on the Border*. The other six are the same files.
+- **The Forge beats one thing into another.** Swords and Plowshares stands at level 11 in place of The Span, and *Animate Objects* at 17 in place of *Wall of Stone*, on the site, the sheets and in the builder. The Forge's Walker's Spear does the same with no fire.
+- **The Plenum's opposites are the book's.** Who faces whom among the inner planes was the site's own table, because the book didn't say. It does now, and where the book is on the machine the build fails if the two differ. The pairs are as they were.
+- **The Classes is 188 pages, from 189.** In the PDFs a line ending in a colon stays with the list after it, and a gap inside a chapter is closed.

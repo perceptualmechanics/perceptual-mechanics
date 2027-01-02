@@ -1,9 +1,9 @@
 {
  "provenance": {
   "source": "Euphonia.md",
-  "sha256": "4c884212a10792249acc865aab2ab7142a2e91db3d940b748504669612c8aeb2",
-  "tag": "release-2026-12-31",
-  "commit": "6b3722bcbb8575c97b2a0179b0142f7c507dfe9c",
+  "sha256": "c0036fbf06d28f691a497d9c7d84864e7105b433b34dc1acfc2381bc09199d7e",
+  "tag": "release-2027-01-02",
+  "commit": "9e612bf431a9eda3877c3eaa4ba06b5c389c6a39",
   "exporter": "class-kit/site_export.py",
   "exporter_version": 53,
   "rules": {
@@ -6107,7 +6107,7 @@
       {
        "level": 3,
        "name": "Forge Spells",
-       "text": "When you reach a Revelator level specified in the Forge Spells table, you thereafter always have the listed spells prepared, and you know the listed Revelation. The spells count as Revelator spells for you.\n\n| Revelator Level | Spell | Revelation |\n|---|---|---|\n| 3 | *Searing Smite* | The Hearth |\n| 5 | *Heat Metal* | — |\n| 7 | — | The House of Song |\n| 9 | *Glyph of Warding* | — |\n| 13 | *Fire Shield* | — |\n| 15 | — | Gehenna |\n| 17 | *Wall of Stone* | — |",
+       "text": "When you reach a Revelator level specified in the Forge Spells table, you thereafter always have the listed spells prepared, and you know the listed Revelation. The spells count as Revelator spells for you.\n\n| Revelator Level | Spell | Revelation |\n|---|---|---|\n| 3 | *Searing Smite* | The Hearth |\n| 5 | *Heat Metal* | — |\n| 7 | — | The House of Song |\n| 9 | *Glyph of Warding* | — |\n| 13 | *Fire Shield* | — |\n| 15 | — | Gehenna |\n| 17 | *Animate Objects* | — |\n\nWhen you cast *Animate Objects*, you put nothing into them. You wake the little that's already there. Kyoto tells of the *tsukumogami*: a tool wakes by itself after a hundred years of use, and one thrown out a year short of that wakes angry. You ask sooner, and you ask nicely.",
        "spells": [
         {
          "level": 3,
@@ -6136,7 +6136,7 @@
         {
          "level": 17,
          "spells": [
-          "Wall of Stone"
+          "Animate Objects"
          ]
         }
        ]
@@ -6169,7 +6169,7 @@
       {
        "level": 11,
        "name": "White Heat",
-       "text": "A creature you've tempered deals an extra 1d6 Fire damage the first time it hits with a weapon or an Unarmed Strike on each of its turns while it's tempered.\n\n**The Span.** Once per Long Rest, with 10 minutes' work, you can raise a span of stone and iron that you can see within 60 feet of you: a bridge, a stair or a scaffold up to 60 feet long and 10 feet wide, set between two solid surfaces. It holds as much weight as a stone bridge of its size and stands for 24 hours, or until you take it down (no action required). The Forge built the Bridge, and its Revelators still build."
+       "text": "A creature you've tempered deals an extra 1d6 Fire damage the first time it hits with a weapon or an Unarmed Strike on each of its turns while it's tempered.\n\n**Swords and Plowshares.** Once per Long Rest, with a fire and 10 minutes' work, you can make one thing of metal into another. The thing must be nonmagical, Large or smaller and within your reach, and no unwilling creature can be wearing or carrying it. What you make is also nonmagical, of the same metal and no heavier than the old thing, and it can be anything a good smith could make from it, given the time. It's sound work, and it stays what you made it. Manacles become a key. A cannon becomes a bell, and in the next war, somebody asks you for the cannon back."
       },
       {
        "level": 15,

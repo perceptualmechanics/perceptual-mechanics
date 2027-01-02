@@ -1,9 +1,9 @@
 {
  "provenance": {
   "source": "Euphonia.md",
-  "sha256": "4c884212a10792249acc865aab2ab7142a2e91db3d940b748504669612c8aeb2",
-  "tag": "release-2026-12-31",
-  "commit": "6b3722bcbb8575c97b2a0179b0142f7c507dfe9c",
+  "sha256": "c0036fbf06d28f691a497d9c7d84864e7105b433b34dc1acfc2381bc09199d7e",
+  "tag": "release-2027-01-02",
+  "commit": "9e612bf431a9eda3877c3eaa4ba06b5c389c6a39",
   "exporter": "class-kit/site_export.py",
   "exporter_version": 53,
   "rules": {
@@ -287,7 +287,7 @@
       "name": "The Forge",
       "start": false,
       "fight": "Temper an ally against the next blow, then send them in burning",
-      "field": "Know who made a thing, borrow any workshop's bench, raise a bridge, forge a thing into what it was meant to be",
+      "field": "Know who made a thing, borrow any workshop's bench, beat one thing into another, forge a thing into what it was meant to be",
       "learn": "Moderate"
      }
     ]

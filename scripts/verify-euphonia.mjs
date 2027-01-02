@@ -4,6 +4,7 @@ import { pathToFileURL } from 'node:url';
 import { plain, blocks } from '../src/euphonia/euphonia.markdown.js';
 import { ABILITIES } from '../src/euphonia/euphonia.character.js';
 import { wheelOf } from '../src/euphonia/euphonia.wheel.js';
+import { ORBITS } from '../src/euphonia/euphonia.armillary.js';
 import { BOOK_REPO, RELEASE, bookFile, bookHas, bookHere, releasedMaster, stampsAt } from './euphonia-release.mjs';
 import { DRAFT_NOTE, DRAFT_NOTE_HTML, HELP_URL } from './euphonia-draft-note.mjs';
 import { projectFiles } from './project-files.mjs';
@@ -43,6 +44,15 @@ export function euphoniaData() {
   d.master = master && { text: master.toString('utf8'), sha256: sha256(master) };
   d.newest = d.release && stampsAt('main')?.release?.tag;
   return d;
+}
+
+// Who faces whom about the world, as The Near Planes says it: the pairs of the
+// outer planes, and those closer in. Null if the book says it some other way.
+const short = name => name.trim().replace(/^the | Energy$/gi, '');
+const pairsIn = list => list.split(', ').map(pair => pair.split(' and ').map(short).sort().join(' and ')).sort();
+export function oppositesIn(text) {
+  const said = /planes come in opposites, each across the world from the other: ([^.]+)\. So do ([^.]+), closer in\./.exec(text);
+  return said && { outer: pairsIn(said[1]), inner: pairsIn(said[2]) };
 }
 
 const escape = s => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
@@ -92,6 +102,12 @@ export function verifyEuphonia(d = euphoniaData()) {
     else if (!d.stamps) log.push(`euphonia: the book's stamps aren't on this machine, so the pin (${d.release.sha256.slice(0, 12)}…) is taken as released`);
     else if (released.error) fail(`euphonia.release.json: ${released.error}`);
     else if (released.sha256 !== d.release.sha256 || released.tag !== d.release.tag) fail(`euphonia.release.json pins ${d.release.tag} (${d.release.sha256.slice(0, 12)}…), but the book released ${released.tag} (${released.sha256.slice(0, 12)}…); run node scripts/euphonia-release.mjs`);
+  }
+  if (d.master) {
+    const said = oppositesIn(d.master.text), held = orbits => orbits.flatMap(orbit => orbit.pairs).map(pair => pair.map(short).sort().join(' and ')).sort();
+    const drawn = { outer: held(ORBITS.slice(1)), inner: held(ORBITS.slice(0, 1)) };
+    if (!said) fail("the Plenum: the book no longer says which planes come in opposites as oppositesIn reads it");
+    else for (const ring of ['outer', 'inner']) if (said[ring].join() !== drawn[ring].join()) fail(`the Plenum: the book's ${ring} opposites are ${said[ring].join(', ')}, but the orbits pair ${drawn[ring].join(', ')}`);
   }
   const rulesFailures = problemsFound.length;
   if (!Array.isArray(d.rules.banned) || !d.rules.banned.length || !d.rules.banned.every(w => typeof w === 'string' && w)) fail('euphonia.rules.json: "banned" is not a list of names');

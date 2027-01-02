@@ -19,10 +19,10 @@ import { dot, BESIDE, BEFORE, HIDDEN } from './euphonia.plenum.js';
 const RAD = Math.PI / 180;
 export const TURN = 2 * Math.PI;
 export const clamp01 = t => Math.max(0, Math.min(1, t));
-// The orbits, nearest first. `pairs` is who faces whom: the book doesn't say
-// yet, so it's kept here, and only here, till a release does (the Cosmography
-// gives the planes, the Elemental Planes' entry the elements, and the map gate
-// holds this to both). The pairs' firsts and then their seconds go evenly
+// The orbits, nearest first. `pairs` is who faces whom, as The Near Planes says
+// in the book, which verify-euphonia holds this to where the book is (the map
+// gate holds the planes to the Cosmography, and the elements to the Elemental
+// Planes' entry). The pairs' firsts and then their seconds go evenly
 // round, clockwise from `from` degrees, so each stands straight across from its
 // opposite. Each orbit is an ellipse with the world at its focus, half as long
 // as `size` of the world's radii and stretched by `stretch`, its eccentricity.
