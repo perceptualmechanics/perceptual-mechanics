@@ -4971,3 +4971,7 @@ In Chrome and Firefox it holds 60 fps turning, zoomed, with a road held and a re
 - **Held still, all eight are in sight,** clear of the world and of one another. The motion opens from that same moment, so nothing jumps when it starts.
 - **None leaves the window as they come in.** The orbits draw in by up to a tenth where it's small for them, to stay inside the fade at its edge, but never so far that the nearest plane touches the world. Over an hour the least any light fell to was 0.35 of its strength at 1920 x 885, and 0.29 at 1920 x 960. Closer in they pass out of view, as the world's edge does.
 - **The whole globe and the Wheel are pixel for pixel as they were,** the Wheel turned to from rest, in motion and zoomed in. Zoomed in and dragging, 60 frames a second held in Chrome, Firefox and the iPhone simulator's Safari, with no more script a frame than the rings took (2.9, 5.4 and 4 ms).
+
+### 7.34.1 — The Negative, the others' size
+
+- **Negative Energy's glow is the same size as any other plane's at the same distance.** It had been drawn 1.7 times as wide, and it took over the view when it came near: 144 pixels across at its nearest, now 85. The disc, the rim and the colors are as they were. At its farthest in sight the disc is 9 pixels across, and it still reads as a dark one.
