@@ -6,6 +6,7 @@
 // that page and set in the builder's sheet, the generator's styles left behind: its classes
 // (stat, abil, feat …) are styled by euphonia.css from the site's themes.
 // Without script, the link opens the page itself.
+import { an } from './euphonia.dom.js';
 import { bonusCell, damageCell } from './euphonia.roll.js';
 import { rollable, rollTray, wholeRow } from './euphonia.roll.ui.js';
 
@@ -74,8 +75,8 @@ const ABILITY = { Str: 'Strength', Dex: 'Dexterity', Con: 'Constitution', Int: '
 function makeRollable(sheet) {
   for (const card of sheet.querySelectorAll('.abil .stat')) {
     const ability = ABILITY[card.firstElementChild.textContent];
-    press(card.lastElementChild.firstChild, ability, `a ${ability} check`);
-    press(card.querySelector('.save').firstChild, `${ability} save`, `a ${ability} saving throw`);
+    press(card.lastElementChild.firstChild, ability, `${an(ability)} check`);
+    press(card.querySelector('.save').firstChild, `${ability} save`, `${an(ability)} saving throw`);
   }
   for (const sub of sheet.querySelectorAll('.grid .sub')) if (/^Initiative [+−]\d+$/.test(sub.textContent)) press(sub.firstChild, 'Initiative', 'Initiative');
   for (const box of sheet.querySelectorAll('.grid .stat')) {

@@ -418,6 +418,7 @@ export function rulebook(srd, euphonia, setting, added, goods) {
       ...srd.ammunition.map(a => ({ name: a.name, kind: 'Ammunition', cost: a.cost, bundle: a.amount })),
       ...tools.flatMap(t => (t.variant_goods ? t.variant_goods.map(v => ({ name: `${t.name} (${v.name})`, kind: 'Tools', cost: v.cost, weight: v.weight })) : [{ name: t.name, kind: 'Tools', cost: t.cost }])),
     ].filter(x => x.cost !== null),
+    resale: srd.resale,
     weights: { gear: srd.gear, ammunition: srd.ammunition, forms: srd.forms, coinsPerPound: srd.coins_per_pound, carrying: srd.carrying, overloaded: srd.overloaded },
     attacks: srd.attacks,
     backgroundIncreases: srd.ability_scores.background,
@@ -1908,7 +1909,7 @@ export function character(book, state) {
   // level 1 the money the Starting Equipment at Higher Levels table
   // adds. The armour is the builder's, not the player's: without armour, in
   // a kit's, or in any the character is trained in, has the Strength for
-  // (without it, Speed drops) and can buy with that money, the highest Armor
+  // (without it, Speed drops) and can buy and carry, the highest Armor
   // Class, then one that doesn't hinder Stealth, then the least spent. A
   // Shield only as a kit gives one, carried where it adds (not where it ends
   // Unarmored Defense).
@@ -1937,12 +1938,52 @@ export function character(book, state) {
   const money = purse - bought;
   if (money < 0) fail('inventory', `What's bought costs ${bought.toLocaleString('en')} GP; there's ${purse.toLocaleString('en')}.`);
   const armorNamed = item => book.armor.items.find(a => a.name === item);
+  // What it all weighs, by the SRD's tables: the gear (and its inverted
+  // names, "Clothes, Traveler's" for "Traveler's Clothes"), armor, weapons,
+  // tools, ammunition by its bundle ("20 Arrows" from "Arrows | 20 | … |
+  // 1 lb."), a focus's form ("Arcane Focus (crystal)", or a Quarterstaff for
+  // its staff), what a feature says its own item weighs (a spellbook "is a
+  // Tiny object that weighs 3 pounds"), and the coin, fifty to the pound;
+  // anything the books give no weight is named, not guessed.
+  // What the character can carry, and drag, lift or push: its Strength by
+  // the Carrying Capacity table's multiple for its size.
+  const W = book.weights, curly = x => x.replace(/'/g, '’').toLowerCase();
+  const weightOf = new Map();
+  const weighs = (name, weight) => { if (weight !== null && weight !== undefined) weightOf.set(curly(name), weight); };
+  for (const g of W.gear) { weighs(g.name, g.weight); const inverted = g.name.match(/^(.+?), (.+)$/); if (inverted) weighs(`${inverted[2]} ${inverted[1]}`, g.weight); }
+  for (const x of [...book.armor.items, ...(book.weapons ?? []), ...(book.tools ?? [])]) weighs(x.name, x.weight);
+  for (const f of features) for (const m of f.text.matchAll(/\*\*([\w ]+)\.\*\*[^*]*?\bIt is an? \w+ object that weighs (\d+) pounds/g)) weighs(m[1], +m[2]);
+  const weigh = item => item.split(/ and (?=\d)/).map(part => {
+    const m = part.match(/^(?:(\d+) )?(.+?)(?: \((.+)\))?$/), n = +(m[1] ?? 1), name = m[2], kind = m[3];
+    const ammo = W.ammunition.find(a => curly(a.name.split(',')[0]) === curly(name));
+    if (ammo) return { item: part, weight: (n / ammo.amount) * ammo.weight };
+    const form = kind && Object.entries(W.forms).find(([k]) => curly(k) === curly(name))?.[1].find(f => [f.name, f.also].filter(Boolean).map(curly).includes(curly(kind)));
+    if (form) return { item: part, weight: n * form.weight };
+    const known = [name, name.replace(/es$/, ''), name.replace(/s$/, '')].map(curly).find(x => weightOf.has(x));
+    return { item: part, weight: known ? n * weightOf.get(known) : null };
+  });
+  const sizes = species?.size.match(/\b(Tiny|Small|Medium|Large)\b/g) ?? [];
+  const size = sizes.length > 1 ? state.size : sizes[0];
+  // Capacity needs both a size and a Strength; until the player has chosen
+  // them it's unknown, not zero.
+  const capacity = Number.isFinite(scores.Strength) ? W.carrying.find(r => r.sizes.includes(size)) ?? null : null, carry = capacity ? scores.Strength * capacity.carry : null;
+  const loadOf = (owning, coin) => { const things = owning.flatMap(weigh); return { things, items: things.reduce((n, x) => n + (x.weight ?? 0), 0), coins: coin / W.coinsPerPound }; };
   // A Strength not yet assigned doesn't rule armor out; the score, once in,
   // does.
   const wearable = a => a.category !== 'Shield' && training.includes(a.category) && (!a.strength || !Number.isFinite(scores.Strength) || scores.Strength >= a.strength);
   const kitShield = items.map(armorNamed).find(a => a?.category === 'Shield' && training.includes('Shield'));
   const owned = items.map(armorNamed).filter(a => a && wearable(a));
-  const wears = [[null, 0], ...owned.map(a => [a, 0]), ...book.armor.items.filter(a => wearable(a) && a.cost <= money && !owned.includes(a)).map(a => [a, a.cost])];
+  // Armor the builder buys takes the place of the kit's, which is sold
+  // ("Equipment fetches half its cost when sold"), and is never more than the
+  // character can carry with the rest.
+  const kitArmor = kept.filter(i => { const a = armorNamed(i); return a && a.category !== 'Shield'; }), resale = kitArmor.reduce((n, i) => n + armorNamed(i).cost, 0) * book.resale;
+  const coinOf = left => Math.min(left, kits.reduce((n, k) => n + k.gold, 0));
+  const withBought = a => [...items.filter(i => !kitArmor.includes(i)), a.name];
+  const canBuy = a => {
+    const after = money + resale - a.cost, { items: gear, coins } = loadOf(withBought(a), coinOf(after));
+    return after >= 0 && (carry === null || gear + coins <= carry);
+  };
+  const wears = [[null, 0], ...owned.map(a => [a, 0]), ...book.armor.items.filter(a => wearable(a) && !owned.includes(a) && canBuy(a)).map(a => [a, a.cost])];
   // A suit a feature makes of the armour worn (the Lionskin's Powered Suit):
   // armour of its own category and base Armor Class, its Dexterity, Strength
   // and Stealth as the sentence gives them, worn without a Shield. The
@@ -1988,7 +2029,8 @@ export function character(book, state) {
   // the character buys: the place chosen, or by default the one place the
   // books name in its homeland. Where the books give no number, the price at
   // home stands with their words, for the DM to set.
-  const left = money - gear.spent, affordable = x => x.cost === null || x.cost <= left;
+  const sold = gear.spent ? kitArmor.map(item => ({ item, gold: armorNamed(item).cost * book.resale })) : [];
+  const left = money - gear.spent + (gear.spent ? resale : 0), affordable = x => x.cost === null || x.cost <= left;
   const places = [...new Set(book.items.flatMap(i => i.prices?.places.map(p => p.place) ?? []))];
   const homePlaces = item => item.prices.places.filter(p => p.homelands.includes(homeland));
   const placeOf = item => item.prices.places.find(p => p.place === state.market) ?? (homePlaces(item).length === 1 ? homePlaces(item)[0] : null);
@@ -2013,32 +2055,8 @@ export function character(book, state) {
   // Setting, Money and Trade): the kits' coin is carried, as much of it as
   // is left; the rest, a high level's fortune, travels as a bill of exchange
   // or a letter of credit, and weighs nothing.
-  const coin = Math.min(left, kits.reduce((n, k) => n + k.gold, 0));
-  const equipment = { carried, buying: { place: market, places, chosen: places.includes(state.market) }, kits: kits.map(k => ({ from: k.from, items: k.items })), bought: gear.spent ? { name: worn.madeFrom ?? worn.name, cost: gear.spent } : null, gold: left, coin, paper: left - coin, levelGold: higher?.gold ?? 0, roll: higher?.roll ?? null, magicItems, gearLeft, forSale };
-  // What it all weighs, by the SRD's tables: the gear (and its inverted
-  // names, "Clothes, Traveler's" for "Traveler's Clothes"), armor, weapons,
-  // tools, ammunition by its bundle ("20 Arrows" from "Arrows | 20 | … |
-  // 1 lb."), a focus's form ("Arcane Focus (crystal)", or a Quarterstaff for
-  // its staff), what a feature says its own item weighs (a spellbook "is a
-  // Tiny object that weighs 3 pounds"), and the coin, fifty to the pound;
-  // anything the books give no weight is named, not guessed.
-  // What the character can carry, and drag, lift or push: its Strength by
-  // the Carrying Capacity table's multiple for its size.
-  const W = book.weights, curly = x => x.replace(/'/g, '’').toLowerCase();
-  const weightOf = new Map();
-  const weighs = (name, weight) => { if (weight !== null && weight !== undefined) weightOf.set(curly(name), weight); };
-  for (const g of W.gear) { weighs(g.name, g.weight); const inverted = g.name.match(/^(.+?), (.+)$/); if (inverted) weighs(`${inverted[2]} ${inverted[1]}`, g.weight); }
-  for (const x of [...book.armor.items, ...(book.weapons ?? []), ...(book.tools ?? [])]) weighs(x.name, x.weight);
-  for (const f of features) for (const m of f.text.matchAll(/\*\*([\w ]+)\.\*\*[^*]*?\bIt is an? \w+ object that weighs (\d+) pounds/g)) weighs(m[1], +m[2]);
-  const weigh = item => item.split(/ and (?=\d)/).map(part => {
-    const m = part.match(/^(?:(\d+) )?(.+?)(?: \((.+)\))?$/), n = +(m[1] ?? 1), name = m[2], kind = m[3];
-    const ammo = W.ammunition.find(a => curly(a.name.split(',')[0]) === curly(name));
-    if (ammo) return { item: part, weight: (n / ammo.amount) * ammo.weight };
-    const form = kind && Object.entries(W.forms).find(([k]) => curly(k) === curly(name))?.[1].find(f => [f.name, f.also].filter(Boolean).map(curly).includes(curly(kind)));
-    if (form) return { item: part, weight: n * form.weight };
-    const known = [name, name.replace(/es$/, ''), name.replace(/s$/, '')].map(curly).find(x => weightOf.has(x));
-    return { item: part, weight: known ? n * weightOf.get(known) : null };
-  });
+  const coin = coinOf(left);
+  const equipment = { carried, buying: { place: market, places, chosen: places.includes(state.market) }, kits: kits.map(k => ({ from: k.from, items: k.items })), bought: gear.spent ? { name: worn.madeFrom ?? worn.name, cost: gear.spent } : null, sold, gold: left, coin, paper: left - coin, levelGold: higher?.gold ?? 0, roll: higher?.roll ?? null, magicItems, gearLeft, forSale };
   if (options && !options.names.includes(state.option)) fail('option', `Choose your ${options.label}.`);
   // The spellcasting ability a species trait or a feat lets the player
   // choose ("Intelligence, Wisdom, or Charisma is your spellcasting ability
@@ -2089,7 +2107,8 @@ export function character(book, state) {
   // feature's own attack (the Arc Gun, its dice in its class's column). Then
   // each cantrip known that makes a spell attack or forces a save, its dice
   // grown with the character's level ("5 (2d10), 11 (3d10), and 17
-  // (4d10)"), or its beams.
+  // (4d10)"), or its beams. A spell that attacks and forces a save as well
+  // is an attack, with the save beside it (Ice Knife's burst).
   const rules = book.attacks, UNARMED = { name: 'Unarmed Strike', range: 'Melee', properties: [] };
   const signedMod = n => (n ? ` ${n > 0 ? '+' : '−'} ${Math.abs(n)}` : '');
   const f0 = t => t[0].toUpperCase() + t.slice(1);
@@ -2219,6 +2238,12 @@ export function character(book, state) {
   // damage plus your Wisdom modifier").
   const cantripStep = sp => { const at = sp.upgrade?.class ? known.find(k => k.class === sp.upgrade.class)?.level ?? 0 : total; return sp.upgrade?.steps.filter(([lv]) => at >= lv).at(-1)?.[1]; };
   const damageType = sp => (sp.dice.type ? `${sp.dice.type}${sp.dice.varies ? ', or as the spell gives' : ''}` : 'of the chosen type');
+  const shotsOf = (sp, step) => { const count = sp.upgrade?.kind === 'beams' ? step ?? sp.shots.count : sp.shots?.count ?? 1; return count > 1 ? { count, each: sp.shots.each } : null; };
+  const higherNote = sp => (sp.higher ? [`With a higher slot: ${sp.higher.replace(/\.$/, '')}`] : []);
+  // `riders`: what a higher slot adds to the burst's own damage, which a miss
+  // still deals.
+  const burstOf = (sp, dc) => (sp.burst ? { damage: `${sp.burst.dice} ${sp.burst.type}`, save: { ability: sp.burst.save, dc }, to: sp.burst.to, riders: sp.higher?.includes(sp.burst.type) ? higherNote(sp) : [] } : null);
+  const effectNote = sp => (sp.effect ? `${sp.effect.name}; the ${sp.effect.of}’s other effects are in the spell` : null);
   const spellAttacks = spellcasting.filter(sc => sc.ability).flatMap(sc => {
     const pick = spellChoices.find(x => x.key === sc.class);
     const one = features.find(f => f.class === sc.class && new RegExp(`When you cast an? ${sc.class} cantrip that deals damage, add your (\\w+) modifier to the damage it deals to one target`).test(f.text));
@@ -2236,7 +2261,7 @@ export function character(book, state) {
       const targeted = cantripTargets.filter(t => t.chosen === sp.name).map(t => features.find(f => (f.key ?? `${f.class} ${f.level} ${f.name}`) === t.key)).filter(Boolean);
       const farther = targeted.reduce((n, f) => { const m = f.text.match(/its range increases by a number of feet equal to (\d+) times your (\w+) level/); return n + (m ? +m[1] * (known.find(k => k.class === m[2])?.level ?? 0) : 0); }, 0);
       const onHit = targeted.map(f => f.text.match(/When you hit (.+?) with that cantrip, you can (.+?)\./)).filter(Boolean).map(m => `${f0(m[2])} on a hit (${m[1]})`);
-      const roll = sp.upgrade?.kind === 'dice' && step ? step : sp.dice.dice, beams = sp.upgrade?.kind === 'beams' ? step ?? 1 : 1;
+      const roll = sp.upgrade?.kind === 'dice' && step ? step : sp.dice.dice;
       // And an improvement chosen for it ("You can add your Charisma modifier
       // to that spell's damage rolls", Agonizing Blast).
       const improved = cantripTargets.filter(t => t.chosen === sp.name).map(t => features.find(f => (f.key ?? `${f.class} ${f.level} ${f.name}`) === t.key)?.text.match(/You can add your (\w+) modifier to that spell[’']s damage rolls/)?.[1]).filter(Boolean);
@@ -2247,10 +2272,10 @@ export function character(book, state) {
       // that action, you don't add your Wisdom modifier to the Strike's
       // damage", the Revelator's Planar Strike).
       const beside = features.find(f => f.class === sc.class && f.text.includes(`with a casting of *${sp.name}*`))?.text.match(/If you make another attack as part of that action, you don[’']t add your (\w+) modifier to the \w+[’']s damage/)?.[1];
-      return { name: sp.name, kind: 'spell', class: sc.class, level: sp.level, ability: sc.ability, bonus: sp.attack ? sc.attack : null, save: sp.save ? { ability: sp.save, dc: sc.dc } : null, proficient: true,
-        damage: `${roll}${signedMod(plus)} ${damageType(sp)}`, beams: beams > 1 ? beams : null, versatile: null, reach: farther && feet ? `${+feet[1] + farther} feet` : range, mastery: null,
+      return { name: sp.name, kind: 'spell', class: sc.class, level: sp.level, ability: sc.ability, bonus: sp.attack ? sc.attack : null, save: sp.save && !sp.attack ? { ability: sp.save, dc: sc.dc } : null, proficient: true,
+        damage: `${roll}${signedMod(plus)} ${damageType(sp)}`, shots: shotsOf(sp, step), burst: burstOf(sp, sc.dc), versatile: null, reach: farther && feet ? `${+feet[1] + farther} feet` : range, mastery: null,
         // A higher slot's effect, in the spell's own sentence.
-        riders: [...onHit, ...(beside ? [`Beside another attack in the same action: ${roll}${signedMod(plus - mod[beside])} ${damageType(sp)}`] : []), ...(sp.higher ? [`With a higher slot: ${sp.higher.replace(/\.$/, '')}`] : [])] };
+        note: effectNote(sp), riders: [...onHit, ...(beside ? [`Beside another attack in the same action: ${roll}${signedMod(plus - mod[beside])} ${damageType(sp)}`] : []), ...higherNote(sp)] };
     });
   });
   // Those cantrips, by the ability their source gives, and a species'
@@ -2260,15 +2285,16 @@ export function character(book, state) {
   // you reach character levels 5 (2d10), 11 (3d10), and 17 (4d10)").
   const innateAttacks = innate.filter(x => x.ability).map(x => ({ ...x, sp: book.spellFacts.get(x.name) })).filter(x => x.sp?.dice && (x.sp.attack || x.sp.save)).map(({ name, ability, from, sp }) => {
     const step = cantripStep(sp), roll = sp.upgrade?.kind === 'dice' && step ? step : sp.dice.dice;
-    return { name, kind: 'spell', class: from, ability, bonus: sp.attack ? mod[ability] + bonus : null, save: sp.save ? { ability: sp.save, dc: book.attacks.spell_save_dc_base + mod[ability] + bonus } : null, proficient: true,
-      damage: `${roll}${signedMod(sp.dice.plus ? mod[sp.dice.plus] : 0)} ${damageType(sp)}`, beams: sp.upgrade?.kind === 'beams' && step > 1 ? step : null, versatile: null, reach: sp.reach ?? sp.range, mastery: null };
+    const dc = book.attacks.spell_save_dc_base + mod[ability] + bonus;
+    return { name, kind: 'spell', class: from, ability, bonus: sp.attack ? mod[ability] + bonus : null, save: sp.save && !sp.attack ? { ability: sp.save, dc } : null, proficient: true,
+      damage: `${roll}${signedMod(sp.dice.plus ? mod[sp.dice.plus] : 0)} ${damageType(sp)}`, shots: shotsOf(sp, step), burst: burstOf(sp, dc), versatile: null, reach: sp.reach ?? sp.range, mastery: null, note: effectNote(sp) };
   });
   const breaths = speciesTraits.flatMap(t => {
     const m = t.text.match(/(\d+)-foot Cone or a (\d+)-foot Line[^.]*\. Each creature in that area must make a (\w+) saving throw \(DC (\d+) plus your (\w+) modifier and Proficiency Bonus\)\. On a failed save, a creature takes (\d+d\d+) damage of the type determined by your .+? trait\..*?This damage increases by \d+d\d+ when you reach character levels (\d+) \((\d+d\d+)\), (\d+) \((\d+d\d+)\), and (\d+) \((\d+d\d+)\)/);
     if (!m) return [];
     const roll = [[+m[7], m[8]], [+m[9], m[10]], [+m[11], m[12]]].filter(([lv]) => total >= lv).at(-1)?.[1] ?? m[6];
     return [{ name: t.name, kind: 'trait', class: species.name, ability: m[5], bonus: null, save: { ability: m[3], dc: +m[4] + mod[m[5]] + bonus }, proficient: true,
-      damage: `${roll} ${optionRow?.['Damage Type'] ?? 'of your ancestry'}`, beams: null, versatile: null, reach: `${m[1]}-foot Cone or ${m[2]}-foot Line`, mastery: null }];
+      damage: `${roll} ${optionRow?.['Damage Type'] ?? 'of your ancestry'}`, versatile: null, reach: `${m[1]}-foot Cone or ${m[2]}-foot Line`, mastery: null }];
   });
   const attacks = [...magicWeapons.map(x => strike(x.w, x)), ...carriedWeapons.map(w => strike(w)), strike(UNARMED), ...ownAttacks, ...spellAttacks, ...innateAttacks, ...breaths]
     .map(a => ({ criticalFrom: 20, ...a, riders: [...(a.riders ?? []), ...riders.filter(r => r.any && a.bonus !== null && a.bonus !== undefined).map(r => r.note)] }));
@@ -2445,18 +2471,10 @@ export function character(book, state) {
     if (has) senses[has[1]] = senses[has[1]] && more?.[1] === has[1] ? senses[has[1]] + +more[2] : Math.max(senses[has[1]] ?? 0, +has[2]);
     if (to) senses[to[1]] = Math.max(senses[to[1]] ?? 0, +to[2]);
   }
-  const sizes = species?.size.match(/\b(Tiny|Small|Medium|Large)\b/g) ?? [];
   if (sizes.length > 1 && !sizes.includes(state.size)) fail('size', `Choose ${sizes.join(' or ')}.`);
-  const size = sizes.length > 1 ? state.size : sizes[0];
-  const things = [...items.flatMap(weigh), ...(equipment.bought ? weigh(equipment.bought.name) : [])];
+  const { things, ...weight } = loadOf(equipment.bought ? withBought(equipment.bought) : items, coin);
   const unweighed = [...things.filter(x => x.weight === null).map(x => x.item), ...carried.map(x => x.name), ...magicItems.filter(m => m.item).map(m => m.item.name)];
-  // Capacity needs both a size and a Strength; until the player has chosen
-  // them it's unknown, not zero.
-  const capacity = Number.isFinite(scores.Strength) ? W.carrying.find(r => r.sizes.includes(size)) ?? null : null;
-  const load = {
-    items: things.filter(x => x.weight !== null).reduce((n, x) => n + x.weight, 0), coins: coin / W.coinsPerPound, unweighed,
-    carry: capacity ? scores.Strength * capacity.carry : null, drag: capacity ? scores.Strength * capacity.drag : null,
-  };
+  const load = { ...weight, unweighed, carry, drag: capacity ? scores.Strength * capacity.drag : null };
   // More than the character can carry is the rule's to say ("While dragging,
   // … your Speed can be no more than 5 feet").
   load.over = load.carry !== null && load.items + load.coins > load.carry ? W.overloaded : null;

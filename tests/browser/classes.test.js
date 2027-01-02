@@ -146,11 +146,12 @@ test('classes that don\'t load say so, and the shelf still opens', async () => {
     await page.setRequestInterception(true);
     page.on('request', r => (/euphonia-classes/.test(r.url()) ? r.abort() : r.continue()));
     await page.evaluate(() => { location.hash = 'classes'; });
-    await page.waitForFunction(() => /didn’t load/.test(document.querySelector('.class-status').textContent));
+    await page.waitForFunction(() => document.querySelector('#the-books > .didnt-load')?.checkVisibility());
     await page.click('#tab-builder');
     await page.evaluate(() => { location.hash = 'books'; });
     await page.waitForSelector('.shelf:not([hidden]) .book', { visible: true });
     expect(await page.$eval('.class-status', s => s.textContent)).toBe('');
+    expect(await page.$('.didnt-load')).toBeNull();
   } finally { await close(); }
 });
 

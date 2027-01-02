@@ -1,6 +1,8 @@
 // The books tab's views, one shown at a time: the shelf (#books), the classes
 // (#classes) and each class's page (#class-counsellor …). The shelf is in the
 // page; the rest (scripts/euphonia-classes.js) come when the tab first opens.
+import { didntLoad } from './euphonia.load.js';
+
 const SHELF = 'books', LIST = 'classes';
 
 // Whether an address is the books tab's.
@@ -10,7 +12,7 @@ export function initBooks(panel) {
   const shelf = panel.querySelector(`[data-view=${SHELF}]`);
   const status = Object.assign(document.createElement('p'), { className: 'class-status', role: 'status' });
   panel.append(status);
-  let at = shelf, wanted = null, coming = null;
+  let at = shelf, wanted = null, coming = null, fault = null;
   const named = name => panel.querySelector(`[data-view="${CSS.escape(name)}"]`);
   const fetchClasses = () => {
     coming ??= import('virtual:euphonia-classes').then(m => status.insertAdjacentHTML('beforebegin', m.default));
@@ -29,12 +31,14 @@ export function initBooks(panel) {
     wanted = name;
     const classes = fetchClasses();
     status.textContent = '';
+    fault?.remove();
     if (name !== SHELF && !named(LIST)) {
       showOnly(null);
       status.textContent = 'Opening the classes…';
-      try { await classes; } catch { status.textContent = 'The classes didn’t load. Reload the page to try again.'; return; }
+      const err = await classes.then(() => null, e => e);
       if (wanted !== name) return;
       status.textContent = '';
+      if (err) { panel.append(fault = didntLoad('The classes', err)); return; }
     }
     const from = at;
     at = named(name) ?? named(LIST);

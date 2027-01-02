@@ -7,6 +7,7 @@ import * as engine from '../src/euphonia/euphonia.character.js';
 import { checkReading, steps, ranked, pages, why, fnv1a, answerKey, usesOf, freshPlay, act, tonight, asked, moveKey, borrowed, saidOfSomebody } from '../src/euphonia/euphonia.reading.js';
 import { landing } from '../src/euphonia/euphonia.door.js';
 import { SYMBOLS } from '../src/euphonia/euphonia.reading.symbols.js';
+import { blank, encode } from '../src/euphonia/euphonia.build.js';
 import { openSaves } from '../src/euphonia/euphonia.saves.js';
 import { injectEuphonia, readingPictures } from './euphonia-page.js';
 import { projectFiles } from './project-files.mjs';
@@ -60,8 +61,8 @@ export function verifyEuphoniaReading({ data = SITE, exported = existsSync(file(
   if (fnv1a('') !== 0x811c9dc5 || fnv1a('a') !== 0xe40c292c || fnv1a('foobar') !== 0xbf9cf968) fail('the lot isn\'t FNV-1a');
   // Saving: an old single character joins the list, play stays out of the
   // build, and a browser that refuses storage still works and says so.
-  const store = fakeStore({ 'pm-euphonia-character': 'OLD' }), s = openSaves(store);
-  if (s.list()[0]?.code !== 'OLD' || s.current()?.code !== 'OLD' || store.getItem('pm-euphonia-character') !== null) fail('the old saved character isn\'t carried into the list');
+  const OLD = encode({ ...blank(), name: 'A' }), store = fakeStore({ 'pm-euphonia-character': OLD }), s = openSaves(store);
+  if (s.list()[0]?.code !== OLD || s.current()?.code !== OLD || store.getItem('pm-euphonia-character') !== null) fail('the old saved character isn\'t carried into the list');
   const id = s.put(null, 'B', 'NEW'); s.setPlay(id, { hp: 1 });
   if (s.list().length !== 2 || s.current().id !== id || s.play(id).hp !== 1 || s.list().some(c => 'hp' in c)) fail(`saving: ${JSON.stringify(s.list())}`);
   s.remove(id); if (s.list().length !== 1 || s.play(id) !== null) fail('removing a character leaves it or its play');

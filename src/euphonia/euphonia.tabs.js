@@ -17,6 +17,7 @@ import { decode } from './euphonia.build.js';
 import { openSaves } from './euphonia.saves.js';
 import { brought } from './euphonia.address.js';
 import { saw } from './euphonia.seer.js';
+import { didntLoad, json } from './euphonia.load.js';
 import { showDrawing } from './euphonia.drawing.js';
 import { initBooks, isBooks } from './euphonia.classes.js';
 
@@ -58,7 +59,11 @@ function initTabs(list) {
   // behind it, so it comes back to the globe.
   const leftAt = names.map(n => (n === 'map' ? '#globe' : `#${n}`));
   const showBooks = initBooks(panels[booksTab]);
-  const startGlobe = () => { globe ??= initMap(map); };
+  const instead = (place, what) => err => {
+    place.removeAttribute('aria-busy');
+    place.replaceChildren(didntLoad(what, err));
+  };
+  const startGlobe = () => { globe ??= initMap(map).catch(instead(map.querySelector('.map-globe'), 'The globe')); };
   // Contents is a page of the globe's panel. Pressed over another tab it turns
   // to the globe, whose own code then opens it, by the press or, still loading,
   // by the address. Put away with nothing chosen, it goes back to that tab as
@@ -105,7 +110,7 @@ function initTabs(list) {
     if (i !== mapTab) leftAt[i] = location.hash;
     if (i === mapTab) startGlobe();
     if (i === booksTab) showBooks(location.hash.slice(1), { followed, within, returned });
-    if (isBuilder && !builder) builder = import('./euphonia.builder.js').then(m => m.initBuilder(panels[i]));
+    if (isBuilder && !builder) builder = import('./euphonia.builder.js').then(m => m.initBuilder(panels[i])).catch(instead(panels[i], 'The character builder'));
     if (isReading && !reading) {
       // Before the panel's first paint, so no one sees the other opening first.
       const shown = framed() ? 'intro' : 'plain';
@@ -114,14 +119,13 @@ function initTabs(list) {
       const picture = panels[i].querySelector('.r-picture');
       if (location.hash === '#reading' && framed()) showDrawing(picture, picture.dataset.drawing);
       else picture.hidden = true;
-      const file = fetch(readingFile).then(r => r.json());
-      reading = import('./euphonia.reading.ui.js').then(m => m.initReading(panels[i], file));
+      reading = Promise.all([import('./euphonia.reading.ui.js'), json(readingFile)]).then(([m, file]) => m.initReading(panels[i], file)).catch(instead(panels[i], 'The Reading'));
     }
     if (i === rooftopTab && !rooftop) {
       // Asked for beside the game's code rather than after it. Without it the
       // game is all there but the picture.
       const drawn = showDrawing(panels[i].querySelector('.roof-picture'), 'euphonia.rooftop.svg');
-      rooftop = import('./euphonia.rooftop.js').then(m => { m.initRooftop(panels[i]); return drawn; });
+      rooftop = import('./euphonia.rooftop.js').then(m => { m.initRooftop(panels[i]); return drawn; }).catch(instead(panels[i], 'The rooftop'));
     }
     // Where to come back to; the colophon, down the page, is no place to open.
     try { if (!inFoot()) localStorage.setItem(LAST, location.hash); } catch { /* no storage: every visit is a first */ }

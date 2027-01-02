@@ -4,7 +4,7 @@
 // last few rolls. What a roll comes to and how it reads is euphonia.roll.js's;
 // the dice's shapes are euphonia.die.js's.
 import { prefersReducedMotion } from '../utils/sceneKit.js';
-import { h } from './euphonia.dom.js';
+import { capital, h } from './euphonia.dom.js';
 import { inline } from './euphonia.markdown.js';
 import { TURNS, TURN_MS, dieHtml } from './euphonia.die.js';
 import { check, critical as twice, damageOf, forRoll20, harm, toHit } from './euphonia.roll.js';
@@ -185,6 +185,12 @@ export function rollTray() {
     return chosen === 'advantage' ? { way: null, why: `Advantage and Disadvantage cancel. Disadvantage: ${disadvantage}.` } : { way: 'disadvantage', why: `Disadvantage: ${disadvantage}. Advantage would cancel it.` };
   }
   const harmPicture = r => rollPicture({ what: r.what, how: `${r.dice.length > DRAWN ? r.total - r.plus : r.dice.join(' + ')}${added(r.plus)}`, sides: r.sides, dice: r.dice, total: r.total, state: r.critical ? 'critical' : null });
+  // A save's DC where the total stands, over the die its damage will throw.
+  const dcPicture = (what, { damage, save: { ability, dc } }) => {
+    const { formula, dice } = damageOf(damage), picture = rollPicture({ what, how: dice ? `${ability} save` : `${ability} save. ${damage}`, sides: dice ? Number(formula.match(/d(\d+)/)[1]) : 20, dice: [''], total: `DC ${dc}`, state: 'dc' });
+    picture.land();
+    return picture;
+  };
   // The buttons that roll an attack's damage, a set for each blow that may
   // land. Each is used once: its dice take the blow's place in the tray, which
   // shrinks to a line over them, and the keyboard goes to the next set, or back
@@ -235,17 +241,16 @@ export function rollTray() {
         });
       };
     },
-    // An attack: its d20 first, one for each beam, then its damage. One that
-    // forces a save rolls no d20, and its damage is never critical. `basis` is
+    // An attack: its d20 first, one for each ray or beam, then its damage. One
+    // that forces a save rolls no d20, and its damage is never critical; nor is
+    // a burst's, which follows its attack hit or miss. `basis` is
     // the sheet's note on what the bonus already counts.
     attack(a) {
       return button => {
         press(button);
         const riders = reminders(a.riders);
         if (a.save) {
-          const { formula, kind, dice } = damageOf(a.damage), save = `${a.save.ability} save`;
-          const picture = rollPicture({ what: a.name, how: dice ? save : `${save}. ${a.damage}`, sides: dice ? Number(formula.match(/d(\d+)/)[1]) : 20, dice: [''], total: `DC ${a.save.dc}`, state: 'dc' });
-          picture.land();
+          const { formula, kind } = damageOf(a.damage), save = `${a.save.ability} save`, picture = dcPicture(a.name, a);
           shown.replaceChildren(picture.el);
           speak(said(a.name, null, `DC ${a.save.dc} ${save}. ${a.damage}.`), riders); remind([riders]);
           setLine(forRoll20(`${a.name} damage`, [formula], kind));
@@ -254,19 +259,21 @@ export function rollTray() {
           return;
         }
         const { way: rolled, why } = spend(a.disadvantage);
-        const blows = Array.from({ length: a.beams ?? 1 }, (_, i) => {
-          const r = toHit(a, { way: rolled }), which = a.beams ? `, beam ${i + 1}` : '', picture = d20Picture(a.beams ? `Beam ${i + 1}` : `${a.name} to hit`, r, { way: rolled });
+        const blows = Array.from({ length: a.shots?.count ?? 1 }, (_, i) => {
+          const r = toHit(a, { way: rolled }), which = a.shots ? `, ${a.shots.each} ${i + 1}` : '', picture = d20Picture(a.shots ? capital(`${a.shots.each} ${i + 1}`) : `${a.name} to hit`, r, { way: rolled });
           return { r, which, picture, was: `${a.name}${which}, ${r.total} to hit${r.critical ? `. Critical Hit${r.natural === 20 ? '' : ' if it lands'}` : ''}`, damages: r.misses ? [] : damagesOf(a, `${a.name}${which}`, r.critical, which) };
         });
-        shown.replaceChildren(...(a.beams ? [h('p', { class: 'tray-was', ...hidden }, `${a.name} to hit`)] : []), ...blows.map(b => b.picture.el));
+        // A burst's dice wait beside the d20, whatever it comes to.
+        const burst = a.burst && { picture: dcPicture('Hit or miss', a.burst), was: `${a.name}, hit or miss, DC ${a.burst.save.dc} ${a.burst.save.ability} save`, damages: [{ words: `Roll ${damageOf(a.burst.damage).kind} damage`, label: `${a.name} burst`, damage: a.burst.damage, critical: false }] };
+        shown.replaceChildren(...(a.shots ? [h('p', { class: 'tray-was', ...hidden }, `${a.name} to hit`)] : []), ...blows.map(b => b.picture.el), ...(burst ? [burst.picture.el] : []));
         toss(blows.map(b => b.picture), () => {
-          const lands = blows.some(b => !b.r.misses), told = [a.basis || null, why, lands ? riders : null];
-          speak(blows.map(({ r, which }) => said(`${a.name}${which}`, r.total, r.text)), ...told);
+          const lands = blows.some(b => !b.r.misses), told = [a.basis || null, a.note ? `${a.note}.` : null, why, lands ? riders : reminders(a.burst?.riders)];
+          speak(blows.map(({ r, which }) => said(`${a.name}${which}`, r.total, r.text)), burst && said(`${a.name}, hit or miss`, null, `DC ${a.burst.save.dc} ${a.burst.save.ability} save: ${a.burst.damage}, to ${a.burst.to}.`), ...told);
           // Damage with no dice has nothing to throw, so it is said.
           remind([lands && damageOf(a.damage)?.dice === false ? `${a.damage}${blows[0].r.natural === 20 ? '' : ' if it lands'}.` : null, ...told]);
           keep(blows.map(b => b.r.total), a.name);
           setLine(forRoll20(`${a.name} to hit`, blows.map(b => b.r.formula)));
-          offer(blows);
+          offer(burst ? [...blows, burst] : blows);
           inView();
         });
       };

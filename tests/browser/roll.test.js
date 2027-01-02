@@ -15,6 +15,8 @@ const champion = roster.find(p => p.build.classes[0].subclass === 'Champion').bu
 const warlock = roster.find(p => p.build.classes[0].class === 'Warlock').build;
 const saver = roster.map(p => p.build).find(b => rules(b).attacks.some(a => a.save && damageOf(a.damage).dice));
 const themes = data('themes').themes.map(t => t.id);
+const THREE = ['Ice Knife', 'Arcane Hand', 'Scorching Ray'];
+const caster = { ...roster.find(p => p.build.classes[0].class === 'Wizard').build, classes: [{ class: 'Wizard', level: 9, subclass: 'Evoker' }], spellbooks: { Wizard: THREE }, spells: { Wizard: THREE } };
 const deep = { ...warlock, classes: [{ ...warlock.classes[0], level: 5 }] };
 
 // The next dice, as the faces they show: the page's chance, fixed.
@@ -164,7 +166,7 @@ describe.each([['phone', PHONE], ['desktop', DESKTOP]])('the builder\'s sheet on
   test('a cantrip of two beams rolls each, with its own damage', async () => {
     await close();
     await show(deep);
-    const attacks = rules(deep).attacks, blast = attacks.find(a => a.beams === 2);
+    const attacks = rules(deep).attacks, blast = attacks.find(a => a.shots?.each === 'beam');
     await fix(page, [20, 20], [1, 20]);
     await press(page, name(blast));
     expect((await said(page)).slice(0, 2)).toEqual([expect.stringContaining('beam 1'), expect.stringContaining('It misses.')]);
@@ -172,6 +174,56 @@ describe.each([['phone', PHONE], ['desktop', DESKTOP]])('the builder\'s sheet on
     expect(await copied(page)).toBe(forRoll20(`${blast.name} to hit`, Array(2).fill(d20(blast.bonus))));
     expect(await axe(page, '.sheet')).toEqual([]);
     expect(errors).toEqual([]);
+  });
+
+  const row = a => page.$$eval('.sheet-attacks li', (ls, n) => [...ls.find(l => l.querySelector('strong').textContent === n).querySelectorAll('p')].map(p => p.textContent), a.name);
+  test('a spell of three rays rolls each, and says so', async () => {
+    await close();
+    await show(caster);
+    const ray = rules(caster).attacks.find(a => a.name === 'Scorching Ray');
+    expect((await row(ray))[1]).toBe('3 rays, 2d6 Fire each · 120 feet');
+    await fix(page, [20, 20], [1, 20], [10, 20]);
+    await press(page, name(ray));
+    expect((await pictured(page)).map(l => l.says[0])).toEqual(['Ray 1', 'Ray 2', 'Ray 3']);
+    expect(await offered(page)).toEqual(['Roll critical damage, ray 1', 'Roll damage, ray 3']);
+    expect(await copied(page)).toBe(forRoll20('Scorching Ray to hit', Array(3).fill(d20(ray.bonus))));
+    expect(errors).toEqual([]);
+  });
+
+  test.each([[20, ['Roll critical damage', 'Roll Cold damage']], [1, ['Roll Cold damage']]])('Ice Knife on a %i: its attack, and the Cold either way', async (face, offers) => {
+    const knife = rules(caster).attacks.find(a => a.name === 'Ice Knife'), { dc } = knife.burst.save;
+    expect((await row(knife)).slice(0, 3)).toEqual([`Ice Knife ${signed(knife.bonus)} to hit`, '1d10 Piercing · 60 feet', `Hit or miss, DC ${dc} Dexterity save: 2d6 Cold, to the target and each creature within 5 feet of it`]);
+    await fix(page, [face, 20]);
+    await press(page, name(knife));
+    expect((await said(page))[1]).toBe(`Ice Knife, hit or miss DC ${dc} Dexterity save: 2d6 Cold, to the target and each creature within 5 feet of it.`);
+    // A higher slot raises the Cold, so a miss says so too.
+    expect((await said(page)).at(-1)).toMatch(/^Not added: With a higher slot: The Cold damage increases/);
+    expect(await offered(page)).toEqual(offers);
+    expect(await copied(page)).toBe(forRoll20('Ice Knife to hit', [d20(knife.bonus)]));
+    expect(await axe(page, '.sheet')).toEqual([]);
+    if (face === 20) {
+      await choose(page, 'Roll critical damage');
+      expect(await copied(page)).toBe('Ice Knife critical damage: [[2d10]] Piercing');
+    }
+    await choose(page, 'Roll Cold damage');
+    expect(await copied(page)).toBe('Ice Knife burst damage: [[2d6]] Cold');
+    expect((await said(page)).at(-1)).not.toContain('Critical');
+    expect(errors).toEqual([]);
+  });
+
+  test('Arcane Hand rolls its Clenched Fist, and says so', async () => {
+    const hand = rules(caster).attacks.find(a => a.name === 'Arcane Hand'), [head, sub, notes] = await row(hand);
+    expect([head, sub]).toEqual([`Arcane Hand ${signed(hand.bonus)} to hit`, '5d8 Force · 120 feet']);
+    expect(notes).toMatch(/^Clenched Fist; the hand’s other effects are in the spell\. With a higher slot: /);
+    // What it rolls, so not among what wasn't added.
+    await fix(page, [12, 20]);
+    await press(page, name(hand));
+    expect((await said(page)).slice(1).map(t => t.slice(0, 27))).toEqual(['Clenched Fist; the hand’s o', 'Not added: With a higher sl']);
+  });
+
+  test('an ability is rolled with its own article', async () => {
+    const names = await page.$$eval('.sheet .roll', bs => bs.map(b => b.getAttribute('aria-label')));
+    expect(names.filter(n => /^Roll an? /.test(n)).map(n => n.split(' ').slice(1, 3).join(' ')).filter((n, i, all) => all.indexOf(n) === i)).toEqual(['a Strength', 'a Dexterity', 'a Constitution', 'an Intelligence', 'a Wisdom', 'a Charisma']);
   });
 
   test('an attack that forces a save shows its DC, and rolls no d20', async () => {

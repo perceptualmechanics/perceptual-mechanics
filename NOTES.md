@@ -4998,3 +4998,12 @@ In Chrome and Firefox it holds 60 fps turning, zoomed, with a road held and a re
 
 - **Negative Energy is the same light as the other planes, black where they're white and purple for their color.** Its dot had filled 42% of its glow, with a bright ring round it. It's now drawn by the same lines as theirs, so its dot, its glow and its dimming with distance can't differ from them.
 - **The test of the die's tumble watches it tumble.** It had looked for movement once the die was down, and on a busy machine the last of it could be over.
+
+### 7.35.0 — What a reader meets first
+
+- **Ice Knife and Arcane Hand are attacks.** Each showed a saving throw beside its attack's damage. Ice Knife now attacks for 1d10 Piercing, then, hit or miss, gives its Dexterity save against 2d6 Cold: the Cold can always be rolled, and a Critical Hit doubles only the Piercing. Arcane Hand shows its Clenched Fist. They're the only two spells that attack and force a save as well, and the build fails if a third appears.
+- **Scorching Ray rolls its three rays,** each with its own attack and damage, as Eldritch Blast's beams did. The sheet says so the same way for both: "3 rays, 2d6 Fire each".
+- **Armor the builder buys replaces the kit's,** which is sold for half its price as the SRD has it, and is never more than the character can carry. A level 5 Revelator with Strength 8 had a Breastplate and the kit's Scale Mail, 129.76 lb. of a possible 120. Over 760 characters, armor was bought for 436 and overloaded none. Where the player says to wear the kit's own, nothing is bought or sold.
+- **A tab that doesn't load says so,** with a Try again button, which loads the page again on that tab. The globe had stayed blank, and the builder had waited for good. The message stands in the middle of the same room in every tab, the classes' included, with nothing drawn behind it.
+- **Saved characters that can't be read are set aside, never written over,** and every one that can be is kept, even from a list cut off in the middle. One damaged list had stopped the builder from opening.
+- **"Roll an Intelligence check",** for those who hear the page. It had said "a".

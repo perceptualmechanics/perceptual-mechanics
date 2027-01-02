@@ -130,6 +130,12 @@ body { background: var(--ground); font-family: var(--type); padding-inline: env(
   padding: 0 var(--gutter); box-sizing: border-box;
 }
 .euphonia-top.is-builder { height: auto; }
+/* A tab that didn't load (euphonia.load.js) holds its line and button alone,
+   in the middle of the room the globe has, and no ground or emblem of its own. */
+.euphonia-top.is-builder:has(> [role=tabpanel]:not([hidden]) > .didnt-load) { height: calc(100svh - var(--tab-bar)); }
+.euphonia-top > [role=tabpanel]:not([hidden]):has(> .didnt-load) { display: grid; grid-template-columns: minmax(0, 1fr); min-height: 0; margin-block: 0; padding: 0; }
+:root[data-ornament] .builder:has(> .didnt-load)::before, :root[data-ornament] .builder:has(> .didnt-load)::after { content: none; }
+.didnt-load { place-self: center; text-align: center; }
 .euphonia-top header.masthead { border: 0; padding: 0; margin: 0; }
 .visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 /* The bar wraps upward where it must, so the tabs stay standing on its rule
@@ -711,6 +717,8 @@ mark.map-mention:focus { outline: 1px solid var(--accent); outline-offset: 1px; 
 .b-button:disabled { color: var(--text-dim); border-color: var(--rule); cursor: default; }
 .b-tools { display: flex; flex-wrap: wrap; gap: 0.6rem; align-items: center; }
 .b-tools .b-note { flex-basis: 100%; margin: 0; }
+.b-told { margin: 0; }
+.b-told:empty { display: none; }
 .b-note { color: var(--text-muted); font-size: 0.85rem; margin: 0 0 0.7rem; }
 .b-problem { color: var(--text-muted); font-size: 0.88rem; margin: -0.3rem 0 0.7rem; }
 /* What's left reads as a note until the player works in its section. A broken rule never does. */

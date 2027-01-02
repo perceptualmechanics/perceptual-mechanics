@@ -18,7 +18,11 @@ export function decode(code) {
   try {
     const bin = atob(code.replace(/-/g, '+').replace(/_/g, '/'));
     const state = JSON.parse(new TextDecoder().decode(Uint8Array.from(bin, c => c.charCodeAt(0))));
-    return state && typeof state === 'object' && Array.isArray(state.classes) ? { ...blank(), ...state, classes: state.classes.map(current) } : null;
+    if (!state || typeof state !== 'object' || !Array.isArray(state.classes)) return null;
+    // A choice of another kind than the builder keeps there (a name that is a
+    // number, a null) is left as if never made.
+    const whole = blank(), kept = Object.entries(state).filter(([k, v]) => !(k in whole) || (v !== null && typeof v === typeof whole[k] && Array.isArray(v) === Array.isArray(whole[k])));
+    return { ...whole, ...Object.fromEntries(kept), classes: state.classes.map(current) };
   } catch { return null; }
 }
 // The character without the choices something it left made. Each choice is

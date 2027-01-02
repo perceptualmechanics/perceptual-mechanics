@@ -397,8 +397,22 @@ export function verifyEuphoniaBuilder({ engine = defaultEngine, srd = read('srd'
   if (!(paladin1?.shield && paladin1.armorClass.ac === 18)) fail(`a level 1 Paladin's Chain Mail and Shield give ${paladin1?.armorClass.ac}, not 18`);
   if (!(wizard1 && !wizard1.armor && wizard1.armorClass.ac === 10 + wizard1.mod.Dexterity)) fail('a Wizard, trained in no armor, should wear none');
   const fighter5 = geared([{ class: 'Fighter', level: 5, subclass: 'Champion' }]), weak5 = geared([{ class: 'Fighter', level: 5, subclass: 'Champion' }], { ...ABLE, Strength: 12 });
-  if (!(fighter5?.armor?.name === 'Splint Armor' && fighter5.armorClass.ac === 17 && fighter5.equipment.gold === 4 + 14 + 500 - 200 && fighter5.equipment.levelGold === 500 && fighter5.equipment.roll === '1d10 × 25 GP'))
-    fail(`a level 5 Fighter should buy Splint Armor with the table's 500 GP, 318 left: ${JSON.stringify(fighter5 && [fighter5.armor?.name, fighter5.equipment.gold, fighter5.equipment.roll])}`);
+  if (!(fighter5?.armor?.name === 'Splint Armor' && fighter5.armorClass.ac === 17 && fighter5.equipment.gold === 4 + 14 + 500 - 200 + 75 / 2 && fighter5.equipment.sold[0]?.item === 'Chain Mail' && fighter5.load.items === fighter1.load.items - 55 + 60 && fighter5.equipment.levelGold === 500 && fighter5.equipment.roll === '1d10 × 25 GP'))
+    fail(`a level 5 Fighter should buy Splint Armor with the table's 500 GP and the 37.5 its Chain Mail sells for, 355.5 left, and carry only the one: ${JSON.stringify(fighter5 && [fighter5.armor?.name, fighter5.equipment.gold, fighter5.equipment.roll])}`);
+  // Armor is bought only where it can be carried with the rest, and the kit's
+  // own is neither sold nor replaced where the player wears it.
+  let armed = 0;
+  for (const c of book.classes) for (const Strength of [6, 8, 10, 15]) {
+    const state = someone([{ class: c.name, level: 5 }], { base: { ...ABLE, Strength }, increases: {} }), got = run(state, `${c.name} 5, Strength ${Strength}`), { bought, sold, kits } = got?.equipment ?? {};
+    if (!bought) continue;
+    armed++;
+    if (got.load.over) fail(`a ${c.name} 5 with Strength ${Strength} is bought ${bought.name} and carries ${got.load.items + got.load.coins} lb. of ${got.load.carry}`);
+    const own = kits.flatMap(k => k.items).filter(i => srd.armor.items.some(a => a.name === i && a.category !== 'Shield'));
+    if (sold.map(x => x.item).join() !== own.join()) fail(`a ${c.name} 5 bought ${bought.name} and sold ${sold.map(x => x.item).join() || 'nothing'}, not ${own.join() || 'nothing'}`);
+    const worn = got.inventory.wearOptions.includes(own[0]) && run({ ...state, inventory: { wear: own[0] } }, `${c.name} 5 in its own ${own[0]}`);
+    if (worn && !(worn.armor?.name === own[0] && !worn.equipment.bought && !worn.equipment.sold.length)) fail(`a ${c.name} 5 told to wear its ${own[0]}: ${JSON.stringify([worn.armor?.name, worn.equipment.bought, worn.equipment.sold])}`);
+  }
+  if (!armed) fail('no class is bought armor at level 5, so buying it is never checked');
   if (!(weak5 && weak5.armor?.name === 'Breastplate' && weak5.armorClass.ac === 16 && weak5.speed === 30)) fail(`at Strength 13 a level 5 Fighter can't wear Splint, and takes the Breastplate over Chain Mail (the same AC, no Disadvantage on Stealth): ${weak5?.armor?.name}, ${weak5?.armorClass.ac}`);
   const barbarian11 = geared([{ class: 'Barbarian', level: 11, subclass: 'Path of the Berserker' }], { ...ABLE, Dexterity: 17 });
   if (!(barbarian11?.armor?.name === 'Half Plate Armor' && barbarian11.armorClass.ac === 17)) fail(`Half Plate at Dexterity 18 gives ${barbarian11?.armorClass.ac}, not 15 + 2`);
@@ -727,6 +741,17 @@ export function verifyEuphoniaBuilder({ engine = defaultEngine, srd = read('srd'
   const casting = wizard5?.spellcasting.find(x => x.class === 'Wizard');
   if (!(casting?.dc === srd.attacks.spell_save_dc_base + wizard5.mod.Intelligence + wizard5.bonus && bolt?.bonus === wizard5.mod.Intelligence + wizard5.bonus && bolt.damage === `${boltSpell.upgrade.steps.filter(([lv]) => lv <= 5).at(-1)[1]} Fire`))
     fail(`a Wizard 5: ${JSON.stringify({ casting: casting && [casting.ability, casting.dc, casting.attack], bolt })}`);
+  // The spells that both attack and force a save, by name: each is an attack,
+  // and its save is not that attack's. A third has to be read before it ships.
+  const both = [...book.spellFacts.values()].filter(sp => sp.attack && sp.save).map(sp => sp.name).sort();
+  if (both.join() !== 'Arcane Hand,Ice Knife') fail(`the spells that attack and force a save as well are ${both.join(', ')}, not Arcane Hand and Ice Knife`);
+  const BOTH = ['Ice Knife', 'Arcane Hand', 'Scorching Ray'];
+  const evoker9 = run(someone([{ class: 'Wizard', level: 9, subclass: 'Evoker' }], { spellbooks: { Wizard: BOTH }, spells: { Wizard: BOTH } }), 'Wizard 9');
+  const spell = evoker9?.spellcasting.find(x => x.class === 'Wizard'), [knife, hand, ray] = ['Ice Knife', 'Arcane Hand', 'Scorching Ray'].map(n => hitOf(evoker9, n));
+  if (!(knife?.bonus === spell.attack && knife.save === null && knife.damage === '1d10 Piercing' && JSON.stringify(knife.burst) === JSON.stringify({ damage: '2d6 Cold', save: { ability: 'Dexterity', dc: spell.dc }, to: 'the target and each creature within 5 feet of it', riders: knife.riders })))
+    fail(`Ice Knife: ${JSON.stringify(knife)}`);
+  if (!(hand?.bonus === spell.attack && hand.save === null && hand.burst === null && hand.damage === '5d8 Force' && hand.note === 'Clenched Fist; the hand’s other effects are in the spell')) fail(`Arcane Hand: ${JSON.stringify(hand)}`);
+  if (!(ray?.shots?.count === 3 && ray.shots.each === 'ray' && ray.damage === '2d6 Fire')) fail(`Scorching Ray: ${JSON.stringify(ray)}`);
   const fists = hitOf(lion, 'Unarmed Strike');
   if (!(fists?.ability === 'Intelligence' && fists.damage === `${1 + lion.mod.Intelligence} Force`)) fail(`a Lionskin's gauntlets: ${JSON.stringify(fists)}`);
   const counsellor = run(someone([{ class: 'Counsellor', level: 1 }], { base: { ...ABLE, Intelligence: 18 } }), 'Counsellor 1');

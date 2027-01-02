@@ -907,9 +907,24 @@ function spells() {
     if (/Cantrip Upgrade\./.test(text) && !(kind || beams)) throw new Error(`the cantrip "${lines[i].text}" grows in a way the export can't read`);
     const upgrade = kind ? { kind, steps: [[+growth[2], growth[3]], [+growth[4], growth[5]], [+growth[6], growth[7]]] }
       : beams ? { kind: 'beams', steps: [[+beams[2], wordNumber(beams[1])], [+beams[4], wordNumber(beams[3])], [+beams[6], wordNumber(beams[5])]] } : null;
+    // An attack roll for each of several ("You hurl three fiery rays. … Make a
+    // ranged spell attack for each ray"; "You hurl a beam of crackling
+    // energy", until a cantrip's level makes more).
+    const each = text.match(/\b(?:spell attack|attack roll) for each (\w+)\b/)?.[1] ?? null;
+    const hurled = each && text.match(new RegExp(`\\bYou hurl (\\w+) (?:\\w+ )?${each}s?\\b`))?.[1];
+    if (each && !hurled) throw new Error(`the spell "${lines[i].text}" attacks for each ${each}, and the export can't read how many`);
+    const shots = each ? { each, count: hurled === 'a' ? 1 : wordNumber(hurled) } : null;
+    // A spell that makes an attack and forces a save as well: what follows the
+    // attack whether it hits or not (Ice Knife), or, of several effects each
+    // under its own name, the one that attacks (Arcane Hand's Clenched Fist).
+    const after = attack && text.match(/Hit or miss, [^.]+\. The (target and each creature within \d+ feet of it) must succeed on an? (\w+) saving throw or take (\d+d\d+) (\w+) damage\./);
+    const burst = after ? { to: `the ${after[1]}`, save: after[2], dice: after[3], type: after[4] } : null;
+    const named = attack && save && description.match(/\*\*([\w ]+)\.\*\* The (\w+) [^*]*?\b[Mm]ake an? (?:melee|ranged) spell attack\b/);
+    const effect = named ? { name: named[1], of: named[2] } : null;
+    if (attack && save && !burst === !effect) throw new Error(`the spell "${lines[i].text}" attacks and forces a save in a way the export can't read`);
     out.push({ name: lines[i].text, level: head[1] ? +head[1] : 0, school: head[2] ?? head[3], classes: head[4].split(/,\s*/), casting, damage: DAMAGE.filter(d => dealt(d).test(text)),
       components: fields.Component, duration: fields.Duration, text: description,
-      range, reach, area, higher, attack, save, dice: hit ? { dice: hit[1], type: hit[2] ?? null } : null, upgrade });
+      range, reach, area, higher, attack, save, dice: hit ? { dice: hit[1], type: hit[2] ?? null } : null, upgrade, shots, burst, effect });
   }
   if (!out.length) throw new Error('the SRD has no spells');
   return out;
@@ -1108,6 +1123,8 @@ const data = {
     [item, titledTable(title, [column, 'Weight', 'Cost']).map(r => ({ name: r[column].replace(/ \(.*\)$/, ''), also: r[column].match(/\(also an? (.+?)\)$/)?.[1] ?? null, weight: pounds(r.Weight, `${item} "${r[column]}"`), cost: priced(r.Cost, `${item} "${r[column]}"`) }))])),
   // How many magic items one can be attuned to ("no more than three").
   attunement_max: wordNumber(wholeText().match(/You can be attuned to no more than (\w+) magic items at a time\./)?.[1] ?? 'none'),
+  // A sidebar's rule ("Selling Equipment"), so read from the words themselves.
+  resale: / Equipment fetches half its cost when sold\. /.test(words.map(w => w.text).join(' ')) ? 1 / 2 : (() => { throw new Error('the rule on selling equipment didn\'t read'); })(),
   coins_per_pound: wordNumber(wholeText().match(/so (\w+) coins weigh a pound/)?.[1] ?? 'none'),
   ammunition: titledTable('Ammunition', ['Type', 'Amount', 'Storage', 'Weight', 'Cost']).map(r => ({ name: r.Type, amount: +r.Amount, storage: r.Storage, weight: pounds(r.Weight, `ammunition "${r.Type}"`), cost: priced(r.Cost, `ammunition "${r.Type}"`) })),
   // What carrying more than the most means ("your Speed can be no more than

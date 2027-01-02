@@ -25,7 +25,7 @@ function linesOf(r) {
     ...Object.entries(r.defenses).flatMap(([k, v]) => list(k, v)), ...list('Hit Points from', r.hpFrom.map(x => `${x.hp} ${x.from}`)),
     ...list('Without armor', r.unarmored.map(u => `${u.ac} ${u.from}`)), ...list('Armor training', r.training),
     ...list('Weapons', [...r.weaponTraining.categories, ...r.weaponTraining.named]), ...list('Save', r.saves.map(s => `${s.ability} ${s.bonus}`)),
-    ...list('Attack', r.attacks.map(a => [a.name, a.save ? `DC ${a.save.dc} ${a.save.ability}` : a.bonus, a.damage, a.versatile, a.reach, ...a.riders].filter(x => x !== null && x !== undefined).join(' | '))),
+    ...list('Attack', r.attacks.map(a => [a.name, a.save ? `DC ${a.save.dc} ${a.save.ability}` : a.bonus, a.damage, a.shots && `${a.shots.count} ${a.shots.each}s`, a.versatile, a.reach, a.burst && `hit or miss, DC ${a.burst.save.dc} ${a.burst.save.ability}, ${a.burst.damage}, to ${a.burst.to}`, a.note, ...a.riders].filter(x => x !== null && x !== undefined).join(' | '))),
     ...list('Reads', r.read),
   ].map(String).sort();
 }

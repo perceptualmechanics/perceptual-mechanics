@@ -3,7 +3,7 @@
 // this file only asks and shows. The character lives in the address (?c=),
 // so a link is the character, and this browser remembers the last one.
 import { loadBook } from './euphonia.book.js';
-import { h, present } from './euphonia.dom.js';
+import { an, capital, h, present } from './euphonia.dom.js';
 import { PARAM, blank, encode, decode, builderLink, choiceOptions, placeGroups, alphabetical, dropChoices, classChoices, subclassChoices, firstFights, classFacts, counted } from './euphonia.build.js';
 import { chosenIn, classLine, languages as spoken, speciesLine } from './euphonia.chosen.js';
 import { openSaves } from './euphonia.saves.js';
@@ -58,22 +58,10 @@ async function personBuild(id) {
 export async function initBuilder(panel) {
   const form = panel.querySelector('.builder-form');
   const sheet = panel.querySelector('.sheet');
-  const status = form.querySelector('.builder-status');
-  // The skeleton the page shows while the rules load goes once they have, or
-  // haven't: then the status says why.
-  const loaded = () => { form.querySelector('.b-skeleton').remove(); form.removeAttribute('aria-busy'); };
-  let book, srd, languages, tongueNames, legal;
-  try {
-    const rules = await loadBook();
-    ({ srd, book, languages, legal } = rules);
-    // What a language field suggests: the real tongues of the cultures the
-    // book names (the ribbons' list), then the rules' own languages.
-    tongueNames = [...new Set([...rules.tongues.tongues.map(x => x.language), ...book.languages.standard, ...book.languages.rare])];
-  } catch (err) {
-    loaded();
-    status.textContent = `The rules didn't load (${err.message}); reload the page to try again.`;
-    return;
-  }
+  const { srd, book, languages, legal, tongues } = await loadBook();
+  // What a language field suggests: the real tongues of the cultures the
+  // book names (the ribbons' list), then the rules' own languages.
+  const tongueNames = [...new Set([...tongues.tongues.map(x => x.language), ...book.languages.standard, ...book.languages.rare])];
 
   // A link opens its character without touching the saved ones; it joins them
   // only once the player changes it. Without one, the character on the
@@ -160,8 +148,9 @@ export async function initBuilder(panel) {
   // The choices a class's own features ask: shown only when there are some.
   const optionSection = h('fieldset', { class: 'b-section', hidden: true }, h('legend', {}, 'Class choices'), kindBox, swapBox, pickBox, revelationBox, walkedBox, spellSetBox, formBox, measureBox, saveBox, weaponBox, masteryBox, optionBox, targetBox, noteBox, ruleBox);
 
-  loaded();
-  status.remove();
+  // What the page shows while the rules load goes once they have.
+  for (const waiting of form.querySelectorAll('.b-skeleton, .builder-status')) waiting.remove();
+  form.removeAttribute('aria-busy');
   // A newcomer meets four choices first: the name, and the class, species and
   // background everything else follows from. The rest opens once those three
   // are made, in the order a player needs it.
@@ -532,7 +521,6 @@ export async function initBuilder(panel) {
   // opens them, one taken as often as it allows closed in the rest; the art
   // it counts as where two are left; what it does; what the subclass gives
   // and closes; and the Regard they make.
-  const capital = w => w[0].toUpperCase() + w.slice(1);
   // Languages: the vernacular (the rules' Common), the two standard ones and
   // each feature's, named in the player's words, the real tongues suggested;
   // a language a feature names, given. Rebuilt only when the asking changes,
@@ -1097,7 +1085,7 @@ export async function initBuilder(panel) {
           h('thead', {}, h('tr', {}, h('th', { scope: 'col' }, 'Ability'), h('th', { scope: 'col' }, 'Score'), h('th', { scope: 'col' }, 'Modifier'), h('th', { scope: 'col' }, 'Saving throw'))),
           h('tbody', {}, result.saves.map(s => h('tr', {},
             h('th', { scope: 'row' }, s.proficient ? h('span', { class: 'prof', 'aria-hidden': 'true' }, '● ') : null, s.ability, s.proficient ? h('span', { class: 'visually-hidden' }, ' proficient') : null), h('td', {}, known(result.scores[s.ability])),
-            h('td', {}, rolls(result.mod[s.ability], `a ${s.ability} check`, s.ability)), h('td', {}, rolls(s.bonus, `a ${s.ability} saving throw`, `${s.ability} save`)))))),
+            h('td', {}, rolls(result.mod[s.ability], `${an(s.ability)} check`, s.ability)), h('td', {}, rolls(s.bonus, `${an(s.ability)} saving throw`, `${s.ability} save`)))))),
         // The scores again as a khipu, where the theme has one: the table says it to a screen reader.
         h('div', { class: 'sheet-khipu', 'aria-hidden': 'true', html: khipu(result.saves.map(s => result.scores[s.ability])) })),
       h('section', { class: 'sheet-block', 'aria-labelledby': 'sheet-combat' },
@@ -1132,8 +1120,9 @@ export async function initBuilder(panel) {
           const boxed = a.save ? words : [signed(a.bonus), h('span', { class: 'roll-unit' }, ' to hit')];
           return wholeRow(h('li', {},
             h('p', { class: 'sheet-attack' }, h('strong', {}, a.name), ' ', h('span', { class: 'sheet-bonus' }, !Number.isFinite(a.save ? a.save.dc : a.bonus) ? words : rollable(boxed, `Roll ${a.name}, ${words}`, dice.attack(a)))),
-            h('p', { class: 'sheet-sub' }, `${a.damage}${a.beams ? `, ${a.beams} beams` : ''}${a.versatile ? `; two-handed ${a.versatile}` : ''} · ${a.reach}`),
-            notes.length ? h('p', { class: 'sheet-sub sheet-quiet' }, capital(notes.join('; '))) : null));
+            h('p', { class: 'sheet-sub' }, `${a.shots ? `${a.shots.count} ${a.shots.each}s, ${a.damage} each` : a.damage}${a.versatile ? `; two-handed ${a.versatile}` : ''} · ${a.reach}`),
+            a.burst ? h('p', { class: 'sheet-sub' }, `Hit or miss, DC ${known(a.burst.save.dc)} ${a.burst.save.ability} save: ${a.burst.damage}, to ${a.burst.to}`) : null,
+            a.note || notes.length ? h('p', { class: 'sheet-sub sheet-quiet' }, [a.note, capital(notes.join('; '))].filter(Boolean).join('. ')) : null));
         }))),
       // The gear the builder sets the character up with: the kits, what its
       // features hand it, the armour it chose, the money left, and the magic
@@ -1148,8 +1137,8 @@ export async function initBuilder(panel) {
           result.inventory.removed.length ? [h('dt', {}, 'Taken out'), h('dd', {}, result.inventory.removed.join(', '))] : null,
           gear.carried.length ? [h('dt', {}, 'From your features'), h('dd', {}, gear.carried.map(x => `${x.name} (${x.from})`).join(', '))] : null,
           // Each kit item said where it is: the armour worn or made into the
-          // suit, the Shield held or packed.
-          gear.kits.map(k => [h('dt', {}, `${k.from}’s kit`), h('dd', {}, k.items.map(i => (i === result.armor?.madeFrom ? `${i} (made into your ${result.armor.name})` : i === result.armor?.name ? `${i} (worn)` : i === 'Shield' ? `${i} (${result.shield ? 'held' : 'packed'})` : i)).join(', ') || 'Nothing but the coin')]),
+          // suit, or sold for what was bought; the Shield held or packed.
+          gear.kits.map(k => [h('dt', {}, `${k.from}’s kit`), h('dd', {}, k.items.map(i => (i === result.armor?.madeFrom ? `${i} (made into your ${result.armor.name})` : i === result.armor?.name ? `${i} (worn)` : gear.sold.some(s => s.item === i) ? `${i} (sold for ${gear.sold.find(s => s.item === i).gold.toLocaleString('en')} GP)` : i === 'Shield' ? `${i} (${result.shield ? 'held' : 'packed'})` : i)).join(', ') || 'Nothing but the coin')]),
           h('dt', {}, 'Weight carried'), h('dd', {}, `${pounds(result.load.items + result.load.coins)}, ${pounds(result.load.coins)} of it coin, ${result.load.carry === null ? 'of what your size and Strength let you carry, once you’ve chosen them' : `of the ${pounds(result.load.carry)} you can carry; you can drag, lift or push ${pounds(result.load.drag)}`}${result.load.unweighed.length ? `; the books give no weight for ${listed(result.load.unweighed)}` : ''}`),
           result.load.over ? h('dd', { class: 'sheet-warning' }, `More than you can carry. ${result.load.over}`) : null,
           h('dt', {}, 'Money'), h('dd', {}, `${gear.gold.toLocaleString('en')} GP${gear.paper ? `: ${gear.coin.toLocaleString('en')} GP in coin, and ${gear.paper.toLocaleString('en')} GP on paper, a bill of exchange or a letter of credit (The Setting, Money and Trade)` : ''}${gear.levelGold ? `; with the ${gear.levelGold.toLocaleString('en')} GP a character starting at level ${result.level} has, roll ${gear.roll} more` : ''}`)),
@@ -1361,7 +1350,9 @@ export async function initBuilder(panel) {
   }
   // The saved characters, and Start again, which asks first. Starting again
   // leaves a saved character in the list.
-  const savedBox = h('div', { class: 'b-saved' });
+  const savedBox = h('div', { class: 'b-saved' }), missing = saved.missing();
+  // What a reader should know of their saved characters, above the buttons.
+  const told = h('p', { class: 'b-note b-told' });
   // A link that opens this character for anyone: the build, never its play.
   const copied = h('span', { class: 'b-note', role: 'status' });
   async function copyLink() {
@@ -1381,8 +1372,8 @@ export async function initBuilder(panel) {
         h('select', { 'data-key': 'saved', onchange: e => { const c = list.find(x => x.id === e.target.value); if (c) { saved.select(c.id); saved.show(c.code); location.reload(); } } },
           h('option', { value: '', selected: !savedId }, savedId ? 'Choose one' : 'This one isn’t saved'), list.map((c, i) => h('option', { value: c.id, selected: c.id === savedId }, nameOf(c, i))))) : null,
       savedId ? h('button', { type: 'button', class: 'b-link', 'data-key': 'forget', onclick: () => { saved.remove(savedId); savedId = null; savedCode = ''; renderSaved(); } }, 'Remove from saved') : null,
-      saved.ok ? null : h('span', { class: 'b-note' }, 'This browser can’t save, so copy a link to keep this character.'),
     ]));
+    told.textContent = [missing && 'A saved character couldn’t be read, so it isn’t listed.', !saved.ok && 'This browser can’t save, so copy a link to keep this character.'].filter(Boolean).join(' ');
   }
   renderSaved();
   const tools = h('div', { class: 'b-tools' },
@@ -1391,7 +1382,7 @@ export async function initBuilder(panel) {
     h('button', { type: 'button', class: 'b-link b-jump', onclick: () => go(sheet.querySelector('#sheet-title')) }, 'See your sheet'),
     h('button', { type: 'button', class: 'b-link', onclick: copyLink }, 'Copy a link to this character'),
     copied);
-  form.prepend(tools);
+  form.prepend(told, tools);
   // A printed sheet has every feature's text: closed disclosures don't print,
   // so they open for it and close again after.
   let closed = [];

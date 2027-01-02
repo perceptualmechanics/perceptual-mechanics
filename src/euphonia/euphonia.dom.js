@@ -13,3 +13,6 @@ export function h(tag, attrs = {}, ...children) {
   el.append(...present(children));
   return el;
 }
+// A word with its article: "an Intelligence check".
+export const an = w => `${/^[aeiou]/i.test(w) ? 'an' : 'a'} ${w}`;
+export const capital = w => w[0].toUpperCase() + w.slice(1);

@@ -29,6 +29,7 @@ import calendars from './euphonia.calendars.json';
 import places from 'virtual:euphonia-places';
 import wheel from 'virtual:euphonia-wheel';
 import plenumFound from 'virtual:euphonia-plenum';
+import { bytes, json } from './euphonia.load.js';
 import { apart, regionShape } from './euphonia.places.js';
 import { prefersReducedMotion, createPanelCloser, setPanelSide } from '../utils/sceneKit.js';
 
@@ -159,7 +160,7 @@ addEventListener('hashchange', () => { followed = location.hash; });
 export async function initMap(stage) {
   // The world's rings, kept for land-or-sea, and as the globe draws them,
   // with the polities of 1668.
-  const [data, borders] = await Promise.all([worldUrl, bordersUrl].map(async url => (await fetch(url)).json()));
+  const [data, borders] = await Promise.all([worldUrl, bordersUrl].map(json));
   const world = globeWorld(data, roseData.roses, borders);
   const tolerance = data.provenance.tolerance_deg;
   const colors = palette(stage);
@@ -223,7 +224,8 @@ export async function initMap(stage) {
   plenumCanvas.before(meshBack);
   raiseGlobe();
   if (globe) {
-    fetch(reliefUrl).then(r => r.arrayBuffer()).then(bytes => { relief = bytes; globe?.grid(relief); g.baseKey = ''; redraw(); });
+    // Without it the globe is all there but its mountains.
+    bytes(reliefUrl).then(grid => { relief = grid; globe?.grid(relief); g.baseKey = ''; redraw(); }).catch(err => console.error(err));
     // A graphics reset takes the context and everything uploaded to it. The
     // globe draws in 2D meanwhile, and in WebGL again if the browser gives
     // the context back, which it does only where the loss was prevented.

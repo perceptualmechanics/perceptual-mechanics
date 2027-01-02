@@ -5,6 +5,7 @@
 import map from 'virtual:euphonia-reading-map';
 import { h } from './euphonia.dom.js';
 import { blank, builderLink, encode } from './euphonia.build.js';
+import { didntLoad } from './euphonia.load.js';
 import { openSaves } from './euphonia.saves.js';
 import { saw } from './euphonia.seer.js';
 import { inline } from './euphonia.markdown.js';
@@ -33,21 +34,14 @@ const sentence = said => `${said[0].toUpperCase()}${said.slice(1)}.`;
 // The book's words, which carry its emphasis.
 const md = (tag, attrs, text) => h(tag, { ...attrs, html: inline(text) });
 
-// `file`: the promise of euphonia.reading.json, parsed.
+// `file`: euphonia.reading.json, parsed.
 export async function initReading(panel, file) {
   const stage = panel.querySelector('.r-stage'), door = panel.querySelector('.r-door'), doors = panel.querySelector('.ways-in'), label = panel.querySelector('.r-act'), road = panel.querySelector('.r-road');
   // The crossroads came in the page (euphonia-page.js), and stays the same
   // element, so it is never fetched or drawn twice.
   const crossroads = stage.querySelector('.r-picture');
-  let d;
-  try {
-    d = (await file).data;
-    const wrong = checkReading(d, { drawn: Object.keys(SYMBOLS) });
-    if (wrong.length) throw new Error(wrong[0]);
-  } catch (err) {
-    stage.replaceChildren(h('p', { role: 'status' }, `The reading didn’t load (${err.message}); reload the page to try again.`));
-    return;
-  }
+  const d = file.data, wrong = checkReading(d, { drawn: Object.keys(SYMBOLS) });
+  if (wrong.length) throw new Error(wrong[0]);
   const saves = openSaves(), order = steps(d), pinOf = region => map.pins.find(p => p.name === region);
   let kept = {};
   try { kept = JSON.parse(localStorage.getItem(KEPT) ?? '{}'); } catch { /* it lasts as long as the page */ }
@@ -143,7 +137,7 @@ export async function initReading(panel, file) {
   }
   async function yours(card) {
     let o;
-    try { o = await ownPerson(); } catch (err) { card.replaceChildren(h('p', { role: 'status' }, `The rules didn’t load (${err.message}); reload the page to try again.`)); card.removeAttribute('aria-busy'); return; }
+    try { o = await ownPerson(); } catch (err) { card.replaceChildren(didntLoad('The Reading', err)); card.removeAttribute('aria-busy'); return; }
     if (!card.isConnected) return;
     const did = deeds(d, o.traits, answers), picture = pictureFor(d, pictures.questions, o.traits, drawn, answers), link = linkFor(o);
     door.href = link;
@@ -169,7 +163,7 @@ export async function initReading(panel, file) {
     try {
       await loadRules();
       p = own ? await ownPerson() : person();
-    } catch (err) { stage.replaceChildren(h('h2', {}, name), h('p', { role: 'status' }, `The rules didn’t load (${err.message}); reload the page to try again.`)); return; }
+    } catch (err) { stage.replaceChildren(h('h2', {}, name), didntLoad('The Reading', err)); return; }
     if (location.hash !== `${ROUTE}-tonight`) return;
     const build = p.build, built = rules.character(rules.book, build), n = tonight(built), id = `reading-${p.id}`, sig = p.signature;
     const most = usesOf(sig, built), ctx = { maxHp: n.hp, uses: most, signature: sig }, resting = most !== null && (sig.per === 'short rest' || sig.back);
