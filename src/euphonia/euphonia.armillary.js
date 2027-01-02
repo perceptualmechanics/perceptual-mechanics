@@ -2,13 +2,15 @@
 // another ride three tilted orbits about it, straight across it from each
 // other, passing before the world and behind it; the planes that answer none
 // have a flat, quiet ring each, where the boundary (euphonia.plenum.js,
-// layersOf) has them. Scott chose it from Chat's mock-ups (1 January).
+// layersOf) has them. Scott asked for motion like a celestial body's, and
+// approved how this looks in Chat's mock-up (1 January).
 //
 // Derived: the three orbits' planes, which are the Plenum's own equation's
 // (axesOf); that opposites are opposite, as two bodies of equal weight about
-// one point are; and the motion along each orbit, which is Kepler's. Chosen, by
-// Chat: the orbits' sizes, stretches, year and drift, the quarter of the
-// Plenum's pace they turn at, and which planes ride which.
+// one point are; and the motion along each orbit, which is Kepler's. Chat's
+// choice: the orbits' sizes, stretches, year and drift, the quarter of the
+// Plenum's pace they turn at, and which planes ride which. Code's choice: where
+// each orbit starts. All of it can be changed freely, if the tests still hold.
 //
 // Pure, so the gate and the tests can run it; euphonia.armillary.ambient.js
 // draws it.
@@ -47,8 +49,8 @@ export const FLAT = [
 ];
 const FLAT_PACE = 1.1;
 export const nameAngle = ({ from }, seconds) => (from + FLAT_PACE * seconds) * RAD;
-// Each plane's colour, by its palette name. The Negative's is its name's: it
-// is no light, but a dark disc in a thin rim.
+// Each plane's colour, by its palette name. The Negative's is its name's, its
+// light having a dark heart where the others' is pale.
 export const PLANE_COLOUR = {
   'The Hidden': 'plane-hidden', 'The Ghostlands': 'plane-ghostlands', Fire: 'plane-fire', Air: 'plane-air', Water: 'plane-water', Earth: 'plane-earth',
   'Positive Energy': 'plane-positive', 'Negative Energy': 'plane-negative',

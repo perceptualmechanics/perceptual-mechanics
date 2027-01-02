@@ -378,8 +378,9 @@ export function createPlenum(canvas, fore, under, { wheel, found, colors, top, o
     const breath = still ? 1 : 1 + BREATH_DEPTH * Math.sin(t * BREATHE_FREQ);
     // The surface, nearer brighter, in depth bands. Before the world it is
     // nearer the reader than anything else drawn, so there it takes the
-    // nearest band's strength whatever its depth in 4-D: a little stronger
-    // over the globe (Scott, 29 November). Never wider than a device pixel,
+    // nearest band's strength whatever its depth in 4-D. Scott picked "a
+    // little stronger" over the globe (29 November); how much is Code's
+    // choice, and can be changed freely. Never wider than a device pixel,
     // the rest carried as alpha: the same ink, as a hairline.
     const width = 0.6 * dpr, ink = Math.max(1, width), hair = Math.min(1, width);
     const lively = MESH_LIVE * Math.min(1, 0.25 + canvas.width / dpr / NARROW), alphas = MESH_ALPHAS.map(a => ink * (a + (lively - a) * look) * (1 - turning / 2) * (1 - MESH_YIELDS * planes)), over = thinned(alphas.at(-1));

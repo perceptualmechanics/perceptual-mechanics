@@ -16,9 +16,9 @@ name: Build and Deploy
 #
 # A push to main that changes only stylesheets, on top of a commit that passed
 # every check, goes live as soon as it is built (deploy-styles), and its checks
-# run beside it (Scott, 2026-12-29): the build's own gates have read the CSS by
-# then, and a tweak to a margin shouldn't take nine minutes. A check that then
-# fails fails the run, with the change already live.
+# run beside it (Scott said yes to this, 2026-12-29): the build's own gates have
+# read the CSS by then, and a tweak to a margin shouldn't take nine minutes. A
+# check that then fails fails the run, with the change already live.
 #
 # A pull request runs the same checks on what merging it would make, which a
 # push to its branch doesn't see, and covers one from a fork, which pushes

@@ -9,8 +9,8 @@ export const SIZES = {
 
 import { BUTTERFLY } from '../../src/scenes/butterfly/butterfly.text.js';
 
-// Each Short's words on screen, as Scott approved them (2026-12-16), casing
-// and all: the butterfly's is its own placard title.
+// Each Short's words on screen, Chat's choice, approved by Scott (2026-12-16),
+// casing and all: the butterfly's is its own placard title.
 
 // Runs in the page, installed by the driver as the capture's framing once the
 // warmup is done: it takes the scene's subject, the union of the bounding

@@ -2,8 +2,8 @@
 // Introduction and the Revelator): Earth at the centre in the spheres of the
 // elements, the seven planetary spheres, the Fixed Stars and the Empyrean;
 // Good up and Evil down, the height, and Law and Chaos to either side, the
-// bearing. The books leave Law's side open; it is on the left, as the
-// Setting's table reads its "ordered" column first (Scott, 2026-11-12).
+// bearing. The books leave Law's side open; Scott picked the left
+// (2026-11-12), where the Setting's table has its "ordered" column.
 // Pure, so the gate can hold it to the export.
 import { plain } from './euphonia.markdown.js';
 

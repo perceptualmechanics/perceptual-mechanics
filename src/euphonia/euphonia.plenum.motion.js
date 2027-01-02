@@ -4,19 +4,20 @@
 // round, so the surface passes through itself; a smaller swing between DEPTH
 // and each hidden direction; and a lean that travels round as a top's does,
 // deepening and easing as it goes, with a rock across it each way. Their
-// periods share no beat, so it never visibly repeats. Scott chose it, and its
-// numbers, from Chat's mock-up (31 December).
+// periods share no beat, so it never visibly repeats. Scott approved how it
+// looks and moves in Chat's mock-up (31 December). The numbers here are Chat's
+// choice, the jump's too, and can be changed freely.
 //
 // It opens at rest, in the home view the build keeps clear (homeClashes,
 // scripts/euphonia-plenum.mjs), holds there, and jumps: it gathers as
 // something nearing the speed of light does, goes all at once, and runs fast
-// for a moment before it settles (Scott picked it from Chat's second mock-up,
-// 1 January). That's once: put away for the Wheel and brought back, it is
-// already moving. With the jump comes perspective in the third dimension and,
-// more gently, the fourth. What's nearer is brighter and heavier too, and the
-// fourth dimension is colour: `look`, 0 to 1, which a Plenum held still has
-// from the start, every point where the home view has it (moved by
-// perspective, Elysium's name was lost on a phone).
+// for a moment before it settles (Scott picked the jump from Chat's second
+// mock-up, 1 January). That's once: put away for the Wheel and brought back, it
+// is already moving, as Scott asked. With the jump comes perspective in the
+// third dimension and, more gently, the fourth. What's nearer is brighter and
+// heavier too, and the fourth dimension is colour: `look`, 0 to 1, which a
+// Plenum held still has from the start, every point where the home view has it
+// (moved by perspective, Elysium's name was lost on a phone).
 //
 // Pure, so the tests can run it for an hour in a moment.
 import { plenumRows, HIDDEN_ACROSS, HIDDEN_UP, UP, DEPTH } from './euphonia.plenum.js';

@@ -114,7 +114,8 @@ export function verifyEuphonia(d = euphoniaData()) {
     }
   }
 
-  // The regions are Claude's draft of Scott's setting, shown as one (Scott, 2026-10-28).
+  // The regions are Claude's draft of Scott's setting, shown as one (Scott
+  // asked for the label, 2026-10-28).
   if (d.regions.status !== 'draft') fail(`euphonia.regions.json: status is "${d.regions.status}", not "draft"; the chapters call themselves a draft`);
 
   // The Tide the map reads, whole: the rule names each thing the map shows.

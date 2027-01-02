@@ -178,7 +178,8 @@ const MESH = 16, MESH_B = 1, AXIS_STEPS = 32, AXIS_DRAWN = 4 * AXIS_STEPS;
 
 // In the Plenum the world steps back, as the glass draws back from it, to
 // this share of the size it has on the Wheel, so the Plenum has room about
-// it (Scott, from the mockup, 28 November).
+// it. The share is Code's choice, from the mock-up Scott said to build (28
+// November), and can be changed freely.
 export const PLENUM_GLOBE = 0.42;
 // The flattening into the Wheel runs in three stages, each of FLAT_STAGE_S
 // seconds: the turn into the Wheel's projection, the realms filing out to
@@ -188,11 +189,11 @@ export const FLAT_STAGES = 3, FLAT_STAGE_S = 0.7;
 // The surface runs through the world, which the geometry makes a point; on
 // the page it is a ball this share of the reach across the mount's disc, so
 // the near side of the Plenum passes before it and the far side behind.
-// The geometry gives the world no size, so this is chosen, by Scott (29
-// November) from the three drawn for him, 0 (the world a point, as before),
-// 0.2 and 0.35, for the Middle World and near surface crossing the face
-// while the realms and rings keep nearly their places. At any size, realms
-// pass before and behind it too when the Plenum is seen nearly edge on.
+// The geometry gives the world no size, so this is chosen: Scott picked 0.2
+// over 0.35 (29 November), Code's two suggestions in place of a point, for the
+// Middle World and near surface crossing the face while the realms and rings
+// keep nearly their places. At any size, realms pass before and behind it too
+// when the Plenum is seen nearly edge on.
 export const WORLD = 0.2;
 
 // ---- Projections ----

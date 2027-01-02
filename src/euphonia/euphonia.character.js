@@ -263,10 +263,10 @@ export function rulebook(srd, euphonia, setting, added, goods) {
   const tools = srd.tools.map(t => (t.name === 'Gaming Set' ? { ...t, variants: gamingSets.map(g => g.name), variant_goods: gamingSets.map(g => ({ name: g.name, cost: g.cost, weight: g.weight })) } : t));
   // A setting class with a class feature withheld (a placeholder the master
   // hasn't filled yet) is still being written: the builder names it and
-  // doesn't offer it until its features are whole (Scott, 9 November). The
-  // export names a withheld class feature by its heading ("Level 9: Reach
-  // Beyond") or, where the heading itself names a placeholder, as "level 9
-  // feature"; a subclass's carry the subclass between.
+  // doesn't offer it until its features are whole (Scott picked that, 9
+  // November). The export names a withheld class feature by its heading ("Level
+  // 9: Reach Beyond") or, where the heading itself names a placeholder, as
+  // "level 9 feature"; a subclass's carry the subclass between.
   const classUnit = /^(?:level \d+ feature|Level \d+: .+|As a Multiclass Character)$/;
   const booksSpells = euphonia.data.flatMap(c => c.new_spells ?? []);
   const unfinished = euphonia.data.map(c => c.name).filter(name => euphonia.withheld.some(w => {
@@ -1747,21 +1747,24 @@ export function character(book, state) {
   // gear comes.
   const gearAt = (item, slot) => ratedAt(item, memberFor(item)).filter(r => rank(r.rarity) <= rank(slot) + book.classGear.ahead).at(-1);
   const pieceOf = (item, at, member) => ({ name: item.name, kind: item.kind, base: item.base, member: member && (member.name ?? member.subclass), bonus: at.bonus, attunement: item.attunement, living: Boolean(item.living), text: item.text });
-  // The inventory the player keeps (a tracker; Scott, 17 November): what
-  // it takes out, what it adds, bought or given (a magic item only given,
-  // as the DM gives one), and the armor it wears.
+  // The inventory the player keeps: what it takes out, what it adds, bought
+  // or given (a magic item only given, as the DM gives one), and the armor it
+  // wears. Scott said yes to its being a tracker (17 November); how it works is
+  // Code's choice, and can be changed freely.
   const inventory = state.inventory ?? {};
   const givenMagic = (inventory.add ?? []).map((a, index) => ({ a, index, item: a.how === 'given' ? book.items.find(i => i.magical && i.name === a.name) : null })).filter(x => x.item).map(({ a, index, item }) => {
     taken.add(item.name);
     const at = item.rarities.find(r => r.rarity === a.rarity) ?? item.rarities.at(-1);
     return { rarity: at.rarity, given: true, index, item: pieceOf(item, at, null) };
   });
-  // The table's slots take only what's of use to this character (Scott,
-  // 28 November): an item made for one of its classes or its subclass, or
-  // one whose sentences the sheet's numbers read (its Armor Class, its saves,
-  // a weapon's bonus for one who fights with weapons, its spells' attack and DC, a feature's attack), and
-  // none needing Attunement past the three the class gear and the DM's
-  // items leave. A slot nothing fits is the DM's.
+  // The table's slots take only what's of use to this character. Scott said
+  // many of the items at level 20 didn't make sense (28 November); this rule
+  // for it is Code's choice, and can be changed freely: an item made for one of
+  // its classes or its subclass, or one whose sentences the sheet's numbers
+  // read (its Armor Class, its saves, a weapon's bonus for one who fights with
+  // weapons, its spells' attack and DC, a feature's attack), and none needing
+  // Attunement past the three the class gear and the DM's items leave. A slot
+  // nothing fits is the DM's.
   const castsSpells = known.some(k => k.rules.slotLevels.length || k.rules.pact);
   const armed = !castsSpells || features.some(f => ['Extra Attack', 'Weapon Mastery'].includes(f.name));
   const useful = item => nearness(item) <= 1 || [ITEM_AC, ITEM_BARE, ITEM_SAVES].some(re => re.test(item.text))
@@ -1781,8 +1784,9 @@ export function character(book, state) {
     picks.push({ rarity: at.rarity, classGear, item: pieceOf(item, at, member) });
   };
   // The class gear has the first of the table's places, and no more than
-  // the table has (Scott, 31 December: a level 3 Revelator had three
-  // Uncommon items beside the Common one). The rarest place first, each to
+  // the table has (Scott picked that, 31 December: a level 3 Revelator had
+  // three Uncommon items beside the Common one). The order is Code's choice,
+  // and can be changed freely. The rarest place first, each to
   // an item of its rarity or as far ahead as class gear comes: what raises
   // its spells first (one item of those that say their bonus "doesn't stack
   // with" another's), then its subclass's own, then the rest, and a weapon

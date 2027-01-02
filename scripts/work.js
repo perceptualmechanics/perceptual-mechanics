@@ -1,7 +1,8 @@
 // The front door, /work/: who made this site, what he makes and how to reach
-// him, for a stranger with half a minute. The words are Scott's, as approved
-// on 2026-12-16; every link and title inside the site is taken from what it
-// points at, so a renamed scene or essay fails the build rather than the page.
+// him, for a stranger with half a minute. The words are Chat's, for Scott, who
+// said to publish them on 2026-12-16; every link and title inside the site is
+// taken from what it points at, so a renamed scene or essay fails the build
+// rather than the page.
 import fs from 'fs';
 import { SCENES, LINKS } from '../src/scenes/registry.js';
 import { ESSAYS, readEssay } from './essays.js';
@@ -58,7 +59,7 @@ export const WORK = [
     visual: { type: true } },
 ];
 
-// LinkedIn stays off for now (Scott, 2026-12-16).
+// No LinkedIn link: Scott picked that (2026-12-16).
 export const CONTACT = [
   { label: 'perceptualmechanics@gmail.com', href: 'mailto:perceptualmechanics@gmail.com' },
   { label: 'YouTube', href: 'https://www.youtube.com/channel/UCzALlcscmGHgXJVyN6lMInw' },

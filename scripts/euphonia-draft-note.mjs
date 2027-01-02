@@ -1,7 +1,8 @@
-// The note on every chapter still in draft, and its invitation (Scott, 25
-// December 2026; the books' "Before You Read" says it at length, with the same link).
-// The link is the Patreon page the Euphonia header already names, read from
-// there so the two can't part.
+// The note on every chapter still in draft, and its invitation (25 December
+// 2026; the books' "Before You Read" says it at length, with the same link).
+// The words came in Chat's handover; whether they're Scott's or Chat's isn't
+// recorded. The link is the Patreon page the Euphonia header already names,
+// read from there so the two can't part.
 import { readFileSync } from 'node:fs';
 
 export const DRAFT_NOTE = "The foul papers of Euphonia: a prototype of Scott Cohen's world, on groundwork written by Claude, an AI. The next voice could be yours.";

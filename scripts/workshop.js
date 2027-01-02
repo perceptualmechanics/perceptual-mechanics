@@ -8,8 +8,8 @@ import { blocks, inline, plain } from '../src/euphonia/euphonia.markdown.js';
 // From the Workshop, the developer's blog at /euphonia/workshop/. An entry is
 // one markdown file in src/workshop/, with any picture it shows beside it, and
 // nothing else: its page, its line on the list, its place in the sitemap and
-// its tests all come from the file. The words are Chat's and Scott's, kept
-// byte for byte.
+// its tests all come from the file. The words come from Chat, under
+// Scott's byline and published on Scott's yes, and are kept byte for byte.
 const ROOT = new URL('../', import.meta.url), DIR = 'src/workshop/', BASE = 'euphonia/workshop/';
 export const TITLE = 'From the Workshop', LEDE = 'Notes from the making of Euphonia: what we tried, what broke and what we found out.';
 

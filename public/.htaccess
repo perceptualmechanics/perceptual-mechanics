@@ -206,7 +206,8 @@ RewriteRule ^euphonia/(.*/)?index\.html$ /euphonia/%1 [L,R=301]
 # scripts/prerender.js, and this line. Change that CSS, run the build, paste
 # the value the error prints. See vite.config.js's verifyStyleHash().
 #
-# NO REPORTING DIRECTIVE, AND THAT IS A DECISION — 2026-09-02, Scott's call.
+# NO REPORTING DIRECTIVE, AND THAT IS A DECISION — 2026-09-02, noted then as
+# Scott's call; no record of Scott's own words is left to check it by.
 # 4.0 added `report-to pm-csp` and a `Reporting-Endpoints` header pointing at
 # /_csp-reports, a URL on this host that does not exist and 404s every POST.
 # The intent was to record the intent. Both are removed now, because a header
@@ -251,9 +252,10 @@ RewriteRule ^euphonia/(.*/)?index\.html$ /euphonia/%1 [L,R=301]
 # Safari — `report-uri` alongside them.
 #
 # frame-ancestors 'none': this site is never meant to be embedded in a frame
-# on any page, including its own (Scott's call, 2026-09-01) — only enforceable
-# via a real header, not a <meta> tag, hence delivering this here rather than
-# in index.html.
+# on any page, including its own (2026-09-01, noted then as Scott's call; no
+# record of Scott's own words is left to check it by) — only enforceable via a
+# real header, not a <meta> tag, hence delivering this here rather than in
+# index.html.
 <IfModule mod_headers.c>
   Header set Content-Security-Policy "default-src 'self'; script-src 'self'; style-src 'self' 'sha256-WL7ZCmoRcOt+QYERmstUgDdgmpjJ5r7IbI+vpyyNsCM='; font-src 'self'; img-src 'self' data: https://i.ytimg.com https://covers.openlibrary.org; connect-src 'self'; frame-src https://www.youtube-nocookie.com; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'; upgrade-insecure-requests"
 </IfModule>

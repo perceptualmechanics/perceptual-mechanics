@@ -51,8 +51,9 @@
    — unlike the poem/prose-heavy panels elsewhere, these fragments read as
    hypertext/interconnected prose, and the geometric sans fits that better. */
 /* This scene briefly gained a bottom-center title in the 2026-08-25
-   site-wide title consistency pass; removed again same day per Scott's
-   call — no title chrome here. */
+   site-wide title consistency pass; removed again same day
+   (noted then as Scott's call; no record of Scott's own words is left)
+   — no title chrome here. */
 .sphere-hint {
   position: fixed; top: 4.5rem; right: 1.2rem;
   color: var(--hint-text-color);

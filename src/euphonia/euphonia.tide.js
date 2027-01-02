@@ -1,6 +1,6 @@
 // The Tide of the Hidden, as this map reads Euphonia's rule (The DM's Book,
 // Running Euphonia, Running the Hidden, The Tide, vendored verbatim in
-// euphonia.hidden.json). The rule is Scott's and authored; its inputs, the
+// euphonia.hidden.json). The rule is the book's and authored; its inputs, the
 // moon, the sun and each place's own date, are derived. The rule says:
 //  - at the flood from the first quarter to the last, at the ebb from the
 //    last quarter to the first;
@@ -8,10 +8,13 @@
 //    from 1 May to 31 October south of it, the tropics following their
 //    hemisphere; its first night is the autumn open night, its last the
 //    spring open night.
-// Scott's reading of 1 November 2026 settles the rest: a night runs from
-// sunset to sunrise in the place's own calendar, so the dark half begins at
-// sunset on its first night and ends at sunrise after its last; where the
-// place's calendar is unknown, it is as the DM says.
+// Scott settled some of the rest (1 November 2026): the open night is the eve,
+// 31 October into 1 November; there is flood and ebb and nothing between; the
+// tropics go by where the sun is; and the half and its open nights show only
+// where the place's calendar is known, and are otherwise as the DM says. That a
+// night runs from sunset to sunrise, so the dark half begins at sunset on its
+// first night and ends at sunrise after its last, is Chat's choice or Code's (the
+// record doesn't say which), and can be changed freely.
 // Pure; verify-euphonia-map holds it.
 import { phases } from './euphonia.moon.js';
 import { solarEvents } from './euphonia.sun.js';

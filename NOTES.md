@@ -19,6 +19,19 @@ moved to `NOTES.archive.md`, deleted in d984c35 (`git show
 d984c35^:NOTES.archive.md`); the standing sections and 4.9.0 onward stay here.
 When this gets long again, the next block moves across the same way.
 
+## Whose choice it was
+
+A comment or a note names Scott only for what Scott said or picked. Scott's yes
+to how something looks or moves isn't a choice of its numbers. Everything else
+is "Chat's choice" or "Code's choice", and can be changed freely. Where nobody
+can tell, it says so.
+
+Scott's own messages are on record from October 2026, and every credit since was
+checked against them on 2 January 2027. Before that there are only these notes:
+where an older entry quotes Scott, that's Scott; where it only says "Scott's
+call" or "at Scott's request", it's what was noted at the time, and can't be
+checked.
+
 ## Standing process — periodic best-practices review
 
 Added 2026-08-25, at Scott's explicit request, as its own standing habit
@@ -3007,7 +3020,9 @@ live; the build now inlines only what the CSP allows. Exports of 15, 16 and
   gear comes a rarity
   ahead of the SRD's table: a Chirurgeon's Bonesaw and the Ward from 11,
   the Doctor's Coat at 17; a shield only for the Shield-trained, and no Rod
-  for the Chirurgeon (Scott's).
+  for the Chirurgeon. Scott asked for the staggering, the early Bonesaw, the
+  shields and no Rod; the rarity ahead and the levels are Code's choice, and can
+  be changed freely.
 
 Choices that stand until a rest are offered: the Lionskin's Infiltrator or
 Guardian, Fiendish Resilience, and the spellcasting ability a Tiefling's
@@ -3419,8 +3434,9 @@ Verse's The Boards giving The Stage.
 
 **The ribbon's Georgian is კეთილხმოვანება**, euphony, cited from the Margaliti
 English–Georgian dictionary, in place of Chubinov's მეხმეობა (harmony): Scott's
-choice, recorded on the entry, as the file's rule now allows. The faces were
-cut again for its six new letters and the fix pass's text.
+choice or Chat's, the record doesn't say which, noted on the entry, as the
+file's rule now allows. The faces were cut again for its six new letters and the
+fix pass's text.
 
 ### 7.12.2 — The Danae's fifth warp
 
@@ -3436,7 +3452,9 @@ Hywel Bowen's sheet, as the book sets it.
 ### 7.13.0 — Shallow waters
 
 **Scott's site pass (2026-12-02), all but the Reading's own character**,
-which waits on the recipe Chat is writing into the book.
+which waits on the recipe Chat is writing into the book. Scott asked for more
+polish on the builder; the design is Code's choice, from Chat's suggestions, and
+can be changed freely.
 
 **The builder reads as chapters.** Each step is a numbered card, the one in
 hand framed in the theme's colour under its ornament band; class and species

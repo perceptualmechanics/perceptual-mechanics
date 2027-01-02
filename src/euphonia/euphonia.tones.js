@@ -2,9 +2,10 @@
 // the chime is the shadow of. The wave is a point running round the Plenum's
 // own surface, z1^N + z2^N = 1 (euphonia.plenum.js); the chime is that wave's
 // Fourier transform, struck once and left to ring, so a change to the wave
-// changes both. Chat's, as Scott heard it (the chimes 27 December, the waves
-// 28 December): the arithmetic is the sketch's, sample for sample, so don't
-// retune it.
+// changes both. The sounds and every number in them are Chat's choice, the
+// arithmetic its sketch's, sample for sample. They can be changed freely, but
+// Scott approved how they sound (the chimes 27 December, the waves 28
+// December), so a change is one for him to hear.
 //
 // Pure, so a worker can run it (euphonia.tones.worker.js) and the tests can
 // hold it to the map.

@@ -10,8 +10,9 @@
 
 /* This scene briefly had a bottom-center title/subtitle ("Library" /
    "the library — once removed") in the 2026-08-25 site-wide title
-   consistency pass; removed again same day, both lines, per Scott's
-   call — no title chrome here. */
+   consistency pass; removed again same day, both lines
+   (noted then as Scott's call; no record of Scott's own words is left)
+   — no title chrome here. */
 .library-hint {
   /* `color` and `text-align` were each declared twice here; the first of
      each was dead (overridden by the later declaration in the same block)

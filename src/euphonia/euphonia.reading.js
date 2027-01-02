@@ -96,8 +96,9 @@ export function ranked(d, answers) {
     .sort((a, b) => b.n - a.n || a.at - b.at).map(x => x.p);
 }
 // The order dealt into reveals: each takes the best fits left whose classes it
-// doesn't have yet (Scott, 18 November), and only when too few classes remain
-// fills up with the next in order.
+// doesn't have yet (Scott said yes to three different classes, 18 November),
+// and only when too few classes remain fills up with the next in order: Code's
+// choice, and can be changed freely.
 export function pages(order, size = SHOWN) {
   const left = [...order], out = [];
   while (left.length) {

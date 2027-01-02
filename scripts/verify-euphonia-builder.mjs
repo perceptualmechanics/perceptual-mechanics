@@ -153,9 +153,9 @@ export function verifyEuphoniaBuilder({ engine = defaultEngine, srd = read('srd'
   for (const [quote, holds] of examples) if (!holds()) fail(`the SRD's example doesn't hold: ${quote}`);
 
   // The subclasses the books add to the SRD's classes: every one offered,
-  // ahead of the SRD's own (Scott: emphasize them), and each built to level
-  // 20 with nothing it can't read, only the problems its choices left open,
-  // and every feature it has.
+  // ahead of the SRD's own (Scott asked for them to be emphasized, 13
+  // November), and each built to level 20 with nothing it can't read, only the
+  // problems its choices left open, and every feature it has.
   const offered = book.classes.flatMap(c => c.subclasses.filter(s => s.class_name).map(s => `${c.name}: ${s.name}`));
   for (const s of subclasses.data) if (!offered.includes(`${s.class_name}: ${s.name}`)) fail(`${s.class_name}'s ${s.name} isn't offered`);
   for (const c of book.classes) {
@@ -484,7 +484,8 @@ export function verifyEuphoniaBuilder({ engine = defaultEngine, srd = read('srd'
   // family member for the character's subclass or pathway ("a Danae of the
   // Token's Subclass").
   const holds = (classes, item) => (geared(classes)?.equipment.magicItems ?? []).some(m => `${m.item?.name}${m.item?.member ? ` (${m.item.member})` : ''}` === item);
-  // Nothing it gives is carried unattuned (Scott, 28 November).
+  // Nothing it gives is carried unattuned: Code's choice, and can be changed
+  // freely.
   for (const c of book.classes) {
     const sub = c.subclasses.find(x => x.source === 'Euphonia') ?? c.subclasses[0], got = geared([{ class: c.name, level: 20, subclass: sub.name }]);
     if (got?.unattuned.length) fail(`a level 20 ${c.name} (${sub.name}) carries ${got.unattuned.join(', ')} unattuned`);
@@ -975,11 +976,13 @@ export function verifyEuphoniaBuilder({ engine = defaultEngine, srd = read('srd'
   if (!(hitOf(gunner11, 'Arc Gun')?.bonus === gunner11.mod.Intelligence + gunner11.bonus + tunedN && gunner11.spellcasting[0].dc === srd.attacks.spell_save_dc_base + gunner11.mod.Intelligence + gunner11.bonus + tunedN)) fail(`the Tuned Arc Gun: ${JSON.stringify({ tunedAt, arc: hitOf(gunner11, 'Arc Gun')?.bonus, dc: gunner11?.spellcasting[0].dc })}`);
   const shirted = run({ ...someone([{ class: 'Fighter', level: 11, subclass: 'Champion' }]), homeland: 'India' }, 'Fighter of India'), bare = run(someone([{ class: 'Fighter', level: 11, subclass: 'Champion' }]), 'Fighter of nowhere');
   if (!(shirted?.saveItems?.includes('Talismanic Shirt') && shirted.saves.every((x, i) => x.bonus === bare.saves[i].bonus + 1))) fail(`the Talismanic Shirt: ${JSON.stringify(shirted?.saves.map(x => x.bonus))} against ${JSON.stringify(bare?.saves.map(x => x.bonus))}`);
-  // The class's own gear, a rarity ahead of the table (Scott, 17 November):
-  // a Chirurgeon's Very Rare Bonesaw from the row that first gives Rare, not
-  // before; the Ward only to one trained in Shields; the Legendary coat at
-  // 17, with its Armor Class without armor, its defenses and "Your spell save
-  // DC and spell attack bonus each increase by 2".
+  // The class's own gear. Scott asked for it staggered by level and subclass,
+  // the Chirurgeon's Bonesaw early and shields only for the trained (17
+  // November); a rarity ahead of the table is Code's choice, and can be changed
+  // freely: a Chirurgeon's Very Rare Bonesaw from the row that first gives
+  // Rare, not before; the Ward only to one trained in Shields; the Legendary
+  // coat at 17, with its Armor Class without armor, its defenses and "Your
+  // spell save DC and spell attack bonus each increase by 2".
   const gearOf = (cls, sub, lv) => run(someone([{ class: cls, level: lv, subclass: sub }]), `${sub} ${lv}`);
   const firstRare = book.higherLevelEquipment.find(r => r.magic.some(m => m.rarity === 'Rare')).lo;
   const gearNames = r => r?.equipment.magicItems.filter(m => m.classGear).map(m => m.item.name) ?? [];
