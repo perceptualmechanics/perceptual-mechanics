@@ -12,10 +12,10 @@ const FLAT_ALPHA = 0.3, FLAT_PX = 1;
 // how much more as far nearer as its orbit is large. Its width (CSS px) at the
 // one end and how much more at the other, and that again nearer.
 const TRAIL_LEAST = 0.16, TRAIL_ALPHA = 0.84, FADE = 1.4, DEEP = 0.66, NEAR = 0.34, TRAIL_PX = 0.9, HEAD_PX = 2.3, NEAR_PX = 0.45;
-// A light is white within and its own colour from CORE of its glow out; the dark
-// one is a disc to DISC of a glow the same size and the rim's colour from RIM,
-// and its trail is the rim's, dimmed.
-const DISC = 0.42, RIM = 0.5, RIM_ALPHA = 0.85, LIGHT = 0.95, DIM = 0.81;
+// A light is white within and its own colour from CORE of its glow out. The dark
+// one is the same, black for the white and the rim's colour for its own, and
+// its trail is the rim's, dimmed.
+const LIGHT = 0.95, DIM = 0.81;
 // The widest any plane's glow is drawn.
 const WIDEST_PX = Math.max(...ORBITS.map(({ stretch, swell }) => (GLOW_PX + GLOW_NEAR * (1 + stretch)) * (1 + swell)));
 // Every so many of a trail's points its gradient has a stop.
@@ -29,9 +29,8 @@ export function createArmillary(colors) {
   function fit(dpr) {
     const widest = WIDEST_PX * dpr, rim = rgb(colors['plane-rim']), dark = rgb(colors['plane-dark']), planes = ORBITS.flatMap(o => o.planes);
     const light = name => {
-      const own = rgb(colors[PLANE_COLOUR[name]]);
-      return name === DARK ? sprite(widest, rim, [[0, dark, 1], [DISC, dark, 1], [RIM, rim, RIM_ALPHA], [1, rim, 0]])
-        : sprite(widest, own, [[0, rgb(colors['plane-core']), LIGHT], [CORE, own, LIGHT], [1, own, 0]]);
+      const [core, own] = name === DARK ? [dark, rim] : [rgb(colors['plane-core']), rgb(colors[PLANE_COLOUR[name]])];
+      return sprite(widest, own, [[0, core, LIGHT], [CORE, own, LIGHT], [1, own, 0]]);
     };
     lights = new Map(planes.map(({ name }) => [name, light(name)]));
     inks = new Map(planes.map(({ name }) => [name, (name === DARK ? rim.map(v => Math.round(v * DIM)) : rgb(colors[PLANE_COLOUR[name]])).join(',')]));
@@ -102,13 +101,13 @@ export function createArmillary(colors) {
       ORBITS.forEach((orbit, i) => {
         const { far } = moments[i], ebb = (1 + far) / 2;
         for (const plane of orbit.planes) {
-          const [x, y, z] = placeOf(orbit, frames[i], moments[i], plane, moments[i].past, spot).map(v => v * share), side = sideOf(x, y, z), dark = plane.name === DARK;
+          const [x, y, z] = placeOf(orbit, frames[i], moments[i], plane, moments[i].past, spot).map(v => v * share), side = sideOf(x, y, z);
           // One going behind the world is under the globe already.
           const c = side === BEFORE ? fore : back, near = z / share / orbit.size, px = cx + disc * x, py = cy - disc * y, glow = (GLOW_PX + GLOW_NEAR * near) * (1 - orbit.swell * far) * dpr;
-          // A light dims as it goes far from the world; the dark one has none to dim.
-          c.globalAlpha = alpha * dimmed(z) * (dark ? 1 : 1 - orbit.swell * ebb);
+          // Each dims as it goes far from the world.
+          c.globalAlpha = alpha * dimmed(z) * (1 - orbit.swell * ebb);
           c.drawImage(lights.get(plane.name), px - glow, py - glow, 2 * glow, 2 * glow);
-          if (side !== HIDDEN) names.push({ text: plane.name, kind: 'plane', where: BEFORE, near: (2 + near) * reach, mark: glow * (dark ? DISC : CORE), colour: PLANE_COLOUR[plane.name], anchors: Float64Array.of(px, py) });
+          if (side !== HIDDEN) names.push({ text: plane.name, kind: 'plane', where: BEFORE, near: (2 + near) * reach, mark: glow * CORE, colour: PLANE_COLOUR[plane.name], anchors: Float64Array.of(px, py) });
         }
       });
       back.globalAlpha = fore.globalAlpha = 1;

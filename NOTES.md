@@ -4975,3 +4975,8 @@ In Chrome and Firefox it holds 60 fps turning, zoomed, with a road held and a re
 ### 7.34.1 — The Negative, the others' size
 
 - **Negative Energy's glow is the same size as any other plane's at the same distance.** It had been drawn 1.7 times as wide, and it took over the view when it came near: 144 pixels across at its nearest, now 85. The disc, the rim and the colors are as they were. At its farthest in sight the disc is 9 pixels across, and it still reads as a dark one.
+
+### 7.34.2 — The Negative, drawn as the others are
+
+- **Negative Energy is the same light as the other planes, black where they're white and purple for their color.** Its dot had filled 42% of its glow, with a bright ring round it. It's now drawn by the same lines as theirs, so its dot, its glow and its dimming with distance can't differ from them.
+- **The test of the die's tumble watches it tumble.** It had looked for movement once the die was down, and on a busy machine the last of it could be over.

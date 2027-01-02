@@ -307,10 +307,20 @@ describe.each([['phone', PHONE], ['desktop', DESKTOP]])('a ready-made character\
 
 describe('the dice in the tray', () => {
   // Every face the first die shows from the press on.
+  // What moves is counted as each face shows: once the die is down, a slow
+  // machine can find the last of it over.
   const thrown = async page => {
-    await page.evaluate(() => { window.faces = []; new MutationObserver(() => { const f = document.querySelector('.roll-tray .die-face')?.textContent; if (f) faces.push(f); }).observe(document.querySelector('.tray-shown'), { childList: true, characterData: true, subtree: true }); document.querySelector('.sheet .roll').click(); });
+    await page.evaluate(() => {
+      window.faces = []; window.running = 0;
+      new MutationObserver(() => {
+        const f = document.querySelector('.roll-tray .die-face')?.textContent;
+        if (!f) return;
+        faces.push(f); running = Math.max(running, document.querySelector('.roll-tray').getAnimations({ subtree: true }).length);
+      }).observe(document.querySelector('.tray-shown'), { childList: true, characterData: true, subtree: true });
+      document.querySelector('.sheet .roll').click();
+    });
     await landed(page);
-    return page.evaluate(() => ({ faces: faces.length, running: document.querySelector('.roll-tray').getAnimations({ subtree: true }).length }));
+    return page.evaluate(() => ({ faces: faces.length, running }));
   };
   test('turn over nine times and land, and are down at once for a reader who wants no movement', async () => {
     for (const still of [false, true]) {
