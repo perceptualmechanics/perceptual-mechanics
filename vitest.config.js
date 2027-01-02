@@ -29,6 +29,10 @@ export default defineConfig({
           name: 'unit',
           include: ['tests/unit/**/*.test.js'],
           environment: 'node',
+          // Some of these run the Plenum for minutes of its own time. That
+          // takes 2 s here and up to 4.3 s on GitHub's shared machines, too near
+          // vitest's own limit of 5 s: one went over and stopped a deploy.
+          testTimeout: 30_000,
         },
       },
       {
